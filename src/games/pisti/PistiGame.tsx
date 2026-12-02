@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { cryptoRng, type Card } from '../cards';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
 import { Modal } from '../../ui/Modal';
+import { preloadClassic } from '../../ui/cards/deck';
 import { formatNumber } from '../../ui/format';
 import { newGame, nextHand, playCard, sideCount, sideOf, wouldCapture, type PistiConfig, type PistiState } from './engine';
 import { chooseCard } from './bot';
@@ -56,6 +57,10 @@ export default function PistiGame({ config, onExit }: Props) {
     },
     [config, names, t],
   );
+
+  useEffect(() => {
+    preloadClassic();
+  }, []);
 
   const stateRef = useRef(state);
   stateRef.current = state;

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { resources, type LangCode } from '../i18n';
 import { Modal } from '../ui/Modal';
 import type { PistiConfig } from '../games/pisti/engine';
+import type { DeckStyle } from '../ui/cards/deck';
 
 const LANG_NAMES: Record<LangCode, string> = { tr: 'Türkçe', en: 'English' };
 
@@ -16,10 +17,12 @@ const GAMES: { id: GameId; ready: boolean }[] = [
 ];
 
 interface Props {
+  deck: DeckStyle;
+  onDeckChange: (d: DeckStyle) => void;
   onStartPisti: (config: PistiConfig) => void;
 }
 
-export function Home({ onStartPisti }: Props) {
+export function Home({ deck, onDeckChange, onStartPisti }: Props) {
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
@@ -59,6 +62,13 @@ export function Home({ onStartPisti }: Props) {
         ))}
       </div>
 
+      <footer className="home__credits">
+        {t('home.credits')}{' '}
+        <a href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
+          LGPL-3.0
+        </a>
+      </footer>
+
       {setup && (
         <Modal title={t('home.pistiSetup')} onClose={() => setSetup(false)}>
           <div className="field">
@@ -90,6 +100,16 @@ export function Home({ onStartPisti }: Props) {
               {[101, 151].map((v) => (
                 <button key={v} className={target === v ? 'is-on' : ''} onClick={() => setTarget(v)}>
                   {v}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="field">
+            <span className="field__label">{t('home.deck')}</span>
+            <div className="seg">
+              {(['classic', 'ludora'] as const).map((d) => (
+                <button key={d} className={deck === d ? 'is-on' : ''} onClick={() => onDeckChange(d)}>
+                  {t(`home.deck_${d}`)}
                 </button>
               ))}
             </div>

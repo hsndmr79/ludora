@@ -25,13 +25,29 @@
     "solo": "Tekli",
     "target": "Hedef puan",
     "botsNote": "Boş koltuklara \"Bot\" etiketli bilgisayar oyuncuları oturur.",
-    "start": "Başla"
+    "start": "Başla",
+    "deck": "Kart deseni",
+    "deck_classic": "Klasik",
+    "deck_ludora": "Ludora",
+    "credits": "Klasik kart görselleri: Chris Aguilar (Vector Playing Cards), lisans:"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Aynı kartla ya da Vale ile yerdekileri topla." },
-    "tavla": { "name": "Tavla", "desc": "Zarları at, pullarını eve topla." },
-    "okey": { "name": "Okey", "desc": "Taşlarını seri ve gruplarla diz, eli bitir." },
-    "okey101": { "name": "101 Okey", "desc": "101 ile el aç, perlere işle, cezadan kaç." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Aynı kartla ya da Vale ile yerdekileri topla."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Zarları at, pullarını eve topla."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Taşlarını seri ve gruplarla diz, eli bitir."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "101 ile el aç, perlere işle, cezadan kaç."
+    }
   },
   "pisti": {
     "you": "Sen",

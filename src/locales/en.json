@@ -25,13 +25,29 @@
     "solo": "Solo",
     "target": "Target score",
     "botsNote": "Empty seats are filled by computer players labelled \"Bot\".",
-    "start": "Start"
+    "start": "Start",
+    "deck": "Card design",
+    "deck_classic": "Classic",
+    "deck_ludora": "Ludora",
+    "credits": "Classic card artwork: Chris Aguilar (Vector Playing Cards), license:"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Capture the pile with a matching card or a Jack." },
-    "tavla": { "name": "Tavla", "desc": "Backgammon: roll the dice, bring your checkers home." },
-    "okey": { "name": "Okey", "desc": "Rummy-style tiles: form runs and sets to win." },
-    "okey101": { "name": "101 Okey", "desc": "Open with 101 points, add to melds, avoid penalties." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Capture the pile with a matching card or a Jack."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Backgammon: roll the dice, bring your checkers home."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Rummy-style tiles: form runs and sets to win."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "Open with 101 points, add to melds, avoid penalties."
+    }
   },
   "pisti": {
     "you": "You",

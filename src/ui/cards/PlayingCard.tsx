@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { isRed, type Card, type Rank, type Suit } from '../../games/cards';
 import { SuitGlyph } from './SuitIcon';
+import { classicUrl, useDeck } from './deck';
 
 /*
  * Ludora kart seti - ozgun cizim, 2.5D gorunum.
@@ -384,7 +385,16 @@ function CardBack({ className, title }: { className?: string; title?: string }) 
 
 /** 2.5D kart: SVG, her boyutta net. Genislik CSS ile verilir, oran 5:7. */
 export const PlayingCard = memo(function PlayingCard({ card, faceDown, className, title }: Props) {
+  const deck = useDeck();
   if (faceDown || !card) return <CardBack className={className} title={title} />;
+
+  if (deck === 'classic') {
+    return (
+      <span className={`pcard pcard--img ${className ?? ''}`} role="img" aria-label={title ?? `${card.rank}${card.suit}`}>
+        <img src={classicUrl(card)} alt="" draggable={false} decoding="async" />
+      </span>
+    );
+  }
 
   const color = isRed(card.suit) ? RED : BLACK;
   const label = card.rank;

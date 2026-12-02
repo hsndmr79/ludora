@@ -4,6 +4,7 @@ import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
 import { CardSheet } from './screens/CardSheet';
 import type { PistiConfig } from './games/pisti/engine';
+import { DeckContext, loadDeck, saveDeck, type DeckStyle } from './ui/cards/deck';
 
 // Her oyun ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
@@ -11,18 +12,27 @@ const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
 type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig };
 
 export default function App() {
-  if (location.hash === '#kartlar') {
-    return (
-      <>
-        <CardDefs />
-        <CardSheet />
-      </>
-    );
-  }
-  return <MainApp />;
+  const [deck, setDeck] = useState<DeckStyle>(loadDeck);
+  const changeDeck = (d: DeckStyle) => {
+    setDeck(d);
+    saveDeck(d);
+  };
+
+  return (
+    <DeckContext.Provider value={deck}>
+      <CardDefs />
+      {location.hash === '#kartlar' || location.hash === '#kartlar-ludora' ? (
+        <DeckContext.Provider value={location.hash === '#kartlar-ludora' ? 'ludora' : 'classic'}>
+          <CardSheet />
+        </DeckContext.Provider>
+      ) : (
+        <MainApp deck={deck} onDeckChange={changeDeck} />
+      )}
+    </DeckContext.Provider>
+  );
 }
 
-function MainApp() {
+function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: DeckStyle) => void }) {
   const [screen, setScreen] = useState<Screen>({ name: 'splash' });
 
   useEffect(() => {
@@ -33,9 +43,8 @@ function MainApp() {
 
   return (
     <>
-      <CardDefs />
       {screen.name === 'splash' && <Splash />}
-      {screen.name === 'home' && <Home onStartPisti={(config) => setScreen({ name: 'pisti', config })} />}
+      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} />}
       {screen.name === 'pisti' && (
         <Suspense fallback={<Splash />}>
           <PistiGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />
