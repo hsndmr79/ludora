@@ -5,6 +5,7 @@ import { Modal } from '../ui/Modal';
 import type { PistiConfig } from '../games/pisti/engine';
 import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
+import { DEFAULT_OKEY, type OkeyConfig, type OkeyMode } from '../games/okey/engine';
 
 const LANG_NAMES: Record<LangCode, string> = { tr: 'Türkçe', en: 'English' };
 
@@ -13,7 +14,7 @@ type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
   { id: 'tavla', ready: true },
-  { id: 'okey', ready: false },
+  { id: 'okey', ready: true },
   { id: 'okey101', ready: false },
 ];
 
@@ -22,9 +23,10 @@ interface Props {
   onDeckChange: (d: DeckStyle) => void;
   onStartPisti: (config: PistiConfig) => void;
   onStartTavla: (config: TavlaConfig) => void;
+  onStartOkey: (config: OkeyConfig) => void;
 }
 
-export function Home({ deck, onDeckChange, onStartPisti, onStartTavla }: Props) {
+export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey }: Props) {
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
@@ -32,6 +34,8 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla }: Props) 
   const [target, setTarget] = useState(101);
   const [tavlaSetup, setTavlaSetup] = useState(false);
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
+  const [okeySetup, setOkeySetup] = useState(false);
+  const [okeyMode, setOkeyMode] = useState<OkeyMode>('classic');
 
   return (
     <main className="home">
@@ -55,7 +59,7 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla }: Props) 
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? setSetup(true) : g.id === 'tavla' ? setTavlaSetup(true) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? setSetup(true) : g.id === 'tavla' ? setTavlaSetup(true) : g.id === 'okey' ? setOkeySetup(true) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
@@ -72,6 +76,30 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla }: Props) 
           LGPL-3.0
         </a>
       </footer>
+
+      {okeySetup && (
+        <Modal title={t('home.okeySetup')} onClose={() => setOkeySetup(false)}>
+          <div className="field">
+            <span className="field__label">{t('home.okeyMode')}</span>
+            <div className="seg">
+              {(['classic', 'canak'] as const).map((m) => (
+                <button key={m} className={okeyMode === m ? 'is-on' : ''} onClick={() => setOkeyMode(m)}>
+                  {t(`home.okeyMode_${m}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="field__hint">{okeyMode === 'canak' ? t('home.okeyNoteCanak') : t('home.okeyNote')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setOkeySetup(false)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn" onClick={() => onStartOkey({ ...DEFAULT_OKEY, mode: okeyMode })}>
+              {t('home.start')}
+            </button>
+          </div>
+        </Modal>
+      )}
 
       {tavlaSetup && (
         <Modal title={t('home.tavlaSetup')} onClose={() => setTavlaSetup(false)}>

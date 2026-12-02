@@ -33,7 +33,13 @@
     "tavlaSetup": "Tavla table",
     "matchLength": "Match length",
     "points": "{{n}} points",
-    "tavlaNote": "Your opponent is a computer player labelled \"Bot\". Tavla is easier to play in landscape."
+    "tavlaNote": "Your opponent is a computer player labelled \"Bot\". Tavla is easier to play in landscape.",
+    "okeySetup": "Okey table",
+    "okeyMode": "Game type",
+    "okeyMode_classic": "Classic Okey",
+    "okeyMode_canak": "Çanak Okey (pot)",
+    "okeyNote": "You play with 3 computer players labelled \"Bot\". Everyone starts with 20 points.",
+    "okeyNoteCanak": "Each hand adds chips to the pot. Finishing by discarding the okey or with pairs wins the whole pot. (Practice chips, no real value.)"
   },
   "games": {
     "pisti": {
@@ -131,6 +137,62 @@
       "Bearing off all checkers before the opponent bears off any is a gammon (MARS) worth 2 points.",
       "First to the chosen score (3, 5 or 7) wins the match.",
       "How to move: tap a checker, then tap a glowing target point. Made a mistake? Press \"Undo\"."
+    ]
+  },
+  "okey": {
+    "you": "You",
+    "modeClassic": "Classic Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Hand {{n}}",
+    "chips": "chips",
+    "pointsN": "{{n}} pts",
+    "tilesN": "{{n}} tiles",
+    "pile": "Draw pile",
+    "indicator": "Indicator",
+    "pot": "Pot",
+    "discardHere": "Discard here",
+    "waiting": "{{name}} is playing…",
+    "drawHint": "Draw from the middle or take the tile at bottom left",
+    "discardHint": "Tap the tile to discard or drag it to the bottom right",
+    "discardHint2": "Press \"Discard\" or tap the bottom-right corner",
+    "canFinish": "Your hand is complete! Drag the glowing tile to the middle or select it and press \"Finish\"",
+    "dropToFinish": "Drag a tile here to finish",
+    "notComplete": "Your hand is not complete yet.",
+    "arrangeRuns": "Sort runs",
+    "arrangePairs": "Sort pairs",
+    "show": "Show indicator",
+    "discard": "Discard",
+    "finish": "Finish",
+    "shown": "{{name}} showed the indicator!",
+    "handOver": "Hand {{n}} finished",
+    "gameOver": "Game over",
+    "drawHand": "The pile ran out, the hand is a draw.",
+    "youFinished": "You finished the hand! 🎉",
+    "finishedBy": "{{name}} finished the hand.",
+    "potWon": "{{name}} won the pot: {{n}} chips",
+    "youWonGame": "You won the game! 🏆",
+    "wonGame": "{{name}} won the game.",
+    "kind": {
+      "normal": "Normal finish: others −2",
+      "okey": "Finished by discarding the okey: others −4",
+      "pairs": "Finished with pairs: others −4",
+      "pairsOkey": "Pairs + okey discard: others −8"
+    },
+    "rulesTitle": "How to play Okey",
+    "rulesTitleCanak": "How to play Çanak Okey",
+    "rules": [
+      "There are 106 tiles: 4 colours (red, black, blue, yellow) numbered 1–13, two of each, plus 2 false jokers. Each colour also has its own small shape for colour-blind players.",
+      "The tile one above the indicator (same colour, number+1) is the OKEY (joker) and can stand for any tile. The false joker (clover tile) stands for the okey tile itself.",
+      "The starting player gets 15 tiles, the others 14. On your turn draw from the middle or take the last tile discarded by the player on your left, then discard one.",
+      "Arrange your 14 tiles into sets: runs (same colour, at least 3 in a row; 12-13-1 is allowed) or groups (same number, different colours, 3 or 4 tiles). You can also finish with 7 pairs.",
+      "When your hand is complete, discard your last tile to the middle to finish. Finishing by discarding the okey or with pairs scores extra.",
+      "If you hold a copy of the indicator tile, press \"Show indicator\" on your first turn for a bonus.",
+      "Everyone starts with 20 points; when someone finishes, the others lose points. When anyone reaches 0 the game ends and the highest score wins.",
+      "Rack: drag tiles anywhere you like. \"Sort runs\" and \"Sort pairs\" arrange them automatically."
+    ],
+    "rulesCanak": [
+      "In Çanak Okey everyone adds chips to the pot at the start of each hand, and the pot grows over the hands.",
+      "Finishing by discarding the okey or with pairs wins the whole pot. Showing the indicator wins half of it. After a normal finish the pot carries over."
     ]
   }
 }

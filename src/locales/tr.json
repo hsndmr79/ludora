@@ -33,7 +33,13 @@
     "tavlaSetup": "Tavla masası",
     "matchLength": "Maç uzunluğu",
     "points": "{{n}} sayı",
-    "tavlaNote": "Rakibin \"Bot\" etiketli bilgisayar oyuncusu. Tavla yatay ekranda daha rahat oynanır."
+    "tavlaNote": "Rakibin \"Bot\" etiketli bilgisayar oyuncusu. Tavla yatay ekranda daha rahat oynanır.",
+    "okeySetup": "Okey masası",
+    "okeyMode": "Oyun türü",
+    "okeyMode_classic": "Klasik Okey",
+    "okeyMode_canak": "Çanak Okey",
+    "okeyNote": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Herkes 20 puanla başlar.",
+    "okeyNoteCanak": "Her elde çanağa çip eklenir. Okey atarak ya da çifte giderek biten çanağın tamamını alır. (Pratik çipleri, gerçek değeri yok.)"
   },
   "games": {
     "pisti": {
@@ -131,6 +137,62 @@
       "Rakip hiç pul toplamadan bütün pullarını toplarsan MARS olur ve 2 sayı kazanırsın.",
       "Seçilen sayıya (3, 5 veya 7) ilk ulaşan maçı kazanır.",
       "Nasıl oynanır: önce oynatmak istediğin pula, sonra parlayan hedef haneye dokun. Yanlış oynadıysan \"Geri al\"a bas."
+    ]
+  },
+  "okey": {
+    "you": "Sen",
+    "modeClassic": "Klasik Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "{{n}}. el",
+    "chips": "çip",
+    "pointsN": "{{n}} puan",
+    "tilesN": "{{n}} taş",
+    "pile": "Orta deste",
+    "indicator": "Gösterge",
+    "pot": "Çanak",
+    "discardHere": "Buraya at",
+    "waiting": "{{name}} oynuyor…",
+    "drawHint": "Ortadan ya da sol alttaki taşı çek",
+    "discardHint": "Atacağın taşa dokun ya da sağ alta sürükle",
+    "discardHint2": "\"At\"a bas ya da sağ alt köşeye dokun",
+    "canFinish": "Elin bitti! Parlayan taşı ortaya sürükle ya da seçip \"Bitir\"e bas",
+    "dropToFinish": "Bitirmek için taşı buraya sürükle",
+    "notComplete": "Elin henüz bitmedi.",
+    "arrangeRuns": "Seriye diz",
+    "arrangePairs": "Çifte diz",
+    "show": "Göstergeyi göster",
+    "discard": "At",
+    "finish": "Bitir",
+    "shown": "{{name}} göstergeyi gösterdi!",
+    "handOver": "{{n}}. el bitti",
+    "gameOver": "Oyun bitti",
+    "drawHand": "Deste bitti, el berabere.",
+    "youFinished": "Eli sen bitirdin! 🎉",
+    "finishedBy": "Eli {{name}} bitirdi.",
+    "potWon": "{{name}} çanağı aldı: {{n}} çip",
+    "youWonGame": "Oyunu kazandın! 🏆",
+    "wonGame": "Oyunu {{name}} kazandı.",
+    "kind": {
+      "normal": "Normal bitiş: diğerleri −2",
+      "okey": "Okey atarak bitiş: diğerleri −4",
+      "pairs": "Çifte bitiş: diğerleri −4",
+      "pairsOkey": "Çifte + okey atarak bitiş: diğerleri −8"
+    },
+    "rulesTitle": "Okey nasıl oynanır?",
+    "rulesTitleCanak": "Çanak Okey nasıl oynanır?",
+    "rules": [
+      "106 taş vardır: 4 renk (kırmızı, siyah, mavi, sarı) ve 1'den 13'e kadar sayılar, her taştan iki tane, bir de 2 sahte okey. Renkleri ayırt etmek için her rengin altında farklı bir şekil vardır.",
+      "Ortadaki gösterge taşının bir üstü (aynı renk, sayı+1) OKEY'dir ve istediğin taşın yerine geçer. Sahte okey (yonca simgeli taş) okey taşının yerini tutar.",
+      "Başlayan oyuncu 15, diğerleri 14 taş alır. Sıran gelince ortadan ya da solundaki oyuncunun attığı son taşı çekersin, sonra bir taş atarsın.",
+      "Amaç 14 taşını perlere dizmek: seri (aynı renk, ardışık en az 3 taş; 12-13-1 olur) veya grup (aynı sayı, farklı renk, 3 ya da 4 taş). 7 çift ile de bitebilirsin (çifte gitmek).",
+      "Elin bitince son taşını ortaya atarak bitirirsin. Okey atarak bitirmek ve çifte giderek bitirmek ekstra puanlıdır.",
+      "Elinde gösterge taşının aynısı varsa ilk turunda \"Göstergeyi göster\"e basarak bonus alırsın.",
+      "Herkes 20 puanla başlar; biri bitirince diğerlerinden puan düşer. Puanı 0'a inen olunca oyun biter, en yüksek puanlı kazanır.",
+      "Istaka: taşları sürükleyerek istediğin yere koyabilirsin. \"Seriye diz\" ve \"Çifte diz\" taşları otomatik dizer."
+    ],
+    "rulesCanak": [
+      "Çanak Okey'de her elin başında herkes çanağa çip koyar ve çanak eller boyunca birikir.",
+      "Okey atarak ya da çifte giderek biten oyuncu çanağın tamamını alır. Göstergeyi gösteren çanağın yarısını alır. Normal bitişte çanak bir sonraki ele kalır."
     ]
   }
 }

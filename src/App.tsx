@@ -5,13 +5,15 @@ import { Home } from './screens/Home';
 import { CardSheet } from './screens/CardSheet';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
+import type { OkeyConfig } from './games/okey/engine';
 import { DeckContext, loadDeck, saveDeck, type DeckStyle } from './ui/cards/deck';
 
 // Her oyun ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
 const TavlaGame = lazy(() => import('./games/tavla/TavlaGame'));
+const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
 
-type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig };
+type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig };
 
 export default function App() {
   const [deck, setDeck] = useState<DeckStyle>(loadDeck);
@@ -46,7 +48,12 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   return (
     <>
       {screen.name === 'splash' && <Splash />}
-      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} />}
+      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} onStartOkey={(config) => setScreen({ name: 'okey', config })} />}
+      {screen.name === 'okey' && (
+        <Suspense fallback={<Splash />}>
+          <OkeyGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />
+        </Suspense>
+      )}
       {screen.name === 'tavla' && (
         <Suspense fallback={<Splash />}>
           <TavlaGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />
