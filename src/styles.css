@@ -379,3 +379,17 @@ body {
   background: var(--cream);
   color: #0d3b34;
 }
+
+/* ---------- Kart onizleme (#kartlar) ---------- */
+.cardsheet {
+  min-height: 100%;
+  padding: 16px;
+  background: radial-gradient(100% 80% at 50% 30%, #1f6b56, #0e3f33);
+}
+.cardsheet__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+}

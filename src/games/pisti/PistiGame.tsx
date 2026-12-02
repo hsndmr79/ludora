@@ -160,6 +160,7 @@ export default function PistiGame({ config, onExit }: Props) {
 
         <div className="ptable">
           <div className="ptable__felt">
+            <div className="felt-emblem" aria-hidden="true" />
             <div className="deck" aria-label={t('pisti.deck')}>
               {state.deck.length > 0 && (
                 <>
@@ -196,6 +197,7 @@ export default function PistiGame({ config, onExit }: Props) {
 
             {banner && (
               <div key={banner.key} className={`banner ${banner.points === 20 ? 'banner--gold' : ''}`}>
+                <i className="banner__rays" aria-hidden="true" />
                 <strong>{t('pisti.pisti')}</strong>
                 <span>+{banner.points}</span>
               </div>
@@ -207,13 +209,21 @@ export default function PistiGame({ config, onExit }: Props) {
       {/* Benim alanim */}
       <section className={`me ${myTurn ? 'me--turn' : ''}`}>
         <div className="me__info">
-          <span className={`avatar ${myTurn ? 'avatar--turn' : ''}`}>{names[MY_SEAT].slice(0, 1)}</span>
-          <span className="me__name">{names[MY_SEAT]}</span>
-          <span className="me__stat">
-            {t('pisti.taken')}: {state.captured[MY_SEAT].length}
-            {state.pistiPoints[MY_SEAT] > 0 && ` · ${t('pisti.pisti')} ${state.pistiPoints[MY_SEAT]}`}
+          <div className={`plate ${myTurn ? 'plate--active' : ''}`}>
+            <span className={`avatar ${myTurn ? 'avatar--turn' : ''}`}>{names[MY_SEAT].slice(0, 1)}</span>
+            <span className="plate__meta">
+              <span className="plate__name">{names[MY_SEAT]}</span>
+              {state.pistiPoints[MY_SEAT] > 0 && (
+                <span className="plate__stat">
+                  {t('pisti.pisti')} +{state.pistiPoints[MY_SEAT]}
+                </span>
+              )}
+            </span>
+          </div>
+          <Won count={state.captured[MY_SEAT].length} label={t('pisti.taken')} />
+          <span className={`me__hint ${myTurn ? 'me__hint--on' : ''}`}>
+            {myTurn ? (selected ? t('pisti.tapAgain') : t('pisti.yourTurn')) : state.phase === 'playing' ? t('pisti.waiting', { name: names[state.turn] }) : ''}
           </span>
-          <span className="me__hint">{myTurn ? (selected ? t('pisti.tapAgain') : t('pisti.yourTurn')) : state.phase === 'playing' ? t('pisti.waiting', { name: names[state.turn] }) : ''}</span>
         </div>
         <div className="hand" style={{ ['--n' as string]: myHand.length }}>
           {myHand.map((c, i) => {
@@ -350,24 +360,43 @@ interface SeatProps {
 function Seat({ pos, name, bot, active, cards, captured, pisti, team, t }: SeatProps) {
   return (
     <div className={`seat seat--${pos} ${active ? 'seat--active' : ''}`}>
-      <div className="seat__who">
-        <span className={`avatar ${active ? 'avatar--turn' : ''} ${team ? `avatar--${team}` : ''}`}>{name.slice(0, 1)}</span>
-        <div className="seat__meta">
-          <span className="seat__name">
+      <div className={`plate ${active ? 'plate--active' : ''} ${team ? `plate--${team}` : ''}`}>
+        <span className={`avatar ${active ? 'avatar--turn' : ''}`}>{name.slice(0, 1)}</span>
+        <span className="plate__meta">
+          <span className="plate__name">
             {name}
             {bot && <em className="botbadge">{t('common.bot')}</em>}
           </span>
-          <span className="seat__stat">
-            {t('pisti.taken')}: {captured}
-            {pisti > 0 && ` · P ${pisti}`}
-          </span>
+          {pisti > 0 && (
+            <span className="plate__stat">
+              {t('pisti.pisti')} +{pisti}
+            </span>
+          )}
+        </span>
+      </div>
+      <div className="seat__row">
+        <div className="seat__hand">
+          {Array.from({ length: cards }, (_, i) => (
+            <PlayingCard key={i} faceDown className="seat__card" />
+          ))}
         </div>
+        <Won count={captured} label={t('pisti.taken')} />
       </div>
-      <div className="seat__hand">
-        {Array.from({ length: cards }, (_, i) => (
-          <PlayingCard key={i} faceDown className="seat__card" />
-        ))}
-      </div>
+    </div>
+  );
+}
+
+/** Oyuncunun aldigi kartlar: kucuk kapali deste + sayi. */
+function Won({ count, label }: { count: number; label: string }) {
+  return (
+    <div className={`won ${count === 0 ? 'won--empty' : ''}`} title={label} aria-label={`${label}: ${count}`}>
+      {count > 0 && (
+        <>
+          <PlayingCard faceDown className="won__card won__card--b" />
+          <PlayingCard faceDown className="won__card" />
+        </>
+      )}
+      <span className="won__count">{count}</span>
     </div>
   );
 }

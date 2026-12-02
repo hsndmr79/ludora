@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
+import { CardSheet } from './screens/CardSheet';
 import type { PistiConfig } from './games/pisti/engine';
 
 // Her oyun ayri yuklenir (ilk acilis hizli olsun).
@@ -10,6 +11,18 @@ const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
 type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig };
 
 export default function App() {
+  if (location.hash === '#kartlar') {
+    return (
+      <>
+        <CardDefs />
+        <CardSheet />
+      </>
+    );
+  }
+  return <MainApp />;
+}
+
+function MainApp() {
   const [screen, setScreen] = useState<Screen>({ name: 'splash' });
 
   useEffect(() => {
