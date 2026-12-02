@@ -633,3 +633,238 @@ body {
   background: rgba(16, 12, 9, 0.95);
   border: 1px solid #e0574a;
 }
+
+/* ---------- Profil / cuzdan ---------- */
+.chipicon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fff6e0 0 28%, #d9533a 30% 60%, #fff6e0 62% 70%, #d9533a 72%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  vertical-align: -2px;
+}
+.mepill {
+  position: relative;
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 3px;
+  border: 1px solid rgba(217, 174, 79, 0.45);
+  border-radius: 99px;
+  background: rgba(10, 40, 35, 0.7);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mepill + .langsel {
+  margin-inline-start: 0;
+}
+.mepill__chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.mepill__dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 2px solid var(--night);
+  animation: ok-blink 1.2s ease-in-out infinite;
+}
+.avatarsvg {
+  display: block;
+  border-radius: 50%;
+  flex: none;
+}
+.pcardx {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(31, 122, 100, 0.55), rgba(10, 40, 35, 0.7));
+  border: 1px solid rgba(217, 174, 79, 0.3);
+}
+.pcardx .avatarsvg {
+  box-shadow: 0 0 0 3px #d9ae4f, 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+.pcardx__meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pcardx__name {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pcardx__lvl {
+  font-size: 13px;
+  color: #f3dfb4;
+  font-weight: 700;
+}
+.vipbadge {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffe39a, #d9ae4f);
+  color: #3a2706;
+}
+.lvlbar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.lvlbar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d9533a, #ff9673);
+}
+.wallet {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 12px;
+}
+.wallet__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(4, 16, 14, 0.45);
+  border: 1px solid rgba(246, 235, 217, 0.12);
+}
+.wallet__item strong {
+  font-size: 18px;
+}
+.wallet__item > span:last-child {
+  font-size: 11px;
+  color: var(--cream-dim);
+}
+.wallet__daily {
+  flex: 1.2;
+  min-height: 0;
+  font-size: 14px;
+  padding: 0 10px;
+}
+.nickrow {
+  display: flex;
+  gap: 8px;
+}
+.nickrow .btn {
+  flex: none;
+}
+.okmsg {
+  color: #8fe0b8;
+  font-weight: 700;
+}
+.avatargrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.avatarpick {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: rgba(4, 16, 14, 0.35);
+  cursor: pointer;
+}
+.avatarpick.is-on {
+  border-color: var(--coral);
+  background: rgba(242, 121, 91, 0.15);
+}
+
+/* ---------- Aylik odul takvimi ---------- */
+.dailygrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 10px 0;
+}
+.dailycell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 2px;
+  border-radius: 9px;
+  background: rgba(4, 16, 14, 0.45);
+  border: 1px solid rgba(246, 235, 217, 0.1);
+  min-height: 54px;
+}
+.dailycell__day {
+  font-size: 10px;
+  color: var(--cream-dim);
+}
+.dailycell__val {
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.15;
+}
+.dailycell__chest {
+  font-size: 14px;
+  line-height: 1;
+}
+.dailycell.is-special {
+  border-color: rgba(217, 174, 79, 0.6);
+  background: linear-gradient(180deg, rgba(217, 174, 79, 0.18), rgba(4, 16, 14, 0.45));
+}
+.dailycell.is-done {
+  opacity: 0.5;
+}
+.dailycell__check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #8fe0b8;
+  font-weight: 900;
+}
+.dailycell.is-today {
+  opacity: 1;
+  border-color: var(--coral);
+  box-shadow: 0 0 12px rgba(242, 121, 91, 0.6);
+  animation: ok-blink 1.2s ease-in-out infinite;
+}
+.dailygot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 227, 154, 0.25), rgba(217, 174, 79, 0.1));
+  border: 1px solid rgba(217, 174, 79, 0.6);
+  animation: rise 300ms ease;
+}
+.dailygot strong {
+  font-size: 20px;
+  color: #ffe39a;
+}
+@keyframes ok-blink {
+  50% { box-shadow: 0 0 4px rgba(255, 210, 122, 0.2); }
+}

@@ -287,5 +287,40 @@
     "moveFailed": "Hamle gönderilemedi, masa yenilendi.",
     "nextHandSoon": "Sonraki el birazdan başlıyor… {{n}}",
     "sec": "sn"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Misafir hesap (Pi ile giriş yakında)",
+    "level": "Seviye {{n}}",
+    "chips": "çip",
+    "gems": "elmas",
+    "claimDaily": "Günlük ödülü al",
+    "calendar": "Ödül takvimi",
+    "chipsNote": "Çip sadece oyun içi eğlence parasıdır: satın alınamaz, paraya ya da Pi'ye çevrilemez, başkasına gönderilemez.",
+    "nickname": "Takma ad",
+    "nickPh": "Masada görünecek adın",
+    "save": "Kaydet",
+    "saved": "Kaydedildi ✓",
+    "nickRules": "3–20 karakter; harf, rakam, boşluk ve _ . - kullanılabilir.",
+    "avatar": "Avatar",
+    "male": "Erkek",
+    "female": "Kadın",
+    "err": {
+      "taken": "Bu takma ad başkası tarafından kullanılıyor.",
+      "profanity": "Bu takma ad uygun değil.",
+      "chars": "Sadece harf, rakam, boşluk ve _ . - kullanılabilir.",
+      "length": "Takma ad 3–20 karakter olmalı.",
+      "failed": "Kaydedilemedi, tekrar dene."
+    }
+  },
+  "daily": {
+    "title": "Aylık giriş ödülü",
+    "subtitle": "Her gün oyuna girdiğinde ödülünü al. Gün kaçırırsan ilerlemen sıfırlanmaz; 🎁 günlerinde sandık var!",
+    "claim": "{{day}}. gün ödülünü al",
+    "got": "+{{n}} çip!",
+    "welcomeBack": "Tekrar hoş geldin bonusu: +{{n}}",
+    "chest": "Sandık açıldı!",
+    "great": "Harika!",
+    "comeBack": "Yarın tekrar gel"
   }
 }

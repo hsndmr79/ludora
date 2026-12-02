@@ -8,6 +8,7 @@ import { okey101Adapter } from './okey101Adapter';
 export { GameRuleError } from './adapter';
 export type { GameAdapter, GameId } from './adapter';
 export { cryptoRng } from '../games/cards';
+export { START_CHIPS, checkDaily, claimDaily, emptyDaily, clampTz, localDate, welcomeBack, validateNickname, isAvatar, levelOf, hasProfanity } from './economy';
 
 export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
   pisti: pistiAdapter,

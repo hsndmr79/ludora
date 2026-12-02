@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { callGame, ensureSession, onlineAvailable, saveName, savedName } from '../net/supabase';
 import { useRoom, useRoomList, type RoomWithSeats } from '../net/rooms';
+import { useProfile } from '../net/profile';
 
 const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
 const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
@@ -32,7 +33,8 @@ function describe(t: any, game: GameId, config: any): string {
 
 export function OnlineLobby({ game, onExit }: Props) {
   const { t } = useTranslation();
-  const [name, setName] = useState(savedName());
+  const prof = useProfile();
+  const [name, setName] = useState(prof?.profile?.nickname ?? savedName());
   const [nameDraft, setNameDraft] = useState(savedName());
   const [roomId, setRoomId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

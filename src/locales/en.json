@@ -287,5 +287,40 @@
     "moveFailed": "Move could not be sent; the table was refreshed.",
     "nextHandSoon": "Next hand starts shortly… {{n}}",
     "sec": "s"
+  },
+  "profile": {
+    "title": "Profile",
+    "guest": "Guest account (Pi sign-in coming soon)",
+    "level": "Level {{n}}",
+    "chips": "chips",
+    "gems": "gems",
+    "claimDaily": "Claim daily reward",
+    "calendar": "Reward calendar",
+    "chipsNote": "Chips are for in-game fun only: they cannot be bought, converted to money or Pi, or sent to others.",
+    "nickname": "Nickname",
+    "nickPh": "Your name at the table",
+    "save": "Save",
+    "saved": "Saved ✓",
+    "nickRules": "3–20 characters; letters, numbers, spaces and _ . - allowed.",
+    "avatar": "Avatar",
+    "male": "Male",
+    "female": "Female",
+    "err": {
+      "taken": "This nickname is already taken.",
+      "profanity": "This nickname is not allowed.",
+      "chars": "Only letters, numbers, spaces and _ . - are allowed.",
+      "length": "Nickname must be 3–20 characters.",
+      "failed": "Could not save, please try again."
+    }
+  },
+  "daily": {
+    "title": "Monthly login reward",
+    "subtitle": "Claim your reward each day you play. Missing a day does not reset your progress; 🎁 days have chests!",
+    "claim": "Claim day {{day}} reward",
+    "got": "+{{n}} chips!",
+    "welcomeBack": "Welcome back bonus: +{{n}}",
+    "chest": "Chest opened!",
+    "great": "Great!",
+    "comeBack": "Come back tomorrow"
   }
 }

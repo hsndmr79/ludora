@@ -3,7 +3,25 @@
 // Islemler: create, join, leave, act, tick
 // @ts-nocheck  (Deno ortami; tarayici TypeScript ayarlari burada gecerli degil)
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { ADAPTERS, BETWEEN_HANDS_SECONDS, BOT_DELAY_MS, cleanName, cryptoRng, GameRuleError, TURN_SECONDS } from '../_shared/games.js';
+import {
+  ADAPTERS,
+  BETWEEN_HANDS_SECONDS,
+  BOT_DELAY_MS,
+  checkDaily,
+  claimDaily,
+  clampTz,
+  cleanName,
+  cryptoRng,
+  emptyDaily,
+  GameRuleError,
+  isAvatar,
+  levelOf,
+  localDate,
+  START_CHIPS,
+  TURN_SECONDS,
+  validateNickname,
+  welcomeBack,
+} from '../_shared/games.js';
 
 const URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -114,6 +132,41 @@ async function runBots(roomId: string, maxMoves = 12) {
   }
 }
 
+// ---------------- Profil ve cuzdan ----------------
+
+async function getOrCreateProfile(user: any) {
+  const { data: p } = await admin.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  if (p) return p;
+  await admin.from('profiles').insert({ id: user.id, name: 'Oyuncu', chips: 0 });
+  await admin.rpc('wallet_apply', { p_user: user.id, p_chips: START_CHIPS, p_gems: 0, p_reason: 'welcome' });
+  const { data: created } = await admin.from('profiles').select('*').eq('id', user.id).single();
+  return created;
+}
+
+const isVip = (p: any) => !!p.vip_until && new Date(p.vip_until).getTime() > Date.now();
+
+function profileOut(p: any) {
+  return {
+    id: p.id,
+    nickname: p.nickname,
+    name: p.nickname ?? p.name,
+    avatar: p.avatar,
+    country: p.country,
+    showFlag: p.show_flag,
+    chips: Number(p.chips),
+    gems: p.gems,
+    xp: p.xp,
+    level: levelOf(p.xp),
+    vip: isVip(p),
+    vipUntil: p.vip_until,
+    inventory: p.inventory,
+    badges: p.badges,
+    stats: p.stats,
+  };
+}
+
+const dailyOf = (p: any) => (p.daily && typeof p.daily.month === 'string' ? p.daily : emptyDaily());
+
 async function requireUser(req: Request) {
   const token = (req.headers.get('Authorization') ?? '').replace('Bearer ', '');
   const { data, error } = await admin.auth.getUser(token);
@@ -128,13 +181,78 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const op = body?.op;
 
+    if (op === 'me') {
+      const p = await getOrCreateProfile(user);
+      const tz = clampTz(body.tz);
+      const check = checkDaily(dailyOf(p), Date.now(), tz);
+      await admin.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', user.id);
+      return json(req, { profile: profileOut(p), daily: { canClaim: check.canClaim, day: check.day, progress: check.daily.progress, month: check.daily.month } });
+    }
+
+    if (op === 'claimDaily') {
+      const p = await getOrCreateProfile(user);
+      const tz = clampTz(body.tz);
+      const now = Date.now();
+      const before = dailyOf(p);
+      const res = claimDaily(before, now, tz, isVip(p));
+      if (!res) throw new HttpError(409, 'already claimed');
+      const today = localDate(now, tz);
+      // Ayni anda iki istek gelirse sadece biri gecer
+      const { data: claimed } = await admin
+        .from('profiles')
+        .update({ daily: res.daily, last_seen: new Date().toISOString() })
+        .eq('id', user.id)
+        .or(`daily->>lastDate.is.null,daily->>lastDate.neq.${today}`)
+        .select('id');
+      if (!claimed || claimed.length === 0) throw new HttpError(409, 'already claimed');
+      const bonus = welcomeBack(before.lastAt, now, isVip(p));
+      await admin.rpc('wallet_apply', { p_user: user.id, p_chips: res.reward.chips + bonus, p_gems: res.reward.gems ?? 0, p_reason: 'daily', p_ref: `${res.daily.month}:${res.day}` });
+      if (res.reward.items?.length || res.reward.badge) {
+        const inventory = [...(p.inventory ?? []), ...(res.reward.items ?? []).map((id: string) => ({ id, at: now }))];
+        const badges = res.reward.badge ? [...(p.badges ?? []), { id: res.reward.badge, at: now }] : p.badges;
+        await admin.from('profiles').update({ inventory, badges }).eq('id', user.id);
+      }
+      const { data: fresh } = await admin.from('profiles').select('*').eq('id', user.id).single();
+      return json(req, { reward: res.reward, bonus, day: res.day, profile: profileOut(fresh) });
+    }
+
+    if (op === 'setProfile') {
+      const p = await getOrCreateProfile(user);
+      const upd: Record<string, unknown> = {};
+      if (body.nickname !== undefined) {
+        const v = validateNickname(body.nickname);
+        if (!v.ok) throw new HttpError(422, `nickname:${v.error}`);
+        const { data: taken } = await admin.from('profiles').select('id').ilike('nickname', v.value).neq('id', user.id).limit(1);
+        if (taken && taken.length) throw new HttpError(409, 'nickname:taken');
+        upd.nickname = v.value;
+        upd.name = v.value;
+      }
+      if (body.avatar !== undefined) {
+        if (!isAvatar(body.avatar)) throw new HttpError(422, 'avatar');
+        upd.avatar = body.avatar;
+      }
+      if (body.showFlag !== undefined) upd.show_flag = !!body.showFlag;
+      if (body.country !== undefined) {
+        const c = String(body.country ?? '').toUpperCase();
+        if (c && !/^[A-Z]{2}$/.test(c)) throw new HttpError(422, 'country');
+        upd.country = c || null;
+      }
+      if (Object.keys(upd).length) {
+        const { error } = await admin.from('profiles').update(upd).eq('id', user.id);
+        if (error) throw new HttpError(error.code === '23505' ? 409 : 500, error.code === '23505' ? 'nickname:taken' : error.message);
+      }
+      const { data: fresh } = await admin.from('profiles').select('*').eq('id', user.id).single();
+      return json(req, { profile: profileOut(fresh ?? p) });
+    }
+
     if (op === 'create') {
       const adapter = ADAPTERS[body.game];
       if (!adapter) throw new HttpError(400, 'unknown game');
       const config = adapter.normalizeConfig(body.config);
       const seatsN = adapter.seatsFor(config);
-      const name = cleanName(body.name);
-      await admin.from('profiles').upsert({ id: user.id, name });
+      const prof = await getOrCreateProfile(user);
+      const name = prof.nickname ?? cleanName(body.name);
+      if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: room, error } = await admin
         .from('rooms')
         .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate })
@@ -154,8 +272,9 @@ Deno.serve(async (req) => {
       if (room.status !== 'waiting') throw new HttpError(409, 'room not open');
       const free = seats.find((s) => !s.user_id && !s.is_bot);
       if (!free) throw new HttpError(409, 'room full');
-      const name = cleanName(body.name);
-      await admin.from('profiles').upsert({ id: user.id, name });
+      const prof = await getOrCreateProfile(user);
+      const name = prof.nickname ?? cleanName(body.name);
+      if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: taken } = await admin
         .from('room_seats')
         .update({ user_id: user.id, name, last_seen: new Date().toISOString() })

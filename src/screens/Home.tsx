@@ -1,9 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { resources, type LangCode } from '../i18n';
 import { Modal } from '../ui/Modal';
 import { onlineAvailable } from '../net/supabase';
 import type { OnlineGameId } from './OnlineLobby';
+import { useProfile } from '../net/profile';
+import { Avatar } from '../ui/Avatar';
+import { formatNumber } from '../ui/format';
+import { DailyModal } from './DailyModal';
+
+let dailyShownThisSession = false;
 import type { PistiConfig } from '../games/pisti/engine';
 import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
@@ -29,9 +35,10 @@ interface Props {
   onStartOkey: (config: OkeyConfig) => void;
   onStart101: (config: Okey101Config) => void;
   onOnline: (game: OnlineGameId) => void;
+  onProfile: () => void;
 }
 
-export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey, onStart101, onOnline }: Props) {
+export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey, onStart101, onOnline, onProfile }: Props) {
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
@@ -43,6 +50,14 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
   const [okeyMode, setOkeyMode] = useState<OkeyMode>('classic');
   const [setup101, setSetup101] = useState(false);
   const [chooser, setChooser] = useState<GameId | null>(null);
+  const prof = useProfile();
+  const [showDaily, setShowDaily] = useState(false);
+  useEffect(() => {
+    if (prof?.daily?.canClaim && !dailyShownThisSession) {
+      dailyShownThisSession = true;
+      setShowDaily(true);
+    }
+  }, [prof?.daily?.canClaim]);
   const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
 
@@ -54,6 +69,16 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
           <strong>Ludora</strong>
           <span>{t('app.tagline')}</span>
         </div>
+        {prof?.profile && (
+          <button className="mepill" onClick={onProfile} aria-label={t('profile.title')}>
+            <Avatar id={prof.profile.avatar} size={30} />
+            <span className="mepill__chips">
+              <span className="chipicon" aria-hidden="true" />
+              {formatNumber(prof.profile.chips, i18n.language)}
+            </span>
+            {prof.daily?.canClaim && <i className="mepill__dot" aria-label={t('profile.claimDaily')} />}
+          </button>
+        )}
         <select className="langsel" value={i18n.language} onChange={(e) => i18n.changeLanguage(e.target.value)} aria-label={t('app.language')}>
           {(Object.keys(resources) as LangCode[]).map((code) => (
             <option key={code} value={code}>
@@ -85,6 +110,8 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
           LGPL-3.0
         </a>
       </footer>
+
+      {showDaily && <DailyModal onClose={() => setShowDaily(false)} />}
 
       {chooser && (
         <Modal title={t(`games.${chooser}.name`)} onClose={() => setChooser(null)}>

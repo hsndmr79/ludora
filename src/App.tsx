@@ -4,6 +4,8 @@ import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
 import { CardSheet } from './screens/CardSheet';
 import { OnlineLobby, type OnlineGameId } from './screens/OnlineLobby';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { ProfileProvider } from './net/profile';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
 import type { OkeyConfig } from './games/okey/engine';
@@ -16,7 +18,7 @@ const TavlaGame = lazy(() => import('./games/tavla/TavlaGame'));
 const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
 const Okey101Game = lazy(() => import('./games/okey101/Okey101Game'));
 
-type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig } | { name: 'okey101'; config: Okey101Config } | { name: 'online'; game: OnlineGameId };
+type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig } | { name: 'okey101'; config: Okey101Config } | { name: 'online'; game: OnlineGameId } | { name: 'profile' };
 
 export default function App() {
   const [deck, setDeck] = useState<DeckStyle>(loadDeck);
@@ -33,7 +35,9 @@ export default function App() {
           <CardSheet />
         </DeckContext.Provider>
       ) : (
-        <MainApp deck={deck} onDeckChange={changeDeck} />
+        <ProfileProvider>
+          <MainApp deck={deck} onDeckChange={changeDeck} />
+        </ProfileProvider>
       )}
     </DeckContext.Provider>
   );
@@ -51,7 +55,8 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   return (
     <>
       {screen.name === 'splash' && <Splash />}
-      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} onStartOkey={(config) => setScreen({ name: 'okey', config })} onStart101={(config) => setScreen({ name: 'okey101', config })} onOnline={(game) => setScreen({ name: 'online', game })} />}
+      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} onStartOkey={(config) => setScreen({ name: 'okey', config })} onStart101={(config) => setScreen({ name: 'okey101', config })} onOnline={(game) => setScreen({ name: 'online', game })} onProfile={() => setScreen({ name: 'profile' })} />}
+      {screen.name === 'profile' && <ProfileScreen onExit={() => setScreen({ name: 'home' })} />}
       {screen.name === 'online' && <OnlineLobby game={screen.game} onExit={() => setScreen({ name: 'home' })} />}
       {screen.name === 'okey101' && (
         <Suspense fallback={<Splash />}>
