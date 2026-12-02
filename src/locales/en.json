@@ -39,7 +39,11 @@
     "okeyMode_classic": "Classic Okey",
     "okeyMode_canak": "Çanak Okey (pot)",
     "okeyNote": "You play with 3 computer players labelled \"Bot\". Everyone starts with 20 points.",
-    "okeyNoteCanak": "Each hand adds chips to the pot. Finishing by discarding the okey or with pairs wins the whole pot. (Practice chips, no real value.)"
+    "okeyNoteCanak": "Each hand adds chips to the pot. Finishing by discarding the okey or with pairs wins the whole pot. (Practice chips, no real value.)",
+    "setup101": "101 Okey table",
+    "handsCount": "How many hands?",
+    "handsN": "{{n}} hands",
+    "note101": "You play with 3 computer players labelled \"Bot\". In partners mode the player opposite you is your teammate. Lowest total score wins."
   },
   "games": {
     "pisti": {
@@ -193,6 +197,54 @@
     "rulesCanak": [
       "In Çanak Okey everyone adds chips to the pot at the start of each hand, and the pot grows over the hands.",
       "Finishing by discarding the okey or with pairs wins the whole pot. Showing the indicator wins half of it. After a normal finish the pot carries over."
+    ]
+  },
+  "o101": {
+    "handOf": "Hand {{n}} / {{total}}",
+    "score": "{{n}} pts",
+    "noMelds": "Nobody has opened yet. Opened melds appear here.",
+    "drawHint": "Draw from the middle or take the bottom-left tile (only if you use it now)",
+    "mustUseHint": "You must use the taken tile (blue) in a meld this turn or put it back",
+    "openHint": "Melds on your rack: {{n}} points. You need 101 to open.",
+    "playHint": "Lay melds, add to melds on the table, then discard",
+    "open": "Open ({{n}})",
+    "openPairs": "Open pairs ({{n}})",
+    "lay": "Lay meld",
+    "return": "Put back",
+    "discardPenalty": "Discard (+101 penalty!)",
+    "opened": "{{name}} opened: {{n}} points",
+    "openedPairs": "{{name}} opened with pairs",
+    "penaltyMsg": "{{name}} discarded a playable tile or the okey: +101 penalty",
+    "swapPenalty": "{{name}} took the okey from the table! +101 to the player who laid it",
+    "pileOut": "The pile ran out; nobody finished.",
+    "normalFinish": "Normal finish",
+    "okeyFinish": "Finished by discarding the okey (×2)",
+    "pairsFinish": "Finished with pairs (×2)",
+    "elden": "Finished in one go (×2)",
+    "thisHand": "This hand",
+    "penalty": "Penalty",
+    "total": "Total",
+    "teamWon": "Your team won! 🏆",
+    "teamLost": "The other team won.",
+    "err": {
+      "invalidMeld": "One of the melds on your rack is invalid. Leave a gap between melds.",
+      "notEnough": "You need at least 101 points to open.",
+      "invalidPair": "One of the pairs is invalid.",
+      "notEnoughPairs": "You need at least 5 pairs to open with pairs.",
+      "mustUse": "Use the taken tile first or put it back.",
+      "cannotAttach": "This tile cannot be added to that meld."
+    },
+    "rulesTitle": "How to play 101 Okey",
+    "rules": [
+      "Each player gets 21 tiles, the starter 22. Indicator, okey and false joker work as in Okey.",
+      "On your turn draw from the middle. You may take the tile discarded by the player on your left only if you use it in a meld this turn (otherwise \"Put back\").",
+      "To open, arrange your melds on the rack with gaps between them and press \"Open\". The melds must total at least 101 (the okey counts as the tile it replaces). Or open with at least 5 pairs.",
+      "Run: same colour, at least 3 in a row (12-13-1 is not allowed in 101). Group: same number, different colours, 3 or 4 tiles.",
+      "After opening, select tiles and press \"Lay meld\", or select one tile and tap a meld on the table to add it. Players who opened with pairs may only lay pairs and add tiles.",
+      "You can take the okey from a table meld by replacing it with the real tile; the player who laid the okey gets +101.",
+      "Penalties (+101): discarding a tile that could be added to a table meld, discarding the okey. No penalty for the finishing tile.",
+      "The finisher scores −101. Players who never opened score +202. Players who opened score the tiles left in hand (okey 101, pair-openers ×2). Finishing with the okey, with pairs, or in one go doubles the scores.",
+      "After the chosen number of hands, the LOWEST total wins. In partners mode, the finisher's partner scores 0 that hand."
     ]
   }
 }

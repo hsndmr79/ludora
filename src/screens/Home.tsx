@@ -6,6 +6,7 @@ import type { PistiConfig } from '../games/pisti/engine';
 import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
 import { DEFAULT_OKEY, type OkeyConfig, type OkeyMode } from '../games/okey/engine';
+import type { Okey101Config } from '../games/okey101/engine';
 
 const LANG_NAMES: Record<LangCode, string> = { tr: 'Türkçe', en: 'English' };
 
@@ -15,7 +16,7 @@ const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
   { id: 'tavla', ready: true },
   { id: 'okey', ready: true },
-  { id: 'okey101', ready: false },
+  { id: 'okey101', ready: true },
 ];
 
 interface Props {
@@ -24,9 +25,10 @@ interface Props {
   onStartPisti: (config: PistiConfig) => void;
   onStartTavla: (config: TavlaConfig) => void;
   onStartOkey: (config: OkeyConfig) => void;
+  onStart101: (config: Okey101Config) => void;
 }
 
-export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey }: Props) {
+export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey, onStart101 }: Props) {
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
@@ -36,6 +38,9 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
   const [okeySetup, setOkeySetup] = useState(false);
   const [okeyMode, setOkeyMode] = useState<OkeyMode>('classic');
+  const [setup101, setSetup101] = useState(false);
+  const [hands101, setHands101] = useState(11);
+  const [teams101, setTeams101] = useState(false);
 
   return (
     <main className="home">
@@ -59,7 +64,7 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? setSetup(true) : g.id === 'tavla' ? setTavlaSetup(true) : g.id === 'okey' ? setOkeySetup(true) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? setSetup(true) : g.id === 'tavla' ? setTavlaSetup(true) : g.id === 'okey' ? setOkeySetup(true) : g.id === 'okey101' ? setSetup101(true) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
@@ -76,6 +81,39 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
           LGPL-3.0
         </a>
       </footer>
+
+      {setup101 && (
+        <Modal title={t('home.setup101')} onClose={() => setSetup101(false)}>
+          <div className="field">
+            <span className="field__label">{t('home.handsCount')}</span>
+            <div className="stepper">
+              <button onClick={() => setHands101((n) => Math.max(1, n - 1))} aria-label="-">−</button>
+              <span className="stepper__val">{t('home.handsN', { n: hands101 })}</span>
+              <button onClick={() => setHands101((n) => Math.min(21, n + 1))} aria-label="+">+</button>
+            </div>
+          </div>
+          <div className="field">
+            <span className="field__label">{t('home.mode')}</span>
+            <div className="seg">
+              <button className={!teams101 ? 'is-on' : ''} onClick={() => setTeams101(false)}>
+                {t('home.solo')}
+              </button>
+              <button className={teams101 ? 'is-on' : ''} onClick={() => setTeams101(true)}>
+                {t('home.teams')}
+              </button>
+            </div>
+          </div>
+          <p className="field__hint">{t('home.note101')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setSetup101(false)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn" onClick={() => onStart101({ hands: hands101, teams: teams101 })}>
+              {t('home.start')}
+            </button>
+          </div>
+        </Modal>
+      )}
 
       {okeySetup && (
         <Modal title={t('home.okeySetup')} onClose={() => setOkeySetup(false)}>

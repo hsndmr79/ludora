@@ -39,7 +39,11 @@
     "okeyMode_classic": "Klasik Okey",
     "okeyMode_canak": "Çanak Okey",
     "okeyNote": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Herkes 20 puanla başlar.",
-    "okeyNoteCanak": "Her elde çanağa çip eklenir. Okey atarak ya da çifte giderek biten çanağın tamamını alır. (Pratik çipleri, gerçek değeri yok.)"
+    "okeyNoteCanak": "Her elde çanağa çip eklenir. Okey atarak ya da çifte giderek biten çanağın tamamını alır. (Pratik çipleri, gerçek değeri yok.)",
+    "setup101": "101 Okey masası",
+    "handsCount": "Kaç el oynanacak?",
+    "handsN": "{{n}} el",
+    "note101": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Eşli oyunda karşındaki oyuncu takım arkadaşındır. Toplam puanı en düşük olan kazanır."
   },
   "games": {
     "pisti": {
@@ -193,6 +197,54 @@
     "rulesCanak": [
       "Çanak Okey'de her elin başında herkes çanağa çip koyar ve çanak eller boyunca birikir.",
       "Okey atarak ya da çifte giderek biten oyuncu çanağın tamamını alır. Göstergeyi gösteren çanağın yarısını alır. Normal bitişte çanak bir sonraki ele kalır."
+    ]
+  },
+  "o101": {
+    "handOf": "{{n}}. el / {{total}}",
+    "score": "{{n}} puan",
+    "noMelds": "Henüz açan yok. Açılan perler burada görünür.",
+    "drawHint": "Ortadan çek ya da sol alttaki taşı al (sadece hemen kullanacaksan)",
+    "mustUseHint": "Yandan aldığın taşı (mavi) bu turda bir perde kullanmalısın ya da geri koymalısın",
+    "openHint": "Istakadaki perlerin: {{n}} puan. Açmak için 101 gerekir.",
+    "playHint": "Per koy, yerdeki perlere işle, sonra bir taş at",
+    "open": "Aç ({{n}})",
+    "openPairs": "Çift aç ({{n}})",
+    "lay": "Yere koy",
+    "return": "Geri koy",
+    "discardPenalty": "At (+101 ceza!)",
+    "opened": "{{name}} açtı: {{n}} puan",
+    "openedPairs": "{{name}} çiftle açtı",
+    "penaltyMsg": "{{name}} işlek taş ya da okey attı: +101 ceza",
+    "swapPenalty": "{{name}} yerdeki okeyi aldı! Okeyi koyana +101 ceza",
+    "pileOut": "Deste bitti, el kimse bitirmeden sona erdi.",
+    "normalFinish": "Normal bitiş",
+    "okeyFinish": "Okey atarak bitiş (×2)",
+    "pairsFinish": "Çifte bitiş (×2)",
+    "elden": "Elden bitme (×2)",
+    "thisHand": "Bu el",
+    "penalty": "Ceza",
+    "total": "Toplam",
+    "teamWon": "Takımın kazandı! 🏆",
+    "teamLost": "Rakip takım kazandı.",
+    "err": {
+      "invalidMeld": "Istakadaki perlerden biri geçersiz. Perlerin arasında boşluk bırak.",
+      "notEnough": "Açmak için en az 101 puan gerekir.",
+      "invalidPair": "Çiftlerden biri geçersiz.",
+      "notEnoughPairs": "Çiftle açmak için en az 5 çift gerekir.",
+      "mustUse": "Yandan aldığın taşı önce kullanmalı ya da geri koymalısın.",
+      "cannotAttach": "Bu taş bu pere işlenemez."
+    },
+    "rulesTitle": "101 Okey nasıl oynanır?",
+    "rules": [
+      "Herkese 21, başlayana 22 taş dağıtılır. Gösterge, okey ve sahte okey normal Okey'deki gibidir.",
+      "Sıran gelince ortadan taş çekersin. Solundakinin attığı taşı ancak o turda bir perde kullanacaksan alabilirsin (kullanamazsan \"Geri koy\").",
+      "Elini açmak için perlerini ıstakada aralarında boşluk bırakarak diz ve \"Aç\"a bas. Perlerin toplamı en az 101 olmalı (okey yerine geçtiği taşın sayısını alır). Ya da en az 5 çift ile \"Çift aç\".",
+      "Seri: aynı renk, ardışık en az 3 taş (101'de 12-13-1 geçerli değil). Grup: aynı sayı, farklı renk, 3 ya da 4 taş.",
+      "Açtıktan sonra taşları seçip \"Yere koy\" ile yeni per koyabilir, tek taş seçip yerdeki bir pere dokunarak işleyebilirsin. Çiftle açan sadece çift koyar ve işler.",
+      "Yerdeki okeyin yerine gerçek taşı koyarak okeyi alabilirsin; okeyi koyan oyuncu +101 ceza alır.",
+      "Cezalar (+101): yere işlenebilecek bir taşı atmak, okey atmak. Eli bitiren son taş için ceza yoktur.",
+      "Eli bitiren −101 alır. Hiç açamayan +202. Açanlar elinde kalan taşların toplamını alır (okey 101, çiftle açanların taşları ×2). Okey atarak, çifte ya da elden (açıp aynı turda) bitirince puanlar katlanır.",
+      "Masa kurucunun seçtiği el sayısı bitince toplam puanı EN DÜŞÜK olan kazanır. Eşli oyunda bitirenin eşi o eli 0 ile kapatır."
     ]
   }
 }

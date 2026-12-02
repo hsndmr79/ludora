@@ -6,14 +6,16 @@ import { CardSheet } from './screens/CardSheet';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
 import type { OkeyConfig } from './games/okey/engine';
+import type { Okey101Config } from './games/okey101/engine';
 import { DeckContext, loadDeck, saveDeck, type DeckStyle } from './ui/cards/deck';
 
 // Her oyun ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
 const TavlaGame = lazy(() => import('./games/tavla/TavlaGame'));
 const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
+const Okey101Game = lazy(() => import('./games/okey101/Okey101Game'));
 
-type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig };
+type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig } | { name: 'okey101'; config: Okey101Config };
 
 export default function App() {
   const [deck, setDeck] = useState<DeckStyle>(loadDeck);
@@ -48,7 +50,12 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   return (
     <>
       {screen.name === 'splash' && <Splash />}
-      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} onStartOkey={(config) => setScreen({ name: 'okey', config })} />}
+      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} onStartOkey={(config) => setScreen({ name: 'okey', config })} onStart101={(config) => setScreen({ name: 'okey101', config })} />}
+      {screen.name === 'okey101' && (
+        <Suspense fallback={<Splash />}>
+          <Okey101Game config={screen.config} onExit={() => setScreen({ name: 'home' })} />
+        </Suspense>
+      )}
       {screen.name === 'okey' && (
         <Suspense fallback={<Splash />}>
           <OkeyGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />

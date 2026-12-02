@@ -18,7 +18,7 @@ export function syncRack(rack: Rack, hand: Tile[], prefer?: number): Rack {
     if (prefer !== undefined && next[prefer] === null) slot = prefer;
     if (slot < 0) {
       // ikinci siranin sonundan basa dogru bos yer
-      for (let i = SLOTS - 1; i >= 0; i--) if (next[i] === null) {
+      for (let i = next.length - 1; i >= 0; i--) if (next[i] === null) {
         slot = i;
         break;
       }
@@ -29,19 +29,20 @@ export function syncRack(rack: Rack, hand: Tile[], prefer?: number): Rack {
   return next;
 }
 
-function layout(groups: Tile[][], rest: Tile[]): Rack {
-  const rack: Rack = Array(SLOTS).fill(null);
+export function layout(groups: Tile[][], rest: Tile[], cols = COLS): Rack {
+  const slots = cols * ROWS;
+  const rack: Rack = Array(slots).fill(null);
   let i = 0;
   const put = (tiles: Tile[]) => {
     // grup bir siraya sigmiyorsa alt siraya gec
-    const row = Math.floor(i / COLS);
-    const col = i % COLS;
-    if (col + tiles.length > COLS && row === 0) i = COLS;
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    if (col + tiles.length > cols && row === 0) i = cols;
     for (const t of tiles) {
-      if (i >= SLOTS) return;
+      if (i >= slots) return;
       rack[i++] = t.id;
     }
-    if (i % COLS !== 0) i++; // gruplar arasi bosluk
+    if (i % cols !== 0) i++; // gruplar arasi bosluk
   };
   for (const g of groups) put(g);
   if (rest.length) put(rest);
