@@ -145,7 +145,12 @@
       "Rakip hiç pul toplamadan bütün pullarını toplarsan MARS olur ve 2 sayı kazanırsın.",
       "Seçilen sayıya (3, 5 veya 7) ilk ulaşan maçı kazanır.",
       "Nasıl oynanır: önce oynatmak istediğin pula, sonra parlayan hedef haneye dokun. Yanlış oynadıysan \"Geri al\"a bas."
-    ]
+    ],
+    "openingVs": "Açılış zarı: Sen {{me}} – {{oppName}} {{opp}}. {{who}} başlıyor!",
+    "oppPass": "{{name}} oynayacak hamle bulamadı, sıra sende.",
+    "oppPlaying": "{{name}} oynuyor…",
+    "wonGameBy": "Bu oyunu {{name}} kazandı.",
+    "wonMatchBy": "Maçı {{name}} kazandı."
   },
   "okey": {
     "you": "Sen",

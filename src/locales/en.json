@@ -145,7 +145,12 @@
       "Bearing off all checkers before the opponent bears off any is a gammon (MARS) worth 2 points.",
       "First to the chosen score (3, 5 or 7) wins the match.",
       "How to move: tap a checker, then tap a glowing target point. Made a mistake? Press \"Undo\"."
-    ]
+    ],
+    "openingVs": "Opening roll: You {{me}} – {{oppName}} {{opp}}. {{who}} start(s)!",
+    "oppPass": "{{name}} has no legal moves, your turn.",
+    "oppPlaying": "{{name}} is playing…",
+    "wonGameBy": "{{name}} won this game.",
+    "wonMatchBy": "{{name}} won the match."
   },
   "okey": {
     "you": "You",

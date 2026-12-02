@@ -1,6 +1,7 @@
 // Edge Function icin paketlenen giris noktasi (npm run build:server -> supabase/functions/_shared/games.js)
 import type { GameAdapter, GameId } from './adapter';
 import { pistiAdapter } from './pistiAdapter';
+import { tavlaAdapter } from './tavlaAdapter';
 
 export { GameRuleError } from './adapter';
 export type { GameAdapter, GameId } from './adapter';
@@ -8,6 +9,7 @@ export { cryptoRng } from '../games/cards';
 
 export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
   pisti: pistiAdapter,
+  tavla: tavlaAdapter,
 };
 
 /** Insan oyuncunun hamle suresi (saniye). Sure dolunca sunucu otomatik oynar. */

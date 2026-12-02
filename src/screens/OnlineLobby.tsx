@@ -6,8 +6,10 @@ import { callGame, ensureSession, onlineAvailable, saveName, savedName } from '.
 import { useRoom, useRoomList, type RoomWithSeats } from '../net/rooms';
 
 const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
+const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
 
-type GameId = 'pisti';
+export type OnlineGameId = 'pisti' | 'tavla';
+type GameId = OnlineGameId;
 
 interface Props {
   game: GameId;
@@ -16,6 +18,7 @@ interface Props {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function describe(t: any, game: GameId, config: any): string {
+  if (game === 'tavla') return t('tavla.matchTo', { n: config.matchLength });
   if (game === 'pisti') {
     const p = `${t('home.playersN', { n: config.players })}${config.players === 4 ? ` · ${config.teams ? t('home.teams') : t('home.solo')}` : ''}`;
     return `${p} · ${t('pisti.target')} ${config.target}`;
@@ -34,6 +37,7 @@ export function OnlineLobby({ game, onExit }: Props) {
   const [players, setPlayers] = useState<2 | 4>(2);
   const [teams, setTeams] = useState(true);
   const [target, setTarget] = useState(101);
+  const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -70,7 +74,7 @@ export function OnlineLobby({ game, onExit }: Props) {
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game, name, config: { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game, name, config: game === 'tavla' ? { matchLength } : { players, teams: players === 4 && teams, target } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -134,7 +138,20 @@ export function OnlineLobby({ game, onExit }: Props) {
       )}
 
       {create && (
-        <Modal title={t('home.pistiSetup')} onClose={() => setCreate(false)}>
+        <Modal title={game === 'tavla' ? t('home.tavlaSetup') : t('home.pistiSetup')} onClose={() => setCreate(false)}>
+          {game === 'tavla' ? (
+            <div className="field">
+              <span className="field__label">{t('home.matchLength')}</span>
+              <div className="seg">
+                {([3, 5, 7] as const).map((n) => (
+                  <button key={n} className={matchLength === n ? 'is-on' : ''} onClick={() => setMatchLength(n)}>
+                    {t('home.points', { n })}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+          <>
           <div className="field">
             <span className="field__label">{t('home.players')}</span>
             <div className="seg">
@@ -168,6 +185,8 @@ export function OnlineLobby({ game, onExit }: Props) {
               ))}
             </div>
           </div>
+          </>
+          )}
           <p className="field__hint">{t('online.botsAfter')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setCreate(false)}>
@@ -238,6 +257,7 @@ function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; o
     return (
       <Suspense fallback={null}>
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
       </Suspense>
     );
   }

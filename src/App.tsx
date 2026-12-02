@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
 import { CardSheet } from './screens/CardSheet';
-import { OnlineLobby } from './screens/OnlineLobby';
+import { OnlineLobby, type OnlineGameId } from './screens/OnlineLobby';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
 import type { OkeyConfig } from './games/okey/engine';
@@ -16,7 +16,7 @@ const TavlaGame = lazy(() => import('./games/tavla/TavlaGame'));
 const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
 const Okey101Game = lazy(() => import('./games/okey101/Okey101Game'));
 
-type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig } | { name: 'okey101'; config: Okey101Config } | { name: 'online'; game: 'pisti' };
+type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig } | { name: 'okey101'; config: Okey101Config } | { name: 'online'; game: OnlineGameId };
 
 export default function App() {
   const [deck, setDeck] = useState<DeckStyle>(loadDeck);
