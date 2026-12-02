@@ -1,0 +1,28 @@
+// Sunucu tarafi oyun adaptoru: her oyun bu arayuzu uygular.
+// Bu dosya ve oyun motorlari hem tarayicida (testler) hem Supabase Edge Function'da (Deno) calisir.
+import type { Rng } from '../games/cards';
+
+export type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
+
+export class GameRuleError extends Error {}
+
+export interface GameAdapter<S = unknown, A = unknown, C = unknown> {
+  id: GameId;
+  /** Istemciden gelen ayarlari dogrular ve guvenli hale getirir. */
+  normalizeConfig(raw: unknown): C;
+  seatsFor(config: C): number;
+  init(config: C, rng: Rng): S;
+  /** Kurallara uygun degilse GameRuleError firlatir. */
+  act(state: S, seat: number, action: A, rng: Rng): S;
+  /** Herkesin gorebilecegi durum (gizli bilgi yok). prev: animasyon icin onceki durum. */
+  publicView(state: S, prev: S | null): unknown;
+  /** Sadece o koltugun gorebilecegi bilgi (eli). */
+  privateView(state: S, seat: number): unknown;
+  /** Su an kimden hamle bekleniyor (yoksa null). */
+  turnOf(state: S): number | null;
+  /** Bot ya da sure dolunca otomatik hamle. */
+  botAction(state: S, seat: number, rng: Rng): A;
+  /** El arasi gibi bekleme durumunda sunucunun kendiliginden ilerletmesi (yoksa null). */
+  autoAdvance(state: S, rng: Rng): S | null;
+  isOver(state: S): boolean;
+}

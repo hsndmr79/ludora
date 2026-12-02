@@ -464,3 +464,172 @@ body {
   font-weight: 800;
   font-size: 16px;
 }
+
+/* ---------- Pratik / cevrimici secimi ---------- */
+.choose {
+  display: grid;
+  gap: 10px;
+}
+.choose__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(246, 235, 217, 0.2);
+  border-radius: 14px;
+  background: rgba(4, 16, 14, 0.4);
+  color: var(--cream);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.choose__btn strong {
+  font-size: 17px;
+}
+.choose__btn span {
+  font-size: 13px;
+  color: var(--cream-dim);
+}
+.choose__btn--online {
+  border-color: rgba(242, 121, 91, 0.6);
+  background: linear-gradient(180deg, rgba(242, 121, 91, 0.18), rgba(242, 121, 91, 0.06));
+}
+
+/* ---------- Cevrimici salon ---------- */
+.lobby .home__top {
+  margin-bottom: 8px;
+}
+.lobby__card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(4, 16, 14, 0.4);
+  border: 1px solid rgba(246, 235, 217, 0.12);
+}
+.lobby__hello {
+  margin: 10px 0;
+  color: var(--cream-dim);
+}
+.lobby__actions {
+  display: flex;
+  gap: 10px;
+}
+.lobby__actions .btn {
+  flex: 1;
+}
+.lobby__empty {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(246, 235, 217, 0.2);
+  color: var(--cream-dim);
+  text-align: center;
+}
+.lobby__countdown {
+  text-align: center;
+  font-weight: 700;
+  color: #f3dfb4;
+}
+.textin {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(246, 235, 217, 0.25);
+  border-radius: 12px;
+  background: rgba(10, 40, 35, 0.7);
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+}
+.linkbtn {
+  border: 0;
+  background: none;
+  color: var(--coral);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.roomlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.roomlist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(4, 16, 14, 0.45);
+  border: 1px solid rgba(246, 235, 217, 0.12);
+}
+.roomlist__item > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.roomlist__item span {
+  font-size: 12px;
+  color: var(--cream-dim);
+}
+.roomlist__seats {
+  font-weight: 800;
+  color: #f3dfb4 !important;
+  font-size: 14px !important;
+}
+.roomlist__item .btn {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.seatlist {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.seatlist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(246, 235, 217, 0.2);
+  color: var(--cream-dim);
+}
+.seatlist li.is-filled {
+  border-style: solid;
+  border-color: rgba(143, 224, 184, 0.5);
+  color: var(--cream);
+  font-weight: 700;
+}
+.seatlist__no {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(246, 235, 217, 0.12);
+  font-size: 12px;
+}
+.net-error,
+.net-error-inline {
+  color: #ffb39c;
+  font-weight: 700;
+}
+.net-error {
+  position: fixed;
+  left: 50%;
+  top: 70px;
+  z-index: 120;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(16, 12, 9, 0.95);
+  border: 1px solid #e0574a;
+}

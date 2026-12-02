@@ -43,7 +43,11 @@
     "setup101": "101 Okey masası",
     "handsCount": "Kaç el oynanacak?",
     "handsN": "{{n}} el",
-    "note101": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Eşli oyunda karşındaki oyuncu takım arkadaşındır. Toplam puanı en düşük olan kazanır."
+    "note101": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Eşli oyunda karşındaki oyuncu takım arkadaşındır. Toplam puanı en düşük olan kazanır.",
+    "practiceVsBot": "Bota karşı pratik",
+    "practiceVsBotDesc": "Bilgisayar oyuncularıyla, internet gerekmeden.",
+    "playOnline": "Çevrimiçi oyna",
+    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 30 saniye sonra bot oturur."
   },
   "games": {
     "pisti": {
@@ -246,5 +250,37 @@
       "Eli bitiren −101 alır. Hiç açamayan +202. Açanlar elinde kalan taşların toplamını alır (okey 101, çiftle açanların taşları ×2). Okey atarak, çifte ya da elden (açıp aynı turda) bitirince puanlar katlanır.",
       "Masa kurucunun seçtiği el sayısı bitince toplam puanı EN DÜŞÜK olan kazanır. Eşli oyunda bitirenin eşi o eli 0 ile kapatır."
     ]
+  },
+  "online": {
+    "title": "Çevrimiçi salon",
+    "unavailable": "Çevrimiçi oyun şu an kullanılamıyor.",
+    "authFailed": "Giriş yapılamadı. İnternet bağlantını kontrol et.",
+    "failed": "İşlem yapılamadı, tekrar dene.",
+    "roomGone": "Bu masa artık yok ya da doldu.",
+    "yourName": "Masada görünecek adın",
+    "namePh": "örn. Hasan",
+    "guestNote": "Şimdilik misafir olarak oynuyorsun. Pi ile giriş eklenince hesabın Pi kullanıcı adınla eşleşecek.",
+    "continue": "Devam",
+    "hello": "Merhaba {{name}}!",
+    "changeName": "Adı değiştir",
+    "createTable": "Masa aç",
+    "create": "Masayı aç",
+    "openTables": "Açık masalar",
+    "loading": "Yükleniyor…",
+    "noTables": "Şu an açık masa yok. Bir masa aç, başkaları katılsın!",
+    "tableOf": "{{name}} masası",
+    "join": "Katıl",
+    "testTip": "İpucu: Tek başına denemek için telefonundan ve bilgisayarından aynı masaya otur.",
+    "botsAfter": "30 saniye içinde gelmeyen oyuncuların yerine \"Bot\" oturur.",
+    "waitingPlayers": "Oyuncular bekleniyor",
+    "emptySeat": "Boş koltuk",
+    "botsIn": "{{n}} sn sonra boş koltuklara bot oturacak",
+    "startingNow": "Oyun başlıyor…",
+    "leaveTable": "Masadan ayrıl",
+    "backToLobby": "Salona dön",
+    "leaveText": "Oyundan çıkarsan yerine bot geçer.",
+    "moveFailed": "Hamle gönderilemedi, masa yenilendi.",
+    "nextHandSoon": "Sonraki el birazdan başlıyor… {{n}}",
+    "sec": "sn"
   }
 }

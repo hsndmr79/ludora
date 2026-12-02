@@ -43,7 +43,11 @@
     "setup101": "101 Okey table",
     "handsCount": "How many hands?",
     "handsN": "{{n}} hands",
-    "note101": "You play with 3 computer players labelled \"Bot\". In partners mode the player opposite you is your teammate. Lowest total score wins."
+    "note101": "You play with 3 computer players labelled \"Bot\". In partners mode the player opposite you is your teammate. Lowest total score wins.",
+    "practiceVsBot": "Practice vs bots",
+    "practiceVsBotDesc": "With computer players, no internet needed.",
+    "playOnline": "Play online",
+    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 30 seconds."
   },
   "games": {
     "pisti": {
@@ -246,5 +250,37 @@
       "The finisher scores −101. Players who never opened score +202. Players who opened score the tiles left in hand (okey 101, pair-openers ×2). Finishing with the okey, with pairs, or in one go doubles the scores.",
       "After the chosen number of hands, the LOWEST total wins. In partners mode, the finisher's partner scores 0 that hand."
     ]
+  },
+  "online": {
+    "title": "Online lobby",
+    "unavailable": "Online play is not available right now.",
+    "authFailed": "Could not sign in. Check your internet connection.",
+    "failed": "Something went wrong, please try again.",
+    "roomGone": "This table no longer exists or is full.",
+    "yourName": "Your name at the table",
+    "namePh": "e.g. Alex",
+    "guestNote": "You are playing as a guest for now. When Pi sign-in is added, your account will use your Pi username.",
+    "continue": "Continue",
+    "hello": "Hello {{name}}!",
+    "changeName": "Change name",
+    "createTable": "Create table",
+    "create": "Create",
+    "openTables": "Open tables",
+    "loading": "Loading…",
+    "noTables": "No open tables right now. Create one and let others join!",
+    "tableOf": "{{name}}'s table",
+    "join": "Join",
+    "testTip": "Tip: to test alone, sit at the same table from your phone and your computer.",
+    "botsAfter": "Players who do not arrive within 30 seconds are replaced by bots.",
+    "waitingPlayers": "Waiting for players",
+    "emptySeat": "Empty seat",
+    "botsIn": "Bots will fill empty seats in {{n}} s",
+    "startingNow": "Starting…",
+    "leaveTable": "Leave table",
+    "backToLobby": "Back to lobby",
+    "leaveText": "If you leave, a bot will take your seat.",
+    "moveFailed": "Move could not be sent; the table was refreshed.",
+    "nextHandSoon": "Next hand starts shortly… {{n}}",
+    "sec": "s"
   }
 }

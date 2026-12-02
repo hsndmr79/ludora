@@ -61,6 +61,8 @@ export interface PistiState {
   /** Son biten elin taraf bazli puan dokumu. */
   lastHandScores: SideHandScore[] | null;
   winnerSide: number | null;
+  /** Toplam hamle sayisi (ekranin yeni hamleyi tanimasi icin). */
+  moves: number;
 }
 
 export class PistiError extends Error {}
@@ -90,6 +92,7 @@ export function newGame(config: PistiConfig, rng: Rng, dealer = 0): PistiState {
     lastEvent: null,
     lastHandScores: null,
     winnerSide: null,
+    moves: 0,
   };
   return startHand(base, rng);
 }
@@ -170,6 +173,7 @@ export function playCard(state: PistiState, seat: number, cardId: string): Pisti
     lastCapturer,
     turn: (seat + 1) % state.config.players,
     lastEvent: event,
+    moves: state.moves + 1,
   };
 
   if (next.hands.every((h) => h.length === 0)) {

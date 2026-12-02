@@ -1,0 +1,6 @@
+# Supabase CLI ayarlari (sadece fonksiyon yayini icin gerekli kisimlar)
+project_id = "iiftflbkqgnwejtmztei"
+
+[functions.game]
+# Kimlik dogrulamayi fonksiyon kendisi yapar (anonim/misafir kullanicilar dahil)
+verify_jwt = false

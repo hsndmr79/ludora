@@ -1,0 +1,27 @@
+// Edge Function icin paketlenen giris noktasi (npm run build:server -> supabase/functions/_shared/games.js)
+import type { GameAdapter, GameId } from './adapter';
+import { pistiAdapter } from './pistiAdapter';
+
+export { GameRuleError } from './adapter';
+export type { GameAdapter, GameId } from './adapter';
+export { cryptoRng } from '../games/cards';
+
+export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
+  pisti: pistiAdapter,
+};
+
+/** Insan oyuncunun hamle suresi (saniye). Sure dolunca sunucu otomatik oynar. */
+export const TURN_SECONDS = 25;
+/** El arasi bekleme (saniye). */
+export const BETWEEN_HANDS_SECONDS = 8;
+/** Bot hamleleri arasi bekleme (milisaniye). */
+export const BOT_DELAY_MS = 800;
+
+/** Masa adi/oyuncu adi temizligi (basit kufur filtresi ileride genisletilecek). */
+export function cleanName(raw: unknown): string {
+  const s = String(raw ?? '')
+    .replace(/[<>\u0000-\u001f]/g, '')
+    .trim()
+    .slice(0, 20);
+  return s.length >= 2 ? s : 'Misafir';
+}

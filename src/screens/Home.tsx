@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { resources, type LangCode } from '../i18n';
 import { Modal } from '../ui/Modal';
+import { onlineAvailable } from '../net/supabase';
 import type { PistiConfig } from '../games/pisti/engine';
 import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
@@ -26,9 +27,10 @@ interface Props {
   onStartTavla: (config: TavlaConfig) => void;
   onStartOkey: (config: OkeyConfig) => void;
   onStart101: (config: Okey101Config) => void;
+  onOnline: (game: 'pisti') => void;
 }
 
-export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey, onStart101 }: Props) {
+export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey, onStart101, onOnline }: Props) {
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
@@ -39,6 +41,7 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
   const [okeySetup, setOkeySetup] = useState(false);
   const [okeyMode, setOkeyMode] = useState<OkeyMode>('classic');
   const [setup101, setSetup101] = useState(false);
+  const [chooser, setChooser] = useState<GameId | null>(null);
   const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
 
@@ -64,7 +67,7 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? setSetup(true) : g.id === 'tavla' ? setTavlaSetup(true) : g.id === 'okey' ? setOkeySetup(true) : g.id === 'okey101' ? setSetup101(true) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? setTavlaSetup(true) : g.id === 'okey' ? setOkeySetup(true) : g.id === 'okey101' ? setSetup101(true) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
@@ -81,6 +84,33 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
           LGPL-3.0
         </a>
       </footer>
+
+      {chooser && (
+        <Modal title={t(`games.${chooser}.name`)} onClose={() => setChooser(null)}>
+          <div className="choose">
+            <button
+              className="choose__btn"
+              onClick={() => {
+                setChooser(null);
+                if (chooser === 'pisti') setSetup(true);
+              }}
+            >
+              <strong>{t('home.practiceVsBot')}</strong>
+              <span>{t('home.practiceVsBotDesc')}</span>
+            </button>
+            <button
+              className="choose__btn choose__btn--online"
+              onClick={() => {
+                setChooser(null);
+                onOnline('pisti');
+              }}
+            >
+              <strong>{t('home.playOnline')}</strong>
+              <span>{t('home.playOnlineDesc')}</span>
+            </button>
+          </div>
+        </Modal>
+      )}
 
       {setup101 && (
         <Modal title={t('home.setup101')} onClose={() => setSetup101(false)}>
