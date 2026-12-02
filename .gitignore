@@ -1,0 +1,15 @@
+# Bagimliliklar ve derleme ciktilari
+node_modules/
+dist/
+
+# Gizli anahtarlar - ASLA GitHub'a gonderilmez
+.env
+.env.*
+!.env.example
+
+# Editor / sistem
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

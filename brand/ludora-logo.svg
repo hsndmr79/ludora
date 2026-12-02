@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="lt">
+  <title id="lt">Ludora</title>
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123F37"/><stop offset="1" stop-color="#0A2823"/></linearGradient>
+    <clipPath id="iconclip"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <rect width="1200" height="400" fill="url(#lbg)"/>
+  <svg x="56" y="56" width="288" height="288" viewBox="0 0 512 512"><g clip-path="url(#iconclip)">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#2A8A70"/>
+      <stop offset="0.6" stop-color="#16594B"/>
+      <stop offset="1" stop-color="#0A302A"/>
+    </radialGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFFBF3"/>
+      <stop offset="1" stop-color="#EBDDC5"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FF946F"/>
+      <stop offset="1" stop-color="#D9533A"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17604F"/>
+      <stop offset="1" stop-color="#0C3E34"/>
+    </linearGradient>
+    <pattern id="lattice" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0 H22 M0 0 V22" stroke="#FFE9DC" stroke-opacity="0.28" stroke-width="3" fill="none"/>
+    </pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#021A16" flood-opacity="0.5"/>
+    </filter>
+    <filter id="shs" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#021A16" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Arka kart (kart arkasi deseni) -->
+  <g transform="translate(212 230) rotate(-14)" filter="url(#sh)">
+    <rect x="-100" y="-140" width="200" height="280" rx="22" fill="url(#coral)"/>
+    <rect x="-86" y="-126" width="172" height="252" rx="12" fill="url(#lattice)" stroke="#FFF1E6" stroke-opacity="0.75" stroke-width="4"/>
+    <path d="M0 -26 L20 0 L0 26 L-20 0 Z" fill="#FFF1E6" opacity="0.85"/>
+  </g>
+
+  <!-- On kart: degeri "L" -->
+  <g transform="translate(288 246) rotate(9)" filter="url(#sh)">
+    <rect x="-105" y="-145" width="210" height="290" rx="22" fill="url(#cream)"/>
+    <rect x="-93" y="-133" width="186" height="266" rx="14" fill="none" stroke="#0C3E34" stroke-opacity="0.12" stroke-width="3"/>
+    <!-- buyuk L -->
+    <path d="M-46 -68 h34 v104 h60 v34 h-94 z" fill="url(#ink)" stroke="url(#ink)" stroke-width="10" stroke-linejoin="round"/>
+    <!-- kose isaretleri -->
+    <g id="idx" transform="translate(-86 -124)">
+      <path d="M0 0 h9 v22 h14 v8 h-23 z" fill="#D9533A" stroke="#D9533A" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M11 38 L19 48 L11 58 L3 48 Z" fill="#D9533A"/>
+    </g>
+    <g transform="rotate(180)">
+      <g transform="translate(-86 -124)">
+        <path d="M0 0 h9 v22 h14 v8 h-23 z" fill="#D9533A" stroke="#D9533A" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M11 38 L19 48 L11 58 L3 48 Z" fill="#D9533A"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Zar -->
+  <g transform="translate(150 374) rotate(-16)" filter="url(#sh)">
+    <rect x="-58" y="-50" width="116" height="116" rx="26" fill="#BFAE8F"/>
+    <rect x="-58" y="-58" width="116" height="116" rx="26" fill="url(#cream)"/>
+    <g fill="url(#ink)" filter="url(#shs)">
+      <circle cx="-29" cy="-29" r="11"/><circle cx="29" cy="-29" r="11"/>
+      <circle cx="0" cy="0" r="11"/>
+      <circle cx="-29" cy="29" r="11"/><circle cx="29" cy="29" r="11"/>
+    </g>
+    <path d="M-40 -50 h60" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g></svg>
+  <text x="396" y="236" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="150" font-weight="700" letter-spacing="2" fill="#F6EBD9">Ludora</text>
+  <text x="402" y="300" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="600" letter-spacing="12" fill="#FF8F6B">PLAY TOGETHER</text>
+</svg>
