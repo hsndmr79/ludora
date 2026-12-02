@@ -10,7 +10,8 @@
     "backToMenu": "Ana menü",
     "gotIt": "Anladım",
     "cancel": "Vazgeç",
-    "bot": "Bot"
+    "bot": "Bot",
+    "close": "Kapat"
   },
   "home": {
     "previewNote": "Önizleme sürümü: Şu an bilgisayara karşı pratik yapabilirsin. Gerçek oyunculara karşı masalar yakında açılacak.",
@@ -47,7 +48,9 @@
     "practiceVsBot": "Bota karşı pratik",
     "practiceVsBotDesc": "Bilgisayar oyuncularıyla, internet gerekmeden.",
     "playOnline": "Çevrimiçi oyna",
-    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 30 saniye sonra bot oturur."
+    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 30 saniye sonra bot oturur.",
+    "learn": "Nasıl oynanır?",
+    "learnDesc": "Kuralları resimli ve adım adım öğren"
   },
   "games": {
     "pisti": {
@@ -286,7 +289,23 @@
     "leaveText": "Oyundan çıkarsan yerine bot geçer.",
     "moveFailed": "Hamle gönderilemedi, masa yenilendi.",
     "nextHandSoon": "Sonraki el birazdan başlıyor… {{n}}",
-    "sec": "sn"
+    "sec": "sn",
+    "quick": "Hızlı oyun",
+    "tab": {
+      "tables": "Masalar",
+      "players": "Oyuncular",
+      "chat": "Sohbet"
+    },
+    "private": "Şifreli masa",
+    "privateHint": "Sadece şifreyi bilenler katılabilir",
+    "passwordPh": "4–8 haneli şifre",
+    "passwordTitle": "Masa şifresi",
+    "allowSpec": "İzleyicilere açık",
+    "sortFriends": "Arkadaşlar",
+    "sortLevel": "Seviye",
+    "noPlayers": "Bu salonda şu an başka oyuncu yok.",
+    "playing": "Masada oynuyor",
+    "idle": "Boşta"
   },
   "profile": {
     "title": "Profil",
@@ -310,8 +329,36 @@
       "profanity": "Bu takma ad uygun değil.",
       "chars": "Sadece harf, rakam, boşluk ve _ . - kullanılabilir.",
       "length": "Takma ad 3–20 karakter olmalı.",
-      "failed": "Kaydedilemedi, tekrar dene."
-    }
+      "failed": "Kaydedilemedi, tekrar dene.",
+      "countryWait": "Ülke 30 günde bir değiştirilebilir.",
+      "realName": "Ad-soyad uygun değil (3–40 harf)."
+    },
+    "titles": "Unvanlar",
+    "toNext": "{{title}} için {{n}} galibiyet",
+    "maxTitle": "En yüksek unvan!",
+    "record": "{{w}} G · {{l}} M · %{{p}}",
+    "titleNote": "Unvanlar kalıcıdır. Bot masalarındaki galibiyetler unvana sayılmaz.",
+    "badges": "Rozet vitrini",
+    "trophies": "Turnuva kupaları",
+    "bdayMemories": "Doğum günü anıları",
+    "realName": "Ad-soyad (isteğe bağlı)",
+    "realNamePh": "Örn. Ayşe Yılmaz",
+    "country": "Ülke",
+    "chooseCountry": "Ülke seç",
+    "suggestCountry": "Önerilen: {{name}} — onayla",
+    "showFlag": "Bayrağımı göster",
+    "showFlagHint": "Kapalıysa bayrak yerine dünya simgesi görünür",
+    "countryNote": "Ülke cihazının bölge ayarından önerilir; konum kullanılmaz. Ülke 30 günde bir değiştirilebilir.",
+    "birthday": "Doğum günüm",
+    "day": "Gün",
+    "month": "Ay",
+    "bdayNote": "Sadece gün ve ay sorulur. Bir kez girilir; değiştirmek için destek talebi gerekir.",
+    "bdayChange": "Değiştirme talebi",
+    "uploadPhoto": "Fotoğraf yükle",
+    "removePhoto": "Fotoğrafı kaldır",
+    "photoNote": "Fotoğraf 256×256 boyuta küçültülür. Uygunsuz fotoğraflar şikâyetle kaldırılır.",
+    "photoSaved": "Fotoğrafın kaydedildi.",
+    "photoFailed": "Fotoğraf yüklenemedi."
   },
   "daily": {
     "title": "Aylık giriş ödülü",
@@ -338,5 +385,937 @@
       "chips": "Bu salon için çipin yetmiyor. Günlük ödülünü al, reklam izle ya da daha düşük bir salonda oyna."
     },
     "stake": "Masa girişi"
+  },
+  "nav": {
+    "main": "Ana menü",
+    "home": "Oyunlar",
+    "social": "Sosyal",
+    "messages": "Mesajlar",
+    "shop": "Mağaza",
+    "profile": "Profil"
+  },
+  "pi": {
+    "login": "Pi ile giriş yap",
+    "loginWhy": "İlerlemen Pi hesabına bağlansın, doğrulanmış Pioneer işareti al.",
+    "loginFailed": "Pi ile giriş yapılamadı. Pi Browser’da açtığından emin ol ve tekrar dene."
+  },
+  "gate": {
+    "welcome": "Ludora’ya hoş geldin!",
+    "intro": "Pişti, Tavla, Okey ve 101 Okey’i dünyanın dört bir yanından Pioneer’larla oyna.",
+    "adult": "Ludora yalnızca 18 yaş ve üzeri kullanıcılar içindir.",
+    "noGambling": "Kumar yoktur: hiçbir oyunda gerçek para veya Pi kazanılmaz ya da kaybedilmez.",
+    "chips": "Çip satın alınamaz, Pi’ye veya paraya çevrilemez, transfer edilemez.",
+    "acceptTerms": "Okudum ve kabul ediyorum:",
+    "acceptPrivacy": "Okudum ve kabul ediyorum:",
+    "continue": "Kabul et ve devam et"
+  },
+  "blocked": {
+    "ageTitle": "Giriş izni yok",
+    "age": "18 yaşından küçük olduğunuz için bu oyunlara giriş izniniz reddedilmiştir.",
+    "suspendedTitle": "Hesabın geçici olarak askıya alındı",
+    "suspended": "Topluluk kurallarına aykırı davranış nedeniyle hesabın bir süreliğine askıya alındı.",
+    "reasonHint": "Süre dolunca hesabın otomatik olarak açılır.",
+    "appeal": "Bir hata olduğunu düşünüyorsan itiraz et:",
+    "send": "İtirazı gönder",
+    "appealSent": "İtirazın alındı. En kısa sürede incelenecek."
+  },
+  "legal": {
+    "menu": "Yasal",
+    "updated": "Güncelleme: {{date}}",
+    "draft": "Bu metin taslaktır; yayın öncesi hukukçu kontrolünden geçecektir.",
+    "terms": "Kullanım Şartları",
+    "privacy": "Gizlilik Politikası"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "app": "Uygulama",
+    "account": "Hesap",
+    "sound": "Ses efektleri",
+    "soundHint": "Kart, zar, pul ve taş sesleri",
+    "reduceMotion": "Animasyonları azalt",
+    "reduceMotionHint": "Eski telefonlarda daha akıcı",
+    "lightTheme": "Açık tema",
+    "lightThemeHint": "Varsayılan koyu temadır",
+    "tips": "İpuçları",
+    "tipsHint": "Pratik masalarında ipucu düğmesi ve öğretici",
+    "globalBanners": "Global duyurular",
+    "globalBannersHint": "Doğum günü kutlamaları ve büyük hediye şeritleri",
+    "pranks": "Şaka tepkileri",
+    "pranksHint": "Kapatırsan sana şaka tepkisi gönderilemez",
+    "piLinked": "Pi hesabına bağlı: {{name}}",
+    "guestNote": "Şu an misafir olarak oynuyorsun. Pi ile giriş, uygulama Pi’de yayına girince açılacak.",
+    "delete": "Hesabımı sil",
+    "deleteWarn": "Silme talebin 30 gün içinde işlenir; bu süre içinde vazgeçebilirsin. Çip, elmas, rozet ve arkadaşların kalıcı olarak silinir.",
+    "deleteConfirm": "Evet, sil",
+    "deletePending": "Hesap silme talebin alındı. 30 gün içinde tamamlanacak.",
+    "deleteCancel": "Silme talebinden vazgeç",
+    "publicLinks": "Herkese açık bağlantı:"
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "friendReq": "Bana kimler arkadaşlık isteği gönderebilir?",
+    "req_all": "Herkes",
+    "req_fof": "Arkadaşlarımın arkadaşları",
+    "req_none": "Kimse",
+    "hideOnline": "Çevrimiçi durumumu gizle",
+    "hideOnlineHint": "Salon listelerinde görünmezsin",
+    "hideChips": "Çip bakiyemi gizle",
+    "hideChipsHint": "Profil kartında bakiyen görünmez",
+    "handWatch": "Arkadaşlarım elimi izleyebilir",
+    "handWatchHint": "Öğrenmek isteyen arkadaşların oyununu canlı izler",
+    "nickOnly": "Başkalarına sadece takma adımı göster",
+    "nickOnlyHint": "Ad-soyad girdiysen gizli kalır",
+    "birthdayBanner": "Doğum günümde adım duyurulabilir",
+    "birthdayBannerHint": "Global kutlama şeridinde görünürsün"
+  },
+  "chat": {
+    "title": "Sohbet",
+    "table": "Masa sohbeti",
+    "lobby": "Lobi sohbeti",
+    "salon": "{{salon}} salonu sohbeti",
+    "spectators": "İzleyici sohbeti",
+    "open": "Sohbeti aç",
+    "empty": "Henüz mesaj yok. İlk merhabayı sen de!",
+    "placeholder": "Mesaj yaz…",
+    "send": "Gönder",
+    "readOnly": "İzleyiciler oyun sohbetine yazamaz.",
+    "translate": "Çevir",
+    "noTranslate": "Çeviri şu an kullanılamıyor.",
+    "err": {
+      "muted": "Sohbetin geçici olarak kapatıldı.",
+      "slow": "Biraz yavaş — çok hızlı yazıyorsun.",
+      "length": "Mesaj çok uzun.",
+      "channel": "Bu sohbete yazamazsın.",
+      "failed": "Mesaj gönderilemedi."
+    }
+  },
+  "card": {
+    "title": "Oyuncu kartı",
+    "verified": "Doğrulanmış Pioneer",
+    "hiddenFlag": "Ülke gizli",
+    "online": "Çevrimiçi",
+    "offline": "Çevrimdışı",
+    "fairPlay": "Fair play {{n}}",
+    "won": "Kazandı",
+    "lost": "Kaybetti",
+    "topGifts": "En çok aldığı hediyeler",
+    "addFriend": "Arkadaş ekle",
+    "requestSent": "İstek gönderildi",
+    "accept": "Kabul et",
+    "friends": "Arkadaşsınız",
+    "message": "Mesaj gönder",
+    "msgNeedsFriend": "Mesaj için önce arkadaş olmalısınız.",
+    "gift": "Hediye / tepki",
+    "invite": "Masaya davet et",
+    "invited": "Davet gönderildi.",
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "report": "Şikâyet et",
+    "err": {
+      "blocked": "Bu oyuncuyla etkileşim kuramazsın.",
+      "closed": "Bu oyuncu arkadaşlık isteği almıyor.",
+      "fof": "Bu oyuncu sadece arkadaşlarının arkadaşlarından istek alıyor.",
+      "toomany": "Çok fazla bekleyen isteğin var.",
+      "norequest": "İstek bulunamadı.",
+      "slow": "Biraz bekle.",
+      "failed": "İşlem yapılamadı."
+    }
+  },
+  "report": {
+    "title": "{{name}} için şikâyet",
+    "note": "Kısa açıklama (isteğe bağlı)",
+    "send": "Şikâyeti gönder",
+    "private": "Şikâyetin gizli tutulur; karşı tarafa kimin şikâyet ettiği söylenmez. İlgili mesajlar otomatik olarak delil eklenir.",
+    "safety": "Kendini ciddi bir tehlikede hissediyorsan lütfen hemen yerel acil numarayı ara (Türkiye: 112).",
+    "thanks": "Teşekkürler. Şikâyetin incelenecek.",
+    "limited": "Şikâyet hakkın geçici olarak kısıtlandı.",
+    "cat": {
+      "sexual_harassment": "Cinsel taciz veya saldırı",
+      "sexual_abuse": "Cinsel istismar",
+      "minor_inappropriate": "Reşit olmayana uygunsuz davranış",
+      "underage": "Bu kullanıcı 18 yaşından küçük görünüyor",
+      "threat": "Tehdit",
+      "blackmail": "Şantaj",
+      "fraud": "Dolandırıcılık",
+      "hate": "Nefret söylemi",
+      "insult": "Küfür / hakaret",
+      "cheating": "Hile",
+      "photo": "Uygunsuz fotoğraf",
+      "other": "Diğer"
+    }
+  },
+  "gift": {
+    "title": "{{name}} için hediye",
+    "note": "Elmas harcanır; alıcıya elmas veya çip geçmez.",
+    "cardNote": "Kısa not (isteğe bağlı)",
+    "sent": "Hediyen {{name}} adlı oyuncuya gönderildi!",
+    "tab": {
+      "treat": "İkram",
+      "love": "Sevgi",
+      "show": "Gösteri",
+      "prank": "Şaka",
+      "birthday": "Doğum günü"
+    },
+    "err": {
+      "noGems": "Yeterli elmasın yok.",
+      "slow": "Aynı kişiye 10 saniyede bir gönderebilirsin.",
+      "noPranks": "Bu oyuncu şaka tepkilerini kapatmış.",
+      "blocked": "Bu oyuncuya hediye gönderemezsin.",
+      "between": "Eli izlerken hediyeyi el bitince gönderebilirsin.",
+      "failed": "Gönderilemedi."
+    },
+    "tea": "Çay",
+    "coffee": "Kahve",
+    "water": "Su",
+    "cocoa": "Sıcak çikolata",
+    "juice": "Meyve suyu",
+    "lemonade": "Limonata",
+    "cookie": "Kurabiye",
+    "icecream": "Dondurma",
+    "chocolate": "Çikolata",
+    "cake": "Pasta",
+    "pizza": "Pizza dilimi",
+    "fruit": "Meyve tabağı",
+    "caketray": "Pasta tepsisi",
+    "rose": "Gül",
+    "heart": "Kalp",
+    "applause": "Alkış",
+    "bravo": "Aferin rozeti",
+    "bouquet": "Çiçek buketi",
+    "medal": "Madalya",
+    "trophy": "Kupa",
+    "fireworks": "Havai fişek",
+    "crown": "Taç",
+    "diamondShow": "Elmas gösterisi",
+    "punch": "Boks eldiveni",
+    "pillow": "Yastık savaşı",
+    "tomato": "Domates",
+    "splash": "Su sıçratma",
+    "zzz": "Uyuyan zzz",
+    "turtle": "Kaplumbağa",
+    "clock": "Hadi oyna!",
+    "rooster": "Horoz",
+    "bdayCard": "İsimli tebrik kartı",
+    "bdayBalloons": "İsimli balon demeti",
+    "bdayCake": "İsimli doğum günü pastası",
+    "bdayFlowers": "Çiçek buketi",
+    "bdayFireworks": "İsimli havai fişek",
+    "queenCrown": "Kraliçe Tacı",
+    "kingCrown": "Kral Tacı",
+    "goldThrone": "Altın Taht",
+    "starSky": "Yıldızlı Gökyüzü"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Arkadaşlar",
+      "requests": "İstekler",
+      "search": "Ara",
+      "lobby": "Lobi",
+      "invite": "Davet",
+      "blocked": "Engellenenler"
+    },
+    "none": "Henüz arkadaşın yok. Masada tanıştığın oyunculara dokunup arkadaş ekleyebilirsin.",
+    "inGame": "Oyunda",
+    "incoming": "Gelen istekler",
+    "outgoing": "Gönderilen istekler",
+    "noRequests": "Bekleyen istek yok.",
+    "decline": "Reddet",
+    "cancel": "Geri çek",
+    "searchPh": "Takma ad veya Pi adı",
+    "search": "Ara",
+    "notFound": "Oyuncu bulunamadı.",
+    "noBlocked": "Engellediğin kimse yok.",
+    "birthdayToday": "Bugün doğum günü: {{names}}"
+  },
+  "dm": {
+    "blocked": "Bu kişiye mesaj gönderemezsin."
+  },
+  "inbox": {
+    "title": "Mesaj kutusu",
+    "dms": "Özel mesajlar",
+    "markAll": "Tümünü okundu say",
+    "deleteRead": "Okunanları sil",
+    "deleteSel": "Seçilenleri sil ({{n}})",
+    "delete": "Sil",
+    "select": "Seç",
+    "empty": "Mesaj kutun boş.",
+    "official": "Resmi duyuru",
+    "system": "Bildirim",
+    "supportReply": "Destek cevabı: {{topic}}",
+    "noFriends": "Mesajlaşmak için önce arkadaş ekle."
+  },
+  "invite": {
+    "how": "Davet kodunu paylaş. Arkadaşın ilk girişte kodu kullanıp 5 oyun tamamlayınca sen 2.000 çip + 5 elmas, o 2.000 çip kazanır (ayda en fazla 20 davet ödülü).",
+    "share": "Paylaş",
+    "copied": "Kopyalandı!",
+    "shareText": "Ludora’da benimle Okey, Tavla ve Pişti oyna! Davet kodum: {{code}} {{link}}",
+    "enterCode": "Arkadaşının davet kodu",
+    "use": "Kodu kullan",
+    "redeemed": "Davet kodu kaydedildi. 5 oyun tamamlayınca ödülün gelecek!",
+    "mine": "Davet ettiğim arkadaşlar ({{n}} başarılı)",
+    "done": "Ödül verildi",
+    "progress": "{{n}}/5 oyun",
+    "reward": "Davet ödülün geldi!",
+    "err": {
+      "code": "Kod geçersiz.",
+      "done": "Zaten bir davet kodu kullandın.",
+      "late": "Davet kodu ilk 7 gün içinde kullanılabilir.",
+      "self": "Kendi kodunu kullanamazsın."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} seni {{game}} masasına davet ediyor",
+    "join": "Katıl",
+    "watchInvite": "{{name}} seni elini izlemeye çağırıyor",
+    "watch": "İzle",
+    "tournamentMatch": "{{name}}: turnuva maçın başladı!",
+    "go": "Git",
+    "gift": "{{name}} sana {{gift}} gönderdi",
+    "friendBirthday": "Bugün {{name}} adlı arkadaşının doğum günü!",
+    "newMessage": "Yeni mesajın var"
+  },
+  "celebrate": {
+    "title": "Tebrikler! {{game}} unvanın: {{title}}",
+    "level": "Seviye atladın: {{n}}!",
+    "achievement": "Başarım kazandın: {{name}}",
+    "season": "Sezonu {{game}} sıralamasında {{rank}}. bitirdin!",
+    "tournament": "Turnuva şampiyonu oldun!"
+  },
+  "banner": {
+    "birthday": "🎉 Bugün {{to}} adlı oyuncunun doğum günü! {{from}} ona {{gift}} gönderdi.",
+    "gift": "{{from}}, {{to}} adlı oyuncuya {{gift}} gönderdi!",
+    "congrats": "Tebrik et"
+  },
+  "bday": {
+    "happy": "İyi ki doğdun {{name}}!",
+    "frame": "Bugüne özel Doğum Günü çerçeven ve parti şapkan profilinde.",
+    "today": "Bugün doğum günü!",
+    "todayList": "Bugün doğum günü olanlar",
+    "gift": "Doğum günü hediyen: {{chips}} çip + {{gems}} elmas"
+  },
+  "tasks": {
+    "title": "Görevler",
+    "daily": "Günlük görevler",
+    "claim": "Al",
+    "anyGame": "herhangi bir oyunda",
+    "bonus": "Üç görevi de tamamlarsan +{{n}} elmas.",
+    "vipExtra": "VIP üyelere dördüncü bir görev verilir."
+  },
+  "task": {
+    "play": "{{game}} {{n}} oyun oyna",
+    "win": "{{game}} {{n}} oyun kazan",
+    "pisti": "{{n}} Pişti yap",
+    "okeyFinish": "{{n}} kez okey atarak bitir",
+    "gift": "{{n}} arkadaşına hediye gönder",
+    "mars": "{{n}} kez mars yap",
+    "chat": "{{n}} mesaj yaz",
+    "friend": "{{n}} yeni arkadaş edin"
+  },
+  "ach": {
+    "title": "Başarımlar",
+    "firstWin": {
+      "name": "İlk zafer",
+      "desc": "İlk oyununu kazan"
+    },
+    "firstOkey": {
+      "name": "Okey ustası",
+      "desc": "İlk kez okey atarak bitir"
+    },
+    "pisti10": {
+      "name": "Pişti avcısı",
+      "desc": "10 Pişti yap"
+    },
+    "mars5": {
+      "name": "Mars uzmanı",
+      "desc": "Tavlada 5 kez mars yap"
+    },
+    "gifts100": {
+      "name": "Cömert kalp",
+      "desc": "100 hediye gönder"
+    },
+    "countries7": {
+      "name": "Dünya vatandaşı",
+      "desc": "7 farklı ülkeden oyuncuyla oyna"
+    },
+    "games100": {
+      "name": "Salonun demirbaşı",
+      "desc": "100 oyun oyna"
+    },
+    "friends10": {
+      "name": "Sosyal kelebek",
+      "desc": "10 arkadaş edin"
+    },
+    "allGames": {
+      "name": "Her telden",
+      "desc": "Dört oyunu da çevrimiçi oyna"
+    }
+  },
+  "title": {
+    "caylak": "Çaylak",
+    "cirak": "Çırak",
+    "acemi": "Acemi",
+    "kalfa": "Kalfa",
+    "usta": "Usta",
+    "buyukusta": "Büyük Usta",
+    "ustat": "Üstat",
+    "efsane": "Efsane"
+  },
+  "badges": {
+    "preview": "Rozet seti önizlemesi",
+    "general": "Genel unvan",
+    "locked": "Kilitli",
+    "earned": "Bu rozeti kazandın!",
+    "left": "{{n}} galibiyet kaldı",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Şampiyon",
+    "top3": "İlk 3",
+    "top10": "İlk 10",
+    "top100": "İlk 100",
+    "trophy": "{{game}} turnuva kupası",
+    "invite": "{{n}} başarılı davet",
+    "club": "Haftanın kulübü #{{rank}}",
+    "loyal": "Ayın Sadık Oyuncusu ({{month}})",
+    "bdaystar": "Doğum Günü Yıldızı",
+    "vipMonthly": "VIP aylık hediyesi",
+    "cirak": "Çırak rozeti",
+    "usta": "Usta rozeti",
+    "efsane": "Efsane"
+  },
+  "lb": {
+    "title": "Sıralama",
+    "season": "Sezon",
+    "week": "Haftalık",
+    "all": "Tüm zamanlar",
+    "daysLeft": "{{n}} gün",
+    "seasonEnds": "Sezonun bitmesine {{n}} gün",
+    "seasonHow": "Sezon puanı o ay kazanılan oyunlardan gelir: Acemi 1, Orta 2, Usta 3, VIP 4 puan. Bot masaları sayılmaz.",
+    "myRank": "Senin sıran: {{rank}} ({{n}})",
+    "empty": "Henüz sıralama yok. İlk sen ol!"
+  },
+  "club": {
+    "title": "Kulüpler",
+    "search": "Kulüp ara",
+    "create": "Kulüp kur (💎{{n}})",
+    "createTitle": "Yeni kulüp",
+    "name": "Kulüp adı",
+    "emblem": "Sembol",
+    "desc": "Açıklama",
+    "openJoin": "Herkes katılabilsin",
+    "weekly": "Haftanın kulüpleri",
+    "members": "{{n}}/{{max}} üye",
+    "open": "Açık",
+    "closed": "İstekle",
+    "how": "Üyelerin galibiyetleri kulübe puan kazandırır. Hafta sonunda ilk 3 kulübün tüm üyelerine çip ve kulüp rozeti verilir.",
+    "myClub": "Bu hafta {{rank}}. sırada · {{pts}} puan",
+    "weekRank": "Haftalık sıra: {{rank}} · {{pts}} puan",
+    "join": "Katıl",
+    "request": "Katılma isteği gönder",
+    "joined": "Kulübe katıldın!",
+    "requested": "İsteğin gönderildi.",
+    "already": "Zaten bir kulüptesin.",
+    "full": "Kulüp dolu.",
+    "taken": "Bu ad kullanılıyor.",
+    "badName": "Ad uygun değil.",
+    "gone": "Kulüp bulunamadı.",
+    "membersTab": "Üyeler",
+    "chat": "Kulüp sohbeti",
+    "requests": "Katılma istekleri",
+    "promote": "Yardımcı yap",
+    "demote": "Yardımcılığı al",
+    "kick": "Çıkar",
+    "leave": "Kulüpten ayrıl",
+    "tournament": "Kulüp turnuvası aç",
+    "weekReward": "Kulübün haftayı {{rank}}. bitirdi!",
+    "role": {
+      "owner": "Başkan",
+      "admin": "Yardımcı",
+      "member": "Üye"
+    }
+  },
+  "tour": {
+    "title": "Turnuvalar",
+    "prizes": "Ödüller sadece kupa, rozet ve unvandır; para veya Pi ödülü yoktur.",
+    "create": "Turnuva aç",
+    "createBtn": "Aç",
+    "none": "Şu an açık turnuva yok.",
+    "join": "Katıl",
+    "leave": "Ayrıl",
+    "full": "Turnuva dolu.",
+    "clubOnly": "Bu turnuva sadece kulüp üyelerine açık.",
+    "clubAdminOnly": "Kulüp turnuvasını sadece başkan veya yardımcı açabilir.",
+    "name": "Turnuva adı",
+    "players": "{{n}} oyuncu",
+    "entry": "Giriş (elmas)",
+    "free": "Ücretsiz",
+    "community": "Topluluk (isteğe bağlı)",
+    "communityPh": "Örn. İstanbul Pi Topluluğu",
+    "clubOnlyOpt": "Sadece kulübüme açık",
+    "sponsor": "Sponsor işletme (yönetici)",
+    "clubTag": "Kulüp",
+    "round": "{{n}}. tur",
+    "goMatch": "Maçına git",
+    "status": {
+      "open": "Kayıt açık",
+      "running": "Devam ediyor",
+      "done": "Bitti",
+      "cancelled": "İptal"
+    }
+  },
+  "spec": {
+    "masters": "Ustaları izle",
+    "none": "Şu an izlenebilir masa yok.",
+    "watch": "İzle",
+    "watching": "İzleyici modu",
+    "watchingHand": "Arkadaşının elini izliyorsun",
+    "inviteWatch": "Arkadaşını elimi izlemeye çağır",
+    "invite": "Çağır",
+    "noOnlineFriends": "Çevrimiçi arkadaşın yok.",
+    "err": {
+      "closed": "Bu masa izleyicilere kapalı.",
+      "seated": "Bu masada oyuncusun.",
+      "tournament": "Turnuva masalarında el izleme kapalı.",
+      "notseated": "Oyuncu masada değil.",
+      "noperm": "El izleme için oyuncunun izni gerekiyor.",
+      "conflict": "Masada başka bir arkadaşın da olduğu için el izleme kapalı.",
+      "failed": "İzlenemedi."
+    }
+  },
+  "room": {
+    "players": "Masadaki oyuncular",
+    "giftHint": "Bir oyuncuya dokun: profil kartı, hediye ve tepki.",
+    "birthday": "Bugün {{name}} adlı oyuncunun doğum günü!",
+    "titleUp": "{{name}} artık {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Elmas",
+      "vip": "VIP",
+      "items": "Kozmetik",
+      "earn": "Çip kazan",
+      "history": "Geçmiş"
+    },
+    "gemsNote": "Elmas sadece Pi ile alınır; hediye, kozmetik, VIP ve turnuva girişinde kullanılır. Masalarda bahis olarak kullanılamaz.",
+    "piSoon": "Pi ile ödeme, uygulama Pi Network’te onaylanınca açılacak.",
+    "noChipSale": "Çip satılmaz. Çip; oynayarak, günlük ödülle ve reklam izleyerek kazanılır.",
+    "pack": {
+      "small": "Küçük paket",
+      "medium": "Orta paket",
+      "large": "Büyük paket"
+    },
+    "memo": "Ludora {{n}} elmas",
+    "gemsAdded": "{{n}} elmas hesabına eklendi!",
+    "noGems": "Yeterli elmasın yok.",
+    "owned": "Bu ürün zaten sende.",
+    "vipPitch": "VIP ile her gün daha çok çip, parlayan isim ve aylık özel kozmetik!",
+    "vipActive": "VIP üyeliğin aktif · {{n}} gün kaldı",
+    "vipPerk": {
+      "daily": "Günlük giriş ödülü 1.000 yerine 3.000 çip",
+      "badge": "Profilde ve masada VIP rozeti, parlayan isim",
+      "salon": "VIP salonuna seviye şartı olmadan giriş",
+      "cosmetic": "Her ay özel VIP kozmetiği",
+      "task": "Günlük dördüncü görev"
+    },
+    "vipFair": "VIP oyunda üstünlük sağlamaz: kartlar, zarlar ve eşleşme herkes için aynıdır.",
+    "vipPlan": {
+      "week": "Haftalık",
+      "month": "Aylık"
+    },
+    "vipBought": "VIP üyeliğin başladı!",
+    "noAutoRenew": "Otomatik yenileme yoktur; bitmeden 3 gün önce hatırlatılırsın.",
+    "vipEnding": "VIP üyeliğin {{n}} gün içinde bitiyor",
+    "vipRenew": "Yenilemek için dokun",
+    "slot": {
+      "frame": "Çerçeve",
+      "table": "Masa teması",
+      "back": "Kart arkası",
+      "tile": "Taş deseni",
+      "emoji": "Emoji"
+    },
+    "equip": "Kullan",
+    "unequip": "Çıkar",
+    "equipped": "Kullanılıyor.",
+    "unequipped": "Çıkarıldı.",
+    "bought": "Satın alındı!",
+    "cosmeticNote": "Kozmetikler oyun sonucunu etkilemez.",
+    "earnPitch": "Kendi isteğinle kısa bir ödüllü reklam izle, çip kazan. Zorunlu reklam yoktur.",
+    "adsSoon": "Ödüllü reklamlar, uygulama Pi Reklam Ağı’na kabul edilince açılacak.",
+    "adsLeft": "Bugün {{limit}} reklamdan {{left}} hakkın kaldı.",
+    "adsTomorrow": "Bugünkü reklam hakkın doldu, yarın tekrar gel!",
+    "watchAd": "Reklam izle, {{n}} çip kazan",
+    "adReward": "+{{n}} çip kazandın!",
+    "makeup": "Kaçırdığın bir takvim gününü reklamla doldur ({{n}} hak)",
+    "makeupDone": "Takvimde bir gün dolduruldu!",
+    "nothingMissed": "Bu ay kaçırdığın gün yok.",
+    "ad": {
+      "closed": "Reklam tamamlanmadan kapatıldı.",
+      "unavailable": "Şu an reklam yok, biraz sonra tekrar dene.",
+      "unsupported": "Reklamlar sadece Pi Browser’da izlenebilir.",
+      "error": "Reklam gösterilemedi."
+    },
+    "dailyHint": "Ayrıca her gün giriş ödülün ve günlük görevlerin var.",
+    "noHistory": "Henüz satın alma yok.",
+    "status": {
+      "created": "Başladı",
+      "approved": "Onaylandı",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal",
+      "failed": "Hata"
+    }
+  },
+  "cos": {
+    "frame_neon": "Neon çerçeve",
+    "frame_ocean": "Okyanus çerçeve",
+    "frame_leaf": "Yaprak çerçeve",
+    "frame_royal": "Kraliyet çerçeve",
+    "frame_bronze": "Bronz çerçeve",
+    "frame_silver": "Gümüş çerçeve",
+    "frame_gold": "Altın çerçeve",
+    "frame_animated": "Animasyonlu çerçeve",
+    "frame_birthday": "Doğum günü çerçevesi",
+    "back_ocean": "Okyanus kart arkası",
+    "back_sunset": "Gün batımı kart arkası",
+    "back_geo": "Geometrik kart arkası",
+    "back_forest": "Orman kart arkası",
+    "tile_marble": "Mermer taşlar",
+    "tile_night": "Gece taşları",
+    "table_navy": "Lacivert masa",
+    "table_burgundy": "Bordo masa",
+    "table_wood": "Ahşap masa",
+    "table_master": "Usta masası",
+    "emoji_fun": "Eğlenceli emojiler",
+    "emoji_food": "Lezzetli emojiler",
+    "emoji_sport": "Spor emojileri"
+  },
+  "help": {
+    "title": "Yardım",
+    "tab": {
+      "rules": "Nasıl oynanır?",
+      "faq": "SSS",
+      "support": "Destek"
+    },
+    "scoring": "Puanlama",
+    "replayTutorial": "Öğreticileri yeniden göster",
+    "tutorialReset": "Öğreticiler bir sonraki oyunda yeniden gösterilecek.",
+    "searchFaq": "Soru ara…",
+    "noResults": "Sonuç bulunamadı."
+  },
+  "support": {
+    "topic": {
+      "label": "Konu",
+      "payment": "Ödeme sorunu",
+      "bug": "Hata",
+      "account": "Hesap",
+      "birthday": "Doğum günü değişikliği",
+      "appeal": "İtiraz",
+      "other": "Diğer"
+    },
+    "placeholder": "Sorunu kısaca anlat…",
+    "screenshot": "Ekran görüntüsü (isteğe bağlı)",
+    "send": "Gönder",
+    "sent": "Talebin alındı. Cevap mesaj kutuna gelecek.",
+    "slow": "Çok fazla talep gönderdin, biraz sonra tekrar dene.",
+    "replyNote": "Cevaplar uygulama içi mesaj kutuna gelir."
+  },
+  "tutorial": {
+    "next": "İleri",
+    "skip": "Atla",
+    "start": "Oynamaya başla",
+    "pisti": [
+      "Pişti’ye hoş geldin! Amaç ortadaki kartları toplayıp puan almak.",
+      "Ortadaki en üst kartla aynı değerde bir kart atarsan yığını alırsın.",
+      "Vale (J) ile her zaman yığını alabilirsin.",
+      "Ortada tek kart varken aynı kartla alırsan PİŞTİ: 10 puan! Vale ile Vale pişti 20 puan.",
+      "Takılırsan sol alttaki 💡 İpucu düğmesine dokun."
+    ],
+    "tavla": [
+      "Tavla’ya hoş geldin! Amaç tüm pullarını evine getirip toplamak.",
+      "Sıra sendeyken zarlara dokunup at; oynanabilecek haneler parlar.",
+      "Pula dokun, sonra parlayan hedefe dokun. Çift atarsan dört hamle yaparsın.",
+      "Tek duran pul kırılabilir ve bara gider; önce onu oyuna sokmalısın.",
+      "Rakip hiç pul toplamadan bitirirsen MARS: iki sayı!"
+    ],
+    "okey": [
+      "Okey’e hoş geldin! Amaç 14 taşı seri ve gruplarla dizip 15. taşı atarak bitirmek.",
+      "Seri: aynı renk ardışık sayılar (5-6-7). Grup: aynı sayı farklı renkler (9-9-9).",
+      "Okey taşı joker gibidir; göstergenin bir fazlasıdır.",
+      "Sıra sende: ortadan ya da soldaki oyuncunun attığı taşı çek, sonra bir taş at.",
+      "Taşları sürükleyerek ıstakada dizebilir, “Seriye diz” / “Çifte diz” düğmelerini kullanabilirsin."
+    ],
+    "okey101": [
+      "101 Okey’e hoş geldin! İlk açışta perlerinin toplamı en az 101 olmalı ya da 5 çift ile açmalısın.",
+      "Açtıktan sonra masadaki perlere işleme yapabilirsin.",
+      "Elinde kalan taşlar ceza puanı yazar; az puanlı olan kazanır.",
+      "Okey atarak bitirmek puanları ikiye katlar.",
+      "Takılırsan 💡 İpucu düğmesine dokun."
+    ]
+  },
+  "hint": {
+    "button": "İpucu",
+    "wait": "Şu an senin sıran değil, biraz bekle.",
+    "pistiNow": "{{card}} ile PİŞTİ yap!",
+    "pistiTake": "{{card}} ile ortadaki yığını al.",
+    "pistiJack": "{{card}} (Vale) ile yığını topla.",
+    "pistiSafe": "{{card}} atmak güvenli görünüyor.",
+    "tavlaRoll": "Zarları at.",
+    "tavlaNoMove": "Bu zarla oynanabilecek hamle yok; sıra geçecek.",
+    "tavlaMove": "Önerilen hamleler: {{moves}}",
+    "tavlaHit": "Rakip pulu kır: {{moves}}",
+    "tavlaOff": "Pul topla: {{moves}}",
+    "okeyPile": "Ortadaki desteden çek.",
+    "okeyTake": "Soldaki oyuncunun attığı taşı al, işine yarıyor.",
+    "okeyDiscard": "Şu taşı at: {{tile}}",
+    "okeyFinish": "Elin hazır! {{tile}} taşını atarak bitir.",
+    "o101Draw": "Desteden çek.",
+    "o101Take": "Yandaki taşı al; açmana yardım ediyor.",
+    "o101Open": "Elini açabilirsin (101 ve üzeri).",
+    "o101OpenPairs": "Çiftlerle açabilirsin.",
+    "o101Lay": "Yeni bir per indir.",
+    "o101Attach": "Masadaki bir pere taş işle.",
+    "o101Discard": "Şu taşı at: {{tile}}",
+    "o101Think": "En yüksek puanlı tek taşlarından kurtul."
+  },
+  "faq": {
+    "chips": {
+      "q": "Çip nedir, nasıl kazanılır?",
+      "a": "Çip oyun içi eğlence birimidir. Hoş geldin ödülü, günlük giriş ödülü, görevler, ödüllü reklam, unvan ve sezon ödülleriyle kazanılır. Masalara giriş çiple yapılır."
+    },
+    "gems": {
+      "q": "Elmas nedir?",
+      "a": "Elmas sadece Pi ile alınır; hediye, kozmetik, VIP ve turnuva girişinde kullanılır. Masalarda bahis olarak kullanılamaz, çipe çevrilemez."
+    },
+    "noBuyChips": {
+      "q": "Çip satın alabilir miyim?",
+      "a": "Hayır. Çip hiçbir şekilde satın alınamaz, Pi’ye veya paraya çevrilemez, oyuncular arasında transfer edilemez. Ludora’da kumar yoktur."
+    },
+    "vip": {
+      "q": "VIP ne sağlar?",
+      "a": "Günlük 3.000 çip giriş ödülü, VIP rozeti ve parlayan isim, VIP salonuna seviye şartı olmadan giriş, aylık özel kozmetik ve dördüncü günlük görev. Oyunda üstünlük sağlamaz."
+    },
+    "calendar": {
+      "q": "Aylık giriş takvimi nasıl çalışır?",
+      "a": "O ay giriş yaptığın her gün takvimde bir gün ilerlersin; gün kaçırırsan sıfırlanmaz. 7, 14, 21 ve 28. günlerde sandıklar var. Ayda 3 kez kaçırdığın günü reklamla doldurabilirsin."
+    },
+    "titles": {
+      "q": "Unvanlar nasıl kazanılır?",
+      "a": "Her oyunda kazandığın oyun sayısına göre Çaylak’tan Efsane’ye yükselirsin. Unvanlar kalıcıdır; bot masaları ve aynı kişilerle aşırı tekrar eden galibiyetler sayılmaz."
+    },
+    "friends": {
+      "q": "Nasıl arkadaş eklerim?",
+      "a": "Masada veya salonda bir oyuncuya dokun, “Arkadaş ekle”yi seç ya da Sosyal > Ara bölümünden takma adıyla bul. Mesajlaşma sadece arkadaşlar arasındadır."
+    },
+    "report": {
+      "q": "Birini nasıl şikâyet ederim?",
+      "a": "Oyuncunun kartında “Şikâyet et”e dokun ve kategori seç. Şikâyetin gizlidir; ilgili mesajlar otomatik delil olarak eklenir."
+    },
+    "block": {
+      "q": "Engelleyince ne olur?",
+      "a": "Engellediğin kişi sana mesaj, arkadaşlık isteği, hediye gönderemez, aynı masaya oturamaz ve profil ayrıntılarını göremez."
+    },
+    "delete": {
+      "q": "Hesabımı nasıl silerim?",
+      "a": "Ayarlar > Hesap > “Hesabımı sil”. Talep 30 gün içinde tamamlanır; bu sürede vazgeçebilirsin."
+    },
+    "bots": {
+      "q": "Botlar nedir?",
+      "a": "Bir masada 30 saniye içinde yeterli oyuncu gelmezse boş yerlere bilgisayar oyuncusu oturur. Botlar her zaman “Bot” etiketiyle görünür."
+    },
+    "disconnect": {
+      "q": "Bağlantım koparsa ne olur?",
+      "a": "60 saniye içinde geri dönebilirsin; süre dolunca hamlen otomatik yapılır, sonra yerine bot geçer ve fair play puanın düşer."
+    },
+    "age": {
+      "q": "Yaş sınırı var mı?",
+      "a": "Evet, Ludora yalnızca 18 yaş ve üzeri içindir. Giriş Pi hesabıyla yapılır; doğum tarihi sorulmaz."
+    },
+    "pi": {
+      "q": "Pi ile nasıl giriş yaparım?",
+      "a": "Uygulamayı Pi Browser’da aç ve “Pi ile giriş yap”a dokun. Misafir ilerlemen Pi hesabına bağlanır."
+    },
+    "ads": {
+      "q": "Reklam izlemek zorunlu mu?",
+      "a": "Hayır. Sadece kendi isteğinle izlediğin ödüllü reklamlar var; her izleme çip kazandırır, günde en fazla 20."
+    },
+    "season": {
+      "q": "Sezon nedir?",
+      "a": "Her ay oyun bazında sezon sıralaması tutulur. Ayın sonunda ilk 100’e sezon rozeti ve çip ödülü verilir; unvanlar etkilenmez."
+    },
+    "clubs": {
+      "q": "Kulüpler nasıl çalışır?",
+      "a": "30 kişiye kadar kulüp kurabilir veya katılabilirsin. Üyelerin galibiyetleri kulübe puan kazandırır; haftanın ilk 3 kulübü ödül alır."
+    },
+    "tournaments": {
+      "q": "Turnuvaya nasıl katılırım?",
+      "a": "Turnuvalar ekranından açık bir turnuvaya katıl. Dolunca eşleşmeler otomatik oluşur. Ödüller kupa, rozet ve unvandır."
+    },
+    "spectate": {
+      "q": "Masaları izleyebilir miyim?",
+      "a": "Evet, “Ustaları izle” veya arkadaşının masasından izleyebilirsin. Arkadaşının elini görmek için onun izni gerekir."
+    },
+    "birthday": {
+      "q": "Doğum günümde ne olur?",
+      "a": "Profiline gün ve ayı girersen doğum günü sabahı hediye çip ve elmas, 24 saatlik özel çerçeve ve parti şapkası kazanırsın."
+    },
+    "invite": {
+      "q": "Arkadaş davet ödülü nedir?",
+      "a": "Davet kodunla gelen arkadaşın 5 oyun tamamlayınca sen 2.000 çip + 5 elmas, o 2.000 çip kazanır."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti, 52’lik desteyle 2 veya 4 kişiyle (4 kişide eşli de olur) oynanan bir kart toplama oyunudur.",
+      "steps": [
+        "Başta ortaya 4 kart açılır, en üstteki açıktır; her oyuncuya 4’er kart dağıtılır.",
+        "Sırayla birer kart atılır. Atılan kart ortadaki en üst kartla aynı değerdeyse yığının tamamı alınır.",
+        "Vale (J) her zaman yığını alır.",
+        "Ortada tek kart varken aynı kartla almak Pişti’dir (10 puan); Vale ile Vale pişti 20 puandır.",
+        "Eller bitince yeniden 4’er kart dağıtılır; deste bitince son kartları en son alan oyuncu alır.",
+        "Oyun masa açılırken seçilen hedef puana (101 veya 151) kadar sürer."
+      ],
+      "scoring": [
+        [
+          "Her As",
+          "1"
+        ],
+        [
+          "Her Vale",
+          "1"
+        ],
+        [
+          "Karo 10’u",
+          "3"
+        ],
+        [
+          "Sinek 2’si",
+          "2"
+        ],
+        [
+          "En çok kartı alan",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Vale ile Vale pişti",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla iki kişilik, 15’er pul ve iki zarla oynanan bir yarış oyunudur.",
+      "steps": [
+        "Zarlar sunucuda güvenli şekilde atılır; çift atarsan dört hamle yaparsın.",
+        "Pullar zarlardaki sayılar kadar ilerler; rakibin iki veya daha fazla pulu olan haneye gidilemez.",
+        "Tek duran pul kırılabilir ve bara gider; bardaki pul önce oyuna girmek zorundadır.",
+        "Tüm pulların evindeyken toplamaya başlarsın.",
+        "Oynanabilecek hamle yoksa sıra otomatik geçer.",
+        "Maç uzunluğu masa açılırken seçilir (3, 5 veya 7 sayı)."
+      ],
+      "scoring": [
+        [
+          "Normal kazanma",
+          "1 sayı"
+        ],
+        [
+          "Mars (rakip hiç pul toplamadan)",
+          "2 sayı"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey 4 kişiyle 106 taşla oynanır: 4 renk, 1–13 arası ikişer takım ve 2 sahte okey.",
+      "steps": [
+        "Gösterge taşı açılır; göstergenin bir fazlası okeydir ve joker yerine geçer. Sahte okey, okeyin yerine kullanılır.",
+        "Her oyuncuya 14 taş (başlayana 15) dağıtılır.",
+        "Sırayla ortadan veya soldaki oyuncunun attığı taşı çekip bir taş atarsın.",
+        "Elini seri (aynı renk ardışık) ve gruplarla (aynı sayı farklı renk) tamamlayınca son taşı atarak bitirirsin.",
+        "7 çift ile de bitebilirsin (çifte gitme).",
+        "Göstergeyi ilk elde gösteren oyuncu bonus kazanır.",
+        "Herkes 20 puanla başlar; bir oyuncunun puanı 0’a inince oyun biter ve en yüksek puanlı kazanır."
+      ],
+      "scoring": [
+        [
+          "Normal bitiş",
+          "Rakipler -2"
+        ],
+        [
+          "Okey atarak bitiş",
+          "Rakipler -4"
+        ],
+        [
+          "Çifte giderek bitiş",
+          "Rakipler -4"
+        ],
+        [
+          "Çifte + okey ile bitiş",
+          "Rakipler -8"
+        ],
+        [
+          "Gösterge gösterme",
+          "Rakipler -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey, klasik okey kurallarıyla oynanır; masada eller boyunca biriken bir “çanak” vardır.",
+      "steps": [
+        "Her elde masa girişinden bir pay çanağa eklenir; çanak masanın ortasında sürekli görünür.",
+        "Okey atarak veya çifte giderek biten oyuncu çanağın tamamını kazanır.",
+        "Gösterge yapan oyuncu çanağın yarısını alır.",
+        "Diğer kurallar klasik okeyle aynıdır."
+      ],
+      "scoring": [
+        [
+          "Okey ile bitiş",
+          "Çanağın tamamı"
+        ],
+        [
+          "Çifte ile bitiş",
+          "Çanağın tamamı"
+        ],
+        [
+          "Gösterge",
+          "Çanağın yarısı"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey 4 kişiyle (tekli veya eşli) 106 taşla oynanır; amaç en az ceza puanıyla bitirmektir.",
+      "steps": [
+        "Gösterge ve okey taşı belirlenir; okey joker yerine geçer.",
+        "İlk açış için perlerinin toplamı en az 101 olmalı veya en az 5 çiftle açmalısın.",
+        "Açtıktan sonra kendi ve rakiplerin açtığı perlere işleme yapabilirsin.",
+        "Yandan aldığın taşı aynı tur kullanmak zorundasın.",
+        "Elini bitiren kazanır; elinde kalan taşlar ceza puanı yazar.",
+        "Her el sonunda puan tablosu gösterilir; masada seçilen el sayısı bitince en az puanlı kazanır."
+      ],
+      "scoring": [
+        [
+          "Eli bitiren",
+          "-101"
+        ],
+        [
+          "Hiç açamayan",
+          "+202"
+        ],
+        [
+          "Açan, elinde kalan taşlar",
+          "Taşların toplamı"
+        ],
+        [
+          "Okey atarak bitiş",
+          "Puanlar ×2"
+        ],
+        [
+          "Çiftle veya elden bitiş",
+          "Puanlar ×2"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Yönetim"
   }
 }

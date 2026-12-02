@@ -1,0 +1,226 @@
+// Uygulama geneli katmanlar: oyuncu karti, bildirim baloncugu (davet, duyuru, hediye), kutlamalar
+// (unvan, basarim, seviye, dogum gunu), global duyuru seridi (dakikada en fazla 1) ve yildizli gokyuzu gosterisi.
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSocial, type InboxItem } from '../net/social';
+import { useProfile } from '../net/profile';
+import { useSettings } from '../net/settings';
+import { callGame, supabase } from '../net/supabase';
+import { PlayerCardHost } from '../social/PlayerCard';
+import { TitleIcon } from '../progress/TitleBadge';
+import { formatNumber } from '../ui/format';
+import { play } from '../ui/sfx';
+import { giftOf } from '../server/catalog';
+import type { Nav } from '../App';
+
+interface Banner {
+  id: number;
+  kind: string;
+  data: { gift: string; toName: string; fromName: string; birthday?: boolean; to?: string };
+}
+
+export function Overlays({ nav, inGame }: { nav: Nav; inGame: boolean }) {
+  return (
+    <>
+      <PlayerCardHost onMessage={(id) => nav({ name: 'messages', dm: id })} />
+      <InboxToast nav={nav} inGame={inGame} />
+      <BannerTicker />
+      <BirthdayWelcome />
+    </>
+  );
+}
+
+function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
+  const { t, i18n } = useTranslation();
+  const social = useSocial();
+  const prof = useProfile();
+  const it = social?.toast;
+  const [celebrate, setCelebrate] = useState<InboxItem | null>(null);
+
+  useEffect(() => {
+    if (!it) return;
+    play(it.kind === 'gift' ? 'gift' : 'notify');
+    if (it.kind === 'system' && ['title', 'achievement', 'levelup', 'tournamentWon', 'season'].includes(it.data?.type)) {
+      setCelebrate(it);
+      social?.dismissToast();
+      prof?.refresh();
+      return;
+    }
+    const id = window.setTimeout(() => social?.dismissToast(), 8000);
+    return () => window.clearTimeout(id);
+  }, [it]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <>
+      {it && (
+        <div className={`toast ${inGame ? 'toast--game' : ''}`} role="status">
+          {it.kind === 'invite' && it.data?.tournament ? (
+            <>
+              <span>🏆 {t('toast.tournamentMatch', { name: it.body })}</span>
+              <button className="btn btn--sm" onClick={() => (social?.dismissToast(), nav({ name: 'online', game: it.data.game, roomId: it.data.roomId }))}>
+                {t('toast.go')}
+              </button>
+            </>
+          ) : it.kind === 'invite' && it.data?.watch ? (
+            <>
+              <span>👀 {t('toast.watchInvite', { name: it.body })}</span>
+              <button className="btn btn--sm" onClick={() => (social?.dismissToast(), nav({ name: 'online', game: 'okey', spectate: { roomId: it.data.roomId, handOf: it.data.from } }))}>
+                {t('toast.watch')}
+              </button>
+            </>
+          ) : it.kind === 'invite' ? (
+            <>
+              <span>🎲 {t('toast.tableInvite', { name: it.body, game: t(`games.${it.data?.game}.name`) })}</span>
+              <button className="btn btn--sm" onClick={() => (social?.dismissToast(), nav({ name: 'online', game: it.data.game, roomId: it.data.roomId }))}>
+                {t('toast.join')}
+              </button>
+            </>
+          ) : it.kind === 'gift' ? (
+            <span>
+              {giftOf(it.title)?.emoji} {t('toast.gift', { name: it.body, gift: t(`gift.${it.title}`) })}
+            </span>
+          ) : it.kind === 'announcement' ? (
+            <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
+              📢 {it.title}
+            </button>
+          ) : it.kind === 'birthday' && it.data?.type === 'friendBirthday' ? (
+            <span>🎂 {t('toast.friendBirthday', { name: it.body })}</span>
+          ) : (
+            <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
+              ✉️ {t('toast.newMessage')}
+            </button>
+          )}
+          <button className="iconbtn iconbtn--sm" onClick={() => social?.dismissToast()} aria-label={t('common.close')}>
+            ✕
+          </button>
+        </div>
+      )}
+      {celebrate && (
+        <div className="celebrate" role="dialog" aria-modal="true" onClick={() => setCelebrate(null)}>
+          <div className="celebrate__box">
+            <div className="celebrate__confetti" aria-hidden="true">
+              {Array.from({ length: 18 }, (_, i) => (
+                <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 6) * 0.12}s`, background: ['#f2795b', '#f3c969', '#7fd3f0', '#7fe0a8'][i % 4] }} />
+              ))}
+            </div>
+            {celebrate.data.type === 'title' && <TitleIcon title={celebrate.data.title} game={celebrate.data.game} size={120} />}
+            <h2>
+              {celebrate.data.type === 'title'
+                ? t('celebrate.title', { title: t(`title.${celebrate.data.title}`), game: t(`games.${celebrate.data.game}.name`) })
+                : celebrate.data.type === 'levelup'
+                  ? t('celebrate.level', { n: celebrate.data.level })
+                  : celebrate.data.type === 'achievement'
+                    ? t('celebrate.achievement', { name: t(`ach.${celebrate.data.id}.name`) })
+                    : celebrate.data.type === 'season'
+                      ? t('celebrate.season', { rank: celebrate.data.rank, game: t(`games.${celebrate.data.game}.name`) })
+                      : t('celebrate.tournament')}
+            </h2>
+            {!!celebrate.data.chips && (
+              <p className="celebrate__reward">
+                <i className="chipicon" /> +{formatNumber(celebrate.data.chips, i18n.language)}
+              </p>
+            )}
+            <button className="btn btn--gold" onClick={() => setCelebrate(null)}>
+              {t('daily.great')}
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Global duyuru seridi: dogum gunu onurlandirmalari ve buyuk hediyeler. Dakikada en fazla 1; ayarlardan kapatilabilir. */
+function BannerTicker() {
+  const { t } = useTranslation();
+  const { settings } = useSettings();
+  const social = useSocial();
+  const [cur, setCur] = useState<Banner | null>(null);
+  const [show, setShow] = useState<Banner | null>(null);
+  const queue = useRef<Banner[]>([]);
+  const lastAt = useRef(0);
+
+  useEffect(() => {
+    if (!supabase || !settings.globalBanners) return;
+    const ch = supabase
+      .channel('banners')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'banners' }, (p) => {
+        const b = p.new as Banner;
+        if (b.kind === 'show') setShow(b);
+        queue.current.push(b);
+      })
+      .subscribe();
+    const id = window.setInterval(() => {
+      if (!queue.current.length || Date.now() - lastAt.current < 60_000) return;
+      lastAt.current = Date.now();
+      setCur(queue.current.shift()!);
+      window.setTimeout(() => setCur(null), 12_000);
+    }, 2000);
+    return () => {
+      supabase?.removeChannel(ch);
+      window.clearInterval(id);
+    };
+  }, [settings.globalBanners]);
+
+  useEffect(() => {
+    if (!show) return;
+    const id = window.setTimeout(() => setShow(null), 5000);
+    return () => window.clearTimeout(id);
+  }, [show]);
+
+  const g = cur ? giftOf(cur.data.gift) : null;
+  return (
+    <>
+      {cur && (
+        <div className="ticker" role="status">
+          <span className="ticker__text">
+            {g?.emoji}{' '}
+            {cur.data.birthday ? t('banner.birthday', { to: cur.data.toName, from: cur.data.fromName, gift: t(`gift.${cur.data.gift}`) }) : t('banner.gift', { to: cur.data.toName, from: cur.data.fromName, gift: t(`gift.${cur.data.gift}`) })}
+          </span>
+          {cur.data.to && (
+            <button className="btn btn--sm btn--gold" onClick={() => social?.openCard(cur.data.to!)}>
+              {t('banner.congrats')}
+            </button>
+          )}
+        </div>
+      )}
+      {show && settings.globalBanners && (
+        <div className="starsky" aria-hidden="true">
+          <div className="starsky__stars" />
+          <p className="starsky__name">{show.data.toName}</p>
+        </div>
+      )}
+    </>
+  );
+}
+
+function BirthdayWelcome() {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const [open, setOpen] = useState(true);
+  const g = prof?.birthdayGift;
+  if (!g || !open) return null;
+  return (
+    <div className="celebrate" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
+      <div className="celebrate__box">
+        <div className="celebrate__big" aria-hidden="true">
+          🎂🥳
+        </div>
+        <h2>{t('bday.happy', { name: prof?.profile?.name ?? '' })}</h2>
+        <p className="celebrate__reward">
+          <i className="chipicon" /> +{formatNumber(g.chips, i18n.language)} · 💎 +{g.gems}
+        </p>
+        <p className="field__hint">{t('bday.frame')}</p>
+        <button
+          className="btn btn--gold"
+          onClick={() => {
+            setOpen(false);
+            callGame('inboxRead', { all: true }).catch(() => {});
+          }}
+        >
+          {t('daily.great')}
+        </button>
+      </div>
+    </div>
+  );
+}

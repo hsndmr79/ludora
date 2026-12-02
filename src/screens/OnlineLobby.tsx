@@ -1,10 +1,16 @@
 // Cevrimici oyun salonu: misafir adi, acik masalar, masa acma, hizli oyun, bekleme ekrani.
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { callGame, ensureSession, onlineAvailable, saveName, savedName } from '../net/supabase';
 import { useRoom, useRoomList, type RoomWithSeats } from '../net/rooms';
 import { useProfile } from '../net/profile';
+import { useSocial, type PublicCard } from '../net/social';
+import { ChatPanel } from '../social/ChatPanel';
+import { RoomOverlay } from '../online/RoomOverlay';
+import { UserAvatar } from '../ui/UserAvatar';
+import { Flag } from '../ui/Flag';
+import type { Nav } from '../App';
 import { canEnterSalon, payouts, SALONS, salonOf, XP_PLAY, XP_WIN, type SalonId } from '../server/economy';
 import { formatCompact, formatNumber } from '../ui/format';
 
@@ -19,6 +25,9 @@ type GameId = OnlineGameId;
 interface Props {
   game: GameId;
   onExit: () => void;
+  initialRoom?: string;
+  spectate?: { roomId: string; handOf?: string };
+  nav?: Nav;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -33,12 +42,20 @@ function describe(t: any, game: GameId, config: any): string {
   return '';
 }
 
-export function OnlineLobby({ game, onExit }: Props) {
+export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
   const { t, i18n } = useTranslation();
   const prof = useProfile();
   const [name, setName] = useState(prof?.profile?.nickname ?? savedName());
   const [nameDraft, setNameDraft] = useState(savedName());
-  const [roomId, setRoomId] = useState<string | null>(null);
+  const [roomId, setRoomId] = useState<string | null>(initialRoom ?? null);
+  const [watch, setWatch] = useState<{ roomId: string; handOf?: string } | null>(spectate ?? null);
+  const [lobbyTab, setLobbyTab] = useState<'tables' | 'players' | 'chat'>('tables');
+  const [priv, setPriv] = useState(false);
+  const [password, setPassword] = useState('');
+  const [allowSpec, setAllowSpec] = useState(true);
+  const [askPass, setAskPass] = useState<string | null>(null);
+  const [passTry, setPassTry] = useState('');
+  const social = useSocial();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [create, setCreate] = useState(false);
@@ -52,6 +69,20 @@ export function OnlineLobby({ game, onExit }: Props) {
   const [ready, setReady] = useState(false);
   const [salon, setSalon] = useState<SalonId>('acemi');
   const [stake, setStake] = useState(100);
+
+  useEffect(() => {
+    if (!roomId && !watch) social?.setWhere(`lobby:${game}:${salon}`);
+  }, [roomId, watch, game, salon]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!watch) return;
+    callGame('spectate', { roomId: watch.roomId, handOf: watch.handOf }).catch((e) => {
+      const k = String(e?.message ?? '');
+      setError(t(`spec.err.${k.split(':')[1] ?? 'failed'}`, { defaultValue: t('online.failed') }));
+      if (!k.includes('noperm') && !k.includes('conflict') && !k.includes('tournament')) setWatch(null);
+      else callGame('spectate', { roomId: watch.roomId }).catch(() => setWatch(null));
+    });
+  }, [watch?.roomId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!onlineAvailable) return;
@@ -74,7 +105,31 @@ export function OnlineLobby({ game, onExit }: Props) {
   const p = prof?.profile;
   const salonBlock = p ? canEnterSalon(salonOf(salon), { chips: p.chips, xp: p.xp, vip: p.vip }) : null;
 
-  if (roomId) return <RoomScreen game={game} roomId={roomId} onLeave={() => setRoomId(null)} />;
+  if (watch)
+    return (
+      <RoomScreen
+        game={game}
+        roomId={watch.roomId}
+        spectator
+        handOf={watch.handOf}
+        onLeave={() => {
+          callGame('unwatch', { roomId: watch.roomId }).catch(() => {});
+          setWatch(null);
+          if (spectate) onExit();
+        }}
+      />
+    );
+  if (roomId)
+    return (
+      <RoomScreen
+        game={game}
+        roomId={roomId}
+        onLeave={() => {
+          setRoomId(null);
+          if (initialRoom) onExit();
+        }}
+      />
+    );
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -92,14 +147,25 @@ export function OnlineLobby({ game, onExit }: Props) {
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game, name, salon, stake, config: game === 'tavla' ? { matchLength } : game === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength } : game === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
       setCreate(false);
       setRoomId(r.roomId);
     });
-  const doJoin = (id: string) =>
+  const doJoin = (id: string, pass?: string) =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('join', { roomId: id, name });
+      const r = await callGame<{ roomId: string }>('join', { roomId: id, name, password: pass });
       setRoomId(r.roomId);
+    });
+  const quick = () =>
+    run(async () => {
+      const r = await callGame<{ roomId?: string; join?: string; create?: any }>('quickMatch', { game, salon });
+      if (r.roomId) return setRoomId(r.roomId);
+      if (r.join) {
+        const j = await callGame<{ roomId: string }>('join', { roomId: r.join, name });
+        return setRoomId(j.roomId);
+      }
+      const c = await callGame<{ roomId: string }>('create', { game, name, ...r.create });
+      setRoomId(c.roomId);
     });
 
   return (
@@ -151,15 +217,31 @@ export function OnlineLobby({ game, onExit }: Props) {
             }}
           />
           <div className="lobby__actions">
+            <button className="btn btn--gold" disabled={!ready || busy || !!salonBlock} onClick={quick}>
+              ⚡ {t('online.quick')}
+            </button>
             <button className="btn" disabled={!ready || busy || !!salonBlock} onClick={() => setCreate(true)}>
               {t('online.createTable')}
             </button>
           </div>
+          <div className="seg">
+            {(['tables', 'players', 'chat'] as const).map((k) => (
+              <button key={k} className={lobbyTab === k ? 'is-on' : ''} onClick={() => setLobbyTab(k)}>
+                {t(`online.tab.${k}`)}
+              </button>
+            ))}
+          </div>
           {error && <p className="net-error-inline">{error}</p>}
-          <h2 className="home__title">{t('online.openTables')}</h2>
           {salonBlock && <p className="net-error-inline">{t(`salon.denied.${salonBlock}`)}</p>}
-          <RoomList game={game} salon={salon} onJoin={doJoin} busy={busy || !ready || !!salonBlock} />
-          <p className="field__hint">{t('online.testTip')}</p>
+          {lobbyTab === 'tables' && (
+            <>
+              <h2 className="home__title">{t('online.openTables')}</h2>
+              <RoomList game={game} salon={salon} onJoin={(id, isPriv) => (isPriv ? (setAskPass(id), setPassTry('')) : doJoin(id))} busy={busy || !ready || !!salonBlock} />
+              <p className="field__hint">{t('online.testTip')}</p>
+            </>
+          )}
+          {lobbyTab === 'players' && <SalonPlayers where={`lobby:${game}:${salon}`} />}
+          {lobbyTab === 'chat' && <ChatPanel channel={`lobby:${game}:${salon}`} inline title={t('chat.salon', { salon: t(`salon.${salon}`) })} />}
         </>
       )}
 
@@ -257,18 +339,106 @@ export function OnlineLobby({ game, onExit }: Props) {
             </div>
           </div>
           <p className="field__hint">{t('salon.createNote', { salon: t(`salon.${salon}`), stake: formatNumber(stake, i18n.language) })}</p>
+          <label className="switchrow">
+            <span>
+              <strong>{t('online.private')}</strong>
+              <small>{t('online.privateHint')}</small>
+            </span>
+            <input type="checkbox" role="switch" checked={priv} onChange={(e) => setPriv(e.target.checked)} />
+          </label>
+          {priv && <input className="textin" required inputMode="numeric" maxLength={8} value={password} onChange={(e) => setPassword(e.target.value.replace(/\D/g, ''))} placeholder={t('online.passwordPh')} />}
+          <label className="switchrow">
+            <span>
+              <strong>{t('online.allowSpec')}</strong>
+            </span>
+            <input type="checkbox" role="switch" checked={allowSpec} onChange={(e) => setAllowSpec(e.target.checked)} />
+          </label>
           <p className="field__hint">{t('online.botsAfter')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setCreate(false)}>
               {t('common.cancel')}
             </button>
-            <button className="btn" disabled={busy} onClick={doCreate}>
+            <button className="btn" disabled={busy || (priv && password.length < 4)} onClick={doCreate}>
               {t('online.create')}
             </button>
           </div>
         </Modal>
       )}
+      {askPass && (
+        <Modal title={t('online.passwordTitle')} onClose={() => setAskPass(null)}>
+          <input className="textin" inputMode="numeric" maxLength={8} value={passTry} onChange={(e) => setPassTry(e.target.value.replace(/\D/g, ''))} placeholder={t('online.passwordPh')} autoFocus />
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setAskPass(null)}>
+              {t('common.cancel')}
+            </button>
+            <button
+              className="btn"
+              disabled={!passTry}
+              onClick={() => {
+                const id = askPass;
+                setAskPass(null);
+                doJoin(id, passTry);
+              }}
+            >
+              {t('online.join')}
+            </button>
+          </div>
+        </Modal>
+      )}
     </main>
+  );
+}
+
+/** Salondaki cevrimici oyuncular: arkadaslar ustte; dokununca profil karti. */
+function SalonPlayers({ where }: { where: string }) {
+  const { t } = useTranslation();
+  const social = useSocial();
+  const [list, setList] = useState<(PublicCard & { friend?: boolean })[] | null>(null);
+  const [q, setQ] = useState('');
+  const [sort, setSort] = useState<'friends' | 'level'>('friends');
+  useEffect(() => {
+    const load = () => callGame<{ players: any[] }>('lobbyPlayers', { where }).then((r) => setList(r.players)).catch(() => setList([]));
+    load();
+    const id = window.setInterval(load, 30_000);
+    return () => window.clearInterval(id);
+  }, [where]);
+  if (!list) return <p className="field__hint">{t('online.loading')}</p>;
+  const shown = list
+    .filter((p) => !q || p.name.toLocaleLowerCase().includes(q.toLocaleLowerCase()))
+    .sort((a, b) => (sort === 'friends' ? Number(!!b.friend) - Number(!!a.friend) || b.level - a.level : b.level - a.level));
+  return (
+    <>
+      <div className="nickrow">
+        <input className="textin" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('friends.searchPh')} />
+        <div className="seg">
+          <button className={sort === 'friends' ? 'is-on' : ''} onClick={() => setSort('friends')}>
+            {t('online.sortFriends')}
+          </button>
+          <button className={sort === 'level' ? 'is-on' : ''} onClick={() => setSort('level')}>
+            {t('online.sortLevel')}
+          </button>
+        </div>
+      </div>
+      {shown.length === 0 && <p className="lobby__empty">{t('online.noPlayers')}</p>}
+      <ul className="flist">
+        {shown.slice(0, 60).map((p) => (
+          <li key={p.id} className="frow">
+            <button className="frow__who" onClick={() => social?.openCard(p.id)}>
+              <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={40} />
+              <span className="frow__meta">
+                <strong>
+                  {p.friend && '🤝 '}
+                  {p.name} <Flag code={p.country} size={14} />
+                </strong>
+                <small>
+                  {t('profile.level', { n: p.level })} · {p.where?.startsWith('room:') ? t('online.playing') : t('online.idle')}
+                </small>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -297,7 +467,7 @@ function SalonTabs({ value, onChange }: { value: SalonId; onChange: (s: SalonId)
   );
 }
 
-function RoomList({ game, salon, onJoin, busy }: { game: GameId; salon: SalonId; onJoin: (id: string) => void; busy: boolean }) {
+function RoomList({ game, salon, onJoin, busy }: { game: GameId; salon: SalonId; onJoin: (id: string, isPrivate: boolean) => void; busy: boolean }) {
   const { t, i18n } = useTranslation();
   const chips = useProfile()?.profile?.chips ?? 0;
   const { rooms: all, loading } = useRoomList(game);
@@ -313,7 +483,10 @@ function RoomList({ game, salon, onJoin, busy }: { game: GameId; salon: SalonId;
         return (
           <li key={r.id} className="roomlist__item">
             <div>
-              <strong>{t('online.tableOf', { name: host })}</strong>
+              <strong>
+                {r.is_private && '🔒 '}
+                {(r as any).sponsor?.name ? `★ ${(r as any).sponsor.name}` : t('online.tableOf', { name: host })}
+              </strong>
               <span>{describe(t, game, r.config)}</span>
               <span className="roomlist__stake">
                 <i className="chipicon" aria-hidden="true" /> {formatNumber(r.stake ?? 0, i18n.language)}
@@ -322,7 +495,7 @@ function RoomList({ game, salon, onJoin, busy }: { game: GameId; salon: SalonId;
             <span className="roomlist__seats">
               {filled}/{r.seats}
             </span>
-            <button className="btn" disabled={busy || full || chips < (r.stake ?? 0)} onClick={() => onJoin(r.id)}>
+            <button className="btn" disabled={busy || full || chips < (r.stake ?? 0)} onClick={() => onJoin(r.id, r.is_private)}>
               {t('online.join')}
             </button>
           </li>
@@ -332,9 +505,19 @@ function RoomList({ game, salon, onJoin, busy }: { game: GameId; salon: SalonId;
   );
 }
 
-function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; onLeave: () => void }) {
+function RoomScreen({ game, roomId, onLeave, spectator = false, handOf }: { game: GameId; roomId: string; onLeave: () => void; spectator?: boolean; handOf?: string }) {
   const { t, i18n } = useTranslation();
-  const live = useRoom(roomId);
+  const live0 = useRoom(roomId);
+  const social = useSocial();
+  useEffect(() => {
+    social?.setWhere(`room:${roomId}:${game}`);
+  }, [roomId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Izleyici: eli izlenen oyuncunun koltugundan (yoksa 0) bakar; hamle yapamaz
+  const live = useMemo(() => {
+    if (!spectator) return live0;
+    const handSeat = handOf ? (live0.seats.find((s) => s.user_id === handOf)?.seat ?? 0) : 0;
+    return { ...live0, mySeat: handSeat, hand: live0.watchHand ?? [] };
+  }, [live0, spectator, handOf]);
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 500);
@@ -356,6 +539,7 @@ function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; o
   if ((live.room.status === 'playing' || live.room.status === 'finished') && live.pub) {
     return (
       <Suspense fallback={null}>
+        <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
         {live.room.status === 'finished' && live.room.result && <SettleBanner result={live.room.result} seat={live.seats.find((s) => s.user_id === live.userId)?.seat ?? -1} />}
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}

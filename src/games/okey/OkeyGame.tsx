@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
 import { discard, draw, finish, newGame, nextHand, showIndicator, takeableDiscard, type OkeyConfig, type OkeyState } from './engine';
 import { botShouldShow, chooseDiscard, chooseDraw } from './bot';
+import { Coach, type Hint } from '../../progress/Coach';
+import { play as sfx } from '../../ui/sfx';
 import { OkeyBoard } from './OkeyBoard';
 
 const ME = 0;
@@ -23,6 +25,7 @@ export default function OkeyGame({ config, onExit }: Props) {
   const bots = [false, true, true, true];
 
   const update = (next: OkeyState) => {
+    if (next !== stateRef.current) sfx(next.phase === 'handOver' || next.phase === 'gameOver' ? 'win' : 'tile');
     stateRef.current = next;
     setState(next);
   };
@@ -50,7 +53,19 @@ export default function OkeyGame({ config, onExit }: Props) {
     return () => window.clearTimeout(id);
   }, [state]);
 
+  const hint = (): Hint | null => {
+    const s = stateRef.current;
+    if (s.turn !== ME || s.phase === 'handOver' || s.phase === 'gameOver') return null;
+    if (s.phase === 'draw') return { key: takeableDiscard(s, ME) && chooseDraw(s, ME, cryptoRng) === 'discard' ? 'okeyTake' : 'okeyPile' };
+    const d = chooseDiscard(s, ME, cryptoRng);
+    const tile = s.hands[ME].find((x) => x.id === d.tileId);
+    const name = tile ? (tile.fake ? '★' : `${tile.num}`) : '?';
+    return { key: d.finish ? 'okeyFinish' : 'okeyDiscard', params: { tile: name, color: tile ? tile.color : 0 } };
+  };
+
   return (
+    <>
+    <Coach game="okey" hint={hint} />
     <OkeyBoard
       state={state}
       me={ME}
@@ -64,5 +79,6 @@ export default function OkeyGame({ config, onExit }: Props) {
       onRestart={() => update(newGame(config, cryptoRng))}
       onExit={onExit}
     />
+    </>
   );
 }

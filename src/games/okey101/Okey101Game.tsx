@@ -5,6 +5,8 @@ import { cryptoRng } from '../cards';
 import { isJoker } from '../okey/tiles';
 import { attach, discard, drawPile, layMeld, newGame, nextHand, open, returnDiscard, swapOkey, takeDiscard, type Okey101Config, type Okey101State } from './engine';
 import { planDraw, planPlay, type BotAction } from './bot';
+import { Coach, type Hint } from '../../progress/Coach';
+import { play as sfx } from '../../ui/sfx';
 import { Okey101Board } from './Okey101Board';
 
 const ME = 0;
@@ -46,6 +48,7 @@ export default function Okey101Game({ config, onExit }: Props) {
   const bots = [false, true, true, true];
 
   const update = (next: Okey101State) => {
+    if (next !== stateRef.current) sfx(next.phase === 'handOver' || next.phase === 'gameOver' ? 'win' : 'tile');
     stateRef.current = next;
     setState(next);
   };
@@ -87,7 +90,29 @@ export default function Okey101Game({ config, onExit }: Props) {
     return () => window.clearTimeout(id);
   }, [state]);
 
+  const hint = (): Hint | null => {
+    const s = stateRef.current;
+    if (s.turn !== ME || s.phase === 'handOver' || s.phase === 'gameOver') return null;
+    try {
+      if (s.phase === 'draw') return { key: planDraw(s, ME).type === 'take' ? 'o101Take' : 'o101Draw' };
+      const a = planPlay(s, ME, cryptoRng)[0];
+      if (!a) return null;
+      if (a.type === 'open') return { key: a.kind === 'pairs' ? 'o101OpenPairs' : 'o101Open' };
+      if (a.type === 'lay') return { key: 'o101Lay' };
+      if (a.type === 'attach') return { key: 'o101Attach' };
+      if (a.type === 'discard') {
+        const tile = s.hands[ME].find((x) => x.id === a.tileId);
+        return { key: 'o101Discard', params: { tile: tile ? (tile.fake ? '★' : tile.num) : '?' } };
+      }
+      return { key: 'o101Think' };
+    } catch {
+      return null;
+    }
+  };
+
   return (
+    <>
+    <Coach game="okey101" hint={hint} />
     <Okey101Board
       state={state}
       me={ME}
@@ -104,5 +129,6 @@ export default function Okey101Game({ config, onExit }: Props) {
       onRestart={() => update(newGame(config, cryptoRng))}
       onExit={onExit}
     />
+    </>
   );
 }

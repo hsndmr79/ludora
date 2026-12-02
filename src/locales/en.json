@@ -10,7 +10,8 @@
     "backToMenu": "Main menu",
     "gotIt": "Got it",
     "cancel": "Cancel",
-    "bot": "Bot"
+    "bot": "Bot",
+    "close": "Close"
   },
   "home": {
     "previewNote": "Preview version: you can practise against the computer for now. Tables with real players are coming soon.",
@@ -47,7 +48,9 @@
     "practiceVsBot": "Practice vs bots",
     "practiceVsBotDesc": "With computer players, no internet needed.",
     "playOnline": "Play online",
-    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 30 seconds."
+    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 30 seconds.",
+    "learn": "How to play",
+    "learnDesc": "Learn the rules step by step with pictures"
   },
   "games": {
     "pisti": {
@@ -286,7 +289,23 @@
     "leaveText": "If you leave, a bot will take your seat.",
     "moveFailed": "Move could not be sent; the table was refreshed.",
     "nextHandSoon": "Next hand starts shortly… {{n}}",
-    "sec": "s"
+    "sec": "s",
+    "quick": "Quick match",
+    "tab": {
+      "tables": "Tables",
+      "players": "Players",
+      "chat": "Chat"
+    },
+    "private": "Password table",
+    "privateHint": "Only people who know the password can join",
+    "passwordPh": "4–8 digit password",
+    "passwordTitle": "Table password",
+    "allowSpec": "Open to spectators",
+    "sortFriends": "Friends",
+    "sortLevel": "Level",
+    "noPlayers": "No other players in this room right now.",
+    "playing": "Playing",
+    "idle": "Idle"
   },
   "profile": {
     "title": "Profile",
@@ -310,8 +329,36 @@
       "profanity": "This nickname is not allowed.",
       "chars": "Only letters, numbers, spaces and _ . - are allowed.",
       "length": "Nickname must be 3–20 characters.",
-      "failed": "Could not save, please try again."
-    }
+      "failed": "Could not save, please try again.",
+      "countryWait": "Country can be changed once every 30 days.",
+      "realName": "Full name is not valid (3–40 letters)."
+    },
+    "titles": "Titles",
+    "toNext": "{{n}} wins to {{title}}",
+    "maxTitle": "Highest title!",
+    "record": "{{w}} W · {{l}} L · {{p}}%",
+    "titleNote": "Titles are permanent. Wins at bot tables don’t count towards titles.",
+    "badges": "Badge showcase",
+    "trophies": "Tournament trophies",
+    "bdayMemories": "Birthday memories",
+    "realName": "Full name (optional)",
+    "realNamePh": "e.g. Jane Smith",
+    "country": "Country",
+    "chooseCountry": "Choose country",
+    "suggestCountry": "Suggested: {{name}} — confirm",
+    "showFlag": "Show my flag",
+    "showFlagHint": "If off, a globe icon is shown instead",
+    "countryNote": "Your country is suggested from your device region; location is never used. It can be changed once every 30 days.",
+    "birthday": "My birthday",
+    "day": "Day",
+    "month": "Month",
+    "bdayNote": "Only day and month are asked. It is entered once; changing it requires a support request.",
+    "bdayChange": "Request a change",
+    "uploadPhoto": "Upload photo",
+    "removePhoto": "Remove photo",
+    "photoNote": "Photos are resized to 256×256. Inappropriate photos are removed after reports.",
+    "photoSaved": "Your photo was saved.",
+    "photoFailed": "Photo upload failed."
   },
   "daily": {
     "title": "Monthly login reward",
@@ -338,5 +385,937 @@
       "chips": "Not enough chips for this room. Claim your daily reward, watch an ad or play a lower room."
     },
     "stake": "Table entry"
+  },
+  "nav": {
+    "main": "Main menu",
+    "home": "Games",
+    "social": "Social",
+    "messages": "Messages",
+    "shop": "Shop",
+    "profile": "Profile"
+  },
+  "pi": {
+    "login": "Sign in with Pi",
+    "loginWhy": "Link your progress to your Pi account and get the verified Pioneer mark.",
+    "loginFailed": "Could not sign in with Pi. Make sure you opened Ludora in Pi Browser and try again."
+  },
+  "gate": {
+    "welcome": "Welcome to Ludora!",
+    "intro": "Play Pişti, Tavla (backgammon), Okey and 101 Okey with Pioneers from all over the world.",
+    "adult": "Ludora is for users aged 18 and over only.",
+    "noGambling": "No gambling: no game can win or lose real money or Pi.",
+    "chips": "Chips cannot be bought, converted to Pi or money, or transferred.",
+    "acceptTerms": "I have read and accept the",
+    "acceptPrivacy": "I have read and accept the",
+    "continue": "Accept and continue"
+  },
+  "blocked": {
+    "ageTitle": "Access denied",
+    "age": "Access to these games has been denied because you are under 18 years of age.",
+    "suspendedTitle": "Your account is temporarily suspended",
+    "suspended": "Your account has been suspended for a while due to behaviour against the community guidelines.",
+    "reasonHint": "It reopens automatically when the period ends.",
+    "appeal": "If you think this is a mistake, send an appeal:",
+    "send": "Send appeal",
+    "appealSent": "Your appeal was received and will be reviewed soon."
+  },
+  "legal": {
+    "menu": "Legal",
+    "updated": "Updated: {{date}}",
+    "draft": "This text is a draft and will be reviewed by a lawyer before launch.",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "app": "App",
+    "account": "Account",
+    "sound": "Sound effects",
+    "soundHint": "Card, dice, checker and tile sounds",
+    "reduceMotion": "Reduce animations",
+    "reduceMotionHint": "Smoother on older phones",
+    "lightTheme": "Light theme",
+    "lightThemeHint": "Dark theme is the default",
+    "tips": "Tips",
+    "tipsHint": "Hint button and tutorials at practice tables",
+    "globalBanners": "Global announcements",
+    "globalBannersHint": "Birthday celebrations and big gift banners",
+    "pranks": "Prank reactions",
+    "pranksHint": "If off, nobody can send you prank reactions",
+    "piLinked": "Linked to Pi account: {{name}}",
+    "guestNote": "You are playing as a guest. Pi sign-in will open once the app is live on Pi.",
+    "delete": "Delete my account",
+    "deleteWarn": "Your request is processed within 30 days and you can cancel it during that time. Chips, gems, badges and friends are permanently deleted.",
+    "deleteConfirm": "Yes, delete",
+    "deletePending": "Your deletion request was received and will be completed within 30 days.",
+    "deleteCancel": "Cancel deletion request",
+    "publicLinks": "Public link:"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "friendReq": "Who can send me friend requests?",
+    "req_all": "Everyone",
+    "req_fof": "Friends of friends",
+    "req_none": "Nobody",
+    "hideOnline": "Hide my online status",
+    "hideOnlineHint": "You won’t appear in room player lists",
+    "hideChips": "Hide my chip balance",
+    "hideChipsHint": "Your balance is hidden on your player card",
+    "handWatch": "Friends can watch my hand",
+    "handWatchHint": "Friends who want to learn can watch your game live",
+    "nickOnly": "Show only my nickname to others",
+    "nickOnlyHint": "Your full name stays private",
+    "birthdayBanner": "My name may appear on my birthday",
+    "birthdayBannerHint": "You appear in the global celebration banner"
+  },
+  "chat": {
+    "title": "Chat",
+    "table": "Table chat",
+    "lobby": "Lobby chat",
+    "salon": "{{salon}} room chat",
+    "spectators": "Spectator chat",
+    "open": "Open chat",
+    "empty": "No messages yet. Say hello first!",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "readOnly": "Spectators can’t write in the game chat.",
+    "translate": "Translate",
+    "noTranslate": "Translation is not available right now.",
+    "err": {
+      "muted": "Your chat is temporarily muted.",
+      "slow": "Slow down a little.",
+      "length": "Message is too long.",
+      "channel": "You can’t write in this chat.",
+      "failed": "Message could not be sent."
+    }
+  },
+  "card": {
+    "title": "Player card",
+    "verified": "Verified Pioneer",
+    "hiddenFlag": "Country hidden",
+    "online": "Online",
+    "offline": "Offline",
+    "fairPlay": "Fair play {{n}}",
+    "won": "Won",
+    "lost": "Lost",
+    "topGifts": "Most received gifts",
+    "addFriend": "Add friend",
+    "requestSent": "Request sent",
+    "accept": "Accept",
+    "friends": "Friends",
+    "message": "Message",
+    "msgNeedsFriend": "You need to be friends to send messages.",
+    "gift": "Gift / reaction",
+    "invite": "Invite to table",
+    "invited": "Invitation sent.",
+    "block": "Block",
+    "unblock": "Unblock",
+    "report": "Report",
+    "err": {
+      "blocked": "You can’t interact with this player.",
+      "closed": "This player doesn’t accept friend requests.",
+      "fof": "This player only accepts requests from friends of friends.",
+      "toomany": "You have too many pending requests.",
+      "norequest": "Request not found.",
+      "slow": "Please wait a moment.",
+      "failed": "Action failed."
+    }
+  },
+  "report": {
+    "title": "Report {{name}}",
+    "note": "Short description (optional)",
+    "send": "Send report",
+    "private": "Your report is confidential; the other player is never told who reported them. Related messages are attached automatically as evidence.",
+    "safety": "If you feel in serious danger, please call your local emergency number immediately.",
+    "thanks": "Thank you. Your report will be reviewed.",
+    "limited": "Your reporting is temporarily restricted.",
+    "cat": {
+      "sexual_harassment": "Sexual harassment or assault",
+      "sexual_abuse": "Sexual abuse",
+      "minor_inappropriate": "Inappropriate behaviour towards a minor",
+      "underage": "This user seems to be under 18",
+      "threat": "Threat",
+      "blackmail": "Blackmail",
+      "fraud": "Fraud",
+      "hate": "Hate speech",
+      "insult": "Swearing / insult",
+      "cheating": "Cheating",
+      "photo": "Inappropriate photo",
+      "other": "Other"
+    }
+  },
+  "gift": {
+    "title": "Gift for {{name}}",
+    "note": "Gems are spent; the recipient receives no gems or chips.",
+    "cardNote": "Short note (optional)",
+    "sent": "Your gift was sent to {{name}}!",
+    "tab": {
+      "treat": "Treats",
+      "love": "Love",
+      "show": "Shows",
+      "prank": "Pranks",
+      "birthday": "Birthday"
+    },
+    "err": {
+      "noGems": "Not enough gems.",
+      "slow": "You can send to the same player every 10 seconds.",
+      "noPranks": "This player has turned prank reactions off.",
+      "blocked": "You can’t send gifts to this player.",
+      "between": "While watching a hand you can send gifts between hands.",
+      "failed": "Could not send."
+    },
+    "tea": "Tea",
+    "coffee": "Coffee",
+    "water": "Water",
+    "cocoa": "Hot chocolate",
+    "juice": "Fruit juice",
+    "lemonade": "Lemonade",
+    "cookie": "Cookie",
+    "icecream": "Ice cream",
+    "chocolate": "Chocolate",
+    "cake": "Cake",
+    "pizza": "Pizza slice",
+    "fruit": "Fruit plate",
+    "caketray": "Cake tray",
+    "rose": "Rose",
+    "heart": "Heart",
+    "applause": "Applause",
+    "bravo": "Well done badge",
+    "bouquet": "Bouquet",
+    "medal": "Medal",
+    "trophy": "Trophy",
+    "fireworks": "Fireworks",
+    "crown": "Crown",
+    "diamondShow": "Diamond show",
+    "punch": "Boxing glove",
+    "pillow": "Pillow fight",
+    "tomato": "Tomato",
+    "splash": "Water splash",
+    "zzz": "Sleepy zzz",
+    "turtle": "Turtle",
+    "clock": "Come on, play!",
+    "rooster": "Rooster",
+    "bdayCard": "Named greeting card",
+    "bdayBalloons": "Named balloon bunch",
+    "bdayCake": "Named birthday cake",
+    "bdayFlowers": "Flower bouquet",
+    "bdayFireworks": "Named fireworks",
+    "queenCrown": "Queen’s Crown",
+    "kingCrown": "King’s Crown",
+    "goldThrone": "Golden Throne",
+    "starSky": "Starry Sky"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Friends",
+      "requests": "Requests",
+      "search": "Search",
+      "lobby": "Lobby",
+      "invite": "Invite",
+      "blocked": "Blocked"
+    },
+    "none": "No friends yet. Tap players you meet at tables to add them.",
+    "inGame": "In a game",
+    "incoming": "Incoming requests",
+    "outgoing": "Sent requests",
+    "noRequests": "No pending requests.",
+    "decline": "Decline",
+    "cancel": "Withdraw",
+    "searchPh": "Nickname or Pi username",
+    "search": "Search",
+    "notFound": "No players found.",
+    "noBlocked": "You haven’t blocked anyone.",
+    "birthdayToday": "Birthday today: {{names}}"
+  },
+  "dm": {
+    "blocked": "You can’t message this person."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "dms": "Private messages",
+    "markAll": "Mark all as read",
+    "deleteRead": "Delete read",
+    "deleteSel": "Delete selected ({{n}})",
+    "delete": "Delete",
+    "select": "Select",
+    "empty": "Your inbox is empty.",
+    "official": "Official announcement",
+    "system": "Notification",
+    "supportReply": "Support reply: {{topic}}",
+    "noFriends": "Add friends first to send messages."
+  },
+  "invite": {
+    "how": "Share your invite code. When your friend uses it at first sign-in and completes 5 games, you get 2,000 chips + 5 gems and they get 2,000 chips (up to 20 invite rewards per month).",
+    "share": "Share",
+    "copied": "Copied!",
+    "shareText": "Play Okey, Tavla and Pişti with me on Ludora! My invite code: {{code}} {{link}}",
+    "enterCode": "Your friend’s invite code",
+    "use": "Use code",
+    "redeemed": "Invite code saved. Your reward arrives after 5 games!",
+    "mine": "Friends I invited ({{n}} successful)",
+    "done": "Rewarded",
+    "progress": "{{n}}/5 games",
+    "reward": "Your invite reward has arrived!",
+    "err": {
+      "code": "Invalid code.",
+      "done": "You already used an invite code.",
+      "late": "Invite codes can be used within the first 7 days.",
+      "self": "You can’t use your own code."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} invites you to a {{game}} table",
+    "join": "Join",
+    "watchInvite": "{{name}} invites you to watch their hand",
+    "watch": "Watch",
+    "tournamentMatch": "{{name}}: your tournament match has started!",
+    "go": "Go",
+    "gift": "{{name}} sent you {{gift}}",
+    "friendBirthday": "Today is your friend {{name}}’s birthday!",
+    "newMessage": "You have a new message"
+  },
+  "celebrate": {
+    "title": "Congratulations! Your {{game}} title: {{title}}",
+    "level": "Level up: {{n}}!",
+    "achievement": "Achievement unlocked: {{name}}",
+    "season": "You finished the {{game}} season at #{{rank}}!",
+    "tournament": "You are the tournament champion!"
+  },
+  "banner": {
+    "birthday": "🎉 It’s {{to}}’s birthday today! {{from}} sent {{gift}}.",
+    "gift": "{{from}} sent {{gift}} to {{to}}!",
+    "congrats": "Congratulate"
+  },
+  "bday": {
+    "happy": "Happy birthday {{name}}!",
+    "frame": "Your special Birthday frame and party hat are on your profile today.",
+    "today": "Birthday today!",
+    "todayList": "Birthdays today",
+    "gift": "Your birthday gift: {{chips}} chips + {{gems}} gems"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "daily": "Daily tasks",
+    "claim": "Claim",
+    "anyGame": "in any game",
+    "bonus": "Complete all three for +{{n}} gem.",
+    "vipExtra": "VIP members get a fourth task."
+  },
+  "task": {
+    "play": "Play {{n}} games ({{game}})",
+    "win": "Win {{n}} games ({{game}})",
+    "pisti": "Make {{n}} Pişti",
+    "okeyFinish": "Finish {{n}} time(s) with the okey tile",
+    "gift": "Send a gift to {{n}} friend(s)",
+    "mars": "Make {{n}} mars (gammon)",
+    "chat": "Write {{n}} messages",
+    "friend": "Make {{n}} new friend(s)"
+  },
+  "ach": {
+    "title": "Achievements",
+    "firstWin": {
+      "name": "First victory",
+      "desc": "Win your first game"
+    },
+    "firstOkey": {
+      "name": "Okey master",
+      "desc": "Finish with the okey tile for the first time"
+    },
+    "pisti10": {
+      "name": "Pişti hunter",
+      "desc": "Make 10 Pişti"
+    },
+    "mars5": {
+      "name": "Gammon expert",
+      "desc": "Make 5 mars in Tavla"
+    },
+    "gifts100": {
+      "name": "Generous heart",
+      "desc": "Send 100 gifts"
+    },
+    "countries7": {
+      "name": "World citizen",
+      "desc": "Play with players from 7 different countries"
+    },
+    "games100": {
+      "name": "Regular of the hall",
+      "desc": "Play 100 games"
+    },
+    "friends10": {
+      "name": "Social butterfly",
+      "desc": "Make 10 friends"
+    },
+    "allGames": {
+      "name": "All-rounder",
+      "desc": "Play all four games online"
+    }
+  },
+  "title": {
+    "caylak": "Rookie",
+    "cirak": "Apprentice",
+    "acemi": "Novice",
+    "kalfa": "Journeyman",
+    "usta": "Master",
+    "buyukusta": "Grand Master",
+    "ustat": "Virtuoso",
+    "efsane": "Legend"
+  },
+  "badges": {
+    "preview": "Badge set preview",
+    "general": "Overall title",
+    "locked": "Locked",
+    "earned": "You earned this badge!",
+    "left": "{{n}} wins to go",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Champion",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "{{game}} tournament trophy",
+    "invite": "{{n}} successful invites",
+    "club": "Club of the week #{{rank}}",
+    "loyal": "Loyal Player of the Month ({{month}})",
+    "bdaystar": "Birthday Star",
+    "vipMonthly": "VIP monthly gift",
+    "cirak": "Apprentice badge",
+    "usta": "Master badge",
+    "efsane": "Legend"
+  },
+  "lb": {
+    "title": "Leaderboard",
+    "season": "Season",
+    "week": "Weekly",
+    "all": "All time",
+    "daysLeft": "{{n}} days",
+    "seasonEnds": "Season ends in {{n}} days",
+    "seasonHow": "Season points come from games won this month: Rookie 1, Regular 2, Master 3, VIP 4 points. Bot tables don’t count.",
+    "myRank": "Your rank: {{rank}} ({{n}})",
+    "empty": "No rankings yet. Be the first!"
+  },
+  "club": {
+    "title": "Clubs",
+    "search": "Search clubs",
+    "create": "Create a club (💎{{n}})",
+    "createTitle": "New club",
+    "name": "Club name",
+    "emblem": "Emblem",
+    "desc": "Description",
+    "openJoin": "Anyone can join",
+    "weekly": "Clubs of the week",
+    "members": "{{n}}/{{max}} members",
+    "open": "Open",
+    "closed": "By request",
+    "how": "Members’ wins earn points for the club. At the end of the week all members of the top 3 clubs get chips and a club badge.",
+    "myClub": "#{{rank}} this week · {{pts}} points",
+    "weekRank": "Weekly rank: {{rank}} · {{pts}} points",
+    "join": "Join",
+    "request": "Request to join",
+    "joined": "You joined the club!",
+    "requested": "Your request was sent.",
+    "already": "You are already in a club.",
+    "full": "The club is full.",
+    "taken": "This name is taken.",
+    "badName": "Name not allowed.",
+    "gone": "Club not found.",
+    "membersTab": "Members",
+    "chat": "Club chat",
+    "requests": "Join requests",
+    "promote": "Make deputy",
+    "demote": "Remove deputy",
+    "kick": "Remove",
+    "leave": "Leave club",
+    "tournament": "Create club tournament",
+    "weekReward": "Your club finished the week #{{rank}}!",
+    "role": {
+      "owner": "President",
+      "admin": "Deputy",
+      "member": "Member"
+    }
+  },
+  "tour": {
+    "title": "Tournaments",
+    "prizes": "Prizes are trophies, badges and titles only; there are no money or Pi prizes.",
+    "create": "Create tournament",
+    "createBtn": "Create",
+    "none": "No open tournaments right now.",
+    "join": "Join",
+    "leave": "Leave",
+    "full": "The tournament is full.",
+    "clubOnly": "This tournament is for club members only.",
+    "clubAdminOnly": "Only the club president or deputies can create club tournaments.",
+    "name": "Tournament name",
+    "players": "{{n}} players",
+    "entry": "Entry (gems)",
+    "free": "Free",
+    "community": "Community (optional)",
+    "communityPh": "e.g. Istanbul Pi Community",
+    "clubOnlyOpt": "Only my club",
+    "sponsor": "Sponsor business (admin)",
+    "clubTag": "Club",
+    "round": "Round {{n}}",
+    "goMatch": "Go to my match",
+    "status": {
+      "open": "Registration open",
+      "running": "In progress",
+      "done": "Finished",
+      "cancelled": "Cancelled"
+    }
+  },
+  "spec": {
+    "masters": "Watch the masters",
+    "none": "No tables to watch right now.",
+    "watch": "Watch",
+    "watching": "Spectator mode",
+    "watchingHand": "You are watching your friend’s hand",
+    "inviteWatch": "Invite a friend to watch my hand",
+    "invite": "Invite",
+    "noOnlineFriends": "No friends online.",
+    "err": {
+      "closed": "This table is closed to spectators.",
+      "seated": "You are a player at this table.",
+      "tournament": "Hand watching is off in tournaments.",
+      "notseated": "The player isn’t at the table.",
+      "noperm": "The player’s permission is needed to watch their hand.",
+      "conflict": "Hand watching is off because another friend of yours is at this table.",
+      "failed": "Could not watch."
+    }
+  },
+  "room": {
+    "players": "Players at the table",
+    "giftHint": "Tap a player for their card, gifts and reactions.",
+    "birthday": "It’s {{name}}’s birthday today!",
+    "titleUp": "{{name}} is now {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Gems",
+      "vip": "VIP",
+      "items": "Cosmetics",
+      "earn": "Earn chips",
+      "history": "History"
+    },
+    "gemsNote": "Gems can only be bought with Pi and are used for gifts, cosmetics, VIP and tournament entry. They can never be used as a stake at tables.",
+    "piSoon": "Pi payments open once the app is approved on Pi Network.",
+    "noChipSale": "Chips are never sold. Earn chips by playing, daily rewards and watching ads.",
+    "pack": {
+      "small": "Small pack",
+      "medium": "Medium pack",
+      "large": "Large pack"
+    },
+    "memo": "Ludora {{n}} gems",
+    "gemsAdded": "{{n}} gems added to your account!",
+    "noGems": "Not enough gems.",
+    "owned": "You already own this.",
+    "vipPitch": "With VIP: more chips every day, a shiny name and a special monthly cosmetic!",
+    "vipActive": "Your VIP is active · {{n}} days left",
+    "vipPerk": {
+      "daily": "Daily login reward 3,000 instead of 1,000 chips",
+      "badge": "VIP badge and shiny name on profile and tables",
+      "salon": "Enter the VIP room without the level requirement",
+      "cosmetic": "A special VIP cosmetic every month",
+      "task": "A fourth daily task"
+    },
+    "vipFair": "VIP gives no in-game advantage: cards, dice and matchmaking are the same for everyone.",
+    "vipPlan": {
+      "week": "Weekly",
+      "month": "Monthly"
+    },
+    "vipBought": "Your VIP membership has started!",
+    "noAutoRenew": "No auto-renewal; you’ll be reminded 3 days before it ends.",
+    "vipEnding": "Your VIP ends in {{n}} days",
+    "vipRenew": "Tap to renew",
+    "slot": {
+      "frame": "Frame",
+      "table": "Table theme",
+      "back": "Card back",
+      "tile": "Tile style",
+      "emoji": "Emoji"
+    },
+    "equip": "Use",
+    "unequip": "Remove",
+    "equipped": "Now in use.",
+    "unequipped": "Removed.",
+    "bought": "Purchased!",
+    "cosmeticNote": "Cosmetics never affect game results.",
+    "earnPitch": "Watch a short rewarded ad of your own choice to earn chips. There are no forced ads.",
+    "adsSoon": "Rewarded ads open once the app is accepted to the Pi Ad Network.",
+    "adsLeft": "{{left}} of {{limit}} ads left today.",
+    "adsTomorrow": "You’ve used today’s ads — come back tomorrow!",
+    "watchAd": "Watch an ad, earn {{n}} chips",
+    "adReward": "+{{n}} chips earned!",
+    "makeup": "Fill a missed calendar day with an ad ({{n}} left)",
+    "makeupDone": "A calendar day was filled!",
+    "nothingMissed": "You haven’t missed any day this month.",
+    "ad": {
+      "closed": "The ad was closed before finishing.",
+      "unavailable": "No ads right now, try again later.",
+      "unsupported": "Ads can only be watched in Pi Browser.",
+      "error": "The ad could not be shown."
+    },
+    "dailyHint": "You also have your daily login reward and daily tasks.",
+    "noHistory": "No purchases yet.",
+    "status": {
+      "created": "Started",
+      "approved": "Approved",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "failed": "Failed"
+    }
+  },
+  "cos": {
+    "frame_neon": "Neon frame",
+    "frame_ocean": "Ocean frame",
+    "frame_leaf": "Leaf frame",
+    "frame_royal": "Royal frame",
+    "frame_bronze": "Bronze frame",
+    "frame_silver": "Silver frame",
+    "frame_gold": "Gold frame",
+    "frame_animated": "Animated frame",
+    "frame_birthday": "Birthday frame",
+    "back_ocean": "Ocean card back",
+    "back_sunset": "Sunset card back",
+    "back_geo": "Geometric card back",
+    "back_forest": "Forest card back",
+    "tile_marble": "Marble tiles",
+    "tile_night": "Night tiles",
+    "table_navy": "Navy table",
+    "table_burgundy": "Burgundy table",
+    "table_wood": "Wooden table",
+    "table_master": "Master’s table",
+    "emoji_fun": "Fun emojis",
+    "emoji_food": "Tasty emojis",
+    "emoji_sport": "Sport emojis"
+  },
+  "help": {
+    "title": "Help",
+    "tab": {
+      "rules": "How to play",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "scoring": "Scoring",
+    "replayTutorial": "Show tutorials again",
+    "tutorialReset": "Tutorials will be shown again in your next game.",
+    "searchFaq": "Search questions…",
+    "noResults": "No results."
+  },
+  "support": {
+    "topic": {
+      "label": "Topic",
+      "payment": "Payment problem",
+      "bug": "Bug",
+      "account": "Account",
+      "birthday": "Birthday change",
+      "appeal": "Appeal",
+      "other": "Other"
+    },
+    "placeholder": "Briefly describe the problem…",
+    "screenshot": "Screenshot (optional)",
+    "send": "Send",
+    "sent": "Your request was received. The reply will arrive in your inbox.",
+    "slow": "Too many requests — please try again later.",
+    "replyNote": "Replies arrive in your in-app inbox."
+  },
+  "tutorial": {
+    "next": "Next",
+    "skip": "Skip",
+    "start": "Start playing",
+    "pisti": [
+      "Welcome to Pişti! The goal is to capture cards from the middle and score points.",
+      "Play a card of the same rank as the top card in the middle to take the whole pile.",
+      "A Jack (J) always takes the pile.",
+      "If there is only one card in the middle and you take it with the same rank, that’s PİŞTİ: 10 points! Jack on Jack is 20.",
+      "Stuck? Tap the 💡 Hint button at the bottom left."
+    ],
+    "tavla": [
+      "Welcome to Tavla (backgammon)! Bring all your checkers home and bear them off.",
+      "On your turn tap the dice to roll; playable points light up.",
+      "Tap a checker, then tap the highlighted target. Doubles give you four moves.",
+      "A single checker can be hit and sent to the bar; you must bring it back in first.",
+      "Finish before your opponent bears off any checker for a MARS (gammon): two points!"
+    ],
+    "okey": [
+      "Welcome to Okey! Arrange 14 tiles into runs and sets, then finish by discarding your 15th tile.",
+      "Run: same colour consecutive numbers (5-6-7). Set: same number, different colours (9-9-9).",
+      "The okey tile is a joker: one above the indicator tile.",
+      "On your turn draw from the middle or take the tile your left neighbour discarded, then discard one.",
+      "Drag tiles to arrange your rack, or use the “Sort runs” / “Sort pairs” buttons."
+    ],
+    "okey101": [
+      "Welcome to 101 Okey! Your first opening needs melds totalling at least 101 points, or at least 5 pairs.",
+      "After opening you can add tiles to melds on the table.",
+      "Tiles left in your hand count as penalty points; the lowest score wins.",
+      "Finishing with the okey tile doubles the points.",
+      "Stuck? Tap the 💡 Hint button."
+    ]
+  },
+  "hint": {
+    "button": "Hint",
+    "wait": "It’s not your turn yet, please wait.",
+    "pistiNow": "Make a PİŞTİ with {{card}}!",
+    "pistiTake": "Take the pile with {{card}}.",
+    "pistiJack": "Sweep the pile with {{card}} (Jack).",
+    "pistiSafe": "Playing {{card}} looks safe.",
+    "tavlaRoll": "Roll the dice.",
+    "tavlaNoMove": "No legal moves with this roll; your turn will pass.",
+    "tavlaMove": "Suggested moves: {{moves}}",
+    "tavlaHit": "Hit the opponent: {{moves}}",
+    "tavlaOff": "Bear off: {{moves}}",
+    "okeyPile": "Draw from the middle pile.",
+    "okeyTake": "Take the tile your neighbour discarded — it helps you.",
+    "okeyDiscard": "Discard this tile: {{tile}}",
+    "okeyFinish": "Your hand is ready! Finish by discarding {{tile}}.",
+    "o101Draw": "Draw from the pile.",
+    "o101Take": "Take the side tile; it helps you open.",
+    "o101Open": "You can open your hand (101+).",
+    "o101OpenPairs": "You can open with pairs.",
+    "o101Lay": "Lay down a new meld.",
+    "o101Attach": "Add a tile to a meld on the table.",
+    "o101Discard": "Discard this tile: {{tile}}",
+    "o101Think": "Get rid of your highest single tiles."
+  },
+  "faq": {
+    "chips": {
+      "q": "What are chips and how do I earn them?",
+      "a": "Chips are an in-game entertainment unit. You earn them through the welcome bonus, daily login reward, tasks, rewarded ads, titles and season rewards. Table entries use chips."
+    },
+    "gems": {
+      "q": "What are gems?",
+      "a": "Gems can only be bought with Pi and are used for gifts, cosmetics, VIP and tournament entry. They can never be used as a stake or converted to chips."
+    },
+    "noBuyChips": {
+      "q": "Can I buy chips?",
+      "a": "No. Chips can never be bought, converted to Pi or money, or transferred between players. There is no gambling in Ludora."
+    },
+    "vip": {
+      "q": "What does VIP give me?",
+      "a": "A 3,000-chip daily login reward, VIP badge and shiny name, entry to the VIP room without the level requirement, a monthly special cosmetic and a fourth daily task. No in-game advantage."
+    },
+    "calendar": {
+      "q": "How does the monthly login calendar work?",
+      "a": "Every day you log in that month moves you one day forward; missing a day never resets it. Chests wait on days 7, 14, 21 and 28. Up to 3 times a month you can fill a missed day with an ad."
+    },
+    "titles": {
+      "q": "How do titles work?",
+      "a": "You rise from Rookie to Legend in each game based on games won. Titles are permanent; bot tables and excessive repeated wins against the same players don’t count."
+    },
+    "friends": {
+      "q": "How do I add friends?",
+      "a": "Tap a player at a table or in a room and choose “Add friend”, or find them by nickname in Social > Search. Messaging is only between friends."
+    },
+    "report": {
+      "q": "How do I report someone?",
+      "a": "Tap “Report” on the player’s card and choose a category. Reports are confidential; related messages are attached automatically as evidence."
+    },
+    "block": {
+      "q": "What happens when I block someone?",
+      "a": "They can’t message you, send friend requests or gifts, sit at your table or see your profile details."
+    },
+    "delete": {
+      "q": "How do I delete my account?",
+      "a": "Settings > Account > “Delete my account”. It is completed within 30 days and you can cancel during that time."
+    },
+    "bots": {
+      "q": "What are bots?",
+      "a": "If not enough players join a table within 30 seconds, computer players fill the empty seats. Bots are always labelled “Bot”."
+    },
+    "disconnect": {
+      "q": "What if I disconnect?",
+      "a": "You have 60 seconds to come back; when your time runs out your move is made automatically, then a bot takes your seat and your fair-play score drops."
+    },
+    "age": {
+      "q": "Is there an age limit?",
+      "a": "Yes, Ludora is for ages 18 and over only. Sign-in is with a Pi account; we never ask for your date of birth."
+    },
+    "pi": {
+      "q": "How do I sign in with Pi?",
+      "a": "Open the app in Pi Browser and tap “Sign in with Pi”. Your guest progress is linked to your Pi account."
+    },
+    "ads": {
+      "q": "Do I have to watch ads?",
+      "a": "No. There are only rewarded ads you choose to watch; each gives chips, up to 20 per day."
+    },
+    "season": {
+      "q": "What is a season?",
+      "a": "Each month there is a season leaderboard per game. At the end of the month the top 100 get a season badge and chips; titles are not affected."
+    },
+    "clubs": {
+      "q": "How do clubs work?",
+      "a": "Create or join a club of up to 30 people. Members’ wins earn club points; the top 3 clubs of the week get rewards."
+    },
+    "tournaments": {
+      "q": "How do I join a tournament?",
+      "a": "Join an open tournament from the Tournaments screen. When it fills up the bracket is created automatically. Prizes are trophies, badges and titles."
+    },
+    "spectate": {
+      "q": "Can I watch tables?",
+      "a": "Yes, via “Watch the masters” or from a friend’s table. To see a friend’s hand you need their permission."
+    },
+    "birthday": {
+      "q": "What happens on my birthday?",
+      "a": "If you add your day and month to your profile, on your birthday morning you get gift chips and gems plus a special frame and party hat for 24 hours."
+    },
+    "invite": {
+      "q": "What is the invite reward?",
+      "a": "When a friend who joined with your code completes 5 games, you get 2,000 chips + 5 gems and they get 2,000 chips."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti is a card-capturing game played with a 52-card deck by 2 or 4 players (4 can play in teams).",
+      "steps": [
+        "At the start 4 cards are placed in the middle with the top one face up; each player gets 4 cards.",
+        "Players play one card in turn. If it matches the rank of the top card in the middle, the whole pile is taken.",
+        "A Jack (J) always takes the pile.",
+        "Taking a single card with the same rank is a Pişti (10 points); Jack on Jack is 20 points.",
+        "When hands run out 4 new cards are dealt; when the deck ends, the last player who captured takes the remaining cards.",
+        "The game continues to the target score chosen when the table is created (101 or 151)."
+      ],
+      "scoring": [
+        [
+          "Each Ace",
+          "1"
+        ],
+        [
+          "Each Jack",
+          "1"
+        ],
+        [
+          "10 of Diamonds",
+          "3"
+        ],
+        [
+          "2 of Clubs",
+          "2"
+        ],
+        [
+          "Most cards",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Jack-on-Jack Pişti",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla (backgammon) is a two-player race game with 15 checkers each and two dice.",
+      "steps": [
+        "The dice are rolled securely on the server; doubles give four moves.",
+        "Checkers move by the numbers rolled; you can’t land on a point with two or more opposing checkers.",
+        "A single checker can be hit and sent to the bar; it must re-enter before other moves.",
+        "Once all your checkers are home you start bearing off.",
+        "If no move is possible your turn passes automatically.",
+        "Match length is chosen when the table is created (3, 5 or 7 points)."
+      ],
+      "scoring": [
+        [
+          "Normal win",
+          "1 point"
+        ],
+        [
+          "Mars (opponent bore off no checkers)",
+          "2 points"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey is played by 4 players with 106 tiles: 4 colours, two sets of 1–13 and 2 false okeys.",
+      "steps": [
+        "An indicator tile is turned up; the tile one above it is the okey and acts as a joker. False okeys stand in for the okey tile.",
+        "Each player gets 14 tiles (the starter 15).",
+        "In turn you draw from the middle or take your left neighbour’s discard, then discard one tile.",
+        "When your hand is all runs (same colour, consecutive) and sets (same number, different colours), discard your last tile to finish.",
+        "You can also finish with 7 pairs.",
+        "Showing the indicator in the first round earns a bonus.",
+        "Everyone starts with 20 points; when a player reaches 0 the game ends and the highest score wins."
+      ],
+      "scoring": [
+        [
+          "Normal finish",
+          "Opponents -2"
+        ],
+        [
+          "Finish with okey",
+          "Opponents -4"
+        ],
+        [
+          "Finish with pairs",
+          "Opponents -4"
+        ],
+        [
+          "Pairs + okey finish",
+          "Opponents -8"
+        ],
+        [
+          "Showing the indicator",
+          "Opponents -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey uses classic okey rules plus a “pot” that grows over the hands.",
+      "steps": [
+        "Each hand a share of the table entry goes into the pot; the pot is always visible in the middle.",
+        "A player who finishes with the okey tile or with pairs wins the whole pot.",
+        "Showing the indicator wins half of the pot.",
+        "All other rules are the same as classic okey."
+      ],
+      "scoring": [
+        [
+          "Finish with okey",
+          "Whole pot"
+        ],
+        [
+          "Finish with pairs",
+          "Whole pot"
+        ],
+        [
+          "Indicator",
+          "Half of the pot"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey is played by 4 players (solo or teams) with 106 tiles; the goal is to finish with the fewest penalty points.",
+      "steps": [
+        "The indicator and okey are set; the okey acts as a joker.",
+        "Your first opening must total at least 101 points, or be at least 5 pairs.",
+        "After opening you can add tiles to your own and opponents’ melds.",
+        "A tile taken from the side must be used in the same turn.",
+        "The player who empties their hand wins the hand; tiles left in hand become penalty points.",
+        "A score table is shown after each hand; when the chosen number of hands is done, the lowest total wins."
+      ],
+      "scoring": [
+        [
+          "Player who finishes",
+          "-101"
+        ],
+        [
+          "Never opened",
+          "+202"
+        ],
+        [
+          "Opened, tiles left in hand",
+          "Sum of tiles"
+        ],
+        [
+          "Finish with okey",
+          "Points ×2"
+        ],
+        [
+          "Finish with pairs or in one go",
+          "Points ×2"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Admin"
   }
 }

@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { resources, type LangCode } from '../i18n';
 import { Modal } from '../ui/Modal';
 import { onlineAvailable } from '../net/supabase';
 import type { OnlineGameId } from './OnlineLobby';
 import { useProfile } from '../net/profile';
-import { Avatar } from '../ui/Avatar';
-import { formatNumber } from '../ui/format';
+import { UserAvatar } from '../ui/UserAvatar';
+import { formatCompact } from '../ui/format';
 import { DailyModal } from './DailyModal';
+import { HomeExtras } from './HomeExtras';
+import { piSignIn } from '../net/pi';
+import type { Nav } from '../App';
 
 let dailyShownThisSession = false;
 import type { PistiConfig } from '../games/pisti/engine';
@@ -15,8 +17,6 @@ import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
 import { DEFAULT_OKEY, type OkeyConfig, type OkeyMode } from '../games/okey/engine';
 import type { Okey101Config } from '../games/okey101/engine';
-
-const LANG_NAMES: Record<LangCode, string> = { tr: 'Türkçe', en: 'English' };
 
 type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
 
@@ -30,15 +30,16 @@ const GAMES: { id: GameId; ready: boolean }[] = [
 interface Props {
   deck: DeckStyle;
   onDeckChange: (d: DeckStyle) => void;
-  onStartPisti: (config: PistiConfig) => void;
-  onStartTavla: (config: TavlaConfig) => void;
-  onStartOkey: (config: OkeyConfig) => void;
-  onStart101: (config: Okey101Config) => void;
-  onOnline: (game: OnlineGameId) => void;
-  onProfile: () => void;
+  nav: Nav;
 }
 
-export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOkey, onStart101, onOnline, onProfile }: Props) {
+export function Home({ deck, onDeckChange, nav }: Props) {
+  const onStartPisti = (config: PistiConfig) => nav({ name: 'pisti', config });
+  const onStartTavla = (config: TavlaConfig) => nav({ name: 'tavla', config });
+  const onStartOkey = (config: OkeyConfig) => nav({ name: 'okey', config });
+  const onStart101 = (config: Okey101Config) => nav({ name: 'okey101', config });
+  const onOnline = (game: OnlineGameId) => nav({ name: 'online', game });
+  const onProfile = () => nav({ name: 'profile' });
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
@@ -62,7 +63,7 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
   const [teams101, setTeams101] = useState(false);
 
   return (
-    <main className="home">
+    <main className="home home--tabs">
       <header className="home__top">
         <img src="/ludora-icon.svg" alt="" width={40} height={40} className="home__logo" />
         <div className="home__brand">
@@ -71,24 +72,36 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
         </div>
         {prof?.profile && (
           <button className="mepill" onClick={onProfile} aria-label={t('profile.title')}>
-            <Avatar id={prof.profile.avatar} size={30} />
+            <UserAvatar avatar={prof.profile.avatar} photoUrl={prof.profile.photoUrl} size={30} />
             <span className="mepill__chips">
               <span className="chipicon" aria-hidden="true" />
-              {formatNumber(prof.profile.chips, i18n.language)}
+              {formatCompact(prof.profile.chips, i18n.language)}
             </span>
+            <span className="mepill__gems">💎{formatCompact(prof.profile.gems, i18n.language)}</span>
             {prof.daily?.canClaim && <i className="mepill__dot" aria-label={t('profile.claimDaily')} />}
           </button>
         )}
-        <select className="langsel" value={i18n.language} onChange={(e) => i18n.changeLanguage(e.target.value)} aria-label={t('app.language')}>
-          {(Object.keys(resources) as LangCode[]).map((code) => (
-            <option key={code} value={code}>
-              {LANG_NAMES[code]}
-            </option>
-          ))}
-        </select>
+        <button className="iconbtn" onClick={() => nav({ name: 'settings' })} aria-label={t('settings.title')}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
       </header>
 
-      <p className="home__note">{t('home.previewNote')}</p>
+      {onlineAvailable && prof?.flags?.piLogin && prof.profile && !prof.profile.verified && (
+        <button
+          className="pilogin"
+          onClick={() =>
+            piSignIn()
+              .then(() => prof.refresh())
+              .catch(() => alert(t('pi.loginFailed')))
+          }
+        >
+          <strong>{t('pi.login')}</strong>
+          <span>{t('pi.loginWhy')}</span>
+        </button>
+      )}
 
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
@@ -103,6 +116,8 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
           </button>
         ))}
       </div>
+
+      <HomeExtras nav={nav} />
 
       <footer className="home__credits">
         {t('home.credits')}{' '}
@@ -128,6 +143,16 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
             >
               <strong>{t('home.practiceVsBot')}</strong>
               <span>{t('home.practiceVsBotDesc')}</span>
+            </button>
+            <button
+              className="choose__btn"
+              onClick={() => {
+                setChooser(null);
+                nav({ name: 'help', game: chooser });
+              }}
+            >
+              <strong>{t('home.learn')}</strong>
+              <span>{t('home.learnDesc')}</span>
             </button>
             <button
               className="choose__btn choose__btn--online"

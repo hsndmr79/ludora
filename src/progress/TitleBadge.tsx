@@ -13,7 +13,7 @@ const PAL: Record<TitleDef['id'], { a: string; b: string; c: string; rim: string
   usta: { a: '#ffe58a', b: '#e2a92b', c: '#9c6a10', rim: '#fff5c9', star: '#fffdf2' },
   buyukusta: { a: '#ffe58a', b: '#e2a92b', c: '#9c6a10', rim: '#fff5c9', star: '#fffdf2' },
   ustat: { a: '#d9f6ff', b: '#7fd3f0', c: '#2c86b5', rim: '#ffffff', star: '#ffffff' },
-  efsane: { a: '#ffd36e', b: '#e0466a', c: '#3b2a8f', rim: '#ffe9a8', star: '#fff8dc' },
+  efsane: { a: '#ffd36e', b: '#e0466a', c: '#0f5f66', rim: '#ffe9a8', star: '#fff8dc' },
 };
 
 function GameIcon({ game, color }: { game: Game; color: string }) {

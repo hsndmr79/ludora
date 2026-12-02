@@ -1,0 +1,252 @@
+// Arkadaslar sekmesi: arkadas listesi (cevrimici/oyunda), istekler, engellenenler, arama, davet kodu ve lobi sohbeti.
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { callGame, onlineAvailable } from '../net/supabase';
+import { useSocial, type PublicCard } from '../net/social';
+import { useProfile } from '../net/profile';
+import { ScreenHeader } from '../ui/ScreenHeader';
+import { UserAvatar } from '../ui/UserAvatar';
+import { Flag } from '../ui/Flag';
+import { ChatPanel } from '../social/ChatPanel';
+import { shareText } from '../net/pi';
+import type { Nav } from '../App';
+
+type Tab = 'friends' | 'requests' | 'search' | 'blocked' | 'invite' | 'lobby';
+
+interface Lists {
+  friends: PublicCard[];
+  incoming: PublicCard[];
+  outgoing: PublicCard[];
+  blocked: PublicCard[];
+}
+
+export default function SocialScreen({ nav }: { nav: Nav }) {
+  const { t } = useTranslation();
+  const social = useSocial();
+  const [tab, setTab] = useState<Tab>('friends');
+  const [lists, setLists] = useState<Lists | null>(null);
+  const [q, setQ] = useState('');
+  const [found, setFound] = useState<PublicCard[] | null>(null);
+
+  const load = () => callGame<Lists>('friendsList', {}).then(setLists).catch(() => setLists({ friends: [], incoming: [], outgoing: [], blocked: [] }));
+  useEffect(() => {
+    if (onlineAvailable) load();
+    social?.setWhere('social');
+  }, [social?.counts.requests]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!onlineAvailable) return <main className="home"><p className="home__note">{t('online.unavailable')}</p></main>;
+
+  const act = async (op: string, userId: string, extra = {}) => {
+    await callGame(op, { userId, ...extra }).catch(() => {});
+    load();
+    social?.refresh();
+  };
+  const search = async () => {
+    const r = await callGame<{ players: PublicCard[] }>('searchPlayers', { q }).catch(() => ({ players: [] }));
+    setFound(r.players);
+  };
+  const bdayToday = (b?: string | null) => {
+    const d = new Date();
+    return b === `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const sorted = [...(lists?.friends ?? [])].sort((a, b) => Number(!!b.online) - Number(!!a.online));
+  const todays = sorted.filter((f) => bdayToday(f.birthday));
+
+  const row = (p: PublicCard, actions: React.ReactNode) => (
+    <li key={p.id} className="frow">
+      <button className="frow__who" onClick={() => social?.openCard(p.id)}>
+        <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={44} />
+        <span className="frow__meta">
+          <strong>
+            {p.name} {p.country !== undefined && <Flag code={p.country} size={14} />}
+            {bdayToday(p.birthday) && ' 🎂'}
+          </strong>
+          <small>
+            <i className={`dot ${p.online ? 'dot--on' : ''}`} /> {p.online ? (p.where?.startsWith('room:') ? t('friends.inGame') : t('card.online')) : t('card.offline')} · {t('profile.level', { n: p.level })}
+          </small>
+        </span>
+        {!!p.unread && <i className="tabbar__badge tabbar__badge--inline">{p.unread}</i>}
+      </button>
+      <div className="frow__actions">{actions}</div>
+    </li>
+  );
+
+  return (
+    <main className="home home--tabs">
+      <ScreenHeader title={t('nav.social')} />
+      <div className="seg seg--scroll">
+        {(['friends', 'requests', 'search', 'lobby', 'invite', 'blocked'] as Tab[]).map((k) => (
+          <button key={k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>
+            {t(`friends.tab.${k}`)}
+            {k === 'requests' && !!lists?.incoming.length && ` (${lists.incoming.length})`}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'friends' && (
+        <>
+          {todays.length > 0 && <p className="okmsg">🎂 {t('friends.birthdayToday', { names: todays.map((f) => f.name).join(', ') })}</p>}
+          {!lists ? (
+            <p className="field__hint">{t('online.loading')}</p>
+          ) : sorted.length === 0 ? (
+            <p className="lobby__empty">{t('friends.none')}</p>
+          ) : (
+            <ul className="flist">
+              {sorted.map((f) =>
+                row(
+                  f,
+                  <>
+                    <button className="btn btn--sm" onClick={() => nav({ name: 'messages', dm: f.id })}>
+                      {t('card.message')}
+                    </button>
+                    {f.online && f.where?.startsWith('room:') && (
+                      <button className="btn btn--sm btn--ghost" onClick={() => nav({ name: 'online', game: (f.where!.split(':')[2] as any) ?? 'okey', spectate: { roomId: f.where!.split(':')[1] } })}>
+                        {t('spec.watch')}
+                      </button>
+                    )}
+                  </>,
+                ),
+              )}
+            </ul>
+          )}
+        </>
+      )}
+
+      {tab === 'requests' && (
+        <>
+          <h2 className="home__title">{t('friends.incoming')}</h2>
+          {!lists?.incoming.length && <p className="field__hint">{t('friends.noRequests')}</p>}
+          <ul className="flist">
+            {lists?.incoming.map((p) =>
+              row(
+                p,
+                <>
+                  <button className="btn btn--sm" onClick={() => act('friendRespond', p.id, { accept: true })}>
+                    {t('card.accept')}
+                  </button>
+                  <button className="btn btn--sm btn--ghost" onClick={() => act('friendRespond', p.id, { accept: false })}>
+                    {t('friends.decline')}
+                  </button>
+                </>,
+              ),
+            )}
+          </ul>
+          <h2 className="home__title">{t('friends.outgoing')}</h2>
+          <ul className="flist">
+            {lists?.outgoing.map((p) =>
+              row(
+                p,
+                <button className="btn btn--sm btn--ghost" onClick={() => act('friendCancel', p.id)}>
+                  {t('friends.cancel')}
+                </button>,
+              ),
+            )}
+          </ul>
+        </>
+      )}
+
+      {tab === 'search' && (
+        <>
+          <form
+            className="nickrow"
+            onSubmit={(e) => {
+              e.preventDefault();
+              search();
+            }}
+          >
+            <input className="textin" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('friends.searchPh')} />
+            <button className="btn" disabled={q.trim().length < 2}>
+              {t('friends.search')}
+            </button>
+          </form>
+          {found && found.length === 0 && <p className="field__hint">{t('friends.notFound')}</p>}
+          <ul className="flist">{found?.map((p) => row(p, null))}</ul>
+        </>
+      )}
+
+      {tab === 'lobby' && <ChatPanel channel="lobby" inline title={t('chat.lobby')} />}
+
+      {tab === 'invite' && <InviteTab />}
+
+      {tab === 'blocked' && (
+        <ul className="flist">
+          {!lists?.blocked.length && <p className="field__hint">{t('friends.noBlocked')}</p>}
+          {lists?.blocked.map((p) =>
+            row(
+              p,
+              <button className="btn btn--sm btn--ghost" onClick={() => act('unblock', p.id)}>
+                {t('card.unblock')}
+              </button>,
+            ),
+          )}
+        </ul>
+      )}
+    </main>
+  );
+}
+
+function InviteTab() {
+  const { t } = useTranslation();
+  const prof = useProfile();
+  const [list, setList] = useState<any[] | null>(null);
+  const [code, setCode] = useState('');
+  const [msg, setMsg] = useState<string | null>(null);
+  const my = prof?.profile?.inviteCode ?? '';
+  const link = `${location.origin}/?invite=${my}`;
+  useEffect(() => {
+    callGame<{ list: any[] }>('invitedList', {})
+      .then((r) => setList(r.list))
+      .catch(() => setList([]));
+  }, []);
+  const redeem = async () => {
+    try {
+      await callGame('redeemInvite', { code });
+      setMsg(t('invite.redeemed'));
+      prof?.refresh();
+    } catch (e: any) {
+      setMsg(t(`invite.err.${String(e?.message ?? '').split(':')[1] ?? 'code'}`, { defaultValue: t('invite.err.code') }));
+    }
+  };
+  const done = (list ?? []).filter((x) => x.rewarded).length;
+  return (
+    <section className="lobby__card">
+      <p>{t('invite.how')}</p>
+      <div className="invitecode">
+        <strong>{my}</strong>
+        <button className="btn btn--gold" onClick={() => shareText('Ludora', t('invite.shareText', { code: my, link })).then((r) => setMsg(r === 'copied' ? t('invite.copied') : null))}>
+          {t('invite.share')}
+        </button>
+      </div>
+      {msg && <p className="okmsg">{msg}</p>}
+      {!prof?.profile?.invitedBy && (
+        <div className="nickrow">
+          <input className="textin" value={code} maxLength={10} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder={t('invite.enterCode')} />
+          <button className="btn" disabled={code.length < 5} onClick={redeem}>
+            {t('invite.use')}
+          </button>
+        </div>
+      )}
+      <h2 className="home__title">{t('invite.mine', { n: done })}</h2>
+      <div className="invite__badges">
+        {[5, 10, 25].map((n) => (
+          <span key={n} className={`pill ${done >= n ? 'pill--gold' : ''}`}>
+            {done >= n ? '🏅' : '🔒'} {n}
+          </span>
+        ))}
+      </div>
+      <ul className="flist">
+        {list?.map((x) => (
+          <li key={x.id} className="frow">
+            <span className="frow__who">
+              <UserAvatar avatar={x.avatar} size={36} />
+              <span className="frow__meta">
+                <strong>{x.name}</strong>
+                <small>{x.rewarded ? t('invite.done') : t('invite.progress', { n: Math.min(5, x.played) })}</small>
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

@@ -115,7 +115,7 @@ export function SocialProvider({ children }: { children: ReactNode }) {
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'inbox', filter: `user_id=eq.${userId}` }, (p) => {
         setCounts((c) => ({ ...c, inbox: c.inbox + 1 }));
         const it = p.new as InboxItem;
-        if (it.kind === 'invite' || it.kind === 'announcement' || it.kind === 'gift') setToast(it);
+        setToast(it);
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'dm_messages', filter: `to_id=eq.${userId}` }, () => setCounts((c) => ({ ...c, dm: c.dm + 1 })))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'friend_requests', filter: `to_id=eq.${userId}` }, () => refresh())

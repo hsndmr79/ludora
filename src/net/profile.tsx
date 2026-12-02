@@ -4,6 +4,24 @@ import type { Reward } from '../server/economy';
 
 export interface Profile {
   id: string;
+  realName?: string | null;
+  photoUrl?: string | null;
+  countrySetAt?: string | null;
+  privacy: { friendReq: 'all' | 'fof' | 'none'; hideOnline: boolean; hideChips: boolean; handWatch: boolean; nickOnly: boolean; birthdayBanner: boolean };
+  settings: Record<string, boolean>;
+  fairPlay: number;
+  verified: boolean;
+  piUsername: string | null;
+  birthday: string | null;
+  inviteCode: string | null;
+  invitedBy: string | null;
+  lang: string | null;
+  role: 'user' | 'admin';
+  termsAt: string | null;
+  mutedUntil: string | null;
+  deleteRequestedAt: string | null;
+  stats: Record<string, any>;
+  equipped?: Record<string, string | null>;
   nickname: string | null;
   name: string;
   avatar: string;
@@ -15,8 +33,17 @@ export interface Profile {
   level: { level: number; into: number; need: number };
   vip: boolean;
   vipUntil: string | null;
-  inventory: { id: string; at: number }[];
-  badges: { id: string; at: number }[];
+  inventory: { id: string; at: number; until?: number }[];
+  badges: { id: string; at: number; name?: string; rank?: number }[];
+}
+
+export interface Flags {
+  piLogin: boolean;
+  piPayments: boolean;
+  ads: boolean;
+  push: boolean;
+  translate: boolean;
+  guestLogin: boolean;
 }
 
 export interface DailyInfo {
@@ -29,6 +56,10 @@ export interface DailyInfo {
 interface Ctx {
   profile: Profile | null;
   daily: DailyInfo | null;
+  flags: Flags | null;
+  blocked: 'age' | 'suspended' | null;
+  birthdayGift: { chips: number; gems: number } | null;
+  setProfile: (p: Profile) => void;
   loading: boolean;
   error: string | null;
   refresh: () => Promise<void>;
@@ -44,13 +75,19 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const [daily, setDaily] = useState<DailyInfo | null>(null);
   const [loading, setLoading] = useState(onlineAvailable);
   const [error, setError] = useState<string | null>(null);
+  const [flags, setFlags] = useState<Flags | null>(null);
+  const [blocked, setBlocked] = useState<Ctx['blocked']>(null);
+  const [birthdayGift, setBirthdayGift] = useState<Ctx['birthdayGift']>(null);
 
   const refresh = useCallback(async () => {
     if (!onlineAvailable) return;
     try {
-      const r = await callGame<{ profile: Profile; daily: DailyInfo }>('me', { tz: tz() });
+      const r = await callGame<{ profile: Profile; daily: DailyInfo; flags: Flags; blocked: Ctx['blocked']; birthday: Ctx['birthdayGift'] }>('me', { tz: tz() });
       setProfile(r.profile);
       setDaily(r.daily);
+      setFlags(r.flags ?? null);
+      setBlocked(r.blocked ?? null);
+      if (r.birthday) setBirthdayGift(r.birthday);
       setError(null);
     } catch (e: any) {
       setError(e?.message ?? 'error');
@@ -85,7 +122,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  return <ProfileCtx.Provider value={{ profile, daily, loading, error, refresh, claim, save }}>{children}</ProfileCtx.Provider>;
+  return <ProfileCtx.Provider value={{ profile, daily, flags, blocked, birthdayGift, setProfile, loading, error, refresh, claim, save }}>{children}</ProfileCtx.Provider>;
 }
 
 export const useProfile = () => useContext(ProfileCtx);

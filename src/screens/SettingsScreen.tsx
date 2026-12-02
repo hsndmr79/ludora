@@ -1,0 +1,175 @@
+// Ayarlar: dil (bayrak + kendi adi), ses, animasyon, tema, ipuclari, global duyurular, saka tepkileri,
+// gizlilik, hesap (Pi ile giris, hesap silme), yasal sayfalar, yardim.
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { LANGS, setLanguage } from '../i18n';
+import { useSettings, type Settings } from '../net/settings';
+import { useProfile } from '../net/profile';
+import { callGame, onlineAvailable } from '../net/supabase';
+import { piSignIn } from '../net/pi';
+import { ScreenHeader } from '../ui/ScreenHeader';
+import { Flag } from '../ui/Flag';
+import { Modal } from '../ui/Modal';
+import { LEGAL_PAGES } from './LegalScreen';
+import { legalFor } from '../legal/content';
+import type { Nav } from '../App';
+
+export default function SettingsScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
+  const { t, i18n } = useTranslation();
+  const { settings, set } = useSettings();
+  const prof = useProfile();
+  const p = prof?.profile;
+  const [langOpen, setLangOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const cur = LANGS.find((l) => l.code === i18n.language) ?? LANGS[1];
+
+  const toggle = (k: keyof Settings) => (
+    <label className="switchrow" key={k}>
+      <span>
+        <strong>{t(`settings.${k}`)}</strong>
+        <small>{t(`settings.${k}Hint`)}</small>
+      </span>
+      <input type="checkbox" role="switch" checked={settings[k]} onChange={(e) => set({ [k]: e.target.checked })} />
+    </label>
+  );
+  const privacy = (k: 'hideOnline' | 'hideChips' | 'handWatch' | 'nickOnly' | 'birthdayBanner') => (
+    <label className="switchrow" key={k}>
+      <span>
+        <strong>{t(`privacy.${k}`)}</strong>
+        <small>{t(`privacy.${k}Hint`)}</small>
+      </span>
+      <input
+        type="checkbox"
+        role="switch"
+        checked={!!p?.privacy?.[k]}
+        onChange={(e) => callGame<{ profile: any }>('setSettings', { privacy: { [k]: e.target.checked } }).then((r) => prof?.setProfile(r.profile))}
+      />
+    </label>
+  );
+
+  return (
+    <main className="home settings">
+      <ScreenHeader title={t('settings.title')} onBack={onExit} />
+
+      <section className="lobby__card">
+        <span className="field__label">{t('settings.language')}</span>
+        <button className="langbtn" onClick={() => setLangOpen(true)}>
+          <Flag code={cur.flag} size={22} /> <strong>{cur.native}</strong> <span>›</span>
+        </button>
+      </section>
+
+      <section className="lobby__card">
+        <span className="field__label">{t('settings.app')}</span>
+        {(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}
+      </section>
+
+      {onlineAvailable && p && (
+        <section className="lobby__card">
+          <span className="field__label">{t('privacy.title')}</span>
+          <label className="field">
+            <span>{t('privacy.friendReq')}</span>
+            <div className="seg">
+              {(['all', 'fof', 'none'] as const).map((v) => (
+                <button key={v} className={p.privacy.friendReq === v ? 'is-on' : ''} onClick={() => callGame<{ profile: any }>('setSettings', { privacy: { friendReq: v } }).then((r) => prof?.setProfile(r.profile))}>
+                  {t(`privacy.req_${v}`)}
+                </button>
+              ))}
+            </div>
+          </label>
+          {(['hideOnline', 'hideChips', 'handWatch', 'nickOnly', 'birthdayBanner'] as const).map(privacy)}
+        </section>
+      )}
+
+      {onlineAvailable && p && (
+        <section className="lobby__card">
+          <span className="field__label">{t('settings.account')}</span>
+          {p.verified ? (
+            <p className="okmsg">
+              ✓ {t('settings.piLinked', { name: p.piUsername ?? '' })}
+            </p>
+          ) : prof?.flags?.piLogin ? (
+            <button className="btn" onClick={() => piSignIn().then(() => prof.refresh()).catch(() => alert(t('pi.loginFailed')))}>
+              {t('pi.login')}
+            </button>
+          ) : (
+            <p className="field__hint">{t('settings.guestNote')}</p>
+          )}
+          {p.deleteRequestedAt ? (
+            <>
+              <p className="net-error-inline">{t('settings.deletePending')}</p>
+              <button className="btn btn--ghost" onClick={() => callGame<{ profile: any }>('setSettings', { deleteAccount: false }).then((r) => prof?.setProfile(r.profile))}>
+                {t('settings.deleteCancel')}
+              </button>
+            </>
+          ) : (
+            <button className="linkbtn linkbtn--danger" onClick={() => setConfirmDelete(true)}>
+              {t('settings.delete')}
+            </button>
+          )}
+        </section>
+      )}
+
+      <section className="lobby__card">
+        <span className="field__label">{t('legal.menu')}</span>
+        <ul className="linklist">
+          {LEGAL_PAGES.map((pg) => (
+            <li key={pg}>
+              <button className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
+                {legalFor(i18n.language)[pg].title}
+              </button>
+            </li>
+          ))}
+          <li>
+            <button className="linkbtn" onClick={() => nav({ name: 'help' })}>
+              {t('help.title')}
+            </button>
+          </li>
+        </ul>
+        <p className="field__hint">{t('settings.publicLinks')} {location.origin}/#/legal/privacy</p>
+      </section>
+
+      {langOpen && (
+        <Modal title={t('settings.language')} onClose={() => setLangOpen(false)}>
+          <ul className="langlist">
+            {LANGS.map((l) => (
+              <li key={l.code}>
+                <button
+                  className={l.code === i18n.language ? 'is-on' : ''}
+                  onClick={() => {
+                    setLanguage(l.code);
+                    if (onlineAvailable && p) callGame('setSettings', { lang: l.code }).catch(() => {});
+                    setLangOpen(false);
+                  }}
+                >
+                  <Flag code={l.flag} size={22} /> <span>{l.native}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Modal>
+      )}
+
+      {confirmDelete && (
+        <Modal title={t('settings.delete')} onClose={() => setConfirmDelete(false)}>
+          <p>{t('settings.deleteWarn')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setConfirmDelete(false)}>
+              {t('common.cancel')}
+            </button>
+            <button
+              className="btn btn--danger"
+              onClick={() =>
+                callGame<{ profile: any }>('setSettings', { deleteAccount: true }).then((r) => {
+                  prof?.setProfile(r.profile);
+                  setConfirmDelete(false);
+                })
+              }
+            >
+              {t('settings.deleteConfirm')}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </main>
+  );
+}

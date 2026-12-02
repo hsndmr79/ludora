@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
 import { newGame, nextHand, playCard, type PistiConfig, type PistiState } from './engine';
 import { chooseCard } from './bot';
+import { Coach, type Hint } from '../../progress/Coach';
+import { play as sfx } from '../../ui/sfx';
 import { PistiBoard, type PistiView } from './PistiBoard';
 
 const MY_SEAT = 0;
@@ -52,6 +54,7 @@ export default function PistiGame({ config, onExit }: Props) {
     if (prev.phase !== 'playing' || prev.turn !== seat) return;
     prevRef.current = prev;
     const next = playCard(prev, seat, cardId);
+    sfx(next.lastEvent?.pisti ? 'pisti' : 'card');
     stateRef.current = next;
     setState(next);
   };
@@ -66,7 +69,21 @@ export default function PistiGame({ config, onExit }: Props) {
 
   const view = useMemo(() => toView(state, prevRef.current, MY_SEAT), [state]);
 
+  const hint = (): Hint | null => {
+    const s = stateRef.current;
+    if (s.phase !== 'playing' || s.turn !== MY_SEAT) return null;
+    const c = chooseCard(s, MY_SEAT, cryptoRng, 'normal');
+    const top = s.pile[s.pile.length - 1];
+    const card = `${c.rank}${{ S: '♠', H: '♥', D: '♦', C: '♣' }[c.suit]}`;
+    if (top && s.pile.length === 1 && top.rank === c.rank) return { key: 'pistiNow', params: { card } };
+    if (top && top.rank === c.rank) return { key: 'pistiTake', params: { card } };
+    if (top && c.rank === 'J') return { key: 'pistiJack', params: { card } };
+    return { key: 'pistiSafe', params: { card } };
+  };
+
   return (
+    <>
+    <Coach game="pisti" hint={hint} />
     <PistiBoard
       view={view}
       mySeat={MY_SEAT}
@@ -80,5 +97,6 @@ export default function PistiGame({ config, onExit }: Props) {
       }}
       onExit={onExit}
     />
+    </>
   );
 }

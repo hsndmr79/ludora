@@ -40,7 +40,7 @@ export function useRoomList(game: string) {
       .select('*, room_seats(*)')
       .eq('game', game)
       .eq('status', 'waiting')
-      .eq('is_private', false)
+      .is('tournament_id', null)
       .order('created_at', { ascending: false })
       .limit(30);
     setRooms((data as RoomWithSeats[]) ?? []);
@@ -79,6 +79,8 @@ export interface RoomLive<P = any, Hd = any> {
   mySeat: number | null;
   userId: string | null;
   gone: boolean;
+  /** Izleyici olarak izin verilmis oyuncunun eli (el izleme). */
+  watchHand?: Hd | null;
   refresh?: () => void;
 }
 
@@ -86,15 +88,17 @@ export interface RoomLive<P = any, Hd = any> {
 export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { refresh: () => void } {
   const [live, setLive] = useState<RoomLive<P, Hd>>({ room: null, seats: [], pub: null, version: -1, deadline: null, hand: null, mySeat: null, userId: null, gone: false });
   const timer = useRef<number | null>(null);
+  const lastBeat = useRef(0);
 
   const load = useCallback(async () => {
     if (!supabase) return;
     const uid = await ensureSession();
-    const [{ data: room }, { data: seats }, { data: st }, { data: hand }] = await Promise.all([
+    const [{ data: room }, { data: seats }, { data: st }, { data: hand }, { data: wh }] = await Promise.all([
       supabase.from('rooms').select('*').eq('id', roomId).maybeSingle(),
       supabase.from('room_seats').select('*').eq('room_id', roomId).order('seat'),
       supabase.from('room_state').select('*').eq('room_id', roomId).maybeSingle(),
       supabase.from('room_hands').select('*').eq('room_id', roomId).eq('user_id', uid).maybeSingle(),
+      supabase.from('watch_hands').select('hand').eq('room_id', roomId).eq('watcher', uid).maybeSingle(),
     ]);
     const seatRows = (seats as SeatRow[]) ?? [];
     setLive((prev) => {
@@ -111,6 +115,7 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
         mySeat: seatRows.find((s) => s.user_id === uid)?.seat ?? null,
         userId: uid,
         gone: !room,
+        watchHand: (wh?.hand as Hd) ?? null,
       };
     });
   }, [roomId]);
@@ -129,6 +134,7 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
       .on('postgres_changes', { event: '*', schema: 'public', table: 'room_seats', filter: f }, refetch)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'room_hands', filter: f }, refetch)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms', filter: `id=eq.${roomId}` }, refetch)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'watch_hands', filter: f }, refetch)
       .subscribe();
     // Yedek: baglanti koparsa diye seyrek yenileme
     const poll = window.setInterval(load, 6000);
@@ -145,10 +151,15 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
       if (!r) return;
       const now = Date.now();
       const due = (r.status === 'waiting' && new Date(r.bots_at).getTime() <= now) || (r.status === 'playing' && live.deadline !== null && live.deadline <= now);
-      if (due) callGame('tick', { roomId }).catch(() => {});
+      // Oturan oyuncu 20 sn'de bir "buradayim" der (60 sn sessiz kalan yerine bot gecer)
+      const beat = live.mySeat !== null && r.status !== 'finished' && now - lastBeat.current > 20_000;
+      if (due || beat) {
+        lastBeat.current = now;
+        callGame('tick', { roomId }).catch(() => {});
+      }
     }, 2500);
     return () => window.clearInterval(id);
-  }, [live.room, live.deadline, roomId]);
+  }, [live.room, live.deadline, live.mySeat, roomId]);
 
   return { ...live, refresh: load };
 }

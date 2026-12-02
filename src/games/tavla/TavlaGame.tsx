@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
 import { move, newMatch, nextGame, roll, type Move, type TavlaConfig, type TavlaState } from './engine';
 import { chooseSequence } from './bot';
+import { Coach, type Hint } from '../../progress/Coach';
+import { play as sfx } from '../../ui/sfx';
 import { TavlaBoard } from './TavlaBoard';
 
 const ME = 0 as const;
@@ -23,6 +25,8 @@ export default function TavlaGame({ config, onExit }: Props) {
   stateRef.current = state;
 
   const update = (next: TavlaState) => {
+    if (next.dice !== stateRef.current.dice && next.phase === 'moving') sfx('dice');
+    else if (next.movesThisTurn.length !== stateRef.current.movesThisTurn.length) sfx('checker');
     stateRef.current = next;
     setState(next);
   };
@@ -52,7 +56,21 @@ export default function TavlaGame({ config, onExit }: Props) {
     if (state.turn !== ME || state.phase !== 'moving') setUndoStack([]);
   }, [state.turn, state.phase]);
 
+  const hint = (): Hint | null => {
+    const s = stateRef.current;
+    if (s.turn !== ME) return null;
+    if (s.phase === 'rolling') return { key: 'tavlaRoll' };
+    if (s.phase !== 'moving') return null;
+    const seq = chooseSequence(s, cryptoRng, 'normal');
+    if (!seq.length) return { key: 'tavlaNoMove' };
+    const pt = (x: number | string) => (x === 'bar' ? 'Bar' : x === 'off' ? '⇥' : String((x as number) + 1));
+    const moves = seq.map((m) => `${pt(m.from)}→${pt(m.to)}`).join(', ');
+    return { key: seq.some((m) => m.hit) ? 'tavlaHit' : seq.some((m) => m.to === 'off') ? 'tavlaOff' : 'tavlaMove', params: { moves } };
+  };
+
   return (
+    <>
+    <Coach game="tavla" hint={hint} />
     <TavlaBoard
       state={state}
       me={ME}
@@ -74,5 +92,6 @@ export default function TavlaGame({ config, onExit }: Props) {
       onRestart={() => update(newMatch(config, cryptoRng))}
       onExit={onExit}
     />
+    </>
   );
 }

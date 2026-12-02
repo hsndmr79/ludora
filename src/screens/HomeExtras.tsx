@@ -1,0 +1,226 @@
+// Ana sayfa ek bolumleri: gunluk gorevler, hizli erisim, sezon geri sayimi, bugun dogum gunu olanlar, ustalari izle.
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { callGame, onlineAvailable, supabase } from '../net/supabase';
+import { useProfile } from '../net/profile';
+import { useSocial } from '../net/social';
+import { Modal } from '../ui/Modal';
+import { UserAvatar } from '../ui/UserAvatar';
+import { formatNumber } from '../ui/format';
+import { ACHIEVEMENTS, seasonEndsIn, type TaskDef } from '../server/progress';
+import { currentEvent } from '../shop/cosmetics';
+import type { Nav } from '../App';
+
+interface TasksResp {
+  tasks: { date: string; ids: string[]; progress: number[]; claimed: boolean[]; bonus: boolean };
+  defs: TaskDef[];
+  bonusGems: number;
+}
+
+export function HomeExtras({ nav }: { nav: Nav }) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const social = useSocial();
+  const [tasks, setTasks] = useState<TasksResp | null>(null);
+  const [openTasks, setOpenTasks] = useState(false);
+  const [live, setLive] = useState<any[] | null>(null);
+  const [bdays, setBdays] = useState<any[]>([]);
+  const days = Math.ceil(seasonEndsIn(Date.now()) / 86400_000);
+  const ev = currentEvent();
+
+  useEffect(() => {
+    if (!onlineAvailable || !prof?.profile) return;
+    callGame<TasksResp>('tasks', {}).then(setTasks).catch(() => {});
+    const d = new Date();
+    const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    supabase
+      ?.from('profiles')
+      .select('id,name,nickname,avatar,photo_url,photo_ok')
+      .eq('birthday', mmdd)
+      .order('last_seen', { ascending: false })
+      .limit(12)
+      .then(({ data }) => setBdays(data ?? []));
+  }, [prof?.profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!onlineAvailable) return null;
+  const done = tasks ? tasks.tasks.ids.filter((_, i) => tasks.tasks.progress[i] >= (tasks.defs[i]?.goal ?? 1)).length : 0;
+
+  return (
+    <>
+      {ev && (
+        <div className={`eventbar eventbar--${ev.theme}`}>
+          🎉 {ev.name[i18n.language] ?? ev.name.en ?? ev.name.tr}
+        </div>
+      )}
+
+      <div className="quick">
+        <button className="quick__btn" onClick={() => setOpenTasks(true)}>
+          <span className="quick__icon">✅</span>
+          <span>{t('tasks.title')}</span>
+          {tasks && <em>{done}/{tasks.tasks.ids.length}</em>}
+        </button>
+        <button className="quick__btn" onClick={() => nav({ name: 'leaderboard' })}>
+          <span className="quick__icon">🏅</span>
+          <span>{t('lb.title')}</span>
+          <em>{t('lb.daysLeft', { n: days })}</em>
+        </button>
+        <button className="quick__btn" onClick={() => nav({ name: 'tournaments' })}>
+          <span className="quick__icon">🏆</span>
+          <span>{t('tour.title')}</span>
+        </button>
+        <button className="quick__btn" onClick={() => nav({ name: 'clubs' })}>
+          <span className="quick__icon">🛡️</span>
+          <span>{t('club.title')}</span>
+        </button>
+        <button className="quick__btn" onClick={() => callGame<{ list: any[] }>('liveTables', {}).then((r) => setLive(r.list)).catch(() => setLive([]))}>
+          <span className="quick__icon">👀</span>
+          <span>{t('spec.masters')}</span>
+        </button>
+        <button className="quick__btn" onClick={() => nav({ name: 'help' })}>
+          <span className="quick__icon">❓</span>
+          <span>{t('help.title')}</span>
+        </button>
+        {prof?.profile?.role === 'admin' && (
+          <button className="quick__btn quick__btn--admin" onClick={() => nav({ name: 'admin' })}>
+            <span className="quick__icon">🛠️</span>
+            <span>{t('admin.title')}</span>
+          </button>
+        )}
+      </div>
+
+      {bdays.length > 0 && (
+        <section className="bdays">
+          <h2 className="home__title">🎂 {t('bday.todayList')}</h2>
+          <div className="bdays__row">
+            {bdays.map((b) => (
+              <button key={b.id} className="bdays__item" onClick={() => social?.openCard(b.id)}>
+                <UserAvatar avatar={b.avatar} photoUrl={b.photo_ok ? b.photo_url : null} size={48} />
+                <span>{b.nickname ?? b.name}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {openTasks && tasks && <TasksModal data={tasks} onClose={() => setOpenTasks(false)} onChange={setTasks} />}
+
+      {live && (
+        <Modal title={t('spec.masters')} onClose={() => setLive(null)}>
+          {live.length === 0 && <p className="lobby__empty">{t('spec.none')}</p>}
+          <ul className="roomlist">
+            {live.slice(0, 20).map((r) => (
+              <li key={r.id} className="roomlist__item">
+                <div>
+                  <strong>
+                    {t(`games.${r.game}.name`)} · {t(`salon.${r.salon}`)}
+                    {r.friend && ' · 🤝'}
+                    {r.tournament && ' · 🏆'}
+                  </strong>
+                  <span>{r.players.map((p: any) => (p.bot ? `${p.name} (${t('common.bot')})` : p.name)).join(', ')}</span>
+                  {r.sponsor?.name && <span className="sponsor">★ {r.sponsor.name}</span>}
+                </div>
+                <span className="roomlist__seats">
+                  <i className="chipicon" /> {formatNumber(r.stake, i18n.language)}
+                </span>
+                <button className="btn btn--sm" onClick={() => (setLive(null), nav({ name: 'online', game: r.game, spectate: { roomId: r.id } }))}>
+                  {t('spec.watch')}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+function TasksModal({ data, onClose, onChange }: { data: TasksResp; onClose: () => void; onChange: (d: TasksResp) => void }) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const [tab, setTab] = useState<'tasks' | 'ach'>('tasks');
+  const [busy, setBusy] = useState(false);
+  const ach = prof?.profile?.stats?.ach ?? {};
+  const have = new Set((prof?.profile?.badges ?? []).map((b) => b.id));
+
+  const claim = async (i: number) => {
+    setBusy(true);
+    try {
+      const r = await callGame<{ tasks: TasksResp['tasks']; profile: any }>('claimTask', { index: i });
+      onChange({ ...data, tasks: r.tasks });
+      prof?.setProfile(r.profile);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title={t('tasks.title')} onClose={onClose}>
+      <div className="seg">
+        <button className={tab === 'tasks' ? 'is-on' : ''} onClick={() => setTab('tasks')}>
+          {t('tasks.daily')}
+        </button>
+        <button className={tab === 'ach' ? 'is-on' : ''} onClick={() => setTab('ach')}>
+          {t('ach.title')}
+        </button>
+      </div>
+      {tab === 'tasks' ? (
+        <>
+          <ul className="tasklist">
+            {data.tasks.ids.map((id, i) => {
+              const d = data.defs[i];
+              if (!d) return null;
+              const p = data.tasks.progress[i];
+              const doneT = p >= d.goal;
+              return (
+                <li key={id} className={`task ${doneT ? 'is-done' : ''}`}>
+                  <div className="task__text">
+                    <strong>{t(`task.${d.on}`, { n: d.goal, game: d.game ? t(`games.${d.game}.name`) : t('tasks.anyGame') })}</strong>
+                    <div className="lvlbar">
+                      <i style={{ width: `${Math.round((p / d.goal) * 100)}%` }} />
+                    </div>
+                    <small>
+                      {p}/{d.goal} · <i className="chipicon" /> {formatNumber(d.chips, i18n.language)}
+                    </small>
+                  </div>
+                  {data.tasks.claimed[i] ? (
+                    <span className="pill">✓</span>
+                  ) : (
+                    <button className="btn btn--sm btn--gold" disabled={!doneT || busy} onClick={() => claim(i)}>
+                      {t('tasks.claim')}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="field__hint">{t('tasks.bonus', { n: data.bonusGems })}</p>
+          {!prof?.profile?.vip && <p className="field__hint">{t('tasks.vipExtra')}</p>}
+        </>
+      ) : (
+        <ul className="achlist">
+          {ACHIEVEMENTS.map((a) => {
+            const got = have.has(`ach:${a.id}`);
+            const cur = Math.min(a.goal, ach[a.counter] ?? 0);
+            return (
+              <li key={a.id} className={`ach ${got ? 'is-got' : ''}`}>
+                <span className="ach__icon">{got ? '🏅' : '🔒'}</span>
+                <div>
+                  <strong>{t(`ach.${a.id}.name`)}</strong>
+                  <small>{t(`ach.${a.id}.desc`)}</small>
+                  {!got && (
+                    <div className="lvlbar">
+                      <i style={{ width: `${Math.round((cur / a.goal) * 100)}%` }} />
+                    </div>
+                  )}
+                </div>
+                <small>
+                  <i className="chipicon" /> {formatNumber(a.chips, i18n.language)}
+                </small>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Modal>
+  );
+}

@@ -39,6 +39,10 @@ import {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo', 'Ada'];
 let seasonChecked = '';
+async function sha256(text: string) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 let clubWeekChecked = '';
 const RECONNECT_MS = 60_000;
 
@@ -436,7 +440,8 @@ Deno.serve(async (req) => {
 
     if (SOCIAL_OPS[op]) {
       const p = await getOrCreateProfile(user);
-      gate(p);
+      // Kapatilan hesap itiraz formunu yine de gonderebilir
+      if (!(op === 'support' && body.topic === 'appeal')) gate(p);
       return json(req, await SOCIAL_OPS[op](user, p, body));
     }
 
@@ -515,10 +520,11 @@ Deno.serve(async (req) => {
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: room, error } = await admin
         .from('rooms')
-        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake })
+        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false })
         .select()
         .single();
       if (error) throw new HttpError(500, error.message);
+      if (body.isPrivate && body.password) await admin.from('room_secrets').insert({ room_id: room.id, pass_hash: await sha256(`${room.id}:${String(body.password).slice(0, 16)}`) });
       const rows = Array.from({ length: seatsN }, (_, i) => ({ room_id: room.id, seat: i, user_id: i === 0 ? user.id : null, name: i === 0 ? name : null }));
       await admin.from('room_seats').insert(rows);
       if (seatsN === 1) await startGame(room, rows);
@@ -530,6 +536,8 @@ Deno.serve(async (req) => {
       const mine = seats.find((s) => s.user_id === user.id);
       if (mine) return json(req, { roomId: room.id, seat: mine.seat });
       if (room.status !== 'waiting') throw new HttpError(409, 'room not open');
+      const { data: secret } = await admin.from('room_secrets').select('pass_hash').eq('room_id', room.id).maybeSingle();
+      if (secret && secret.pass_hash !== (await sha256(`${room.id}:${String(body.password ?? '').slice(0, 16)}`))) throw new HttpError(403, 'room:password');
       const free = seats.find((s) => !s.user_id && !s.is_bot);
       if (!free) throw new HttpError(409, 'room full');
       const prof = await getOrCreateProfile(user);

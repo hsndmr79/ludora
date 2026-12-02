@@ -1,31 +1,89 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
 import { CardSheet } from './screens/CardSheet';
 import { OnlineLobby, type OnlineGameId } from './screens/OnlineLobby';
 import { ProfileScreen } from './screens/ProfileScreen';
-import { ProfileProvider } from './net/profile';
+import { ProfileProvider, useProfile } from './net/profile';
+import { SocialProvider } from './net/social';
+import { SettingsProvider } from './net/settings';
+import { onlineAvailable } from './net/supabase';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
 import type { OkeyConfig } from './games/okey/engine';
 import type { Okey101Config } from './games/okey101/engine';
 import { DeckContext, loadDeck, saveDeck, type DeckStyle } from './ui/cards/deck';
+import { TabBar, type Tab } from './shell/TabBar';
+import { Overlays } from './shell/Overlays';
+import { TermsGate } from './screens/TermsGate';
+import { BlockedScreen } from './screens/BlockedScreen';
+import { LegalScreen, type LegalPage } from './screens/LegalScreen';
+import { CosmeticsProvider } from './shop/cosmetics';
 
-// Her oyun ayri yuklenir (ilk acilis hizli olsun).
+// Her oyun ve buyuk ekran ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
 const TavlaGame = lazy(() => import('./games/tavla/TavlaGame'));
 const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
 const Okey101Game = lazy(() => import('./games/okey101/Okey101Game'));
+const SocialScreen = lazy(() => import('./screens/SocialScreen'));
+const MessagesScreen = lazy(() => import('./screens/MessagesScreen'));
+const ShopScreen = lazy(() => import('./screens/ShopScreen'));
+const SettingsScreen = lazy(() => import('./screens/SettingsScreen'));
+const HelpScreen = lazy(() => import('./screens/HelpScreen'));
+const LeaderboardScreen = lazy(() => import('./screens/LeaderboardScreen'));
+const ClubsScreen = lazy(() => import('./screens/ClubsScreen'));
+const TournamentsScreen = lazy(() => import('./screens/TournamentsScreen'));
+const AdminScreen = lazy(() => import('./screens/AdminScreen'));
+const BadgePreview = lazy(() => import('./progress/BadgePreview'));
 
-type Screen = { name: 'splash' } | { name: 'home' } | { name: 'pisti'; config: PistiConfig } | { name: 'tavla'; config: TavlaConfig } | { name: 'okey'; config: OkeyConfig } | { name: 'okey101'; config: Okey101Config } | { name: 'online'; game: OnlineGameId } | { name: 'profile' };
+export type Route =
+  | { name: 'home' }
+  | { name: 'social' }
+  | { name: 'messages'; dm?: string }
+  | { name: 'shop'; tab?: string }
+  | { name: 'profile' }
+  | { name: 'settings' }
+  | { name: 'help'; game?: string; section?: string }
+  | { name: 'legal'; page: LegalPage }
+  | { name: 'leaderboard'; game?: string }
+  | { name: 'clubs'; id?: string }
+  | { name: 'tournaments'; id?: string }
+  | { name: 'admin' }
+  | { name: 'online'; game: OnlineGameId; roomId?: string; spectate?: { roomId: string; handOf?: string } }
+  | { name: 'pisti'; config: PistiConfig }
+  | { name: 'tavla'; config: TavlaConfig }
+  | { name: 'okey'; config: OkeyConfig }
+  | { name: 'okey101'; config: Okey101Config };
+
+export type Nav = (r: Route) => void;
+
+/** Herkese acik yasal sayfa baglantilari (Pi Developer Portal'a girilecek): /#/legal/privacy vb. */
+function hashLegal(): LegalPage | null {
+  const m = /^#\/legal\/(privacy|terms|kvkk|community|deletion)$/.exec(location.hash);
+  return (m?.[1] as LegalPage) ?? null;
+}
 
 export default function App() {
   const [deck, setDeck] = useState<DeckStyle>(loadDeck);
+  const [legal, setLegal] = useState<LegalPage | null>(hashLegal);
+  useEffect(() => {
+    const on = () => setLegal(hashLegal());
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
   const changeDeck = (d: DeckStyle) => {
     setDeck(d);
     saveDeck(d);
   };
+
+  if (legal) return <LegalScreen page={legal} onExit={() => (location.hash = '')} standalone />;
+  if (location.hash === '#rozetler')
+    return (
+      <Suspense fallback={null}>
+        <BadgePreview />
+      </Suspense>
+    );
 
   return (
     <DeckContext.Provider value={deck}>
@@ -36,48 +94,77 @@ export default function App() {
         </DeckContext.Provider>
       ) : (
         <ProfileProvider>
-          <MainApp deck={deck} onDeckChange={changeDeck} />
+          <SettingsProvider>
+            <SocialProvider>
+              <CosmeticsProvider>
+                <MainApp deck={deck} onDeckChange={changeDeck} />
+              </CosmeticsProvider>
+            </SocialProvider>
+          </SettingsProvider>
         </ProfileProvider>
       )}
     </DeckContext.Provider>
   );
 }
 
+const TAB_OF: Partial<Record<Route['name'], Tab>> = { home: 'home', social: 'social', messages: 'messages', shop: 'shop', profile: 'profile' };
+
 function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: DeckStyle) => void }) {
-  const [screen, setScreen] = useState<Screen>({ name: 'splash' });
+  const [splash, setSplash] = useState(true);
+  const [stack, setStack] = useState<Route[]>([{ name: 'home' }]);
+  const prof = useProfile();
+  const route = stack[stack.length - 1];
 
   useEffect(() => {
-    if (screen.name !== 'splash') return;
-    const id = window.setTimeout(() => setScreen({ name: 'home' }), 1100);
+    const id = window.setTimeout(() => setSplash(false), 1100);
     return () => window.clearTimeout(id);
-  }, [screen.name]);
+  }, []);
+
+  const nav: Nav = useCallback((r) => setStack((s) => (TAB_OF[r.name] ? [{ name: 'home' }, ...(r.name === 'home' ? [] : [r])] : [...s, r])), []);
+  const back = useCallback(() => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)), []);
+  const home = useCallback(() => setStack([{ name: 'home' }]), []);
+
+  // Android geri tusu / tarayici geri: bir onceki ekrana don
+  useEffect(() => {
+    history.pushState(null, '');
+    const onPop = () => {
+      history.pushState(null, '');
+      back();
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [back]);
+
+  if (splash || (onlineAvailable && prof?.loading)) return <Splash />;
+  if (prof?.blocked) return <BlockedScreen kind={prof.blocked} />;
+  if (onlineAvailable && prof?.profile && !prof.profile.termsAt) return <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />;
+
+  const tab = TAB_OF[route.name];
+  const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'online'].includes(route.name);
 
   return (
     <>
-      {screen.name === 'splash' && <Splash />}
-      {screen.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} onStartPisti={(config) => setScreen({ name: 'pisti', config })} onStartTavla={(config) => setScreen({ name: 'tavla', config })} onStartOkey={(config) => setScreen({ name: 'okey', config })} onStart101={(config) => setScreen({ name: 'okey101', config })} onOnline={(game) => setScreen({ name: 'online', game })} onProfile={() => setScreen({ name: 'profile' })} />}
-      {screen.name === 'profile' && <ProfileScreen onExit={() => setScreen({ name: 'home' })} />}
-      {screen.name === 'online' && <OnlineLobby game={screen.game} onExit={() => setScreen({ name: 'home' })} />}
-      {screen.name === 'okey101' && (
-        <Suspense fallback={<Splash />}>
-          <Okey101Game config={screen.config} onExit={() => setScreen({ name: 'home' })} />
-        </Suspense>
-      )}
-      {screen.name === 'okey' && (
-        <Suspense fallback={<Splash />}>
-          <OkeyGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />
-        </Suspense>
-      )}
-      {screen.name === 'tavla' && (
-        <Suspense fallback={<Splash />}>
-          <TavlaGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />
-        </Suspense>
-      )}
-      {screen.name === 'pisti' && (
-        <Suspense fallback={<Splash />}>
-          <PistiGame config={screen.config} onExit={() => setScreen({ name: 'home' })} />
-        </Suspense>
-      )}
+      <Suspense fallback={<Splash />}>
+        {route.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} nav={nav} />}
+        {route.name === 'profile' && <ProfileScreen onExit={home} nav={nav} />}
+        {route.name === 'social' && <SocialScreen nav={nav} />}
+        {route.name === 'messages' && <MessagesScreen nav={nav} dm={route.dm} />}
+        {route.name === 'shop' && <ShopScreen nav={nav} initialTab={route.tab} />}
+        {route.name === 'settings' && <SettingsScreen onExit={back} nav={nav} />}
+        {route.name === 'help' && <HelpScreen onExit={back} game={route.game} section={route.section} />}
+        {route.name === 'legal' && <LegalScreen page={route.page} onExit={back} />}
+        {route.name === 'leaderboard' && <LeaderboardScreen onExit={back} game={route.game} nav={nav} />}
+        {route.name === 'clubs' && <ClubsScreen onExit={back} id={route.id} nav={nav} />}
+        {route.name === 'tournaments' && <TournamentsScreen onExit={back} id={route.id} nav={nav} />}
+        {route.name === 'admin' && <AdminScreen onExit={back} />}
+        {route.name === 'online' && <OnlineLobby game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} nav={nav} />}
+        {route.name === 'okey101' && <Okey101Game config={route.config} onExit={back} />}
+        {route.name === 'okey' && <OkeyGame config={route.config} onExit={back} />}
+        {route.name === 'tavla' && <TavlaGame config={route.config} onExit={back} />}
+        {route.name === 'pisti' && <PistiGame config={route.config} onExit={back} />}
+      </Suspense>
+      {tab && !inGame && <TabBar active={tab} nav={nav} />}
+      <Overlays nav={nav} inGame={inGame} />
     </>
   );
 }
