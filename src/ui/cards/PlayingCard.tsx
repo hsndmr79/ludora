@@ -1,4 +1,4 @@
-import { memo, type ReactNode } from 'react';
+import { memo } from 'react';
 import { isRed, type Card, type Rank, type Suit } from '../../games/cards';
 import { SuitGlyph } from './SuitIcon';
 
@@ -137,93 +137,187 @@ function Ace({ suit, color }: { suit: Suit; color: string }) {
   );
 }
 
-/* ---------- Resimli kartlar (cift basli ozgun figurler) ---------- */
-function FigureHalf({ rank, suit }: { rank: 'J' | 'Q' | 'K'; suit: Suit }) {
-  const p = FACE[suit];
-  const robe = `url(#ld-robe-${p.robe})`;
-  const hair = p.hair;
-  let back: ReactNode = null;
-  let head: ReactNode = null;
+/* ---------- Resimli kartlar: tek, buyuk, kolay ayirt edilen portreler ---------- */
+// Papaz (K): buyuk tac, gur sakal, kurk yaka, asa.
+// Kiz (Q): ince tac, uzun sac, inci kolye, gul.
+// Vale (J): tuylu sapka, sakalsiz genc yuz, kilic.
 
-  if (rank === 'Q') {
-    back = <path d="M40.5 37 C40 26 45.5 25.5 50 25.5 C54.5 25.5 60 26 59.5 37 L62 55 L55.5 52 L55 42 L45 42 L44.5 52 L38 55 Z" fill={hair} />;
-    head = (
-      <g>
-        <path d="M42 31.5 L43.6 25.5 L46.8 29 L50 22.5 L53.2 29 L56.4 25.5 L58 31.5 Q50 28.6 42 31.5 Z" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.5" />
-        <circle cx="50" cy="25.6" r="1.3" fill={p.accent} />
-        <path d="M42.5 33 Q44 28.5 50 28.5 Q56 28.5 57.5 33 Q53 31 50 31 Q47 31 42.5 33 Z" fill={hair} />
-      </g>
-    );
-  } else if (rank === 'K') {
-    head = (
-      <g>
-        <path d="M41.6 38 Q42 50.5 50 51.5 Q58 50.5 58.4 38 Q55.5 45.5 50 45.5 Q44.5 45.5 41.6 38 Z" fill={hair} />
-        <path d="M46 43.6 Q50 41.8 54 43.6 Q50 44.6 46 43.6 Z" fill={hair} />
-        <path d="M40.8 32 L42 21.5 L46 27 L50 19 L54 27 L58 21.5 L59.2 32 Z" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.5" strokeLinejoin="round" />
-        <rect x="40.6" y="30.6" width="18.8" height="3.4" rx="1" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.5" />
-        <circle cx="50" cy="32.3" r="1.2" fill={p.accent} />
-        <circle cx="45" cy="32.3" r="0.9" fill="#FFF6E0" />
-        <circle cx="55" cy="32.3" r="0.9" fill="#FFF6E0" />
-      </g>
-    );
-  } else {
-    head = (
-      <g>
-        <path d="M41.5 35 Q41 41 43.2 43 L43.4 35.5 Z M58.5 35 Q59 41 56.8 43 L56.6 35.5 Z" fill={hair} />
-        <path d="M39 33.5 Q40.5 23 51.5 23.5 Q62 24.5 61.2 32 Q50.5 29 39 33.5 Z" fill={robe} />
-        <path d="M39 33.5 Q50.5 29 61.2 32" fill="none" stroke={p.trim} strokeWidth="1.2" />
-        <path d="M57 27 C62 19 67 16.5 72 14.5 C68.5 20 64.5 24.5 59 28.5 Z" fill={p.trim} />
-        <path d="M58 27.6 C63 21 67 18 71 15.5" fill="none" stroke={GOLD_DARK} strokeWidth="0.5" />
-      </g>
-    );
-  }
-
+function Eyes({ lashes }: { lashes?: boolean }) {
   return (
     <g>
-      {/* govde */}
-      <path d="M17 70 C19 58 29.5 51.5 41 50 L59 50 C70.5 51.5 81 58 83 70 Z" fill={robe} />
-      <path d="M41 50 L50 63 L59 50" fill="none" stroke={p.trim} strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M24 61 Q50 54 76 61" fill="none" stroke={p.trim} strokeWidth="1" strokeOpacity="0.7" strokeDasharray="0.1 2.6" strokeLinecap="round" />
-      {rank === 'K' && <path d="M17.5 69 L82.5 69" stroke="#FFF6E8" strokeWidth="2.4" strokeDasharray="2 2" />}
-      {rank === 'Q' && (
-        <g transform="translate(64 59)">
-          {[0, 72, 144, 216, 288].map((a) => (
-            <ellipse key={a} cx="0" cy="-2.6" rx="1.5" ry="2.6" fill="#FFF3EA" transform={`rotate(${a})`} />
-          ))}
-          <circle r="1.3" fill={GOLD} />
+      <path d="M41.6 44.2 Q44 42.6 46.4 44.2" fill="none" stroke="#4A2E1F" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M53.6 44.2 Q56 42.6 58.4 44.2" fill="none" stroke="#4A2E1F" strokeWidth="0.9" strokeLinecap="round" />
+      <ellipse cx="44" cy="47.4" rx="1.5" ry="1.8" fill="#2B1E18" />
+      <ellipse cx="56" cy="47.4" rx="1.5" ry="1.8" fill="#2B1E18" />
+      <circle cx="44.5" cy="46.8" r="0.5" fill="#fff" />
+      <circle cx="56.5" cy="46.8" r="0.5" fill="#fff" />
+      {lashes && (
+        <g stroke="#2B1E18" strokeWidth="0.7" strokeLinecap="round">
+          <path d="M42.2 46 l-1.2 -0.9 M45.8 46 l1.2 -0.9 M54.2 46 l-1.2 -0.9 M57.8 46 l1.2 -0.9" />
         </g>
       )}
-      {rank === 'J' && <path d="M31 55 L36 66" stroke={p.trim} strokeWidth="2.2" strokeLinecap="round" />}
-      {back}
-      {/* boyun + bas */}
-      <rect x="46.2" y="43" width="7.6" height="8.5" rx="2" fill={SKIN_SHADE} />
-      <ellipse cx="50" cy="38.5" rx="8.6" ry="9.6" fill={SKIN} />
-      <circle cx="46.8" cy="38.6" r="1.05" fill="#2B1E18" />
-      <circle cx="53.2" cy="38.6" r="1.05" fill="#2B1E18" />
-      <circle cx="45.2" cy="41.6" r="1.7" fill="#EA9A88" opacity="0.55" />
-      <circle cx="54.8" cy="41.6" r="1.7" fill="#EA9A88" opacity="0.55" />
-      {rank !== 'K' && <path d="M47.6 43.2 Q50 45 52.4 43.2" fill="none" stroke="#8A4A3A" strokeWidth="0.9" strokeLinecap="round" />}
-      {head}
+      <path d="M50 48 Q49 51.4 50.8 51.8" fill="none" stroke="#C99474" strokeWidth="0.8" strokeLinecap="round" />
+      <circle cx="41.6" cy="51.6" r="2.3" fill="#EE9C8A" opacity="0.5" />
+      <circle cx="58.4" cy="51.6" r="2.3" fill="#EE9C8A" opacity="0.5" />
     </g>
   );
 }
 
+function Portrait({ rank, suit }: { rank: 'J' | 'Q' | 'K'; suit: Suit }) {
+  const p = FACE[suit];
+  const robe = `url(#ld-robe-${p.robe})`;
+  const hair = p.hair;
+
+  // Govde (her uc figurde ortak)
+  const body = (
+    <g>
+      <path d="M22 108 L22 95 C22 81 32 72.5 42 70 L58 70 C68 72.5 78 81 78 95 L78 108 Z" fill={robe} />
+      <path d="M29 108 L31 88 M71 108 L69 88" stroke="#000" strokeOpacity="0.12" strokeWidth="1.4" />
+    </g>
+  );
+  const neck = <path d="M44.5 58 L44.5 70 Q50 74 55.5 70 L55.5 58 Z" fill={SKIN_SHADE} />;
+  const face = <ellipse cx="50" cy="48" rx="11.2" ry="12.8" fill={SKIN} />;
+
+  if (rank === 'K') {
+    return (
+      <g>
+        {body}
+        {/* kurk yaka */}
+        <path d="M30 76 Q50 92 70 76 L73 82 Q50 100 27 82 Z" fill="#FFFDF6" stroke="#E6DCC8" strokeWidth="0.6" />
+        <g fill="#1E1E1E">
+          {[33, 39, 45, 51, 57, 63, 68].map((x, i) => (
+            <path key={x} d={`M${x} ${83 + (i % 2) * 2 + Math.abs(50 - x) * -0.08} l0.9 2.2 -0.9 -0.6 -0.9 0.6z`} />
+          ))}
+        </g>
+        <path d="M50 92 L50 108" stroke={p.trim} strokeWidth="2.4" />
+        <circle cx="50" cy="98" r="1.4" fill={p.trim} />
+        <circle cx="50" cy="104" r="1.4" fill={p.trim} />
+        {/* asa */}
+        <path d="M70 108 L74 66" stroke="url(#ld-goldline)" strokeWidth="2.6" strokeLinecap="round" />
+        <circle cx="74.2" cy="63" r="3.6" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.6" />
+        <path d="M74.2 58.6 v-3.4 M72.6 57 h3.2" stroke={GOLD_DARK} strokeWidth="0.9" />
+        {neck}
+        {face}
+        {/* sac yanlari */}
+        <path d="M38.8 44 Q38 54 41 58 L41.5 45 Z M61.2 44 Q62 54 59 58 L58.5 45 Z" fill={hair} />
+        <Eyes />
+        {/* gur sakal + biyik */}
+        <path d="M38.6 50 Q38.6 69 50 71.5 Q61.4 69 61.4 50 Q58 60.5 50 60.5 Q42 60.5 38.6 50 Z" fill={hair} />
+        <path d="M43.2 56.4 Q50 52.8 56.8 56.4 Q53.6 58.6 50 57.4 Q46.4 58.6 43.2 56.4 Z" fill={hair} />
+        <path d="M47.6 59.6 Q50 61 52.4 59.6" fill="none" stroke="#7A3A2A" strokeWidth="0.9" strokeLinecap="round" />
+        {/* buyuk tac */}
+        <path d="M36.6 38 L37.8 20 L44 28.5 L50 15.5 L56 28.5 L62.2 20 L63.4 38 Z" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.7" strokeLinejoin="round" />
+        <rect x="36" y="35.5" width="28" height="5.6" rx="1.4" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.7" />
+        <circle cx="37.8" cy="19.6" r="1.5" fill="#FFF6E0" />
+        <circle cx="50" cy="15.2" r="1.7" fill="#FFF6E0" />
+        <circle cx="62.2" cy="19.6" r="1.5" fill="#FFF6E0" />
+        <circle cx="50" cy="38.3" r="1.9" fill={p.accent} />
+        <circle cx="42.5" cy="38.3" r="1.3" fill={RED} />
+        <circle cx="57.5" cy="38.3" r="1.3" fill={RED} />
+        <path d="M50 24 l2.4 3.4 -2.4 3.4 -2.4 -3.4z" fill={p.accent} />
+      </g>
+    );
+  }
+
+  if (rank === 'Q') {
+    return (
+      <g>
+        {/* uzun sac (arkada) */}
+        <path d="M36.5 46 C35 30 43 32.5 50 32.5 C57 32.5 65 30 63.5 46 L67.5 80 L58.5 74.5 L57.5 58 L42.5 58 L41.5 74.5 L32.5 80 Z" fill={hair} />
+        {body}
+        {/* yuvarlak yaka + inci kolye */}
+        <path d="M40 70.5 Q50 82 60 70.5" fill="none" stroke={p.trim} strokeWidth="2.2" />
+        <g fill="#FFFDF6" stroke="#D8CDB9" strokeWidth="0.3">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+            const tt = i / 6;
+            const x = 43 + tt * 14;
+            const y = 72 + Math.sin(tt * Math.PI) * 4.6;
+            return <circle key={i} cx={x} cy={y} r="1.25" />;
+          })}
+        </g>
+        <path d="M50 77 l1.6 2.2 -1.6 2.2 -1.6 -2.2z" fill={p.accent} />
+        {/* gul */}
+        <path d="M62 107 Q63 98 64.5 90" stroke="#2E7D4F" strokeWidth="1.4" fill="none" />
+        <path d="M63.4 98 q4 -3.4 6.2 -1.4 q-3 2.6 -6.2 1.4z" fill="#2E7D4F" />
+        <circle cx="64.8" cy="88" r="4.6" fill="#D23A3A" />
+        <path d="M62.2 88 q2.6 -3 5.2 0 q-2.6 2.4 -5.2 0z" fill="#A82424" />
+        <circle cx="64.8" cy="87.6" r="1.3" fill="#F06A6A" />
+        {neck}
+        {face}
+        <Eyes lashes />
+        {/* dudak */}
+        <path d="M47.2 56.4 Q50 58.8 52.8 56.4 Q50 57.2 47.2 56.4 Z" fill="#D2484C" stroke="#D2484C" strokeWidth="0.6" strokeLinejoin="round" />
+        {/* kakul */}
+        <path d="M38.4 47 Q39.5 34 50 34 Q60.5 34 61.6 47 Q58 40 52 39.4 Q46 40.6 44 38.6 Q41 42 38.4 47 Z" fill={hair} />
+        {/* ince tac */}
+        <path d="M39.5 36 L42 27 L46 32 L50 23.5 L54 32 L58 27 L60.5 36 Q50 33 39.5 36 Z" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.6" strokeLinejoin="round" />
+        <circle cx="50" cy="23.4" r="1.6" fill={p.accent} />
+        <circle cx="42" cy="27" r="1" fill="#FFF6E0" />
+        <circle cx="58" cy="27" r="1" fill="#FFF6E0" />
+        {/* kupe */}
+        <circle cx="38.8" cy="53.6" r="1.4" fill="url(#ld-goldline)" />
+        <circle cx="61.2" cy="53.6" r="1.4" fill="url(#ld-goldline)" />
+      </g>
+    );
+  }
+
+  // Vale
+  return (
+    <g>
+      {/* kilic (arkada) */}
+      <path d="M31.5 108 L25 64" stroke="#C9D1D6" strokeWidth="3" strokeLinecap="round" />
+      <path d="M31.5 108 L25 64" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="0.8" />
+      {body}
+      {/* V yaka + dugmeler */}
+      <path d="M41.5 70 L50 84 L58.5 70" fill="#FFF8EE" />
+      <path d="M41.5 70 L50 84 L58.5 70" fill="none" stroke={p.trim} strokeWidth="2.2" strokeLinejoin="round" />
+      {[89, 95, 101].map((y) => (
+        <circle key={y} cx="50" cy={y} r="1.5" fill={p.trim} />
+      ))}
+      {/* kilic kabzasi (onde) */}
+      <path d="M21.5 76.5 L33.5 74.5" stroke="url(#ld-goldline)" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M27.4 75.6 L28.6 84" stroke="#6E3B1F" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="28.8" cy="86" r="2" fill="url(#ld-goldline)" />
+      {neck}
+      {face}
+      {/* kisa sac */}
+      <path d="M38.8 46 Q38.4 53 40.6 56 L41.4 45 Z M61.2 46 Q61.6 53 59.4 56 L58.6 45 Z" fill={hair} />
+      <Eyes />
+      <path d="M46.6 56.2 Q50 59.2 53.4 56.2" fill="none" stroke="#8A4A3A" strokeWidth="1" strokeLinecap="round" />
+      {/* uzun tuy */}
+      <path d="M57 33 C64 20 72 14.5 81 11 C76 21 70 29 61.5 36.5 Z" fill="url(#ld-goldline)" stroke={GOLD_DARK} strokeWidth="0.5" />
+      <path d="M59 34 C66 23 72.5 17 80 12" fill="none" stroke={GOLD_DARK} strokeWidth="0.6" />
+      {/* sapka */}
+      <path d="M36.5 43.5 Q37.5 28.5 51 28.5 Q64 29.5 64 41 Q50.5 35.5 36.5 43.5 Z" fill={robe} />
+      <path d="M36.5 43.5 Q50.5 35.5 64 41" fill="none" stroke={p.trim} strokeWidth="2" />
+      <circle cx="58.6" cy="36.4" r="1.8" fill={p.accent} />
+    </g>
+  );
+}
+
+const RANK_NAME: Record<'J' | 'Q' | 'K', string> = { J: 'J', Q: 'Q', K: 'K' };
+
 function Face({ rank, suit, color }: { rank: 'J' | 'Q' | 'K'; suit: Suit; color: string }) {
   return (
     <g>
+      <defs>
+        <clipPath id={`ld-pclip-${rank}${suit}`}>
+          <rect x="21" y="9" width="58" height="99" />
+        </clipPath>
+      </defs>
       <rect x="21" y="14" width="58" height="112" rx="6" fill={`url(#ld-panel-${suit})`} />
-      <g transform="translate(50 70) scale(0.86 1) translate(-50 -70)">
-        <FigureHalf rank={rank} suit={suit} />
-        <g transform="rotate(180 50 70)">
-          <FigureHalf rank={rank} suit={suit} />
-        </g>
+      <g clipPath={`url(#ld-pclip-${rank}${suit})`}>
+        <Portrait rank={rank} suit={suit} />
       </g>
-      <path d="M22.5 70 H77.5" stroke="url(#ld-goldline)" strokeWidth="0.9" />
-      <SuitGlyph suit={suit} x={24} y={17.5} size={9} fill={color} />
-      <g transform="rotate(180 50 70)">
-        <SuitGlyph suit={suit} x={24} y={17.5} size={9} fill={color} />
-      </g>
-      <rect x="21" y="14" width="58" height="112" rx="6" fill="none" stroke="url(#ld-goldline)" strokeWidth="1.3" />
+      {/* alt serit: buyuk harf + renk simgesi */}
+      <rect x="21" y="107" width="58" height="19" rx="0" fill="url(#ld-goldline)" />
+      <path d="M21 107 H79" stroke={GOLD_DARK} strokeWidth="0.8" />
+      <SuitGlyph suit={suit} x={27} y={111} size={11} fill={color} />
+      <SuitGlyph suit={suit} x={62} y={111} size={11} fill={color} />
+      <text x="50" y="123" textAnchor="middle" fontSize="16" fontWeight="900" fill="#2A1C08" fontFamily="Georgia, 'Times New Roman', serif">
+        {RANK_NAME[rank]}
+      </text>
+      <rect x="21" y="14" width="58" height="112" rx="6" fill="none" stroke="url(#ld-goldline)" strokeWidth="1.4" />
     </g>
   );
 }
