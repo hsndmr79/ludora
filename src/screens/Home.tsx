@@ -1,0 +1,150 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { resources, type LangCode } from '../i18n';
+import { Modal } from '../ui/Modal';
+import type { PistiConfig } from '../games/pisti/engine';
+
+const LANG_NAMES: Record<LangCode, string> = { tr: 'Türkçe', en: 'English' };
+
+type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
+
+const GAMES: { id: GameId; ready: boolean }[] = [
+  { id: 'pisti', ready: true },
+  { id: 'tavla', ready: false },
+  { id: 'okey', ready: false },
+  { id: 'okey101', ready: false },
+];
+
+interface Props {
+  onStartPisti: (config: PistiConfig) => void;
+}
+
+export function Home({ onStartPisti }: Props) {
+  const { t, i18n } = useTranslation();
+  const [setup, setSetup] = useState(false);
+  const [players, setPlayers] = useState<2 | 4>(2);
+  const [teams, setTeams] = useState(true);
+  const [target, setTarget] = useState(101);
+
+  return (
+    <main className="home">
+      <header className="home__top">
+        <img src="/ludora-icon.svg" alt="" width={40} height={40} className="home__logo" />
+        <div className="home__brand">
+          <strong>Ludora</strong>
+          <span>{t('app.tagline')}</span>
+        </div>
+        <select className="langsel" value={i18n.language} onChange={(e) => i18n.changeLanguage(e.target.value)} aria-label={t('app.language')}>
+          {(Object.keys(resources) as LangCode[]).map((code) => (
+            <option key={code} value={code}>
+              {LANG_NAMES[code]}
+            </option>
+          ))}
+        </select>
+      </header>
+
+      <p className="home__note">{t('home.previewNote')}</p>
+
+      <h1 className="home__title">{t('home.games')}</h1>
+      <div className="gamegrid">
+        {GAMES.map((g) => (
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => g.id === 'pisti' && setSetup(true)}>
+            <span className="gametile__art" aria-hidden="true">
+              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
+            </span>
+            <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
+            <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
+            <span className="gametile__badge">{g.ready ? t('home.practice') : t('home.inProgress')}</span>
+          </button>
+        ))}
+      </div>
+
+      {setup && (
+        <Modal title={t('home.pistiSetup')} onClose={() => setSetup(false)}>
+          <div className="field">
+            <span className="field__label">{t('home.players')}</span>
+            <div className="seg">
+              {([2, 4] as const).map((p) => (
+                <button key={p} className={players === p ? 'is-on' : ''} onClick={() => setPlayers(p)}>
+                  {t('home.playersN', { n: p })}
+                </button>
+              ))}
+            </div>
+          </div>
+          {players === 4 && (
+            <div className="field">
+              <span className="field__label">{t('home.mode')}</span>
+              <div className="seg">
+                <button className={teams ? 'is-on' : ''} onClick={() => setTeams(true)}>
+                  {t('home.teams')}
+                </button>
+                <button className={!teams ? 'is-on' : ''} onClick={() => setTeams(false)}>
+                  {t('home.solo')}
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="field">
+            <span className="field__label">{t('home.target')}</span>
+            <div className="seg">
+              {[101, 151].map((v) => (
+                <button key={v} className={target === v ? 'is-on' : ''} onClick={() => setTarget(v)}>
+                  {v}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="field__hint">{t('home.botsNote')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setSetup(false)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn" onClick={() => onStartPisti({ players, teams: players === 4 && teams, target })}>
+              {t('home.start')}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </main>
+  );
+}
+
+function TavlaArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <circle cx="22" cy="28" r="14" fill="#E5603F" />
+      <circle cx="22" cy="28" r="9" fill="none" stroke="#FFE3D6" strokeOpacity="0.6" strokeWidth="2" />
+      <g transform="rotate(12 44 22)">
+        <rect x="32" y="10" width="24" height="24" rx="6" fill="url(#ld-face)" stroke="#D6C8AE" />
+        <circle cx="38.5" cy="16.5" r="2.4" fill="#0C3E34" />
+        <circle cx="44" cy="22" r="2.4" fill="#0C3E34" />
+        <circle cx="49.5" cy="27.5" r="2.4" fill="#0C3E34" />
+      </g>
+    </svg>
+  );
+}
+
+function OkeyArt({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <rect x="18" y="6" width="28" height="38" rx="5" fill="#BFAE8F" />
+      <rect x="18" y="4" width="28" height="38" rx="5" fill="url(#ld-face)" />
+      <text x="32" y="27" textAnchor="middle" fontSize={label.length > 1 ? 12 : 18} fontWeight="800" fill="#C2362B" fontFamily="system-ui, sans-serif">
+        {label}
+      </text>
+      <path d="M32 31 l3 4 -3 4 -3 -4z" fill="#C2362B" />
+    </svg>
+  );
+}
+
+function PistiArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <rect x="10" y="6" width="26" height="36" rx="4" fill="url(#ld-back)" transform="rotate(-12 23 24)" />
+      <rect x="26" y="6" width="26" height="36" rx="4" fill="url(#ld-face)" stroke="#D6C8AE" transform="rotate(10 39 24)" />
+      <text x="40" y="30" textAnchor="middle" fontSize="16" fontWeight="800" fill="#1C2A28" transform="rotate(10 39 24)" fontFamily="Georgia, serif">
+        J
+      </text>
+    </svg>
+  );
+}

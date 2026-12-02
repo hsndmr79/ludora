@@ -2,7 +2,79 @@
   "app": {
     "tagline": "Birlikte oyna",
     "preparing": "Masalar hazırlanıyor…",
-    "games": "Pişti · Tavla · Okey · 101 Okey",
     "language": "Dil"
+  },
+  "common": {
+    "back": "Geri",
+    "howToPlay": "Nasıl oynanır?",
+    "backToMenu": "Ana menü",
+    "gotIt": "Anladım",
+    "cancel": "Vazgeç",
+    "bot": "Bot"
+  },
+  "home": {
+    "previewNote": "Önizleme sürümü: Şu an bilgisayara karşı pratik yapabilirsin. Gerçek oyunculara karşı masalar yakında açılacak.",
+    "games": "Oyunlar",
+    "practice": "Pratik",
+    "inProgress": "Hazırlanıyor",
+    "pistiSetup": "Pişti masası",
+    "players": "Oyuncu sayısı",
+    "playersN": "{{n}} kişi",
+    "mode": "Oyun şekli",
+    "teams": "Eşli",
+    "solo": "Tekli",
+    "target": "Hedef puan",
+    "botsNote": "Boş koltuklara \"Bot\" etiketli bilgisayar oyuncuları oturur.",
+    "start": "Başla"
+  },
+  "games": {
+    "pisti": { "name": "Pişti", "desc": "Aynı kartla ya da Vale ile yerdekileri topla." },
+    "tavla": { "name": "Tavla", "desc": "Zarları at, pullarını eve topla." },
+    "okey": { "name": "Okey", "desc": "Taşlarını seri ve gruplarla diz, eli bitir." },
+    "okey101": { "name": "101 Okey", "desc": "101 ile el aç, perlere işle, cezadan kaç." }
+  },
+  "pisti": {
+    "you": "Sen",
+    "yourTeam": "Takımın",
+    "otherTeam": "Rakip takım",
+    "target": "Hedef",
+    "deck": "Deste",
+    "emptyPile": "Yer boş",
+    "pisti": "PİŞTİ",
+    "taken": "Aldığı",
+    "tapAgain": "Oynamak için tekrar dokun",
+    "yourTurn": "Sıra sende",
+    "waiting": "{{name}} oynuyor…",
+    "gameOver": "Oyun bitti",
+    "handOver": "{{n}}. el bitti",
+    "youWon": "Kazandın! 🎉",
+    "winnerIs": "Kazanan: {{name}}",
+    "playAgain": "Tekrar oyna",
+    "nextHand": "Sonraki el",
+    "rulesTitle": "Pişti nasıl oynanır?",
+    "rules": [
+      "Ortaya 4 kart açılır (en üstteki açık), her oyuncuya 4'er kart dağıtılır. Eller bitince desteden yeniden dağıtılır.",
+      "Sıran gelince elinden bir kart at. Kartın, yerdeki en üst kartla aynı değerdeyse yerdeki tüm kartları alırsın.",
+      "Vale (J) her zaman yerdeki tüm kartları alır.",
+      "Yerde tek kart varken aynı değerdeki kartla alırsan PİŞTİ olur: 10 puan. Vale ile Vale piştisi 20 puan.",
+      "Puanlar: her As ve her Vale 1, Karo 10 3, Sinek 2 2 puan. En çok kartı alan taraf 3 puan kazanır.",
+      "Deste bitince yerde kalan kartları en son alan oyuncu alır.",
+      "Oyun, seçilen hedef puana (101 veya 151) ilk ulaşan tarafın zaferiyle biter.",
+      "İpucu: Yerdekileri alabileceğin kartlar hafifçe parlar. Karta bir kez dokun (kalkar), oynamak için tekrar dokun."
+    ],
+    "leaveTitle": "Masadan çıkılsın mı?",
+    "leaveText": "Bu pratik oyunu bırakırsan ilerleme kaydedilmez.",
+    "leave": "Çık",
+    "score": {
+      "cards": "Kart sayısı",
+      "aces": "As",
+      "jacks": "Vale",
+      "tenOfDiamonds": "Karo 10",
+      "twoOfClubs": "Sinek 2",
+      "majority": "En çok kart",
+      "pistiPoints": "Pişti",
+      "hand": "Bu el",
+      "total": "Toplam"
+    }
   }
 }

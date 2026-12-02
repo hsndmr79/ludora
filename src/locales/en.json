@@ -2,7 +2,79 @@
   "app": {
     "tagline": "Play together",
     "preparing": "Setting up the tables…",
-    "games": "Pişti · Tavla · Okey · 101 Okey",
     "language": "Language"
+  },
+  "common": {
+    "back": "Back",
+    "howToPlay": "How to play?",
+    "backToMenu": "Main menu",
+    "gotIt": "Got it",
+    "cancel": "Cancel",
+    "bot": "Bot"
+  },
+  "home": {
+    "previewNote": "Preview version: you can practise against the computer for now. Tables with real players are coming soon.",
+    "games": "Games",
+    "practice": "Practice",
+    "inProgress": "Coming up",
+    "pistiSetup": "Pişti table",
+    "players": "Players",
+    "playersN": "{{n}} players",
+    "mode": "Mode",
+    "teams": "Partners",
+    "solo": "Solo",
+    "target": "Target score",
+    "botsNote": "Empty seats are filled by computer players labelled \"Bot\".",
+    "start": "Start"
+  },
+  "games": {
+    "pisti": { "name": "Pişti", "desc": "Capture the pile with a matching card or a Jack." },
+    "tavla": { "name": "Tavla", "desc": "Backgammon: roll the dice, bring your checkers home." },
+    "okey": { "name": "Okey", "desc": "Rummy-style tiles: form runs and sets to win." },
+    "okey101": { "name": "101 Okey", "desc": "Open with 101 points, add to melds, avoid penalties." }
+  },
+  "pisti": {
+    "you": "You",
+    "yourTeam": "Your team",
+    "otherTeam": "Rivals",
+    "target": "Target",
+    "deck": "Deck",
+    "emptyPile": "Empty",
+    "pisti": "PİŞTİ",
+    "taken": "Taken",
+    "tapAgain": "Tap again to play",
+    "yourTurn": "Your turn",
+    "waiting": "{{name}} is playing…",
+    "gameOver": "Game over",
+    "handOver": "Hand {{n}} finished",
+    "youWon": "You won! 🎉",
+    "winnerIs": "Winner: {{name}}",
+    "playAgain": "Play again",
+    "nextHand": "Next hand",
+    "rulesTitle": "How to play Pişti",
+    "rules": [
+      "4 cards go to the middle (top one face up) and each player gets 4 cards. When hands run out, 4 more are dealt from the deck.",
+      "On your turn, play one card. If it matches the rank of the top card in the middle, you take the whole pile.",
+      "A Jack (J) always takes the whole pile.",
+      "Taking a single card with the same rank is a PİŞTİ: 10 points. Jack on a single Jack: 20 points.",
+      "Points: each Ace and each Jack 1, Ten of Diamonds 3, Two of Clubs 2. The side with the most cards gets 3.",
+      "When the deck runs out, the last player to capture takes the remaining cards.",
+      "The first side to reach the target score (101 or 151) wins.",
+      "Tip: cards that can capture glow softly. Tap a card once to lift it, tap again to play."
+    ],
+    "leaveTitle": "Leave the table?",
+    "leaveText": "Progress in this practice game will not be saved.",
+    "leave": "Leave",
+    "score": {
+      "cards": "Cards",
+      "aces": "Aces",
+      "jacks": "Jacks",
+      "tenOfDiamonds": "10 of Diamonds",
+      "twoOfClubs": "2 of Clubs",
+      "majority": "Most cards",
+      "pistiPoints": "Pişti",
+      "hand": "This hand",
+      "total": "Total"
+    }
   }
 }

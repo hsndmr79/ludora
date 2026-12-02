@@ -144,3 +144,238 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---------- Ana menu ---------- */
+.home {
+  min-height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+}
+.home__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home__logo {
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.home__brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.home__brand strong {
+  font-size: 22px;
+}
+.home__brand span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--coral);
+  font-weight: 700;
+}
+.langsel {
+  margin-inline-start: auto;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(246, 235, 217, 0.25);
+  border-radius: 10px;
+  background: rgba(10, 40, 35, 0.7);
+  color: var(--cream);
+  font: inherit;
+  font-size: 14px;
+}
+.home__note {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(242, 121, 91, 0.12);
+  border: 1px solid rgba(242, 121, 91, 0.3);
+  color: var(--cream);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.home__title {
+  margin: 22px 0 12px;
+  font-size: 18px;
+}
+.gamegrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.gametile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 150px;
+  padding: 14px;
+  border: 1px solid rgba(246, 235, 217, 0.12);
+  border-radius: 18px;
+  background: radial-gradient(120% 90% at 20% 0%, #1f7a64 0%, #12483d 60%, #0d3b34 100%);
+  color: var(--cream);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms ease;
+}
+.gametile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.gametile:disabled {
+  cursor: default;
+  opacity: 0.6;
+  filter: saturate(0.6);
+}
+.gametile__art {
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+.gametile__name {
+  font-size: 18px;
+  font-weight: 800;
+}
+.gametile__desc {
+  font-size: 12px;
+  color: var(--cream-dim);
+  line-height: 1.35;
+}
+.gametile__badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(10, 40, 35, 0.7);
+  font-size: 11px;
+  font-weight: 700;
+}
+.gametile--pisti .gametile__badge {
+  background: var(--coral);
+  color: #fff8ef;
+}
+
+/* ---------- Butonlar ---------- */
+.btn {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ff8f6b, #e5603f);
+  color: #fff8ef;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(229, 96, 63, 0.35);
+}
+.btn--ghost {
+  background: rgba(246, 235, 217, 0.1);
+  color: var(--cream);
+  box-shadow: none;
+  border: 1px solid rgba(246, 235, 217, 0.2);
+}
+.iconbtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(246, 235, 217, 0.18);
+  border-radius: 12px;
+  background: rgba(246, 235, 217, 0.08);
+  color: var(--cream);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+[dir='rtl'] .iconbtn svg {
+  transform: scaleX(-1);
+}
+
+/* ---------- Pencere (modal) ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 16, 14, 0.7);
+  animation: fade-in 160ms ease;
+}
+.modal__box {
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 20px 18px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #164f43, #0d3b34);
+  border: 1px solid rgba(246, 235, 217, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  animation: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.modal__title {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.modal__actions .btn {
+  flex: 1;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Form ---------- */
+.field {
+  margin-bottom: 14px;
+}
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--cream-dim);
+}
+.field__hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--cream-dim);
+  line-height: 1.4;
+}
+.seg {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(4, 16, 14, 0.45);
+}
+.seg button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cream-dim);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg button.is-on {
+  background: var(--cream);
+  color: #0d3b34;
+}
