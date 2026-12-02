@@ -38,5 +38,6 @@ describe('Tavla sunucu adaptoru', () => {
       if (++guard > 20000) throw new Error('bitmedi');
     }
     expect(s.matchWinner).not.toBeNull();
+    expect(A.winners(s)).toEqual([s.matchWinner]);
   }, 120_000);
 });

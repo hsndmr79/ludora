@@ -868,3 +868,60 @@ body {
 @keyframes ok-blink {
   50% { box-shadow: 0 0 4px rgba(255, 210, 122, 0.2); }
 }
+
+/* ---------- Salonlar ---------- */
+.salons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.salon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(246, 235, 217, 0.18);
+  background: rgba(13, 59, 52, 0.55);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+.salon strong { font-size: 0.9rem; white-space: nowrap; }
+.salon span { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--cream-dim); }
+.salon .chipicon { width: 12px; height: 12px; }
+.salon.is-on { border-color: var(--coral); background: rgba(242, 121, 91, 0.16); }
+.salon.is-locked { opacity: 0.55; }
+.salon--vip strong { color: #f3c969; }
+
+.settle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--cream);
+  background: rgba(13, 59, 52, 0.95);
+  border: 1.5px solid rgba(246, 235, 217, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: settle-in 0.35s ease-out;
+  max-width: calc(100vw - 32px);
+}
+.settle.is-won { border-color: #f3c969; }
+.settle small { font-weight: 600; color: var(--cream-dim); }
+@keyframes settle-in {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.roomlist__stake { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #f3c969; }
+.roomlist__stake .chipicon { width: 12px; height: 12px; }

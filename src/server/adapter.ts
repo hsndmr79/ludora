@@ -25,4 +25,8 @@ export interface GameAdapter<S = unknown, A = unknown, C = unknown> {
   /** El arasi gibi bekleme durumunda sunucunun kendiliginden ilerletmesi (yoksa null). */
   autoAdvance(state: S, rng: Rng): S | null;
   isOver(state: S): boolean;
+  /** Oyun bittiginde kazanan koltuklar (takimda iki koltuk; berabere/yoksa bos). */
+  winners(state: S): number[];
+  /** Hamleyle olusan ozel anlar (pisti, okey ile bitis, mars): gorev/basarim sayaclari icin. */
+  tally?(prev: S | null, next: S): { seat: number; key: 'pisti' | 'okeyFinish' | 'mars' }[];
 }

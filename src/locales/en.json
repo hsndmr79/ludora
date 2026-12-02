@@ -322,5 +322,21 @@
     "chest": "Chest opened!",
     "great": "Great!",
     "comeBack": "Come back tomorrow"
+  },
+  "salon": {
+    "acemi": "Rookie",
+    "orta": "Regular",
+    "usta": "Master",
+    "vip": "VIP",
+    "createNote": "{{salon}} room: entry {{stake}} chips, taken when the game starts.",
+    "potInfo": "Entry {{stake}} chips · Winner gets {{pot}} chips (10% house fee)",
+    "won": "You won! +{{n}} chips",
+    "lost": "Not this time · −{{n}} chips",
+    "xp": "+{{n}} XP",
+    "denied": {
+      "level": "Your level is not high enough yet. Regular: 5, Master: 15, VIP: level 30 (VIP members enter without the level requirement).",
+      "chips": "Not enough chips for this room. Claim your daily reward, watch an ad or play a lower room."
+    },
+    "stake": "Table entry"
   }
 }

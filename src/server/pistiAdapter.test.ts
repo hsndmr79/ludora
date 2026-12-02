@@ -55,5 +55,6 @@ describe('Pisti sunucu adaptoru', () => {
     }
     expect(prev).not.toBeNull();
     expect((A.publicView(s, prev) as PistiPublic).winnerSide).not.toBeNull();
+    expect(A.winners(s).length).toBeGreaterThan(0);
   });
 });

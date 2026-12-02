@@ -165,7 +165,7 @@ export function validateNickname(raw: unknown): { ok: true; value: string } | { 
 export const AVATARS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8'] as const;
 export const isAvatar = (a: unknown): a is (typeof AVATARS)[number] => AVATARS.includes(a as never);
 
-/** Seviye: deneyim puanindan (her el 10 xp, galibiyet +20). Her seviye bir oncekinden biraz daha zor. */
+/** Seviye: deneyim puanindan (her oyun 10 xp, galibiyet +25). Her seviye bir oncekinden biraz daha zor. */
 export function levelOf(xp: number): { level: number; into: number; need: number } {
   let level = 1;
   let need = 100;
@@ -173,7 +173,57 @@ export function levelOf(xp: number): { level: number; into: number; need: number
   while (left >= need) {
     left -= need;
     level++;
-    need = Math.round(need * 1.15);
+    need = Math.round(need * 1.1);
   }
   return { level, into: left, need };
+}
+
+// ---------------- Salonlar ve masa giris cipi ----------------
+
+export type SalonId = 'acemi' | 'orta' | 'usta' | 'vip';
+export interface Salon {
+  id: SalonId;
+  /** Masa girisi araligi (masayi acan bu aralikta secer). */
+  min: number;
+  max: number;
+  /** Hazir secenekler (masa acarken dugme olarak). */
+  presets: number[];
+  minLevel: number;
+  /** VIP uyeler seviye sarti olmadan girebilir (yalnizca VIP salonu icin). */
+  vipBypass: boolean;
+}
+export const SALONS: Salon[] = [
+  { id: 'acemi', min: 100, max: 500, presets: [100, 250, 500], minLevel: 1, vipBypass: false },
+  { id: 'orta', min: 1000, max: 5000, presets: [1000, 2500, 5000], minLevel: 5, vipBypass: false },
+  { id: 'usta', min: 10000, max: 50000, presets: [10000, 25000, 50000], minLevel: 15, vipBypass: false },
+  { id: 'vip', min: 100000, max: 1000000, presets: [100000, 250000, 500000], minLevel: 30, vipBypass: true },
+];
+/** Kasa payi: kazanana odenen pottan kesilir (cip ekonomisinde enflasyonu sinirlar). */
+export const RAKE = 0.1;
+export const XP_PLAY = 10;
+export const XP_WIN = 25;
+
+export const salonOf = (id: unknown, list: Salon[] = SALONS): Salon => list.find((s) => s.id === id) ?? list[0];
+/** Istenen giris miktarini salon araligina oturtur. */
+export const clampStake = (s: Salon, raw: unknown): number => {
+  const n = Math.round(Number(raw));
+  return Number.isFinite(n) ? Math.min(s.max, Math.max(s.min, n)) : s.min;
+};
+
+export type SalonDenied = 'level' | 'chips' | null;
+export function canEnterSalon(s: Salon, p: { chips: number; xp: number; vip: boolean }, stake = s.min): SalonDenied {
+  if (levelOf(p.xp).level < s.minLevel && !(s.vipBypass && p.vip)) return 'level';
+  if (p.chips < stake) return 'chips';
+  return null;
+}
+
+/**
+ * Pot ve odemeler. Botlarin giris cipini kasa karsilar (pot = giris x koltuk).
+ * Kazanan koltuklar potun %90'ini esit paylasir; bot kazanirsa payi kasada kalir.
+ */
+export function payouts(stake: number, seats: number, winners: number[], rakeRate = RAKE): { pot: number; rake: number; prize: number } {
+  const pot = stake * seats;
+  const rake = Math.floor(pot * rakeRate);
+  const prize = winners.length ? Math.floor((pot - rake) / winners.length) : 0;
+  return { pot, rake, prize };
 }

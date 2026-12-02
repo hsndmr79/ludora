@@ -11,6 +11,9 @@ export interface RoomRow {
   is_private: boolean;
   bots_at: string;
   created_at: string;
+  salon?: string;
+  stake?: number;
+  result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number } | null;
 }
 export interface SeatRow {
   room_id: string;

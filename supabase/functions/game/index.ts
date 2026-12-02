@@ -2,11 +2,22 @@
 // Tum masa ve hamle islemleri buradan gecer; kurallar sunucuda uygulanir (istemciye guvenilmez).
 // Islemler: create, join, leave, act, tick
 // @ts-nocheck  (Deno ortami; tarayici TypeScript ayarlari burada gecerli degil)
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { admin, cors, json, HttpError, getOrCreateProfile, isVip, profileOut, requireUser, dailyOf, gate, privacyOf, track, getConfig } from './lib.ts';
+import { SOCIAL_OPS } from './social.ts';
+import { PROGRESS_OPS, settlePlayer, closeSeasonIfNeeded } from './progress.ts';
+import { SHOP_OPS, birthdayCheck } from './shop.ts';
+import { ADMIN_OPS, translateOp } from './admin.ts';
+import { communityOps, advanceTournament, addClubPoint, closeClubWeekIfNeeded } from './community.ts';
 import {
   ADAPTERS,
   BETWEEN_HANDS_SECONDS,
   BOT_DELAY_MS,
+  canEnterSalon,
+  clampStake,
+  payouts,
+  salonOf,
+  XP_PLAY,
+  XP_WIN,
   checkDaily,
   claimDaily,
   clampTz,
@@ -21,34 +32,19 @@ import {
   TURN_SECONDS,
   validateNickname,
   welcomeBack,
+  displayName,
+  weekKey,
 } from '../_shared/games.js';
-
-const URL = Deno.env.get('SUPABASE_URL')!;
-const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const ALLOWED = (Deno.env.get('ALLOWED_ORIGINS') ?? 'https://ludora-rust.vercel.app,http://localhost:5173,http://localhost:4173,http://localhost:5391').split(',');
-
-const admin = createClient(URL, SERVICE, { auth: { persistSession: false } });
-
-function cors(req: Request) {
-  const origin = req.headers.get('origin') ?? '';
-  return {
-    'Access-Control-Allow-Origin': ALLOWED.includes(origin) ? origin : ALLOWED[0],
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    Vary: 'Origin',
-  };
-}
-
-const json = (req: Request, body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo', 'Ada'];
+let seasonChecked = '';
+let clubWeekChecked = '';
+const RECONNECT_MS = 60_000;
 
-class HttpError extends Error {
-  constructor(public status: number, msg: string) {
-    super(msg);
-  }
+async function penalizeFairPlay(userId: string, n: number) {
+  const { data: p } = await admin.from('profiles').select('fair_play').eq('id', userId).single();
+  if (p) await admin.from('profiles').update({ fair_play: Math.max(0, (p.fair_play ?? 100) - n) }).eq('id', userId);
 }
 
 async function loadRoom(roomId: string) {
@@ -74,6 +70,16 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     .eq('version', prevVersion)
     .select('room_id');
   if (!upd || upd.length === 0) return false;
+  const marks = adapter.tally ? adapter.tally(prevState, state) : [];
+  if (marks.length) {
+    const { data: r } = await admin.from('rooms').select('tally').eq('id', room.id).single();
+    const tally = { ...(r?.tally ?? {}) };
+    for (const m of marks) {
+      const k = String(m.seat);
+      tally[k] = { ...(tally[k] ?? {}), [m.key]: ((tally[k] ?? {})[m.key] ?? 0) + 1 };
+    }
+    await admin.from('rooms').update({ tally }).eq('id', room.id);
+  }
   const turn = adapter.turnOf(state);
   const turnSeat = seats.find((s) => s.seat === turn);
   let deadline: string | null = null;
@@ -82,7 +88,20 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
   await admin.from('room_state').upsert({ room_id: room.id, version, public: adapter.publicView(state, prevState), turn_deadline: deadline, updated_at: new Date().toISOString() });
   const hands = seats.filter((s) => s.user_id && !s.is_bot).map((s) => ({ room_id: room.id, user_id: s.user_id, version, hand: adapter.privateView(state, s.seat) }));
   if (hands.length) await admin.from('room_hands').upsert(hands);
-  if (adapter.isOver(state)) await admin.from('rooms').update({ status: 'finished', updated_at: new Date().toISOString() }).eq('id', room.id);
+  // El izleyen izleyiciler (izin veren oyuncunun eli; turnuvada kapali)
+  const { data: watchers } = await admin.from('room_watchers').select('user_id,hand_of').eq('room_id', room.id).not('hand_of', 'is', null);
+  if (watchers?.length && !room.tournament_id) {
+    const rows = [];
+    for (const w of watchers) {
+      const seat = seats.find((s) => s.user_id === w.hand_of && !s.is_bot);
+      if (seat) rows.push({ room_id: room.id, watcher: w.user_id, version, hand: adapter.privateView(state, seat.seat) });
+    }
+    if (rows.length) await admin.from('watch_hands').upsert(rows);
+  }
+  if (adapter.isOver(state)) {
+    await admin.from('rooms').update({ status: 'finished', updated_at: new Date().toISOString() }).eq('id', room.id);
+    await settle(room.id, state);
+  }
   else await admin.from('rooms').update({ updated_at: new Date().toISOString() }).eq('id', room.id);
   return true;
 }
@@ -97,10 +116,73 @@ async function startGame(room: any, seats: any[]) {
     .eq('status', 'waiting')
     .select('id');
   if (!claimed || claimed.length === 0) return;
+  seats = await chargeStakes(room, seats);
+  if (!seats.some((s) => s.user_id)) {
+    await admin.from('rooms').update({ status: 'finished', settled: true, updated_at: new Date().toISOString() }).eq('id', room.id);
+    return;
+  }
   const state = adapter.init(room.config, cryptoRng);
   await admin.from('room_private').upsert({ room_id: room.id, version: 0, state });
   await saveState({ ...room, status: 'playing' }, seats, 0, state, null);
   await runBots(room.id);
+}
+
+/** Oyun basinda her gercek oyuncudan giris cipi alinir. Bakiyesi yetmeyenin yerine bot oturur. */
+async function chargeStakes(room: any, seats: any[]) {
+  if (!room.stake) return seats;
+  const out = [];
+  for (const s of seats) {
+    if (!s.user_id || s.is_bot) {
+      out.push(s);
+      continue;
+    }
+    const { error } = await admin.rpc('wallet_apply', { p_user: s.user_id, p_chips: -room.stake, p_gems: 0, p_reason: 'stake', p_ref: room.id });
+    if (!error) {
+      out.push(s);
+      continue;
+    }
+    const bot = { ...s, user_id: null, is_bot: true, name: BOT_NAMES[s.seat % BOT_NAMES.length] };
+    await admin.from('room_seats').update({ user_id: null, is_bot: true, name: bot.name }).eq('room_id', room.id).eq('seat', s.seat);
+    out.push(bot);
+  }
+  return out;
+}
+
+/** Oyun bitince bir kez: pot (eksi kasa payi) kazananlara, XP ve istatistik herkese. */
+async function settle(roomId: string, state: any) {
+  const { data: rows } = await admin.from('rooms').update({ settled: true }).eq('id', roomId).eq('settled', false).select('*');
+  const room = rows?.[0];
+  if (!room) return;
+  const cfg = await getConfig();
+  const adapter = ADAPTERS[room.game];
+  const { data: seats } = await admin.from('room_seats').select('*').eq('room_id', roomId).order('seat');
+  const winners: number[] = adapter.winners(state);
+  const humans = (seats ?? []).filter((s) => s.user_id && !s.is_bot);
+  // Model c: masa girisi yok, galibiyete sabit odul. Model a/b: pot (eksi kasa payi) kazananlara.
+  const pay = cfg.economy.model === 'c' ? { pot: 0, rake: 0, prize: cfg.economy.fixedWinPrize } : payouts(room.stake, room.seats, winners, cfg.economy.rake);
+  for (const s of humans) {
+    const win = winners.includes(s.seat);
+    if (win && pay.prize > 0) await admin.rpc('wallet_apply', { p_user: s.user_id, p_chips: pay.prize, p_gems: 0, p_reason: 'win', p_ref: roomId });
+    try {
+      await settlePlayer({
+        userId: s.user_id,
+        game: room.game,
+        salon: room.salon,
+        win,
+        humans: humans.length,
+        opponents: humans.filter((h) => h.user_id !== s.user_id).map((h) => h.user_id),
+        tally: room.tally?.[String(s.seat)] ?? {},
+        roomId,
+        stake: room.stake,
+      });
+    } catch (e) {
+      console.error('settlePlayer', e);
+    }
+  }
+  if (room.tournament_id) await advanceTournament(room, winners, seats ?? [], { startGame }).catch((e) => console.error('tournament', e));
+  if (humans.length >= 2) for (const s of humans) if (winners.includes(s.seat)) await addClubPoint(s.user_id).catch(() => {});
+  if (pay.rake) await track(null, 'rake', { amount: pay.rake, salon: room.salon }, room.game);
+  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, model: cfg.economy.model } }).eq('id', roomId);
 }
 
 /** Sira bottaysa (ya da sure dolduysa) otomatik hamleleri yapar. */
@@ -124,6 +206,14 @@ async function runBots(roomId: string, maxMoves = 12) {
       if (!seat) return;
       if (!seat.is_bot && !expired) return;
       if (seat.is_bot) await sleep(BOT_DELAY_MS);
+      // Baglantisi kopan oyuncu: 60 sn yeniden baglanma hakki; sonra yerine bot gecer (hukmen) ve fair play puani duser
+      if (!seat.is_bot && seat.user_id && Date.now() - new Date(seat.last_seen).getTime() > RECONNECT_MS) {
+        await admin.from('room_seats').update({ is_bot: true, name: `${seat.name ?? BOT_NAMES[seat.seat % 4]} (Bot)`, user_id: null }).eq('room_id', roomId).eq('seat', seat.seat).eq('user_id', seat.user_id);
+        await admin.from('room_hands').delete().eq('room_id', roomId).eq('user_id', seat.user_id);
+        await penalizeFairPlay(seat.user_id, 2);
+        await track(seat.user_id, 'abandon', { reason: 'disconnect' }, room.game);
+        seat.is_bot = true;
+      }
       next = adapter.act(st, turn, adapter.botAction(st, turn, cryptoRng), cryptoRng);
     }
     if (!next) return;
@@ -132,46 +222,149 @@ async function runBots(roomId: string, maxMoves = 12) {
   }
 }
 
-// ---------------- Profil ve cuzdan ----------------
+// ---------------- Hizli oyun, izleyici, foto ----------------
 
-async function getOrCreateProfile(user: any) {
-  const { data: p } = await admin.from('profiles').select('*').eq('id', user.id).maybeSingle();
-  if (p) return p;
-  await admin.from('profiles').insert({ id: user.id, name: 'Oyuncu', chips: 0 });
-  await admin.rpc('wallet_apply', { p_user: user.id, p_chips: START_CHIPS, p_gems: 0, p_reason: 'welcome' });
-  const { data: created } = await admin.from('profiles').select('*').eq('id', user.id).single();
-  return created;
+const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 11, teams: false } };
+
+async function areFriends(a: string, b: string) {
+  const { data } = await admin.from('friends').select('user_id').eq('user_id', a).eq('friend_id', b).limit(1);
+  return !!data?.length;
 }
 
-const isVip = (p: any) => !!p.vip_until && new Date(p.vip_until).getTime() > Date.now();
-
-function profileOut(p: any) {
-  return {
-    id: p.id,
-    nickname: p.nickname,
-    name: p.nickname ?? p.name,
-    avatar: p.avatar,
-    country: p.country,
-    showFlag: p.show_flag,
-    chips: Number(p.chips),
-    gems: p.gems,
-    xp: p.xp,
-    level: levelOf(p.xp),
-    vip: isVip(p),
-    vipUntil: p.vip_until,
-    inventory: p.inventory,
-    badges: p.badges,
-    stats: p.stats,
-  };
+/** Hizli oyun: uygun bekleyen masayi bulur; yoksa istemci varsayilan ayarlarla yeni masa acar. */
+async function quickMatch(user: any, prof: any, body: any) {
+  const cfg = await getConfig();
+  const game = ADAPTERS[body.game] ? body.game : 'pisti';
+  const salon = salonOf(body.salon, cfg.economy.salons);
+  checkSalon(salon, prof, salon.min);
+  const { data: rooms } = await admin
+    .from('rooms')
+    .select('*, room_seats(*)')
+    .eq('game', game)
+    .eq('salon', salon.id)
+    .eq('status', 'waiting')
+    .eq('is_private', false)
+    .is('tournament_id', null)
+    .lte('stake', Number(prof.chips))
+    .order('created_at')
+    .limit(20);
+  const { data: bl } = await admin.from('blocks').select('blocker,blocked').or(`blocker.eq.${user.id},blocked.eq.${user.id}`);
+  const hidden = new Set((bl ?? []).map((b) => (b.blocker === user.id ? b.blocked : b.blocker)));
+  for (const r of rooms ?? []) {
+    const seats = r.room_seats ?? [];
+    if (seats.some((s) => s.user_id === user.id)) return { roomId: r.id };
+    if (!seats.some((s) => !s.user_id && !s.is_bot)) continue;
+    if (seats.some((s) => s.user_id && hidden.has(s.user_id))) continue;
+    return { join: r.id };
+  }
+  return { create: { game, salon: salon.id, stake: salon.min, config: DEFAULT_CONFIGS[game] } };
 }
 
-const dailyOf = (p: any) => (p.daily && typeof p.daily.month === 'string' ? p.daily : emptyDaily());
+/** Izleyici olarak masaya bak. handOf: eli izlenecek oyuncu (arkadas + izin ya da "elimi izle" daveti). */
+async function spectate(user: any, _prof: any, body: any) {
+  const { room, seats } = await loadRoom(body.roomId);
+  if (!room.spectators) throw new HttpError(403, 'spec:closed');
+  if (seats.some((s) => s.user_id === user.id)) throw new HttpError(409, 'spec:seated');
+  let handOf = null;
+  if (body.handOf) {
+    if (room.tournament_id) throw new HttpError(403, 'spec:tournament');
+    const target = seats.find((s) => s.user_id === body.handOf && !s.is_bot);
+    if (!target) throw new HttpError(404, 'spec:notseated');
+    const { data: tp } = await admin.from('profiles').select('privacy').eq('id', body.handOf).single();
+    const friend = await areFriends(user.id, body.handOf);
+    const since = new Date(Date.now() - 6 * 3600_000).toISOString();
+    const { data: inv } = await admin.from('inbox').select('id').eq('user_id', user.id).eq('kind', 'invite').contains('data', { watch: true, from: body.handOf, roomId: room.id }).gte('created_at', since).limit(1);
+    if (!(friend && tp?.privacy?.handWatch) && !inv?.length) throw new HttpError(403, 'spec:noperm');
+    // Hile onlemi: izleyici masadaki baska bir oyuncuyla da arkadassa el izleme kapanir
+    for (const s of seats) {
+      if (s.user_id && s.user_id !== body.handOf && !s.is_bot && (await areFriends(user.id, s.user_id))) throw new HttpError(403, 'spec:conflict');
+    }
+    handOf = body.handOf;
+  }
+  await admin.from('room_watchers').upsert({ room_id: room.id, user_id: user.id, hand_of: handOf });
+  if (handOf) {
+    const priv = await loadPrivate(room.id);
+    const seat = seats.find((s) => s.user_id === handOf);
+    if (priv && seat) await admin.from('watch_hands').upsert({ room_id: room.id, watcher: user.id, version: priv.version, hand: ADAPTERS[room.game].privateView(priv.state, seat.seat) });
+  }
+  await track(user.id, 'spectate', { hand: !!handOf }, room.game);
+  return { ok: true, handOf };
+}
 
-async function requireUser(req: Request) {
-  const token = (req.headers.get('Authorization') ?? '').replace('Bearer ', '');
-  const { data, error } = await admin.auth.getUser(token);
-  if (error || !data.user) throw new HttpError(401, 'unauthorized');
-  return data.user;
+/** "Ustalari izle": yuksek unvanli oyuncularin masalari; arkadaslarin masalari en ustte. */
+async function liveTables(user: any, _p: any, body: any) {
+  const { data: rooms } = await admin
+    .from('rooms')
+    .select('id,game,salon,stake,seats,spectators,tournament_id,sponsor, room_seats(user_id,name,is_bot,seat)')
+    .eq('status', 'playing')
+    .eq('spectators', true)
+    .order('updated_at', { ascending: false })
+    .limit(60);
+  const ids = [...new Set((rooms ?? []).flatMap((r) => r.room_seats.map((s) => s.user_id)).filter(Boolean))];
+  const { data: profs } = ids.length ? await admin.from('profiles').select('id,stats,xp').in('id', ids) : { data: [] };
+  const { data: fr } = await admin.from('friends').select('friend_id').eq('user_id', user.id);
+  const friends = new Set((fr ?? []).map((f) => f.friend_id));
+  const by = new Map((profs ?? []).map((p) => [p.id, p]));
+  const list = (rooms ?? [])
+    .filter((r) => !body.game || r.game === body.game)
+    .map((r) => {
+      const best = Math.max(0, ...r.room_seats.map((s) => by.get(s.user_id)?.stats?.[r.game]?.tw ?? 0));
+      return {
+        id: r.id,
+        game: r.game,
+        salon: r.salon,
+        stake: r.stake,
+        players: r.room_seats.map((s) => ({ id: s.user_id, name: s.name, bot: s.is_bot, friend: friends.has(s.user_id) })),
+        bestWins: best,
+        friend: r.room_seats.some((s) => friends.has(s.user_id)),
+        sponsor: r.sponsor,
+        tournament: !!r.tournament_id,
+      };
+    })
+    .sort((a, b) => Number(b.friend) - Number(a.friend) || b.bestWins - a.bestWins);
+  return { list };
+}
+
+/** Profil fotografi: istemci 256x256 WebP'ye kucultup gonderir; sunucu depoya yazar. */
+async function setPhoto(user: any, _p: any, body: any) {
+  if (body.remove) {
+    await admin.from('profiles').update({ photo_url: null }).eq('id', user.id);
+    return { ok: true };
+  }
+  const m = /^data:image\/(webp|jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(String(body.dataUrl ?? ''));
+  if (!m) throw new HttpError(422, 'photo:format');
+  const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+  if (bytes.length > 150_000) throw new HttpError(413, 'photo:size');
+  const path = `${user.id}/${Date.now()}.${m[1] === 'jpeg' ? 'jpg' : m[1]}`;
+  const { error } = await admin.storage.from('avatars').upload(path, bytes, { contentType: `image/${m[1]}`, upsert: true });
+  if (error) throw new HttpError(500, 'photo:upload');
+  const url = admin.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+  await admin.from('profiles').update({ photo_url: url, photo_ok: true }).eq('id', user.id);
+  return { ok: true, url };
+}
+
+const ROOM_OPS = {
+  quickMatch,
+  spectate,
+  liveTables,
+  setPhoto,
+  async unwatch(user, _p, body) {
+    await admin.from('room_watchers').delete().eq('room_id', body.roomId).eq('user_id', user.id);
+    await admin.from('watch_hands').delete().eq('room_id', body.roomId).eq('watcher', user.id);
+    return { ok: true };
+  },
+  /** "Elimi izle" daveti: masadaki oyuncu bir arkadasini elini izlemeye cagirir. */
+  async inviteWatch(user, p, body) {
+    const { data: seat } = await admin.from('room_seats').select('seat').eq('room_id', body.roomId).eq('user_id', user.id).limit(1);
+    if (!seat?.length) throw new HttpError(403, 'not seated');
+    await admin.from('inbox').insert({ user_id: body.userId, kind: 'invite', title: 'watch', body: displayName({ ...p, privacy: privacyOf(p) }), data: { watch: true, from: user.id, roomId: body.roomId } });
+    return { ok: true };
+  },
+};
+
+function checkSalon(salon: any, p: any, stake: number) {
+  const denied = canEnterSalon(salon, { chips: Number(p.chips), xp: p.xp, vip: isVip(p) }, stake);
+  if (denied) throw new HttpError(403, `salon:${denied}`);
 }
 
 Deno.serve(async (req) => {
@@ -183,10 +376,68 @@ Deno.serve(async (req) => {
 
     if (op === 'me') {
       const p = await getOrCreateProfile(user);
+      const mk = new Date().toISOString().slice(0, 7);
+      if (seasonChecked !== mk) {
+        seasonChecked = mk;
+        closeSeasonIfNeeded().catch((e) => console.error('season', e));
+      }
+      const wk = weekKey(Date.now());
+      if (clubWeekChecked !== wk) {
+        clubWeekChecked = wk;
+        closeClubWeekIfNeeded().catch((e) => console.error('clubweek', e));
+      }
       const tz = clampTz(body.tz);
       const check = checkDaily(dailyOf(p), Date.now(), tz);
-      await admin.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', user.id);
-      return json(req, { profile: profileOut(p), daily: { canClaim: check.canClaim, day: check.day, progress: check.daily.progress, month: check.daily.month } });
+      await admin.from('profiles').update({ last_seen: new Date().toISOString(), tz }).eq('id', user.id);
+      const bday = await birthdayCheck({ ...p, tz }).catch(() => null);
+      const { count: unreadInbox } = await admin.from('inbox').select('*', { count: 'exact', head: true }).eq('user_id', user.id).is('read_at', null);
+      const { count: unreadDm } = await admin.from('dm_messages').select('*', { count: 'exact', head: true }).eq('to_id', user.id).is('read_at', null);
+      const { count: requests } = await admin.from('friend_requests').select('*', { count: 'exact', head: true }).eq('to_id', user.id);
+      return json(req, {
+        profile: profileOut(p),
+        daily: { canClaim: check.canClaim, day: check.day, progress: check.daily.progress, month: check.daily.month },
+        counts: { inbox: unreadInbox ?? 0, dm: unreadDm ?? 0, requests: requests ?? 0 },
+        birthday: bday,
+        flags: (await getConfig()).flags,
+        blocked: p.age_blocked ? 'age' : p.suspended_until && new Date(p.suspended_until).getTime() > Date.now() ? 'suspended' : null,
+      });
+    }
+
+    if (ADMIN_OPS[op] || op === 'translate') {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      return json(req, op === 'translate' ? await translateOp(user, p, body) : await ADMIN_OPS[op](user, p, body));
+    }
+
+    const COMMUNITY_OPS = communityOps({ startGame });
+    if (COMMUNITY_OPS[op]) {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      return json(req, await COMMUNITY_OPS[op](user, p, body));
+    }
+
+    if (ROOM_OPS[op]) {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      return json(req, await ROOM_OPS[op](user, p, body));
+    }
+
+    if (SHOP_OPS[op]) {
+      const p = await getOrCreateProfile(user);
+      if (op !== 'piLogin') gate(p);
+      return json(req, await SHOP_OPS[op](user, p, body));
+    }
+
+    if (PROGRESS_OPS[op]) {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      return json(req, await PROGRESS_OPS[op](user, p, body));
+    }
+
+    if (SOCIAL_OPS[op]) {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      return json(req, await SOCIAL_OPS[op](user, p, body));
     }
 
     if (op === 'claimDaily') {
@@ -235,7 +486,11 @@ Deno.serve(async (req) => {
       if (body.country !== undefined) {
         const c = String(body.country ?? '').toUpperCase();
         if (c && !/^[A-Z]{2}$/.test(c)) throw new HttpError(422, 'country');
-        upd.country = c || null;
+        if (c !== (p.country ?? '') ) {
+          if (p.country && p.country_set_at && Date.now() - new Date(p.country_set_at).getTime() < 30 * 86400_000) throw new HttpError(429, 'country:wait');
+          upd.country = c || null;
+          upd.country_set_at = new Date().toISOString();
+        }
       }
       if (Object.keys(upd).length) {
         const { error } = await admin.from('profiles').update(upd).eq('id', user.id);
@@ -251,11 +506,16 @@ Deno.serve(async (req) => {
       const config = adapter.normalizeConfig(body.config);
       const seatsN = adapter.seatsFor(config);
       const prof = await getOrCreateProfile(user);
-      const name = prof.nickname ?? cleanName(body.name);
+      gate(prof);
+      const cfg = await getConfig();
+      const salon = salonOf(body.salon, cfg.economy.salons);
+      const stake = cfg.economy.model === 'c' ? 0 : clampStake(salon, body.stake ?? salon.min);
+      checkSalon(salon, prof, stake);
+      const name = prof.nickname || prof.pi_username ? displayName({ ...prof, privacy: privacyOf(prof) }) : cleanName(body.name);
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: room, error } = await admin
         .from('rooms')
-        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate })
+        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake })
         .select()
         .single();
       if (error) throw new HttpError(500, error.message);
@@ -273,7 +533,18 @@ Deno.serve(async (req) => {
       const free = seats.find((s) => !s.user_id && !s.is_bot);
       if (!free) throw new HttpError(409, 'room full');
       const prof = await getOrCreateProfile(user);
-      const name = prof.nickname ?? cleanName(body.name);
+      gate(prof);
+      checkSalon(salonOf(room.salon, (await getConfig()).economy.salons), prof, room.stake);
+      const others = seats.filter((s) => s.user_id).map((s) => s.user_id);
+      if (others.length) {
+        const { data: bl } = await admin
+          .from('blocks')
+          .select('blocker')
+          .or(`and(blocker.eq.${user.id},blocked.in.(${others.join(',')})),and(blocked.eq.${user.id},blocker.in.(${others.join(',')}))`)
+          .limit(1);
+        if (bl?.length) throw new HttpError(403, 'room:blocked');
+      }
+      const name = prof.nickname || prof.pi_username ? displayName({ ...prof, privacy: privacyOf(prof) }) : cleanName(body.name);
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: taken } = await admin
         .from('room_seats')
@@ -304,6 +575,8 @@ Deno.serve(async (req) => {
           .eq('room_id', room.id)
           .eq('seat', mine.seat);
         await admin.from('room_hands').delete().eq('room_id', room.id).eq('user_id', user.id);
+        await penalizeFairPlay(user.id, 3);
+        await track(user.id, 'abandon', { reason: 'leave' }, room.game);
         await runBots(room.id);
       }
       return json(req, { ok: true });

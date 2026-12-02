@@ -1,5 +1,5 @@
 import type { Card } from '../games/cards';
-import { newGame, nextHand, playCard, PistiError, type PistiConfig, type PistiState } from '../games/pisti/engine';
+import { newGame, nextHand, playCard, PistiError, sideOf, type PistiConfig, type PistiState } from '../games/pisti/engine';
 import { chooseCard } from '../games/pisti/bot';
 import { GameRuleError, type GameAdapter } from './adapter';
 
@@ -93,4 +93,9 @@ export const pistiAdapter: GameAdapter<PistiState, PistiAction, PistiConfig> = {
   botAction: (s, seat, rng) => ({ type: 'play', cardId: chooseCard(s, seat, rng, 'normal').id }),
   autoAdvance: (s, rng) => (s.phase === 'handOver' ? nextHand(s, rng) : null),
   isOver: (s) => s.phase === 'gameOver',
+  tally: (prev, s) => (s.lastEvent && s.lastEvent !== prev?.lastEvent && s.lastEvent.pisti ? [{ seat: s.lastEvent.seat, key: 'pisti' as const }] : []),
+  winners: (s) =>
+    s.phase !== 'gameOver' || s.winnerSide === null
+      ? []
+      : Array.from({ length: s.config.players }, (_, i) => i).filter((i) => sideOf(s.config, i) === s.winnerSide),
 };

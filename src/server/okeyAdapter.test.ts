@@ -54,5 +54,6 @@ describe('Okey sunucu adaptoru', () => {
       if (++guard > 20000) throw new Error('bitmedi');
     }
     expect(s.winner).not.toBeNull();
+    expect(A.winners(s)).toEqual([s.winner]);
   }, 200_000);
 });

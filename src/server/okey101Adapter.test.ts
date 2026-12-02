@@ -45,6 +45,7 @@ describe('101 sunucu adaptoru', () => {
         if (++guard > 20000) throw new Error('bitmedi');
       }
       expect(s.history).toHaveLength(2);
+      expect(A.winners(s).length).toBe(s.config.teams ? 2 : 1);
     }
   }, 200_000);
 });

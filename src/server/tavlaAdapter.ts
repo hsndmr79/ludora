@@ -47,4 +47,6 @@ export const tavlaAdapter: GameAdapter<TavlaState, TavlaAction, TavlaConfig> = {
   },
   autoAdvance: (s, rng) => (s.phase === 'gameOver' ? nextGame(s, rng) : null),
   isOver: (s) => s.phase === 'matchOver',
+  tally: (prev, s) => (s.lastResult && s.lastResult !== prev?.lastResult && s.lastResult.mars ? [{ seat: s.lastResult.winner, key: 'mars' as const }] : []),
+  winners: (s) => (s.phase === 'matchOver' && s.matchWinner !== null ? [s.matchWinner] : []),
 };

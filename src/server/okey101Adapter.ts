@@ -95,6 +95,9 @@ export const okey101Adapter: GameAdapter<Okey101State, Okey101Action, Okey101Con
   },
   autoAdvance: (s, rng) => (s.phase === 'handOver' ? nextHand(s, rng) : null),
   isOver: (s) => s.phase === 'gameOver',
+  tally: (prev, s) => (prev && prev.phase !== 'handOver' && prev.phase !== 'gameOver' && (s.phase === 'handOver' || s.phase === 'gameOver') && s.result?.winner != null && s.result.okeyFinish ? [{ seat: s.result.winner, key: 'okeyFinish' as const }] : []),
+  // Takimli oyunda motor kazanan takimi (0 ya da 1) verir; koltuklar 0-2 ve 1-3
+  winners: (s) => (s.phase !== 'gameOver' || s.winner === null ? [] : s.config.teams ? [s.winner, s.winner + 2] : [s.winner]),
 };
 
 /** Istemci: acik durum + kendi elinden masanin kullanacagi durum (rakip taslari yer tutucu). */

@@ -322,5 +322,21 @@
     "chest": "Sandık açıldı!",
     "great": "Harika!",
     "comeBack": "Yarın tekrar gel"
+  },
+  "salon": {
+    "acemi": "Acemi",
+    "orta": "Orta",
+    "usta": "Usta",
+    "vip": "VIP",
+    "createNote": "{{salon}} salonu: masaya giriş {{stake}} çip. Oyun başlayınca düşülür.",
+    "potInfo": "Giriş {{stake}} çip · Kazanana {{pot}} çip (%10 kasa payı düşülür)",
+    "won": "Kazandın! +{{n}} çip",
+    "lost": "Bu sefer olmadı · −{{n}} çip",
+    "xp": "+{{n}} XP",
+    "denied": {
+      "level": "Bu salon için seviyen henüz yeterli değil. Orta: 5, Usta: 15, VIP: 30. seviye (VIP üyeler seviye şartı olmadan girer).",
+      "chips": "Bu salon için çipin yetmiyor. Günlük ödülünü al, reklam izle ya da daha düşük bir salonda oyna."
+    },
+    "stake": "Masa girişi"
   }
 }

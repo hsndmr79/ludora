@@ -77,6 +77,9 @@ export const okeyAdapter: GameAdapter<OkeyState, OkeyAction, OkeyConfig> = {
   },
   autoAdvance: (s, rng) => (s.phase === 'handOver' ? nextHand(s, rng) : null),
   isOver: (s) => s.phase === 'gameOver',
+  tally: (prev, s) =>
+    prev && prev.phase !== 'handOver' && prev.phase !== 'gameOver' && (s.phase === 'handOver' || s.phase === 'gameOver') && s.result?.winner != null && (s.result.kind === 'okey' || s.result.kind === 'pairsOkey') ? [{ seat: s.result.winner, key: 'okeyFinish' as const }] : [],
+  winners: (s) => (s.phase === 'gameOver' && s.winner !== null ? [s.winner] : []),
 };
 
 /** Istemci: acik durum + kendi elinden OkeyBoard'un kullanacagi durumu kurar (rakip taslari yer tutucu). */

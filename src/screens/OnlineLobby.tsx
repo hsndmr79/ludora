@@ -5,6 +5,8 @@ import { Modal } from '../ui/Modal';
 import { callGame, ensureSession, onlineAvailable, saveName, savedName } from '../net/supabase';
 import { useRoom, useRoomList, type RoomWithSeats } from '../net/rooms';
 import { useProfile } from '../net/profile';
+import { canEnterSalon, payouts, SALONS, salonOf, XP_PLAY, XP_WIN, type SalonId } from '../server/economy';
+import { formatCompact, formatNumber } from '../ui/format';
 
 const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
 const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
@@ -32,7 +34,7 @@ function describe(t: any, game: GameId, config: any): string {
 }
 
 export function OnlineLobby({ game, onExit }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const prof = useProfile();
   const [name, setName] = useState(prof?.profile?.nickname ?? savedName());
   const [nameDraft, setNameDraft] = useState(savedName());
@@ -48,6 +50,8 @@ export function OnlineLobby({ game, onExit }: Props) {
   const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
   const [ready, setReady] = useState(false);
+  const [salon, setSalon] = useState<SalonId>('acemi');
+  const [stake, setStake] = useState(100);
 
   useEffect(() => {
     if (!onlineAvailable) return;
@@ -67,6 +71,9 @@ export function OnlineLobby({ game, onExit }: Props) {
     );
   }
 
+  const p = prof?.profile;
+  const salonBlock = p ? canEnterSalon(salonOf(salon), { chips: p.chips, xp: p.xp, vip: p.vip }) : null;
+
   if (roomId) return <RoomScreen game={game} roomId={roomId} onLeave={() => setRoomId(null)} />;
 
   const run = async (fn: () => Promise<void>) => {
@@ -75,7 +82,9 @@ export function OnlineLobby({ game, onExit }: Props) {
     try {
       await fn();
     } catch (e: any) {
-      setError(e?.status === 409 ? t('online.roomGone') : t('online.failed'));
+      const m = String(e?.message ?? '');
+      setError(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
+      if (m.startsWith('salon:')) prof?.refresh();
     } finally {
       setBusy(false);
     }
@@ -83,7 +92,7 @@ export function OnlineLobby({ game, onExit }: Props) {
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game, name, config: game === 'tavla' ? { matchLength } : game === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game, name, salon, stake, config: game === 'tavla' ? { matchLength } : game === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -134,14 +143,22 @@ export function OnlineLobby({ game, onExit }: Props) {
               {t('online.changeName')}
             </button>
           </p>
+          <SalonTabs
+            value={salon}
+            onChange={(s) => {
+              setSalon(s);
+              setStake(salonOf(s).min);
+            }}
+          />
           <div className="lobby__actions">
-            <button className="btn" disabled={!ready || busy} onClick={() => setCreate(true)}>
+            <button className="btn" disabled={!ready || busy || !!salonBlock} onClick={() => setCreate(true)}>
               {t('online.createTable')}
             </button>
           </div>
           {error && <p className="net-error-inline">{error}</p>}
           <h2 className="home__title">{t('online.openTables')}</h2>
-          <RoomList game={game} onJoin={doJoin} busy={busy || !ready} />
+          {salonBlock && <p className="net-error-inline">{t(`salon.denied.${salonBlock}`)}</p>}
+          <RoomList game={game} salon={salon} onJoin={doJoin} busy={busy || !ready || !!salonBlock} />
           <p className="field__hint">{t('online.testTip')}</p>
         </>
       )}
@@ -229,6 +246,17 @@ export function OnlineLobby({ game, onExit }: Props) {
           </div>
           </>
           )}
+          <div className="field">
+            <span className="field__label">{t('salon.stake')}</span>
+            <div className="seg">
+              {salonOf(salon).presets.map((v) => (
+                <button key={v} className={stake === v ? 'is-on' : ''} disabled={!!p && p.chips < v} onClick={() => setStake(v)}>
+                  {formatCompact(v, i18n.language)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="field__hint">{t('salon.createNote', { salon: t(`salon.${salon}`), stake: formatNumber(stake, i18n.language) })}</p>
           <p className="field__hint">{t('online.botsAfter')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setCreate(false)}>
@@ -244,9 +272,36 @@ export function OnlineLobby({ game, onExit }: Props) {
   );
 }
 
-function RoomList({ game, onJoin, busy }: { game: GameId; onJoin: (id: string) => void; busy: boolean }) {
-  const { t } = useTranslation();
-  const { rooms, loading } = useRoomList(game);
+function SalonTabs({ value, onChange }: { value: SalonId; onChange: (s: SalonId) => void }) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const p = prof?.profile;
+  return (
+    <div className="salons" role="tablist">
+      {SALONS.map((s) => {
+        const denied = p ? canEnterSalon(s, { chips: p.chips, xp: p.xp, vip: p.vip }) : null;
+        return (
+          <button key={s.id} role="tab" aria-selected={value === s.id} className={`salon salon--${s.id} ${value === s.id ? 'is-on' : ''} ${denied ? 'is-locked' : ''}`} onClick={() => onChange(s.id)}>
+            <strong>
+              {t(`salon.${s.id}`)}
+              {denied === 'level' ? ' 🔒' : ''}
+            </strong>
+            <span>
+              <i className="chipicon" aria-hidden="true" /> {formatCompact(s.min, i18n.language)}
+              {s.id === 'vip' ? '+' : `–${formatCompact(s.max, i18n.language)}`}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function RoomList({ game, salon, onJoin, busy }: { game: GameId; salon: SalonId; onJoin: (id: string) => void; busy: boolean }) {
+  const { t, i18n } = useTranslation();
+  const chips = useProfile()?.profile?.chips ?? 0;
+  const { rooms: all, loading } = useRoomList(game);
+  const rooms = all.filter((r) => (r.salon ?? 'acemi') === salon);
   if (loading) return <p className="field__hint">{t('online.loading')}</p>;
   if (!rooms.length) return <p className="lobby__empty">{t('online.noTables')}</p>;
   return (
@@ -260,11 +315,14 @@ function RoomList({ game, onJoin, busy }: { game: GameId; onJoin: (id: string) =
             <div>
               <strong>{t('online.tableOf', { name: host })}</strong>
               <span>{describe(t, game, r.config)}</span>
+              <span className="roomlist__stake">
+                <i className="chipicon" aria-hidden="true" /> {formatNumber(r.stake ?? 0, i18n.language)}
+              </span>
             </div>
             <span className="roomlist__seats">
               {filled}/{r.seats}
             </span>
-            <button className="btn" disabled={busy || full} onClick={() => onJoin(r.id)}>
+            <button className="btn" disabled={busy || full || chips < (r.stake ?? 0)} onClick={() => onJoin(r.id)}>
               {t('online.join')}
             </button>
           </li>
@@ -275,7 +333,7 @@ function RoomList({ game, onJoin, busy }: { game: GameId; onJoin: (id: string) =
 }
 
 function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; onLeave: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const live = useRoom(roomId);
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -298,6 +356,7 @@ function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; o
   if ((live.room.status === 'playing' || live.room.status === 'finished') && live.pub) {
     return (
       <Suspense fallback={null}>
+        {live.room.status === 'finished' && live.room.result && <SettleBanner result={live.room.result} seat={live.seats.find((s) => s.user_id === live.userId)?.seat ?? -1} />}
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}
@@ -333,11 +392,35 @@ function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; o
             );
           })}
         </ul>
+        {!!live.room.stake && (
+          <p className="field__hint">{t('salon.potInfo', { stake: formatNumber(live.room.stake, i18n.language), pot: formatNumber(payouts(live.room.stake, live.room.seats, [0]).prize, i18n.language) })}</p>
+        )}
         <p className="lobby__countdown">{left > 0 ? t('online.botsIn', { n: left }) : t('online.startingNow')}</p>
         <button className="btn btn--ghost" onClick={leave}>
           {t('online.leaveTable')}
         </button>
       </section>
     </main>
+  );
+}
+
+function SettleBanner({ result, seat }: { result: NonNullable<RoomWithSeats['result']>; seat: number }) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const [hide, setHide] = useState(false);
+  useEffect(() => {
+    prof?.refresh();
+    const id = window.setTimeout(() => setHide(true), 7000);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (hide || seat < 0 || !result.stake) return null;
+  const won = result.winners.includes(seat);
+  return (
+    <div className={`settle ${won ? 'is-won' : 'is-lost'}`} role="status" onClick={() => setHide(true)}>
+      <i className="chipicon" aria-hidden="true" />
+      {won ? t('salon.won', { n: formatNumber(result.prize, i18n.language) }) : t('salon.lost', { n: formatNumber(result.stake, i18n.language) })}
+      <small>{t('salon.xp', { n: won ? XP_PLAY + XP_WIN : XP_PLAY })}</small>
+    </div>
   );
 }
