@@ -3,8 +3,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
-/** Cevrimici mod: sunucu kurulana kadar VITE_ONLINE_ENABLED=1 olmadikca gizli. */
-export const onlineAvailable = !!(url && key) && import.meta.env.VITE_ONLINE_ENABLED === '1';
+/** Cevrimici mod acik (sunucu kuruldu). Kapatmak icin VITE_ONLINE_ENABLED=0. */
+export const onlineAvailable = !!(url && key) && import.meta.env.VITE_ONLINE_ENABLED !== '0';
 
 export const supabase: SupabaseClient | null = onlineAvailable
   ? createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true } })
