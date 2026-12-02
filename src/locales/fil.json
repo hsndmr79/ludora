@@ -1,0 +1,31 @@
+{
+  "app": { "tagline": "Maglaro tayo nang sama-sama", "preparing": "Inihahanda ang mga mesa…", "language": "Wika" },
+  "common": { "back": "Bumalik", "howToPlay": "Paano laruin?", "backToMenu": "Pangunahing menu", "gotIt": "Sige", "cancel": "Kanselahin", "bot": "Bot", "close": "Isara" },
+  "nav": { "main": "Pangunahing menu", "home": "Mga laro", "social": "Social", "messages": "Mensahe", "shop": "Tindahan", "profile": "Profile" },
+  "home": {
+    "games": "Mga laro", "practice": "Pagsasanay", "inProgress": "Malapit na", "pistiSetup": "Mesa ng Pişti", "players": "Mga manlalaro", "playersN": "{{n}} manlalaro", "mode": "Mode", "teams": "Magkapareha", "solo": "Solo", "target": "Target na puntos",
+    "botsNote": "Ang bakanteng upuan ay pupunuin ng computer player na may tatak na “Bot”.", "start": "Simulan", "deck": "Disenyo ng baraha", "deck_classic": "Klasiko", "deck_ludora": "Ludora",
+    "credits": "Klasikong baraha: Chris Aguilar (Vector Playing Cards), lisensiya:", "tavlaSetup": "Mesa ng Tavla", "matchLength": "Haba ng laban", "points": "{{n}} puntos",
+    "tavlaNote": "Ang kalaban mo ay computer player (“Bot”). Mas madali ang Tavla kapag naka-landscape.", "okeySetup": "Mesa ng Okey", "okeyMode": "Uri ng laro", "okeyMode_classic": "Klasikong Okey", "okeyMode_canak": "Çanak Okey (pot)",
+    "okeyNote": "Kalaro mo ang 3 computer player (“Bot”). Lahat ay nagsisimula sa 20 puntos.", "okeyNoteCanak": "Bawat round ay nagdadagdag ng chips sa pot. Ang matatapos gamit ang okey o pares ang mananalo ng buong pot.",
+    "setup101": "Mesa ng 101 Okey", "handsCount": "Ilang round?", "handsN": "{{n}} round", "note101": "Kalaro mo ang 3 computer player (“Bot”). Sa magkapareha, kakampi mo ang nasa harap. Panalo ang pinakamababang kabuuang puntos.",
+    "practiceVsBot": "Mag-practice laban sa bot", "practiceVsBotDesc": "Kasama ang computer, walang internet.", "playOnline": "Maglaro online", "playOnlineDesc": "Totoong manlalaro sa iisang mesa. Pupunuin ng bot ang bakante pagkalipas ng 30 segundo.",
+    "learn": "Paano laruin", "learnDesc": "Alamin ang mga patakaran nang hakbang-hakbang, may larawan"
+  },
+  "games": {
+    "pisti": { "name": "Pişti", "desc": "Kunin ang tumpok gamit ang kaparehong baraha o Jack." },
+    "tavla": { "name": "Tavla", "desc": "Backgammon: ihagis ang dice, iuwi ang iyong mga piyesa." },
+    "okey": { "name": "Okey", "desc": "Rummy gamit ang tile: bumuo ng serye at grupo." },
+    "okey101": { "name": "101 Okey", "desc": "Magbukas gamit ang 101 puntos, magdagdag, iwasan ang multa." }
+  },
+  "gate": { "welcome": "Maligayang pagdating sa Ludora!", "intro": "Maglaro ng Pişti, Tavla (backgammon), Okey at 101 Okey kasama ang mga Pioneer mula sa buong mundo.", "adult": "Para lamang sa edad 18 pataas ang Ludora.", "noGambling": "Walang sugal: walang larong nananalo o natatalo ng totoong pera o Pi.", "chips": "Hindi mabibili, mapapalitan sa Pi o pera, o maililipat ang chips.", "acceptTerms": "Nabasa ko at tinatanggap ko ang", "acceptPrivacy": "Nabasa ko at tinatanggap ko ang", "continue": "Tanggapin at magpatuloy" },
+  "blocked": { "ageTitle": "Tinanggihan ang access", "age": "Tinanggihan ang iyong access sa mga larong ito dahil ikaw ay wala pang 18 taong gulang.", "suspendedTitle": "Pansamantalang sinuspinde ang iyong account", "suspended": "Sinuspinde ang iyong account nang ilang panahon dahil sa paglabag sa mga patakaran ng komunidad.", "reasonHint": "Kusa itong bubuksan muli pagkatapos ng panahon.", "appeal": "Kung sa tingin mo ay mali ito, mag-apela:", "send": "Ipadala ang apela", "appealSent": "Natanggap ang iyong apela at susuriin ito agad." },
+  "daily": { "title": "Buwanang gantimpala sa pag-login", "subtitle": "Kunin ang gantimpala tuwing maglalaro ka. Hindi nare-reset kapag lumaktaw ng araw; may chest ang mga araw na 🎁!", "claim": "Kunin ang gantimpala ng araw {{day}}", "got": "+{{n}} chips!", "welcomeBack": "Bonus sa pagbabalik: +{{n}}", "chest": "Nabuksan ang chest!", "great": "Ayos!", "comeBack": "Bumalik bukas" },
+  "salon": { "acemi": "Baguhan", "orta": "Katamtaman", "usta": "Bihasa", "vip": "VIP", "createNote": "Silid {{salon}}: entry {{stake}} chips, ibabawas sa simula ng laro.", "potInfo": "Entry {{stake}} chips · Makukuha ng panalo ang {{pot}} chips (10% sa bahay)", "won": "Nanalo ka! +{{n}} chips", "lost": "Hindi ngayon · −{{n}} chips", "xp": "+{{n}} XP", "stake": "Entry sa mesa", "denied": { "level": "Kulang pa ang iyong level. Katamtaman: 5, Bihasa: 15, VIP: level 30 (puwedeng pumasok ang VIP kahit walang level).", "chips": "Kulang ang chips para sa silid na ito. Kunin ang pang-araw-araw na gantimpala, manood ng ad o maglaro sa mas mababang silid." } },
+  "pi": { "login": "Mag-sign in gamit ang Pi", "loginWhy": "I-link ang progreso sa iyong Pi account at makuha ang tatak na verified Pioneer.", "loginFailed": "Hindi makapag-sign in gamit ang Pi. Buksan ang Ludora sa Pi Browser at subukang muli." },
+  "legal": { "menu": "Legal", "updated": "Na-update: {{date}}", "draft": "Draft pa ang tekstong ito at susuriin ng abogado bago ilunsad.", "terms": "Mga tuntunin ng paggamit", "privacy": "Patakaran sa privacy" },
+  "settings": { "title": "Mga setting", "language": "Wika", "app": "App", "account": "Account", "sound": "Sound effects", "reduceMotion": "Bawasan ang animation", "lightTheme": "Light theme", "tips": "Mga tip", "globalBanners": "Pandaigdigang anunsyo", "pranks": "Pabirong reaksyon", "delete": "Burahin ang account ko" },
+  "chat": { "title": "Chat", "placeholder": "Mag-type ng mensahe…", "send": "Ipadala", "empty": "Wala pang mensahe. Bumati ka muna!", "translate": "Isalin" },
+  "tasks": { "title": "Mga gawain", "claim": "Kunin" },
+  "title": { "caylak": "Bago", "cirak": "Aprentis", "acemi": "Baguhan", "kalfa": "Bihasa", "usta": "Maestro", "buyukusta": "Grandmaster", "ustat": "Birtuoso", "efsane": "Alamat" }
+}

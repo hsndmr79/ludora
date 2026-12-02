@@ -1,0 +1,31 @@
+{
+  "app": { "tagline": "みんなで遊ぼう", "preparing": "テーブルを準備中…", "language": "言語" },
+  "common": { "back": "戻る", "howToPlay": "遊び方", "backToMenu": "メインメニュー", "gotIt": "わかった", "cancel": "キャンセル", "bot": "ボット", "close": "閉じる" },
+  "nav": { "main": "メインメニュー", "home": "ゲーム", "social": "ソーシャル", "messages": "メッセージ", "shop": "ショップ", "profile": "プロフィール" },
+  "home": {
+    "games": "ゲーム", "practice": "練習", "inProgress": "近日公開", "pistiSetup": "ピシュティのテーブル", "players": "人数", "playersN": "{{n}}人", "mode": "モード", "teams": "ペア", "solo": "個人戦", "target": "目標スコア",
+    "botsNote": "空席には「ボット」と表示されたコンピューターが座ります。", "start": "スタート", "deck": "カードデザイン", "deck_classic": "クラシック", "deck_ludora": "Ludora",
+    "credits": "クラシックカードの絵柄：Chris Aguilar（Vector Playing Cards）、ライセンス：", "tavlaSetup": "タブラのテーブル", "matchLength": "試合の長さ", "points": "{{n}}点",
+    "tavlaNote": "相手はコンピューター（「ボット」）です。タブラは横画面のほうが遊びやすいです。", "okeySetup": "オーケイのテーブル", "okeyMode": "ゲームの種類", "okeyMode_classic": "クラシック・オーケイ", "okeyMode_canak": "チャナク・オーケイ（ポット）",
+    "okeyNote": "コンピューター3人（「ボット」）と対戦します。全員20点からスタート。", "okeyNoteCanak": "毎局ポットにチップが加わります。オーケイ牌か対子で上がるとポットを総取りできます。",
+    "setup101": "101オーケイのテーブル", "handsCount": "何局？", "handsN": "{{n}}局", "note101": "コンピューター3人（「ボット」）と対戦します。ペア戦では向かいの人がパートナーです。合計点が最も低い人の勝ち。",
+    "practiceVsBot": "ボットと練習", "practiceVsBotDesc": "コンピューターと対戦、ネット不要。", "playOnline": "オンライン対戦", "playOnlineDesc": "本物のプレイヤーと同じテーブルで。30秒後、空席はボットが埋めます。",
+    "learn": "遊び方", "learnDesc": "イラスト付きでルールを一歩ずつ学ぼう"
+  },
+  "games": {
+    "pisti": { "name": "ピシュティ", "desc": "同じ数字のカードかジャックで山札を取ろう。" },
+    "tavla": { "name": "タブラ", "desc": "バックギャモン：サイコロを振って駒を家へ。" },
+    "okey": { "name": "オーケイ", "desc": "牌で遊ぶラミー：順子と刻子を作って上がろう。" },
+    "okey101": { "name": "101オーケイ", "desc": "101点でオープン、付け足し、ペナルティを避けよう。" }
+  },
+  "gate": { "welcome": "Ludoraへようこそ！", "intro": "世界中のPioneerとピシュティ、タブラ（バックギャモン）、オーケイ、101オーケイを楽しもう。", "adult": "Ludoraは18歳以上の方専用です。", "noGambling": "ギャンブルなし：どのゲームでも現金やPiを得たり失ったりすることはありません。", "chips": "チップは購入、Piや現金への交換、譲渡ができません。", "acceptTerms": "読んだうえで同意します：", "acceptPrivacy": "読んだうえで同意します：", "continue": "同意して続ける" },
+  "blocked": { "ageTitle": "アクセスできません", "age": "18歳未満のため、これらのゲームへのアクセスは拒否されました。", "suspendedTitle": "アカウントは一時停止中です", "suspended": "コミュニティガイドライン違反のため、アカウントが一定期間停止されています。", "reasonHint": "期間が終わると自動的に再開されます。", "appeal": "誤りだと思う場合は異議を申し立ててください：", "send": "異議を送信", "appealSent": "異議申し立てを受け付けました。まもなく確認します。" },
+  "daily": { "title": "月間ログインボーナス", "subtitle": "遊んだ日ごとに報酬を受け取れます。休んでもリセットされません。🎁の日には宝箱！", "claim": "{{day}}日目の報酬を受け取る", "got": "+{{n}}チップ！", "welcomeBack": "おかえりボーナス：+{{n}}", "chest": "宝箱を開けた！", "great": "やった！", "comeBack": "また明日" },
+  "salon": { "acemi": "初心者", "orta": "中級", "usta": "上級", "vip": "VIP", "createNote": "{{salon}}ルーム：参加費{{stake}}チップ、開始時に差し引かれます。", "potInfo": "参加費{{stake}}チップ・勝者は{{pot}}チップ獲得（手数料10%）", "won": "勝利！+{{n}}チップ", "lost": "今回は残念・−{{n}}チップ", "xp": "+{{n}} XP", "stake": "テーブル参加費", "denied": { "level": "レベルがまだ足りません。中級：5、上級：15、VIP：レベル30（VIP会員はレベル不問）。", "chips": "このルームにはチップが足りません。デイリー報酬、広告視聴、または下のルームでどうぞ。" } },
+  "pi": { "login": "Piでログイン", "loginWhy": "進行状況をPiアカウントに連携し、認証済みPioneerマークを手に入れよう。", "loginFailed": "Piでログインできませんでした。Pi BrowserでLudoraを開いて再試行してください。" },
+  "legal": { "menu": "法的情報", "updated": "更新日：{{date}}", "draft": "この文書は草案であり、公開前に弁護士が確認します。", "terms": "利用規約", "privacy": "プライバシーポリシー" },
+  "settings": { "title": "設定", "language": "言語", "app": "アプリ", "account": "アカウント", "sound": "効果音", "reduceMotion": "アニメーションを減らす", "lightTheme": "ライトテーマ", "tips": "ヒント", "globalBanners": "全体のお知らせ", "pranks": "いたずらリアクション", "delete": "アカウントを削除" },
+  "chat": { "title": "チャット", "placeholder": "メッセージを入力…", "send": "送信", "empty": "まだメッセージはありません。最初にあいさつしよう！", "translate": "翻訳" },
+  "tasks": { "title": "ミッション", "claim": "受け取る" },
+  "title": { "caylak": "ルーキー", "cirak": "見習い", "acemi": "初心者", "kalfa": "職人", "usta": "名人", "buyukusta": "大名人", "ustat": "達人", "efsane": "伝説" }
+}

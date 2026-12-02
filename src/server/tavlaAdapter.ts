@@ -40,9 +40,9 @@ export const tavlaAdapter: GameAdapter<TavlaState, TavlaAction, TavlaConfig> = {
   publicView: (s) => s,
   privateView: () => null,
   turnOf: (s) => (s.phase === 'rolling' || s.phase === 'moving' ? s.turn : null),
-  botAction(s, _seat, rng): TavlaAction {
+  botAction(s, _seat, rng, level = 'normal'): TavlaAction {
     if (s.phase === 'rolling') return { type: 'roll' };
-    const seq = chooseSequence(s, rng, 'normal');
+    const seq = chooseSequence(s, rng, level);
     return { type: 'move', move: seq[0] };
   },
   autoAdvance: (s, rng) => (s.phase === 'gameOver' ? nextGame(s, rng) : null),

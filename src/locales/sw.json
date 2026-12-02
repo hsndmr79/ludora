@@ -1,0 +1,31 @@
+{
+  "app": { "tagline": "Tucheze pamoja", "preparing": "Tunaandaa meza…", "language": "Lugha" },
+  "common": { "back": "Rudi", "howToPlay": "Jinsi ya kucheza?", "backToMenu": "Menyu kuu", "gotIt": "Nimeelewa", "cancel": "Ghairi", "bot": "Roboti", "close": "Funga" },
+  "nav": { "main": "Menyu kuu", "home": "Michezo", "social": "Marafiki", "messages": "Ujumbe", "shop": "Duka", "profile": "Wasifu" },
+  "home": {
+    "games": "Michezo", "practice": "Mazoezi", "inProgress": "Inakuja", "pistiSetup": "Meza ya Pişti", "players": "Wachezaji", "playersN": "Wachezaji {{n}}", "mode": "Hali", "teams": "Wawili wawili", "solo": "Peke yako", "target": "Alama lengwa",
+    "botsNote": "Viti vilivyo wazi hukaliwa na wachezaji wa kompyuta wenye alama “Roboti”.", "start": "Anza", "deck": "Muundo wa karata", "deck_classic": "Asili", "deck_ludora": "Ludora",
+    "credits": "Michoro ya karata za asili: Chris Aguilar (Vector Playing Cards), leseni:", "tavlaSetup": "Meza ya Tavla", "matchLength": "Urefu wa mechi", "points": "Alama {{n}}",
+    "tavlaNote": "Mpinzani wako ni mchezaji wa kompyuta (“Roboti”). Tavla ni rahisi zaidi skrini ikiwa imelala.", "okeySetup": "Meza ya Okey", "okeyMode": "Aina ya mchezo", "okeyMode_classic": "Okey ya kawaida", "okeyMode_canak": "Çanak Okey (chungu)",
+    "okeyNote": "Unacheza na wachezaji 3 wa kompyuta (“Roboti”). Wote wanaanza na alama 20.", "okeyNoteCanak": "Kila mzunguko huongeza chipu kwenye chungu. Anayemaliza kwa okey au kwa jozi hushinda chungu chote.",
+    "setup101": "Meza ya 101 Okey", "handsCount": "Mizunguko mingapi?", "handsN": "Mizunguko {{n}}", "note101": "Unacheza na wachezaji 3 wa kompyuta (“Roboti”). Katika hali ya wawili, aliye mbele yako ni mwenzako. Jumla ndogo zaidi ya alama hushinda.",
+    "practiceVsBot": "Fanya mazoezi na roboti", "practiceVsBotDesc": "Na wachezaji wa kompyuta, bila intaneti.", "playOnline": "Cheza mtandaoni", "playOnlineDesc": "Wachezaji halisi mezani moja. Baada ya sekunde 30 roboti hukalia viti wazi.",
+    "learn": "Jinsi ya kucheza", "learnDesc": "Jifunze sheria hatua kwa hatua kwa picha"
+  },
+  "games": {
+    "pisti": { "name": "Pişti", "desc": "Chukua rundo kwa karata inayolingana au Jack." },
+    "tavla": { "name": "Tavla", "desc": "Backgammon: tupa kete, peleka vipande vyako nyumbani." },
+    "okey": { "name": "Okey", "desc": "Rummy ya vigae: panga mfululizo na makundi." },
+    "okey101": { "name": "101 Okey", "desc": "Fungua kwa alama 101, ongeza, epuka adhabu." }
+  },
+  "gate": { "welcome": "Karibu Ludora!", "intro": "Cheza Pişti, Tavla (backgammon), Okey na 101 Okey na Pioneers kutoka kote duniani.", "adult": "Ludora ni kwa watumiaji wenye umri wa miaka 18 na zaidi pekee.", "noGambling": "Hakuna kamari: hakuna mchezo unaoshinda au kupoteza pesa halisi au Pi.", "chips": "Chipu haziwezi kununuliwa, kubadilishwa kuwa Pi au pesa, wala kuhamishwa.", "acceptTerms": "Nimesoma na ninakubali", "acceptPrivacy": "Nimesoma na ninakubali", "continue": "Kubali na endelea" },
+  "blocked": { "ageTitle": "Ufikiaji umekataliwa", "age": "Umekataliwa ruhusa ya kuingia kwenye michezo hii kwa sababu una umri chini ya miaka 18.", "suspendedTitle": "Akaunti yako imesimamishwa kwa muda", "suspended": "Akaunti yako imesimamishwa kwa muda kwa sababu ya tabia inayokiuka miongozo ya jumuiya.", "reasonHint": "Itafunguliwa yenyewe muda ukiisha.", "appeal": "Ukiona ni kosa, tuma rufaa:", "send": "Tuma rufaa", "appealSent": "Rufaa yako imepokelewa na itakaguliwa hivi karibuni." },
+  "daily": { "title": "Zawadi ya kila mwezi ya kuingia", "subtitle": "Chukua zawadi kila siku unayocheza. Kukosa siku hakufuti maendeleo; siku za 🎁 zina masanduku!", "claim": "Chukua zawadi ya siku {{day}}", "got": "Chipu +{{n}}!", "welcomeBack": "Bonasi ya kurudi: +{{n}}", "chest": "Sanduku limefunguliwa!", "great": "Safi!", "comeBack": "Rudi kesho" },
+  "salon": { "acemi": "Mwanzilishi", "orta": "Wa kati", "usta": "Bingwa", "vip": "VIP", "createNote": "Ukumbi wa {{salon}}: kiingilio chipu {{stake}}, hukatwa mchezo ukianza.", "potInfo": "Kiingilio chipu {{stake}} · Mshindi anapata chipu {{pot}} (10% kwa nyumba)", "won": "Umeshinda! Chipu +{{n}}", "lost": "Si wakati huu · chipu −{{n}}", "xp": "XP +{{n}}", "stake": "Kiingilio cha meza", "denied": { "level": "Kiwango chako bado hakitoshi. Wa kati: 5, Bingwa: 15, VIP: kiwango 30 (wanachama wa VIP huingia bila sharti la kiwango).", "chips": "Chipu hazitoshi kwa ukumbi huu. Chukua zawadi ya kila siku, tazama tangazo au cheza ukumbi wa chini." } },
+  "pi": { "login": "Ingia kwa Pi", "loginWhy": "Unganisha maendeleo yako na akaunti ya Pi upate alama ya Pioneer aliyethibitishwa.", "loginFailed": "Imeshindikana kuingia kwa Pi. Fungua Ludora ndani ya Pi Browser ujaribu tena." },
+  "legal": { "menu": "Kisheria", "updated": "Imesasishwa: {{date}}", "draft": "Maandishi haya ni rasimu na yatakaguliwa na mwanasheria kabla ya kuzinduliwa.", "terms": "Masharti ya matumizi", "privacy": "Sera ya faragha" },
+  "settings": { "title": "Mipangilio", "language": "Lugha", "app": "Programu", "account": "Akaunti", "sound": "Sauti", "reduceMotion": "Punguza michoro hai", "lightTheme": "Mandhari angavu", "tips": "Vidokezo", "globalBanners": "Matangazo ya jumla", "pranks": "Miitikio ya utani", "delete": "Futa akaunti yangu" },
+  "chat": { "title": "Gumzo", "placeholder": "Andika ujumbe…", "send": "Tuma", "empty": "Bado hakuna ujumbe. Salimia kwanza!", "translate": "Tafsiri" },
+  "tasks": { "title": "Kazi", "claim": "Chukua" },
+  "title": { "caylak": "Mgeni", "cirak": "Mwanafunzi", "acemi": "Mwanzilishi", "kalfa": "Fundi", "usta": "Bingwa", "buyukusta": "Bingwa mkuu", "ustat": "Gwiji", "efsane": "Hadithi" }
+}

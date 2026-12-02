@@ -30,6 +30,18 @@ export function HomeExtras({ nav }: { nav: Nav }) {
 
   useEffect(() => {
     if (!onlineAvailable || !prof?.profile) return;
+    // Davet baglantisiyla gelen yeni oyuncu: kod otomatik kaydedilir (bir kez)
+    try {
+      const code = new URLSearchParams(location.search).get('invite') ?? localStorage.getItem('ludora.invite');
+      if (code && !prof.profile.invitedBy) {
+        localStorage.setItem('ludora.invite', code);
+        callGame('redeemInvite', { code })
+          .then(() => localStorage.removeItem('ludora.invite'))
+          .catch((e) => String(e?.message ?? '').match(/done|late|self|code/) && localStorage.removeItem('ludora.invite'));
+      }
+    } catch {
+      /* yok say */
+    }
     callGame<TasksResp>('tasks', {}).then(setTasks).catch(() => {});
     const d = new Date();
     const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

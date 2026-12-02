@@ -11,6 +11,7 @@ import { TitleIcon } from '../progress/TitleBadge';
 import { formatNumber } from '../ui/format';
 import { play } from '../ui/sfx';
 import { giftOf } from '../server/catalog';
+import { shareMoment } from '../progress/shareCard';
 import type { Nav } from '../App';
 
 interface Banner {
@@ -120,9 +121,27 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
                 <i className="chipicon" /> +{formatNumber(celebrate.data.chips, i18n.language)}
               </p>
             )}
-            <button className="btn btn--gold" onClick={() => setCelebrate(null)}>
-              {t('daily.great')}
-            </button>
+            <div className="modal__actions">
+              <button
+                className="btn btn--ghost"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const code = prof?.profile?.inviteCode ?? '';
+                  shareMoment({
+                    headline: (e.currentTarget.closest('.celebrate__box')?.querySelector('h2')?.textContent ?? '').trim(),
+                    name: prof?.profile?.name ?? '',
+                    emoji: celebrate.data.type === 'title' ? '🏅' : celebrate.data.type === 'tournamentWon' ? '🏆' : celebrate.data.type === 'season' ? '🥇' : '⭐',
+                    footer: t('share.footer'),
+                    inviteText: t('invite.shareText', { code, link: `${location.origin}/?invite=${code}` }),
+                  });
+                }}
+              >
+                {t('share.button')}
+              </button>
+              <button className="btn btn--gold" onClick={() => setCelebrate(null)}>
+                {t('daily.great')}
+              </button>
+            </div>
           </div>
         </div>
       )}

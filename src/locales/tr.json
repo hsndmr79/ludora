@@ -1317,5 +1317,9 @@
   },
   "admin": {
     "title": "Yönetim"
+  },
+  "share": {
+    "button": "Paylaş",
+    "footer": "Benimle Ludora’da oyna!"
   }
 }

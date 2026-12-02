@@ -1,0 +1,31 @@
+{
+  "app": { "tagline": "함께 즐겨요", "preparing": "테이블을 준비하는 중…", "language": "언어" },
+  "common": { "back": "뒤로", "howToPlay": "게임 방법", "backToMenu": "메인 메뉴", "gotIt": "알겠어요", "cancel": "취소", "bot": "봇", "close": "닫기" },
+  "nav": { "main": "메인 메뉴", "home": "게임", "social": "소셜", "messages": "메시지", "shop": "상점", "profile": "프로필" },
+  "home": {
+    "games": "게임", "practice": "연습", "inProgress": "준비 중", "pistiSetup": "피슈티 테이블", "players": "인원", "playersN": "{{n}}명", "mode": "모드", "teams": "팀전", "solo": "개인전", "target": "목표 점수",
+    "botsNote": "빈자리는 “봇” 표시가 있는 컴퓨터 플레이어가 채웁니다.", "start": "시작", "deck": "카드 디자인", "deck_classic": "클래식", "deck_ludora": "Ludora",
+    "credits": "클래식 카드 그림: Chris Aguilar (Vector Playing Cards), 라이선스:", "tavlaSetup": "타블라 테이블", "matchLength": "경기 길이", "points": "{{n}}점",
+    "tavlaNote": "상대는 컴퓨터 플레이어(“봇”)입니다. 타블라는 가로 화면이 더 편해요.", "okeySetup": "오케이 테이블", "okeyMode": "게임 종류", "okeyMode_classic": "클래식 오케이", "okeyMode_canak": "차나크 오케이(팟)",
+    "okeyNote": "컴퓨터 플레이어 3명(“봇”)과 함께합니다. 모두 20점으로 시작해요.", "okeyNoteCanak": "판마다 팟에 칩이 쌓입니다. 오케이 패나 페어로 끝내면 팟 전체를 가져갑니다.",
+    "setup101": "101 오케이 테이블", "handsCount": "몇 판?", "handsN": "{{n}}판", "note101": "컴퓨터 플레이어 3명(“봇”)과 함께합니다. 팀전에서는 맞은편이 팀원이에요. 총점이 가장 낮은 사람이 이깁니다.",
+    "practiceVsBot": "봇과 연습", "practiceVsBotDesc": "컴퓨터와 대전, 인터넷 불필요.", "playOnline": "온라인 대전", "playOnlineDesc": "실제 플레이어와 같은 테이블. 30초 후 빈자리는 봇이 채워요.",
+    "learn": "게임 방법", "learnDesc": "그림과 함께 단계별로 규칙 배우기"
+  },
+  "games": {
+    "pisti": { "name": "피슈티", "desc": "같은 숫자 카드나 J로 더미를 가져가세요." },
+    "tavla": { "name": "타블라", "desc": "백개먼: 주사위를 굴려 말을 집으로 보내세요." },
+    "okey": { "name": "오케이", "desc": "타일 러미: 런과 세트를 만들어 이기세요." },
+    "okey101": { "name": "101 오케이", "desc": "101점으로 등록하고 붙이고 벌점을 피하세요." }
+  },
+  "gate": { "welcome": "Ludora에 오신 것을 환영해요!", "intro": "전 세계 Pioneer들과 피슈티, 타블라(백개먼), 오케이, 101 오케이를 즐기세요.", "adult": "Ludora는 만 18세 이상만 이용할 수 있습니다.", "noGambling": "도박 없음: 어떤 게임에서도 실제 돈이나 Pi를 얻거나 잃지 않습니다.", "chips": "칩은 구매, Pi·현금 교환, 양도가 불가능합니다.", "acceptTerms": "읽었으며 동의합니다:", "acceptPrivacy": "읽었으며 동의합니다:", "continue": "동의하고 계속" },
+  "blocked": { "ageTitle": "접근 거부", "age": "만 18세 미만이므로 이 게임에 대한 접근이 거부되었습니다.", "suspendedTitle": "계정이 일시 정지되었습니다", "suspended": "커뮤니티 규칙 위반으로 계정이 일정 기간 정지되었습니다.", "reasonHint": "기간이 끝나면 자동으로 다시 열립니다.", "appeal": "오류라고 생각되면 이의를 제기하세요:", "send": "이의 제기 보내기", "appealSent": "이의 제기가 접수되었으며 곧 검토됩니다." },
+  "daily": { "title": "월간 출석 보상", "subtitle": "플레이하는 날마다 보상을 받으세요. 하루 빠져도 초기화되지 않아요. 🎁 날에는 상자가 있어요!", "claim": "{{day}}일차 보상 받기", "got": "+{{n}} 칩!", "welcomeBack": "복귀 보너스: +{{n}}", "chest": "상자를 열었어요!", "great": "좋아요!", "comeBack": "내일 또 오세요" },
+  "salon": { "acemi": "초보", "orta": "중급", "usta": "고수", "vip": "VIP", "createNote": "{{salon}} 방: 참가비 {{stake}}칩, 게임 시작 시 차감됩니다.", "potInfo": "참가비 {{stake}}칩 · 승자는 {{pot}}칩 획득(10% 수수료)", "won": "승리! +{{n}} 칩", "lost": "이번엔 아쉽게 · −{{n}} 칩", "xp": "+{{n}} XP", "stake": "테이블 참가비", "denied": { "level": "레벨이 아직 부족해요. 중급: 5, 고수: 15, VIP: 30레벨 (VIP 회원은 레벨 제한 없음).", "chips": "이 방에 들어갈 칩이 부족해요. 일일 보상을 받거나 광고를 보거나 낮은 방에서 플레이하세요." } },
+  "pi": { "login": "Pi로 로그인", "loginWhy": "진행 상황을 Pi 계정에 연결하고 인증된 Pioneer 표시를 받으세요.", "loginFailed": "Pi로 로그인하지 못했어요. Pi Browser에서 Ludora를 열고 다시 시도하세요." },
+  "legal": { "menu": "법률 정보", "updated": "업데이트: {{date}}", "draft": "이 문서는 초안이며 출시 전 변호사의 검토를 받습니다.", "terms": "이용약관", "privacy": "개인정보 처리방침" },
+  "settings": { "title": "설정", "language": "언어", "app": "앱", "account": "계정", "sound": "효과음", "reduceMotion": "애니메이션 줄이기", "lightTheme": "라이트 테마", "tips": "도움말", "globalBanners": "전체 공지", "pranks": "장난 리액션", "delete": "계정 삭제" },
+  "chat": { "title": "채팅", "placeholder": "메시지를 입력하세요…", "send": "보내기", "empty": "아직 메시지가 없어요. 먼저 인사해 보세요!", "translate": "번역" },
+  "tasks": { "title": "미션", "claim": "받기" },
+  "title": { "caylak": "새내기", "cirak": "견습생", "acemi": "초보", "kalfa": "숙련자", "usta": "고수", "buyukusta": "그랜드마스터", "ustat": "달인", "efsane": "전설" }
+}

@@ -1,0 +1,31 @@
+{
+  "app": { "tagline": "Giochiamo insieme", "preparing": "Preparazione dei tavoli…", "language": "Lingua" },
+  "common": { "back": "Indietro", "howToPlay": "Come si gioca?", "backToMenu": "Menu principale", "gotIt": "Capito", "cancel": "Annulla", "bot": "Bot", "close": "Chiudi" },
+  "nav": { "main": "Menu principale", "home": "Giochi", "social": "Social", "messages": "Messaggi", "shop": "Negozio", "profile": "Profilo" },
+  "home": {
+    "games": "Giochi", "practice": "Allenamento", "inProgress": "In arrivo", "pistiSetup": "Tavolo di Pişti", "players": "Giocatori", "playersN": "{{n}} giocatori", "mode": "Modalità", "teams": "Coppie", "solo": "Singolo", "target": "Punteggio obiettivo",
+    "botsNote": "I posti liberi vengono occupati da giocatori computer contrassegnati come «Bot».", "start": "Inizia", "deck": "Stile delle carte", "deck_classic": "Classico", "deck_ludora": "Ludora",
+    "credits": "Illustrazioni classiche: Chris Aguilar (Vector Playing Cards), licenza:", "tavlaSetup": "Tavolo di Tavla", "matchLength": "Durata della partita", "points": "{{n}} punti",
+    "tavlaNote": "Il tuo avversario è un giocatore computer («Bot»). Il Tavla si gioca meglio in orizzontale.", "okeySetup": "Tavolo di Okey", "okeyMode": "Tipo di gioco", "okeyMode_classic": "Okey classico", "okeyMode_canak": "Çanak Okey (piatto)",
+    "okeyNote": "Giochi con 3 giocatori computer («Bot»). Tutti partono con 20 punti.", "okeyNoteCanak": "Ogni mano aggiunge gettoni al piatto. Chi chiude con l’okey o con le coppie vince tutto il piatto.",
+    "setup101": "Tavolo di 101 Okey", "handsCount": "Quante mani?", "handsN": "{{n}} mani", "note101": "Giochi con 3 giocatori computer («Bot»). A coppie, il giocatore di fronte è il tuo compagno. Vince il punteggio totale più basso.",
+    "practiceVsBot": "Allenati contro i bot", "practiceVsBotDesc": "Con giocatori computer, senza internet.", "playOnline": "Gioca online", "playOnlineDesc": "Giocatori veri allo stesso tavolo. Dopo 30 secondi i posti liberi vanno ai bot.",
+    "learn": "Come si gioca", "learnDesc": "Impara le regole passo dopo passo con immagini"
+  },
+  "games": {
+    "pisti": { "name": "Pişti", "desc": "Prendi il mazzo con una carta uguale o un fante." },
+    "tavla": { "name": "Tavla", "desc": "Backgammon: tira i dadi e porta a casa le pedine." },
+    "okey": { "name": "Okey", "desc": "Ramino con tessere: forma scale e gruppi." },
+    "okey101": { "name": "101 Okey", "desc": "Apri con 101 punti, attacca alle combinazioni, evita le penalità." }
+  },
+  "gate": { "welcome": "Benvenuto su Ludora!", "intro": "Gioca a Pişti, Tavla (backgammon), Okey e 101 Okey con Pioneers di tutto il mondo.", "adult": "Ludora è riservato ai maggiori di 18 anni.", "noGambling": "Niente gioco d’azzardo: nessun gioco fa vincere o perdere denaro reale o Pi.", "chips": "I gettoni non si possono comprare, convertire in Pi o denaro, né trasferire.", "acceptTerms": "Ho letto e accetto i", "acceptPrivacy": "Ho letto e accetto l’", "continue": "Accetta e continua" },
+  "blocked": { "ageTitle": "Accesso negato", "age": "L’accesso a questi giochi ti è stato negato perché hai meno di 18 anni.", "suspendedTitle": "Il tuo account è sospeso temporaneamente", "suspended": "Il tuo account è stato sospeso per un periodo a causa di comportamenti contrari alle regole della community.", "reasonHint": "Verrà riattivato automaticamente alla fine del periodo.", "appeal": "Se pensi sia un errore, invia un ricorso:", "send": "Invia ricorso", "appealSent": "Abbiamo ricevuto il tuo ricorso e lo esamineremo presto." },
+  "daily": { "title": "Premio mensile di accesso", "subtitle": "Ritira il premio ogni giorno che giochi. Saltare un giorno non azzera i progressi; nei giorni 🎁 ci sono forzieri!", "claim": "Ritira il premio del giorno {{day}}", "got": "+{{n}} gettoni!", "welcomeBack": "Bonus di ritorno: +{{n}}", "chest": "Forziere aperto!", "great": "Ottimo!", "comeBack": "Torna domani" },
+  "salon": { "acemi": "Principiante", "orta": "Intermedio", "usta": "Maestro", "vip": "VIP", "createNote": "Sala {{salon}}: entrata {{stake}} gettoni, addebitata all’inizio della partita.", "potInfo": "Entrata {{stake}} gettoni · Il vincitore riceve {{pot}} gettoni (10% alla casa)", "won": "Hai vinto! +{{n}} gettoni", "lost": "Non questa volta · −{{n}} gettoni", "xp": "+{{n}} XP", "stake": "Entrata al tavolo", "denied": { "level": "Il tuo livello non è ancora sufficiente. Intermedio: 5, Maestro: 15, VIP: livello 30 (i membri VIP entrano senza requisito di livello).", "chips": "Gettoni insufficienti per questa sala. Ritira il premio giornaliero, guarda una pubblicità o gioca in una sala inferiore." } },
+  "pi": { "login": "Accedi con Pi", "loginWhy": "Collega i tuoi progressi al tuo account Pi e ottieni il segno di Pioneer verificato.", "loginFailed": "Accesso con Pi non riuscito. Apri Ludora in Pi Browser e riprova." },
+  "legal": { "menu": "Note legali", "updated": "Aggiornato: {{date}}", "draft": "Questo testo è una bozza e sarà verificato da un avvocato prima del lancio.", "terms": "Termini d’uso", "privacy": "Informativa sulla privacy" },
+  "settings": { "title": "Impostazioni", "language": "Lingua", "app": "App", "account": "Account", "sound": "Effetti sonori", "reduceMotion": "Riduci animazioni", "lightTheme": "Tema chiaro", "tips": "Suggerimenti", "globalBanners": "Annunci globali", "pranks": "Reazioni scherzose", "delete": "Elimina il mio account" },
+  "chat": { "title": "Chat", "placeholder": "Scrivi un messaggio…", "send": "Invia", "empty": "Ancora nessun messaggio. Saluta per primo!", "translate": "Traduci" },
+  "tasks": { "title": "Missioni", "claim": "Ritira" },
+  "title": { "caylak": "Pivello", "cirak": "Apprendista", "acemi": "Novizio", "kalfa": "Esperto", "usta": "Maestro", "buyukusta": "Gran maestro", "ustat": "Virtuoso", "efsane": "Leggenda" }
+}

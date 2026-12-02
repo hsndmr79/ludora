@@ -21,7 +21,8 @@ export interface GameAdapter<S = unknown, A = unknown, C = unknown> {
   /** Su an kimden hamle bekleniyor (yoksa null). */
   turnOf(state: S): number | null;
   /** Bot ya da sure dolunca otomatik hamle. */
-  botAction(state: S, seat: number, rng: Rng): A;
+  /** level: salona gore bot gucu (Acemi salonunda daha kolay). */
+  botAction(state: S, seat: number, rng: Rng, level?: 'easy' | 'normal'): A;
   /** El arasi gibi bekleme durumunda sunucunun kendiliginden ilerletmesi (yoksa null). */
   autoAdvance(state: S, rng: Rng): S | null;
   isOver(state: S): boolean;

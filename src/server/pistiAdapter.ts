@@ -90,7 +90,7 @@ export const pistiAdapter: GameAdapter<PistiState, PistiAction, PistiConfig> = {
   },
   privateView: (s, seat) => s.hands[seat] ?? [],
   turnOf: (s) => (s.phase === 'playing' ? s.turn : null),
-  botAction: (s, seat, rng) => ({ type: 'play', cardId: chooseCard(s, seat, rng, 'normal').id }),
+  botAction: (s, seat, rng, level = 'normal') => ({ type: 'play', cardId: chooseCard(s, seat, rng, level).id }),
   autoAdvance: (s, rng) => (s.phase === 'handOver' ? nextHand(s, rng) : null),
   isOver: (s) => s.phase === 'gameOver',
   tally: (prev, s) => (s.lastEvent && s.lastEvent !== prev?.lastEvent && s.lastEvent.pisti ? [{ seat: s.lastEvent.seat, key: 'pisti' as const }] : []),

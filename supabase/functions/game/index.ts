@@ -218,7 +218,7 @@ async function runBots(roomId: string, maxMoves = 12) {
         await track(seat.user_id, 'abandon', { reason: 'disconnect' }, room.game);
         seat.is_bot = true;
       }
-      next = adapter.act(st, turn, adapter.botAction(st, turn, cryptoRng), cryptoRng);
+      next = adapter.act(st, turn, adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal'), cryptoRng);
     }
     if (!next) return;
     const ok = await saveState(room, seats, priv.version, next, st);
