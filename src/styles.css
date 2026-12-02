@@ -433,3 +433,6 @@ body {
 .home__credits a {
   color: inherit;
 }
+.pcard.pcard--img {
+  border-radius: 7% / 5%;
+}
