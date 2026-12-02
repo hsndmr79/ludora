@@ -29,7 +29,11 @@
     "deck": "Card design",
     "deck_classic": "Classic",
     "deck_ludora": "Ludora",
-    "credits": "Classic card artwork: Chris Aguilar (Vector Playing Cards), license:"
+    "credits": "Classic card artwork: Chris Aguilar (Vector Playing Cards), license:",
+    "tavlaSetup": "Tavla table",
+    "matchLength": "Match length",
+    "points": "{{n}} points",
+    "tavlaNote": "Your opponent is a computer player labelled \"Bot\". Tavla is easier to play in landscape."
   },
   "games": {
     "pisti": {
@@ -92,5 +96,41 @@
       "hand": "This hand",
       "total": "Total"
     }
+  },
+  "tavla": {
+    "you": "You",
+    "bot": "Bot",
+    "botName": "Tavla Bot",
+    "pip": "Pips left",
+    "matchTo": "Match to {{n}}",
+    "roll": "Roll dice",
+    "undo": "Undo",
+    "pickChecker": "Tap the checker you want to move",
+    "pickTarget": "Tap the point to move to",
+    "botThinking": "Bot is playing…",
+    "opening": "Opening roll: You {{me}} – Bot {{bot}}. {{who}} start(s)!",
+    "youPass": "No legal moves, turn passes.",
+    "botPass": "Bot has no legal moves, your turn.",
+    "rotateHint": "Tip: turn your phone sideways for a bigger board",
+    "gameOver": "Game {{n}} finished",
+    "matchOver": "Match over",
+    "youWonGame": "You won this game!",
+    "botWonGame": "The bot won this game.",
+    "mars": "GAMMON! (2 points)",
+    "youWonMatch": "You won the match! 🏆",
+    "botWonMatch": "The bot won the match.",
+    "nextGame": "Next game",
+    "rulesTitle": "How to play Tavla (backgammon)",
+    "rules": [
+      "Each player has 15 checkers. Bring all of them into your home board and bear them off. Your home is the 6 points at the bottom right (bottom left in portrait).",
+      "Roll the dice on your turn and move checkers by the numbers shown. Doubles (e.g. 4-4) are played four times.",
+      "You cannot land on a point with 2 or more opposing checkers.",
+      "Landing on a single opposing checker hits it; it goes to the bar and must re-enter before its owner can move anything else.",
+      "You must use as many dice as possible. If only one can be played, the higher one must be used.",
+      "Once all your checkers are home you can bear them off.",
+      "Bearing off all checkers before the opponent bears off any is a gammon (MARS) worth 2 points.",
+      "First to the chosen score (3, 5 or 7) wins the match.",
+      "How to move: tap a checker, then tap a glowing target point. Made a mistake? Press \"Undo\"."
+    ]
   }
 }

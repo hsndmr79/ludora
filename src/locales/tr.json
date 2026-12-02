@@ -29,7 +29,11 @@
     "deck": "Kart deseni",
     "deck_classic": "Klasik",
     "deck_ludora": "Ludora",
-    "credits": "Klasik kart görselleri: Chris Aguilar (Vector Playing Cards), lisans:"
+    "credits": "Klasik kart görselleri: Chris Aguilar (Vector Playing Cards), lisans:",
+    "tavlaSetup": "Tavla masası",
+    "matchLength": "Maç uzunluğu",
+    "points": "{{n}} sayı",
+    "tavlaNote": "Rakibin \"Bot\" etiketli bilgisayar oyuncusu. Tavla yatay ekranda daha rahat oynanır."
   },
   "games": {
     "pisti": {
@@ -92,5 +96,41 @@
       "hand": "Bu el",
       "total": "Toplam"
     }
+  },
+  "tavla": {
+    "you": "Sen",
+    "bot": "Bot",
+    "botName": "Tavla Botu",
+    "pip": "Kalan adım",
+    "matchTo": "{{n}} sayılık maç",
+    "roll": "Zar at",
+    "undo": "Geri al",
+    "pickChecker": "Oynatmak istediğin pula dokun",
+    "pickTarget": "Gideceği haneye dokun",
+    "botThinking": "Bot oynuyor…",
+    "opening": "Açılış zarı: Sen {{me}} – Bot {{bot}}. {{who}} başlıyor!",
+    "youPass": "Oynayacak hamlen yok, sıra geçti.",
+    "botPass": "Botun oynayacak hamlesi yok, sıra sende.",
+    "rotateHint": "İpucu: Telefonu yan çevirirsen tahta büyür",
+    "gameOver": "{{n}}. oyun bitti",
+    "matchOver": "Maç bitti",
+    "youWonGame": "Bu oyunu sen kazandın!",
+    "botWonGame": "Bu oyunu bot kazandı.",
+    "mars": "MARS! (2 sayı)",
+    "youWonMatch": "Maçı kazandın! 🏆",
+    "botWonMatch": "Maçı bot kazandı.",
+    "nextGame": "Sonraki oyun",
+    "rulesTitle": "Tavla nasıl oynanır?",
+    "rules": [
+      "Her oyuncunun 15 pulu vardır. Amaç, bütün pullarını kendi evine getirip tahtadan toplamaktır. Senin evin sağ alttaki 6 hanedir (dikey ekranda sol alt).",
+      "Sıran gelince zar at. Pullarını zarlardaki sayılar kadar ilerletirsin. Çift atarsan (örneğin 4-4) dört kez oynarsın.",
+      "Rakibin 2 veya daha fazla pulu olan haneye (kapıya) gidemezsin.",
+      "Rakibin tek pulu olan haneye gelirsen o pulu kırarsın; kırılan pul ortadaki bara gider ve tekrar oyuna girmeden sahibi başka pul oynayamaz.",
+      "Zarların mümkün olduğunca hepsini kullanmak zorundasın. Sadece biri oynanabiliyorsa büyük olan oynanır.",
+      "Bütün pulların evdeyken toplamaya başlarsın.",
+      "Rakip hiç pul toplamadan bütün pullarını toplarsan MARS olur ve 2 sayı kazanırsın.",
+      "Seçilen sayıya (3, 5 veya 7) ilk ulaşan maçı kazanır.",
+      "Nasıl oynanır: önce oynatmak istediğin pula, sonra parlayan hedef haneye dokun. Yanlış oynadıysan \"Geri al\"a bas."
+    ]
   }
 }

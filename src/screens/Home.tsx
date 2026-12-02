@@ -4,6 +4,7 @@ import { resources, type LangCode } from '../i18n';
 import { Modal } from '../ui/Modal';
 import type { PistiConfig } from '../games/pisti/engine';
 import type { DeckStyle } from '../ui/cards/deck';
+import type { TavlaConfig } from '../games/tavla/engine';
 
 const LANG_NAMES: Record<LangCode, string> = { tr: 'Türkçe', en: 'English' };
 
@@ -11,7 +12,7 @@ type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
-  { id: 'tavla', ready: false },
+  { id: 'tavla', ready: true },
   { id: 'okey', ready: false },
   { id: 'okey101', ready: false },
 ];
@@ -20,14 +21,17 @@ interface Props {
   deck: DeckStyle;
   onDeckChange: (d: DeckStyle) => void;
   onStartPisti: (config: PistiConfig) => void;
+  onStartTavla: (config: TavlaConfig) => void;
 }
 
-export function Home({ deck, onDeckChange, onStartPisti }: Props) {
+export function Home({ deck, onDeckChange, onStartPisti, onStartTavla }: Props) {
   const { t, i18n } = useTranslation();
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
   const [teams, setTeams] = useState(true);
   const [target, setTarget] = useState(101);
+  const [tavlaSetup, setTavlaSetup] = useState(false);
+  const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
 
   return (
     <main className="home">
@@ -51,7 +55,7 @@ export function Home({ deck, onDeckChange, onStartPisti }: Props) {
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => g.id === 'pisti' && setSetup(true)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? setSetup(true) : g.id === 'tavla' ? setTavlaSetup(true) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
@@ -68,6 +72,30 @@ export function Home({ deck, onDeckChange, onStartPisti }: Props) {
           LGPL-3.0
         </a>
       </footer>
+
+      {tavlaSetup && (
+        <Modal title={t('home.tavlaSetup')} onClose={() => setTavlaSetup(false)}>
+          <div className="field">
+            <span className="field__label">{t('home.matchLength')}</span>
+            <div className="seg">
+              {([3, 5, 7] as const).map((n) => (
+                <button key={n} className={matchLength === n ? 'is-on' : ''} onClick={() => setMatchLength(n)}>
+                  {t('home.points', { n })}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="field__hint">{t('home.tavlaNote')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setTavlaSetup(false)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn" onClick={() => onStartTavla({ matchLength })}>
+              {t('home.start')}
+            </button>
+          </div>
+        </Modal>
+      )}
 
       {setup && (
         <Modal title={t('home.pistiSetup')} onClose={() => setSetup(false)}>
