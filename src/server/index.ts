@@ -2,6 +2,8 @@
 import type { GameAdapter, GameId } from './adapter';
 import { pistiAdapter } from './pistiAdapter';
 import { tavlaAdapter } from './tavlaAdapter';
+import { okeyAdapter } from './okeyAdapter';
+import { okey101Adapter } from './okey101Adapter';
 
 export { GameRuleError } from './adapter';
 export type { GameAdapter, GameId } from './adapter';
@@ -10,6 +12,8 @@ export { cryptoRng } from '../games/cards';
 export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
   pisti: pistiAdapter,
   tavla: tavlaAdapter,
+  okey: okeyAdapter,
+  okey101: okey101Adapter,
 };
 
 /** Insan oyuncunun hamle suresi (saniye). Sure dolunca sunucu otomatik oynar. */

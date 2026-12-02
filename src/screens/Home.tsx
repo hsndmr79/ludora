@@ -68,7 +68,7 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' ? setOkeySetup(true) : g.id === 'okey101' ? setSetup101(true) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' ? (onlineAvailable ? setChooser('okey') : setOkeySetup(true)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
@@ -95,6 +95,8 @@ export function Home({ deck, onDeckChange, onStartPisti, onStartTavla, onStartOk
                 setChooser(null);
                 if (chooser === 'pisti') setSetup(true);
                 if (chooser === 'tavla') setTavlaSetup(true);
+                if (chooser === 'okey') setOkeySetup(true);
+                if (chooser === 'okey101') setSetup101(true);
               }}
             >
               <strong>{t('home.practiceVsBot')}</strong>

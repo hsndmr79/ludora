@@ -7,8 +7,10 @@ import { useRoom, useRoomList, type RoomWithSeats } from '../net/rooms';
 
 const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
 const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
+const OkeyOnline = lazy(() => import('../games/okey/OkeyOnline'));
+const Okey101Online = lazy(() => import('../games/okey101/Okey101Online'));
 
-export type OnlineGameId = 'pisti' | 'tavla';
+export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
 type GameId = OnlineGameId;
 
 interface Props {
@@ -19,6 +21,8 @@ interface Props {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function describe(t: any, game: GameId, config: any): string {
   if (game === 'tavla') return t('tavla.matchTo', { n: config.matchLength });
+  if (game === 'okey') return config.mode === 'canak' ? t('okey.modeCanak') : t('okey.modeClassic');
+  if (game === 'okey101') return `${t('home.handsN', { n: config.hands })} · ${config.teams ? t('home.teams') : t('home.solo')}`;
   if (game === 'pisti') {
     const p = `${t('home.playersN', { n: config.players })}${config.players === 4 ? ` · ${config.teams ? t('home.teams') : t('home.solo')}` : ''}`;
     return `${p} · ${t('pisti.target')} ${config.target}`;
@@ -38,6 +42,9 @@ export function OnlineLobby({ game, onExit }: Props) {
   const [teams, setTeams] = useState(true);
   const [target, setTarget] = useState(101);
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
+  const [okeyMode, setOkeyMode] = useState<'classic' | 'canak'>('classic');
+  const [hands101, setHands101] = useState(11);
+  const [teams101, setTeams101] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -74,7 +81,7 @@ export function OnlineLobby({ game, onExit }: Props) {
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game, name, config: game === 'tavla' ? { matchLength } : { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game, name, config: game === 'tavla' ? { matchLength } : game === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -138,8 +145,41 @@ export function OnlineLobby({ game, onExit }: Props) {
       )}
 
       {create && (
-        <Modal title={game === 'tavla' ? t('home.tavlaSetup') : t('home.pistiSetup')} onClose={() => setCreate(false)}>
-          {game === 'tavla' ? (
+        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : game === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
+          {game === 'okey' ? (
+            <div className="field">
+              <span className="field__label">{t('home.okeyMode')}</span>
+              <div className="seg">
+                {(['classic', 'canak'] as const).map((m) => (
+                  <button key={m} className={okeyMode === m ? 'is-on' : ''} onClick={() => setOkeyMode(m)}>
+                    {t(`home.okeyMode_${m}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : game === 'okey101' ? (
+            <>
+              <div className="field">
+                <span className="field__label">{t('home.handsCount')}</span>
+                <div className="stepper">
+                  <button onClick={() => setHands101((n) => Math.max(1, n - 1))} aria-label="-">−</button>
+                  <span className="stepper__val">{t('home.handsN', { n: hands101 })}</span>
+                  <button onClick={() => setHands101((n) => Math.min(21, n + 1))} aria-label="+">+</button>
+                </div>
+              </div>
+              <div className="field">
+                <span className="field__label">{t('home.mode')}</span>
+                <div className="seg">
+                  <button className={!teams101 ? 'is-on' : ''} onClick={() => setTeams101(false)}>
+                    {t('home.solo')}
+                  </button>
+                  <button className={teams101 ? 'is-on' : ''} onClick={() => setTeams101(true)}>
+                    {t('home.teams')}
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : game === 'tavla' ? (
             <div className="field">
               <span className="field__label">{t('home.matchLength')}</span>
               <div className="seg">
@@ -258,6 +298,8 @@ function RoomScreen({ game, roomId, onLeave }: { game: GameId; roomId: string; o
       <Suspense fallback={null}>
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'okey101' && <Okey101Online live={live as any} roomId={roomId} onExit={onLeave} />}
       </Suspense>
     );
   }
