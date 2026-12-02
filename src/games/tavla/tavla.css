@@ -292,17 +292,36 @@
 .trotate {
   position: absolute;
   left: 50%;
-  top: 124px;
-  transform: translateX(-50%);
-  z-index: 9;
-  padding: 6px 12px;
-  border: 1px solid rgba(246, 235, 217, 0.2);
-  border-radius: 99px;
-  background: rgba(16, 12, 9, 0.85);
-  color: var(--cream-dim);
+  top: 50%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(300px, 84%);
+  padding: 16px 18px;
+  border: 1.5px solid rgba(217, 174, 79, 0.6);
+  border-radius: 18px;
+  background: rgba(16, 12, 9, 0.94);
+  color: #fff6e6;
   font: inherit;
-  font-size: 12px;
-  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+  animation: tv-hint 5s ease forwards;
+}
+.trotate__icon {
+  font-size: 30px;
+  line-height: 1;
+}
+@keyframes tv-hint {
+  0% { opacity: 0; transform: translate(-50%, -44%) scale(0.92); }
+  8% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  88% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 .tend-score {
@@ -383,3 +402,7 @@
   text-align: center;
 }
 
+/* Yan cevir uyarisi ekrandayken diger bilgi balonu asagida gorunsun */
+.trotate ~ .ttoast {
+  top: 84%;
+}

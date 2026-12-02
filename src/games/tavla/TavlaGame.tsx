@@ -129,7 +129,7 @@ export default function TavlaGame({ config, onExit }: Props) {
   }, [state]);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setHideHint(true), 6000);
+    const id = window.setTimeout(() => setHideHint(true), 5000);
     return () => window.clearTimeout(id);
   }, []);
 
@@ -422,6 +422,13 @@ export default function TavlaGame({ config, onExit }: Props) {
           )}
         </svg>
 
+        {!land && !hideHint && (
+          <button className="trotate" onClick={() => setHideHint(true)} role="status">
+            <span className="trotate__icon" aria-hidden="true">📱↻</span>
+            {t('tavla.rotateHint')}
+          </button>
+        )}
+
         {toast && (
           <div key={toast.key} className="ttoast" role="status">
             {toast.text}
@@ -461,11 +468,6 @@ export default function TavlaGame({ config, onExit }: Props) {
         </div>
       </footer>
 
-      {!land && !hideHint && (
-        <button className="trotate" onClick={() => setHideHint(true)}>
-          {t('tavla.rotateHint')} ✕
-        </button>
-      )}
 
       {showEnd && (
         <Modal title={state.phase === 'matchOver' ? t('tavla.matchOver') : t('tavla.gameOver', { n: state.gameNo })}>

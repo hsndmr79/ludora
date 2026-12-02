@@ -111,7 +111,7 @@
     "opening": "Açılış zarı: Sen {{me}} – Bot {{bot}}. {{who}} başlıyor!",
     "youPass": "Oynayacak hamlen yok, sıra geçti.",
     "botPass": "Botun oynayacak hamlesi yok, sıra sende.",
-    "rotateHint": "İpucu: Telefonu yan çevirirsen tahta büyür",
+    "rotateHint": "Tavla'yı rahat oynamak için telefonunu dikeyden yatay konuma çevir.",
     "gameOver": "{{n}}. oyun bitti",
     "matchOver": "Maç bitti",
     "youWonGame": "Bu oyunu sen kazandın!",
