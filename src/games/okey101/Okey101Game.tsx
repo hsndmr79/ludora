@@ -9,6 +9,7 @@ import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { Okey101Board } from './Okey101Board';
 import { useBugSnapshot } from '../../debug/bugs';
+import { ROBOT } from '../../debug/robot';
 
 const ME = 0;
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
@@ -59,7 +60,7 @@ export default function Okey101Game({ config, onExit }: Props) {
   // Botlar
   useEffect(() => {
     const s = state;
-    if (s.turn === ME || s.phase === 'handOver' || s.phase === 'gameOver') {
+    if ((s.turn === ME && !ROBOT) || s.phase === 'handOver' || s.phase === 'gameOver') {
       botQueue.current = [];
       return;
     }

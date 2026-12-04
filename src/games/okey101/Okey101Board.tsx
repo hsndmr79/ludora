@@ -146,9 +146,11 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
 
   // Istakadaki perler (acma onizlemesi)
   const segs = useMemo(() => segments(rack), [rack]);
-  const meldSegs = useMemo(() => segs.filter((g) => g.length >= 3 && validateMeld(g.map((id) => tileById.get(id)!).filter(Boolean), state.okey)), [segs, tileById, state.okey]);
-  const pairSegs = useMemo(() => segs.filter((g) => g.length === 2 && isPair(tileById.get(g[0])!, tileById.get(g[1])!, state.okey)), [segs, tileById, state.okey]);
-  const rackPoints = useMemo(() => meldSegs.reduce((n, g) => n + (validateMeld(g.map((id) => tileById.get(id)!), state.okey)?.points ?? 0), 0), [meldSegs, tileById, state.okey]);
+  // Istaka eli takip eder ama bir an icin elden cikmis bir tasi tutabilir (cekme/atma sonrasi): o taslari atla
+  const tilesOf = useCallback((g: string[]) => g.map((id) => tileById.get(id)).filter((x): x is NonNullable<typeof x> => !!x), [tileById]);
+  const meldSegs = useMemo(() => segs.filter((g) => g.length >= 3 && tilesOf(g).length === g.length && validateMeld(tilesOf(g), state.okey)), [segs, tilesOf, state.okey]);
+  const pairSegs = useMemo(() => segs.filter((g) => g.length === 2 && tilesOf(g).length === 2 && isPair(tileById.get(g[0])!, tileById.get(g[1])!, state.okey)), [segs, tilesOf, tileById, state.okey]);
+  const rackPoints = useMemo(() => meldSegs.reduce((n, g) => n + (validateMeld(tilesOf(g), state.okey)?.points ?? 0), 0), [meldSegs, tilesOf, state.okey]);
   const openMelds = inPlay && !opened ? checkOpen(state, ME, meldSegs, 'melds') : null;
   const openPairs = inPlay && !opened ? checkOpen(state, ME, pairSegs, 'pairs') : null;
 
@@ -161,7 +163,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
     selTiles.length < myHand.length &&
     (opened === 'pairs' ? selTiles.length === 2 && isPair(selTiles[0], selTiles[1], state.okey) : !!validateMeld(orderedSelection(), state.okey));
   function orderedSelection(): Tile[] {
-    return rack.filter((id) => id && selected.includes(id)).map((id) => tileById.get(id!)!);
+    return rack.filter((id) => id && selected.includes(id)).map((id) => tileById.get(id!)).filter(Boolean) as Tile[];
   }
   const attachTargets = useMemo(() => {
     const set = new Set<number>();

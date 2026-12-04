@@ -34,7 +34,9 @@ if (v1.roomId) {
   await call(a, 'leave', { roomId: v1.roomId });
 }
 
-const { roomId } = await call(a, 'create', { game: 'pisti', name: 'A', salon: 'acemi', stake: 100, config: { players: 2, target: 101 } });
+const cr = await call(a, 'create', { game: 'pisti', name: 'A', salon: 'acemi', stake: 100, config: { players: 2, target: 101 } });
+if (!cr.roomId) console.log('  masa acilamadi:', JSON.stringify(cr));
+const { roomId } = cr;
 const { data: r0 } = await b.from('rooms').select('salon,stake').eq('id', roomId).single();
 ok(r0.salon === 'acemi' && r0.stake === 100, 'Acemi masasi acildi, giris 100 cip');
 ok((await chips(a)).chips === 5000, 'masa acmak cip dusmedi (oyun baslamadan)');

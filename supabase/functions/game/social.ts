@@ -90,7 +90,7 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     if (last?.length && Date.now() - new Date(last[0].created_at).getTime() < CHAT_COOLDOWN_MS) throw new HttpError(429, 'chat:slow');
     const name = displayName({ ...p, privacy: privacyOf(p) });
     const { data, error } = await admin.from('chat_messages').insert({ channel, user_id: user.id, name, body: c.text, lang: body.lang ?? p.lang ?? null }).select('id').single();
-    if (error) throw new HttpError(500, error.message);
+    if (error) throw error.message?.includes('chat:slow') ? new HttpError(429, 'chat:slow') : new HttpError(500, error.message);
     return { id: data.id, masked: c.masked };
   },
 
@@ -167,7 +167,8 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     if (!c.ok) throw new HttpError(422, `chat:${c.error}`);
     const { data: last } = await admin.from('dm_messages').select('created_at').eq('from_id', user.id).order('created_at', { ascending: false }).limit(1);
     if (last?.length && Date.now() - new Date(last[0].created_at).getTime() < 800) throw new HttpError(429, 'chat:slow');
-    const { data } = await admin.from('dm_messages').insert({ from_id: user.id, to_id: t.id, body: c.text }).select('id,created_at').single();
+    const { data, error } = await admin.from('dm_messages').insert({ from_id: user.id, to_id: t.id, body: c.text }).select('id,created_at').single();
+    if (error) throw error.message?.includes('chat:slow') ? new HttpError(429, 'chat:slow') : new HttpError(500, error.message);
     return { id: data.id, createdAt: data.created_at, masked: c.masked };
   },
 

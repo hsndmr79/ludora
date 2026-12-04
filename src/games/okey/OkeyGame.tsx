@@ -8,6 +8,7 @@ import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { OkeyBoard } from './OkeyBoard';
 import { useBugSnapshot } from '../../debug/bugs';
+import { ROBOT } from '../../debug/robot';
 
 const ME = 0;
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
@@ -36,7 +37,7 @@ export default function OkeyGame({ config, onExit }: Props) {
   // Botlar
   useEffect(() => {
     const s = state;
-    if (s.turn === ME || s.phase === 'handOver' || s.phase === 'gameOver') return;
+    if ((s.turn === ME && !ROBOT) || s.phase === 'handOver' || s.phase === 'gameOver') return;
     const seat = s.turn;
     const id = window.setTimeout(
       () => {

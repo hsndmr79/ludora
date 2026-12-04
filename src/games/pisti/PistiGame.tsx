@@ -8,6 +8,7 @@ import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { PistiBoard, type PistiView } from './PistiBoard';
 import { useBugSnapshot } from '../../debug/bugs';
+import { ROBOT } from '../../debug/robot';
 
 const MY_SEAT = 0;
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
@@ -64,7 +65,7 @@ export default function PistiGame({ config, onExit }: Props) {
 
   // Bot hamleleri
   useEffect(() => {
-    if (state.phase !== 'playing' || state.turn === MY_SEAT) return;
+    if (state.phase !== 'playing' || (state.turn === MY_SEAT && !ROBOT)) return;
     const seat = state.turn;
     const id = window.setTimeout(() => apply(seat, chooseCard(stateRef.current, seat, cryptoRng, 'normal').id), 650 + Math.random() * 500);
     return () => window.clearTimeout(id);

@@ -8,6 +8,7 @@ import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { TavlaBoard } from './TavlaBoard';
 import { useBugSnapshot } from '../../debug/bugs';
+import { ROBOT } from '../../debug/robot';
 
 const ME = 0 as const;
 const BOT_P = 1 as const;
@@ -36,7 +37,7 @@ export default function TavlaGame({ config, onExit }: Props) {
 
   // Bot
   useEffect(() => {
-    if (state.turn !== BOT_P) {
+    if (state.turn !== BOT_P && !ROBOT) {
       botPlan.current = null;
       return;
     }

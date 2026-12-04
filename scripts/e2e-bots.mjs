@@ -46,7 +46,7 @@ for (const r of rooms) {
   const mySeat = seats.find((s) => s.user_id === me.id).seat;
   // Sira bana gelene kadar bekle (botlar oynar), sonra tek bir hamle yap
   let acted = false;
-  for (let k = 0; k < 40 && !acted; k++) {
+  for (let k = 0; k < 90 && !acted; k++) {
     const { data: st } = await c.from('room_state').select('public,version').eq('room_id', r.roomId).single();
     const p = st.public;
     const myTurn = p.turn === mySeat && (p.phase === 'rolling' || p.phase === 'moving' || p.phase === 'draw' || p.phase === 'discard' || p.phase === 'play');
