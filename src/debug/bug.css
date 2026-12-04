@@ -75,3 +75,6 @@
 .bugsheet__mine ul { margin: 6px 0 0; padding-left: 4px; list-style: none; display: grid; gap: 4px; }
 .bugsheet__mine small, .bugfixed small { display: block; opacity: 0.85; }
 .bugfixed { z-index: 125; }
+
+/* Test robotu / tanitim kaydi: hata dugmesi gorunmesin */
+html[data-robot] .bugfab { display: none !important; }
