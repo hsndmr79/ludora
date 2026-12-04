@@ -5,6 +5,7 @@ import { callGame } from '../../net/supabase';
 import type { RoomLive } from '../../net/rooms';
 import type { Move, Player, TavlaState } from './engine';
 import { TavlaBoard } from './TavlaBoard';
+import { useBugSnapshot } from '../../debug/bugs';
 
 interface Props {
   live: RoomLive<TavlaState, null>;
@@ -15,6 +16,8 @@ interface Props {
 export default function TavlaOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
+  // 🐞 test donemi: hata bildiriminde o anki masa durumu
+  useBugSnapshot(() => ({ game: 'tavla', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
   const [error, setError] = useState<string | null>(null);
   const state = live.pub!;
   const me = (live.mySeat ?? 0) as Player;

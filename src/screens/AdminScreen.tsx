@@ -404,7 +404,7 @@ const SECTIONS: [string, string, string][] = [
   ['season', 'Sezon', 'Sıralama ödülleri ve salon ağırlıkları'],
   ['invite', 'Davet', 'Davet eden/edilen ödülleri, gereken oyun sayısı, aylık sınır'],
   ['birthday', 'Doğum günü', 'Sistem hediyesi miktarları'],
-  ['flags', 'Özellik anahtarları', 'piLogin, piPayments, ads, translate, push, guestLogin (true/false)'],
+  ['flags', 'Özellik anahtarları', 'piLogin, piPayments, ads, translate, push, guestLogin, testMode (🐞 test düğmesi) (true/false)'],
 ];
 
 function Config() {

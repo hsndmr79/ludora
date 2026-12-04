@@ -1321,5 +1321,36 @@
   "share": {
     "button": "Paylaş",
     "footer": "Benimle Ludora’da oyna!"
+  },
+  "bug": {
+    "button": "Sorun bildir",
+    "title": "Sorun bildir",
+    "captured": "Ekrandaki durum kaydedildi. İstersen ne olduğunu seç ya da kısaca yaz.",
+    "cat": {
+      "dondu": "Dondu",
+      "kural": "Kural yanlış",
+      "goruntu": "Görüntü bozuk",
+      "baglanti": "Bağlantı koptu",
+      "diger": "Diğer"
+    },
+    "notePh": "Kısa not (isteğe bağlı)",
+    "send": "Gönder",
+    "cancel": "Vazgeç",
+    "thanks": "Teşekkürler! Bildirim #{{id}} alındı. Düzeltilince burada haber vereceğiz.",
+    "sendFail": "Gönderilemedi, internetini kontrol edip tekrar dene.",
+    "mine": "Bildirimlerim ({{n}})",
+    "auto": "Otomatik",
+    "status": {
+      "new": "bekliyor",
+      "fixing": "düzeltiliyor",
+      "fixed": "düzeltildi",
+      "needs_decision": "karar bekliyor",
+      "duplicate": "aynısı bildirildi",
+      "wontfix": "değişiklik gerekmedi"
+    },
+    "fixedTitle": "Bildirdiğin sorun #{{id}} düzeltildi!",
+    "reload": "Yenile",
+    "close": "Kapat",
+    "crashed": "Bir şeyler ters gitti. Sorun otomatik olarak bildirildi."
   }
 }

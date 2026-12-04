@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { captureError, crumb } from '../debug/trail';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -53,7 +54,10 @@ export class GameApiError extends Error {
 export async function callGame<T = any>(op: string, payload: Record<string, unknown>): Promise<T> {
   if (!supabase) throw new GameApiError(0, 'online disabled');
   await ensureSession();
+  const started = performance.now();
   const { data, error } = await supabase.functions.invoke('game', { body: { op, ...payload } });
+  const ms = Math.round(performance.now() - started);
+  if (!error && op !== 'bugReport' && op !== 'tick') crumb('api', `${op} ✓ ${ms}ms`);
   if (error) {
     let msg = error.message;
     let status = 500;
@@ -66,6 +70,10 @@ export async function callGame<T = any>(op: string, payload: Record<string, unkn
       }
     } catch {
       /* yok say */
+    }
+    if (op !== 'bugReport') {
+      crumb('api', `${op} ✗ ${status} ${msg} ${ms}ms`);
+      if (status >= 500) captureError(`sunucu ${op}: ${msg}`, undefined, 'api');
     }
     throw new GameApiError(status, msg);
   }

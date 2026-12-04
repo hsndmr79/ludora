@@ -1321,5 +1321,36 @@
   "share": {
     "button": "Share",
     "footer": "Play with me on Ludora!"
+  },
+  "bug": {
+    "button": "Report a problem",
+    "title": "Report a problem",
+    "captured": "The current screen was saved. Pick what happened or add a short note if you like.",
+    "cat": {
+      "dondu": "Froze",
+      "kural": "Wrong rule",
+      "goruntu": "Display glitch",
+      "baglanti": "Disconnected",
+      "diger": "Other"
+    },
+    "notePh": "Short note (optional)",
+    "send": "Send",
+    "cancel": "Cancel",
+    "thanks": "Thanks! Report #{{id}} received. We'll let you know here when it's fixed.",
+    "sendFail": "Couldn't send. Check your connection and try again.",
+    "mine": "My reports ({{n}})",
+    "auto": "Automatic",
+    "status": {
+      "new": "waiting",
+      "fixing": "being fixed",
+      "fixed": "fixed",
+      "needs_decision": "awaiting decision",
+      "duplicate": "already reported",
+      "wontfix": "no change needed"
+    },
+    "fixedTitle": "The problem you reported (#{{id}}) is fixed!",
+    "reload": "Reload",
+    "close": "Close",
+    "crashed": "Something went wrong. The problem was reported automatically."
   }
 }

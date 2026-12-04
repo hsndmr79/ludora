@@ -20,6 +20,9 @@ import { TermsGate } from './screens/TermsGate';
 import { BlockedScreen } from './screens/BlockedScreen';
 import { LegalScreen, type LegalPage } from './screens/LegalScreen';
 import { CosmeticsProvider } from './shop/cosmetics';
+import { BugButton } from './debug/BugButton';
+import { ErrorBoundary } from './debug/ErrorBoundary';
+import { setScreen } from './debug/trail';
 
 // Her oyun ve buyuk ekran ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
@@ -114,6 +117,8 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   const [stack, setStack] = useState<Route[]>([{ name: 'home' }]);
   const prof = useProfile();
   const route = stack[stack.length - 1];
+  const { t } = useTranslation();
+  useEffect(() => setScreen(route.name), [route.name]);
 
   useEffect(() => {
     const id = window.setTimeout(() => setSplash(false), 1100);
@@ -136,14 +141,28 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   }, [back]);
 
   if (splash || (onlineAvailable && prof?.loading)) return <Splash />;
-  if (prof?.blocked) return <BlockedScreen kind={prof.blocked} />;
-  if (onlineAvailable && prof?.profile && !prof.profile.termsAt) return <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />;
+  const bug = <BugButton testMode={!!prof?.flags?.testMode} />;
+  if (prof?.blocked)
+    return (
+      <>
+        <BlockedScreen kind={prof.blocked} />
+        {bug}
+      </>
+    );
+  if (onlineAvailable && prof?.profile && !prof.profile.termsAt)
+    return (
+      <>
+        <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />
+        {bug}
+      </>
+    );
 
   const tab = TAB_OF[route.name];
   const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'online'].includes(route.name);
 
   return (
     <>
+      <ErrorBoundary key={route.name} title={t('bug.crashed')} reload={t('bug.reload')}>
       <Suspense fallback={<Splash />}>
         {route.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} nav={nav} />}
         {route.name === 'profile' && <ProfileScreen onExit={home} nav={nav} />}
@@ -163,6 +182,8 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'tavla' && <TavlaGame config={route.config} onExit={back} />}
         {route.name === 'pisti' && <PistiGame config={route.config} onExit={back} />}
       </Suspense>
+      </ErrorBoundary>
+      {bug}
       {tab && !inGame && <TabBar active={tab} nav={nav} />}
       <Overlays nav={nav} inGame={inGame} />
     </>

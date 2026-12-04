@@ -44,6 +44,8 @@ export interface Flags {
   push: boolean;
   translate: boolean;
   guestLogin: boolean;
+  /** Test donemi: 🐞 hata bildirme dugmesi gorunur */
+  testMode?: boolean;
 }
 
 export interface DailyInfo {

@@ -7,6 +7,7 @@ import { chooseSequence } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { TavlaBoard } from './TavlaBoard';
+import { useBugSnapshot } from '../../debug/bugs';
 
 const ME = 0 as const;
 const BOT_P = 1 as const;
@@ -19,6 +20,8 @@ interface Props {
 export default function TavlaGame({ config, onExit }: Props) {
   const { t } = useTranslation();
   const [state, setState] = useState<TavlaState>(() => newMatch(config, cryptoRng));
+  // 🐞 test donemi: hata bildiriminde o anki oyun durumu
+  useBugSnapshot(() => ({ game: 'tavla', mode: 'bot', state }));
   const [undoStack, setUndoStack] = useState<TavlaState[]>([]);
   const botPlan = useRef<Move[] | null>(null);
   const stateRef = useRef(state);

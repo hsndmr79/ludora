@@ -7,6 +7,7 @@ import { botShouldShow, chooseDiscard, chooseDraw } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { OkeyBoard } from './OkeyBoard';
+import { useBugSnapshot } from '../../debug/bugs';
 
 const ME = 0;
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
@@ -19,6 +20,8 @@ interface Props {
 export default function OkeyGame({ config, onExit }: Props) {
   const { t } = useTranslation();
   const [state, setState] = useState<OkeyState>(() => newGame(config, cryptoRng));
+  // 🐞 test donemi: hata bildiriminde o anki oyun durumu
+  useBugSnapshot(() => ({ game: 'okey', mode: 'bot', state }));
   const stateRef = useRef(state);
   stateRef.current = state;
   const names = useMemo(() => [t('okey.you'), ...BOT_NAMES], [t]);

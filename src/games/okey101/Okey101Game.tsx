@@ -8,6 +8,7 @@ import { planDraw, planPlay, type BotAction } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { Okey101Board } from './Okey101Board';
+import { useBugSnapshot } from '../../debug/bugs';
 
 const ME = 0;
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
@@ -41,6 +42,8 @@ interface Props {
 export default function Okey101Game({ config, onExit }: Props) {
   const { t } = useTranslation();
   const [state, setState] = useState<Okey101State>(() => newGame(config, cryptoRng));
+  // 🐞 test donemi: hata bildiriminde o anki oyun durumu
+  useBugSnapshot(() => ({ game: 'okey101', mode: 'bot', state }));
   const stateRef = useRef(state);
   stateRef.current = state;
   const botQueue = useRef<BotAction[]>([]);

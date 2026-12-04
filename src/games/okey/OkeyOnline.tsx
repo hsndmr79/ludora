@@ -6,6 +6,7 @@ import type { RoomLive } from '../../net/rooms';
 import { okeyViewState, type OkeyPublic } from '../../server/okeyAdapter';
 import type { Tile } from './tiles';
 import { OkeyBoard } from './OkeyBoard';
+import { useBugSnapshot } from '../../debug/bugs';
 
 interface Props {
   live: RoomLive<OkeyPublic, { hand: Tile[] }>;
@@ -16,6 +17,8 @@ interface Props {
 export default function OkeyOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
+  // 🐞 test donemi: hata bildiriminde o anki masa durumu
+  useBugSnapshot(() => ({ game: 'okey', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
   const [error, setError] = useState<string | null>(null);
   const pub = live.pub!;
   const me = live.mySeat ?? 0;

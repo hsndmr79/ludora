@@ -7,6 +7,7 @@ import { chooseCard } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
 import { play as sfx } from '../../ui/sfx';
 import { PistiBoard, type PistiView } from './PistiBoard';
+import { useBugSnapshot } from '../../debug/bugs';
 
 const MY_SEAT = 0;
 const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
@@ -41,6 +42,8 @@ interface Props {
 export default function PistiGame({ config, onExit }: Props) {
   const { t } = useTranslation();
   const [state, setState] = useState<PistiState>(() => newGame(config, cryptoRng, config.players - 1));
+  // 🐞 test donemi: hata bildiriminde o anki oyun durumu
+  useBugSnapshot(() => ({ game: 'pisti', mode: 'bot', state }));
   const prevRef = useRef<PistiState | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;

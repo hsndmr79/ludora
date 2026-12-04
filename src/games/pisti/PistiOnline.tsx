@@ -6,6 +6,7 @@ import { callGame } from '../../net/supabase';
 import type { RoomLive } from '../../net/rooms';
 import type { PistiPublic } from '../../server/pistiAdapter';
 import { PistiBoard } from './PistiBoard';
+import { useBugSnapshot } from '../../debug/bugs';
 
 interface Props {
   live: RoomLive<PistiPublic, Card[]>;
@@ -16,6 +17,8 @@ interface Props {
 export default function PistiOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
+  // 🐞 test donemi: hata bildiriminde o anki masa durumu
+  useBugSnapshot(() => ({ game: 'pisti', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
   const [error, setError] = useState<string | null>(null);
   const pub = live.pub!;
   const mySeat = live.mySeat ?? 0;

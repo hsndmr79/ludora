@@ -7,6 +7,7 @@ import { SOCIAL_OPS } from './social.ts';
 import { PROGRESS_OPS, settlePlayer, closeSeasonIfNeeded } from './progress.ts';
 import { SHOP_OPS, birthdayCheck } from './shop.ts';
 import { ADMIN_OPS, translateOp } from './admin.ts';
+import { BUG_OPS, recordServerError, logMove } from './bugs.ts';
 import { communityOps, advanceTournament, addClubPoint, closeClubWeekIfNeeded } from './community.ts';
 import {
   ADAPTERS,
@@ -64,7 +65,7 @@ async function loadPrivate(roomId: string) {
 }
 
 /** Yeni durumu yazar (iyimser surum kontrolu). Basarisizsa false. */
-async function saveState(room: any, seats: any[], prevVersion: number, state: any, prevState: any) {
+async function saveState(room: any, seats: any[], prevVersion: number, state: any, prevState: any, move?: { seat: number | null; by: string; action: unknown }) {
   const adapter = ADAPTERS[room.game];
   const version = prevVersion + 1;
   const { data: upd } = await admin
@@ -74,6 +75,7 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     .eq('version', prevVersion)
     .select('room_id');
   if (!upd || upd.length === 0) return false;
+  if (move) await logMove(room.id, version, move.seat, move.by, move.action);
   const marks = adapter.tally ? adapter.tally(prevState, state) : [];
   if (marks.length) {
     const { data: r } = await admin.from('rooms').select('tally').eq('id', room.id).single();
@@ -127,7 +129,7 @@ async function startGame(room: any, seats: any[]) {
   }
   const state = adapter.init(room.config, cryptoRng);
   await admin.from('room_private').upsert({ room_id: room.id, version: 0, state });
-  await saveState({ ...room, status: 'playing' }, seats, 0, state, null);
+  await saveState({ ...room, status: 'playing' }, seats, 0, state, null, { seat: null, by: 'start', action: { config: room.config, initial: state } });
   await runBots(room.id);
 }
 
@@ -202,9 +204,11 @@ async function runBots(roomId: string, maxMoves = 12) {
     const { data: pub } = await admin.from('room_state').select('turn_deadline').eq('room_id', roomId).single();
     const expired = pub?.turn_deadline && new Date(pub.turn_deadline).getTime() <= Date.now();
     let next = null;
+    let move = null;
     if (turn === null) {
       if (!expired) return;
       next = adapter.autoAdvance(st, cryptoRng);
+      move = { seat: null, by: 'auto', action: null };
     } else {
       const seat = seats.find((s) => s.seat === turn);
       if (!seat) return;
@@ -218,10 +222,12 @@ async function runBots(roomId: string, maxMoves = 12) {
         await track(seat.user_id, 'abandon', { reason: 'disconnect' }, room.game);
         seat.is_bot = true;
       }
-      next = adapter.act(st, turn, adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal'), cryptoRng);
+      const botMove = adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal');
+      next = adapter.act(st, turn, botMove, cryptoRng);
+      move = { seat: turn, by: seat.is_bot ? 'bot' : 'timeout', action: botMove };
     }
     if (!next) return;
-    const ok = await saveState(room, seats, priv.version, next, st);
+    const ok = await saveState(room, seats, priv.version, next, st, move);
     if (!ok) return;
   }
 }
@@ -373,10 +379,19 @@ function checkSalon(salon: any, p: any, stake: number) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) });
+  let errUser: string | null = null;
+  let errOp = '';
+  let errBody: any = null;
   try {
     const user = await requireUser(req);
     const body = await req.json();
     const op = body?.op;
+    errUser = user.id;
+    errOp = String(op ?? '');
+    errBody = body;
+
+    // Test donemi hata bildirimleri (hesap durumu ne olursa olsun gonderilebilir)
+    if (BUG_OPS[op]) return json(req, await BUG_OPS[op](user, body));
 
     if (op === 'me') {
       const p = await getOrCreateProfile(user);
@@ -598,7 +613,7 @@ Deno.serve(async (req) => {
       const priv = await loadPrivate(room.id);
       const adapter = ADAPTERS[room.game];
       const next = adapter.act(priv.state, mine.seat, body.action, cryptoRng);
-      const ok = await saveState(room, seats, priv.version, next, priv.state);
+      const ok = await saveState(room, seats, priv.version, next, priv.state, { seat: mine.seat, by: 'user', action: body.action });
       if (!ok) throw new HttpError(409, 'state changed, retry');
       await admin.from('room_seats').update({ last_seen: new Date().toISOString() }).eq('room_id', room.id).eq('seat', mine.seat);
       // Yanit hemen donsun; botlar arka planda oynasin
@@ -636,6 +651,7 @@ Deno.serve(async (req) => {
     if (e instanceof HttpError) return json(req, { error: e.message }, e.status);
     if (e instanceof GameRuleError) return json(req, { error: e.message, rule: true }, 422);
     console.error(e);
+    await recordServerError(errUser, errOp, e, errBody);
     return json(req, { error: 'server error' }, 500);
   }
 });
