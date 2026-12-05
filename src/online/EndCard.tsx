@@ -9,6 +9,7 @@ import type { RoomRow, SeatRow } from '../net/rooms';
 import { XP_PLAY, XP_WIN } from '../server/economy';
 import { formatNumber } from '../ui/format';
 import { CountUp } from '../ui/Celebrate';
+import { skillTier } from '../server/elo';
 import { ShareMoment } from '../ui/ShareMoment';
 
 interface Props {
@@ -88,6 +89,15 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
             <i className="chipicon" aria-hidden="true" />
             {won ? '+' : '−'}
             <CountUp to={won ? result.prize : result.stake} format={(v) => formatNumber(v, i18n.language)} />
+          </p>
+        )}
+        {result.elo?.[String(seat)] && (
+          <p className={`endcard__elo ${result.elo[String(seat)].d >= 0 ? 'is-plus' : 'is-minus'}`}>
+            🎯 {t(`skill.${skillTier(result.elo[String(seat)].r)}`)} · {result.elo[String(seat)].r}{' '}
+            <b>
+              ({result.elo[String(seat)].d >= 0 ? '+' : ''}
+              {result.elo[String(seat)].d})
+            </b>
           </p>
         )}
         <div className="endcard__xp">

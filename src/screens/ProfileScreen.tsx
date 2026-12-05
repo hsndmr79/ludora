@@ -17,6 +17,7 @@ import { Framed } from '../shop/cosmetics';
 import { Modal } from '../ui/Modal';
 import { giftOf } from '../server/catalog';
 import type { Nav } from '../App';
+import { ELO_START, skillTier } from '../server/elo';
 
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101'] as const;
 
@@ -178,6 +179,8 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
       </section>
       <p className="field__hint">{t('profile.chipsNote')}</p>
       {msg && <p className={msg.ok ? 'okmsg' : 'net-error-inline'}>{msg.text}</p>}
+
+      <SkillCard userId={profile.id} />
 
       <section className="lobby__card">
         <span className="field__label">{t('profile.titles')}</span>
@@ -443,4 +446,38 @@ function badgeName(id: string, t: any): string {
   if (kind === 'bdaystar') return t('badges.bdaystar');
   if (kind === 'vip') return t('badges.vipMonthly');
   return t(`badges.${a ?? kind}`, { defaultValue: id });
+}
+
+/** Beceri puani (ELO): her oyunda ayri. Hizli oyunda esit seviyedeki rakiplerle eslestirir. */
+function SkillCard({ userId }: { userId: string }) {
+  const { t } = useTranslation();
+  const [rows, setRows] = useState<{ game: string; rating: number; games: number }[] | null>(null);
+  useEffect(() => {
+    supabase
+      ?.from('ratings')
+      .select('game,rating,games')
+      .eq('user_id', userId)
+      .then(({ data }) => setRows(data ?? []));
+  }, [userId]);
+  if (!rows) return null;
+  return (
+    <section className="lobby__card skillcard">
+      <span className="field__label">🎯 {t('skill.title')}</span>
+      <ul>
+        {GAMES.map((g) => {
+          const r = rows.find((x) => x.game === g);
+          const rating = r?.rating ?? ELO_START;
+          return (
+            <li key={g} className={r ? '' : 'is-new'}>
+              <span>{t(`games.${g}.name`)}</span>
+              <em className={`skilltier skilltier--${skillTier(rating)}`}>{t(`skill.${skillTier(rating)}`)}</em>
+              <b>{r ? rating : '–'}</b>
+              <small>{r ? t('skill.games', { n: r.games }) : ''}</small>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="field__hint">{rows.length ? t('skill.hint') : t('skill.none')}</p>
+    </section>
+  );
 }

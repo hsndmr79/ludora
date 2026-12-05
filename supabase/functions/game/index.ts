@@ -11,6 +11,8 @@ import { BUG_OPS, recordServerError, logMove } from './bugs.ts';
 import { communityOps, advanceTournament, addClubPoint, closeClubWeekIfNeeded } from './community.ts';
 import {
   ADAPTERS,
+  ELO_START,
+  eloDeltas,
   BETWEEN_HANDS_SECONDS,
   BOT_DELAY_MS,
   canEnterSalon,
@@ -239,8 +241,42 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
   }
   if (room.tournament_id) await advanceTournament(room, winners, seats ?? [], { startGame }).catch((e) => console.error('tournament', e));
   if (humans.length >= 2) for (const s of humans) if (winners.includes(s.seat)) await addClubPoint(s.user_id).catch(() => {});
+  // Beceri puani: en az iki gercek oyuncu varsa (botlar sayilmaz). Turnuva disi masalarda.
+  let elo: Record<string, { r: number; d: number }> | null = null;
+  if (humans.length >= 2 && !room.tournament_id) elo = await rateGame(room, humans, winners).catch((e) => (console.error('elo', e), null));
   if (pay.rake) await track(null, 'rake', { amount: pay.rake, salon: room.salon }, room.game);
-  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, model: cfg.economy.model, forfeit: override?.forfeit ?? null } }).eq('id', roomId);
+  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, model: cfg.economy.model, forfeit: override?.forfeit ?? null, elo } }).eq('id', roomId);
+}
+
+/** ELO guncellemesi; koltuk -> { yeni puan, degisim } dondurur. */
+async function rateGame(room: any, humans: any[], winners: number[]) {
+  const ids = humans.map((h) => h.user_id);
+  const { data } = await admin.from('ratings').select('user_id,rating,games').eq('game', room.game).in('user_id', ids);
+  const cur = new Map((data ?? []).map((r) => [r.user_id, r]));
+  const teams = !!room.config?.teams;
+  const players = humans.map((h) => ({
+    rating: cur.get(h.user_id)?.rating ?? ELO_START,
+    games: cur.get(h.user_id)?.games ?? 0,
+    win: winners.includes(h.seat),
+    team: teams ? h.seat % 2 : undefined,
+  }));
+  const deltas = eloDeltas(players);
+  const out: Record<string, { r: number; d: number }> = {};
+  const now = new Date().toISOString();
+  await admin.from('ratings').upsert(
+    humans.map((h, i) => {
+      const r = Math.max(100, players[i].rating + deltas[i]);
+      out[String(h.seat)] = { r, d: r - players[i].rating };
+      return { user_id: h.user_id, game: room.game, rating: r, games: players[i].games + 1, updated_at: now };
+    }),
+  );
+  return out;
+}
+
+/** Beceri puanim (her oyun icin). */
+async function myRatings(user: any) {
+  const { data } = await admin.from('ratings').select('game,rating,games').eq('user_id', user.id);
+  return { ratings: data ?? [] };
 }
 
 /** Sira bottaysa (ya da sure dolduysa) otomatik hamleleri yapar. */
@@ -309,7 +345,17 @@ async function quickMatch(user: any, prof: any, body: any) {
     .limit(20);
   const { data: bl } = await admin.from('blocks').select('blocker,blocked').or(`blocker.eq.${user.id},blocked.eq.${user.id}`);
   const hidden = new Set((bl ?? []).map((b) => (b.blocker === user.id ? b.blocked : b.blocker)));
-  for (const r of rooms ?? []) {
+  // Beceri eslestirme: bekleyen masalar, oturanlarin ortalama puani bana en yakin olandan baslayarak denenir.
+  const seated = [...new Set((rooms ?? []).flatMap((r) => (r.room_seats ?? []).filter((s) => s.user_id && !s.is_bot).map((s) => s.user_id)))];
+  const { data: rts } = seated.length ? await admin.from('ratings').select('user_id,rating').eq('game', game).in('user_id', [...seated, user.id]) : { data: [] };
+  const rmap = new Map((rts ?? []).map((x) => [x.user_id, x.rating]));
+  const mine = rmap.get(user.id) ?? ELO_START;
+  const gap = (r: any) => {
+    const rs = (r.room_seats ?? []).filter((s) => s.user_id && !s.is_bot).map((s) => rmap.get(s.user_id) ?? ELO_START);
+    return rs.length ? Math.abs(rs.reduce((a, b) => a + b, 0) / rs.length - mine) : 0;
+  };
+  const ordered = [...(rooms ?? [])].sort((a, b) => Math.floor(gap(a) / 150) - Math.floor(gap(b) / 150));
+  for (const r of ordered) {
     const seats = r.room_seats ?? [];
     if (seats.some((s) => s.user_id === user.id)) return { roomId: r.id };
     if (!seats.some((s) => !s.user_id && !s.is_bot)) continue;
@@ -440,6 +486,7 @@ const ROOM_OPS = {
     return { ok: true, spectators: on };
   },
   quickMatch,
+  myRatings,
   spectate,
   liveTables,
   setPhoto,

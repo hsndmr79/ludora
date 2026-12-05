@@ -1638,5 +1638,16 @@
       "moon": "Gece oyunlarında şansın yüksek; ay ışığı seninle.",
       "eye": "Nazar değmesin! Rakipler seni kıskanıyor, sakin kal."
     }
+  },
+  "skill": {
+    "title": "Beceri puanı",
+    "cirak": "Çırak",
+    "kalfa": "Kalfa",
+    "usta": "Usta",
+    "ustabasi": "Ustabaşı",
+    "efsane": "Efsane",
+    "hint": "Hızlı oyunda seviyene yakın rakiplerle eşleşirsin. Gerçek oyunculara karşı kazandıkça artar.",
+    "none": "Henüz puanın yok, çevrimiçi oyna!",
+    "games": "{{n}} oyun"
   }
 }

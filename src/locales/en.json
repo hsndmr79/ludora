@@ -1638,5 +1638,16 @@
       "moon": "Luck is high in night games; the moonlight is with you.",
       "eye": "Knock on wood! Rivals envy you, stay calm."
     }
+  },
+  "skill": {
+    "title": "Skill rating",
+    "cirak": "Apprentice",
+    "kalfa": "Journeyman",
+    "usta": "Master",
+    "ustabasi": "Head master",
+    "efsane": "Legend",
+    "hint": "Quick play matches you with players near your level. It grows as you beat real players.",
+    "none": "No rating yet, play online!",
+    "games": "{{n}} games"
   }
 }

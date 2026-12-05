@@ -36,3 +36,4 @@ export function cleanName(raw: unknown): string {
     .slice(0, 20);
   return s.length >= 2 ? s : 'Misafir';
 }
+export * from './elo';

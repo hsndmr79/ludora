@@ -19,7 +19,7 @@ export interface RoomRow {
   /** Masa doldu: bu ana kadar "Baslat" onayi beklenir. */
   ready_at?: string | null;
   ready_seats?: number[];
-  result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number; forfeit?: number | null } | null;
+  result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number; forfeit?: number | null; elo?: Record<string, { r: number; d: number }> | null } | null;
 }
 export interface SeatRow {
   room_id: string;
