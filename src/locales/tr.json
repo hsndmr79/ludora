@@ -681,7 +681,19 @@
     "search": "Ara",
     "notFound": "Oyuncu bulunamadı.",
     "noBlocked": "Engellediğin kimse yok.",
-    "birthdayToday": "Bugün doğum günü: {{names}}"
+    "birthdayToday": "Bugün doğum günü: {{names}}",
+    "onlineList": "Çevrim içi",
+    "offlineList": "Çevrim dışı",
+    "noneOnline": "Şu an çevrim içi arkadaşın yok.",
+    "noneOffline": "Tüm arkadaşların çevrim içi.",
+    "whereSalon": "{{salon}} salonu",
+    "waitingAtTable": "oyuncu bekliyor",
+    "playing": "oyunda",
+    "whereSocial": "Sosyal sayfada",
+    "whereHome": "Ana ekranda",
+    "seenMin": "{{n}} dk önce görüldü",
+    "seenHour": "{{n}} saat önce görüldü",
+    "seenDay": "{{n}} gün önce görüldü"
   },
   "dm": {
     "blocked": "Bu kişiye mesaj gönderemezsin."

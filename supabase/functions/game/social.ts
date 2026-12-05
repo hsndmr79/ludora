@@ -243,15 +243,25 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     const { data: unread } = await admin.from('dm_messages').select('from_id').eq('to_id', user.id).is('read_at', null);
     const unreadBy: Record<string, number> = {};
     for (const u of unread ?? []) unreadBy[u.from_id] = (unreadBy[u.from_id] ?? 0) + 1;
+    // Cevrimici arkadas bir masadaysa: masa numarasi, salon ve masanin durumu
+    const roomIds = [...new Set((fr ?? []).map((r) => /^room:([0-9a-f-]{36}):/.exec(by.get(r.friend_id)?.where ?? '')?.[1]).filter(Boolean))] as string[];
+    const { data: rms } = roomIds.length ? await admin.from('rooms').select('id,game,salon,status,table_no').in('id', roomIds) : { data: [] };
+    const roomBy = new Map((rms ?? []).map((r: any) => [r.id, { no: r.table_no, salon: r.salon, status: r.status, game: r.game }]));
+    const seenBy = new Map((profs ?? []).map((x: any) => [x.id, privacyOf(x).hideOnline ? null : x.last_seen]));
     return {
-      friends: (fr ?? []).map((r) => ({ ...by.get(r.friend_id), unread: unreadBy[r.friend_id] ?? 0 })).filter((x) => x.id),
+      friends: (fr ?? [])
+        .map((r) => {
+          const c: any = by.get(r.friend_id);
+          const rid = /^room:([0-9a-f-]{36}):/.exec(c?.where ?? '')?.[1];
+          return { ...c, unread: unreadBy[r.friend_id] ?? 0, room: rid ? (roomBy.get(rid) ?? null) : null, lastSeen: c?.online ? null : (seenBy.get(r.friend_id) ?? null) };
+        })
+        .filter((x) => x.id),
       incoming: (inc ?? []).map((r) => by.get(r.from_id)).filter(Boolean),
       outgoing: (out ?? []).map((r) => by.get(r.to_id)).filter(Boolean),
       blocked: (bl ?? []).map((r) => by.get(r.blocked)).filter(Boolean),
     };
   },
 
-  /** Salondaki/lobideki cevrimici oyuncular (gizleyenler ve engelliler haric; arkadaslar ustte). */
   // Ana ekran: her oyunda (salon + masalar) kac kisi cevrimici
   async onlineCounts() {
     const since = new Date(Date.now() - ONLINE_MS).toISOString();
@@ -266,6 +276,7 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     return { counts, total: count ?? 0 };
   },
 
+  /** Salondaki/lobideki cevrimici oyuncular (gizleyenler ve engelliler haric; arkadaslar ustte). */
   async lobbyPlayers(user, _p, body) {
     const where = String(body.where ?? '').slice(0, 60);
     const since = new Date(Date.now() - ONLINE_MS).toISOString();

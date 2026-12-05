@@ -23,6 +23,8 @@ export interface PublicCard {
   topGifts?: [string, number][];
   friend?: boolean;
   unread?: number;
+  room?: { no: number | null; salon: string | null; status: string; game: string } | null;
+  lastSeen?: string | null;
   titles?: Record<string, string>;
 }
 

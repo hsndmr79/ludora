@@ -681,7 +681,19 @@
     "search": "Search",
     "notFound": "No players found.",
     "noBlocked": "You haven’t blocked anyone.",
-    "birthdayToday": "Birthday today: {{names}}"
+    "birthdayToday": "Birthday today: {{names}}",
+    "onlineList": "Online",
+    "offlineList": "Offline",
+    "noneOnline": "No friends online right now.",
+    "noneOffline": "All your friends are online.",
+    "whereSalon": "{{salon}} lounge",
+    "waitingAtTable": "waiting for players",
+    "playing": "playing",
+    "whereSocial": "On the social page",
+    "whereHome": "On the home screen",
+    "seenMin": "seen {{n}} min ago",
+    "seenHour": "seen {{n}} h ago",
+    "seenDay": "seen {{n}} d ago"
   },
   "dm": {
     "blocked": "You can’t message this person."

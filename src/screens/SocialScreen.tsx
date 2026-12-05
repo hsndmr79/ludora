@@ -51,6 +51,33 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
   };
   const sorted = [...(lists?.friends ?? [])].sort((a, b) => Number(!!b.online) - Number(!!a.online));
   const todays = sorted.filter((f) => bdayToday(f.birthday));
+  const onlineF = sorted.filter((f) => f.online);
+  const offlineF = sorted.filter((f) => !f.online);
+
+  // Cevrimici arkadas nerede: salon, masa (numara + durum) ya da uygulamanin baska bir yeri
+  const whereText = (p: PublicCard) => {
+    const w = (p.where ?? '').split(':');
+    const gname = (g?: string) => (g && ['pisti', 'tavla', 'okey', 'okey101'].includes(g) ? t(`games.${g}.name`) : '');
+    if (w[0] === 'lobby' && w[1]) return `🏛️ ${gname(w[1])} · ${t('friends.whereSalon', { salon: w[2] ? t(`salon.${w[2]}`) : '' })}`;
+    if (w[0] === 'room') {
+      const r = p.room;
+      const parts = [`🎮 ${gname(r?.game ?? w[2])}`];
+      if (r?.no) parts.push(t('online.tableNo', { n: r.no }));
+      if (r?.salon) parts.push(t('friends.whereSalon', { salon: t(`salon.${r.salon}`) }));
+      parts.push(r?.status === 'waiting' ? t('friends.waitingAtTable') : t('friends.playing'));
+      return parts.join(' · ');
+    }
+    if (w[0] === 'social') return `💬 ${t('friends.whereSocial')}`;
+    return `🏠 ${t('friends.whereHome')}`;
+  };
+  const ago = (iso?: string | null) => {
+    if (!iso) return t('card.offline');
+    const m = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (m < 60) return t('friends.seenMin', { n: m });
+    const h = Math.round(m / 60);
+    if (h < 24) return t('friends.seenHour', { n: h });
+    return t('friends.seenDay', { n: Math.round(h / 24) });
+  };
 
   const row = (p: PublicCard, actions: React.ReactNode) => (
     <li key={p.id} className="frow">
@@ -62,8 +89,11 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
             {bdayToday(p.birthday) && ' 🎂'}
           </strong>
           <small>
-            <i className={`dot ${p.online ? 'dot--on' : ''}`} /> {p.online ? (p.where?.startsWith('room:') ? t('friends.inGame') : t('card.online')) : t('card.offline')} · {t('profile.level', { n: p.level })}
+            <i className={`dot ${p.online ? 'dot--on' : ''}`} /> {t('profile.level', { n: p.level })}
+            {p.unread === undefined ? '' : p.online ? '' : ` · ${ago(p.lastSeen)}`}
+            {p.unread === undefined && ` · ${p.online ? t('card.online') : t('card.offline')}`}
           </small>
+          {p.unread !== undefined && p.online && <small className="frow__where">{whereText(p)}</small>}
         </span>
         {!!p.unread && <i className="tabbar__badge tabbar__badge--inline">{p.unread}</i>}
       </button>
@@ -91,8 +121,11 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
           ) : sorted.length === 0 ? (
             <p className="lobby__empty">{t('friends.none')}</p>
           ) : (
+            <>
+            <h2 className="flist__head flist__head--on"><i className="dot dot--on" /> {t('friends.onlineList')} ({onlineF.length})</h2>
+            {!onlineF.length && <p className="field__hint">{t('friends.noneOnline')}</p>}
             <ul className="flist">
-              {sorted.map((f) =>
+              {onlineF.map((f) =>
                 row(
                   f,
                   <>
@@ -108,6 +141,19 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
                 ),
               )}
             </ul>
+            <h2 className="flist__head"><i className="dot" /> {t('friends.offlineList')} ({offlineF.length})</h2>
+            {!offlineF.length && <p className="field__hint">{t('friends.noneOffline')}</p>}
+            <ul className="flist flist--off">
+              {offlineF.map((f) =>
+                row(
+                  f,
+                  <button className="btn btn--sm" onClick={() => nav({ name: 'messages', dm: f.id })}>
+                    {t('card.message')}
+                  </button>,
+                ),
+              )}
+            </ul>
+            </>
           )}
         </>
       )}
