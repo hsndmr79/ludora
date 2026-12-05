@@ -9,6 +9,7 @@ import { sideCount, sideOf, wouldCapture, type PistiConfig, type SideHandScore }
 import './pisti.css';
 import { useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
+import { TeaGlass } from '../../ui/TeaGlass';
 
 /** Masanin ekrana cizilen hali (bota karsi ya da cevrimici fark etmez). */
 export interface PistiView {
@@ -257,6 +258,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
           </div>
           <Won count={view.capturedCounts[mySeat]} label={t('pisti.taken')} />
           {autopilot && <AutoPilot {...autopilot} />}
+          <TeaGlass />
           <span className={`me__hint ${myTurn ? 'me__hint--on' : ''}`}>{hint}</span>
         </div>
         <div className="hand" style={{ ['--n' as string]: myHand.length }}>

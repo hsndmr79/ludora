@@ -9,6 +9,7 @@ import { useDoubleTap } from './doubleTap';
 import './okey.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
+import { TeaGlass } from '../../ui/TeaGlass';
 
 type Pos = 'bottom' | 'right' | 'top' | 'left';
 const POS: Pos[] = ['bottom', 'right', 'top', 'left'];
@@ -349,6 +350,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
             </span>
           </div>
           {autopilot && <AutoPilot {...autopilot} />}
+          <TeaGlass />
           <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>
         </div>
         <div className="orack">

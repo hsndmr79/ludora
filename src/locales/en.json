@@ -1505,5 +1505,9 @@
     "yerdekilerBenim": "The pile is mine 😎",
     "kartSay": "Count the cards 🤓",
     "sansli": "Lucky day for you 🍀"
+  },
+  "tea": {
+    "sip": "Sip your tea",
+    "refill": "Refill tea"
   }
 }

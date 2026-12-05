@@ -13,6 +13,7 @@ import { useDoubleTap } from '../okey/doubleTap';
 import './okey101.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
+import { TeaGlass } from '../../ui/TeaGlass';
 
 const COLS = 15;
 const SLOTS = COLS * 2;
@@ -444,6 +445,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             </span>
           </div>
           {autopilot && <AutoPilot {...autopilot} />}
+          <TeaGlass />
           <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>
         </div>
         <div className="orack o101-rack">

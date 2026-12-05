@@ -8,6 +8,7 @@ import './tavla.css';
 import { useDoubleTap } from '../okey/doubleTap';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
+import { TeaGlass } from '../../ui/TeaGlass';
 
 const W = 1000;
 const H = 620;
@@ -490,6 +491,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
         <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}>{t('tavla.you').slice(0, 1)}</span>
         <span className="tplate__name">{t('tavla.you')}</span>
         {autopilot && <AutoPilot {...autopilot} />}
+        <TeaGlass />
         <span className="tplate__pip">
           {t('tavla.pip')}: {pips[0]}
         </span>
