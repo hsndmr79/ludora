@@ -1,3 +1,4 @@
+import type React from 'react';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -58,6 +59,8 @@ interface Props {
   onRestart?: () => void;
   onExit: () => void;
   autopilot?: AutoPilotProps;
+  /** Oyun sonu koc notu (bota karsi oyunlarda) */
+  endNote?: React.ReactNode;
   leaveText?: string;
   /** Sunucuya gonderilen hamle bekleniyor */
   busy?: boolean;
@@ -69,7 +72,7 @@ interface Sweep {
   to: Pos;
 }
 
-export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNextHand, onRestart, onExit, leaveText, busy, autopilot }: Props) {
+export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNextHand, onRestart, onExit, leaveText, busy, autopilot, endNote }: Props) {
   const { t, i18n } = useTranslation();
   const config = view.config;
   const n = config.players;
@@ -331,6 +334,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
               </tr>
             </tbody>
           </table>
+          {view.phase === 'gameOver' && endNote}
           <div className="modal__actions">
             {view.phase === 'gameOver' ? (
               <>

@@ -1649,5 +1649,34 @@
     "hint": "Hızlı oyunda seviyene yakın rakiplerle eşleşirsin. Gerçek oyunculara karşı kazandıkça artar.",
     "none": "Henüz puanın yok, çevrimiçi oyna!",
     "games": "{{n}} oyun"
+  },
+  "coachNote": {
+    "title": "Koçun notu",
+    "stat": {
+      "handsWon": "kazandığın el",
+      "points": "puanın",
+      "score101": "cezan/puanın",
+      "score": "skor",
+      "pisti": "pişti",
+      "hands": "el",
+      "hits": "kırdığın pul",
+      "hitTaken": "kırılan pulun",
+      "doubles": "çift zar"
+    },
+    "tip": {
+      "okeyWin": "Harika oyun! Sıradaki hedef: okeyle bitirip iki kat puan almak.",
+      "okeyPairs": "Elinde 5 ya da daha fazla çift birikirse çifte gitmeyi düşün; çiftle bitirmek iki kat sayar.",
+      "okeyWatch": "Sağındaki oyuncunun yerden aldığı taşları izle; işine yarayacak taşı ona atma.",
+      "o101Win": "Çok iyi! Elden bitirmeyi dene: tek seferde açıp bitirmek rakiplere iki kat ceza yazar.",
+      "o101Penalty": "İşlenebilir taşı ya da okeyi atmak ceza yazar. Atmadan önce yerdeki perlere bak.",
+      "o101Open": "101 açmak için önce yüksek taşlarla (10–13) seri kurmaya odaklan; erken açan rahat eder.",
+      "pistiWin": "Tebrikler! Çıkan kartları aklında tut; kimin elinde ne kaldığını tahmin etmek seni yenilmez yapar.",
+      "pistiWatch": "Yerde tek kart kalınca aynı kartı atarsan Pişti yaparsın (10 puan). O anı kolla!",
+      "pistiJack": "Valeyi yerde çok kart birikmişken oyna; boş masaya vale atmak puan kaçırtır.",
+      "tavlaBlots": "Pullarını tek bırakma; ikişer ikişer kapı yaparsan rakip kıramaz.",
+      "tavlaAggro": "Cesur oyun! Rakibi kırıp kapıları kapatman maçı kazandırdı.",
+      "tavlaPrime": "Arka arkaya 6 kapı kurarsan rakibin pulu hiç geçemez. Bunu dene!",
+      "tavlaRace": "Öndeysen kırmaya değil, pullarını eve koşturmaya bak; geride kalınca da kapı kurmaya."
+    }
   }
 }

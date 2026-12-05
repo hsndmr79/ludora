@@ -1,4 +1,5 @@
 // Bota karsi pratik: kurallar telefonda calisir, masa PistiBoard ile cizilir.
+import { CoachNote } from '../../ui/CoachNote';
 import { BotTalk, personaName } from '../../ui/BotTalk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -78,6 +79,15 @@ export default function PistiGame({ config, onExit }: Props) {
   }, [state, auto]);
 
   const view = useMemo(() => toView(state, prevRef.current, MY_SEAT), [state]);
+  // Koc notu icin: yaptigim pisti sayisi (yeni oyunda sifirlanir)
+  const tally = useRef({ pisti: 0, seen: new Set<string>(), last: 0 });
+  if (state.handNo < tally.current.last) tally.current = { pisti: 0, seen: new Set(), last: 0 };
+  tally.current.last = state.handNo;
+  const pk = `${state.handNo}-${view.moves}`;
+  if (view.lastEvent?.pisti && view.lastEvent.seat === MY_SEAT && !tally.current.seen.has(pk)) {
+    tally.current.seen.add(pk);
+    tally.current.pisti++;
+  }
 
   const hint = (): Hint | null => {
     const s = stateRef.current;
@@ -106,6 +116,18 @@ export default function PistiGame({ config, onExit }: Props) {
       }
     />
     <PistiBoard
+      endNote={
+        state.phase === 'gameOver' && (
+          <CoachNote
+            stats={[
+              { key: 'score', value: state.totals.join(' – ') },
+              { key: 'pisti', value: tally.current.pisti },
+              { key: 'hands', value: state.handNo },
+            ]}
+            tip={state.winnerSide === 0 ? 'pistiWin' : tally.current.pisti === 0 ? 'pistiWatch' : 'pistiJack'}
+          />
+        )
+      }
       autopilot={{ on: auto, onChange: setAuto }}
       view={view}
       mySeat={MY_SEAT}

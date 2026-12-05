@@ -1,4 +1,5 @@
 // Bota karsi Tavla: kurallar telefonda calisir, tahta TavlaBoard ile cizilir.
+import { CoachNote } from '../../ui/CoachNote';
 import { BotTalk, personaName, type TalkEvent } from '../../ui/BotTalk';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -67,10 +68,20 @@ export default function TavlaGame({ config, onExit }: Props) {
 
   // Kisilikli bot: pul kirilinca ya da oyun bitince konusur
   const prevBar = useRef(state.bar);
+  const prevPhase = useRef(state.phase);
   const [talk, setTalk] = useState<TalkEvent | null>(null);
+  // Koc notu icin sayaclar (yeni macta sifirlanir)
+  const tally = useRef({ hitsBy: 0, hitsOn: 0, doubles: 0, game: state.gameNo });
   useEffect(() => {
+    if (state.gameNo < tally.current.game) tally.current = { hitsBy: 0, hitsOn: 0, doubles: 0, game: state.gameNo };
+    tally.current.game = state.gameNo;
     const pb = prevBar.current;
     prevBar.current = state.bar;
+    const pp = prevPhase.current;
+    prevPhase.current = state.phase;
+    if (pp === 'rolling' && state.phase === 'moving' && state.turn === ME && state.rolled.length === 2 && state.rolled[0] === state.rolled[1]) tally.current.doubles++;
+    if (state.bar[ME] > pb[ME]) tally.current.hitsOn++;
+    if (state.bar[BOT_P] > pb[BOT_P]) tally.current.hitsBy++;
     if (state.bar[ME] > pb[ME]) setTalk({ id: `hit${Date.now()}`, big: BOT_P });
     else if (state.bar[BOT_P] > pb[BOT_P]) setTalk({ id: `hit${Date.now()}`, big: ME });
     else if ((state.phase === 'gameOver' || state.phase === 'matchOver') && state.lastResult)
@@ -94,6 +105,27 @@ export default function TavlaGame({ config, onExit }: Props) {
     <Coach game="tavla" hint={hint} />
     <BotTalk bots={[BOT_P]} turn={state.turn} ev={talk} />
     <TavlaBoard
+      endNote={
+        state.phase === 'matchOver' && (
+          <CoachNote
+            stats={[
+              { key: 'score', value: `${state.score[ME]} – ${state.score[BOT_P]}` },
+              { key: 'hits', value: tally.current.hitsBy },
+              { key: 'hitTaken', value: tally.current.hitsOn },
+              { key: 'doubles', value: tally.current.doubles },
+            ]}
+            tip={
+              tally.current.hitsOn >= tally.current.hitsBy + 2
+                ? 'tavlaBlots'
+                : state.matchWinner === ME
+                  ? tally.current.hitsBy >= 3
+                    ? 'tavlaAggro'
+                    : 'tavlaPrime'
+                  : 'tavlaRace'
+            }
+          />
+        )
+      }
       autopilot={{ on: auto, onChange: setAuto }}
       state={state}
       me={ME}

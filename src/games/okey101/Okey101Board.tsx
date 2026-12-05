@@ -1,3 +1,4 @@
+import type React from 'react';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -87,10 +88,12 @@ export interface Okey101BoardProps {
   onRestart?: () => void;
   onExit: () => void;
   autopilot?: AutoPilotProps;
+  /** Oyun sonu koc notu (bota karsi oyunlarda) */
+  endNote?: React.ReactNode;
   leaveText?: string;
 }
 
-export function Okey101Board({ state, me, names, bots, deadline, busy, onAction, onNextHand, onRestart, onExit, leaveText, autopilot }: Okey101BoardProps) {
+export function Okey101Board({ state, me, names, bots, deadline, busy, onAction, onNextHand, onRestart, onExit, leaveText, autopilot, endNote }: Okey101BoardProps) {
   const { t } = useTranslation();
   const ME = me;
   const config = state.config;
@@ -558,6 +561,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
                   : t('okey.wonGame', { name: names[state.winner] })}
             </p>
           )}
+          {state.phase === 'gameOver' && endNote}
           <div className="modal__actions">
             {state.phase === 'gameOver' ? (
               <>

@@ -729,3 +729,11 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .skilltier--usta { background: rgba(226, 184, 90, .25); color: #f6d36b; }
 .skilltier--ustabasi { background: rgba(90, 162, 255, .25); color: #9cc6ff; }
 .skilltier--efsane { background: rgba(197, 140, 255, .3); color: #e2c6ff; }
+/* Oyun sonu koc notu */
+.coachnote { margin: 10px 0 4px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(226, 184, 90, .3); }
+.coachnote__title { display: block; margin-bottom: 6px; font-size: 13px; color: var(--gold, #e2b85a); }
+.coachnote__stats { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.coachnote__stats li { flex: 1 1 60px; display: flex; flex-direction: column; align-items: center; padding: 4px 6px; border-radius: 10px; background: rgba(0, 0, 0, .2); }
+.coachnote__stats b { font-size: 16px; }
+.coachnote__stats small { font-size: 10.5px; opacity: .7; text-align: center; }
+.coachnote__tip { margin: 0; font-size: 13px; line-height: 1.4; }

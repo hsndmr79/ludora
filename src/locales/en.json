@@ -1649,5 +1649,34 @@
     "hint": "Quick play matches you with players near your level. It grows as you beat real players.",
     "none": "No rating yet, play online!",
     "games": "{{n}} games"
+  },
+  "coachNote": {
+    "title": "Coach's note",
+    "stat": {
+      "handsWon": "hands won",
+      "points": "your points",
+      "score101": "your score",
+      "score": "score",
+      "pisti": "pişti",
+      "hands": "hands",
+      "hits": "checkers hit",
+      "hitTaken": "got hit",
+      "doubles": "doubles"
+    },
+    "tip": {
+      "okeyWin": "Great game! Next goal: finish with the okey tile for double points.",
+      "okeyPairs": "If you collect 5 or more pairs, consider going for pairs; it scores double.",
+      "okeyWatch": "Watch which tiles the player to your right picks up; don't feed them what they need.",
+      "o101Win": "Very good! Try finishing in one go: it gives opponents double penalties.",
+      "o101Penalty": "Discarding a playable tile or the okey costs a penalty. Check the melds on the table first.",
+      "o101Open": "To open 101, build runs with high tiles (10–13) first; opening early makes life easier.",
+      "pistiWin": "Congrats! Remember played cards; guessing what others hold makes you unbeatable.",
+      "pistiWatch": "When a single card is on the table, matching it is a Pişti (10 points). Watch for that moment!",
+      "pistiJack": "Save the Jack for a big pile; playing it on an empty table wastes points.",
+      "tavlaBlots": "Don't leave single checkers; make points with two so they can't be hit.",
+      "tavlaAggro": "Bold play! Hitting and closing points won you the match.",
+      "tavlaPrime": "Build 6 points in a row and the opponent cannot pass. Give it a try!",
+      "tavlaRace": "When ahead, race home instead of hitting; when behind, build points."
+    }
   }
 }

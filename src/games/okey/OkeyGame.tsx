@@ -1,4 +1,5 @@
 // Bota karsi Okey / Canak Okey: kurallar telefonda, masa OkeyBoard ile cizilir.
+import { CoachNote } from '../../ui/CoachNote';
 import { BotTalk, personaName } from '../../ui/BotTalk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,14 @@ export default function OkeyGame({ config, onExit }: Props) {
   };
 
   // Oyun botu: oyuncu oyunu bota devrettiyse onun yerine de bot oynar (oyun bitince kapanir)
+  // Koc notu icin: kazandigim el sayisi (yeni oyunda sifirlanir)
+  const tally = useRef({ hands: 0, seen: new Set<number>(), last: 0 });
+  if (state.handNo < tally.current.last) tally.current = { hands: 0, seen: new Set(), last: 0 };
+  tally.current.last = state.handNo;
+  if (state.result && !tally.current.seen.has(state.handNo)) {
+    tally.current.seen.add(state.handNo);
+    if (state.result.winner === ME) tally.current.hands++;
+  }
   const [auto, setAuto] = useState(false);
   useEffect(() => {
     if (state.phase === 'gameOver') setAuto(false);
@@ -78,6 +87,17 @@ export default function OkeyGame({ config, onExit }: Props) {
     <Coach game="okey" hint={hint} />
     <BotTalk bots={[1, 2, 3]} turn={state.turn} ev={state.result ? { id: `h${state.handNo}`, winner: state.result.winner } : null} />
     <OkeyBoard
+      endNote={
+        state.phase === 'gameOver' && (
+          <CoachNote
+            stats={[
+              { key: 'handsWon', value: `${tally.current.hands}/${state.handNo}` },
+              { key: 'points', value: state.points[ME] },
+            ]}
+            tip={state.winner === ME ? 'okeyWin' : tally.current.hands === 0 ? 'okeyPairs' : 'okeyWatch'}
+          />
+        )
+      }
       autopilot={{ on: auto, onChange: setAuto }}
       state={state}
       me={ME}

@@ -1,5 +1,6 @@
 // Tavla tahtasi (bota karsi ve cevrimici ortak). Oyuncu her zaman kendi evini sag altta,
 // kendi pullarini krem renkte gorur (ikinci oyuncu icin tahta ters cevrilir).
+import type React from 'react';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -113,12 +114,14 @@ export interface TavlaBoardProps {
   onRestart?: () => void;
   onExit: () => void;
   autopilot?: AutoPilotProps;
+  /** Oyun sonu koc notu (bota karsi oyunlarda) */
+  endNote?: React.ReactNode;
   leaveText?: string;
   deadline?: number | null;
   busy?: boolean;
 }
 
-export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, canUndo, onNextGame, onRestart, onExit, leaveText, deadline, busy, autopilot }: TavlaBoardProps) {
+export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, canUndo, onNextGame, onRestart, onExit, leaveText, deadline, busy, autopilot, endNote }: TavlaBoardProps) {
   const { t } = useTranslation();
   const land = useLandscape();
   const opp: Player = me === 0 ? 1 : 0;
@@ -541,6 +544,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
           {state.phase === 'matchOver' && (
             <p className={`result ${state.matchWinner === me ? 'result--win' : 'result--lose'}`}>{state.matchWinner === me ? t('tavla.youWonMatch') : t('tavla.wonMatchBy', { name: names[opp] })}</p>
           )}
+          {state.phase === 'matchOver' && endNote}
           <div className="modal__actions">
             {state.phase === 'matchOver' ? (
               <>
