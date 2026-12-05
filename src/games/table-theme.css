@@ -290,3 +290,11 @@
 .gametile--pisti .gametile__badge { background: rgba(0,0,0,.35); }
 .gametile__online { display:inline-flex; align-items:center; gap:6px; margin-top:auto; padding:3px 9px; border-radius:99px; background:rgba(0,0,0,.32); font-size:12px; font-weight:700; }
 .gametile__online i { width:8px; height:8px; border-radius:50%; background:#3ddc6f; box-shadow:0 0 0 3px rgba(61,220,111,.25); }
+
+/* Oyun girisi secimi: her secenek kendi renginde (Cevrimici > Bota karsi > Nasil oynanir) */
+.choose__btn { transition: transform 120ms ease; }
+.choose__btn:active { transform: scale(.98); }
+.choose__btn span { color: rgba(255,255,255,.82); }
+.choose__btn--online { border-color:#3ddc6f; background:linear-gradient(135deg,#1f9d55,#11633a); }
+.choose__btn--bot    { border-color:#5aa2ff; background:linear-gradient(135deg,#2f6fd0,#1a3f80); }
+.choose__btn--learn  { border-color:#f2b84b; background:linear-gradient(135deg,#c98a1c,#7d5310); }

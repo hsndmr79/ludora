@@ -146,7 +146,17 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         <Modal title={t(`games.${chooser}.name`)} onClose={() => setChooser(null)}>
           <div className="choose">
             <button
-              className="choose__btn"
+              className="choose__btn choose__btn--online"
+              onClick={() => {
+                setChooser(null);
+                onOnline(chooser as OnlineGameId);
+              }}
+            >
+              <strong>🌐 {t('home.playOnline')}</strong>
+              <span>{t('home.playOnlineDesc')}</span>
+            </button>
+            <button
+              className="choose__btn choose__btn--bot"
               onClick={() => {
                 setChooser(null);
                 if (chooser === 'pisti') setSetup(true);
@@ -155,28 +165,18 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 if (chooser === 'okey101') setSetup101(true);
               }}
             >
-              <strong>{t('home.practiceVsBot')}</strong>
+              <strong>🤖 {t('home.practiceVsBot')}</strong>
               <span>{t('home.practiceVsBotDesc')}</span>
             </button>
             <button
-              className="choose__btn"
+              className="choose__btn choose__btn--learn"
               onClick={() => {
                 setChooser(null);
                 nav({ name: 'help', game: chooser });
               }}
             >
-              <strong>{t('home.learn')}</strong>
+              <strong>📖 {t('home.learn')}</strong>
               <span>{t('home.learnDesc')}</span>
-            </button>
-            <button
-              className="choose__btn choose__btn--online"
-              onClick={() => {
-                setChooser(null);
-                onOnline(chooser as OnlineGameId);
-              }}
-            >
-              <strong>{t('home.playOnline')}</strong>
-              <span>{t('home.playOnlineDesc')}</span>
             </button>
           </div>
         </Modal>
