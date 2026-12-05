@@ -1678,5 +1678,11 @@
       "tavlaPrime": "Arka arkaya 6 kapı kurarsan rakibin pulu hiç geçemez. Bunu dene!",
       "tavlaRace": "Öndeysen kırmaya değil, pullarını eve koşturmaya bak; geride kalınca da kapı kurmaya."
     }
+  },
+  "hall": {
+    "sign": "Ludora Kahvehanesi",
+    "ocak": "Çay ocağı",
+    "list": "Liste",
+    "view": "Kahvehane"
   }
 }

@@ -1,4 +1,5 @@
 // Cevrimici oyun salonu: misafir adi, acik masalar, masa acma, hizli oyun, bekleme ekrani.
+import { KahveHall } from './KahveHall';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
@@ -685,6 +686,8 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
   const { rooms: all, loading } = list;
   const [now, setNow] = useState(Date.now());
   const [show, setShow] = useState<'all' | 'free' | 'full'>('all');
+  const [view, setView] = useState<'list' | 'hall'>(() => (localStorage.getItem('ludora.lobbyView') === 'hall' ? 'hall' : 'list'));
+  const pickView = (v: 'list' | 'hall') => (setView(v), localStorage.setItem('ludora.lobbyView', v));
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
@@ -705,7 +708,14 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
       <button className={show === 'free' ? 'is-on' : ''} onClick={() => setShow('free')}>🟢 {t('online.filterFree')} ({visible.length - nFull})</button>
       <button className={show === 'full' ? 'is-on' : ''} onClick={() => setShow('full')}>🔴 {t('online.filterFull')} ({nFull})</button>
     </div>
+    <div className="seg viewtoggle" role="tablist">
+      <button className={view === 'list' ? 'is-on' : ''} onClick={() => pickView('list')}>▦ {t('hall.list')}</button>
+      <button className={view === 'hall' ? 'is-on' : ''} onClick={() => pickView('hall')}>☕ {t('hall.view')}</button>
+    </div>
     {!rooms.length && <p className="lobby__empty">{t('online.noTablesFilter')}</p>}
+    {view === 'hall' ? (
+      <KahveHall game={game} rooms={rooms} icon={GAME_ICON[game]} isFull={isFull} canSit={(r) => !busy && chips >= (r.stake ?? 0)} onJoin={onJoin} onWatch={onWatch} />
+    ) : (
     <ul className="tablegrid">
       {rooms.map((r: RoomWithSeats) => {
         const filled = r.room_seats.filter((s) => s.user_id || s.is_bot).length;
@@ -762,6 +772,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
         );
       })}
     </ul>
+    )}
     </>
   );
 }
