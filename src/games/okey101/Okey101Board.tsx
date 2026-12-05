@@ -378,7 +378,19 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
                     else if (mine && one) doDiscard(one.id);
                   }}
                 >
-                  {top ? <TileView key={top.id} tile={top} okey={state.okey} className={`odrop-${POS[disp(seat)]}`} /> : <span className="odiscard__empty">{mine ? t('okey.discardHere') : ''}</span>}
+                  {/* Alttaki taslar dagnik bir yigin gibi (her biri biraz farkli aci ve kaymayla) */}
+                  {pile.slice(-4, -1).map((u) => (
+                    <span key={u.id} className="odiscard__under" style={messy(u.id)}>
+                      <TileView tile={u} okey={state.okey} />
+                    </span>
+                  ))}
+                  {top ? (
+                    <span key={top.id} className="odiscard__top" style={messy(top.id, 0.5)}>
+                      <TileView tile={top} okey={state.okey} className={`odrop-${POS[disp(seat)]}`} />
+                    </span>
+                  ) : (
+                    <span className="odiscard__empty">{mine ? t('okey.discardHere') : ''}</span>
+                  )}
                   {pile.length > 1 && <span className="odiscard__count">{pile.length}</span>}
                 </div>
               );
@@ -596,4 +608,14 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
       )}
     </div>
   );
+}
+
+/** Yerdeki tasin kendine ozgu (kimligine gore sabit) hafif egikligi ve kaymasi. */
+function messy(id: string, k = 1): React.CSSProperties {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  const r = ((((h % 17) + 17) % 17) - 8) * k;
+  const x = ((((h >> 4) % 7) + 7) % 7) - 3;
+  const y = ((((h >> 8) % 7) + 7) % 7) - 3;
+  return { transform: `translate(${x * k}px, ${y * k}px) rotate(${r}deg)` };
 }

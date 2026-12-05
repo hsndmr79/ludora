@@ -505,3 +505,10 @@
 .tavla--land .tcontrols { overflow: hidden; }
 .tavla--land .tplate__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
 .tavla--land .tplate__pip { flex: none; margin-inline-start: auto; }
+
+/* Okey/101: yerdeki taslar dagnik yigin */
+.odiscard > * { grid-area: 1 / 1; }
+.odiscard__under, .odiscard__top { display: grid; place-items: center; }
+.odiscard__under .otile { box-shadow: 0 1px 0 #c9b086, 0 2px 0 #ad9264, 0 3px 5px rgba(0, 0, 0, 0.45) !important; }
+.odiscard__under { filter: none; opacity: .96; }
+.odiscard__count { z-index: 2; }
