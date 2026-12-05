@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '../net/supabase';
 import type { SeatRow } from '../net/rooms';
 import { play } from '../ui/sfx';
+import { STICKERS, Sticker } from '../ui/Stickers';
 
 const EMOJIS = ['👏', '😂', '😮', '😡', '🔥', '👍', '🙏', '😎'];
 const THROWS = ['🍅', '🥚', '🌹', '💋', '⚡'];
@@ -19,6 +20,7 @@ const PHRASES: Record<string, string[]> = {
   okey101: ['actim', 'isledim', 'cezaYedin', 'okeyBende', 'bitiyorum'],
   pisti: ['pisti', 'valeBenden', 'yerdekilerBenim', 'kartSay', 'sansli'],
 };
+const isSticker = (e: string) => e.startsWith('s:') && (STICKERS as readonly string[]).includes(e.slice(2));
 const isPhrase = (e: string) => e.startsWith('p:') && Object.values(PHRASES).some((l) => l.includes(e.slice(2)));
 const GAP_MS = 1500;
 const FLY_MS = 750;
@@ -62,7 +64,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
   const others = seats.filter((s) => s.seat !== mySeat && (s.user_id || s.is_bot));
 
   const show = (uid: string, e: string, to?: number) => {
-    if (!EMOJIS.includes(e) && !THROWS.includes(e) && !isPhrase(e)) return;
+    if (!EMOJIS.includes(e) && !THROWS.includes(e) && !isPhrase(e) && !isSticker(e)) return;
     const s = seatsRef.current.find((x) => x.user_id === uid);
     if (!s) return; // sadece masada oturanlarin tepkisi
     const from = seatPoint(s.seat) ?? { x: window.innerWidth * (0.2 + Math.random() * 0.6), y: window.innerHeight * 0.7 };
@@ -77,7 +79,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
       window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), FLY_MS + 1300);
     } else {
       setFx((xs) => [...xs.slice(-6), { id, e, name: s.name ?? '', kind: 'float', x: from.x, y: from.y }]);
-      window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), e.startsWith('p:') ? 3000 : 2400);
+      window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), e.startsWith('p:') || e.startsWith('s:') ? 3000 : 2400);
     }
   };
 
@@ -120,8 +122,14 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
       <div className="qreact__layer" aria-hidden="true">
         {fx.map((f) =>
           f.kind === 'float' ? (
-            <div key={f.id} className={`qreact__bubble ${f.e.startsWith('p:') ? 'is-say' : ''}`} style={{ left: f.x, top: f.y }}>
-              {f.e.startsWith('p:') ? <span className="qreact__say">{t(`say.${f.e.slice(2)}`)}</span> : <span className="qreact__emoji">{f.e}</span>}
+            <div key={f.id} className={`qreact__bubble ${f.e.startsWith('p:') ? 'is-say' : f.e.startsWith('s:') ? 'is-sticker' : ''}`} style={{ left: f.x, top: f.y }}>
+              {f.e.startsWith('p:') ? (
+                <span className="qreact__say">{t(`say.${f.e.slice(2)}`)}</span>
+              ) : f.e.startsWith('s:') ? (
+                <Sticker id={f.e.slice(2)} size={84} />
+              ) : (
+                <span className="qreact__emoji">{f.e}</span>
+              )}
               <small>{f.name}</small>
             </div>
           ) : (
@@ -156,6 +164,13 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
                 {EMOJIS.map((e) => (
                   <button key={e} role="menuitem" onClick={() => send(e)}>
                     {e}
+                  </button>
+                ))}
+              </div>
+              <div className="qreact__stickers">
+                {STICKERS.map((k) => (
+                  <button key={k} role="menuitem" onClick={() => send(`s:${k}`)} aria-label={t(`stk.${k}`)} title={t(`stk.${k}`)}>
+                    <Sticker id={k} size={40} />
                   </button>
                 ))}
               </div>

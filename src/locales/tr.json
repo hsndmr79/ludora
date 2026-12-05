@@ -1510,5 +1510,15 @@
   "tea": {
     "sip": "Çayından bir yudum al",
     "refill": "Çayı tazele"
+  },
+  "stk": {
+    "vur": "Masaya vur",
+    "biyik": "Bıyık burma",
+    "tespih": "Tespih",
+    "cay": "Çay üfle",
+    "opucuk": "Taşı öp",
+    "zar": "Zar salla",
+    "dans": "Göbek at",
+    "terle": "Ter döktüm"
   }
 }

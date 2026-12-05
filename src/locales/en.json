@@ -1510,5 +1510,15 @@
   "tea": {
     "sip": "Sip your tea",
     "refill": "Refill tea"
+  },
+  "stk": {
+    "vur": "Bang the table",
+    "biyik": "Twirl mustache",
+    "tespih": "Prayer beads",
+    "cay": "Blow on tea",
+    "opucuk": "Kiss the tile",
+    "zar": "Shake dice",
+    "dans": "Happy dance",
+    "terle": "Sweating"
   }
 }
