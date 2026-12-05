@@ -1522,5 +1522,82 @@
     "zar": "Zar salla",
     "dans": "Göbek at",
     "terle": "Ter döktüm"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Hadi bakalım, göster ustalığını.",
+        "Bu masada kırk yıldır oynarım evlat.",
+        "Acele etme, taş kaçmaz.",
+        "Bizim zamanımızda böyle oynanmazdı."
+      ],
+      "win": [
+        "Usta ustadır evlat!",
+        "Gördün mü kahvehanenin kralını?",
+        "Bu daha başlangıç."
+      ],
+      "lose": [
+        "Taşlar bugün küsmüş bana…",
+        "Şans işte, şans!",
+        "Bir dahakine görürsün."
+      ],
+      "big": [
+        "Al sana!",
+        "İşte böyle oynanır!"
+      ],
+      "ouch": [
+        "Vay be, fena değil.",
+        "Hıh, tesadüf."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Çaylar benden, oyun benim!",
+        "Bu el bende, hissediyorum!",
+        "Ooo, kimler gelmiş masaya!",
+        "Ocakçı, iki çay!"
+      ],
+      "win": [
+        "Hahaha! Çaylar sizden!",
+        "Dayınız hâlâ formda!",
+        "Kim demiş yaşlandı diye?"
+      ],
+      "lose": [
+        "Olsun, bir sonraki el bizim!",
+        "Gözüm başka yerdeydi vallahi.",
+        "Tamam tamam, bu sefer sen."
+      ],
+      "big": [
+        "Ohoo, bunu da gördük!",
+        "Kıs kıs gülüyorum!"
+      ],
+      "ouch": [
+        "Aman aman, yavaş!",
+        "Bu da mı gol değil?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Sakin ol, düşün öyle oyna.",
+        "Güzel gidiyor herkes.",
+        "Bir çay daha içer miyiz?"
+      ],
+      "win": [
+        "Kusura bakmayın, bu sefer benden.",
+        "Sabırla kazanılır."
+      ],
+      "lose": [
+        "Tebrikler, hak ettin.",
+        "Güzel oyundu, eline sağlık."
+      ],
+      "big": [
+        "Hah, şöyle!",
+        "Sessiz sedasız…"
+      ],
+      "ouch": [
+        "Aferin sana!",
+        "Çok güzel hamle."
+      ]
+    }
   }
 }

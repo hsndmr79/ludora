@@ -1,4 +1,5 @@
 // Bota karsi Okey / Canak Okey: kurallar telefonda, masa OkeyBoard ile cizilir.
+import { BotTalk, personaName } from '../../ui/BotTalk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
@@ -11,7 +12,7 @@ import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
 
 const ME = 0;
-const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
+const BOT_NAMES = [personaName(0), personaName(1), personaName(2)];
 
 interface Props {
   config: OkeyConfig;
@@ -75,6 +76,7 @@ export default function OkeyGame({ config, onExit }: Props) {
   return (
     <>
     <Coach game="okey" hint={hint} />
+    <BotTalk bots={[1, 2, 3]} turn={state.turn} ev={state.result ? { id: `h${state.handNo}`, winner: state.result.winner } : null} />
     <OkeyBoard
       autopilot={{ on: auto, onChange: setAuto }}
       state={state}

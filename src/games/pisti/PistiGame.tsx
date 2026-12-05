@@ -1,4 +1,5 @@
 // Bota karsi pratik: kurallar telefonda calisir, masa PistiBoard ile cizilir.
+import { BotTalk, personaName } from '../../ui/BotTalk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
@@ -11,7 +12,7 @@ import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
 
 const MY_SEAT = 0;
-const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
+const BOT_NAMES = [personaName(0), personaName(1), personaName(2)];
 
 /** Motor durumunu ekrandaki gorunume cevirir (kapali kartlar gizli). */
 export function toView(s: PistiState, prev: PistiState | null, seat: number): PistiView {
@@ -93,6 +94,17 @@ export default function PistiGame({ config, onExit }: Props) {
   return (
     <>
     <Coach game="pisti" hint={hint} />
+    <BotTalk
+      bots={bots.flatMap((b, i) => (b ? [i] : []))}
+      turn={state.turn}
+      ev={
+        view.lastEvent?.pisti
+          ? { id: `p${view.moves}`, big: view.lastEvent.seat }
+          : state.phase === 'gameOver' && state.winnerSide !== null
+            ? { id: 'over', winner: state.winnerSide }
+            : null
+      }
+    />
     <PistiBoard
       autopilot={{ on: auto, onChange: setAuto }}
       view={view}

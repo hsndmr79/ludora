@@ -1522,5 +1522,82 @@
     "zar": "Shake dice",
     "dans": "Happy dance",
     "terle": "Sweating"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Come on, show me what you've got.",
+        "I've played at this table for forty years, kid.",
+        "Easy, the tiles won't run away.",
+        "Back in my day we didn't play like that."
+      ],
+      "win": [
+        "A master is a master, kid!",
+        "See the king of the coffee house?",
+        "That was just the warm-up."
+      ],
+      "lose": [
+        "The tiles are sulking at me today…",
+        "Pure luck, pure luck!",
+        "You'll see next time."
+      ],
+      "big": [
+        "Take that!",
+        "That's how it's done!"
+      ],
+      "ouch": [
+        "Well, not bad.",
+        "Hmph, a fluke."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Tea's on me, the game's on me too!",
+        "This hand is mine, I can feel it!",
+        "Look who joined the table!",
+        "Two teas over here!"
+      ],
+      "win": [
+        "Hahaha! Tea's on you!",
+        "Uncle's still got it!",
+        "Who said I'm getting old?"
+      ],
+      "lose": [
+        "No worries, next hand's ours!",
+        "I was looking the other way, honest.",
+        "Fine, fine, you got this one."
+      ],
+      "big": [
+        "Oho, look at that!",
+        "I'm giggling over here!"
+      ],
+      "ouch": [
+        "Whoa, easy now!",
+        "Seriously?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Stay calm, think, then play.",
+        "Everyone's doing great.",
+        "Shall we have another tea?"
+      ],
+      "win": [
+        "Sorry dears, this one is mine.",
+        "Patience wins."
+      ],
+      "lose": [
+        "Congratulations, you earned it.",
+        "Lovely game, well played."
+      ],
+      "big": [
+        "There we go!",
+        "Quietly does it…"
+      ],
+      "ouch": [
+        "Well done!",
+        "Beautiful move."
+      ]
+    }
   }
 }

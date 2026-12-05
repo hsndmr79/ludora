@@ -1,4 +1,5 @@
 // Bota karsi Tavla: kurallar telefonda calisir, tahta TavlaBoard ile cizilir.
+import { BotTalk, personaName, type TalkEvent } from '../../ui/BotTalk';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
@@ -64,6 +65,18 @@ export default function TavlaGame({ config, onExit }: Props) {
     if (state.turn !== ME || state.phase !== 'moving') setUndoStack([]);
   }, [state.turn, state.phase]);
 
+  // Kisilikli bot: pul kirilinca ya da oyun bitince konusur
+  const prevBar = useRef(state.bar);
+  const [talk, setTalk] = useState<TalkEvent | null>(null);
+  useEffect(() => {
+    const pb = prevBar.current;
+    prevBar.current = state.bar;
+    if (state.bar[ME] > pb[ME]) setTalk({ id: `hit${Date.now()}`, big: BOT_P });
+    else if (state.bar[BOT_P] > pb[BOT_P]) setTalk({ id: `hit${Date.now()}`, big: ME });
+    else if ((state.phase === 'gameOver' || state.phase === 'matchOver') && state.lastResult)
+      setTalk({ id: `g${state.gameNo}`, winner: state.lastResult.winner });
+  }, [state]);
+
   const hint = (): Hint | null => {
     const s = stateRef.current;
     if (s.turn !== ME) return null;
@@ -79,11 +92,12 @@ export default function TavlaGame({ config, onExit }: Props) {
   return (
     <>
     <Coach game="tavla" hint={hint} />
+    <BotTalk bots={[BOT_P]} turn={state.turn} ev={talk} />
     <TavlaBoard
       autopilot={{ on: auto, onChange: setAuto }}
       state={state}
       me={ME}
-      names={[t('tavla.you'), t('tavla.botName')]}
+      names={[t('tavla.you'), personaName(0)]}
       bots={[false, true]}
       onRoll={() => state.turn === ME && state.phase === 'rolling' && update(roll(state, cryptoRng))}
       onMove={(m) => {

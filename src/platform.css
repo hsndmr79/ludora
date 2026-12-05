@@ -681,3 +681,11 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .qreact__bubble.is-sticker { background: none; }
 .qreact__bubble.is-sticker .sticker { display: block; }
 .sharemoment__msg { display: block; width: 100%; text-align: center; opacity: .8; font-size: .8rem; }
+/* Kisilikli botlarin konusma balonu */
+.bottalk { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; animation: bottalk 3.2s ease-out forwards; }
+.bottalk.is-below { transform: translate(-50%, 0); flex-direction: column; }
+.bottalk small { padding: 1px 8px; border-radius: 99px; background: rgba(9, 34, 30, 0.9); color: var(--gold, #e2b85a); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.bottalk__say { position: relative; max-width: 210px; padding: 7px 12px; border-radius: 14px; background: #fffaf0; color: #2a1a08; font-weight: 800; font-size: 13.5px; line-height: 1.25; text-align: center; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45); }
+.bottalk__say::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-top-color: #fffaf0; border-bottom: 0; }
+.bottalk.is-below .bottalk__say::after { bottom: auto; top: -6px; border-top: 0; border-bottom: 6px solid #fffaf0; }
+@keyframes bottalk { 0% { opacity: 0; scale: .6; } 10% { opacity: 1; scale: 1.06; } 16% { scale: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }

@@ -1,4 +1,5 @@
 // Bota karsi 101 Okey: kurallar telefonda, masa Okey101Board ile cizilir.
+import { BotTalk, personaName } from '../../ui/BotTalk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
@@ -12,7 +13,7 @@ import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
 
 const ME = 0;
-const BOT_NAMES = ['Mira', 'Kaan', 'Leo'];
+const BOT_NAMES = [personaName(0), personaName(1), personaName(2)];
 
 export function apply101(s: Okey101State, seat: number, a: BotAction): Okey101State {
   switch (a.type) {
@@ -122,6 +123,7 @@ export default function Okey101Game({ config, onExit }: Props) {
   return (
     <>
     <Coach game="okey101" hint={hint} />
+    <BotTalk bots={[1, 2, 3]} turn={state.turn} ev={state.result ? { id: `h${state.handNo}`, winner: state.result.winner } : null} />
     <Okey101Board
       autopilot={{ on: auto, onChange: setAuto }}
       state={state}
