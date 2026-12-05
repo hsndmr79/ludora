@@ -342,6 +342,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </div>
 
       <section className="tboard-wrap">
+        {rollKey > 0 && state.rolled.length === 2 && <ThrownDice key={rollKey} values={[state.rolled[0], state.rolled[1]]} fromTop={state.turn === opp} dark={state.turn === opp} />}
         <svg ref={svgRef} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={() => setPdrag(null)} className={`tboard ${pdrag?.moved ? 'is-dragging' : ''}`} viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
           <defs>
             <linearGradient id="tv-wood" x1="0" y1="0" x2="1" y2="1">
@@ -601,5 +602,57 @@ function Die({ value, used, dark }: { value: number; used: boolean; dark: boolea
         <i key={i} className={PIPS[value].includes(i) ? 'on' : ''} />
       ))}
     </span>
+  );
+}
+
+/**
+ * Atilan zarlar tahtanin ustunde: atan oyuncunun tarafindan firlar, kenara carpip seker, donerek
+ * rastgele bir acida durur (havadayken yuzleri degisir), sonra solar. Sadece CSS donusumu: telefon icin hafif.
+ */
+function ThrownDice({ values, fromTop, dark }: { values: [number, number]; fromTop: boolean; dark: boolean }) {
+  const [faces, setFaces] = useState<[number, number]>(() => [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]);
+  const [gone, setGone] = useState(false);
+  const spots = useMemo(
+    () =>
+      [0, 1].map((i) => ({
+        x: 52 + i * 14 + Math.random() * 8,
+        y: 42 + (Math.random() * 16 - 8) + i * 6,
+        r: Math.round(Math.random() * 70 - 35),
+        spin: (Math.random() < 0.5 ? -1 : 1) * (540 + Math.round(Math.random() * 360)),
+      })),
+    [],
+  );
+  useEffect(() => {
+    const flick = window.setInterval(() => setFaces([1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]), 70);
+    const stop = window.setTimeout(() => {
+      window.clearInterval(flick);
+      setFaces(values);
+    }, 620);
+    const hide = window.setTimeout(() => setGone(true), 2100);
+    return () => {
+      window.clearInterval(flick);
+      window.clearTimeout(stop);
+      window.clearTimeout(hide);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (gone) return null;
+  return (
+    <div className="tthrow" aria-hidden="true">
+      {spots.map((sp, i) => (
+        <span
+          key={i}
+          className={`tthrow__die ${fromTop ? 'is-top' : ''}`}
+          style={{
+            left: `${sp.x}%`,
+            top: `${sp.y}%`,
+            animationDelay: `${i * 60}ms`,
+            ['--r' as string]: `${sp.r}deg`,
+            ['--spin' as string]: `${sp.spin}deg`,
+          }}
+        >
+          <Die value={faces[i]} used={false} dark={dark} />
+        </span>
+      ))}
+    </div>
   );
 }
