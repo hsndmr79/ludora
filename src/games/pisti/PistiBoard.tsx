@@ -181,6 +181,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
         {opponents.map((seat) => (
           <Seat
             key={seat}
+            seat={seat}
             pos={pos(seat)}
             name={names[seat]}
             bot={bots[seat]}
@@ -244,7 +245,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
       <section className={`me ${myTurn ? 'me--turn' : ''}`}>
         <div className="me__info">
           <div className={`plate ${myTurn ? 'plate--active' : ''}`}>
-            <span className={`avatar ${myTurn ? 'avatar--turn' : ''}`}>{names[mySeat].slice(0, 1)}</span>
+            <span data-seat={mySeat} className={`avatar ${myTurn ? 'avatar--turn' : ''}`}>{names[mySeat].slice(0, 1)}</span>
             <span className="plate__meta">
               <span className="plate__name">{names[mySeat]}</span>
               {view.pistiPoints[mySeat] > 0 && (
@@ -383,6 +384,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
 }
 
 interface SeatProps {
+  seat: number;
   pos: Pos;
   name: string;
   bot: boolean;
@@ -394,11 +396,11 @@ interface SeatProps {
   t: (k: string) => string;
 }
 
-function Seat({ pos, name, bot, active, cards, captured, pisti, team, t }: SeatProps) {
+function Seat({ seat, pos, name, bot, active, cards, captured, pisti, team, t }: SeatProps) {
   return (
     <div className={`seat seat--${pos} ${active ? 'seat--active' : ''}`}>
       <div className={`plate ${active ? 'plate--active' : ''} ${team ? `plate--${team}` : ''}`}>
-        <span className={`avatar ${active ? 'avatar--turn' : ''}`}>{name.slice(0, 1)}</span>
+        <span data-seat={seat} className={`avatar ${active ? 'avatar--turn' : ''}`}>{name.slice(0, 1)}</span>
         <span className="plate__meta">
           <span className="plate__name">
             {name}

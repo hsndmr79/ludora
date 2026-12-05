@@ -1448,7 +1448,9 @@
     "react": "Hızlı tepki",
     "reactMute": "Tepkileri sessize al",
     "reactUnmute": "Tepkileri aç",
-    "yourTurn": "Sıra sende!"
+    "yourTurn": "Sıra sende!",
+    "throw": "At:",
+    "throwAt": "kime atılsın?"
   },
   "league": {
     "bronze": "Bronz Lig",

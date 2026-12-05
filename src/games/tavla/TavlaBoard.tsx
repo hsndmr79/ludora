@@ -331,7 +331,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </header>
 
       <div className={`tplate tplate--opp ${state.turn === opp ? 'tplate--active' : ''}`}>
-        <span className={`avatar avatar--dark ${state.turn === opp ? 'avatar--turn' : ''}`}>{names[opp].slice(0, 1)}</span>
+        <span data-seat={opp} className={`avatar avatar--dark ${state.turn === opp ? 'avatar--turn' : ''}`}>{names[opp].slice(0, 1)}</span>
         <span className="tplate__name">
           {names[opp]} {bots[opp] && <em className="botbadge">{t('common.bot')}</em>}
         </span>
@@ -487,7 +487,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </section>
 
       <div className={`tplate tplate--me ${state.turn === me ? 'tplate--active' : ''}`}>
-        <span className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}>{t('tavla.you').slice(0, 1)}</span>
+        <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}>{t('tavla.you').slice(0, 1)}</span>
         <span className="tplate__name">{t('tavla.you')}</span>
         {autopilot && <AutoPilot {...autopilot} />}
         <span className="tplate__pip">

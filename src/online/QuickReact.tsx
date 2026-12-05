@@ -1,25 +1,48 @@
-// Hizli tepkiler: masadaki oyuncular tek dokunusla 👏 😂 🔥 gibi tepki gonderir; masadaki herkes
-// gonderenin adiyla yukari suzulen balon olarak gorur. Veritabanina yazilmaz (Supabase yayin kanali).
+// Hizli tepkiler: masadaki oyuncular tek dokunusla tepki gonderir.
+// - Tepki (👏 😂 🔥 ...): gonderenin simgesinden yukari suzulur.
+// - Atilanlar (🍅 🥚 🌹 💋 ⚡): gonderenden secilen oyuncuya yay cizerek ucar, carpinca efekt yapar
+//   (domates ezilir, yumurta kirilir, gul yapraklari sacilir...).
+// Veritabanina yazilmaz (Supabase yayin kanali). Herkes ayni animasyonu gorur.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../net/supabase';
 import type { SeatRow } from '../net/rooms';
+import { play } from '../ui/sfx';
 
 const EMOJIS = ['👏', '😂', '😮', '😡', '🔥', '👍', '🙏', '😎'];
+const THROWS = ['🍅', '🥚', '🌹', '💋', '⚡'];
+const IMPACT: Record<string, string> = { '🍅': 'splat-red', '🥚': 'splat-yellow', '🌹': 'petals', '💋': 'pop', '⚡': 'flash' };
 const GAP_MS = 1500;
+const FLY_MS = 750;
 
-interface Bubble {
+interface Fx {
   id: number;
-  name: string;
   e: string;
+  name: string;
+  kind: 'float' | 'fly';
   x: number;
+  y: number;
+  tx?: number;
+  ty?: number;
+  hit?: boolean;
+}
+
+/** Koltugun ekrandaki simgesi (oyun tahtalari avatarlara data-seat yazar). */
+function seatPoint(seat: number | undefined) {
+  if (seat === undefined) return null;
+  const el = document.querySelector(`[data-seat="${seat}"]`);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  if (!r.width) return null;
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
 
 export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string; seats: SeatRow[]; userId: string | null; canSend: boolean }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [pick, setPick] = useState<string | null>(null);
   const [muted, setMuted] = useState(() => localStorage.getItem('ludora.reactMute') === '1');
-  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [fx, setFx] = useState<Fx[]>([]);
   const ch = useRef<ReturnType<NonNullable<typeof supabase>['channel']> | null>(null);
   const last = useRef(0);
   const seatsRef = useRef(seats);
@@ -27,20 +50,35 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
   const mutedRef = useRef(muted);
   mutedRef.current = muted;
 
-  const show = (uid: string, e: string) => {
-    if (!EMOJIS.includes(e)) return;
+  const mySeat = seats.find((s) => s.user_id === userId)?.seat;
+  const others = seats.filter((s) => s.seat !== mySeat && (s.user_id || s.is_bot));
+
+  const show = (uid: string, e: string, to?: number) => {
+    if (!EMOJIS.includes(e) && !THROWS.includes(e)) return;
     const s = seatsRef.current.find((x) => x.user_id === uid);
     if (!s) return; // sadece masada oturanlarin tepkisi
-    const b = { id: Date.now() + Math.random(), name: s.name ?? '', e, x: 20 + Math.random() * 60 };
-    setBubbles((xs) => [...xs.slice(-5), b]);
-    window.setTimeout(() => setBubbles((xs) => xs.filter((y) => y.id !== b.id)), 2400);
+    const from = seatPoint(s.seat) ?? { x: window.innerWidth * (0.2 + Math.random() * 0.6), y: window.innerHeight * 0.7 };
+    const id = Date.now() + Math.random();
+    const target = THROWS.includes(e) ? seatPoint(to) : null;
+    if (target) {
+      setFx((xs) => [...xs.slice(-6), { id, e, name: s.name ?? '', kind: 'fly', x: from.x, y: from.y, tx: target.x, ty: target.y }]);
+      window.setTimeout(() => {
+        setFx((xs) => xs.map((f) => (f.id === id ? { ...f, hit: true } : f)));
+        play(e === '🌹' || e === '💋' ? 'gift' : 'chip');
+      }, FLY_MS);
+      window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), FLY_MS + 1300);
+    } else {
+      setFx((xs) => [...xs.slice(-6), { id, e, name: s.name ?? '', kind: 'float', x: from.x, y: from.y }]);
+      window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), 2400);
+    }
   };
 
   useEffect(() => {
     if (!supabase) return;
     const c = supabase.channel(`react:${roomId}`, { config: { broadcast: { self: false } } });
     c.on('broadcast', { event: 'r' }, ({ payload }) => {
-      if (!mutedRef.current && payload && typeof payload.u === 'string' && typeof payload.e === 'string') show(payload.u, payload.e);
+      if (mutedRef.current || !payload || typeof payload.u !== 'string' || typeof payload.e !== 'string') return;
+      show(payload.u, payload.e, Number.isInteger(payload.to) ? payload.to : undefined);
     }).subscribe();
     ch.current = c;
     return () => {
@@ -49,12 +87,18 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
     };
   }, [roomId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const send = (e: string) => {
+  const send = (e: string, to?: number) => {
     if (!userId || Date.now() - last.current < GAP_MS) return;
     last.current = Date.now();
-    ch.current?.send({ type: 'broadcast', event: 'r', payload: { u: userId, e } });
-    show(userId, e);
+    ch.current?.send({ type: 'broadcast', event: 'r', payload: { u: userId, e, to } });
+    show(userId, e, to);
     setOpen(false);
+    setPick(null);
+  };
+
+  const throwAt = (e: string) => {
+    if (others.length === 1) send(e, others[0].seat);
+    else setPick(e);
   };
 
   const toggleMute = () => {
@@ -66,28 +110,77 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
   return (
     <>
       <div className="qreact__layer" aria-hidden="true">
-        {bubbles.map((b) => (
-          <div key={b.id} className="qreact__bubble" style={{ left: `${b.x}%` }}>
-            <span className="qreact__emoji">{b.e}</span>
-            <small>{b.name}</small>
-          </div>
-        ))}
+        {fx.map((f) =>
+          f.kind === 'float' ? (
+            <div key={f.id} className="qreact__bubble" style={{ left: f.x, top: f.y }}>
+              <span className="qreact__emoji">{f.e}</span>
+              <small>{f.name}</small>
+            </div>
+          ) : (
+            <div
+              key={f.id}
+              className={`qthrow ${f.hit ? `is-hit qthrow--${IMPACT[f.e] ?? 'pop'}` : ''}`}
+              style={{ left: f.tx, top: f.ty, ['--fx' as string]: `${f.x - f.tx!}px`, ['--fy' as string]: `${f.y - f.ty!}px` }}
+            >
+              <span className="qthrow__item">{f.e}</span>
+              {f.hit && <span className="qthrow__impact" />}
+              {f.hit && f.e === '🌹' && (
+                <span className="qthrow__petals">
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <i key={i} style={{ ['--a' as string]: `${i * 45}deg` }} />
+                  ))}
+                </span>
+              )}
+            </div>
+          ),
+        )}
       </div>
       {canSend && (
-        <button className="qreact__btn" onClick={() => setOpen((o) => !o)} aria-label={t('fx.react')} aria-expanded={open}>
+        <button className="qreact__btn" onClick={() => (setOpen((o) => !o), setPick(null))} aria-label={t('fx.react')} aria-expanded={open}>
           😀
         </button>
       )}
       {open && (
         <div className="qreact__bar" role="menu">
-          {EMOJIS.map((e) => (
-            <button key={e} role="menuitem" onClick={() => send(e)}>
-              {e}
-            </button>
-          ))}
-          <button className="qreact__mute" onClick={toggleMute} aria-label={muted ? t('fx.reactUnmute') : t('fx.reactMute')}>
-            {muted ? '🔕' : '🔔'}
-          </button>
+          {!pick ? (
+            <>
+              <div className="qreact__grid">
+                {EMOJIS.map((e) => (
+                  <button key={e} role="menuitem" onClick={() => send(e)}>
+                    {e}
+                  </button>
+                ))}
+              </div>
+              {others.length > 0 && (
+                <>
+                  <small className="qreact__label">{t('fx.throw')}</small>
+                  <div className="qreact__grid qreact__grid--throw">
+                    {THROWS.map((e) => (
+                      <button key={e} role="menuitem" onClick={() => throwAt(e)}>
+                        {e}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              <button className="qreact__mute" onClick={toggleMute} aria-label={muted ? t('fx.reactUnmute') : t('fx.reactMute')}>
+                {muted ? '🔕' : '🔔'} <small>{muted ? t('fx.reactUnmute') : t('fx.reactMute')}</small>
+              </button>
+            </>
+          ) : (
+            <>
+              <small className="qreact__label">
+                {pick} {t('fx.throwAt')}
+              </small>
+              <div className="qreact__targets">
+                {others.map((s) => (
+                  <button key={s.seat} onClick={() => send(pick, s.seat)}>
+                    {s.name ?? '?'}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
     </>

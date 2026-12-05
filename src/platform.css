@@ -508,15 +508,42 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 
 /* Hizli tepkiler */
 .qreact__btn { position: fixed; z-index: 40; inset-inline-end: 12px; top: calc(184px + env(safe-area-inset-top)); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(10, 40, 35, 0.92); font-size: 22px; cursor: pointer; }
-.chat--ro ~ .qreact__btn { top: calc(240px + env(safe-area-inset-top)); }
-.qreact__bar { position: fixed; z-index: 47; inset-inline-end: 66px; top: calc(178px + env(safe-area-inset-top)); display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; padding: 6px; border-radius: 16px; background: rgba(9, 30, 26, 0.96); border: 1px solid var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); animation: fade-in .15s ease; }
-.qreact__bar button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 24px; cursor: pointer; }
-.qreact__bar button:active { transform: scale(.9); }
+.qreact__bar { position: fixed; z-index: 47; inset-inline-end: 66px; top: calc(150px + env(safe-area-inset-top)); display: grid; gap: 6px; width: 200px; padding: 8px; border-radius: 16px; background: rgba(9, 30, 26, 0.97); border: 1px solid var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); animation: fade-in .15s ease; }
+.qreact__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.qreact__grid--throw { grid-template-columns: repeat(5, 1fr); }
+.qreact__grid button { height: 42px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.07); font-size: 23px; cursor: pointer; }
+.qreact__grid button:active { transform: scale(.9); }
+.qreact__label { color: var(--cream-dim); font-size: 11px; font-weight: 700; }
+.qreact__mute { display: flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--cream-dim); font: inherit; font-size: 15px; cursor: pointer; padding: 2px; }
+.qreact__mute small { font-size: 11px; }
+.qreact__targets { display: grid; gap: 4px; }
+.qreact__targets button { padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.07); color: var(--cream); font: inherit; font-weight: 700; cursor: pointer; }
 .qreact__layer { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
-.qreact__bubble { position: absolute; bottom: 30%; display: flex; flex-direction: column; align-items: center; animation: qreact-up 2.4s ease-out forwards; }
-.qreact__emoji { font-size: 44px; line-height: 1; }
-.qreact__bubble small { margin-top: 2px; padding: 2px 8px; border-radius: 99px; background: rgba(9, 34, 30, 0.9); font-size: 11px; font-weight: 700; color: var(--cream); }
-@keyframes qreact-up { 0% { transform: translateY(40px) scale(.5); opacity: 0; } 15% { transform: translateY(0) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-220px) scale(.9); opacity: 0; } }
+.qreact__bubble { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); animation: qreact-up 2.4s ease-out forwards; }
+.qreact__emoji { font-size: 42px; line-height: 1; }
+.qreact__bubble small { margin-top: 2px; padding: 2px 8px; border-radius: 99px; background: rgba(9, 34, 30, 0.9); font-size: 11px; font-weight: 700; color: var(--cream); white-space: nowrap; }
+@keyframes qreact-up { 0% { translate: -50% -30%; scale: .5; opacity: 0; } 15% { translate: -50% -60%; scale: 1.15; opacity: 1; } 70% { opacity: 1; } 100% { translate: -50% -260%; scale: .9; opacity: 0; } }
+
+/* Atilan tepki: gonderenden hedefe yay cizerek ucar, carpinca efekt */
+.qthrow { position: absolute; width: 0; height: 0; }
+.qthrow__item { position: absolute; left: 0; top: 0; font-size: 34px; line-height: 1; translate: -50% -50%; animation: qthrow-x .75s linear forwards; }
+.qthrow__item { --mid: -70px; }
+@keyframes qthrow-x {
+  0% { transform: translate(var(--fx), var(--fy)) rotate(0) scale(.8); }
+  50% { transform: translate(calc(var(--fx) / 2), calc(var(--fy) / 2 + var(--mid))) rotate(360deg) scale(1.25); }
+  100% { transform: translate(0, 0) rotate(720deg) scale(1); }
+}
+.qthrow.is-hit .qthrow__item { animation: qthrow-stick 1.3s ease forwards; }
+@keyframes qthrow-stick { 0% { transform: scale(1.3, .7); } 20% { transform: scale(.9, 1.1); } 70% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.qthrow__impact { position: absolute; left: 0; top: 0; width: 70px; height: 70px; translate: -50% -50%; border-radius: 50%; animation: qthrow-boom 1.2s ease-out forwards; }
+@keyframes qthrow-boom { 0% { scale: .2; opacity: .95; } 25% { scale: 1.1; } 100% { scale: 1.25; opacity: 0; } }
+.qthrow--splat-red .qthrow__impact { background: radial-gradient(circle, rgba(220, 40, 30, .9) 0 30%, rgba(220, 40, 30, .55) 31% 45%, transparent 46%), conic-gradient(from 10deg, rgba(220,40,30,.8) 0 8%, transparent 0 18%, rgba(220,40,30,.8) 0 24%, transparent 0 40%, rgba(220,40,30,.8) 0 46%, transparent 0 62%, rgba(220,40,30,.8) 0 70%, transparent 0 85%, rgba(220,40,30,.8) 0 90%, transparent 0); border-radius: 46% 54% 50% 50%; }
+.qthrow--splat-yellow .qthrow__impact { background: radial-gradient(circle at 50% 50%, #ffc928 0 22%, #fffbe8 23% 46%, transparent 47%); }
+.qthrow--pop .qthrow__impact { background: radial-gradient(circle, transparent 40%, rgba(255, 110, 160, .8) 42% 48%, transparent 50%); }
+.qthrow--flash .qthrow__impact { background: radial-gradient(circle, #fff 0 20%, rgba(255, 230, 90, .85) 21% 45%, transparent 60%); }
+.qthrow--petals .qthrow__impact { background: radial-gradient(circle, rgba(255, 120, 150, .5), transparent 60%); }
+.qthrow__petals i { position: absolute; left: 0; top: 0; width: 10px; height: 14px; border-radius: 50% 50% 50% 0; background: #e8344e; animation: petal 1.2s ease-out forwards; }
+@keyframes petal { 0% { transform: rotate(var(--a)) translateY(0) scale(.4); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-46px) rotate(120deg) scale(1); opacity: 0; } }
 
 /* Ana ekran: gunluk gorev karti */
 .taskcard { margin: 14px 0 10px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(180deg, rgba(31, 122, 100, 0.35), rgba(13, 59, 52, 0.6)); border: 1px solid rgba(243, 201, 105, 0.35); }

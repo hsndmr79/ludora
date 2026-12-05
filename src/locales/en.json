@@ -1448,7 +1448,9 @@
     "react": "Quick reaction",
     "reactMute": "Mute reactions",
     "reactUnmute": "Unmute reactions",
-    "yourTurn": "Your turn!"
+    "yourTurn": "Your turn!",
+    "throw": "Throw:",
+    "throwAt": "throw at whom?"
   },
   "league": {
     "bronze": "Bronze League",
