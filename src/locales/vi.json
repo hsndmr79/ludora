@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "Cùng chơi nào", "preparing": "Đang chuẩn bị bàn…", "language": "Ngôn ngữ" },
-  "common": { "back": "Quay lại", "howToPlay": "Cách chơi?", "backToMenu": "Menu chính", "gotIt": "Đã hiểu", "cancel": "Hủy", "bot": "Bot", "close": "Đóng" },
-  "nav": { "main": "Menu chính", "home": "Trò chơi", "social": "Bạn bè", "messages": "Tin nhắn", "shop": "Cửa hàng", "profile": "Hồ sơ" },
+  "app": {
+    "tagline": "Cùng chơi nào",
+    "preparing": "Đang chuẩn bị bàn…",
+    "language": "Ngôn ngữ"
+  },
+  "common": {
+    "back": "Quay lại",
+    "howToPlay": "Cách chơi?",
+    "backToMenu": "Menu chính",
+    "gotIt": "Đã hiểu",
+    "cancel": "Hủy",
+    "bot": "Bot",
+    "close": "Đóng"
+  },
+  "nav": {
+    "main": "Menu chính",
+    "home": "Trò chơi",
+    "social": "Bạn bè",
+    "messages": "Tin nhắn",
+    "shop": "Cửa hàng",
+    "profile": "Hồ sơ"
+  },
   "home": {
-    "games": "Trò chơi", "practice": "Luyện tập", "inProgress": "Sắp có", "pistiSetup": "Bàn Pişti", "players": "Người chơi", "playersN": "{{n}} người", "mode": "Chế độ", "teams": "Theo cặp", "solo": "Đơn", "target": "Điểm mục tiêu",
-    "botsNote": "Ghế trống được lấp bằng người chơi máy có nhãn “Bot”.", "start": "Bắt đầu", "deck": "Kiểu bài", "deck_classic": "Cổ điển", "deck_ludora": "Ludora",
-    "credits": "Hình bài cổ điển: Chris Aguilar (Vector Playing Cards), giấy phép:", "tavlaSetup": "Bàn Tavla", "matchLength": "Độ dài trận", "points": "{{n}} điểm",
-    "tavlaNote": "Đối thủ là người chơi máy (“Bot”). Tavla dễ chơi hơn khi xoay ngang màn hình.", "okeySetup": "Bàn Okey", "okeyMode": "Kiểu chơi", "okeyMode_classic": "Okey cổ điển", "okeyMode_canak": "Çanak Okey (hũ thưởng)",
-    "okeyNote": "Bạn chơi cùng 3 người chơi máy (“Bot”). Mọi người bắt đầu với 20 điểm.", "okeyNoteCanak": "Mỗi ván thêm chip vào hũ. Ai kết thúc bằng okey hoặc bằng đôi sẽ thắng cả hũ.",
-    "setup101": "Bàn 101 Okey", "handsCount": "Bao nhiêu ván?", "handsN": "{{n}} ván", "note101": "Bạn chơi cùng 3 người chơi máy (“Bot”). Chơi theo cặp thì người đối diện là đồng đội. Tổng điểm thấp nhất thắng.",
-    "practiceVsBot": "Luyện với bot", "practiceVsBotDesc": "Chơi với máy, không cần internet.", "playOnline": "Chơi trực tuyến", "playOnlineDesc": "Người chơi thật cùng bàn. Sau 30 giây ghế trống sẽ có bot.",
-    "learn": "Cách chơi", "learnDesc": "Học luật từng bước bằng hình ảnh"
+    "games": "Trò chơi",
+    "practice": "Luyện tập",
+    "inProgress": "Sắp có",
+    "pistiSetup": "Bàn Pişti",
+    "players": "Người chơi",
+    "playersN": "{{n}} người",
+    "mode": "Chế độ",
+    "teams": "Theo cặp",
+    "solo": "Đơn",
+    "target": "Điểm mục tiêu",
+    "botsNote": "Ghế trống được lấp bằng người chơi máy có nhãn “Bot”.",
+    "start": "Bắt đầu",
+    "deck": "Kiểu bài",
+    "deck_classic": "Cổ điển",
+    "deck_ludora": "Ludora",
+    "credits": "Hình bài cổ điển: Chris Aguilar (Vector Playing Cards), giấy phép:",
+    "tavlaSetup": "Bàn Tavla",
+    "matchLength": "Độ dài trận",
+    "points": "{{n}} điểm",
+    "tavlaNote": "Đối thủ là người chơi máy (“Bot”). Tavla dễ chơi hơn khi xoay ngang màn hình.",
+    "okeySetup": "Bàn Okey",
+    "okeyMode": "Kiểu chơi",
+    "okeyMode_classic": "Okey cổ điển",
+    "okeyMode_canak": "Çanak Okey (hũ thưởng)",
+    "okeyNote": "Bạn chơi cùng 3 người chơi máy (“Bot”). Mọi người bắt đầu với 20 điểm.",
+    "okeyNoteCanak": "Mỗi ván thêm chip vào hũ. Ai kết thúc bằng okey hoặc bằng đôi sẽ thắng cả hũ.",
+    "setup101": "Bàn 101 Okey",
+    "handsCount": "Bao nhiêu ván?",
+    "handsN": "{{n}} ván",
+    "note101": "Bạn chơi cùng 3 người chơi máy (“Bot”). Chơi theo cặp thì người đối diện là đồng đội. Tổng điểm thấp nhất thắng.",
+    "practiceVsBot": "Luyện với bot",
+    "practiceVsBotDesc": "Chơi với máy, không cần internet.",
+    "playOnline": "Chơi trực tuyến",
+    "playOnlineDesc": "Người chơi thật cùng bàn. Sau 120 giây ghế trống sẽ có bot.",
+    "learn": "Cách chơi",
+    "learnDesc": "Học luật từng bước bằng hình ảnh"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Ăn chồng bài bằng lá cùng giá trị hoặc lá J." },
-    "tavla": { "name": "Tavla", "desc": "Cờ backgammon: tung xúc xắc, đưa quân về nhà." },
-    "okey": { "name": "Okey", "desc": "Rummy với quân bài: xếp dãy và nhóm để thắng." },
-    "okey101": { "name": "101 Okey", "desc": "Mở bài với 101 điểm, gắn thêm quân, tránh điểm phạt." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Ăn chồng bài bằng lá cùng giá trị hoặc lá J."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Cờ backgammon: tung xúc xắc, đưa quân về nhà."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Rummy với quân bài: xếp dãy và nhóm để thắng."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "Mở bài với 101 điểm, gắn thêm quân, tránh điểm phạt."
+    }
   },
-  "gate": { "welcome": "Chào mừng đến Ludora!", "intro": "Chơi Pişti, Tavla (backgammon), Okey và 101 Okey cùng các Pioneer khắp thế giới.", "adult": "Ludora chỉ dành cho người từ 18 tuổi trở lên.", "noGambling": "Không cờ bạc: không trò chơi nào thắng hay thua tiền thật hoặc Pi.", "chips": "Chip không thể mua, đổi sang Pi hay tiền, hoặc chuyển cho người khác.", "acceptTerms": "Tôi đã đọc và chấp nhận", "acceptPrivacy": "Tôi đã đọc và chấp nhận", "continue": "Chấp nhận và tiếp tục" },
-  "blocked": { "ageTitle": "Truy cập bị từ chối", "age": "Bạn bị từ chối truy cập các trò chơi này vì bạn chưa đủ 18 tuổi.", "suspendedTitle": "Tài khoản tạm thời bị khóa", "suspended": "Tài khoản của bạn bị khóa một thời gian do vi phạm quy tắc cộng đồng.", "reasonHint": "Tài khoản sẽ tự mở lại khi hết thời hạn.", "appeal": "Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại:", "send": "Gửi khiếu nại", "appealSent": "Đã nhận khiếu nại, chúng tôi sẽ xem xét sớm." },
-  "daily": { "title": "Thưởng đăng nhập hằng tháng", "subtitle": "Nhận thưởng mỗi ngày bạn chơi. Lỡ một ngày không bị mất tiến độ; ngày 🎁 có rương!", "claim": "Nhận thưởng ngày {{day}}", "got": "+{{n}} chip!", "welcomeBack": "Thưởng trở lại: +{{n}}", "chest": "Đã mở rương!", "great": "Tuyệt!", "comeBack": "Ngày mai quay lại nhé" },
-  "salon": { "acemi": "Tân binh", "orta": "Trung cấp", "usta": "Cao thủ", "vip": "VIP", "createNote": "Phòng {{salon}}: phí vào {{stake}} chip, trừ khi ván bắt đầu.", "potInfo": "Phí vào {{stake}} chip · Người thắng nhận {{pot}} chip (10% cho nhà)", "won": "Bạn thắng! +{{n}} chip", "lost": "Lần này chưa được · −{{n}} chip", "xp": "+{{n}} XP", "stake": "Phí vào bàn", "denied": { "level": "Cấp độ của bạn chưa đủ. Trung cấp: 5, Cao thủ: 15, VIP: cấp 30 (thành viên VIP vào không cần cấp).", "chips": "Không đủ chip cho phòng này. Nhận thưởng hằng ngày, xem quảng cáo hoặc chơi phòng thấp hơn." } },
-  "pi": { "login": "Đăng nhập bằng Pi", "loginWhy": "Liên kết tiến độ với tài khoản Pi và nhận dấu Pioneer đã xác minh.", "loginFailed": "Không đăng nhập được bằng Pi. Hãy mở Ludora trong Pi Browser và thử lại." },
-  "legal": { "menu": "Pháp lý", "updated": "Cập nhật: {{date}}", "draft": "Đây là bản nháp và sẽ được luật sư xem xét trước khi ra mắt.", "terms": "Điều khoản sử dụng", "privacy": "Chính sách quyền riêng tư" },
-  "settings": { "title": "Cài đặt", "language": "Ngôn ngữ", "app": "Ứng dụng", "account": "Tài khoản", "sound": "Hiệu ứng âm thanh", "reduceMotion": "Giảm hoạt ảnh", "lightTheme": "Giao diện sáng", "tips": "Mẹo", "globalBanners": "Thông báo chung", "pranks": "Phản ứng trêu đùa", "delete": "Xóa tài khoản" },
-  "chat": { "title": "Trò chuyện", "placeholder": "Nhập tin nhắn…", "send": "Gửi", "empty": "Chưa có tin nhắn. Hãy chào trước nhé!", "translate": "Dịch" },
-  "tasks": { "title": "Nhiệm vụ", "claim": "Nhận" },
-  "title": { "caylak": "Lính mới", "cirak": "Học việc", "acemi": "Tập sự", "kalfa": "Thợ lành nghề", "usta": "Cao thủ", "buyukusta": "Đại cao thủ", "ustat": "Bậc thầy", "efsane": "Huyền thoại" }
+  "gate": {
+    "welcome": "Chào mừng đến Ludora!",
+    "intro": "Chơi Pişti, Tavla (backgammon), Okey và 101 Okey cùng các Pioneer khắp thế giới.",
+    "adult": "Ludora chỉ dành cho người từ 18 tuổi trở lên.",
+    "noGambling": "Không cờ bạc: không trò chơi nào thắng hay thua tiền thật hoặc Pi.",
+    "chips": "Chip không thể mua, đổi sang Pi hay tiền, hoặc chuyển cho người khác.",
+    "acceptTerms": "Tôi đã đọc và chấp nhận",
+    "acceptPrivacy": "Tôi đã đọc và chấp nhận",
+    "continue": "Chấp nhận và tiếp tục"
+  },
+  "blocked": {
+    "ageTitle": "Truy cập bị từ chối",
+    "age": "Bạn bị từ chối truy cập các trò chơi này vì bạn chưa đủ 18 tuổi.",
+    "suspendedTitle": "Tài khoản tạm thời bị khóa",
+    "suspended": "Tài khoản của bạn bị khóa một thời gian do vi phạm quy tắc cộng đồng.",
+    "reasonHint": "Tài khoản sẽ tự mở lại khi hết thời hạn.",
+    "appeal": "Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại:",
+    "send": "Gửi khiếu nại",
+    "appealSent": "Đã nhận khiếu nại, chúng tôi sẽ xem xét sớm."
+  },
+  "daily": {
+    "title": "Thưởng đăng nhập hằng tháng",
+    "subtitle": "Nhận thưởng mỗi ngày bạn chơi. Lỡ một ngày không bị mất tiến độ; ngày 🎁 có rương!",
+    "claim": "Nhận thưởng ngày {{day}}",
+    "got": "+{{n}} chip!",
+    "welcomeBack": "Thưởng trở lại: +{{n}}",
+    "chest": "Đã mở rương!",
+    "great": "Tuyệt!",
+    "comeBack": "Ngày mai quay lại nhé"
+  },
+  "salon": {
+    "acemi": "Tân binh",
+    "orta": "Trung cấp",
+    "usta": "Cao thủ",
+    "vip": "VIP",
+    "createNote": "Phòng {{salon}}: phí vào {{stake}} chip, trừ khi ván bắt đầu.",
+    "potInfo": "Phí vào {{stake}} chip · Người thắng nhận {{pot}} chip (10% cho nhà)",
+    "won": "Bạn thắng! +{{n}} chip",
+    "lost": "Lần này chưa được · −{{n}} chip",
+    "xp": "+{{n}} XP",
+    "stake": "Phí vào bàn",
+    "denied": {
+      "level": "Cấp độ của bạn chưa đủ. Trung cấp: 5, Cao thủ: 15, VIP: cấp 30 (thành viên VIP vào không cần cấp).",
+      "chips": "Không đủ chip cho phòng này. Nhận thưởng hằng ngày, xem quảng cáo hoặc chơi phòng thấp hơn."
+    }
+  },
+  "pi": {
+    "login": "Đăng nhập bằng Pi",
+    "loginWhy": "Liên kết tiến độ với tài khoản Pi và nhận dấu Pioneer đã xác minh.",
+    "loginFailed": "Không đăng nhập được bằng Pi. Hãy mở Ludora trong Pi Browser và thử lại."
+  },
+  "legal": {
+    "menu": "Pháp lý",
+    "updated": "Cập nhật: {{date}}",
+    "draft": "Đây là bản nháp và sẽ được luật sư xem xét trước khi ra mắt.",
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách quyền riêng tư"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "language": "Ngôn ngữ",
+    "app": "Ứng dụng",
+    "account": "Tài khoản",
+    "sound": "Hiệu ứng âm thanh",
+    "reduceMotion": "Giảm hoạt ảnh",
+    "lightTheme": "Giao diện sáng",
+    "tips": "Mẹo",
+    "globalBanners": "Thông báo chung",
+    "pranks": "Phản ứng trêu đùa",
+    "delete": "Xóa tài khoản"
+  },
+  "chat": {
+    "title": "Trò chuyện",
+    "placeholder": "Nhập tin nhắn…",
+    "send": "Gửi",
+    "empty": "Chưa có tin nhắn. Hãy chào trước nhé!",
+    "translate": "Dịch"
+  },
+  "tasks": {
+    "title": "Nhiệm vụ",
+    "claim": "Nhận"
+  },
+  "title": {
+    "caylak": "Lính mới",
+    "cirak": "Học việc",
+    "acemi": "Tập sự",
+    "kalfa": "Thợ lành nghề",
+    "usta": "Cao thủ",
+    "buyukusta": "Đại cao thủ",
+    "ustat": "Bậc thầy",
+    "efsane": "Huyền thoại"
+  }
 }

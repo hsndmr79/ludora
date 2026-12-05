@@ -353,7 +353,24 @@ async function setPhoto(user: any, _p: any, body: any) {
   return { ok: true, url };
 }
 
+/** Masa acildiktan sonra oyuncu bekleme suresi; dolmazsa bos sandalyelere bot oturur. */
+const TABLE_WAIT_MS = 120_000;
+
 const ROOM_OPS = {
+  /** Masa sahibi masayi disaridan izlemeye acar / kapatir. */
+  async setSpectators(user, _p, body) {
+    const { data: room } = await admin.from('rooms').select('id,host,status,tournament_id').eq('id', body.roomId).maybeSingle();
+    if (!room) throw new HttpError(404, 'room not found');
+    if (room.host !== user.id) throw new HttpError(403, 'spec:notHost');
+    if (room.tournament_id) throw new HttpError(403, 'spec:tournament');
+    const on = !!body.on;
+    await admin.from('rooms').update({ spectators: on }).eq('id', room.id);
+    if (!on) {
+      await admin.from('room_watchers').delete().eq('room_id', room.id);
+      await admin.from('watch_hands').delete().eq('room_id', room.id);
+    }
+    return { ok: true, spectators: on };
+  },
   quickMatch,
   spectate,
   liveTables,
@@ -535,7 +552,7 @@ Deno.serve(async (req) => {
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: room, error } = await admin
         .from('rooms')
-        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false })
+        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false, bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() })
         .select()
         .single();
       if (error) throw new HttpError(500, error.message);
@@ -558,7 +575,9 @@ Deno.serve(async (req) => {
         const { data: inv } = await admin.from('inbox').select('id').eq('user_id', user.id).eq('kind', 'invite').contains('data', { roomId: room.id }).gte('created_at', since).limit(1);
         if (!inv?.length) throw new HttpError(403, 'room:password');
       }
-      const free = seats.find((s) => !s.user_id && !s.is_bot);
+      // Oyuncu salonda dokundugu bos sandalyeye oturur; o arada dolduysa baska bos sandalyeye
+      const want = Number.isInteger(body.seat) ? seats.find((s) => s.seat === body.seat && !s.user_id && !s.is_bot) : null;
+      const free = want ?? seats.find((s) => !s.user_id && !s.is_bot);
       if (!free) throw new HttpError(409, 'room full');
       const prof = await getOrCreateProfile(user);
       gate(prof);

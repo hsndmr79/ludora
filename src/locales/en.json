@@ -48,7 +48,7 @@
     "practiceVsBot": "Practice vs bots",
     "practiceVsBotDesc": "With computer players, no internet needed.",
     "playOnline": "Play online",
-    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 30 seconds.",
+    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 2 minutes.",
     "learn": "How to play",
     "learnDesc": "Learn the rules step by step with pictures"
   },
@@ -282,7 +282,7 @@
     "tableOf": "{{name}}'s table",
     "join": "Join",
     "testTip": "Tip: to test alone, sit at the same table from your phone and your computer.",
-    "botsAfter": "Players who do not arrive within 30 seconds are replaced by bots.",
+    "botsAfter": "Players who do not arrive within 2 minutes are replaced by bots.",
     "waitingPlayers": "Waiting for players",
     "emptySeat": "Empty seat",
     "botsIn": "Bots will fill empty seats in {{n}} s",
@@ -326,7 +326,13 @@
     "watch": "Watch",
     "onlineNow": "{{n}} in the salon",
     "onlineNone": "Nobody else in the salon right now",
-    "allPlayers": "All"
+    "allPlayers": "All",
+    "sumPlaying": "tables playing",
+    "sumWaiting": "tables waiting for players",
+    "sitHere": "Sit",
+    "botsInMin": "Bots take empty seats in {{t}}",
+    "spectatorsOn": "Open to spectators",
+    "spectatorsOff": "Closed to spectators"
   },
   "profile": {
     "title": "Profile",
@@ -510,7 +516,9 @@
       "channel": "You can’t write in this chat.",
       "failed": "Message could not be sent."
     },
-    "emoji": "Emoji"
+    "emoji": "Emoji",
+    "sendGift": "Send a gift",
+    "profile": "Profile"
   },
   "card": {
     "title": "Player card",
@@ -1141,7 +1149,7 @@
     },
     "bots": {
       "q": "What are bots?",
-      "a": "If not enough players join a table within 30 seconds, computer players fill the empty seats. Bots are always labelled “Bot”."
+      "a": "If not enough players join a table within 2 minutes, computer players fill the empty seats. Bots are always labelled “Bot”."
     },
     "disconnect": {
       "q": "What if I disconnect?",

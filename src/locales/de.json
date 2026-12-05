@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "Gemeinsam spielen", "preparing": "Die Tische werden vorbereitet…", "language": "Sprache" },
-  "common": { "back": "Zurück", "howToPlay": "Wie spielt man?", "backToMenu": "Hauptmenü", "gotIt": "Verstanden", "cancel": "Abbrechen", "bot": "Bot", "close": "Schließen" },
-  "nav": { "main": "Hauptmenü", "home": "Spiele", "social": "Sozial", "messages": "Nachrichten", "shop": "Shop", "profile": "Profil" },
+  "app": {
+    "tagline": "Gemeinsam spielen",
+    "preparing": "Die Tische werden vorbereitet…",
+    "language": "Sprache"
+  },
+  "common": {
+    "back": "Zurück",
+    "howToPlay": "Wie spielt man?",
+    "backToMenu": "Hauptmenü",
+    "gotIt": "Verstanden",
+    "cancel": "Abbrechen",
+    "bot": "Bot",
+    "close": "Schließen"
+  },
+  "nav": {
+    "main": "Hauptmenü",
+    "home": "Spiele",
+    "social": "Sozial",
+    "messages": "Nachrichten",
+    "shop": "Shop",
+    "profile": "Profil"
+  },
   "home": {
-    "games": "Spiele", "practice": "Üben", "inProgress": "Demnächst", "pistiSetup": "Pişti-Tisch", "players": "Spieler", "playersN": "{{n}} Spieler", "mode": "Modus", "teams": "Partner", "solo": "Einzeln", "target": "Zielpunktzahl",
-    "botsNote": "Freie Plätze werden von Computerspielern mit der Kennzeichnung „Bot“ besetzt.", "start": "Starten", "deck": "Kartendesign", "deck_classic": "Klassisch", "deck_ludora": "Ludora",
-    "credits": "Klassische Kartengrafik: Chris Aguilar (Vector Playing Cards), Lizenz:", "tavlaSetup": "Tavla-Tisch", "matchLength": "Matchlänge", "points": "{{n}} Punkte",
-    "tavlaNote": "Dein Gegner ist ein Computerspieler („Bot“). Tavla spielt sich im Querformat leichter.", "okeySetup": "Okey-Tisch", "okeyMode": "Spielart", "okeyMode_classic": "Klassisches Okey", "okeyMode_canak": "Çanak Okey (Topf)",
-    "okeyNote": "Du spielst mit 3 Computerspielern („Bot“). Alle starten mit 20 Punkten.", "okeyNoteCanak": "Jede Runde füllt den Topf. Wer mit dem Okey oder mit Paaren beendet, gewinnt den ganzen Topf.",
-    "setup101": "101-Okey-Tisch", "handsCount": "Wie viele Runden?", "handsN": "{{n}} Runden", "note101": "Du spielst mit 3 Computerspielern („Bot“). Im Partnermodus ist der Spieler gegenüber dein Partner. Die niedrigste Gesamtpunktzahl gewinnt.",
-    "practiceVsBot": "Gegen Bots üben", "practiceVsBotDesc": "Mit Computerspielern, ohne Internet.", "playOnline": "Online spielen", "playOnlineDesc": "Echte Spieler am selben Tisch. Freie Plätze werden nach 30 Sekunden mit Bots besetzt.",
-    "learn": "Spielanleitung", "learnDesc": "Lerne die Regeln Schritt für Schritt mit Bildern"
+    "games": "Spiele",
+    "practice": "Üben",
+    "inProgress": "Demnächst",
+    "pistiSetup": "Pişti-Tisch",
+    "players": "Spieler",
+    "playersN": "{{n}} Spieler",
+    "mode": "Modus",
+    "teams": "Partner",
+    "solo": "Einzeln",
+    "target": "Zielpunktzahl",
+    "botsNote": "Freie Plätze werden von Computerspielern mit der Kennzeichnung „Bot“ besetzt.",
+    "start": "Starten",
+    "deck": "Kartendesign",
+    "deck_classic": "Klassisch",
+    "deck_ludora": "Ludora",
+    "credits": "Klassische Kartengrafik: Chris Aguilar (Vector Playing Cards), Lizenz:",
+    "tavlaSetup": "Tavla-Tisch",
+    "matchLength": "Matchlänge",
+    "points": "{{n}} Punkte",
+    "tavlaNote": "Dein Gegner ist ein Computerspieler („Bot“). Tavla spielt sich im Querformat leichter.",
+    "okeySetup": "Okey-Tisch",
+    "okeyMode": "Spielart",
+    "okeyMode_classic": "Klassisches Okey",
+    "okeyMode_canak": "Çanak Okey (Topf)",
+    "okeyNote": "Du spielst mit 3 Computerspielern („Bot“). Alle starten mit 20 Punkten.",
+    "okeyNoteCanak": "Jede Runde füllt den Topf. Wer mit dem Okey oder mit Paaren beendet, gewinnt den ganzen Topf.",
+    "setup101": "101-Okey-Tisch",
+    "handsCount": "Wie viele Runden?",
+    "handsN": "{{n}} Runden",
+    "note101": "Du spielst mit 3 Computerspielern („Bot“). Im Partnermodus ist der Spieler gegenüber dein Partner. Die niedrigste Gesamtpunktzahl gewinnt.",
+    "practiceVsBot": "Gegen Bots üben",
+    "practiceVsBotDesc": "Mit Computerspielern, ohne Internet.",
+    "playOnline": "Online spielen",
+    "playOnlineDesc": "Echte Spieler am selben Tisch. Freie Plätze werden nach 120 Sekunden mit Bots besetzt.",
+    "learn": "Spielanleitung",
+    "learnDesc": "Lerne die Regeln Schritt für Schritt mit Bildern"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Nimm den Stapel mit einer passenden Karte oder einem Buben." },
-    "tavla": { "name": "Tavla", "desc": "Backgammon: würfeln und die Steine nach Hause bringen." },
-    "okey": { "name": "Okey", "desc": "Rommé mit Steinen: bilde Reihen und Gruppen." },
-    "okey101": { "name": "101 Okey", "desc": "Mit 101 Punkten auslegen, anlegen, Strafpunkte vermeiden." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Nimm den Stapel mit einer passenden Karte oder einem Buben."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Backgammon: würfeln und die Steine nach Hause bringen."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Rommé mit Steinen: bilde Reihen und Gruppen."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "Mit 101 Punkten auslegen, anlegen, Strafpunkte vermeiden."
+    }
   },
-  "gate": { "welcome": "Willkommen bei Ludora!", "intro": "Spiele Pişti, Tavla (Backgammon), Okey und 101 Okey mit Pioneers aus aller Welt.", "adult": "Ludora ist nur für Nutzer ab 18 Jahren.", "noGambling": "Kein Glücksspiel: In keinem Spiel kann echtes Geld oder Pi gewonnen oder verloren werden.", "chips": "Chips können nicht gekauft, in Pi oder Geld umgetauscht oder übertragen werden.", "acceptTerms": "Ich habe gelesen und akzeptiere die", "acceptPrivacy": "Ich habe gelesen und akzeptiere die", "continue": "Akzeptieren und weiter" },
-  "blocked": { "ageTitle": "Zugriff verweigert", "age": "Der Zugang zu diesen Spielen wurde verweigert, da Sie unter 18 Jahre alt sind.", "suspendedTitle": "Dein Konto ist vorübergehend gesperrt", "suspended": "Dein Konto wurde wegen Verstößen gegen die Community-Regeln vorübergehend gesperrt.", "reasonHint": "Es wird nach Ablauf der Frist automatisch wieder freigegeben.", "appeal": "Wenn du denkst, dass dies ein Fehler ist, lege Einspruch ein:", "send": "Einspruch senden", "appealSent": "Dein Einspruch ist eingegangen und wird bald geprüft." },
-  "daily": { "title": "Monatliche Login-Belohnung", "subtitle": "Hol dir an jedem Spieltag deine Belohnung. Ein verpasster Tag setzt nichts zurück; an 🎁-Tagen gibt es Truhen!", "claim": "Belohnung für Tag {{day}} abholen", "got": "+{{n}} Chips!", "welcomeBack": "Willkommen-zurück-Bonus: +{{n}}", "chest": "Truhe geöffnet!", "great": "Super!", "comeBack": "Komm morgen wieder" },
-  "salon": { "acemi": "Anfänger", "orta": "Mittel", "usta": "Meister", "vip": "VIP", "createNote": "Raum {{salon}}: Einsatz {{stake}} Chips, wird bei Spielbeginn abgezogen.", "potInfo": "Einsatz {{stake}} Chips · Gewinner erhält {{pot}} Chips (10 % Hausanteil)", "won": "Gewonnen! +{{n}} Chips", "lost": "Diesmal nicht · −{{n}} Chips", "xp": "+{{n}} EP", "stake": "Tischeinsatz", "denied": { "level": "Dein Level reicht noch nicht. Mittel: 5, Meister: 15, VIP: Level 30 (VIP-Mitglieder ohne Levelgrenze).", "chips": "Nicht genug Chips für diesen Raum. Hol deine Tagesbelohnung, schau eine Werbung oder spiele in einem niedrigeren Raum." } },
-  "pi": { "login": "Mit Pi anmelden", "loginWhy": "Verknüpfe deinen Fortschritt mit deinem Pi-Konto und erhalte das Verifiziert-Abzeichen.", "loginFailed": "Anmeldung mit Pi fehlgeschlagen. Öffne Ludora im Pi Browser und versuche es erneut." },
-  "legal": { "menu": "Rechtliches", "updated": "Aktualisiert: {{date}}", "draft": "Dieser Text ist ein Entwurf und wird vor dem Start juristisch geprüft.", "terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung" },
-  "settings": { "title": "Einstellungen", "language": "Sprache", "app": "App", "account": "Konto", "sound": "Soundeffekte", "reduceMotion": "Animationen reduzieren", "lightTheme": "Helles Design", "tips": "Tipps", "globalBanners": "Globale Ankündigungen", "pranks": "Spaß-Reaktionen", "delete": "Mein Konto löschen" },
-  "chat": { "title": "Chat", "placeholder": "Nachricht schreiben…", "send": "Senden", "empty": "Noch keine Nachrichten. Sag zuerst Hallo!", "translate": "Übersetzen" },
-  "tasks": { "title": "Aufgaben", "claim": "Abholen" },
-  "title": { "caylak": "Neuling", "cirak": "Lehrling", "acemi": "Novize", "kalfa": "Geselle", "usta": "Meister", "buyukusta": "Großmeister", "ustat": "Virtuose", "efsane": "Legende" }
+  "gate": {
+    "welcome": "Willkommen bei Ludora!",
+    "intro": "Spiele Pişti, Tavla (Backgammon), Okey und 101 Okey mit Pioneers aus aller Welt.",
+    "adult": "Ludora ist nur für Nutzer ab 18 Jahren.",
+    "noGambling": "Kein Glücksspiel: In keinem Spiel kann echtes Geld oder Pi gewonnen oder verloren werden.",
+    "chips": "Chips können nicht gekauft, in Pi oder Geld umgetauscht oder übertragen werden.",
+    "acceptTerms": "Ich habe gelesen und akzeptiere die",
+    "acceptPrivacy": "Ich habe gelesen und akzeptiere die",
+    "continue": "Akzeptieren und weiter"
+  },
+  "blocked": {
+    "ageTitle": "Zugriff verweigert",
+    "age": "Der Zugang zu diesen Spielen wurde verweigert, da Sie unter 18 Jahre alt sind.",
+    "suspendedTitle": "Dein Konto ist vorübergehend gesperrt",
+    "suspended": "Dein Konto wurde wegen Verstößen gegen die Community-Regeln vorübergehend gesperrt.",
+    "reasonHint": "Es wird nach Ablauf der Frist automatisch wieder freigegeben.",
+    "appeal": "Wenn du denkst, dass dies ein Fehler ist, lege Einspruch ein:",
+    "send": "Einspruch senden",
+    "appealSent": "Dein Einspruch ist eingegangen und wird bald geprüft."
+  },
+  "daily": {
+    "title": "Monatliche Login-Belohnung",
+    "subtitle": "Hol dir an jedem Spieltag deine Belohnung. Ein verpasster Tag setzt nichts zurück; an 🎁-Tagen gibt es Truhen!",
+    "claim": "Belohnung für Tag {{day}} abholen",
+    "got": "+{{n}} Chips!",
+    "welcomeBack": "Willkommen-zurück-Bonus: +{{n}}",
+    "chest": "Truhe geöffnet!",
+    "great": "Super!",
+    "comeBack": "Komm morgen wieder"
+  },
+  "salon": {
+    "acemi": "Anfänger",
+    "orta": "Mittel",
+    "usta": "Meister",
+    "vip": "VIP",
+    "createNote": "Raum {{salon}}: Einsatz {{stake}} Chips, wird bei Spielbeginn abgezogen.",
+    "potInfo": "Einsatz {{stake}} Chips · Gewinner erhält {{pot}} Chips (10 % Hausanteil)",
+    "won": "Gewonnen! +{{n}} Chips",
+    "lost": "Diesmal nicht · −{{n}} Chips",
+    "xp": "+{{n}} EP",
+    "stake": "Tischeinsatz",
+    "denied": {
+      "level": "Dein Level reicht noch nicht. Mittel: 5, Meister: 15, VIP: Level 30 (VIP-Mitglieder ohne Levelgrenze).",
+      "chips": "Nicht genug Chips für diesen Raum. Hol deine Tagesbelohnung, schau eine Werbung oder spiele in einem niedrigeren Raum."
+    }
+  },
+  "pi": {
+    "login": "Mit Pi anmelden",
+    "loginWhy": "Verknüpfe deinen Fortschritt mit deinem Pi-Konto und erhalte das Verifiziert-Abzeichen.",
+    "loginFailed": "Anmeldung mit Pi fehlgeschlagen. Öffne Ludora im Pi Browser und versuche es erneut."
+  },
+  "legal": {
+    "menu": "Rechtliches",
+    "updated": "Aktualisiert: {{date}}",
+    "draft": "Dieser Text ist ein Entwurf und wird vor dem Start juristisch geprüft.",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "app": "App",
+    "account": "Konto",
+    "sound": "Soundeffekte",
+    "reduceMotion": "Animationen reduzieren",
+    "lightTheme": "Helles Design",
+    "tips": "Tipps",
+    "globalBanners": "Globale Ankündigungen",
+    "pranks": "Spaß-Reaktionen",
+    "delete": "Mein Konto löschen"
+  },
+  "chat": {
+    "title": "Chat",
+    "placeholder": "Nachricht schreiben…",
+    "send": "Senden",
+    "empty": "Noch keine Nachrichten. Sag zuerst Hallo!",
+    "translate": "Übersetzen"
+  },
+  "tasks": {
+    "title": "Aufgaben",
+    "claim": "Abholen"
+  },
+  "title": {
+    "caylak": "Neuling",
+    "cirak": "Lehrling",
+    "acemi": "Novize",
+    "kalfa": "Geselle",
+    "usta": "Meister",
+    "buyukusta": "Großmeister",
+    "ustat": "Virtuose",
+    "efsane": "Legende"
+  }
 }

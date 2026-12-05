@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "Ẹ jẹ́ ká ṣeré papọ̀", "preparing": "À ń tò àwọn tábìlì…", "language": "Èdè" },
-  "common": { "back": "Padà", "howToPlay": "Báwo ni a ṣe ń ṣeré?", "backToMenu": "Àkójọ àkọ́kọ́", "gotIt": "Mo ti yé", "cancel": "Fagilé", "bot": "Bọ́ọ̀tì", "close": "Pa á dé" },
-  "nav": { "main": "Àkójọ àkọ́kọ́", "home": "Àwọn eré", "social": "Ọ̀rẹ́", "messages": "Ìfiránṣẹ́", "shop": "Ṣọ́ọ̀bù", "profile": "Profaili" },
+  "app": {
+    "tagline": "Ẹ jẹ́ ká ṣeré papọ̀",
+    "preparing": "À ń tò àwọn tábìlì…",
+    "language": "Èdè"
+  },
+  "common": {
+    "back": "Padà",
+    "howToPlay": "Báwo ni a ṣe ń ṣeré?",
+    "backToMenu": "Àkójọ àkọ́kọ́",
+    "gotIt": "Mo ti yé",
+    "cancel": "Fagilé",
+    "bot": "Bọ́ọ̀tì",
+    "close": "Pa á dé"
+  },
+  "nav": {
+    "main": "Àkójọ àkọ́kọ́",
+    "home": "Àwọn eré",
+    "social": "Ọ̀rẹ́",
+    "messages": "Ìfiránṣẹ́",
+    "shop": "Ṣọ́ọ̀bù",
+    "profile": "Profaili"
+  },
   "home": {
-    "games": "Àwọn eré", "practice": "Ìdánrawò", "inProgress": "Ó ń bọ̀", "pistiSetup": "Tábìlì Pişti", "players": "Àwọn òṣèré", "playersN": "Òṣèré {{n}}", "mode": "Ọ̀nà", "teams": "Méjì-méjì", "solo": "Ẹnìkan", "target": "Àmì tí a ń lé",
-    "botsNote": "Àwọn òṣèré kọ̀ǹpútà tí a sàmì sí “Bọ́ọ̀tì” ni wọ́n ń jókòó sí àwọn ìjókòó òfo.", "start": "Bẹ̀rẹ̀", "deck": "Àwòrán káàdì", "deck_classic": "Àtijọ́", "deck_ludora": "Ludora",
-    "credits": "Àwòrán káàdì àtijọ́: Chris Aguilar (Vector Playing Cards), ìwé-àṣẹ:", "tavlaSetup": "Tábìlì Tavla", "matchLength": "Gígùn ìdíje", "points": "Àmì {{n}}",
-    "tavlaNote": "Alátakò rẹ jẹ́ òṣèré kọ̀ǹpútà (“Bọ́ọ̀tì”). Tavla rọrùn jù nígbà tí ojú fóònù bá wà ní ìbú.", "okeySetup": "Tábìlì Okey", "okeyMode": "Irú eré", "okeyMode_classic": "Okey àtijọ́", "okeyMode_canak": "Çanak Okey (ìkòkò)",
-    "okeyNote": "O ń ṣeré pẹ̀lú òṣèré kọ̀ǹpútà mẹ́ta (“Bọ́ọ̀tì”). Gbogbo ènìyàn ló bẹ̀rẹ̀ pẹ̀lú àmì 20.", "okeyNoteCanak": "Ìyípo kọ̀ọ̀kan ń fi ṣíìpù kún ìkòkò. Ẹni tí ó parí pẹ̀lú okey tàbí pẹ̀lú méjì-méjì ló gba gbogbo ìkòkò.",
-    "setup101": "Tábìlì 101 Okey", "handsCount": "Ìyípo mélòó?", "handsN": "Ìyípo {{n}}", "note101": "O ń ṣeré pẹ̀lú òṣèré kọ̀ǹpútà mẹ́ta (“Bọ́ọ̀tì”). Nínú méjì-méjì, ẹni tí ó jókòó níwájú rẹ ni ẹnìkejì rẹ. Àpapọ̀ àmì tó kéré jù ló borí.",
-    "practiceVsBot": "Ṣe ìdánrawò pẹ̀lú bọ́ọ̀tì", "practiceVsBotDesc": "Pẹ̀lú òṣèré kọ̀ǹpútà, láìsí íńtánẹ́ẹ̀tì.", "playOnline": "Ṣeré lórí ayélujára", "playOnlineDesc": "Àwọn òṣèré gidi lórí tábìlì kan náà. Lẹ́yìn ìṣẹ́jú-àáyá 30, bọ́ọ̀tì máa jókòó sí ìjókòó òfo.",
-    "learn": "Bí a ṣe ń ṣeré", "learnDesc": "Kọ́ àwọn òfin ní ìgbésẹ̀-ìgbésẹ̀ pẹ̀lú àwòrán"
+    "games": "Àwọn eré",
+    "practice": "Ìdánrawò",
+    "inProgress": "Ó ń bọ̀",
+    "pistiSetup": "Tábìlì Pişti",
+    "players": "Àwọn òṣèré",
+    "playersN": "Òṣèré {{n}}",
+    "mode": "Ọ̀nà",
+    "teams": "Méjì-méjì",
+    "solo": "Ẹnìkan",
+    "target": "Àmì tí a ń lé",
+    "botsNote": "Àwọn òṣèré kọ̀ǹpútà tí a sàmì sí “Bọ́ọ̀tì” ni wọ́n ń jókòó sí àwọn ìjókòó òfo.",
+    "start": "Bẹ̀rẹ̀",
+    "deck": "Àwòrán káàdì",
+    "deck_classic": "Àtijọ́",
+    "deck_ludora": "Ludora",
+    "credits": "Àwòrán káàdì àtijọ́: Chris Aguilar (Vector Playing Cards), ìwé-àṣẹ:",
+    "tavlaSetup": "Tábìlì Tavla",
+    "matchLength": "Gígùn ìdíje",
+    "points": "Àmì {{n}}",
+    "tavlaNote": "Alátakò rẹ jẹ́ òṣèré kọ̀ǹpútà (“Bọ́ọ̀tì”). Tavla rọrùn jù nígbà tí ojú fóònù bá wà ní ìbú.",
+    "okeySetup": "Tábìlì Okey",
+    "okeyMode": "Irú eré",
+    "okeyMode_classic": "Okey àtijọ́",
+    "okeyMode_canak": "Çanak Okey (ìkòkò)",
+    "okeyNote": "O ń ṣeré pẹ̀lú òṣèré kọ̀ǹpútà mẹ́ta (“Bọ́ọ̀tì”). Gbogbo ènìyàn ló bẹ̀rẹ̀ pẹ̀lú àmì 20.",
+    "okeyNoteCanak": "Ìyípo kọ̀ọ̀kan ń fi ṣíìpù kún ìkòkò. Ẹni tí ó parí pẹ̀lú okey tàbí pẹ̀lú méjì-méjì ló gba gbogbo ìkòkò.",
+    "setup101": "Tábìlì 101 Okey",
+    "handsCount": "Ìyípo mélòó?",
+    "handsN": "Ìyípo {{n}}",
+    "note101": "O ń ṣeré pẹ̀lú òṣèré kọ̀ǹpútà mẹ́ta (“Bọ́ọ̀tì”). Nínú méjì-méjì, ẹni tí ó jókòó níwájú rẹ ni ẹnìkejì rẹ. Àpapọ̀ àmì tó kéré jù ló borí.",
+    "practiceVsBot": "Ṣe ìdánrawò pẹ̀lú bọ́ọ̀tì",
+    "practiceVsBotDesc": "Pẹ̀lú òṣèré kọ̀ǹpútà, láìsí íńtánẹ́ẹ̀tì.",
+    "playOnline": "Ṣeré lórí ayélujára",
+    "playOnlineDesc": "Àwọn òṣèré gidi lórí tábìlì kan náà. Lẹ́yìn ìṣẹ́jú-àáyá 120, bọ́ọ̀tì máa jókòó sí ìjókòó òfo.",
+    "learn": "Bí a ṣe ń ṣeré",
+    "learnDesc": "Kọ́ àwọn òfin ní ìgbésẹ̀-ìgbésẹ̀ pẹ̀lú àwòrán"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Gba òkìtì náà pẹ̀lú káàdì tó jọra tàbí Jack." },
-    "tavla": { "name": "Tavla", "desc": "Backgammon: ju dáìsì, kó àwọn ẹyọ rẹ wálé." },
-    "okey": { "name": "Okey", "desc": "Rummy pẹ̀lú táìlì: to títẹ̀léra àti àkójọpọ̀." },
-    "okey101": { "name": "101 Okey", "desc": "Ṣí pẹ̀lú àmì 101, fi kún un, yẹra fún ìjìyà." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Gba òkìtì náà pẹ̀lú káàdì tó jọra tàbí Jack."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Backgammon: ju dáìsì, kó àwọn ẹyọ rẹ wálé."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Rummy pẹ̀lú táìlì: to títẹ̀léra àti àkójọpọ̀."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "Ṣí pẹ̀lú àmì 101, fi kún un, yẹra fún ìjìyà."
+    }
   },
-  "gate": { "welcome": "Káàbọ̀ sí Ludora!", "intro": "Ṣe Pişti, Tavla, Okey àti 101 Okey pẹ̀lú àwọn Pioneer láti gbogbo àgbáyé.", "adult": "Ludora wà fún àwọn tí ọjọ́-orí wọn tó ọdún 18 tàbí jù bẹ́ẹ̀ lọ nìkan.", "noGambling": "Kò sí tẹ́tẹ́: kò sí eré kankan tí a ti ń jèrè tàbí pàdánù owó gidi tàbí Pi.", "chips": "A kò lè ra ṣíìpù, pààrọ̀ rẹ̀ sí Pi tàbí owó, tàbí fi ránṣẹ́ sí ẹlòmíràn.", "acceptTerms": "Mo ti kà á mo sì gbà", "acceptPrivacy": "Mo ti kà á mo sì gbà", "continue": "Gbà kí o tẹ̀síwájú" },
-  "blocked": { "ageTitle": "A kọ ìwọlé", "age": "A ti kọ̀ ìyọ̀ǹda fún ọ láti wọ àwọn eré yìí nítorí pé ọjọ́-orí rẹ kò tíì tó ọdún 18.", "suspendedTitle": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀", "suspended": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀ nítorí ìwà tí ó lòdì sí òfin àwùjọ.", "reasonHint": "Yóò ṣí fúnra rẹ̀ nígbà tí àkókò bá parí.", "appeal": "Tí o bá rò pé àṣìṣe ni, fi ẹ̀bẹ̀ ránṣẹ́:", "send": "Fi ẹ̀bẹ̀ ránṣẹ́", "appealSent": "A ti gba ẹ̀bẹ̀ rẹ, a ó yẹ̀ ẹ́ wò láìpẹ́." },
-  "daily": { "title": "Ẹ̀bùn ìwọlé oṣooṣù", "subtitle": "Gba ẹ̀bùn rẹ ní gbogbo ọjọ́ tí o bá ṣeré. Pípàdánù ọjọ́ kan kò pa ìlọsíwájú rẹ rẹ́; àwọn ọjọ́ 🎁 ní àpótí!", "claim": "Gba ẹ̀bùn ọjọ́ {{day}}", "got": "Ṣíìpù +{{n}}!", "welcomeBack": "Ẹ̀bùn ìpadàbọ̀: +{{n}}", "chest": "A ti ṣí àpótí!", "great": "Ó dáa púpọ̀!", "comeBack": "Padà wá lọ́la" },
-  "salon": { "acemi": "Olùbẹ̀rẹ̀", "orta": "Àárín", "usta": "Ọ̀gá", "vip": "VIP", "createNote": "Gbọ̀ngàn {{salon}}: ìwọlé ṣíìpù {{stake}}, a ó yọ ọ́ nígbà tí eré bá bẹ̀rẹ̀.", "potInfo": "Ìwọlé ṣíìpù {{stake}} · Olùborí ń gba ṣíìpù {{pot}} (10% fún ilé)", "won": "O borí! Ṣíìpù +{{n}}", "lost": "Kì í ṣe ìgbà yìí · ṣíìpù −{{n}}", "xp": "XP +{{n}}", "stake": "Owó ìwọlé tábìlì", "denied": { "level": "Ìpele rẹ kò tíì tó. Àárín: 5, Ọ̀gá: 15, VIP: ìpele 30 (àwọn ọmọ VIP ń wọlé láìsí àdéhùn ìpele).", "chips": "Ṣíìpù rẹ kò tó fún gbọ̀ngàn yìí. Gba ẹ̀bùn ojoojúmọ́, wo ìpolówó tàbí ṣeré ní gbọ̀ngàn tó rẹlẹ̀." } },
-  "pi": { "login": "Wọlé pẹ̀lú Pi", "loginWhy": "So ìlọsíwájú rẹ mọ́ àkọọ́lẹ̀ Pi kí o sì gba àmì Pioneer tí a fìdí rẹ̀ múlẹ̀.", "loginFailed": "A kò lè wọlé pẹ̀lú Pi. Ṣí Ludora nínú Pi Browser kí o tún gbìyànjú." },
-  "legal": { "menu": "Òfin", "updated": "Àtúnṣe: {{date}}", "draft": "Àkọsílẹ̀ àkọ́kọ́ ni èyí; agbẹjọ́rò yóò yẹ̀ ẹ́ wò kí a tó ṣe ìfilọ́lẹ̀.", "terms": "Àwọn ìlànà lílò", "privacy": "Ìlànà àṣírí" },
-  "settings": { "title": "Ètò", "language": "Èdè", "app": "Áàpù", "account": "Àkọọ́lẹ̀", "sound": "Ìró", "reduceMotion": "Dín ìṣípòpadà kù", "lightTheme": "Àwọ̀ mímọ́lẹ̀", "tips": "Ìmọ̀ràn", "globalBanners": "Ìkéde gbogbogbò", "pranks": "Ìdáhùn àwàdà", "delete": "Pa àkọọ́lẹ̀ mi rẹ́" },
-  "chat": { "title": "Ìfọ̀rọ̀wérọ̀", "placeholder": "Kọ ìfiránṣẹ́…", "send": "Firánṣẹ́", "empty": "Kò sí ìfiránṣẹ́ síbẹ̀. Kí ẹni àkọ́kọ́!", "translate": "Túmọ̀" },
-  "tasks": { "title": "Iṣẹ́", "claim": "Gbà" },
-  "title": { "caylak": "Ọmọ tuntun", "cirak": "Akẹ́kọ̀ọ́", "acemi": "Olùbẹ̀rẹ̀", "kalfa": "Oníṣẹ́ ọwọ́", "usta": "Ọ̀gá", "buyukusta": "Ọ̀gá àgbà", "ustat": "Olùkọ́", "efsane": "Àròsọ" }
+  "gate": {
+    "welcome": "Káàbọ̀ sí Ludora!",
+    "intro": "Ṣe Pişti, Tavla, Okey àti 101 Okey pẹ̀lú àwọn Pioneer láti gbogbo àgbáyé.",
+    "adult": "Ludora wà fún àwọn tí ọjọ́-orí wọn tó ọdún 18 tàbí jù bẹ́ẹ̀ lọ nìkan.",
+    "noGambling": "Kò sí tẹ́tẹ́: kò sí eré kankan tí a ti ń jèrè tàbí pàdánù owó gidi tàbí Pi.",
+    "chips": "A kò lè ra ṣíìpù, pààrọ̀ rẹ̀ sí Pi tàbí owó, tàbí fi ránṣẹ́ sí ẹlòmíràn.",
+    "acceptTerms": "Mo ti kà á mo sì gbà",
+    "acceptPrivacy": "Mo ti kà á mo sì gbà",
+    "continue": "Gbà kí o tẹ̀síwájú"
+  },
+  "blocked": {
+    "ageTitle": "A kọ ìwọlé",
+    "age": "A ti kọ̀ ìyọ̀ǹda fún ọ láti wọ àwọn eré yìí nítorí pé ọjọ́-orí rẹ kò tíì tó ọdún 18.",
+    "suspendedTitle": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀",
+    "suspended": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀ nítorí ìwà tí ó lòdì sí òfin àwùjọ.",
+    "reasonHint": "Yóò ṣí fúnra rẹ̀ nígbà tí àkókò bá parí.",
+    "appeal": "Tí o bá rò pé àṣìṣe ni, fi ẹ̀bẹ̀ ránṣẹ́:",
+    "send": "Fi ẹ̀bẹ̀ ránṣẹ́",
+    "appealSent": "A ti gba ẹ̀bẹ̀ rẹ, a ó yẹ̀ ẹ́ wò láìpẹ́."
+  },
+  "daily": {
+    "title": "Ẹ̀bùn ìwọlé oṣooṣù",
+    "subtitle": "Gba ẹ̀bùn rẹ ní gbogbo ọjọ́ tí o bá ṣeré. Pípàdánù ọjọ́ kan kò pa ìlọsíwájú rẹ rẹ́; àwọn ọjọ́ 🎁 ní àpótí!",
+    "claim": "Gba ẹ̀bùn ọjọ́ {{day}}",
+    "got": "Ṣíìpù +{{n}}!",
+    "welcomeBack": "Ẹ̀bùn ìpadàbọ̀: +{{n}}",
+    "chest": "A ti ṣí àpótí!",
+    "great": "Ó dáa púpọ̀!",
+    "comeBack": "Padà wá lọ́la"
+  },
+  "salon": {
+    "acemi": "Olùbẹ̀rẹ̀",
+    "orta": "Àárín",
+    "usta": "Ọ̀gá",
+    "vip": "VIP",
+    "createNote": "Gbọ̀ngàn {{salon}}: ìwọlé ṣíìpù {{stake}}, a ó yọ ọ́ nígbà tí eré bá bẹ̀rẹ̀.",
+    "potInfo": "Ìwọlé ṣíìpù {{stake}} · Olùborí ń gba ṣíìpù {{pot}} (10% fún ilé)",
+    "won": "O borí! Ṣíìpù +{{n}}",
+    "lost": "Kì í ṣe ìgbà yìí · ṣíìpù −{{n}}",
+    "xp": "XP +{{n}}",
+    "stake": "Owó ìwọlé tábìlì",
+    "denied": {
+      "level": "Ìpele rẹ kò tíì tó. Àárín: 5, Ọ̀gá: 15, VIP: ìpele 30 (àwọn ọmọ VIP ń wọlé láìsí àdéhùn ìpele).",
+      "chips": "Ṣíìpù rẹ kò tó fún gbọ̀ngàn yìí. Gba ẹ̀bùn ojoojúmọ́, wo ìpolówó tàbí ṣeré ní gbọ̀ngàn tó rẹlẹ̀."
+    }
+  },
+  "pi": {
+    "login": "Wọlé pẹ̀lú Pi",
+    "loginWhy": "So ìlọsíwájú rẹ mọ́ àkọọ́lẹ̀ Pi kí o sì gba àmì Pioneer tí a fìdí rẹ̀ múlẹ̀.",
+    "loginFailed": "A kò lè wọlé pẹ̀lú Pi. Ṣí Ludora nínú Pi Browser kí o tún gbìyànjú."
+  },
+  "legal": {
+    "menu": "Òfin",
+    "updated": "Àtúnṣe: {{date}}",
+    "draft": "Àkọsílẹ̀ àkọ́kọ́ ni èyí; agbẹjọ́rò yóò yẹ̀ ẹ́ wò kí a tó ṣe ìfilọ́lẹ̀.",
+    "terms": "Àwọn ìlànà lílò",
+    "privacy": "Ìlànà àṣírí"
+  },
+  "settings": {
+    "title": "Ètò",
+    "language": "Èdè",
+    "app": "Áàpù",
+    "account": "Àkọọ́lẹ̀",
+    "sound": "Ìró",
+    "reduceMotion": "Dín ìṣípòpadà kù",
+    "lightTheme": "Àwọ̀ mímọ́lẹ̀",
+    "tips": "Ìmọ̀ràn",
+    "globalBanners": "Ìkéde gbogbogbò",
+    "pranks": "Ìdáhùn àwàdà",
+    "delete": "Pa àkọọ́lẹ̀ mi rẹ́"
+  },
+  "chat": {
+    "title": "Ìfọ̀rọ̀wérọ̀",
+    "placeholder": "Kọ ìfiránṣẹ́…",
+    "send": "Firánṣẹ́",
+    "empty": "Kò sí ìfiránṣẹ́ síbẹ̀. Kí ẹni àkọ́kọ́!",
+    "translate": "Túmọ̀"
+  },
+  "tasks": {
+    "title": "Iṣẹ́",
+    "claim": "Gbà"
+  },
+  "title": {
+    "caylak": "Ọmọ tuntun",
+    "cirak": "Akẹ́kọ̀ọ́",
+    "acemi": "Olùbẹ̀rẹ̀",
+    "kalfa": "Oníṣẹ́ ọwọ́",
+    "usta": "Ọ̀gá",
+    "buyukusta": "Ọ̀gá àgbà",
+    "ustat": "Olùkọ́",
+    "efsane": "Àròsọ"
+  }
 }

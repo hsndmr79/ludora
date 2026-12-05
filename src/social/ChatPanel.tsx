@@ -4,8 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { useChat, useSocial } from '../net/social';
 import { onlineAvailable } from '../net/supabase';
 import { translateText } from './translate';
+import { GiftMenu } from '../shop/GiftMenu';
 
 // Sohbette hizli emoji secici (en sik kullanilanlar)
+// Tek dokunusla gonderilen hizli tepkiler
+const QUICK = ['👍', '😂', '👏', '🔥', '❤️', '🍀', '😮', '🙏'];
+// Isimden sabit renk (her oyuncu sohbette hep ayni renkte)
+const HUES = [12, 38, 145, 175, 200, 265, 310, 340];
+const hueOf = (s: string) => HUES[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
 const EMOJIS = ['😀', '😂', '🤣', '😊', '😍', '😎', '🤔', '😅', '😢', '😡', '😱', '🥳', '👍', '👎', '👏', '🙏', '💪', '🤝', '👋', '✌️', '❤️', '🔥', '⭐', '🎉', '🍀', '🎲', '🃏', '🏆', '💯', '☕', '🌹', '😴'];
 
 interface Props {
@@ -25,6 +31,8 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
   const [open, setOpen] = useState(!!inline);
   const [text, setText] = useState('');
   const [emo, setEmo] = useState(false);
+  const [giftTo, setGiftTo] = useState<{ id: string; name: string } | null>(null);
+  const roomId = channel.startsWith('room:') ? channel.split(':')[1] : undefined;
   const inputRef = useRef<HTMLInputElement>(null);
   const [err, setErr] = useState<string | null>(null);
   const [seen, setSeen] = useState(0);
@@ -40,10 +48,10 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
   if (!onlineAvailable) return null;
   const unread = Math.max(0, msgs.length - seen);
 
-  const submit = async () => {
-    const v = text.trim();
+  const submit = async (direct?: string) => {
+    const v = (direct ?? text).trim();
     if (!v) return;
-    setText('');
+    if (!direct) setText('');
     const e = await send(v);
     if (e) {
       const k = e.replace('chat:', '');
@@ -75,7 +83,7 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
     <div className={`chat ${inline ? 'chat--inline' : 'chat--panel'} ${className ?? ''}`} role="log" aria-label={title ?? t('chat.title')}>
       {!inline && (
         <div className="chat__head">
-          <strong>{title ?? t('chat.title')}</strong>
+          <strong>💬 {title ?? t('chat.title')}</strong>
           <button className="iconbtn iconbtn--sm" onClick={() => setOpen(false)} aria-label={t('common.close')}>
             ✕
           </button>
@@ -83,24 +91,55 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
       )}
       <div className="chat__list" ref={listRef}>
         {msgs.length === 0 && <p className="chat__empty">{t('chat.empty')}</p>}
-        {msgs.map((m) => (
-          <div key={m.id} className={`chat__msg ${m.user_id === social?.userId ? 'is-me' : ''}`}>
-            <button
-              className={`chat__name ${m.user_id && m.user_id !== social?.userId ? 'is-link' : ''}`}
-              onClick={() => m.user_id && m.user_id !== social?.userId && social?.openCard(m.user_id, { context: channel })}
-            >
-              {m.name}
-            </button>
-            <span className="chat__body">{tr[m.id] ?? m.body}</span>
-            {m.user_id !== social?.userId && !tr[m.id] && m.lang && !i18n.language.startsWith(m.lang.slice(0, 2)) && (
-              <button className="chat__tr" onClick={() => doTranslate(m.id, m.body)}>
-                {t('chat.translate')}
-              </button>
-            )}
-          </div>
-        ))}
+        {msgs.map((m) => {
+          const me = m.user_id === social?.userId;
+          const other = !!m.user_id && !me;
+          return (
+            <div key={m.id} className={`chat__msg ${me ? 'is-me' : ''}`} style={{ ['--h' as string]: hueOf(m.name ?? '?') }}>
+              {!me && (
+                <button className="chat__av" disabled={!other} onClick={() => other && social?.openCard(m.user_id!, { context: channel })} aria-label={m.name ?? ''}>
+                  {(m.name ?? '?').slice(0, 1).toLocaleUpperCase()}
+                </button>
+              )}
+              <div className="chat__bubble">
+                {!me && (
+                  <button className={`chat__name ${other ? 'is-link' : ''}`} onClick={() => other && social?.openCard(m.user_id!, { context: channel })}>
+                    {m.name}
+                  </button>
+                )}
+                <span className="chat__body">{tr[m.id] ?? m.body}</span>
+                <span className="chat__tools">
+                  {other && !tr[m.id] && m.lang && !i18n.language.startsWith(m.lang.slice(0, 2)) && (
+                    <button className="chat__tool" onClick={() => doTranslate(m.id, m.body)} title={t('chat.translate')} aria-label={t('chat.translate')}>
+                      🌐
+                    </button>
+                  )}
+                  {other && (
+                    <>
+                      <button className="chat__tool" onClick={() => setGiftTo({ id: m.user_id!, name: m.name ?? '?' })} title={t('chat.sendGift')} aria-label={t('chat.sendGift')}>
+                        🎁
+                      </button>
+                      <button className="chat__tool" onClick={() => social?.openCard(m.user_id!, { context: channel })} title={t('chat.profile')} aria-label={t('chat.profile')}>
+                        👤
+                      </button>
+                    </>
+                  )}
+                </span>
+              </div>
+            </div>
+          );
+        })}
       </div>
       {err && <p className="chat__err">{err}</p>}
+      {!readOnly && (
+        <div className="chat__quick">
+          {QUICK.map((e) => (
+            <button key={e} type="button" onClick={() => submit(e)} aria-label={e}>
+              {e}
+            </button>
+          ))}
+        </div>
+      )}
       {!readOnly && emo && (
         <div className="chat__emogrid" role="listbox" aria-label={t('chat.emoji')}>
           {EMOJIS.map((e) => (
@@ -125,15 +164,24 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
             😊
           </button>
           <input ref={inputRef} className="textin" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} placeholder={t('chat.placeholder')} aria-label={t('chat.placeholder')} />
-          <button className="btn btn--sm" type="submit" disabled={!text.trim()}>
-            {t('chat.send')}
+          <button className="chat__send" type="submit" disabled={!text.trim()} aria-label={t('chat.send')}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M3 11.5 20 4l-6.5 17-2.6-7.1L3 11.5z" fill="currentColor" />
+            </svg>
           </button>
         </form>
       )}
     </div>
   );
 
-  if (inline) return body;
+  const gift = giftTo && <GiftMenu to={giftTo} roomId={roomId} onClose={() => setGiftTo(null)} />;
+  if (inline)
+    return (
+      <>
+        {body}
+        {gift}
+      </>
+    );
   return (
     <>
       {!open && (
@@ -145,6 +193,7 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
         </button>
       )}
       {open && body}
+      {gift}
     </>
   );
 }

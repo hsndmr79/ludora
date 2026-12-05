@@ -48,7 +48,7 @@
     "practiceVsBot": "Bota karşı pratik",
     "practiceVsBotDesc": "Bilgisayar oyuncularıyla, internet gerekmeden.",
     "playOnline": "Çevrimiçi oyna",
-    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 30 saniye sonra bot oturur.",
+    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 2 dakika sonra bot oturur.",
     "learn": "Nasıl oynanır?",
     "learnDesc": "Kuralları resimli ve adım adım öğren"
   },
@@ -282,7 +282,7 @@
     "tableOf": "{{name}} masası",
     "join": "Katıl",
     "testTip": "İpucu: Tek başına denemek için telefonundan ve bilgisayarından aynı masaya otur.",
-    "botsAfter": "30 saniye içinde gelmeyen oyuncuların yerine \"Bot\" oturur.",
+    "botsAfter": "2 dakika içinde gelmeyen oyuncuların yerine \"Bot\" oturur.",
     "waitingPlayers": "Oyuncular bekleniyor",
     "emptySeat": "Boş koltuk",
     "botsIn": "{{n}} sn sonra boş koltuklara bot oturacak",
@@ -326,7 +326,13 @@
     "watch": "İzle",
     "onlineNow": "Salonda {{n}} kişi",
     "onlineNone": "Şu an salonda başka kimse yok",
-    "allPlayers": "Tümü"
+    "allPlayers": "Tümü",
+    "sumPlaying": "masada oyun oynanıyor",
+    "sumWaiting": "masa oyuncu bekliyor",
+    "sitHere": "Otur",
+    "botsInMin": "{{t}} sonra boş sandalyelere bot oturacak",
+    "spectatorsOn": "Masa izlemeye açık",
+    "spectatorsOff": "Masa izlemeye kapalı"
   },
   "profile": {
     "title": "Profil",
@@ -510,7 +516,9 @@
       "channel": "Bu sohbete yazamazsın.",
       "failed": "Mesaj gönderilemedi."
     },
-    "emoji": "Emoji"
+    "emoji": "Emoji",
+    "sendGift": "Hediye gönder",
+    "profile": "Profil"
   },
   "card": {
     "title": "Oyuncu kartı",
@@ -1141,7 +1149,7 @@
     },
     "bots": {
       "q": "Botlar nedir?",
-      "a": "Bir masada 30 saniye içinde yeterli oyuncu gelmezse boş yerlere bilgisayar oyuncusu oturur. Botlar her zaman “Bot” etiketiyle görünür."
+      "a": "Bir masada 2 dakika içinde yeterli oyuncu gelmezse boş yerlere bilgisayar oyuncusu oturur. Botlar her zaman “Bot” etiketiyle görünür."
     },
     "disconnect": {
       "q": "Bağlantım koparsa ne olur?",

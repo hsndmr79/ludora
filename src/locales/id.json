@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "Main bersama", "preparing": "Menyiapkan meja…", "language": "Bahasa" },
-  "common": { "back": "Kembali", "howToPlay": "Cara bermain?", "backToMenu": "Menu utama", "gotIt": "Mengerti", "cancel": "Batal", "bot": "Bot", "close": "Tutup" },
-  "nav": { "main": "Menu utama", "home": "Permainan", "social": "Sosial", "messages": "Pesan", "shop": "Toko", "profile": "Profil" },
+  "app": {
+    "tagline": "Main bersama",
+    "preparing": "Menyiapkan meja…",
+    "language": "Bahasa"
+  },
+  "common": {
+    "back": "Kembali",
+    "howToPlay": "Cara bermain?",
+    "backToMenu": "Menu utama",
+    "gotIt": "Mengerti",
+    "cancel": "Batal",
+    "bot": "Bot",
+    "close": "Tutup"
+  },
+  "nav": {
+    "main": "Menu utama",
+    "home": "Permainan",
+    "social": "Sosial",
+    "messages": "Pesan",
+    "shop": "Toko",
+    "profile": "Profil"
+  },
   "home": {
-    "games": "Permainan", "practice": "Latihan", "inProgress": "Segera", "pistiSetup": "Meja Pişti", "players": "Pemain", "playersN": "{{n}} pemain", "mode": "Mode", "teams": "Berpasangan", "solo": "Sendiri", "target": "Skor target",
-    "botsNote": "Kursi kosong diisi pemain komputer berlabel “Bot”.", "start": "Mulai", "deck": "Desain kartu", "deck_classic": "Klasik", "deck_ludora": "Ludora",
-    "credits": "Gambar kartu klasik: Chris Aguilar (Vector Playing Cards), lisensi:", "tavlaSetup": "Meja Tavla", "matchLength": "Panjang pertandingan", "points": "{{n}} poin",
-    "tavlaNote": "Lawanmu pemain komputer (“Bot”). Tavla lebih mudah dimainkan dalam mode lanskap.", "okeySetup": "Meja Okey", "okeyMode": "Jenis permainan", "okeyMode_classic": "Okey klasik", "okeyMode_canak": "Çanak Okey (pot)",
-    "okeyNote": "Kamu bermain dengan 3 pemain komputer (“Bot”). Semua mulai dengan 20 poin.", "okeyNoteCanak": "Setiap ronde menambah chip ke pot. Selesai dengan okey atau dengan pasangan memenangkan seluruh pot.",
-    "setup101": "Meja 101 Okey", "handsCount": "Berapa ronde?", "handsN": "{{n}} ronde", "note101": "Kamu bermain dengan 3 pemain komputer (“Bot”). Dalam mode pasangan, pemain di seberang adalah rekanmu. Skor total terendah menang.",
-    "practiceVsBot": "Latihan melawan bot", "practiceVsBotDesc": "Dengan pemain komputer, tanpa internet.", "playOnline": "Main online", "playOnlineDesc": "Pemain sungguhan di meja yang sama. Kursi kosong diisi bot setelah 30 detik.",
-    "learn": "Cara bermain", "learnDesc": "Pelajari aturan langkah demi langkah dengan gambar"
+    "games": "Permainan",
+    "practice": "Latihan",
+    "inProgress": "Segera",
+    "pistiSetup": "Meja Pişti",
+    "players": "Pemain",
+    "playersN": "{{n}} pemain",
+    "mode": "Mode",
+    "teams": "Berpasangan",
+    "solo": "Sendiri",
+    "target": "Skor target",
+    "botsNote": "Kursi kosong diisi pemain komputer berlabel “Bot”.",
+    "start": "Mulai",
+    "deck": "Desain kartu",
+    "deck_classic": "Klasik",
+    "deck_ludora": "Ludora",
+    "credits": "Gambar kartu klasik: Chris Aguilar (Vector Playing Cards), lisensi:",
+    "tavlaSetup": "Meja Tavla",
+    "matchLength": "Panjang pertandingan",
+    "points": "{{n}} poin",
+    "tavlaNote": "Lawanmu pemain komputer (“Bot”). Tavla lebih mudah dimainkan dalam mode lanskap.",
+    "okeySetup": "Meja Okey",
+    "okeyMode": "Jenis permainan",
+    "okeyMode_classic": "Okey klasik",
+    "okeyMode_canak": "Çanak Okey (pot)",
+    "okeyNote": "Kamu bermain dengan 3 pemain komputer (“Bot”). Semua mulai dengan 20 poin.",
+    "okeyNoteCanak": "Setiap ronde menambah chip ke pot. Selesai dengan okey atau dengan pasangan memenangkan seluruh pot.",
+    "setup101": "Meja 101 Okey",
+    "handsCount": "Berapa ronde?",
+    "handsN": "{{n}} ronde",
+    "note101": "Kamu bermain dengan 3 pemain komputer (“Bot”). Dalam mode pasangan, pemain di seberang adalah rekanmu. Skor total terendah menang.",
+    "practiceVsBot": "Latihan melawan bot",
+    "practiceVsBotDesc": "Dengan pemain komputer, tanpa internet.",
+    "playOnline": "Main online",
+    "playOnlineDesc": "Pemain sungguhan di meja yang sama. Kursi kosong diisi bot setelah 120 detik.",
+    "learn": "Cara bermain",
+    "learnDesc": "Pelajari aturan langkah demi langkah dengan gambar"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Ambil tumpukan dengan kartu yang sama atau Jack." },
-    "tavla": { "name": "Tavla", "desc": "Backgammon: lempar dadu, bawa bidakmu pulang." },
-    "okey": { "name": "Okey", "desc": "Rummy dengan ubin: susun urutan dan kelompok." },
-    "okey101": { "name": "101 Okey", "desc": "Buka dengan 101 poin, tambahkan ke susunan, hindari penalti." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Ambil tumpukan dengan kartu yang sama atau Jack."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Backgammon: lempar dadu, bawa bidakmu pulang."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Rummy dengan ubin: susun urutan dan kelompok."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "Buka dengan 101 poin, tambahkan ke susunan, hindari penalti."
+    }
   },
-  "gate": { "welcome": "Selamat datang di Ludora!", "intro": "Mainkan Pişti, Tavla (backgammon), Okey, dan 101 Okey bersama Pioneer dari seluruh dunia.", "adult": "Ludora hanya untuk pengguna berusia 18 tahun ke atas.", "noGambling": "Tanpa judi: tidak ada permainan yang memenangkan atau kehilangan uang sungguhan atau Pi.", "chips": "Chip tidak dapat dibeli, ditukar ke Pi atau uang, atau dipindahkan.", "acceptTerms": "Saya telah membaca dan menerima", "acceptPrivacy": "Saya telah membaca dan menerima", "continue": "Terima dan lanjutkan" },
-  "blocked": { "ageTitle": "Akses ditolak", "age": "Akses Anda ke permainan ini ditolak karena Anda berusia di bawah 18 tahun.", "suspendedTitle": "Akunmu ditangguhkan sementara", "suspended": "Akunmu ditangguhkan sementara karena perilaku yang melanggar pedoman komunitas.", "reasonHint": "Akun akan dibuka otomatis saat masa berakhir.", "appeal": "Jika menurutmu ini keliru, ajukan banding:", "send": "Kirim banding", "appealSent": "Bandingmu diterima dan akan segera ditinjau." },
-  "daily": { "title": "Hadiah login bulanan", "subtitle": "Ambil hadiahmu setiap hari bermain. Melewatkan sehari tidak mengatur ulang kemajuan; hari 🎁 ada peti!", "claim": "Ambil hadiah hari ke-{{day}}", "got": "+{{n}} chip!", "welcomeBack": "Bonus kembali: +{{n}}", "chest": "Peti terbuka!", "great": "Hebat!", "comeBack": "Kembali besok" },
-  "salon": { "acemi": "Pemula", "orta": "Menengah", "usta": "Master", "vip": "VIP", "createNote": "Ruang {{salon}}: masuk {{stake}} chip, dipotong saat permainan dimulai.", "potInfo": "Masuk {{stake}} chip · Pemenang mendapat {{pot}} chip (10% untuk rumah)", "won": "Kamu menang! +{{n}} chip", "lost": "Belum beruntung · −{{n}} chip", "xp": "+{{n}} XP", "stake": "Biaya masuk meja", "denied": { "level": "Levelmu belum cukup. Menengah: 5, Master: 15, VIP: level 30 (anggota VIP masuk tanpa syarat level).", "chips": "Chip tidak cukup untuk ruang ini. Ambil hadiah harian, tonton iklan, atau main di ruang yang lebih rendah." } },
-  "pi": { "login": "Masuk dengan Pi", "loginWhy": "Hubungkan kemajuanmu ke akun Pi dan dapatkan tanda Pioneer terverifikasi.", "loginFailed": "Gagal masuk dengan Pi. Buka Ludora di Pi Browser lalu coba lagi." },
-  "legal": { "menu": "Legal", "updated": "Diperbarui: {{date}}", "draft": "Teks ini masih draf dan akan ditinjau pengacara sebelum peluncuran.", "terms": "Ketentuan penggunaan", "privacy": "Kebijakan privasi" },
-  "settings": { "title": "Pengaturan", "language": "Bahasa", "app": "Aplikasi", "account": "Akun", "sound": "Efek suara", "reduceMotion": "Kurangi animasi", "lightTheme": "Tema terang", "tips": "Tips", "globalBanners": "Pengumuman global", "pranks": "Reaksi iseng", "delete": "Hapus akun saya" },
-  "chat": { "title": "Obrolan", "placeholder": "Tulis pesan…", "send": "Kirim", "empty": "Belum ada pesan. Sapa duluan!", "translate": "Terjemahkan" },
-  "tasks": { "title": "Tugas", "claim": "Ambil" },
-  "title": { "caylak": "Anak baru", "cirak": "Murid", "acemi": "Pemula", "kalfa": "Terampil", "usta": "Master", "buyukusta": "Grandmaster", "ustat": "Virtuoso", "efsane": "Legenda" }
+  "gate": {
+    "welcome": "Selamat datang di Ludora!",
+    "intro": "Mainkan Pişti, Tavla (backgammon), Okey, dan 101 Okey bersama Pioneer dari seluruh dunia.",
+    "adult": "Ludora hanya untuk pengguna berusia 18 tahun ke atas.",
+    "noGambling": "Tanpa judi: tidak ada permainan yang memenangkan atau kehilangan uang sungguhan atau Pi.",
+    "chips": "Chip tidak dapat dibeli, ditukar ke Pi atau uang, atau dipindahkan.",
+    "acceptTerms": "Saya telah membaca dan menerima",
+    "acceptPrivacy": "Saya telah membaca dan menerima",
+    "continue": "Terima dan lanjutkan"
+  },
+  "blocked": {
+    "ageTitle": "Akses ditolak",
+    "age": "Akses Anda ke permainan ini ditolak karena Anda berusia di bawah 18 tahun.",
+    "suspendedTitle": "Akunmu ditangguhkan sementara",
+    "suspended": "Akunmu ditangguhkan sementara karena perilaku yang melanggar pedoman komunitas.",
+    "reasonHint": "Akun akan dibuka otomatis saat masa berakhir.",
+    "appeal": "Jika menurutmu ini keliru, ajukan banding:",
+    "send": "Kirim banding",
+    "appealSent": "Bandingmu diterima dan akan segera ditinjau."
+  },
+  "daily": {
+    "title": "Hadiah login bulanan",
+    "subtitle": "Ambil hadiahmu setiap hari bermain. Melewatkan sehari tidak mengatur ulang kemajuan; hari 🎁 ada peti!",
+    "claim": "Ambil hadiah hari ke-{{day}}",
+    "got": "+{{n}} chip!",
+    "welcomeBack": "Bonus kembali: +{{n}}",
+    "chest": "Peti terbuka!",
+    "great": "Hebat!",
+    "comeBack": "Kembali besok"
+  },
+  "salon": {
+    "acemi": "Pemula",
+    "orta": "Menengah",
+    "usta": "Master",
+    "vip": "VIP",
+    "createNote": "Ruang {{salon}}: masuk {{stake}} chip, dipotong saat permainan dimulai.",
+    "potInfo": "Masuk {{stake}} chip · Pemenang mendapat {{pot}} chip (10% untuk rumah)",
+    "won": "Kamu menang! +{{n}} chip",
+    "lost": "Belum beruntung · −{{n}} chip",
+    "xp": "+{{n}} XP",
+    "stake": "Biaya masuk meja",
+    "denied": {
+      "level": "Levelmu belum cukup. Menengah: 5, Master: 15, VIP: level 30 (anggota VIP masuk tanpa syarat level).",
+      "chips": "Chip tidak cukup untuk ruang ini. Ambil hadiah harian, tonton iklan, atau main di ruang yang lebih rendah."
+    }
+  },
+  "pi": {
+    "login": "Masuk dengan Pi",
+    "loginWhy": "Hubungkan kemajuanmu ke akun Pi dan dapatkan tanda Pioneer terverifikasi.",
+    "loginFailed": "Gagal masuk dengan Pi. Buka Ludora di Pi Browser lalu coba lagi."
+  },
+  "legal": {
+    "menu": "Legal",
+    "updated": "Diperbarui: {{date}}",
+    "draft": "Teks ini masih draf dan akan ditinjau pengacara sebelum peluncuran.",
+    "terms": "Ketentuan penggunaan",
+    "privacy": "Kebijakan privasi"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "language": "Bahasa",
+    "app": "Aplikasi",
+    "account": "Akun",
+    "sound": "Efek suara",
+    "reduceMotion": "Kurangi animasi",
+    "lightTheme": "Tema terang",
+    "tips": "Tips",
+    "globalBanners": "Pengumuman global",
+    "pranks": "Reaksi iseng",
+    "delete": "Hapus akun saya"
+  },
+  "chat": {
+    "title": "Obrolan",
+    "placeholder": "Tulis pesan…",
+    "send": "Kirim",
+    "empty": "Belum ada pesan. Sapa duluan!",
+    "translate": "Terjemahkan"
+  },
+  "tasks": {
+    "title": "Tugas",
+    "claim": "Ambil"
+  },
+  "title": {
+    "caylak": "Anak baru",
+    "cirak": "Murid",
+    "acemi": "Pemula",
+    "kalfa": "Terampil",
+    "usta": "Master",
+    "buyukusta": "Grandmaster",
+    "ustat": "Virtuoso",
+    "efsane": "Legenda"
+  }
 }

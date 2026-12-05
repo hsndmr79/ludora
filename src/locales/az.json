@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "Birlikdə oyna", "preparing": "Masalar hazırlanır…", "language": "Dil" },
-  "common": { "back": "Geri", "howToPlay": "Necə oynanılır?", "backToMenu": "Əsas menyu", "gotIt": "Aydındır", "cancel": "Ləğv et", "bot": "Bot", "close": "Bağla" },
-  "nav": { "main": "Əsas menyu", "home": "Oyunlar", "social": "Sosial", "messages": "Mesajlar", "shop": "Mağaza", "profile": "Profil" },
+  "app": {
+    "tagline": "Birlikdə oyna",
+    "preparing": "Masalar hazırlanır…",
+    "language": "Dil"
+  },
+  "common": {
+    "back": "Geri",
+    "howToPlay": "Necə oynanılır?",
+    "backToMenu": "Əsas menyu",
+    "gotIt": "Aydındır",
+    "cancel": "Ləğv et",
+    "bot": "Bot",
+    "close": "Bağla"
+  },
+  "nav": {
+    "main": "Əsas menyu",
+    "home": "Oyunlar",
+    "social": "Sosial",
+    "messages": "Mesajlar",
+    "shop": "Mağaza",
+    "profile": "Profil"
+  },
   "home": {
-    "games": "Oyunlar", "practice": "Məşq", "inProgress": "Tezliklə", "pistiSetup": "Pişti masası", "players": "Oyunçular", "playersN": "{{n}} oyunçu", "mode": "Rejim", "teams": "Cüt", "solo": "Tək", "target": "Hədəf xal",
-    "botsNote": "Boş yerləri “Bot” işarəli kompüter oyunçuları tutur.", "start": "Başla", "deck": "Kart dizaynı", "deck_classic": "Klassik", "deck_ludora": "Ludora",
-    "credits": "Klassik kart təsvirləri: Chris Aguilar (Vector Playing Cards), lisenziya:", "tavlaSetup": "Nərd masası", "matchLength": "Matçın uzunluğu", "points": "{{n}} xal",
-    "tavlaNote": "Rəqibin kompüter oyunçusudur (“Bot”). Nərdi üfüqi ekranda oynamaq daha rahatdır.", "okeySetup": "Okey masası", "okeyMode": "Oyun növü", "okeyMode_classic": "Klassik Okey", "okeyMode_canak": "Çanaq Okey (bank)",
-    "okeyNote": "3 kompüter oyunçusu (“Bot”) ilə oynayırsan. Hamı 20 xalla başlayır.", "okeyNoteCanak": "Hər əldə banka fiş əlavə olunur. Okey ataraq və ya cütlərlə bitirən bütün bankı qazanır.",
-    "setup101": "101 Okey masası", "handsCount": "Neçə əl?", "handsN": "{{n}} əl", "note101": "3 kompüter oyunçusu (“Bot”) ilə oynayırsan. Cüt rejimdə qarşındakı oyunçu tərəfdaşındır. Ən az ümumi xal qazanır.",
-    "practiceVsBot": "Botlara qarşı məşq", "practiceVsBotDesc": "Kompüter oyunçuları ilə, internetsiz.", "playOnline": "Onlayn oyna", "playOnlineDesc": "Eyni masada real oyunçular. 30 saniyədən sonra boş yerləri botlar tutur.",
-    "learn": "Necə oynanılır", "learnDesc": "Qaydaları şəkillərlə addım-addım öyrən"
+    "games": "Oyunlar",
+    "practice": "Məşq",
+    "inProgress": "Tezliklə",
+    "pistiSetup": "Pişti masası",
+    "players": "Oyunçular",
+    "playersN": "{{n}} oyunçu",
+    "mode": "Rejim",
+    "teams": "Cüt",
+    "solo": "Tək",
+    "target": "Hədəf xal",
+    "botsNote": "Boş yerləri “Bot” işarəli kompüter oyunçuları tutur.",
+    "start": "Başla",
+    "deck": "Kart dizaynı",
+    "deck_classic": "Klassik",
+    "deck_ludora": "Ludora",
+    "credits": "Klassik kart təsvirləri: Chris Aguilar (Vector Playing Cards), lisenziya:",
+    "tavlaSetup": "Nərd masası",
+    "matchLength": "Matçın uzunluğu",
+    "points": "{{n}} xal",
+    "tavlaNote": "Rəqibin kompüter oyunçusudur (“Bot”). Nərdi üfüqi ekranda oynamaq daha rahatdır.",
+    "okeySetup": "Okey masası",
+    "okeyMode": "Oyun növü",
+    "okeyMode_classic": "Klassik Okey",
+    "okeyMode_canak": "Çanaq Okey (bank)",
+    "okeyNote": "3 kompüter oyunçusu (“Bot”) ilə oynayırsan. Hamı 20 xalla başlayır.",
+    "okeyNoteCanak": "Hər əldə banka fiş əlavə olunur. Okey ataraq və ya cütlərlə bitirən bütün bankı qazanır.",
+    "setup101": "101 Okey masası",
+    "handsCount": "Neçə əl?",
+    "handsN": "{{n}} əl",
+    "note101": "3 kompüter oyunçusu (“Bot”) ilə oynayırsan. Cüt rejimdə qarşındakı oyunçu tərəfdaşındır. Ən az ümumi xal qazanır.",
+    "practiceVsBot": "Botlara qarşı məşq",
+    "practiceVsBotDesc": "Kompüter oyunçuları ilə, internetsiz.",
+    "playOnline": "Onlayn oyna",
+    "playOnlineDesc": "Eyni masada real oyunçular. 120 saniyədən sonra boş yerləri botlar tutur.",
+    "learn": "Necə oynanılır",
+    "learnDesc": "Qaydaları şəkillərlə addım-addım öyrən"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Eyni kart və ya valetlə yerdəkiləri topla." },
-    "tavla": { "name": "Nərd", "desc": "Zər at, daşlarını evə gətir." },
-    "okey": { "name": "Okey", "desc": "Daşlarını seriya və qruplarla düz, əli bitir." },
-    "okey101": { "name": "101 Okey", "desc": "101 ilə əl aç, perlərə işlə, cərimədən qaç." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Eyni kart və ya valetlə yerdəkiləri topla."
+    },
+    "tavla": {
+      "name": "Nərd",
+      "desc": "Zər at, daşlarını evə gətir."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Daşlarını seriya və qruplarla düz, əli bitir."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "101 ilə əl aç, perlərə işlə, cərimədən qaç."
+    }
   },
-  "gate": { "welcome": "Ludora-ya xoş gəldin!", "intro": "Dünyanın hər yerindən Pioneer-lərlə Pişti, Nərd, Okey və 101 Okey oyna.", "adult": "Ludora yalnız 18 yaş və yuxarı istifadəçilər üçündür.", "noGambling": "Qumar yoxdur: heç bir oyunda real pul və ya Pi qazanılmır, itirilmir.", "chips": "Fişlər satın alına, Pi-yə və ya pula çevrilə, ötürülə bilməz.", "acceptTerms": "Oxudum və qəbul edirəm:", "acceptPrivacy": "Oxudum və qəbul edirəm:", "continue": "Qəbul et və davam et" },
-  "blocked": { "ageTitle": "Giriş qadağandır", "age": "18 yaşından kiçik olduğunuz üçün bu oyunlara giriş icazəniz rədd edilmişdir.", "suspendedTitle": "Hesabın müvəqqəti dayandırılıb", "suspended": "İcma qaydalarına zidd davranış səbəbindən hesabın bir müddət dayandırılıb.", "reasonHint": "Müddət bitəndə hesab avtomatik açılacaq.", "appeal": "Səhv olduğunu düşünürsənsə, etiraz et:", "send": "Etirazı göndər", "appealSent": "Etirazın qəbul edildi, tezliklə baxılacaq." },
-  "daily": { "title": "Aylıq giriş mükafatı", "subtitle": "Oynadığın hər gün mükafatını al. Gün buraxmaq irəliləyişi sıfırlamır; 🎁 günlərində sandıqlar var!", "claim": "{{day}}-ci günün mükafatını al", "got": "+{{n}} fiş!", "welcomeBack": "Xoş gəldin bonusu: +{{n}}", "chest": "Sandıq açıldı!", "great": "Əla!", "comeBack": "Sabah yenə gəl" },
-  "salon": { "acemi": "Yeni başlayan", "orta": "Orta", "usta": "Usta", "vip": "VIP", "createNote": "{{salon}} salonu: giriş {{stake}} fiş, oyun başlayanda tutulur.", "potInfo": "Giriş {{stake}} fiş · Qalib {{pot}} fiş alır (10% kassaya)", "won": "Qazandın! +{{n}} fiş", "lost": "Bu dəfə olmadı · −{{n}} fiş", "xp": "+{{n}} XP", "stake": "Masa girişi", "denied": { "level": "Səviyyən hələ kifayət deyil. Orta: 5, Usta: 15, VIP: 30-cu səviyyə (VIP üzvlər səviyyə şərti olmadan girir).", "chips": "Bu salon üçün fişin çatmır. Gündəlik mükafatını al, reklama bax və ya aşağı salonda oyna." } },
-  "pi": { "login": "Pi ilə daxil ol", "loginWhy": "İrəliləyişini Pi hesabına bağla və təsdiqlənmiş Pioneer nişanı al.", "loginFailed": "Pi ilə daxil olmaq alınmadı. Ludora-nı Pi Browser-də aç və yenidən cəhd et." },
-  "legal": { "menu": "Hüquqi", "updated": "Yeniləndi: {{date}}", "draft": "Bu mətn qaralamadır; yayımdan əvvəl hüquqşünas yoxlayacaq.", "terms": "İstifadə şərtləri", "privacy": "Məxfilik siyasəti" },
-  "settings": { "title": "Parametrlər", "language": "Dil", "app": "Tətbiq", "account": "Hesab", "sound": "Səs effektləri", "reduceMotion": "Animasiyaları azalt", "lightTheme": "Açıq tema", "tips": "İpucları", "globalBanners": "Ümumi elanlar", "pranks": "Zarafat reaksiyaları", "delete": "Hesabımı sil" },
-  "chat": { "title": "Söhbət", "placeholder": "Mesaj yaz…", "send": "Göndər", "empty": "Hələ mesaj yoxdur. İlk salamı sən ver!", "translate": "Tərcümə et" },
-  "tasks": { "title": "Tapşırıqlar", "claim": "Al" },
-  "title": { "caylak": "Təcrübəsiz", "cirak": "Şagird", "acemi": "Yeni başlayan", "kalfa": "Kalfa", "usta": "Usta", "buyukusta": "Böyük usta", "ustat": "Üstad", "efsane": "Əfsanə" }
+  "gate": {
+    "welcome": "Ludora-ya xoş gəldin!",
+    "intro": "Dünyanın hər yerindən Pioneer-lərlə Pişti, Nərd, Okey və 101 Okey oyna.",
+    "adult": "Ludora yalnız 18 yaş və yuxarı istifadəçilər üçündür.",
+    "noGambling": "Qumar yoxdur: heç bir oyunda real pul və ya Pi qazanılmır, itirilmir.",
+    "chips": "Fişlər satın alına, Pi-yə və ya pula çevrilə, ötürülə bilməz.",
+    "acceptTerms": "Oxudum və qəbul edirəm:",
+    "acceptPrivacy": "Oxudum və qəbul edirəm:",
+    "continue": "Qəbul et və davam et"
+  },
+  "blocked": {
+    "ageTitle": "Giriş qadağandır",
+    "age": "18 yaşından kiçik olduğunuz üçün bu oyunlara giriş icazəniz rədd edilmişdir.",
+    "suspendedTitle": "Hesabın müvəqqəti dayandırılıb",
+    "suspended": "İcma qaydalarına zidd davranış səbəbindən hesabın bir müddət dayandırılıb.",
+    "reasonHint": "Müddət bitəndə hesab avtomatik açılacaq.",
+    "appeal": "Səhv olduğunu düşünürsənsə, etiraz et:",
+    "send": "Etirazı göndər",
+    "appealSent": "Etirazın qəbul edildi, tezliklə baxılacaq."
+  },
+  "daily": {
+    "title": "Aylıq giriş mükafatı",
+    "subtitle": "Oynadığın hər gün mükafatını al. Gün buraxmaq irəliləyişi sıfırlamır; 🎁 günlərində sandıqlar var!",
+    "claim": "{{day}}-ci günün mükafatını al",
+    "got": "+{{n}} fiş!",
+    "welcomeBack": "Xoş gəldin bonusu: +{{n}}",
+    "chest": "Sandıq açıldı!",
+    "great": "Əla!",
+    "comeBack": "Sabah yenə gəl"
+  },
+  "salon": {
+    "acemi": "Yeni başlayan",
+    "orta": "Orta",
+    "usta": "Usta",
+    "vip": "VIP",
+    "createNote": "{{salon}} salonu: giriş {{stake}} fiş, oyun başlayanda tutulur.",
+    "potInfo": "Giriş {{stake}} fiş · Qalib {{pot}} fiş alır (10% kassaya)",
+    "won": "Qazandın! +{{n}} fiş",
+    "lost": "Bu dəfə olmadı · −{{n}} fiş",
+    "xp": "+{{n}} XP",
+    "stake": "Masa girişi",
+    "denied": {
+      "level": "Səviyyən hələ kifayət deyil. Orta: 5, Usta: 15, VIP: 30-cu səviyyə (VIP üzvlər səviyyə şərti olmadan girir).",
+      "chips": "Bu salon üçün fişin çatmır. Gündəlik mükafatını al, reklama bax və ya aşağı salonda oyna."
+    }
+  },
+  "pi": {
+    "login": "Pi ilə daxil ol",
+    "loginWhy": "İrəliləyişini Pi hesabına bağla və təsdiqlənmiş Pioneer nişanı al.",
+    "loginFailed": "Pi ilə daxil olmaq alınmadı. Ludora-nı Pi Browser-də aç və yenidən cəhd et."
+  },
+  "legal": {
+    "menu": "Hüquqi",
+    "updated": "Yeniləndi: {{date}}",
+    "draft": "Bu mətn qaralamadır; yayımdan əvvəl hüquqşünas yoxlayacaq.",
+    "terms": "İstifadə şərtləri",
+    "privacy": "Məxfilik siyasəti"
+  },
+  "settings": {
+    "title": "Parametrlər",
+    "language": "Dil",
+    "app": "Tətbiq",
+    "account": "Hesab",
+    "sound": "Səs effektləri",
+    "reduceMotion": "Animasiyaları azalt",
+    "lightTheme": "Açıq tema",
+    "tips": "İpucları",
+    "globalBanners": "Ümumi elanlar",
+    "pranks": "Zarafat reaksiyaları",
+    "delete": "Hesabımı sil"
+  },
+  "chat": {
+    "title": "Söhbət",
+    "placeholder": "Mesaj yaz…",
+    "send": "Göndər",
+    "empty": "Hələ mesaj yoxdur. İlk salamı sən ver!",
+    "translate": "Tərcümə et"
+  },
+  "tasks": {
+    "title": "Tapşırıqlar",
+    "claim": "Al"
+  },
+  "title": {
+    "caylak": "Təcrübəsiz",
+    "cirak": "Şagird",
+    "acemi": "Yeni başlayan",
+    "kalfa": "Kalfa",
+    "usta": "Usta",
+    "buyukusta": "Böyük usta",
+    "ustat": "Üstad",
+    "efsane": "Əfsanə"
+  }
 }

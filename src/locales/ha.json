@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "Mu yi wasa tare", "preparing": "Ana shirya teburori…", "language": "Harshe" },
-  "common": { "back": "Koma baya", "howToPlay": "Yaya ake wasa?", "backToMenu": "Babban menu", "gotIt": "Na gane", "cancel": "Soke", "bot": "Bot", "close": "Rufe" },
-  "nav": { "main": "Babban menu", "home": "Wasanni", "social": "Abokai", "messages": "Saƙonni", "shop": "Shago", "profile": "Bayanan kai" },
+  "app": {
+    "tagline": "Mu yi wasa tare",
+    "preparing": "Ana shirya teburori…",
+    "language": "Harshe"
+  },
+  "common": {
+    "back": "Koma baya",
+    "howToPlay": "Yaya ake wasa?",
+    "backToMenu": "Babban menu",
+    "gotIt": "Na gane",
+    "cancel": "Soke",
+    "bot": "Bot",
+    "close": "Rufe"
+  },
+  "nav": {
+    "main": "Babban menu",
+    "home": "Wasanni",
+    "social": "Abokai",
+    "messages": "Saƙonni",
+    "shop": "Shago",
+    "profile": "Bayanan kai"
+  },
   "home": {
-    "games": "Wasanni", "practice": "Atisaye", "inProgress": "Yana zuwa", "pistiSetup": "Teburin Pişti", "players": "’Yan wasa", "playersN": "’Yan wasa {{n}}", "mode": "Yanayi", "teams": "Biyu-biyu", "solo": "Kai kaɗai", "target": "Maki da ake nema",
-    "botsNote": "Kujerun da babu kowa ’yan wasan kwamfuta masu alamar “Bot” ne ke cike su.", "start": "Fara", "deck": "Zanen kati", "deck_classic": "Na gargajiya", "deck_ludora": "Ludora",
-    "credits": "Zanen katunan gargajiya: Chris Aguilar (Vector Playing Cards), lasisi:", "tavlaSetup": "Teburin Tavla", "matchLength": "Tsawon wasa", "points": "Maki {{n}}",
-    "tavlaNote": "Abokin hamayyarka ɗan wasan kwamfuta ne (“Bot”). Tavla ya fi sauƙi idan allon yana kwance.", "okeySetup": "Teburin Okey", "okeyMode": "Irin wasa", "okeyMode_classic": "Okey na gargajiya", "okeyMode_canak": "Çanak Okey (tukunya)",
-    "okeyNote": "Kana wasa da ’yan wasan kwamfuta 3 (“Bot”). Kowa yana farawa da maki 20.", "okeyNoteCanak": "Kowane zagaye yana ƙara chip a tukunya. Wanda ya gama da okey ko da biyu-biyu yana cin tukunyar gaba ɗaya.",
-    "setup101": "Teburin 101 Okey", "handsCount": "Zagaye nawa?", "handsN": "Zagaye {{n}}", "note101": "Kana wasa da ’yan wasan kwamfuta 3 (“Bot”). A yanayin biyu-biyu, wanda ke gabanka abokin tafiyarka ne. Mafi ƙarancin jimillar maki yana cin nasara.",
-    "practiceVsBot": "Atisaye da bot", "practiceVsBotDesc": "Da ’yan wasan kwamfuta, ba tare da intanet ba.", "playOnline": "Yi wasa a intanet", "playOnlineDesc": "’Yan wasa na gaske a teburi ɗaya. Bayan daƙiƙa 30 bot suna cike kujerun da babu kowa.",
-    "learn": "Yadda ake wasa", "learnDesc": "Koyi dokoki mataki-mataki da hotuna"
+    "games": "Wasanni",
+    "practice": "Atisaye",
+    "inProgress": "Yana zuwa",
+    "pistiSetup": "Teburin Pişti",
+    "players": "’Yan wasa",
+    "playersN": "’Yan wasa {{n}}",
+    "mode": "Yanayi",
+    "teams": "Biyu-biyu",
+    "solo": "Kai kaɗai",
+    "target": "Maki da ake nema",
+    "botsNote": "Kujerun da babu kowa ’yan wasan kwamfuta masu alamar “Bot” ne ke cike su.",
+    "start": "Fara",
+    "deck": "Zanen kati",
+    "deck_classic": "Na gargajiya",
+    "deck_ludora": "Ludora",
+    "credits": "Zanen katunan gargajiya: Chris Aguilar (Vector Playing Cards), lasisi:",
+    "tavlaSetup": "Teburin Tavla",
+    "matchLength": "Tsawon wasa",
+    "points": "Maki {{n}}",
+    "tavlaNote": "Abokin hamayyarka ɗan wasan kwamfuta ne (“Bot”). Tavla ya fi sauƙi idan allon yana kwance.",
+    "okeySetup": "Teburin Okey",
+    "okeyMode": "Irin wasa",
+    "okeyMode_classic": "Okey na gargajiya",
+    "okeyMode_canak": "Çanak Okey (tukunya)",
+    "okeyNote": "Kana wasa da ’yan wasan kwamfuta 3 (“Bot”). Kowa yana farawa da maki 20.",
+    "okeyNoteCanak": "Kowane zagaye yana ƙara chip a tukunya. Wanda ya gama da okey ko da biyu-biyu yana cin tukunyar gaba ɗaya.",
+    "setup101": "Teburin 101 Okey",
+    "handsCount": "Zagaye nawa?",
+    "handsN": "Zagaye {{n}}",
+    "note101": "Kana wasa da ’yan wasan kwamfuta 3 (“Bot”). A yanayin biyu-biyu, wanda ke gabanka abokin tafiyarka ne. Mafi ƙarancin jimillar maki yana cin nasara.",
+    "practiceVsBot": "Atisaye da bot",
+    "practiceVsBotDesc": "Da ’yan wasan kwamfuta, ba tare da intanet ba.",
+    "playOnline": "Yi wasa a intanet",
+    "playOnlineDesc": "’Yan wasa na gaske a teburi ɗaya. Bayan daƙiƙa 120 bot suna cike kujerun da babu kowa.",
+    "learn": "Yadda ake wasa",
+    "learnDesc": "Koyi dokoki mataki-mataki da hotuna"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "Ɗauki tari da kati iri ɗaya ko Jack." },
-    "tavla": { "name": "Tavla", "desc": "Backgammon: jefa ɗan lido, kai ’yan wasanka gida." },
-    "okey": { "name": "Okey", "desc": "Rummy da tayal: haɗa jeri da rukuni." },
-    "okey101": { "name": "101 Okey", "desc": "Buɗe da maki 101, ƙara, guji hukunci." }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "Ɗauki tari da kati iri ɗaya ko Jack."
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "Backgammon: jefa ɗan lido, kai ’yan wasanka gida."
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "Rummy da tayal: haɗa jeri da rukuni."
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "Buɗe da maki 101, ƙara, guji hukunci."
+    }
   },
-  "gate": { "welcome": "Barka da zuwa Ludora!", "intro": "Yi wasan Pişti, Tavla, Okey da 101 Okey tare da Pioneers daga ko’ina a duniya.", "adult": "Ludora na masu shekaru 18 zuwa sama ne kaɗai.", "noGambling": "Babu caca: babu wasan da ake ci ko rasa kuɗi na gaske ko Pi.", "chips": "Ba za a iya sayan chip ba, ko canza shi zuwa Pi ko kuɗi, ko tura shi ga wani.", "acceptTerms": "Na karanta kuma na yarda da", "acceptPrivacy": "Na karanta kuma na yarda da", "continue": "Yarda kuma ci gaba" },
-  "blocked": { "ageTitle": "An hana shiga", "age": "An hana ku izinin shiga waɗannan wasannin saboda shekarunku ba su kai 18 ba.", "suspendedTitle": "An dakatar da asusunka na ɗan lokaci", "suspended": "An dakatar da asusunka na ɗan lokaci saboda halin da ya saɓa wa ƙa’idodin al’umma.", "reasonHint": "Zai buɗe da kansa idan lokacin ya ƙare.", "appeal": "Idan kana ganin kuskure ne, aika ƙara:", "send": "Aika ƙara", "appealSent": "An karɓi ƙararka, za a duba ta nan ba da daɗewa ba." },
-  "daily": { "title": "Kyautar shiga ta wata-wata", "subtitle": "Karɓi kyautarka kowace rana da ka yi wasa. Rashin wata rana ba ya goge ci gabanka; ranakun 🎁 suna da akwati!", "claim": "Karɓi kyautar rana ta {{day}}", "got": "Chip +{{n}}!", "welcomeBack": "Kyautar dawowa: +{{n}}", "chest": "An buɗe akwati!", "great": "Madalla!", "comeBack": "Dawo gobe" },
-  "salon": { "acemi": "Sabon shiga", "orta": "Matsakaici", "usta": "Gwani", "vip": "VIP", "createNote": "Ɗakin {{salon}}: shiga chip {{stake}}, ana cirewa idan wasa ya fara.", "potInfo": "Shiga chip {{stake}} · Wanda ya ci yana samun chip {{pot}} (10% na gida)", "won": "Ka ci! Chip +{{n}}", "lost": "Ba wannan karon ba · chip −{{n}}", "xp": "XP +{{n}}", "stake": "Kuɗin shiga teburi", "denied": { "level": "Matakinka bai kai ba tukuna. Matsakaici: 5, Gwani: 15, VIP: mataki 30 (membobin VIP suna shiga ba tare da sharaɗin mataki ba).", "chips": "Chip ɗinka bai isa wannan ɗaki ba. Karɓi kyautar yau da kullum, kalli talla ko yi wasa a ɗakin ƙasa." } },
-  "pi": { "login": "Shiga da Pi", "loginWhy": "Haɗa ci gabanka da asusun Pi ka sami alamar Pioneer da aka tabbatar.", "loginFailed": "Ba a iya shiga da Pi ba. Buɗe Ludora a cikin Pi Browser ka sake gwadawa." },
-  "legal": { "menu": "Doka", "updated": "An sabunta: {{date}}", "draft": "Wannan rubutun daftari ne, lauya zai duba shi kafin ƙaddamarwa.", "terms": "Sharuɗɗan amfani", "privacy": "Manufar sirri" },
-  "settings": { "title": "Saituna", "language": "Harshe", "app": "Manhaja", "account": "Asusu", "sound": "Sautuka", "reduceMotion": "Rage motsi", "lightTheme": "Jigo mai haske", "tips": "Shawarwari", "globalBanners": "Sanarwa na gaba ɗaya", "pranks": "Martanin wasa", "delete": "Goge asusuna" },
-  "chat": { "title": "Hira", "placeholder": "Rubuta saƙo…", "send": "Aika", "empty": "Babu saƙo tukuna. Kai ka fara gaisuwa!", "translate": "Fassara" },
-  "tasks": { "title": "Ayyuka", "claim": "Karɓa" },
-  "title": { "caylak": "Sabo", "cirak": "Almajiri", "acemi": "Sabon shiga", "kalfa": "Ƙwararre", "usta": "Gwani", "buyukusta": "Babban gwani", "ustat": "Malami", "efsane": "Jarumi" }
+  "gate": {
+    "welcome": "Barka da zuwa Ludora!",
+    "intro": "Yi wasan Pişti, Tavla, Okey da 101 Okey tare da Pioneers daga ko’ina a duniya.",
+    "adult": "Ludora na masu shekaru 18 zuwa sama ne kaɗai.",
+    "noGambling": "Babu caca: babu wasan da ake ci ko rasa kuɗi na gaske ko Pi.",
+    "chips": "Ba za a iya sayan chip ba, ko canza shi zuwa Pi ko kuɗi, ko tura shi ga wani.",
+    "acceptTerms": "Na karanta kuma na yarda da",
+    "acceptPrivacy": "Na karanta kuma na yarda da",
+    "continue": "Yarda kuma ci gaba"
+  },
+  "blocked": {
+    "ageTitle": "An hana shiga",
+    "age": "An hana ku izinin shiga waɗannan wasannin saboda shekarunku ba su kai 18 ba.",
+    "suspendedTitle": "An dakatar da asusunka na ɗan lokaci",
+    "suspended": "An dakatar da asusunka na ɗan lokaci saboda halin da ya saɓa wa ƙa’idodin al’umma.",
+    "reasonHint": "Zai buɗe da kansa idan lokacin ya ƙare.",
+    "appeal": "Idan kana ganin kuskure ne, aika ƙara:",
+    "send": "Aika ƙara",
+    "appealSent": "An karɓi ƙararka, za a duba ta nan ba da daɗewa ba."
+  },
+  "daily": {
+    "title": "Kyautar shiga ta wata-wata",
+    "subtitle": "Karɓi kyautarka kowace rana da ka yi wasa. Rashin wata rana ba ya goge ci gabanka; ranakun 🎁 suna da akwati!",
+    "claim": "Karɓi kyautar rana ta {{day}}",
+    "got": "Chip +{{n}}!",
+    "welcomeBack": "Kyautar dawowa: +{{n}}",
+    "chest": "An buɗe akwati!",
+    "great": "Madalla!",
+    "comeBack": "Dawo gobe"
+  },
+  "salon": {
+    "acemi": "Sabon shiga",
+    "orta": "Matsakaici",
+    "usta": "Gwani",
+    "vip": "VIP",
+    "createNote": "Ɗakin {{salon}}: shiga chip {{stake}}, ana cirewa idan wasa ya fara.",
+    "potInfo": "Shiga chip {{stake}} · Wanda ya ci yana samun chip {{pot}} (10% na gida)",
+    "won": "Ka ci! Chip +{{n}}",
+    "lost": "Ba wannan karon ba · chip −{{n}}",
+    "xp": "XP +{{n}}",
+    "stake": "Kuɗin shiga teburi",
+    "denied": {
+      "level": "Matakinka bai kai ba tukuna. Matsakaici: 5, Gwani: 15, VIP: mataki 30 (membobin VIP suna shiga ba tare da sharaɗin mataki ba).",
+      "chips": "Chip ɗinka bai isa wannan ɗaki ba. Karɓi kyautar yau da kullum, kalli talla ko yi wasa a ɗakin ƙasa."
+    }
+  },
+  "pi": {
+    "login": "Shiga da Pi",
+    "loginWhy": "Haɗa ci gabanka da asusun Pi ka sami alamar Pioneer da aka tabbatar.",
+    "loginFailed": "Ba a iya shiga da Pi ba. Buɗe Ludora a cikin Pi Browser ka sake gwadawa."
+  },
+  "legal": {
+    "menu": "Doka",
+    "updated": "An sabunta: {{date}}",
+    "draft": "Wannan rubutun daftari ne, lauya zai duba shi kafin ƙaddamarwa.",
+    "terms": "Sharuɗɗan amfani",
+    "privacy": "Manufar sirri"
+  },
+  "settings": {
+    "title": "Saituna",
+    "language": "Harshe",
+    "app": "Manhaja",
+    "account": "Asusu",
+    "sound": "Sautuka",
+    "reduceMotion": "Rage motsi",
+    "lightTheme": "Jigo mai haske",
+    "tips": "Shawarwari",
+    "globalBanners": "Sanarwa na gaba ɗaya",
+    "pranks": "Martanin wasa",
+    "delete": "Goge asusuna"
+  },
+  "chat": {
+    "title": "Hira",
+    "placeholder": "Rubuta saƙo…",
+    "send": "Aika",
+    "empty": "Babu saƙo tukuna. Kai ka fara gaisuwa!",
+    "translate": "Fassara"
+  },
+  "tasks": {
+    "title": "Ayyuka",
+    "claim": "Karɓa"
+  },
+  "title": {
+    "caylak": "Sabo",
+    "cirak": "Almajiri",
+    "acemi": "Sabon shiga",
+    "kalfa": "Ƙwararre",
+    "usta": "Gwani",
+    "buyukusta": "Babban gwani",
+    "ustat": "Malami",
+    "efsane": "Jarumi"
+  }
 }

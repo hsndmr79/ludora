@@ -10,6 +10,7 @@ import type { RoomLive } from '../net/rooms';
 import { ChatPanel } from '../social/ChatPanel';
 import { giftOf } from '../server/catalog';
 import { play } from '../ui/sfx';
+import { SpectatorToggle } from './SpectatorToggle';
 import { Modal } from '../ui/Modal';
 
 interface Fx {
@@ -154,6 +155,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive; roomI
             ))}
           </ul>
           {!spectator && live.room?.status === 'playing' && <InviteWatch roomId={roomId} />}
+          {!spectator && live.room && live.room.host === live.userId && !(live.room as any).tournament_id && <SpectatorToggle roomId={roomId} on={(live.room as any).spectators !== false} />}
           <p className="field__hint">{t('room.giftHint')}</p>
         </Modal>
       )}

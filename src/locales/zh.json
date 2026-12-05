@@ -1,31 +1,172 @@
 {
-  "app": { "tagline": "一起来玩", "preparing": "正在布置牌桌…", "language": "语言" },
-  "common": { "back": "返回", "howToPlay": "怎么玩？", "backToMenu": "主菜单", "gotIt": "知道了", "cancel": "取消", "bot": "机器人", "close": "关闭" },
-  "nav": { "main": "主菜单", "home": "游戏", "social": "社交", "messages": "消息", "shop": "商店", "profile": "我的" },
+  "app": {
+    "tagline": "一起来玩",
+    "preparing": "正在布置牌桌…",
+    "language": "语言"
+  },
+  "common": {
+    "back": "返回",
+    "howToPlay": "怎么玩？",
+    "backToMenu": "主菜单",
+    "gotIt": "知道了",
+    "cancel": "取消",
+    "bot": "机器人",
+    "close": "关闭"
+  },
+  "nav": {
+    "main": "主菜单",
+    "home": "游戏",
+    "social": "社交",
+    "messages": "消息",
+    "shop": "商店",
+    "profile": "我的"
+  },
   "home": {
-    "games": "游戏", "practice": "练习", "inProgress": "即将推出", "pistiSetup": "Pişti 牌桌", "players": "玩家", "playersN": "{{n}} 名玩家", "mode": "模式", "teams": "组队", "solo": "单人", "target": "目标分数",
-    "botsNote": "空位将由标有“机器人”的电脑玩家补上。", "start": "开始", "deck": "牌面样式", "deck_classic": "经典", "deck_ludora": "Ludora",
-    "credits": "经典牌面：Chris Aguilar（Vector Playing Cards），许可证：", "tavlaSetup": "Tavla 牌桌", "matchLength": "比赛长度", "points": "{{n}} 分",
-    "tavlaNote": "你的对手是电脑玩家（“机器人”）。横屏玩 Tavla 更方便。", "okeySetup": "Okey 牌桌", "okeyMode": "玩法", "okeyMode_classic": "经典 Okey", "okeyMode_canak": "Çanak Okey（彩池）",
-    "okeyNote": "你将与 3 名电脑玩家（“机器人”）对战。每人初始 20 分。", "okeyNoteCanak": "每局都会向彩池加入筹码。用 okey 牌或对子胡牌者赢得全部彩池。",
-    "setup101": "101 Okey 牌桌", "handsCount": "打几局？", "handsN": "{{n}} 局", "note101": "你将与 3 名电脑玩家（“机器人”）对战。组队模式中对面的玩家是你的队友。总分最低者获胜。",
-    "practiceVsBot": "和机器人练习", "practiceVsBotDesc": "与电脑对战，无需联网。", "playOnline": "在线对战", "playOnlineDesc": "真人同桌。30 秒后空位由机器人补上。",
-    "learn": "玩法教学", "learnDesc": "图文并茂，一步步学会规则"
+    "games": "游戏",
+    "practice": "练习",
+    "inProgress": "即将推出",
+    "pistiSetup": "Pişti 牌桌",
+    "players": "玩家",
+    "playersN": "{{n}} 名玩家",
+    "mode": "模式",
+    "teams": "组队",
+    "solo": "单人",
+    "target": "目标分数",
+    "botsNote": "空位将由标有“机器人”的电脑玩家补上。",
+    "start": "开始",
+    "deck": "牌面样式",
+    "deck_classic": "经典",
+    "deck_ludora": "Ludora",
+    "credits": "经典牌面：Chris Aguilar（Vector Playing Cards），许可证：",
+    "tavlaSetup": "Tavla 牌桌",
+    "matchLength": "比赛长度",
+    "points": "{{n}} 分",
+    "tavlaNote": "你的对手是电脑玩家（“机器人”）。横屏玩 Tavla 更方便。",
+    "okeySetup": "Okey 牌桌",
+    "okeyMode": "玩法",
+    "okeyMode_classic": "经典 Okey",
+    "okeyMode_canak": "Çanak Okey（彩池）",
+    "okeyNote": "你将与 3 名电脑玩家（“机器人”）对战。每人初始 20 分。",
+    "okeyNoteCanak": "每局都会向彩池加入筹码。用 okey 牌或对子胡牌者赢得全部彩池。",
+    "setup101": "101 Okey 牌桌",
+    "handsCount": "打几局？",
+    "handsN": "{{n}} 局",
+    "note101": "你将与 3 名电脑玩家（“机器人”）对战。组队模式中对面的玩家是你的队友。总分最低者获胜。",
+    "practiceVsBot": "和机器人练习",
+    "practiceVsBotDesc": "与电脑对战，无需联网。",
+    "playOnline": "在线对战",
+    "playOnlineDesc": "真人同桌。120 秒后空位由机器人补上。",
+    "learn": "玩法教学",
+    "learnDesc": "图文并茂，一步步学会规则"
   },
   "games": {
-    "pisti": { "name": "Pişti", "desc": "用相同点数的牌或 J 收走牌堆。" },
-    "tavla": { "name": "Tavla", "desc": "双陆棋：掷骰子，把棋子带回家。" },
-    "okey": { "name": "Okey", "desc": "麻将式拉米：组成顺子和刻子取胜。" },
-    "okey101": { "name": "101 Okey", "desc": "凑满 101 分开牌，接牌，避免罚分。" }
+    "pisti": {
+      "name": "Pişti",
+      "desc": "用相同点数的牌或 J 收走牌堆。"
+    },
+    "tavla": {
+      "name": "Tavla",
+      "desc": "双陆棋：掷骰子，把棋子带回家。"
+    },
+    "okey": {
+      "name": "Okey",
+      "desc": "麻将式拉米：组成顺子和刻子取胜。"
+    },
+    "okey101": {
+      "name": "101 Okey",
+      "desc": "凑满 101 分开牌，接牌，避免罚分。"
+    }
   },
-  "gate": { "welcome": "欢迎来到 Ludora！", "intro": "与世界各地的 Pioneer 一起玩 Pişti、Tavla（双陆棋）、Okey 和 101 Okey。", "adult": "Ludora 仅限 18 岁及以上用户使用。", "noGambling": "无赌博：任何游戏都不会赢得或输掉真实货币或 Pi。", "chips": "筹码不能购买、不能兑换成 Pi 或现金，也不能转让。", "acceptTerms": "我已阅读并接受", "acceptPrivacy": "我已阅读并接受", "continue": "接受并继续" },
-  "blocked": { "ageTitle": "拒绝访问", "age": "由于您未满 18 岁，您进入这些游戏的权限已被拒绝。", "suspendedTitle": "你的账号已被暂时停用", "suspended": "由于违反社区准则，你的账号已被暂时停用。", "reasonHint": "期限结束后会自动恢复。", "appeal": "如果你认为这是误判，请提交申诉：", "send": "提交申诉", "appealSent": "我们已收到你的申诉，会尽快处理。" },
-  "daily": { "title": "每月登录奖励", "subtitle": "每个游戏日都可领取奖励。错过一天不会清零；🎁 日有宝箱！", "claim": "领取第 {{day}} 天奖励", "got": "+{{n}} 筹码！", "welcomeBack": "回归奖励：+{{n}}", "chest": "宝箱已打开！", "great": "太好了！", "comeBack": "明天再来" },
-  "salon": { "acemi": "新手场", "orta": "进阶场", "usta": "大师场", "vip": "VIP 场", "createNote": "{{salon}}：入场 {{stake}} 筹码，开局时扣除。", "potInfo": "入场 {{stake}} 筹码 · 胜者获得 {{pot}} 筹码（10% 为平台费）", "won": "你赢了！+{{n}} 筹码", "lost": "这次没赢 · −{{n}} 筹码", "xp": "+{{n}} 经验", "stake": "入场费", "denied": { "level": "你的等级还不够。进阶场：5 级，大师场：15 级，VIP 场：30 级（VIP 会员不受等级限制）。", "chips": "筹码不足以进入此场。领取每日奖励、观看广告或去低一级的场次。" } },
-  "pi": { "login": "使用 Pi 登录", "loginWhy": "将进度绑定到你的 Pi 账号并获得已验证 Pioneer 标志。", "loginFailed": "无法使用 Pi 登录。请在 Pi Browser 中打开 Ludora 后重试。" },
-  "legal": { "menu": "法律信息", "updated": "更新于：{{date}}", "draft": "本文为草稿，上线前将由律师审核。", "terms": "使用条款", "privacy": "隐私政策" },
-  "settings": { "title": "设置", "language": "语言", "app": "应用", "account": "账号", "sound": "音效", "reduceMotion": "减少动画", "lightTheme": "浅色主题", "tips": "提示", "globalBanners": "全局公告", "pranks": "恶作剧互动", "delete": "删除我的账号" },
-  "chat": { "title": "聊天", "placeholder": "输入消息…", "send": "发送", "empty": "还没有消息，先打个招呼吧！", "translate": "翻译" },
-  "tasks": { "title": "任务", "claim": "领取" },
-  "title": { "caylak": "菜鸟", "cirak": "学徒", "acemi": "新手", "kalfa": "熟手", "usta": "大师", "buyukusta": "宗师", "ustat": "名家", "efsane": "传奇" }
+  "gate": {
+    "welcome": "欢迎来到 Ludora！",
+    "intro": "与世界各地的 Pioneer 一起玩 Pişti、Tavla（双陆棋）、Okey 和 101 Okey。",
+    "adult": "Ludora 仅限 18 岁及以上用户使用。",
+    "noGambling": "无赌博：任何游戏都不会赢得或输掉真实货币或 Pi。",
+    "chips": "筹码不能购买、不能兑换成 Pi 或现金，也不能转让。",
+    "acceptTerms": "我已阅读并接受",
+    "acceptPrivacy": "我已阅读并接受",
+    "continue": "接受并继续"
+  },
+  "blocked": {
+    "ageTitle": "拒绝访问",
+    "age": "由于您未满 18 岁，您进入这些游戏的权限已被拒绝。",
+    "suspendedTitle": "你的账号已被暂时停用",
+    "suspended": "由于违反社区准则，你的账号已被暂时停用。",
+    "reasonHint": "期限结束后会自动恢复。",
+    "appeal": "如果你认为这是误判，请提交申诉：",
+    "send": "提交申诉",
+    "appealSent": "我们已收到你的申诉，会尽快处理。"
+  },
+  "daily": {
+    "title": "每月登录奖励",
+    "subtitle": "每个游戏日都可领取奖励。错过一天不会清零；🎁 日有宝箱！",
+    "claim": "领取第 {{day}} 天奖励",
+    "got": "+{{n}} 筹码！",
+    "welcomeBack": "回归奖励：+{{n}}",
+    "chest": "宝箱已打开！",
+    "great": "太好了！",
+    "comeBack": "明天再来"
+  },
+  "salon": {
+    "acemi": "新手场",
+    "orta": "进阶场",
+    "usta": "大师场",
+    "vip": "VIP 场",
+    "createNote": "{{salon}}：入场 {{stake}} 筹码，开局时扣除。",
+    "potInfo": "入场 {{stake}} 筹码 · 胜者获得 {{pot}} 筹码（10% 为平台费）",
+    "won": "你赢了！+{{n}} 筹码",
+    "lost": "这次没赢 · −{{n}} 筹码",
+    "xp": "+{{n}} 经验",
+    "stake": "入场费",
+    "denied": {
+      "level": "你的等级还不够。进阶场：5 级，大师场：15 级，VIP 场：30 级（VIP 会员不受等级限制）。",
+      "chips": "筹码不足以进入此场。领取每日奖励、观看广告或去低一级的场次。"
+    }
+  },
+  "pi": {
+    "login": "使用 Pi 登录",
+    "loginWhy": "将进度绑定到你的 Pi 账号并获得已验证 Pioneer 标志。",
+    "loginFailed": "无法使用 Pi 登录。请在 Pi Browser 中打开 Ludora 后重试。"
+  },
+  "legal": {
+    "menu": "法律信息",
+    "updated": "更新于：{{date}}",
+    "draft": "本文为草稿，上线前将由律师审核。",
+    "terms": "使用条款",
+    "privacy": "隐私政策"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "app": "应用",
+    "account": "账号",
+    "sound": "音效",
+    "reduceMotion": "减少动画",
+    "lightTheme": "浅色主题",
+    "tips": "提示",
+    "globalBanners": "全局公告",
+    "pranks": "恶作剧互动",
+    "delete": "删除我的账号"
+  },
+  "chat": {
+    "title": "聊天",
+    "placeholder": "输入消息…",
+    "send": "发送",
+    "empty": "还没有消息，先打个招呼吧！",
+    "translate": "翻译"
+  },
+  "tasks": {
+    "title": "任务",
+    "claim": "领取"
+  },
+  "title": {
+    "caylak": "菜鸟",
+    "cirak": "学徒",
+    "acemi": "新手",
+    "kalfa": "熟手",
+    "usta": "大师",
+    "buyukusta": "宗师",
+    "ustat": "名家",
+    "efsane": "传奇"
+  }
 }
