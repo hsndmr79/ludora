@@ -1453,7 +1453,8 @@
     "reactUnmute": "Tepkileri aç",
     "yourTurn": "Sıra sende!",
     "throw": "At:",
-    "throwAt": "kime atılsın?"
+    "throwAt": "kime atılsın?",
+    "teaFor": "{{name}} çay ısmarladı!"
   },
   "league": {
     "bronze": "Bronz Lig",

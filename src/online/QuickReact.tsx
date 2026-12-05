@@ -11,8 +11,8 @@ import { play } from '../ui/sfx';
 import { STICKERS, Sticker } from '../ui/Stickers';
 
 const EMOJIS = ['👏', '😂', '😮', '😡', '🔥', '👍', '🙏', '😎'];
-const THROWS = ['🍅', '🥚', '🌹', '💋', '⚡'];
-const IMPACT: Record<string, string> = { '🍅': 'splat-red', '🥚': 'splat-yellow', '🌹': 'petals', '💋': 'pop', '⚡': 'flash' };
+const THROWS = ['☕', '🍅', '🥚', '🌹', '💋', '⚡'];
+const IMPACT: Record<string, string> = { '☕': 'tea', '🍅': 'splat-red', '🥚': 'splat-yellow', '🌹': 'petals', '💋': 'pop', '⚡': 'flash' };
 /** Oyuna ozel laflar (konusma balonu olarak cikar). */
 const PHRASES: Record<string, string[]> = {
   tavla: ['sesbes', 'marsOldun', 'kapiKapandi', 'pulKirildi', 'zarSeni'],
@@ -74,7 +74,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
       setFx((xs) => [...xs.slice(-6), { id, e, name: s.name ?? '', kind: 'fly', x: from.x, y: from.y, tx: target.x, ty: target.y }]);
       window.setTimeout(() => {
         setFx((xs) => xs.map((f) => (f.id === id ? { ...f, hit: true } : f)));
-        play(e === '🌹' || e === '💋' ? 'gift' : 'chip');
+        play(e === '🌹' || e === '💋' || e === '☕' ? 'gift' : 'chip');
       }, FLY_MS);
       window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), FLY_MS + 1300);
     } else {
@@ -140,6 +140,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
             >
               <span className="qthrow__item">{f.e}</span>
               {f.hit && <span className="qthrow__impact" />}
+              {f.hit && f.e === '☕' && <span className="qthrow__tea">{t('fx.teaFor', { name: f.name })}</span>}
               {f.hit && f.e === '🌹' && (
                 <span className="qthrow__petals">
                   {Array.from({ length: 8 }, (_, i) => (

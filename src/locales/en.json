@@ -1453,7 +1453,8 @@
     "reactUnmute": "Unmute reactions",
     "yourTurn": "Your turn!",
     "throw": "Throw:",
-    "throwAt": "throw at whom?"
+    "throwAt": "throw at whom?",
+    "teaFor": "{{name}} bought you a tea!"
   },
   "league": {
     "bronze": "Bronze League",
