@@ -252,6 +252,20 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
   },
 
   /** Salondaki/lobideki cevrimici oyuncular (gizleyenler ve engelliler haric; arkadaslar ustte). */
+  // Ana ekran: her oyunda (salon + masalar) kac kisi cevrimici
+  async onlineCounts() {
+    const since = new Date(Date.now() - ONLINE_MS).toISOString();
+    const { data } = await admin.from('profiles').select('current_game').gte('last_seen', since).not('current_game', 'is', null).limit(5000);
+    const counts: Record<string, number> = {};
+    for (const r of data ?? []) {
+      const w = String(r.current_game ?? '').split(':');
+      const game = w[0] === 'lobby' ? w[1] : w[0] === 'room' ? w[2] : null;
+      if (game) counts[game] = (counts[game] ?? 0) + 1;
+    }
+    const { count } = await admin.from('profiles').select('id', { count: 'exact', head: true }).gte('last_seen', since);
+    return { counts, total: count ?? 0 };
+  },
+
   async lobbyPlayers(user, _p, body) {
     const where = String(body.where ?? '').slice(0, 60);
     const since = new Date(Date.now() - ONLINE_MS).toISOString();

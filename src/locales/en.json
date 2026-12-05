@@ -50,7 +50,8 @@
     "playOnline": "Play online",
     "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 2 minutes.",
     "learn": "How to play",
-    "learnDesc": "Learn the rules step by step with pictures"
+    "learnDesc": "Learn the rules step by step with pictures",
+    "onlineIn": "{{n}} online"
   },
   "games": {
     "pisti": {
@@ -342,7 +343,15 @@
     "oppLeft": "Your opponent left the table, you win by forfeit!",
     "awayBack": "You were disconnected; a bot played for you. You are back at the table.",
     "yourTurn": "Your turn",
-    "turnOf": "Turn: {{name}}"
+    "turnOf": "Turn: {{name}}",
+    "filterAll": "All",
+    "filterFree": "Open",
+    "filterFull": "Full",
+    "noTablesFilter": "No tables in this filter.",
+    "tableNo": "Table {{n}}",
+    "table": "Table",
+    "stateFull": "FULL",
+    "stateFree": "OPEN · {{n}} seat(s)"
   },
   "profile": {
     "title": "Profile",
@@ -393,9 +402,14 @@
     "bdayChange": "Request a change",
     "uploadPhoto": "Upload photo",
     "removePhoto": "Remove photo",
-    "photoNote": "Photos are resized to 256×256. Inappropriate photos are removed after reports.",
+    "photoNote": "Upload your own photo or any image you like. It is resized to 256×256. If your phone asks for gallery or camera permission, tap \"Allow\".",
     "photoSaved": "Your photo was saved.",
-    "photoFailed": "Photo upload failed."
+    "photoFailed": "Photo upload failed.",
+    "pickGallery": "Choose from gallery",
+    "takePhoto": "Take photo",
+    "photoRules": "I will upload my own photo or an image with no 18+ / sexual / violent / hateful content. Images that break the rule are removed and my account may be restricted.",
+    "photoNotImage": "This file is not an image. Choose JPG, PNG or WEBP.",
+    "photoUnreadable": "This image could not be opened (e.g. HEIC). Take a JPG photo or upload a screenshot."
   },
   "daily": {
     "title": "Monthly login reward",

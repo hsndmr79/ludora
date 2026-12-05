@@ -7,6 +7,7 @@ export interface RoomRow {
   config: any;
   seats: number;
   status: 'waiting' | 'playing' | 'finished';
+  table_no?: number | null;
   host: string;
   is_private: boolean;
   bots_at: string;

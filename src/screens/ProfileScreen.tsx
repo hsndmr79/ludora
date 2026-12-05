@@ -86,10 +86,25 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
       err(String(e?.message ?? ''));
     }
   };
+  const [photoOk, setPhotoOk] = useState(() => localStorage.getItem('ludora.photoRules') === '1');
+  const acceptPhotoRules = (on: boolean) => {
+    setPhotoOk(on);
+    localStorage.setItem('ludora.photoRules', on ? '1' : '0');
+  };
   const uploadPhoto = async (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setMsg({ ok: false, text: t('profile.photoNotImage') });
+      return;
+    }
     setBusy(true);
     try {
-      const dataUrl = await compressImage(file, 256, 0.82, true);
+      let dataUrl: string;
+      try {
+        dataUrl = await compressImage(file, 256, 0.82, true);
+      } catch {
+        setMsg({ ok: false, text: t('profile.photoUnreadable') });
+        return;
+      }
       await callGame('setPhoto', { dataUrl });
       await ctx.refresh();
       setMsg({ ok: true, text: t('profile.photoSaved') });
@@ -330,9 +345,15 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
       <section className="lobby__card">
         <span className="field__label">{t('profile.avatar')}</span>
         <div className="nickrow">
-          <label className="btn btn--ghost">
-            📷 {t('profile.uploadPhoto')}
-            <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && uploadPhoto(e.target.files[0])} />
+          <label className={'btn btn--ghost' + (photoOk && !busy ? '' : ' is-disabled')} aria-disabled={!photoOk || busy}>
+            🖼️ {t('profile.pickGallery')}
+            <input type="file" accept="image/*" hidden disabled={!photoOk || busy}
+              onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) uploadPhoto(f); }} />
+          </label>
+          <label className={'btn btn--ghost' + (photoOk && !busy ? '' : ' is-disabled')} aria-disabled={!photoOk || busy}>
+            📷 {t('profile.takePhoto')}
+            <input type="file" accept="image/*" capture="user" hidden disabled={!photoOk || busy}
+              onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) uploadPhoto(f); }} />
           </label>
           {profile.photoUrl && (
             <button className="btn btn--ghost" onClick={() => callGame('setPhoto', { remove: true }).then(() => ctx.refresh())}>
@@ -340,6 +361,10 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
             </button>
           )}
         </div>
+        <label className="photorules">
+          <input type="checkbox" checked={photoOk} onChange={(e) => acceptPhotoRules(e.target.checked)} />
+          <span>{t('profile.photoRules')}</span>
+        </label>
         <p className="field__hint">{t('profile.photoNote')}</p>
         <div className="seg" style={{ marginBottom: 12 }}>
           <button className={group === 'm' ? 'is-on' : ''} onClick={() => setGroup('m')}>

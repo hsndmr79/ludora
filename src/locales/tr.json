@@ -50,7 +50,8 @@
     "playOnline": "Çevrimiçi oyna",
     "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 2 dakika sonra bot oturur.",
     "learn": "Nasıl oynanır?",
-    "learnDesc": "Kuralları resimli ve adım adım öğren"
+    "learnDesc": "Kuralları resimli ve adım adım öğren",
+    "onlineIn": "{{n}} kişi online"
   },
   "games": {
     "pisti": {
@@ -342,7 +343,15 @@
     "oppLeft": "Rakibin masadan ayrıldı, hükmen kazandın!",
     "awayBack": "Bağlantın koptu, sen yokken yerine bot oynadı. Tekrar masadasın.",
     "yourTurn": "Sıra sende",
-    "turnOf": "Sıra: {{name}}"
+    "turnOf": "Sıra: {{name}}",
+    "filterAll": "Tümü",
+    "filterFree": "Boş",
+    "filterFull": "Dolu",
+    "noTablesFilter": "Bu filtrede masa yok.",
+    "tableNo": "Masa {{n}}",
+    "table": "Masa",
+    "stateFull": "DOLU",
+    "stateFree": "BOŞ · {{n}} yer"
   },
   "profile": {
     "title": "Profil",
@@ -393,9 +402,14 @@
     "bdayChange": "Değiştirme talebi",
     "uploadPhoto": "Fotoğraf yükle",
     "removePhoto": "Fotoğrafı kaldır",
-    "photoNote": "Fotoğraf 256×256 boyuta küçültülür. Uygunsuz fotoğraflar şikâyetle kaldırılır.",
+    "photoNote": "Kendi fotoğrafını ya da beğendiğin herhangi bir resmi yükleyebilirsin. Resim 256×256 boyuta küçültülür. Telefonun galeri veya kamera izni isterse \"İzin ver\" de.",
     "photoSaved": "Fotoğrafın kaydedildi.",
-    "photoFailed": "Fotoğraf yüklenemedi."
+    "photoFailed": "Fotoğraf yüklenemedi.",
+    "pickGallery": "Galeriden seç",
+    "takePhoto": "Fotoğraf çek",
+    "photoRules": "Kendi fotoğrafımı veya +18 / müstehcen / şiddet / nefret içermeyen bir resim yükleyeceğim. Kurala uymayan resim kaldırılır ve hesabım kısıtlanabilir.",
+    "photoNotImage": "Bu dosya resim değil. JPG, PNG veya WEBP seç.",
+    "photoUnreadable": "Bu resim açılamadı (ör. HEIC). Telefon ayarlarından JPG çek veya ekran görüntüsünü yükle."
   },
   "daily": {
     "title": "Aylık giriş ödülü",

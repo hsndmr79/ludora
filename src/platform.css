@@ -485,3 +485,17 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .chat__send { flex: none; width: 42px; height: 40px; border-radius: 12px; border: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, #ff8a68, #e8603f); box-shadow: 0 3px 8px rgba(232, 96, 63, 0.4); cursor: pointer; }
 .chat__send:disabled { opacity: 0.4; box-shadow: none; }
 .theme-light .chat__bubble { background: rgba(0, 0, 0, 0.05); }
+
+/* Profil fotoğrafı kuralları */
+.photorules { display:flex; gap:8px; align-items:flex-start; margin:10px 0 4px; font-size:13px; line-height:1.35; cursor:pointer; }
+.photorules input { margin-top:2px; flex:none; width:18px; height:18px; }
+.btn.is-disabled { opacity:.45; pointer-events:none; }
+
+/* Masa numarasi ve dolu/bos durumu */
+.tablefilter { margin: 6px 0 10px; }
+.tcard__head { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; font-size:12px; }
+.tcard__no { font-weight:800; letter-spacing:.02em; }
+.tcard__state { padding:2px 8px; border-radius:999px; font-weight:800; font-size:11px; white-space:nowrap; }
+.tcard__state.is-free { background:#1f8f4e; color:#fff; }
+.tcard__state.is-full { background:#b3261e; color:#fff; }
+.tcard.is-full { opacity:.88; }

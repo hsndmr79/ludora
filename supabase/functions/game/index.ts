@@ -588,9 +588,14 @@ Deno.serve(async (req) => {
       checkSalon(salon, prof, stake);
       const name = prof.nickname || prof.pi_username ? displayName({ ...prof, privacy: privacyOf(prof) }) : cleanName(body.name);
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
+      // Masa numarasi: bu oyunda acik/oynanan masalarin kullanmadigi en kucuk numara
+      const { data: used } = await admin.from('rooms').select('table_no').eq('game', body.game).in('status', ['waiting', 'playing']).not('table_no', 'is', null);
+      const taken = new Set((used ?? []).map((r: any) => r.table_no));
+      let tableNo = 1;
+      while (taken.has(tableNo)) tableNo++;
       const { data: room, error } = await admin
         .from('rooms')
-        .insert({ game: body.game, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false, bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() })
+        .insert({ game: body.game, table_no: tableNo, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false, bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() })
         .select()
         .single();
       if (error) throw new HttpError(500, error.message);

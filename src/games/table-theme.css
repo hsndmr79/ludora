@@ -281,3 +281,12 @@
 .tv-checker.is-drag { transition: none !important; filter: none; }
 .tv-checker.is-drag circle:nth-child(1) { opacity: 0.5; transform: translate(4px, 8px); }
 .tboard { touch-action: none; }
+
+/* Ana ekran: her oyun kendi renginde */
+.gametile--pisti   { background: radial-gradient(120% 90% at 20% 0%, #d2543f 0%, #8e2a22 60%, #5e1915 100%); }
+.gametile--tavla   { background: radial-gradient(120% 90% at 20% 0%, #c9893a 0%, #7a4a1c 60%, #4d2c10 100%); }
+.gametile--okey    { background: radial-gradient(120% 90% at 20% 0%, #3a7fd0 0%, #1d4a8a 60%, #12305c 100%); }
+.gametile--okey101 { background: radial-gradient(120% 90% at 20% 0%, #8c5bd0 0%, #55308f 60%, #351c5e 100%); }
+.gametile--pisti .gametile__badge { background: rgba(0,0,0,.35); }
+.gametile__online { display:inline-flex; align-items:center; gap:6px; margin-top:auto; padding:3px 9px; border-radius:99px; background:rgba(0,0,0,.32); font-size:12px; font-weight:700; }
+.gametile__online i { width:8px; height:8px; border-radius:50%; background:#3ddc6f; box-shadow:0 0 0 3px rgba(61,220,111,.25); }

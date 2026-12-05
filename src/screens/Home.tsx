@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
-import { onlineAvailable } from '../net/supabase';
+import { callGame, onlineAvailable } from '../net/supabase';
 import type { OnlineGameId } from './OnlineLobby';
 import { useProfile } from '../net/profile';
 import { UserAvatar } from '../ui/UserAvatar';
@@ -59,6 +59,15 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       setShowDaily(true);
     }
   }, [prof?.daily?.canClaim]);
+  // Her oyunda kac kisi cevrimici (30 sn'de bir yenilenir)
+  const [online, setOnline] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    if (!onlineAvailable) return;
+    const load = () => callGame<{ counts: Record<string, number> }>('onlineCounts', {}).then((r) => setOnline(r.counts ?? {})).catch(() => {});
+    load();
+    const id = window.setInterval(load, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
   const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
 
@@ -113,6 +122,11 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
             <span className="gametile__badge">{g.ready ? t('home.practice') : t('home.inProgress')}</span>
+            {online && (
+              <span className="gametile__online">
+                <i aria-hidden="true" /> {t('home.onlineIn', { n: online[g.id] ?? 0 })}
+              </span>
+            )}
           </button>
         ))}
       </div>

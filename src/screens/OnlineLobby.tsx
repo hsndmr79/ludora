@@ -666,28 +666,45 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
   const chips = useProfile()?.profile?.chips ?? 0;
   const { rooms: all, loading } = list;
   const [now, setNow] = useState(Date.now());
+  const [show, setShow] = useState<'all' | 'free' | 'full'>('all');
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
-  // Bekleyen masalar once; oynanan masalardan sadece icinde gercek oyuncu olanlar
-  const rooms = all
+  // Bekleyen masalar once (numara sirasiyla); oynanan masalardan sadece icinde gercek oyuncu olanlar
+  const visible = all
     .filter((r) => (r.salon ?? 'acemi') === salon)
     .filter((r) => r.status === 'waiting' || (r.room_seats.some((s) => s.user_id || s.away_user) && isLive(r)))
-    .sort((a, b) => Number(a.status !== 'waiting') - Number(b.status !== 'waiting'));
+    .sort((a, b) => Number(isFull(a)) - Number(isFull(b)) || (a.table_no ?? 999) - (b.table_no ?? 999));
+  const nFull = visible.filter(isFull).length;
+  const rooms = visible.filter((r) => show === 'all' || (show === 'full') === isFull(r));
   if (loading) return <p className="field__hint">{t('online.loading')}</p>;
-  if (!rooms.length) return <p className="lobby__empty">{t('online.noTables')}</p>;
+  if (!visible.length) return <p className="lobby__empty">{t('online.noTables')}</p>;
   return (
+    <>
+    <div className="seg tablefilter" role="tablist">
+      <button className={show === 'all' ? 'is-on' : ''} onClick={() => setShow('all')}>{t('online.filterAll')} ({visible.length})</button>
+      <button className={show === 'free' ? 'is-on' : ''} onClick={() => setShow('free')}>🟢 {t('online.filterFree')} ({visible.length - nFull})</button>
+      <button className={show === 'full' ? 'is-on' : ''} onClick={() => setShow('full')}>🔴 {t('online.filterFull')} ({nFull})</button>
+    </div>
+    {!rooms.length && <p className="lobby__empty">{t('online.noTablesFilter')}</p>}
     <ul className="tablegrid">
       {rooms.map((r: RoomWithSeats) => {
         const filled = r.room_seats.filter((s) => s.user_id || s.is_bot).length;
+        const full = isFull(r);
         const host = r.room_seats.find((s) => s.seat === 0)?.name ?? '?';
         const playing = r.status === 'playing';
         const canWatch = playing && r.spectators !== false && !r.is_private;
         const cantSit = busy || chips < (r.stake ?? 0);
         const left = Math.max(0, Math.ceil((new Date(r.bots_at).getTime() - now) / 1000));
         return (
-          <li key={r.id} className={`tcard tcard--${game} tcard--s${r.seats} ${fresh.has(r.id) ? 'is-new' : ''} ${playing ? 'is-playing' : ''}`}>
+          <li key={r.id} className={`tcard tcard--${game} tcard--s${r.seats} ${fresh.has(r.id) ? 'is-new' : ''} ${playing ? 'is-playing' : ''} ${full ? 'is-full' : 'is-open'}`}>
+            <div className="tcard__head">
+              <span className="tcard__no">{r.table_no ? t('online.tableNo', { n: r.table_no }) : t('online.table')}</span>
+              <span className={`tcard__state ${full ? 'is-full' : 'is-free'}`}>
+                {full ? t('online.stateFull') : t('online.stateFree', { n: r.seats - filled })}
+              </span>
+            </div>
             <div className="tcard__table">
               <button className="tcard__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableOf', { name: host })}>
                 <span className="tcard__logo">{GAME_ICON[game]}</span>
@@ -727,7 +744,13 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
         );
       })}
     </ul>
+    </>
   );
+}
+
+// Masa dolu: oyun basladi ya da tum sandalyeler (oyuncu/bot) dolu
+function isFull(r: RoomWithSeats) {
+  return r.status !== 'waiting' || r.room_seats.filter((s) => s.user_id || s.is_bot).length >= r.seats;
 }
 
 function RoomScreen({ game, roomId, onLeave, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: () => void; spectator?: boolean; handOf?: string; joinName?: string }) {
@@ -801,7 +824,7 @@ function RoomScreen({ game, roomId, onLeave, spectator = false, handOf, joinName
         </div>
       </header>
       <section className="lobby__card">
-        <h2 className="home__title">{t('online.waitingPlayers')}</h2>
+        <h2 className="home__title">{live.room.table_no ? `${t('online.tableNo', { n: live.room.table_no })} · ` : ''}{t('online.waitingPlayers')}</h2>
         <ul className="seatlist">
           {Array.from({ length: live.room.seats }, (_, i) => {
             const s = live.seats.find((x) => x.seat === i);
