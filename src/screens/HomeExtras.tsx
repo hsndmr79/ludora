@@ -11,6 +11,7 @@ import { ACHIEVEMENTS, seasonEndsIn, type LeagueId, type TaskDef } from '../serv
 import { currentEvent } from '../shop/cosmetics';
 import { play } from '../ui/sfx';
 import type { Nav } from '../App';
+import { CoffeeFortune } from './Fortune';
 
 interface TasksResp {
   tasks: { date: string; ids: string[]; progress: number[]; claimed: boolean[]; bonus: boolean };
@@ -69,6 +70,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
       {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
       <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />
       <DailyCup onOpen={() => nav({ name: 'tournaments' })} />
+      <CoffeeFortune nav={nav} />
 
       <div className="quick">
         <button className="quick__btn" onClick={() => setOpenTasks(true)}>

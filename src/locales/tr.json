@@ -1599,5 +1599,43 @@
         "Çok güzel hamle."
       ]
     }
+  },
+  "fortune": {
+    "title": "Günün kahve falı",
+    "tap": "Fincanı kapat, falına bakalım",
+    "brewing": "Fincan soğuyor…",
+    "seen": "Fincanında {{s}} var",
+    "inCup": "Fincanında {{s}} gördüm.",
+    "luckyGame": "Şanslı oyunun: {{g}}",
+    "luckyNo": "Şanslı sayın",
+    "note": "Fal eğlence içindir, oyun sonucunu etkilemez.",
+    "sym": {
+      "bird": "bir kuş",
+      "road": "bir yol",
+      "fish": "bir balık",
+      "ring": "bir yüzük",
+      "mountain": "bir dağ",
+      "heart": "bir kalp",
+      "key": "bir anahtar",
+      "star": "bir yıldız",
+      "tree": "bir ağaç",
+      "horse": "bir at",
+      "moon": "bir hilal",
+      "eye": "bir nazar"
+    },
+    "mean": {
+      "bird": "Yakında güzel bir haber var, belki bir arkadaşından masaya davet.",
+      "road": "Önünde uzun bir seri var; sabırla oyna, yol seni zafere götürecek.",
+      "fish": "Bereket kapında! Bugün çiplerin bollaşabilir.",
+      "ring": "Sağlam bir ortaklık görünüyor; eşli oyunlarda şansın açık.",
+      "mountain": "Zorlu bir rakip var ama dağı aşan sen olacaksın.",
+      "heart": "Masada dostluk var; bugün yeni bir arkadaş edinebilirsin.",
+      "key": "Kapalı bir kapı açılıyor; beklediğin taş sonunda gelecek.",
+      "star": "Yıldızın parlıyor! Bugün büyük bir an yaşayabilirsin.",
+      "tree": "Köklü bir zafer geliyor; aceleye gerek yok.",
+      "horse": "Hızlı bir kazanç görünüyor; ilk ellerde dikkatli ol.",
+      "moon": "Gece oyunlarında şansın yüksek; ay ışığı seninle.",
+      "eye": "Nazar değmesin! Rakipler seni kıskanıyor, sakin kal."
+    }
   }
 }

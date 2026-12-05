@@ -1599,5 +1599,43 @@
         "Beautiful move."
       ]
     }
+  },
+  "fortune": {
+    "title": "Today's coffee fortune",
+    "tap": "Flip the cup, let's read your fortune",
+    "brewing": "The cup is cooling…",
+    "seen": "There is {{s}} in your cup",
+    "inCup": "I see {{s}} in your cup.",
+    "luckyGame": "Lucky game: {{g}}",
+    "luckyNo": "Lucky number",
+    "note": "Just for fun, it doesn't affect any game.",
+    "sym": {
+      "bird": "a bird",
+      "road": "a road",
+      "fish": "a fish",
+      "ring": "a ring",
+      "mountain": "a mountain",
+      "heart": "a heart",
+      "key": "a key",
+      "star": "a star",
+      "tree": "a tree",
+      "horse": "a horse",
+      "moon": "a crescent",
+      "eye": "an evil eye bead"
+    },
+    "mean": {
+      "bird": "Good news is on its way, maybe a table invite from a friend.",
+      "road": "A long winning streak lies ahead; play patiently.",
+      "fish": "Plenty at your door! Your chips may grow today.",
+      "ring": "A strong partnership shows; luck favors you in team games.",
+      "mountain": "A tough opponent awaits, but you'll be the one to climb over.",
+      "heart": "Friendship at the table; you may make a new friend today.",
+      "key": "A closed door opens; the tile you wait for will finally come.",
+      "star": "Your star shines! A big moment may come today.",
+      "tree": "A deep-rooted win is coming; no need to rush.",
+      "horse": "A quick win shows; be careful in the first hands.",
+      "moon": "Luck is high in night games; the moonlight is with you.",
+      "eye": "Knock on wood! Rivals envy you, stay calm."
+    }
   }
 }

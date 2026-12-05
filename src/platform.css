@@ -689,3 +689,25 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .bottalk__say::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-top-color: #fffaf0; border-bottom: 0; }
 .bottalk.is-below .bottalk__say::after { bottom: auto; top: -6px; border-top: 0; border-bottom: 6px solid #fffaf0; }
 @keyframes bottalk { 0% { opacity: 0; scale: .6; } 10% { opacity: 1; scale: 1.06; } 16% { scale: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+/* ===== Gunun kahve fali ===== */
+.fortune { margin: 0 0 12px; border-radius: 16px; border: 1px solid rgba(226, 184, 90, 0.35); background: linear-gradient(135deg, #4a2a16, #24130a); color: var(--cream); overflow: hidden; }
+.fortune__head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.fortune__cup { position: relative; flex: none; width: 52px; height: 52px; }
+.fortune__cupbody { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+.fortune--cup .fortune__cupbody { animation: fortune-wobble 2.4s ease-in-out infinite; }
+.fortune--brew .fortune__cupbody { transform: rotate(180deg); }
+@keyframes fortune-wobble { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-6deg); } 90% { transform: rotate(6deg); } 95% { transform: rotate(-3deg); } }
+.fortune__steam { position: absolute; inset: -10px 0 auto; display: flex; justify-content: center; gap: 6px; }
+.fortune__steam i { width: 3px; height: 14px; border-radius: 3px; background: rgba(255, 255, 255, .7); animation: fortune-steam 1.2s ease-out infinite; }
+.fortune__steam i:nth-child(2) { animation-delay: .3s; }
+.fortune__steam i:nth-child(3) { animation-delay: .6s; }
+@keyframes fortune-steam { 0% { transform: translateY(6px); opacity: 0; } 50% { opacity: .9; } 100% { transform: translateY(-8px); opacity: 0; } }
+.fortune__text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.fortune__text small { opacity: .8; }
+.fortune__sym { font-size: 30px; animation: fortune-pop .6s ease-out; }
+@keyframes fortune-pop { 0% { transform: scale(0) rotate(-30deg); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.fortune__body { padding: 0 14px 12px; animation: fortune-pop .3s ease-out; transform-origin: top; }
+.fortune__body p { margin: 0 0 8px; line-height: 1.4; }
+.fortune__lucky { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fortune__lucky b { color: var(--gold, #e2b85a); font-size: 1.15em; }
+.fortune__note { display: block; margin-top: 8px; opacity: .55; font-size: 11px; }
