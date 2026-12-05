@@ -930,7 +930,11 @@
       "running": "Devam ediyor",
       "done": "Bitti",
       "cancelled": "İptal"
-    }
+    },
+    "daily": "Günün turnuvası",
+    "all": "Tüm turnuvalar",
+    "dailyHint": "Ücretsiz katıl. Masa dolunca başlar, şampiyon {{n}} çip kazanır.",
+    "joined": "Kayıtlısın"
   },
   "spec": {
     "masters": "Ustaları izle",
@@ -1475,5 +1479,9 @@
     "takeBack": "Oyunu devral",
     "handOverHint": "Bot senin yerine oynar. Oyun bitmeden istediğin an geri alabilirsin. Kazanç/kayıp sana yazılır.",
     "takeBackHint": "Oyunu geri alıp kendin oynamaya devam edersin."
+  },
+  "net": {
+    "signal": "Bağlantı: {{n}}/4",
+    "offline": "Bağlantı yok"
   }
 }

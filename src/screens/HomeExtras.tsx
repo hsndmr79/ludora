@@ -68,6 +68,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
 
       {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
       <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />
+      <DailyCup onOpen={() => nav({ name: 'tournaments' })} />
 
       <div className="quick">
         <button className="quick__btn" onClick={() => setOpenTasks(true)}>
@@ -351,5 +352,51 @@ function LeagueCard({ onOpen }: { onOpen: () => void }) {
         <small>⏳ {t('lb.daysLeft', { n: days })}</small>
       </span>
     </button>
+  );
+}
+
+/** Gunun turnuvasi: her oyunda ucretsiz, dolunca baslar; kazanana cip. Tek dokunusla katil. */
+function DailyCup({ onOpen }: { onOpen: () => void }) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const [list, setList] = useState<{ id: string; game: string; size: number; count: number; joined: boolean; prize: number }[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const load = () => callGame<{ list: any[] }>('dailyTournaments', {}).then((r) => setList(r.list)).catch(() => {});
+  useEffect(() => {
+    if (prof?.profile) load();
+  }, [prof?.profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!list?.length) return null;
+  const join = async (id: string, joined: boolean) => {
+    setBusy(id);
+    await callGame(joined ? 'tournamentLeave' : 'tournamentJoin', { tournamentId: id }).catch(() => {});
+    await load();
+    setBusy(null);
+  };
+  return (
+    <section className="dailycup">
+      <header>
+        <strong>🏆 {t('tour.daily')}</strong>
+        <button className="linkbtn" onClick={onOpen}>
+          {t('tour.all')}
+        </button>
+      </header>
+      <small className="dailycup__hint">{t('tour.dailyHint', { n: formatNumber(list[0].prize, i18n.language) })}</small>
+      <ul>
+        {list.map((x) => (
+          <li key={x.id}>
+            <span className="dailycup__game">{t(`games.${x.game}.name`)}</span>
+            <span className="dailycup__bar">
+              <i style={{ width: `${Math.round((x.count / x.size) * 100)}%` }} />
+              <b>
+                {x.count}/{x.size}
+              </b>
+            </span>
+            <button className={`btn btn--sm ${x.joined ? 'btn--ghost' : 'btn--gold'}`} disabled={busy === x.id} onClick={() => join(x.id, x.joined)}>
+              {x.joined ? `✓ ${t('tour.joined')}` : t('tour.join')}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

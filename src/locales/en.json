@@ -930,7 +930,11 @@
       "running": "In progress",
       "done": "Finished",
       "cancelled": "Cancelled"
-    }
+    },
+    "daily": "Daily cup",
+    "all": "All tournaments",
+    "dailyHint": "Free to join. Starts when full, the champion wins {{n}} chips.",
+    "joined": "Joined"
   },
   "spec": {
     "masters": "Watch the masters",
@@ -1475,5 +1479,9 @@
     "takeBack": "Take back",
     "handOverHint": "The bot plays for you. Take it back any time before the game ends. Wins/losses are yours.",
     "takeBackHint": "Take the game back and keep playing yourself."
+  },
+  "net": {
+    "signal": "Connection: {{n}}/4",
+    "offline": "No connection"
   }
 }

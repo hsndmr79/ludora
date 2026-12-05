@@ -22,7 +22,7 @@ interface Fx {
   kind: string;
 }
 
-export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive; roomId: string; spectator: boolean }) {
+export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { ping?: number | null }; roomId: string; spectator: boolean }) {
   const { t } = useTranslation();
   const social = useSocial();
   const { settings } = useSettings();
@@ -136,6 +136,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive; roomI
         {Object.keys(treats).length > 0 && <i className="roomplayers__dot" />}
       </button>
       <ChatPanel channel={channel} title={spectator ? t('chat.spectators') : t('chat.table')} className="chat--room" />
+      {!spectator && <Signal ping={live.ping ?? null} />}
       <QuickReact roomId={roomId} seats={live.seats} userId={live.userId} canSend={!spectator && live.room?.status === 'playing'} />
       {spectator && <ChatPanel channel={`room:${roomId}`} title={t('chat.table')} readOnly className="chat--room chat--ro" />}
 
@@ -192,3 +193,31 @@ function InviteWatch({ roomId }: { roomId: string }) {
   );
 }
 
+
+/** Baglanti kalitesi: 4 cubuk (sunucuya gidip gelme suresine gore). Dokununca ms gosterir. */
+function Signal({ ping }: { ping: number | null }) {
+  const { t } = useTranslation();
+  const [show, setShow] = useState(false);
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => {
+      window.removeEventListener('online', on);
+      window.removeEventListener('offline', off);
+    };
+  }, []);
+  if (ping === null && online) return null;
+  const bars = !online || ping === -1 ? 0 : ping! < 250 ? 4 : ping! < 500 ? 3 : ping! < 1000 ? 2 : 1;
+  const tone = bars >= 3 ? 'good' : bars === 2 ? 'mid' : 'bad';
+  return (
+    <button className={`signal signal--${tone}`} onClick={() => setShow((x) => !x)} aria-label={t('net.signal', { n: bars })}>
+      {[1, 2, 3, 4].map((i) => (
+        <i key={i} className={i <= bars ? 'is-on' : ''} style={{ height: 4 + i * 3 }} />
+      ))}
+      {show && <small>{bars === 0 ? t('net.offline') : `${ping} ms`}</small>}
+    </button>
+  );
+}

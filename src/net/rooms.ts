@@ -96,10 +96,12 @@ export interface RoomLive<P = any, Hd = any> {
 }
 
 /** Tek bir masanin canli durumu: masa, koltuklar, acik durum ve SADECE kendi elin. */
-export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { refresh: () => void } {
+export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { refresh: () => void; ping?: number | null } {
   const [live, setLive] = useState<RoomLive<P, Hd>>({ room: null, seats: [], pub: null, version: -1, deadline: null, hand: null, mySeat: null, userId: null, gone: false });
   const timer = useRef<number | null>(null);
   const lastBeat = useRef(0);
+  /** Sunucuya gidip gelme suresi (ms); -1 = baglanti yok. Masadaki sinyal cubugu icin. */
+  const [ping, setPing] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     if (!supabase) return;
@@ -170,11 +172,14 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
       const beat = live.mySeat !== null && r.status !== 'finished' && now - lastBeat.current > 8_000;
       if (due || beat) {
         lastBeat.current = now;
-        callGame('tick', { roomId }).catch(() => {});
+        const t0 = performance.now();
+        callGame('tick', { roomId })
+          .then(() => setPing(Math.round(performance.now() - t0)))
+          .catch(() => setPing(-1));
       }
     }, 2500);
     return () => window.clearInterval(id);
   }, [live.room, live.deadline, live.mySeat, live.seats, live.userId, roomId]);
 
-  return { ...live, refresh: load };
+  return { ...live, refresh: load, ping };
 }

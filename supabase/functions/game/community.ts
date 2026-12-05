@@ -5,6 +5,10 @@ import { admin, HttpError, privacyOf, track } from './lib.ts';
 
 const EMBLEMS = ['star', 'crown', 'diamond', 'shield', 'flame', 'leaf', 'wave', 'bolt', 'moon', 'sun', 'heart', 'anchor'];
 const TWO_PLAYER = { pisti: true, tavla: true, okey: false, okey101: false };
+/** Gunun turnuvasi: her oyunda her zaman acik, ucretsiz bir turnuva (dolunca baslar, kazanana cip). */
+const DAILY_TAG = 'daily';
+const DAILY_PRIZE = 5000;
+const DAILY_SIZE = { pisti: 4, tavla: 8, okey: 4, okey101: 4 };
 const T_CONFIG = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 5, teams: false } };
 
 async function myClub(userId: string) {
@@ -84,6 +88,8 @@ export async function advanceTournament(room: any, winners: number[], seats: any
       const stats = { ...(wp?.stats ?? {}) };
       stats.trophies = [...(stats.trophies ?? []), { id: t.id, name: t.name, game: t.game, at: Date.now() }];
       await admin.from('profiles').update({ badges: [...(wp?.badges ?? []), { id: `trophy:${t.game}`, at: Date.now(), name: t.name }], stats }).eq('id', next[0]);
+      // Gunun turnuvasi: kazanana cip odulu
+      if (t.community === DAILY_TAG) await admin.rpc('wallet_apply', { p_user: next[0], p_chips: DAILY_PRIZE, p_gems: 0, p_reason: 'tournament_daily', p_ref: t.id });
       await admin.from('inbox').insert({ user_id: next[0], kind: 'system', title: 'tournamentWon', body: t.name, data: { type: 'tournamentWon', tournament: t.id } });
       await track(next[0], 'tournament_won', {}, t.game);
       return;
@@ -248,6 +254,22 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
       const n = new Map();
       for (const c of counts ?? []) n.set(c.club_id, (n.get(c.club_id) ?? 0) + 1);
       return { clubs: clubs.map((c) => ({ ...c, members: n.get(c.id) ?? 0 })) };
+    },
+
+    /** Ana ekran: her oyunun "Gunun turnuvasi" (yoksa acilir) ve kac kisi kayitli. */
+    async dailyTournaments(user) {
+      const out = [];
+      for (const game of ['okey', 'tavla', 'okey101', 'pisti']) {
+        let { data: t } = await admin.from('tournaments').select('*').eq('community', DAILY_TAG).eq('game', game).eq('status', 'open').order('created_at').limit(1).maybeSingle();
+        if (!t) {
+          const ins = await admin.from('tournaments').insert({ name: '★ Günün Turnuvası', game, size: DAILY_SIZE[game], entry_gems: 0, created_by: null, community: DAILY_TAG }).select().single();
+          t = ins.data;
+        }
+        if (!t) continue;
+        const { data: ps } = await admin.from('tournament_players').select('user_id').eq('tournament_id', t.id);
+        out.push({ id: t.id, game, size: t.size, count: ps?.length ?? 0, joined: !!ps?.some((x) => x.user_id === user.id), prize: DAILY_PRIZE });
+      }
+      return { list: out };
     },
 
     async tournamentCreate(user, p, body) {

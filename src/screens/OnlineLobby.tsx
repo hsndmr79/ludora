@@ -196,7 +196,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   quickRef.current = quick;
 
   return (
-    <main className="home lobby">
+    <main className={`home lobby lobby--${salon}`}>
       <header className="home__top">
         <button className="iconbtn" onClick={onExit} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
