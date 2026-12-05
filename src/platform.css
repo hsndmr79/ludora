@@ -357,3 +357,84 @@
 .invitesalon { margin-top: 12px; }
 .invitesalon .frow { justify-content: space-between; }
 .invitesalon .frow__who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+/* ===== Salonda masa kartlari: masa seklinde, oturanlarin isimleri koltukta ===== */
+.tablegrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.tcard { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px 10px; border-radius: 16px; background: rgba(4, 16, 14, 0.45); border: 1px solid rgba(246, 235, 217, 0.12); }
+.tcard.is-new { border-color: rgba(226, 184, 90, 0.75); box-shadow: 0 0 0 1px rgba(226, 184, 90, 0.35), 0 0 14px rgba(226, 184, 90, 0.25); }
+.tcard.is-full { opacity: 0.6; }
+.tcard__table { position: relative; display: block; width: 100%; aspect-ratio: 1 / 0.82; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tcard__table:disabled { cursor: default; }
+.tcard__felt {
+  position: absolute; inset: 22% 18%;
+  display: grid; place-items: center; align-content: center; gap: 2px;
+  border: 5px solid #6a3b1d;
+  border-radius: 18px;
+  background: url('/tex/noise.webp'), radial-gradient(80% 70% at 50% 42%, #1f8a66, #136247 55%, #0a3a2b);
+  box-shadow: 0 0 0 1.5px #e2b85a, 0 6px 12px rgba(0, 0, 0, 0.55), inset 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.tcard--pisti .tcard__felt { border-radius: 50%; }
+.tcard--tavla .tcard__felt {
+  border-radius: 8px; border-color: #7b4824;
+  background: url('/tex/noise.webp'), linear-gradient(90deg, #173f31 0 48%, #6a3b1d 48% 52%, #173f31 52%);
+}
+.tcard--tavla .tcard__felt::before {
+  content: ''; position: absolute; inset: 4px 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(244, 234, 211, 0.55) 0 5px, transparent 5px 10px, rgba(163, 53, 42, 0.7) 10px 15px, transparent 15px 20px) top / 100% 34% no-repeat,
+    repeating-linear-gradient(90deg, rgba(163, 53, 42, 0.7) 0 5px, transparent 5px 10px, rgba(244, 234, 211, 0.55) 10px 15px, transparent 15px 20px) bottom / 100% 34% no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 0 46%, transparent 46% 54%, #000 54%);
+          mask: linear-gradient(90deg, #000 0 46%, transparent 46% 54%, #000 54%);
+  opacity: 0.8;
+}
+.tcard__logo { position: relative; font-size: 20px; line-height: 1; filter: none; }
+.tcard__count { position: relative; padding: 0 6px; border-radius: 8px; background: rgba(0, 0, 0, 0.45); color: #f3d58a; font-size: 10px; font-weight: 800; }
+.tseat { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 44%; max-width: 92px; }
+.tseat i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 12px; background: #2a1a0e; border: 1.5px solid rgba(226, 184, 90, 0.7); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+.tseat small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; line-height: 1.15; font-weight: 700; color: #f6ebd9; text-shadow: 0 1px 2px #000; }
+.tseat.is-free i { background: rgba(0, 0, 0, 0.25); border-style: dashed; border-color: rgba(246, 235, 217, 0.45); color: rgba(246, 235, 217, 0.75); }
+.tseat.is-free small { color: rgba(246, 235, 217, 0.55); font-weight: 600; }
+.tseat.is-host i { border-color: #f3d58a; }
+.tseat--b { left: 50%; bottom: 0; transform: translateX(-50%); flex-direction: column-reverse; }
+.tseat--t { left: 50%; top: 0; transform: translateX(-50%); }
+.tseat--l { left: 0; top: 50%; transform: translateY(-50%); width: 22%; }
+.tseat--r { right: 0; top: 50%; transform: translateY(-50%); width: 22%; }
+.tseat--l small, .tseat--r small { max-width: 60px; }
+.tcard--s4 .tseat--l { left: -4px; }
+.tcard--s4 .tseat--r { right: -4px; }
+.tcard__table:not(:disabled):active .tcard__felt { transform: scale(0.97); }
+.tcard__info { display: flex; flex-direction: column; gap: 1px; min-width: 0; text-align: center; }
+.tcard__info strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tcard__info span { font-size: 11px; opacity: 0.85; justify-content: center; }
+.tcard__join { width: 100%; }
+/* isimler masa kenarina binmesin */
+.tcard__table { aspect-ratio: 1 / 0.98; }
+.tcard__felt { inset: 27% 21%; }
+.tcard--s4 .tcard__felt { inset: 27% 28%; }
+.tcard--s4 .tseat--l, .tcard--s4 .tseat--r { width: 27%; }
+.tseat--l small, .tseat--r small { max-width: 52px; }
+
+/* Sohbet: emoji secici ve dokunulabilir isimler */
+.chat__name.is-link { text-decoration: underline dotted rgba(242, 121, 91, 0.6); text-underline-offset: 3px; }
+.chat__name.is-link:active { opacity: 0.7; }
+.chat__emo { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.25); font-size: 20px; line-height: 1; cursor: pointer; }
+.chat__emo.is-on { border-color: var(--gold); background: rgba(226, 184, 90, 0.15); }
+.chat__emogrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; max-height: 132px; overflow-y: auto; margin: 6px 0 4px; padding: 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); }
+.chat__emogrid button { height: 34px; border: 0; border-radius: 8px; background: none; font-size: 20px; line-height: 1; cursor: pointer; }
+.chat__emogrid button:active { background: rgba(255, 255, 255, 0.12); transform: scale(1.15); }
+
+/* Salonda online oyuncular seridi */
+.salononline { margin: 10px 0 2px; padding: 8px 10px; border-radius: 14px; background: rgba(4, 16, 14, 0.45); border: 1px solid rgba(246, 235, 217, 0.12); }
+.salononline__head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.salononline__head strong { flex: 1; }
+.salononline__dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 6px #3ddc84; }
+.salononline__row { list-style: none; margin: 8px 0 0; padding: 0 0 2px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+.salononline__row::-webkit-scrollbar { display: none; }
+.salononline__row li { flex: none; }
+.salononline__row button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 56px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.salononline__av { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px #3ddc84; }
+.salononline__av.is-playing { box-shadow: 0 0 0 2px #e2b85a; background: #2a1a0e; }
+.salononline__ini { font-weight: 800; font-size: 16px; color: #f3d58a; }
+.salononline__av i { position: absolute; right: -4px; bottom: -4px; font-size: 12px; font-style: normal; }
+.salononline__row small { max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 700; }
+.tcard.is-playing .tcard__count { color: #3ddc84; }

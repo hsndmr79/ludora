@@ -62,7 +62,7 @@ function PlayerCard({ userId, roomId, context, onClose, onMessage }: { userId: s
   return (
     <Modal title={card?.name ?? t('online.loading')} onClose={onClose}>
       {card && (
-        <div className="pcard">
+        <div className="personcard">
           <div className="pcard__top">
             <UserAvatar avatar={card.avatar} photoUrl={card.photoUrl} size={84} />
             <div className="pcard__meta">

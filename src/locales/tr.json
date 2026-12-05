@@ -122,7 +122,7 @@
     "matchTo": "{{n}} sayılık maç",
     "roll": "Zar at",
     "undo": "Geri al",
-    "pickChecker": "Oynatmak istediğin pula dokun",
+    "pickChecker": "Pula dokun, sonra gideceği yere dokun. İki kez dokunursan büyük zarla oynar.",
     "pickTarget": "Gideceği haneye dokun",
     "botThinking": "Bot oynuyor…",
     "opening": "Açılış zarı: Sen {{me}} – Bot {{bot}}. {{who}} başlıyor!",
@@ -168,8 +168,8 @@
     "pot": "Çanak",
     "discardHere": "Buraya at",
     "waiting": "{{name}} oynuyor…",
-    "drawHint": "Ortadan ya da sol alttaki taşı çek",
-    "discardHint": "Atacağın taşa dokun ya da sağ alta sürükle",
+    "drawHint": "Ortadaki desteye ya da sol alttaki taşa iki kez dokun",
+    "discardHint": "Atacağın taşa iki kez dokun ya da sağ alta sürükle",
     "discardHint2": "\"At\"a bas ya da sağ alt köşeye dokun",
     "canFinish": "Elin bitti! Parlayan taşı ortaya sürükle ya da seçip \"Bitir\"e bas",
     "dropToFinish": "Bitirmek için taşı buraya sürükle",
@@ -209,13 +209,15 @@
     "rulesCanak": [
       "Çanak Okey'de her elin başında herkes çanağa çip koyar ve çanak eller boyunca birikir.",
       "Okey atarak ya da çifte giderek biten oyuncu çanağın tamamını alır. Göstergeyi gösteren çanağın yarısını alır. Normal bitişte çanak bir sonraki ele kalır."
-    ]
+    ],
+    "dblDraw": "Taş çekmek için desteye iki kez dokun",
+    "dblTake": "Yerdeki taşı almak için iki kez dokun"
   },
   "o101": {
     "handOf": "{{n}}. el / {{total}}",
     "score": "{{n}} puan",
     "noMelds": "Henüz açan yok. Açılan perler burada görünür.",
-    "drawHint": "Ortadan çek ya da sol alttaki taşı al (sadece hemen kullanacaksan)",
+    "drawHint": "Desteye iki kez dokun ya da sol alttaki taşa iki kez dokun (sadece hemen kullanacaksan)",
     "mustUseHint": "Yandan aldığın taşı (mavi) bu turda bir perde kullanmalısın ya da geri koymalısın",
     "openHint": "Istakadaki perlerin: {{n}} puan. Açmak için 101 gerekir.",
     "playHint": "Per koy, yerdeki perlere işle, sonra bir taş at",
@@ -257,7 +259,8 @@
       "Cezalar (+101): yere işlenebilecek bir taşı atmak, okey atmak. Eli bitiren son taş için ceza yoktur.",
       "Eli bitiren −101 alır. Hiç açamayan +202. Açanlar elinde kalan taşların toplamını alır (okey 101, çiftle açanların taşları ×2). Okey atarak, çifte ya da elden (açıp aynı turda) bitirince puanlar katlanır.",
       "Masa kurucunun seçtiği el sayısı bitince toplam puanı EN DÜŞÜK olan kazanır. Eşli oyunda bitirenin eşi o eli 0 ile kapatır."
-    ]
+    ],
+    "dblPenalty": "Bu taşı atmak ceza getirir. Yine de atmak istersen alttaki düğmeyi kullan."
   },
   "online": {
     "title": "Çevrimiçi salon",
@@ -316,7 +319,14 @@
     "invite": "Davet et",
     "invited": "Gönderildi",
     "inviteSlow": "Bu oyuncuya çok sık davet gitti, biraz bekle.",
-    "inviteBlocked": "Bu oyuncuyu davet edemezsin."
+    "inviteBlocked": "Bu oyuncuyu davet edemezsin.",
+    "freeSeat": "Boş",
+    "tableFull": "Dolu",
+    "playingNow": "Oynanıyor",
+    "watch": "İzle",
+    "onlineNow": "Salonda {{n}} kişi",
+    "onlineNone": "Şu an salonda başka kimse yok",
+    "allPlayers": "Tümü"
   },
   "profile": {
     "title": "Profil",
@@ -499,7 +509,8 @@
       "length": "Mesaj çok uzun.",
       "channel": "Bu sohbete yazamazsın.",
       "failed": "Mesaj gönderilemedi."
-    }
+    },
+    "emoji": "Emoji"
   },
   "card": {
     "title": "Oyuncu kartı",

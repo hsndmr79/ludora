@@ -232,6 +232,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
               {t('online.createTable')}
             </button>
           </div>
+          <SalonOnline where={`lobby:${game}:${salon}`} rooms={roomList.rooms.filter((r) => (r.salon ?? 'acemi') === salon)} myId={myId} onAll={() => setLobbyTab('players')} />
           {fresh.banner && (
             <button className="newtable" onClick={() => (setLobbyTab('tables'), fresh.dismiss())}>
               <span>🆕 {t('online.newTable', { name: fresh.banner })}</span>
@@ -251,7 +252,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
           {lobbyTab === 'tables' && (
             <>
               <h2 className="home__title">{t('online.openTables')}</h2>
-              <RoomList game={game} salon={salon} list={roomList} fresh={fresh.ids} onJoin={(id, isPriv) => (isPriv ? (setAskPass(id), setPassTry('')) : doJoin(id))} busy={busy || !ready || !!salonBlock} />
+              <RoomList game={game} salon={salon} list={roomList} fresh={fresh.ids} onWatch={(id) => setWatch({ roomId: id })} onJoin={(id, isPriv) => (isPriv ? (setAskPass(id), setPassTry('')) : doJoin(id))} busy={busy || !ready || !!salonBlock} />
               <p className="field__hint">{t('online.testTip')}</p>
             </>
           )}
@@ -457,6 +458,61 @@ function SalonPlayers({ where }: { where: string }) {
   );
 }
 
+/** Salonun ustunde online oyuncular seridi: salonda bekleyenler + bu salonun masalarinda oturanlar. */
+function SalonOnline({ where, rooms, myId, onAll }: { where: string; rooms: RoomWithSeats[]; myId: string | null; onAll: () => void }) {
+  const { t } = useTranslation();
+  const social = useSocial();
+  const [list, setList] = useState<(PublicCard & { friend?: boolean })[]>([]);
+  useEffect(() => {
+    const load = () => callGame<{ players: any[] }>('lobbyPlayers', { where }).then((r) => setList(r.players)).catch(() => {});
+    load();
+    const id = window.setInterval(load, 20_000);
+    return () => window.clearInterval(id);
+  }, [where]);
+  const people = useMemo(() => {
+    const out: { id: string; name: string; avatar?: any; photoUrl?: string | null; friend?: boolean; atTable: boolean }[] = list.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, photoUrl: p.photoUrl, friend: p.friend, atTable: false }));
+    const ids = new Set(out.map((p) => p.id));
+    for (const r of rooms)
+      for (const st of r.room_seats)
+        if (st.user_id && st.user_id !== myId && !ids.has(st.user_id)) {
+          ids.add(st.user_id);
+          out.push({ id: st.user_id, name: st.name ?? '?', atTable: true });
+        }
+    return out;
+  }, [list, rooms, myId]);
+  return (
+    <section className="salononline" aria-label={t('online.onlineNow', { n: people.length })}>
+      <div className="salononline__head">
+        <span className="salononline__dot" aria-hidden="true" />
+        <strong>{people.length ? t('online.onlineNow', { n: people.length }) : t('online.onlineNone')}</strong>
+        {people.length > 0 && (
+          <button className="linkbtn" onClick={onAll}>
+            {t('online.allPlayers')}
+          </button>
+        )}
+      </div>
+      {people.length > 0 && (
+        <ul className="salononline__row">
+          {people.slice(0, 30).map((p) => (
+            <li key={p.id}>
+              <button onClick={() => social?.openCard(p.id)} title={p.name}>
+                <span className={`salononline__av ${p.atTable ? 'is-playing' : ''}`}>
+                  {p.atTable ? <span className="salononline__ini">{p.name.slice(0, 1).toLocaleUpperCase()}</span> : <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={40} />}
+                  {p.atTable && <i aria-hidden="true">🎲</i>}
+                </span>
+                <small>
+                  {p.friend ? '🤝 ' : ''}
+                  {p.name}
+                </small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 /** Masa sahibi: salonda bekleyen oyunculari masasina davet eder. */
 function InviteSalon({ roomId, where, seated }: { roomId: string; where: string; seated: Set<string> }) {
   const { t } = useTranslation();
@@ -535,6 +591,13 @@ function SalonTabs({ value, onChange }: { value: SalonId; onChange: (s: SalonId)
   );
 }
 
+const GAME_ICON: Record<GameId, string> = { pisti: '🃏', tavla: '🎲', okey: '🀄', okey101: '💯' };
+/** Koltuk yeri: 0 = alt (masa sahibi); 2 kisilikte karsisi ust; 4 kisilikte saat yonunun tersine sag, ust, sol. */
+function seatPos(i: number, n: number) {
+  if (n === 2) return i === 0 ? 'b' : 't';
+  return ['b', 'r', 't', 'l'][i % 4];
+}
+
 /** Salonda yeni acilan masalari yakalar: liste ilk yuklendikten sonra gelen, baskasinin actigi masalar. */
 function useNewRooms(rooms: RoomWithSeats[], loading: boolean, salon: SalonId, myId: string | null, active: boolean) {
   const seen = useRef<Set<string> | null>(null);
@@ -574,22 +637,46 @@ function useNewRooms(rooms: RoomWithSeats[], loading: boolean, salon: SalonId, m
   return { ids, banner, dismiss: () => setBanner(null) };
 }
 
-function RoomList({ game, salon, list, fresh, onJoin, busy }: { game: GameId; salon: SalonId; list: { rooms: RoomWithSeats[]; loading: boolean }; fresh: Set<string>; onJoin: (id: string, isPrivate: boolean) => void; busy: boolean }) {
+function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: GameId; salon: SalonId; list: { rooms: RoomWithSeats[]; loading: boolean }; fresh: Set<string>; onJoin: (id: string, isPrivate: boolean) => void; onWatch: (id: string) => void; busy: boolean }) {
   const { t, i18n } = useTranslation();
   const chips = useProfile()?.profile?.chips ?? 0;
   const { rooms: all, loading } = list;
-  const rooms = all.filter((r) => (r.salon ?? 'acemi') === salon);
+  // Bekleyen masalar once; oynanan masalardan sadece icinde gercek oyuncu olanlar
+  const rooms = all
+    .filter((r) => (r.salon ?? 'acemi') === salon)
+    .filter((r) => r.status === 'waiting' || r.room_seats.some((s) => s.user_id))
+    .sort((a, b) => Number(a.status !== 'waiting') - Number(b.status !== 'waiting'));
   if (loading) return <p className="field__hint">{t('online.loading')}</p>;
   if (!rooms.length) return <p className="lobby__empty">{t('online.noTables')}</p>;
   return (
-    <ul className="roomlist">
+    <ul className="tablegrid">
       {rooms.map((r: RoomWithSeats) => {
         const filled = r.room_seats.filter((s) => s.user_id || s.is_bot).length;
         const host = r.room_seats.find((s) => s.seat === 0)?.name ?? '?';
+        const playing = r.status === 'playing';
         const full = filled >= r.seats;
+        const canWatch = playing && r.spectators !== false && !r.is_private;
+        const disabled = playing ? !canWatch : busy || full || chips < (r.stake ?? 0);
+        const go = () => (playing ? onWatch(r.id) : onJoin(r.id, r.is_private));
         return (
-          <li key={r.id} className={`roomlist__item ${fresh.has(r.id) ? 'is-new' : ''}`}>
-            <div>
+          <li key={r.id} className={`tcard tcard--${game} tcard--s${r.seats} ${fresh.has(r.id) ? 'is-new' : ''} ${full && !playing ? 'is-full' : ''} ${playing ? 'is-playing' : ''}`}>
+            <button className="tcard__table" disabled={disabled} onClick={go} aria-label={`${t('online.tableOf', { name: host })} · ${t('online.join')}`}>
+              <span className="tcard__felt">
+                <span className="tcard__logo">{GAME_ICON[game]}</span>
+                <span className="tcard__count">{playing ? `▶ ${t('online.playingNow')}` : `${filled}/${r.seats}`}</span>
+              </span>
+              {Array.from({ length: r.seats }, (_, i) => {
+                const s = r.room_seats.find((x) => x.seat === i);
+                const who = s?.user_id ? s.name : s?.is_bot ? s.name : null;
+                return (
+                  <span key={i} className={`tseat tseat--${seatPos(i, r.seats)} ${who ? 'is-taken' : 'is-free'} ${i === 0 ? 'is-host' : ''}`}>
+                    <i aria-hidden="true">{who ? (i === 0 ? '👑' : s?.is_bot ? '🤖' : '👤') : '+'}</i>
+                    <small>{who ?? t('online.freeSeat')}</small>
+                  </span>
+                );
+              })}
+            </button>
+            <div className="tcard__info">
               <strong>
                 {r.is_private && '🔒 '}
                 {(r as any).sponsor?.name ? `★ ${(r as any).sponsor.name}` : t('online.tableOf', { name: host })}
@@ -600,11 +687,8 @@ function RoomList({ game, salon, list, fresh, onJoin, busy }: { game: GameId; sa
                 <i className="chipicon" aria-hidden="true" /> {formatNumber(r.stake ?? 0, i18n.language)}
               </span>
             </div>
-            <span className="roomlist__seats">
-              {filled}/{r.seats}
-            </span>
-            <button className="btn" disabled={busy || full || chips < (r.stake ?? 0)} onClick={() => onJoin(r.id, r.is_private)}>
-              {t('online.join')}
+            <button className={`btn btn--sm tcard__join ${playing ? 'btn--ghost' : ''}`} disabled={disabled} onClick={go}>
+              {playing ? (canWatch ? `👀 ${t('online.watch')}` : t('online.playingNow')) : full ? t('online.tableFull') : t('online.join')}
             </button>
           </li>
         );

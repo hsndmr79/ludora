@@ -13,6 +13,7 @@ export interface RoomRow {
   created_at: string;
   salon?: string;
   stake?: number;
+  spectators?: boolean;
   result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number } | null;
 }
 export interface SeatRow {
@@ -26,7 +27,7 @@ export interface RoomWithSeats extends RoomRow {
   room_seats: SeatRow[];
 }
 
-/** Bekleyen (acik) masalar - canli guncellenir. */
+/** Salondaki masalar: bekleyenler ve oynananlar - canli guncellenir. */
 export function useRoomList(game: string) {
   const [rooms, setRooms] = useState<RoomWithSeats[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,10 +40,10 @@ export function useRoomList(game: string) {
       .from('rooms')
       .select('*, room_seats(*)')
       .eq('game', game)
-      .eq('status', 'waiting')
+      .in('status', ['waiting', 'playing'])
       .is('tournament_id', null)
       .order('created_at', { ascending: false })
-      .limit(30);
+      .limit(60);
     setRooms((data as RoomWithSeats[]) ?? []);
     setLoading(false);
   }, [game]);

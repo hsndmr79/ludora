@@ -9,6 +9,7 @@ import { bestPointMelds } from './solver';
 import { canSwapOkey, canTakeDiscard, checkOpen, discardPenalty, partnerOf, prevSeat, type Okey101State } from './engine';
 import type { BotAction } from './bot';
 import '../okey/okey.css';
+import { useDoubleTap } from '../okey/doubleTap';
 import './okey101.css';
 
 const COLS = 15;
@@ -89,6 +90,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   const config = state.config;
   const [rack, setRack] = useState<Rack>(() => Array(SLOTS).fill(null));
   const [selected, setSelected] = useState<string[]>([]);
+  const tap = useDoubleTap();
   const [drag, setDrag] = useState<Drag | null>(null);
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
@@ -221,6 +223,12 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
     const d = drag;
     setDrag(null);
     if (!d.moved) {
+      // cift dokunus: tasi at (ceza getirecekse atmaz, uyarir)
+      if (inPlay && tap(`tile:${d.id}`, () => {
+        if (state.mustUse) return err('mustUse');
+        if (discardPenalty(state, ME, d.id) > 0) return say(t('o101.dblPenalty'));
+        doDiscard(d.id);
+      })) return;
       setSelected((s) => (s.includes(d.id) ? s.filter((x) => x !== d.id) : [...s, d.id]));
       return;
     }
@@ -327,7 +335,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
                   className={`odiscard odiscard--${CORNER[disp(seat)]} ${active ? 'is-active' : ''}`}
                   data-drop={mine ? 'discard' : undefined}
                   onClick={() => {
-                    if (takeable && canTakeDiscard(state, ME)) onAction({ type: 'take' });
+                    if (takeable && canTakeDiscard(state, ME)) tap('take', () => onAction({ type: 'take' }), () => say(t('okey.dblTake')));
                     else if (mine && one) doDiscard(one.id);
                   }}
                 >
@@ -338,7 +346,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             })}
 
             <div className="o101-top">
-              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => canDraw && onAction({ type: 'draw' })} disabled={!canDraw}>
+              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => canDraw && tap('pile', () => onAction({ type: 'draw' }), () => say(t('okey.dblDraw')))} disabled={!canDraw}>
                 {state.pile.length > 0 && <TileView faceDown okey={state.okey} />}
                 <span className="opile__count">{state.pile.length}</span>
               </button>

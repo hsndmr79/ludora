@@ -121,7 +121,7 @@
     inset 0 16px 34px rgba(0, 0, 0, 0.55),
     inset 0 -10px 22px rgba(0, 0, 0, 0.4) !important;
 }
-.pcard {
+.pisti .pcard {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 0 #cfc6b4, 0 6px 14px rgba(0, 0, 0, 0.45) !important;
 }
 

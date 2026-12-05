@@ -5,6 +5,7 @@ import { formatNumber } from '../../ui/format';
 import { canShowIndicator, finishKindIf, prevSeat, takeableDiscard, type FinishKind, type OkeyState } from './engine';
 import { arrangePairs, arrangeRuns, COLS, SLOTS, syncRack, type Rack } from './rack';
 import { TileView } from './TileView';
+import { useDoubleTap } from './doubleTap';
 import './okey.css';
 
 type Pos = 'bottom' | 'right' | 'top' | 'left';
@@ -46,6 +47,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   const config = state.config;
   const [rack, setRack] = useState<Rack>(() => Array(SLOTS).fill(null));
   const [selected, setSelected] = useState<string | null>(null);
+  const tap = useDoubleTap();
   const [drag, setDrag] = useState<Drag | null>(null);
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
@@ -145,6 +147,8 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
     const d = drag;
     setDrag(null);
     if (!d.moved) {
+      // cift dokunus: tasi at
+      if (canDiscard && tap(`tile:${d.id}`, () => doDiscard(d.id))) return;
       setSelected((s) => (s === d.id ? null : d.id));
       return;
     }
@@ -240,7 +244,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
                   className={`odiscard odiscard--${CORNER[disp(seat)]} ${active ? 'is-active' : ''}`}
                   data-drop={mine ? 'discard' : undefined}
                   onClick={() => {
-                    if (takeable) doDraw('discard');
+                    if (takeable && canDraw && top) tap('take', () => doDraw('discard'), () => say(t('okey.dblTake')));
                     else if (mine && selected) doDiscard(selected);
                   }}
                 >
@@ -252,7 +256,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
 
             {/* Orta: deste + gosterge (+ canak) */}
             <div className="ocenter" data-drop="finish">
-              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => doDraw('pile')} disabled={!canDraw} aria-label={t('okey.pile')}>
+              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => tap('pile', () => doDraw('pile'), () => say(t('okey.dblDraw')))} disabled={!canDraw} aria-label={t('okey.pile')}>
                 {state.pile.length > 0 && (
                   <>
                     <TileView faceDown okey={state.okey} className="opile__b2" />

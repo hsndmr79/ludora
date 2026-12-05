@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal } from '../../ui/Modal';
 import { legalMoves, pipCount, type Move, type Player, type TavlaState } from './engine';
 import './tavla.css';
+import { useDoubleTap } from '../okey/doubleTap';
 
 const W = 1000;
 const H = 620;
@@ -115,6 +116,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   const land = useLandscape();
   const opp: Player = me === 0 ? 1 : 0;
   const [selected, setSelected] = useState<Loc | null>(null);
+  const tap = useDoubleTap();
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
@@ -194,6 +196,16 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       }
     }
     if (loc !== 'off' && sources.has(String(loc))) {
+      // cift dokunus: o puldan buyuk zarla oyna (once disari toplama)
+      const auto = () => {
+        const opts = legal.filter((m) => String(m.from) === String(loc));
+        const best = opts.find((m) => m.to === 'off') ?? [...opts].sort((a, b) => b.die - a.die)[0];
+        if (best) {
+          setSelected(null);
+          onMove(best);
+        }
+      };
+      if (tap(`pt:${String(loc)}`, auto)) return;
       setSelected(selected === loc ? null : loc);
       return;
     }

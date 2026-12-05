@@ -122,7 +122,7 @@
     "matchTo": "Match to {{n}}",
     "roll": "Roll dice",
     "undo": "Undo",
-    "pickChecker": "Tap the checker you want to move",
+    "pickChecker": "Tap a checker, then its target. Double-tap to move it with the bigger die.",
     "pickTarget": "Tap the point to move to",
     "botThinking": "Bot is playing…",
     "opening": "Opening roll: You {{me}} – Bot {{bot}}. {{who}} start(s)!",
@@ -168,8 +168,8 @@
     "pot": "Pot",
     "discardHere": "Discard here",
     "waiting": "{{name}} is playing…",
-    "drawHint": "Draw from the middle or take the tile at bottom left",
-    "discardHint": "Tap the tile to discard or drag it to the bottom right",
+    "drawHint": "Double-tap the pile or the tile at bottom left",
+    "discardHint": "Double-tap a tile to discard it, or drag it to the bottom right",
     "discardHint2": "Press \"Discard\" or tap the bottom-right corner",
     "canFinish": "Your hand is complete! Drag the glowing tile to the middle or select it and press \"Finish\"",
     "dropToFinish": "Drag a tile here to finish",
@@ -209,13 +209,15 @@
     "rulesCanak": [
       "In Çanak Okey everyone adds chips to the pot at the start of each hand, and the pot grows over the hands.",
       "Finishing by discarding the okey or with pairs wins the whole pot. Showing the indicator wins half of it. After a normal finish the pot carries over."
-    ]
+    ],
+    "dblDraw": "Double-tap the pile to draw",
+    "dblTake": "Double-tap the discarded tile to take it"
   },
   "o101": {
     "handOf": "Hand {{n}} / {{total}}",
     "score": "{{n}} pts",
     "noMelds": "Nobody has opened yet. Opened melds appear here.",
-    "drawHint": "Draw from the middle or take the bottom-left tile (only if you use it now)",
+    "drawHint": "Double-tap the pile, or the tile at bottom left (only if you will use it now)",
     "mustUseHint": "You must use the taken tile (blue) in a meld this turn or put it back",
     "openHint": "Melds on your rack: {{n}} points. You need 101 to open.",
     "playHint": "Lay melds, add to melds on the table, then discard",
@@ -257,7 +259,8 @@
       "Penalties (+101): discarding a tile that could be added to a table meld, discarding the okey. No penalty for the finishing tile.",
       "The finisher scores −101. Players who never opened score +202. Players who opened score the tiles left in hand (okey 101, pair-openers ×2). Finishing with the okey, with pairs, or in one go doubles the scores.",
       "After the chosen number of hands, the LOWEST total wins. In partners mode, the finisher's partner scores 0 that hand."
-    ]
+    ],
+    "dblPenalty": "Discarding this tile gives a penalty. Use the button below if you still want to."
   },
   "online": {
     "title": "Online lobby",
@@ -316,7 +319,14 @@
     "invite": "Invite",
     "invited": "Sent",
     "inviteSlow": "Too many invites to this player, wait a moment.",
-    "inviteBlocked": "You can't invite this player."
+    "inviteBlocked": "You can't invite this player.",
+    "freeSeat": "Free",
+    "tableFull": "Full",
+    "playingNow": "Playing",
+    "watch": "Watch",
+    "onlineNow": "{{n}} in the salon",
+    "onlineNone": "Nobody else in the salon right now",
+    "allPlayers": "All"
   },
   "profile": {
     "title": "Profile",
@@ -499,7 +509,8 @@
       "length": "Message is too long.",
       "channel": "You can’t write in this chat.",
       "failed": "Message could not be sent."
-    }
+    },
+    "emoji": "Emoji"
   },
   "card": {
     "title": "Player card",
