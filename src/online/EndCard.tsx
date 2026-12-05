@@ -9,6 +9,7 @@ import type { RoomRow, SeatRow } from '../net/rooms';
 import { XP_PLAY, XP_WIN } from '../server/economy';
 import { formatNumber } from '../ui/format';
 import { CountUp } from '../ui/Celebrate';
+import { ShareMoment } from '../ui/ShareMoment';
 
 interface Props {
   room: RoomRow;
@@ -119,6 +120,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           <button className="btn endcard__rematch" disabled={busy} onClick={rematch}>
             🔁 {opponents.length ? t('fx.rematch') : t('fx.playAgain')}
           </button>
+          {won && <ShareMoment info={{ game: room.game, won: true, headline: t('share.iWon'), detail: result.stake ? `+${formatNumber(result.prize, i18n.language)} 🪙` : undefined }} />}
           <button className="btn btn--ghost" onClick={onLeave}>
             {t('fx.toSalon')}
           </button>

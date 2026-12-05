@@ -1,3 +1,4 @@
+import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Card } from '../cards';
@@ -336,6 +337,9 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
                 <button className="btn btn--ghost" onClick={onExit}>
                   {t('common.backToMenu')}
                 </button>
+                {view.winnerSide === mySide && (
+                  <ShareMoment info={{ game: 'pisti', won: true, headline: t('share.iWon'), detail: view.totals.join(' – ') }} />
+                )}
                 {onRestart && (
                   <button className="btn" onClick={onRestart}>
                     {t('pisti.playAgain')}

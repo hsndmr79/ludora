@@ -1,5 +1,6 @@
 // Tavla tahtasi (bota karsi ve cevrimici ortak). Oyuncu her zaman kendi evini sag altta,
 // kendi pullarini krem renkte gorur (ikinci oyuncu icin tahta ters cevrilir).
+import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../../ui/Modal';
@@ -546,6 +547,11 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                 <button className="btn btn--ghost" onClick={onExit}>
                   {t('common.backToMenu')}
                 </button>
+                {state.matchWinner === me && (
+                  <ShareMoment
+                    info={{ game: 'tavla', won: true, headline: result!.mars ? t('fx.mars') : t('share.iWon'), detail: `${state.score[me]} – ${state.score[opp]}` }}
+                  />
+                )}
                 {onRestart && (
                   <button className="btn" onClick={onRestart}>
                     {t('pisti.playAgain')}

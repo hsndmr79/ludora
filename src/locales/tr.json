@@ -1399,7 +1399,9 @@
   },
   "share": {
     "button": "Paylaş",
-    "footer": "Benimle Ludora’da oyna!"
+    "iWon": "KAZANDIM!",
+    "text": "{{game}} masasında {{headline}} Sen de gel, beraber oynayalım: {{link}}",
+    "saved": "Resim kaydedildi, mesaj kopyalandı."
   },
   "bug": {
     "button": "Sorun bildir",

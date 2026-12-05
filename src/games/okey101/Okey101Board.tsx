@@ -1,3 +1,4 @@
+import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../../ui/Modal';
@@ -563,6 +564,9 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
                 <button className="btn btn--ghost" onClick={onExit}>
                   {t('common.backToMenu')}
                 </button>
+                {state.winner !== null && (config.teams ? state.winner % 2 === ME % 2 : state.winner === ME) && (
+                  <ShareMoment info={{ game: 'okey101', won: true, headline: t('share.iWon') }} />
+                )}
                 {onRestart && (
                   <button className="btn" onClick={onRestart}>
                     {t('pisti.playAgain')}

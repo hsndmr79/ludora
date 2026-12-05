@@ -680,3 +680,4 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .qreact__stickers button { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 2px; display: grid; place-items: center; }
 .qreact__bubble.is-sticker { background: none; }
 .qreact__bubble.is-sticker .sticker { display: block; }
+.sharemoment__msg { display: block; width: 100%; text-align: center; opacity: .8; font-size: .8rem; }

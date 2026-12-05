@@ -1399,7 +1399,9 @@
   },
   "share": {
     "button": "Share",
-    "footer": "Play with me on Ludora!"
+    "iWon": "I WON!",
+    "text": "{{headline}} at the {{game}} table. Come play with me: {{link}}",
+    "saved": "Image saved, message copied."
   },
   "bug": {
     "button": "Report a problem",
