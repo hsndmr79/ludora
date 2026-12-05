@@ -552,7 +552,12 @@ Deno.serve(async (req) => {
       if (mine) return json(req, { roomId: room.id, seat: mine.seat });
       if (room.status !== 'waiting') throw new HttpError(409, 'room not open');
       const { data: secret } = await admin.from('room_secrets').select('pass_hash').eq('room_id', room.id).maybeSingle();
-      if (secret && secret.pass_hash !== (await sha256(`${room.id}:${String(body.password ?? '').slice(0, 16)}`))) throw new HttpError(403, 'room:password');
+      if (secret && secret.pass_hash !== (await sha256(`${room.id}:${String(body.password ?? '').slice(0, 16)}`))) {
+        // Masa sahibinin davet ettigi oyuncu sifre sormadan oturur (son 30 dk icindeki davet)
+        const since = new Date(Date.now() - 30 * 60_000).toISOString();
+        const { data: inv } = await admin.from('inbox').select('id').eq('user_id', user.id).eq('kind', 'invite').contains('data', { roomId: room.id }).gte('created_at', since).limit(1);
+        if (!inv?.length) throw new HttpError(403, 'room:password');
+      }
       const free = seats.find((s) => !s.user_id && !s.is_bot);
       if (!free) throw new HttpError(409, 'room full');
       const prof = await getOrCreateProfile(user);

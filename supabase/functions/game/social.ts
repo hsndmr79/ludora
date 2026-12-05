@@ -270,13 +270,18 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
   async inviteToRoom(user, p, body) {
     const t = await mustProfile(body.userId);
     if (await isBlockedEither(user.id, t.id)) throw new HttpError(403, 'blocked');
-    const { data: room } = await admin.from('rooms').select('id,game,status').eq('id', body.roomId).maybeSingle();
+    const { data: room } = await admin.from('rooms').select('id,game,status,host,salon,stake').eq('id', body.roomId).maybeSingle();
     if (!room || room.status !== 'waiting') throw new HttpError(409, 'room not open');
+    // Sadece masa sahibi davet gonderebilir
+    if (room.host !== user.id) throw new HttpError(403, 'invite:notHost');
+    // Ayni oyuncuya ayni masa icin tek davet
+    const { data: dup } = await admin.from('inbox').select('id').eq('user_id', t.id).eq('kind', 'invite').contains('data', { roomId: room.id }).limit(1);
+    if (dup?.length) return { ok: true, already: true };
     const since = new Date(Date.now() - 60_000).toISOString();
     const { count } = await admin.from('inbox').select('*', { count: 'exact', head: true }).eq('user_id', t.id).eq('kind', 'invite').gte('created_at', since);
     if ((count ?? 0) >= 3) throw new HttpError(429, 'invite:slow');
     const name = displayName({ ...p, privacy: privacyOf(p) });
-    await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, from: user.id, name } });
+    await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0 } });
     return { ok: true };
   },
 

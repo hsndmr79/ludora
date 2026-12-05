@@ -305,7 +305,18 @@
     "sortLevel": "Level",
     "noPlayers": "No other players in this room right now.",
     "playing": "Playing",
-    "idle": "Idle"
+    "idle": "Idle",
+    "newTable": "{{name}} opened a new table!",
+    "showTables": "See tables",
+    "new": "New",
+    "inviteExpired": "This table needs a password, or your invite has expired.",
+    "inviteSalon": "Invite players from the salon",
+    "inviteSalonHint": "The player gets a notification. Tapping “Join” seats them at your table.",
+    "noPlayersToInvite": "Nobody in the salon to invite right now.",
+    "invite": "Invite",
+    "invited": "Sent",
+    "inviteSlow": "Too many invites to this player, wait a moment.",
+    "inviteBlocked": "You can't invite this player."
   },
   "profile": {
     "title": "Profile",
@@ -519,7 +530,8 @@
       "toomany": "You have too many pending requests.",
       "norequest": "Request not found.",
       "slow": "Please wait a moment.",
-      "failed": "Action failed."
+      "failed": "Action failed.",
+      "notHost": "Only the table owner can send invites."
     }
   },
   "report": {

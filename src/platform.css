@@ -346,3 +346,14 @@
 
 /* Animasyonlari azalt */
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+
+/* Salonda yeni masa uyarisi ve davet */
+.newtable { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 10px 0 4px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(226, 184, 90, 0.6); background: linear-gradient(90deg, rgba(226, 184, 90, 0.22), rgba(226, 184, 90, 0.08)); color: inherit; font: inherit; text-align: left; cursor: pointer; animation: newtable-in 320ms ease; }
+.newtable strong { color: #f3d58a; white-space: nowrap; }
+@keyframes newtable-in { from { transform: translateY(-8px); opacity: 0; } }
+.tabdot { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--coral, #f2795b); color: #fff; font-size: 11px; font-weight: 800; }
+.newpill { margin-left: 6px; padding: 1px 7px; border-radius: 8px; background: #e2b85a; color: #2a1a08; font-size: 10px; font-style: normal; font-weight: 800; text-transform: uppercase; vertical-align: middle; }
+.roomlist__item.is-new { border-color: rgba(226, 184, 90, 0.75) !important; box-shadow: 0 0 0 1px rgba(226, 184, 90, 0.35), 0 0 14px rgba(226, 184, 90, 0.25); }
+.invitesalon { margin-top: 12px; }
+.invitesalon .frow { justify-content: space-between; }
+.invitesalon .frow__who { display: flex; align-items: center; gap: 10px; min-width: 0; }

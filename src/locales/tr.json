@@ -305,7 +305,18 @@
     "sortLevel": "Seviye",
     "noPlayers": "Bu salonda şu an başka oyuncu yok.",
     "playing": "Masada oynuyor",
-    "idle": "Boşta"
+    "idle": "Boşta",
+    "newTable": "{{name}} yeni bir masa açtı!",
+    "showTables": "Masalara bak",
+    "new": "Yeni",
+    "inviteExpired": "Bu masaya girmek için şifre gerekiyor ya da davetin süresi doldu.",
+    "inviteSalon": "Salondakileri davet et",
+    "inviteSalonHint": "Davet ettiğin oyuncuya bildirim gider. “Katıl”a basınca doğrudan masana oturur.",
+    "noPlayersToInvite": "Şu an salonda davet edebileceğin kimse yok.",
+    "invite": "Davet et",
+    "invited": "Gönderildi",
+    "inviteSlow": "Bu oyuncuya çok sık davet gitti, biraz bekle.",
+    "inviteBlocked": "Bu oyuncuyu davet edemezsin."
   },
   "profile": {
     "title": "Profil",
@@ -519,7 +530,8 @@
       "toomany": "Çok fazla bekleyen isteğin var.",
       "norequest": "İstek bulunamadı.",
       "slow": "Biraz bekle.",
-      "failed": "İşlem yapılamadı."
+      "failed": "İşlem yapılamadı.",
+      "notHost": "Sadece masa sahibi davet gönderebilir."
     }
   },
   "report": {
