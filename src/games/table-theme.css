@@ -524,3 +524,26 @@
 .tea__steam i:nth-child(3) { left: 14px; animation-delay: 1.6s; }
 @keyframes steam { 0% { transform: translateY(6px) scale(.6); opacity: 0; } 30% { opacity: .7; } 100% { transform: translateY(-12px) translateX(3px) scale(1.2); opacity: 0; } }
 .reduce-motion .tea__steam { display: none; }
+
+/* ===== El basi: taslar karisir ve dagitilir ===== */
+.dealfx { position: fixed; z-index: 45; width: 0; height: 0; pointer-events: none; }
+.dealfx i {
+  position: absolute; left: -13px; top: -18px; width: 26px; height: 36px; border-radius: 4px;
+  background: repeating-linear-gradient(45deg, rgba(255, 220, 190, .13) 0 2px, transparent 2px 7px), radial-gradient(circle at 50% 35%, var(--tback-1), var(--tback-2) 60%, var(--tback-3));
+  box-shadow: inset 0 0 0 1.5px rgba(246, 210, 150, .8), 0 1px 0 #5e1a10, 0 3px 5px rgba(0, 0, 0, .5);
+}
+.dealfx.is-mix i { animation: deal-mix .75s ease-in-out both; }
+@keyframes deal-mix {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  25% { opacity: 1; }
+  40% { transform: translate(var(--mx), var(--my)) rotate(var(--mr)); }
+  70% { transform: translate(calc(var(--mx) * -.6), calc(var(--my) * -.6)) rotate(calc(var(--mr) * -1)); }
+  100% { transform: translate(calc(var(--mx) * .2), calc(var(--my) * .2)) rotate(0); opacity: 1; }
+}
+.dealfx.is-deal i { animation: deal-go .55s cubic-bezier(.3, .6, .3, 1) both; }
+@keyframes deal-go {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(.55) rotate(12deg); opacity: 0; }
+}
+.reduce-motion .dealfx { display: none; }

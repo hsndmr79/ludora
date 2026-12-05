@@ -10,6 +10,7 @@ import './okey.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
+import { DealFx } from '../../ui/DealFx';
 
 type Pos = 'bottom' | 'right' | 'top' | 'left';
 const POS: Pos[] = ['bottom', 'right', 'top', 'left'];
@@ -402,6 +403,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
         </div>
       )}
 
+      {state.phase !== 'handOver' && state.phase !== 'gameOver' && state.handNo > 0 && <DealFx key={state.handNo} seats={[0, 1, 2, 3]} />}
       {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
       {state.phase === 'gameOver' && state.winner !== null && <WinFx win={state.winner === ME} />}
       {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (

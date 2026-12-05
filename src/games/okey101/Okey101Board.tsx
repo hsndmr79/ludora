@@ -14,6 +14,7 @@ import './okey101.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
+import { DealFx } from '../../ui/DealFx';
 
 const COLS = 15;
 const SLOTS = COLS * 2;
@@ -512,6 +513,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
         </div>
       )}
 
+      {state.phase !== 'handOver' && state.phase !== 'gameOver' && state.handNo > 0 && <DealFx key={state.handNo} seats={[0, 1, 2, 3]} />}
       {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
       {state.phase === 'gameOver' && state.winner !== null && <WinFx win={config.teams ? state.winner % 2 === ME % 2 : state.winner === ME} />}
       {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (
