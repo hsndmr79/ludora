@@ -69,6 +69,9 @@ function detectLang(): string {
 function applyDocumentLang(lng: string) {
   document.documentElement.lang = lng;
   document.documentElement.dir = RTL_LANGS.includes(lng) ? 'rtl' : 'ltr';
+  // Oyunlarda sirasi gelen oyuncunun uzerindeki "SIRA" etiketi (CSS icinden okunur)
+  const badge = i18n.t('online.turnBadge', { lng, defaultValue: '' });
+  document.documentElement.style.setProperty('--turn-label', JSON.stringify(badge || '▶'));
 }
 
 async function ensureBundle(lng: string) {

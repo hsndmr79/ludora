@@ -129,6 +129,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive; roomI
         ))}
       </div>
 
+      {!spectator && live.room?.status === 'playing' && live.seats.some((s) => s.away_user === live.userId) && <div className="awaynote">🔌 {t('online.awayBack')}</div>}
       <button className="roomplayers" onClick={() => setPanel(true)} aria-label={t('room.players')}>
         👥
         {Object.keys(treats).length > 0 && <i className="roomplayers__dot" />}
@@ -188,3 +189,4 @@ function InviteWatch({ roomId }: { roomId: string }) {
     </ul>
   );
 }
+

@@ -45,7 +45,47 @@ async function sha256(text: string) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 let clubWeekChecked = '';
-const RECONNECT_MS = 60_000;
+/** Bu kadar sure "buradayim" demeyen oyuncunun yerine hemen bot gecer (sonuc yine o oyuncuya yazilir). */
+const DISCONNECT_MS = 25_000;
+/** Masa dolunca oyunculardan "Baslat" onayi beklenir; gelmezse bu sure sonunda oyun kendiliginden baslar. */
+const READY_MS = 59_000;
+
+/** Baglantisi kopan oyuncunun yerine bot oturtur; oyuncu "away" olarak koltukta kayitli kalir (geri donebilir). */
+async function makeAway(roomId: string, seat: any, game: string) {
+  const { data: upd } = await admin
+    .from('room_seats')
+    .update({ is_bot: true, name: `${seat.name ?? BOT_NAMES[seat.seat % 4]} (Bot)`, user_id: null, away_user: seat.user_id, away_name: seat.name })
+    .eq('room_id', roomId)
+    .eq('seat', seat.seat)
+    .eq('user_id', seat.user_id)
+    .select('seat');
+  if (!upd?.length) return;
+  await admin.from('room_hands').delete().eq('room_id', roomId).eq('user_id', seat.user_id);
+  await penalizeFairPlay(seat.user_id, 1);
+  await track(seat.user_id, 'abandon', { reason: 'disconnect' }, game);
+}
+
+/** Masa doldu: tek gercek oyuncu varsa hemen baslar, yoksa herkesten "Baslat" onayi beklenir. */
+async function beginReady(room: any, seats: any[]) {
+  const humans = seats.filter((s) => s.user_id && !s.is_bot);
+  if (humans.length <= 1 || room.tournament_id) return startGame(room, seats);
+  await admin
+    .from('rooms')
+    .update({ ready_at: new Date(Date.now() + READY_MS).toISOString(), ready_seats: [], updated_at: new Date().toISOString() })
+    .eq('id', room.id)
+    .eq('status', 'waiting')
+    .is('ready_at', null);
+}
+
+/** Oyun ortasinda masadan cikan oyuncu hukmen kaybeder; iki kisilik masada oyun hemen biter. */
+async function forfeitIfDuel(room: any, leaverSeat: number) {
+  if (room.seats !== 2) return false;
+  const priv = await loadPrivate(room.id);
+  const { data: claimed } = await admin.from('rooms').update({ status: 'finished', updated_at: new Date().toISOString() }).eq('id', room.id).eq('status', 'playing').select('id');
+  if (!claimed?.length) return false;
+  await settle(room.id, priv?.state ?? null, { winners: [1 - leaverSeat], forfeit: leaverSeat });
+  return true;
+}
 
 async function penalizeFairPlay(userId: string, n: number) {
   const { data: p } = await admin.from('profiles').select('fair_play').eq('id', userId).single();
@@ -117,7 +157,7 @@ async function startGame(room: any, seats: any[]) {
   // Sadece bir istek baslatabilir (ayni anda iki katilim olursa ikincisi bir sey yapmaz)
   const { data: claimed } = await admin
     .from('rooms')
-    .update({ status: 'playing', updated_at: new Date().toISOString() })
+    .update({ status: 'playing', ready_at: null, updated_at: new Date().toISOString() })
     .eq('id', room.id)
     .eq('status', 'waiting')
     .select('id');
@@ -155,15 +195,16 @@ async function chargeStakes(room: any, seats: any[]) {
 }
 
 /** Oyun bitince bir kez: pot (eksi kasa payi) kazananlara, XP ve istatistik herkese. */
-async function settle(roomId: string, state: any) {
+async function settle(roomId: string, state: any, override?: { winners: number[]; forfeit?: number }) {
   const { data: rows } = await admin.from('rooms').update({ settled: true }).eq('id', roomId).eq('settled', false).select('*');
   const room = rows?.[0];
   if (!room) return;
   const cfg = await getConfig();
   const adapter = ADAPTERS[room.game];
   const { data: seats } = await admin.from('room_seats').select('*').eq('room_id', roomId).order('seat');
-  const winners: number[] = adapter.winners(state);
-  const humans = (seats ?? []).filter((s) => s.user_id && !s.is_bot);
+  const winners: number[] = override?.winners ?? adapter.winners(state);
+  // Baglantisi kopup yerine bot oynayan oyuncu da sonucu alir (bot kazanirsa odul, kaybederse kayip)
+  const humans = (seats ?? []).filter((s) => (s.user_id && !s.is_bot) || s.away_user).map((s) => (s.user_id && !s.is_bot ? s : { ...s, user_id: s.away_user }));
   // Model c: masa girisi yok, galibiyete sabit odul. Model a/b: pot (eksi kasa payi) kazananlara.
   const pay = cfg.economy.model === 'c' ? { pot: 0, rake: 0, prize: cfg.economy.fixedWinPrize } : payouts(room.stake, room.seats, winners, cfg.economy.rake);
   for (const s of humans) {
@@ -188,7 +229,7 @@ async function settle(roomId: string, state: any) {
   if (room.tournament_id) await advanceTournament(room, winners, seats ?? [], { startGame }).catch((e) => console.error('tournament', e));
   if (humans.length >= 2) for (const s of humans) if (winners.includes(s.seat)) await addClubPoint(s.user_id).catch(() => {});
   if (pay.rake) await track(null, 'rake', { amount: pay.rake, salon: room.salon }, room.game);
-  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, model: cfg.economy.model } }).eq('id', roomId);
+  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, model: cfg.economy.model, forfeit: override?.forfeit ?? null } }).eq('id', roomId);
 }
 
 /** Sira bottaysa (ya da sure dolduysa) otomatik hamleleri yapar. */
@@ -214,12 +255,9 @@ async function runBots(roomId: string, maxMoves = 12) {
       if (!seat) return;
       if (!seat.is_bot && !expired) return;
       if (seat.is_bot) await sleep(BOT_DELAY_MS);
-      // Baglantisi kopan oyuncu: 60 sn yeniden baglanma hakki; sonra yerine bot gecer (hukmen) ve fair play puani duser
-      if (!seat.is_bot && seat.user_id && Date.now() - new Date(seat.last_seen).getTime() > RECONNECT_MS) {
-        await admin.from('room_seats').update({ is_bot: true, name: `${seat.name ?? BOT_NAMES[seat.seat % 4]} (Bot)`, user_id: null }).eq('room_id', roomId).eq('seat', seat.seat).eq('user_id', seat.user_id);
-        await admin.from('room_hands').delete().eq('room_id', roomId).eq('user_id', seat.user_id);
-        await penalizeFairPlay(seat.user_id, 2);
-        await track(seat.user_id, 'abandon', { reason: 'disconnect' }, room.game);
+      // Baglantisi kopan oyuncu: yerine hemen bot oynar; sonuc (kazanc/kayip) yine o oyuncuya yazilir
+      if (!seat.is_bot && seat.user_id && Date.now() - new Date(seat.last_seen).getTime() > DISCONNECT_MS) {
+        await makeAway(roomId, seat, room.game);
         seat.is_bot = true;
       }
       const botMove = adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal');
@@ -602,7 +640,7 @@ Deno.serve(async (req) => {
         .select();
       if (!taken || !taken.length) throw new HttpError(409, 'seat taken, try again');
       const after = (await loadRoom(room.id)).seats;
-      if (after.every((s) => s.user_id || s.is_bot)) await startGame(room, after);
+      if (after.every((s) => s.user_id || s.is_bot)) await beginReady(room, after);
       return json(req, { roomId: room.id, seat: free.seat });
     }
 
@@ -613,7 +651,11 @@ Deno.serve(async (req) => {
       if (room.status === 'waiting') {
         const humans = seats.filter((s) => s.user_id);
         if (humans.length <= 1) await admin.from('rooms').delete().eq('id', room.id);
-        else await admin.from('room_seats').update({ user_id: null, name: null }).eq('room_id', room.id).eq('seat', mine.seat);
+        else {
+          await admin.from('room_seats').update({ user_id: null, name: null }).eq('room_id', room.id).eq('seat', mine.seat);
+          // Baslat onayi sirasinda biri kalktiysa onay iptal; masa tekrar oyuncu bekler
+          if (room.ready_at) await admin.from('rooms').update({ ready_at: null, ready_seats: [], bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() }).eq('id', room.id);
+        }
       } else if (room.status === 'playing') {
         // Oyundan cikan oyuncunun yerine bot gecer
         await admin
@@ -624,7 +666,8 @@ Deno.serve(async (req) => {
         await admin.from('room_hands').delete().eq('room_id', room.id).eq('user_id', user.id);
         await penalizeFairPlay(user.id, 3);
         await track(user.id, 'abandon', { reason: 'leave' }, room.game);
-        await runBots(room.id);
+        // Masadan kendi istegiyle cikan oyunu kaybetmis sayilir; iki kisilik masada rakip hemen kazanir
+        if (!(await forfeitIfDuel(room, mine.seat))) await runBots(room.id);
       }
       return json(req, { ok: true });
     }
@@ -647,11 +690,49 @@ Deno.serve(async (req) => {
       return json(req, { ok: true });
     }
 
+    if (op === 'ready') {
+      const { room, seats } = await loadRoom(body.roomId);
+      const mine = seats.find((s) => s.user_id === user.id);
+      if (!mine) throw new HttpError(403, 'not seated');
+      if (room.status !== 'waiting' || !room.ready_at) return json(req, { ok: true });
+      const rs: number[] = Array.from(new Set([...(room.ready_seats ?? []), mine.seat]));
+      await admin.from('rooms').update({ ready_seats: rs }).eq('id', room.id);
+      // Ayni anda gelen iki onayda biri kaybolmasin: yeniden oku, eksikse tekrar ekle
+      const { data: again } = await admin.from('rooms').select('ready_seats,status').eq('id', room.id).single();
+      let now: number[] = again?.ready_seats ?? rs;
+      if (!now.includes(mine.seat)) {
+        now = [...now, mine.seat];
+        await admin.from('rooms').update({ ready_seats: now }).eq('id', room.id);
+      }
+      const humans = seats.filter((s) => s.user_id && !s.is_bot).map((s) => s.seat);
+      if (again?.status === 'waiting' && humans.every((x) => now.includes(x)) && seats.every((s) => s.user_id || s.is_bot)) await startGame(room, seats);
+      return json(req, { ok: true });
+    }
+
     if (op === 'tick') {
       const { room, seats } = await loadRoom(body.roomId);
       const mine = seats.find((s) => s.user_id === user.id);
       if (mine) await admin.from('room_seats').update({ last_seen: new Date().toISOString() }).eq('room_id', room.id).eq('seat', mine.seat);
-      if (room.status === 'waiting' && new Date(room.bots_at).getTime() <= Date.now()) {
+      // Baglantisi kopup geri donen oyuncu koltuguna yeniden oturur
+      const back = room.status === 'playing' ? seats.find((s) => s.away_user === user.id) : null;
+      if (back) {
+        const { data: upd } = await admin
+          .from('room_seats')
+          .update({ user_id: user.id, is_bot: false, name: back.away_name, away_user: null, away_name: null, last_seen: new Date().toISOString() })
+          .eq('room_id', room.id)
+          .eq('seat', back.seat)
+          .eq('away_user', user.id)
+          .select('seat');
+        const priv = upd?.length ? await loadPrivate(room.id) : null;
+        if (priv) await admin.from('room_hands').upsert({ room_id: room.id, user_id: user.id, version: priv.version, hand: ADAPTERS[room.game].privateView(priv.state, back.seat) });
+      }
+      if (room.status === 'waiting' && room.ready_at) {
+        // Baslat onayi: sure doldu, masa hala doluysa oyun baslar
+        if (new Date(room.ready_at).getTime() <= Date.now()) {
+          if (seats.every((s) => s.user_id || s.is_bot)) await startGame(room, seats);
+          else await admin.from('rooms').update({ ready_at: null, ready_seats: [] }).eq('id', room.id);
+        }
+      } else if (room.status === 'waiting' && new Date(room.bots_at).getTime() <= Date.now()) {
         const empties = seats.filter((s) => !s.user_id && !s.is_bot);
         for (const s of empties) {
           await admin
@@ -663,8 +744,10 @@ Deno.serve(async (req) => {
         }
         const after = (await loadRoom(room.id)).seats;
         const { data: fresh } = await admin.from('rooms').select('status').eq('id', room.id).single();
-        if (fresh?.status === 'waiting' && after.every((s) => s.user_id || s.is_bot)) await startGame(room, after);
+        if (fresh?.status === 'waiting' && after.every((s) => s.user_id || s.is_bot)) await beginReady(room, after);
       } else if (room.status === 'playing') {
+        // Sessiz kalan (baglantisi kopan) oyuncularin yerine hemen bot gecer
+        for (const s of seats) if (s.user_id && !s.is_bot && s.user_id !== user.id && Date.now() - new Date(s.last_seen).getTime() > DISCONNECT_MS) await makeAway(room.id, s, room.game);
         await runBots(room.id, 4);
       }
       return json(req, { ok: true });

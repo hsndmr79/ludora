@@ -332,7 +332,17 @@
     "sitHere": "Otur",
     "botsInMin": "{{t}} sonra boş sandalyelere bot oturacak",
     "spectatorsOn": "Masa izlemeye açık",
-    "spectatorsOff": "Masa izlemeye kapalı"
+    "spectatorsOff": "Masa izlemeye kapalı",
+    "turnBadge": "SIRA",
+    "readyTitle": "Masa doldu! Oyun başlasın mı?",
+    "readyStart": "Başlat",
+    "readyWaiting": "Hazırsın, diğerleri bekleniyor",
+    "readyHint": "Herkes “Başlat”a basınca oyun hemen başlar. Basmayan olursa süre bitince kendiliğinden başlar.",
+    "starting": "Başlıyor",
+    "oppLeft": "Rakibin masadan ayrıldı, hükmen kazandın!",
+    "awayBack": "Bağlantın koptu, sen yokken yerine bot oynadı. Tekrar masadasın.",
+    "yourTurn": "Sıra sende",
+    "turnOf": "Sıra: {{name}}"
   },
   "profile": {
     "title": "Profil",

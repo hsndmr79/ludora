@@ -332,7 +332,17 @@
     "sitHere": "Sit",
     "botsInMin": "Bots take empty seats in {{t}}",
     "spectatorsOn": "Open to spectators",
-    "spectatorsOff": "Closed to spectators"
+    "spectatorsOff": "Closed to spectators",
+    "turnBadge": "TURN",
+    "readyTitle": "Table is full! Start the game?",
+    "readyStart": "Start",
+    "readyWaiting": "You are ready, waiting for others",
+    "readyHint": "The game starts as soon as everyone taps “Start”. Otherwise it starts by itself when time runs out.",
+    "starting": "Starting",
+    "oppLeft": "Your opponent left the table, you win by forfeit!",
+    "awayBack": "You were disconnected; a bot played for you. You are back at the table.",
+    "yourTurn": "Your turn",
+    "turnOf": "Turn: {{name}}"
   },
   "profile": {
     "title": "Profile",

@@ -16,7 +16,9 @@ const R0 = 896;
 const TOP = 24;
 const BOT = 596;
 const PW = (BAR_L - L0) / 6;
-const R = 30;
+const R = 26;
+/** Ust uste dizilen pullar arasi (5 pul ortaya degmesin). */
+const STEP = 2 * R - 1;
 const TRI = 250;
 const TRAY_X = 948;
 
@@ -39,7 +41,7 @@ function checkerXY(loc: Loc, k: number, d: 0 | 1, di: number): [number, number] 
   if (loc === 'off') return d === 0 ? [TRAY_X, BOT - 12 - k * 15] : [TRAY_X, TOP + 12 + k * 15];
   const kk = Math.min(k, 4);
   const x = pointX(di);
-  return isTop(di) ? [x, TOP + R + kk * 2 * R] : [x, BOT - R - kk * 2 * R];
+  return isTop(di) ? [x, TOP + R + 2 + kk * STEP] : [x, BOT - R - 2 - kk * STEP];
 }
 
 type Assign = Map<string, string[]>;

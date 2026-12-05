@@ -11,10 +11,14 @@ export interface RoomRow {
   is_private: boolean;
   bots_at: string;
   created_at: string;
+  updated_at?: string;
   salon?: string;
   stake?: number;
   spectators?: boolean;
-  result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number } | null;
+  /** Masa doldu: bu ana kadar "Baslat" onayi beklenir. */
+  ready_at?: string | null;
+  ready_seats?: number[];
+  result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number; forfeit?: number | null } | null;
 }
 export interface SeatRow {
   room_id: string;
@@ -22,6 +26,9 @@ export interface SeatRow {
   user_id: string | null;
   name: string | null;
   is_bot: boolean;
+  /** Baglantisi koptu: yerine bot oynuyor (oyuncu geri donunce koltuguna oturur). */
+  away_user?: string | null;
+  away_name?: string | null;
 }
 export interface RoomWithSeats extends RoomRow {
   room_seats: SeatRow[];
@@ -113,7 +120,7 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
         version,
         deadline: st?.turn_deadline ? new Date(st.turn_deadline).getTime() : null,
         hand: (hand?.hand as Hd) ?? null,
-        mySeat: seatRows.find((s) => s.user_id === uid)?.seat ?? null,
+        mySeat: seatRows.find((s) => s.user_id === uid)?.seat ?? seatRows.find((s) => s.away_user === uid)?.seat ?? null,
         userId: uid,
         gone: !room,
         watchHand: (wh?.hand as Hd) ?? null,
@@ -151,16 +158,20 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
       const r = live.room;
       if (!r) return;
       const now = Date.now();
-      const due = (r.status === 'waiting' && new Date(r.bots_at).getTime() <= now) || (r.status === 'playing' && live.deadline !== null && live.deadline <= now);
-      // Oturan oyuncu 20 sn'de bir "buradayim" der (60 sn sessiz kalan yerine bot gecer)
-      const beat = live.mySeat !== null && r.status !== 'finished' && now - lastBeat.current > 20_000;
+      const away = r.status === 'playing' && live.seats.some((s) => s.away_user === live.userId);
+      const due =
+        (r.status === 'waiting' && (r.ready_at ? new Date(r.ready_at).getTime() <= now : new Date(r.bots_at).getTime() <= now)) ||
+        (r.status === 'playing' && live.deadline !== null && live.deadline <= now) ||
+        (away && now - lastBeat.current > 3000);
+      // Oturan oyuncu 8 sn'de bir "buradayim" der (25 sn sessiz kalanin yerine bot gecer; geri gelince koltuguna doner)
+      const beat = live.mySeat !== null && r.status !== 'finished' && now - lastBeat.current > 8_000;
       if (due || beat) {
         lastBeat.current = now;
         callGame('tick', { roomId }).catch(() => {});
       }
     }, 2500);
     return () => window.clearInterval(id);
-  }, [live.room, live.deadline, live.mySeat, roomId]);
+  }, [live.room, live.deadline, live.mySeat, live.seats, live.userId, roomId]);
 
   return { ...live, refresh: load };
 }

@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { callGame, ensureSession, onlineAvailable, saveName, savedName } from '../net/supabase';
-import { useRoom, useRoomList, type RoomWithSeats } from '../net/rooms';
+import { useRoom, useRoomList, type RoomWithSeats, type SeatRow } from '../net/rooms';
 import { useProfile } from '../net/profile';
 import { useSocial, type PublicCard } from '../net/social';
 import { ChatPanel } from '../social/ChatPanel';
@@ -233,7 +233,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
               {t('online.createTable')}
             </button>
           </div>
-          <SalonOnline where={`lobby:${game}:${salon}`} rooms={roomList.rooms.filter((r) => (r.salon ?? 'acemi') === salon)} myId={myId} onAll={() => setLobbyTab('players')} />
+          <SalonOnline where={`lobby:${game}:${salon}`} rooms={roomList.rooms.filter((r) => (r.salon ?? 'acemi') === salon && (r.status === 'waiting' || isLive(r)))} myId={myId} onAll={() => setLobbyTab('players')} />
           {fresh.banner && (
             <button className="newtable" onClick={() => (setLobbyTab('tables'), fresh.dismiss())}>
               <span>🆕 {t('online.newTable', { name: fresh.banner })}</span>
@@ -641,7 +641,7 @@ function useNewRooms(rooms: RoomWithSeats[], loading: boolean, salon: SalonId, m
 /** Salon ozeti: kac masada oyun oynaniyor, kac masa oyuncu bekliyor. */
 function TablesSummary({ rooms }: { rooms: RoomWithSeats[] }) {
   const { t } = useTranslation();
-  const playing = rooms.filter((r) => r.status === 'playing' && r.room_seats.some((s) => s.user_id)).length;
+  const playing = rooms.filter((r) => r.status === 'playing' && r.room_seats.some((s) => s.user_id || s.away_user) && isLive(r)).length;
   const waiting = rooms.filter((r) => r.status === 'waiting').length;
   return (
     <div className="tsummary">
@@ -654,6 +654,9 @@ function TablesSummary({ rooms }: { rooms: RoomWithSeats[] }) {
     </div>
   );
 }
+
+/** Oynanan masa hala canli mi? (10 dakikadir hamle yoksa terk edilmis sayilir, salonda gosterilmez) */
+const isLive = (r: RoomWithSeats) => Date.now() - new Date(r.updated_at ?? r.created_at).getTime() < 10 * 60_000;
 
 /** Masa bekleme geri sayimi (m:ss) */
 const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -670,7 +673,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
   // Bekleyen masalar once; oynanan masalardan sadece icinde gercek oyuncu olanlar
   const rooms = all
     .filter((r) => (r.salon ?? 'acemi') === salon)
-    .filter((r) => r.status === 'waiting' || r.room_seats.some((s) => s.user_id))
+    .filter((r) => r.status === 'waiting' || (r.room_seats.some((s) => s.user_id || s.away_user) && isLive(r)))
     .sort((a, b) => Number(a.status !== 'waiting') - Number(b.status !== 'waiting'));
   if (loading) return <p className="field__hint">{t('online.loading')}</p>;
   if (!rooms.length) return <p className="lobby__empty">{t('online.noTables')}</p>;
@@ -688,7 +691,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
             <div className="tcard__table">
               <button className="tcard__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableOf', { name: host })}>
                 <span className="tcard__logo">{GAME_ICON[game]}</span>
-                <span className="tcard__count">{playing ? `▶ ${t('online.playingNow')}` : `⏳ ${mmss(left)}`}</span>
+                <span className="tcard__count">{playing ? `▶ ${t('online.playingNow')}` : r.ready_at ? `🚦 ${t('online.starting')}` : `⏳ ${mmss(left)}`}</span>
                 {canWatch && <span className="tcard__watch">👀 {t('online.watch')}</span>}
               </button>
               {Array.from({ length: r.seats }, (_, i) => {
@@ -774,7 +777,7 @@ function RoomScreen({ game, roomId, onLeave, spectator = false, handOf, joinName
     return (
       <Suspense fallback={null}>
         <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
-        {live.room.status === 'finished' && live.room.result && <SettleBanner result={live.room.result} seat={live.seats.find((s) => s.user_id === live.userId)?.seat ?? -1} />}
+        {live.room.status === 'finished' && live.room.result && <SettleBanner result={live.room.result} seat={live.seats.find((s) => s.user_id === live.userId || s.away_user === live.userId)?.seat ?? -1} />}
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}
@@ -819,10 +822,55 @@ function RoomScreen({ game, roomId, onLeave, spectator = false, handOf, joinName
           {t('online.leaveTable')}
         </button>
       </section>
+      {live.room.ready_at && <ReadyCheck roomId={roomId} room={live.room} seats={live.seats} me={live.mySeat} now={now} />}
       {live.room.host === live.userId && live.seats.some((x) => !x.user_id && !x.is_bot) && (
         <InviteSalon roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />
       )}
     </main>
+  );
+}
+
+/** Masa doldu: herkesten "Baslat" onayi; herkes basinca hemen, basmazsa sure bitince baslar. */
+function ReadyCheck({ roomId, room, seats, me, now }: { roomId: string; room: RoomWithSeats | any; seats: SeatRow[]; me: number | null; now: number }) {
+  const { t } = useTranslation();
+  const [sent, setSent] = useState(false);
+  const left = Math.max(0, Math.ceil((new Date(room.ready_at).getTime() - now) / 1000));
+  const ready: number[] = room.ready_seats ?? [];
+  const iAmReady = sent || (me !== null && ready.includes(me));
+  useEffect(() => {
+    play('notify');
+  }, []);
+  const go = () => {
+    setSent(true);
+    callGame('ready', { roomId }).catch(() => setSent(false));
+  };
+  return (
+    <div className="readycheck" role="dialog" aria-modal="true" aria-label={t('online.readyTitle')}>
+      <div className="readycheck__box">
+        <h2>{t('online.readyTitle')}</h2>
+        <div className="readycheck__ring" style={{ ['--p' as string]: `${(left / 59) * 100}%` }}>
+          <b>{left}</b>
+          <small>{t('online.sec')}</small>
+        </div>
+        <ul className="readycheck__list">
+          {seats.map((s) => (
+            <li key={s.seat} className={s.is_bot || ready.includes(s.seat) ? 'is-ready' : ''}>
+              <span>{s.is_bot ? '🤖' : ready.includes(s.seat) ? '✅' : '⏳'}</span>
+              <strong>
+                {s.name ?? '?'}
+                {s.seat === me && ` (${t('pisti.you')})`}
+              </strong>
+            </li>
+          ))}
+        </ul>
+        {me !== null && (
+          <button className="btn btn--gold readycheck__go" disabled={iAmReady} onClick={go}>
+            {iAmReady ? `✓ ${t('online.readyWaiting')}` : `▶ ${t('online.readyStart')}`}
+          </button>
+        )}
+        <p className="field__hint">{t('online.readyHint')}</p>
+      </div>
+    </div>
   );
 }
 
@@ -832,15 +880,19 @@ function SettleBanner({ result, seat }: { result: NonNullable<RoomWithSeats['res
   const [hide, setHide] = useState(false);
   useEffect(() => {
     prof?.refresh();
+    // Rakip masadan ayrildiysa oyun hemen biter: mesaj dokunana kadar kalir
+    if (result.forfeit != null) return;
     const id = window.setTimeout(() => setHide(true), 7000);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  if (hide || seat < 0 || !result.stake) return null;
+  const forfeit = result.forfeit != null;
+  if (hide || seat < 0 || (!result.stake && !forfeit)) return null;
   const won = result.winners.includes(seat);
   return (
     <div className={`settle ${won ? 'is-won' : 'is-lost'}`} role="status" onClick={() => setHide(true)}>
       <i className="chipicon" aria-hidden="true" />
+      {forfeit && won && <strong className="settle__why">🏳️ {t('online.oppLeft')}</strong>}
       {won ? t('salon.won', { n: formatNumber(result.prize, i18n.language) }) : t('salon.lost', { n: formatNumber(result.stake, i18n.language) })}
       <small>{t('salon.xp', { n: won ? XP_PLAY + XP_WIN : XP_PLAY })}</small>
     </div>
