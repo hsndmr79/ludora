@@ -12,6 +12,14 @@ import { play } from '../ui/sfx';
 const EMOJIS = ['👏', '😂', '😮', '😡', '🔥', '👍', '🙏', '😎'];
 const THROWS = ['🍅', '🥚', '🌹', '💋', '⚡'];
 const IMPACT: Record<string, string> = { '🍅': 'splat-red', '🥚': 'splat-yellow', '🌹': 'petals', '💋': 'pop', '⚡': 'flash' };
+/** Oyuna ozel laflar (konusma balonu olarak cikar). */
+const PHRASES: Record<string, string[]> = {
+  tavla: ['sesbes', 'marsOldun', 'kapiKapandi', 'pulKirildi', 'zarSeni'],
+  okey: ['okeyBende', 'cifteGidiyorum', 'gosterge', 'tasVer', 'bitiyorum'],
+  okey101: ['actim', 'isledim', 'cezaYedin', 'okeyBende', 'bitiyorum'],
+  pisti: ['pisti', 'valeBenden', 'yerdekilerBenim', 'kartSay', 'sansli'],
+};
+const isPhrase = (e: string) => e.startsWith('p:') && Object.values(PHRASES).some((l) => l.includes(e.slice(2)));
 const GAP_MS = 1500;
 const FLY_MS = 750;
 
@@ -37,7 +45,7 @@ function seatPoint(seat: number | undefined) {
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
 
-export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string; seats: SeatRow[]; userId: string | null; canSend: boolean }) {
+export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: string; seats: SeatRow[]; userId: string | null; canSend: boolean; game?: string }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [pick, setPick] = useState<string | null>(null);
@@ -54,7 +62,7 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
   const others = seats.filter((s) => s.seat !== mySeat && (s.user_id || s.is_bot));
 
   const show = (uid: string, e: string, to?: number) => {
-    if (!EMOJIS.includes(e) && !THROWS.includes(e)) return;
+    if (!EMOJIS.includes(e) && !THROWS.includes(e) && !isPhrase(e)) return;
     const s = seatsRef.current.find((x) => x.user_id === uid);
     if (!s) return; // sadece masada oturanlarin tepkisi
     const from = seatPoint(s.seat) ?? { x: window.innerWidth * (0.2 + Math.random() * 0.6), y: window.innerHeight * 0.7 };
@@ -69,7 +77,7 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
       window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), FLY_MS + 1300);
     } else {
       setFx((xs) => [...xs.slice(-6), { id, e, name: s.name ?? '', kind: 'float', x: from.x, y: from.y }]);
-      window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), 2400);
+      window.setTimeout(() => setFx((xs) => xs.filter((f) => f.id !== id)), e.startsWith('p:') ? 3000 : 2400);
     }
   };
 
@@ -112,8 +120,8 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
       <div className="qreact__layer" aria-hidden="true">
         {fx.map((f) =>
           f.kind === 'float' ? (
-            <div key={f.id} className="qreact__bubble" style={{ left: f.x, top: f.y }}>
-              <span className="qreact__emoji">{f.e}</span>
+            <div key={f.id} className={`qreact__bubble ${f.e.startsWith('p:') ? 'is-say' : ''}`} style={{ left: f.x, top: f.y }}>
+              {f.e.startsWith('p:') ? <span className="qreact__say">{t(`say.${f.e.slice(2)}`)}</span> : <span className="qreact__emoji">{f.e}</span>}
               <small>{f.name}</small>
             </div>
           ) : (
@@ -151,6 +159,15 @@ export function QuickReact({ roomId, seats, userId, canSend }: { roomId: string;
                   </button>
                 ))}
               </div>
+              {game && PHRASES[game] && (
+                <div className="qreact__says">
+                  {PHRASES[game].map((k) => (
+                    <button key={k} role="menuitem" onClick={() => send(`p:${k}`)}>
+                      {t(`say.${k}`)}
+                    </button>
+                  ))}
+                </div>
+              )}
               {others.length > 0 && (
                 <>
                   <small className="qreact__label">{t('fx.throw')}</small>

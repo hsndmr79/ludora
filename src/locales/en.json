@@ -1485,5 +1485,25 @@
   "net": {
     "signal": "Connection: {{n}}/4",
     "offline": "No connection"
+  },
+  "say": {
+    "sesbes": "Six-five! 🎲",
+    "marsOldun": "Gammon! 😅",
+    "kapiKapandi": "Door closed 🚪",
+    "pulKirildi": "Hit! 💥",
+    "zarSeni": "The dice love you 😏",
+    "okeyBende": "I have the okey 😏",
+    "cifteGidiyorum": "Going for pairs ✌️",
+    "gosterge": "Indicator! 👀",
+    "tasVer": "Give me a tile! 🙏",
+    "bitiyorum": "Finishing, get ready! 🏁",
+    "actim": "Opened! 💪",
+    "isledim": "Laid off ✅",
+    "cezaYedin": "Penalty for you 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Jack is mine 🃏",
+    "yerdekilerBenim": "The pile is mine 😎",
+    "kartSay": "Count the cards 🤓",
+    "sansli": "Lucky day for you 🍀"
   }
 }

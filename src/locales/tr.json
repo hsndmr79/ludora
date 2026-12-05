@@ -1485,5 +1485,25 @@
   "net": {
     "signal": "Bağlantı: {{n}}/4",
     "offline": "Bağlantı yok"
+  },
+  "say": {
+    "sesbes": "Şeş beş! 🎲",
+    "marsOldun": "Mars oldun! 😅",
+    "kapiKapandi": "Kapı kapandı 🚪",
+    "pulKirildi": "Pul kırıldı 💥",
+    "zarSeni": "Zar seni seviyor 😏",
+    "okeyBende": "Okey bende 😏",
+    "cifteGidiyorum": "Çifteye gidiyorum ✌️",
+    "gosterge": "Gösterge! 👀",
+    "tasVer": "Bir taş ver be! 🙏",
+    "bitiyorum": "Bitiyorum, hazır ol! 🏁",
+    "actim": "Açtım! 💪",
+    "isledim": "İşledim ✅",
+    "cezaYedin": "Ceza yedin 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Vale benden 🃏",
+    "yerdekilerBenim": "Yerdekiler benim 😎",
+    "kartSay": "Kartları say bakalım 🤓",
+    "sansli": "Şanslı günündesin 🍀"
   }
 }

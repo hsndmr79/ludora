@@ -137,7 +137,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
       </button>
       <ChatPanel channel={channel} title={spectator ? t('chat.spectators') : t('chat.table')} className="chat--room" />
       {!spectator && <Signal ping={live.ping ?? null} />}
-      <QuickReact roomId={roomId} seats={live.seats} userId={live.userId} canSend={!spectator && live.room?.status === 'playing'} />
+      <QuickReact game={live.room?.game} roomId={roomId} seats={live.seats} userId={live.userId} canSend={!spectator && live.room?.status === 'playing'} />
       {spectator && <ChatPanel channel={`room:${roomId}`} title={t('chat.table')} readOnly className="chat--room chat--ro" />}
 
       {panel && (
