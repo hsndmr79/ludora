@@ -11,6 +11,7 @@ import { ChatPanel } from '../social/ChatPanel';
 import { giftOf } from '../server/catalog';
 import { play } from '../ui/sfx';
 import { SpectatorToggle } from './SpectatorToggle';
+import { QuickReact } from './QuickReact';
 import { Modal } from '../ui/Modal';
 
 interface Fx {
@@ -135,6 +136,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive; roomI
         {Object.keys(treats).length > 0 && <i className="roomplayers__dot" />}
       </button>
       <ChatPanel channel={channel} title={spectator ? t('chat.spectators') : t('chat.table')} className="chat--room" />
+      <QuickReact roomId={roomId} seats={live.seats} userId={live.userId} canSend={!spectator && live.room?.status === 'playing'} />
       {spectator && <ChatPanel channel={`room:${roomId}`} title={t('chat.table')} readOnly className="chat--room chat--ro" />}
 
       {panel && (

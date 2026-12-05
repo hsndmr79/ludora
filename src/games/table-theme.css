@@ -298,3 +298,99 @@
 .choose__btn--online { border-color:#3ddc6f; background:linear-gradient(135deg,#1f9d55,#11633a); }
 .choose__btn--bot    { border-color:#5aa2ff; background:linear-gradient(135deg,#2f6fd0,#1a3f80); }
 .choose__btn--learn  { border-color:#f2b84b; background:linear-gradient(135deg,#c98a1c,#7d5310); }
+
+/* ===== Oyun sonu kutlamasi ===== */
+.confetti { position: fixed; inset: 0; z-index: 140; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; border-radius: 2px; animation: confetti-fall linear forwards; will-change: transform; }
+@keyframes confetti-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: 0; }
+}
+.bigmoment { position: fixed; inset: 0; z-index: 135; display: grid; place-items: center; pointer-events: none; }
+.bigmoment span {
+  padding: 14px 28px; border-radius: 20px;
+  font: 900 clamp(30px, 9vw, 56px)/1.05 'Segoe UI Black', 'Arial Black', system-ui, sans-serif;
+  letter-spacing: .02em; color: #fff7dc; text-align: center;
+  background: linear-gradient(180deg, rgba(40, 24, 8, .88), rgba(20, 12, 4, .88));
+  box-shadow: 0 0 0 3px #e2b85a, 0 18px 40px rgba(0, 0, 0, .6);
+  text-shadow: 0 3px 0 #7a4f12;
+  animation: bigmoment-pop 1.5s cubic-bezier(.2, 1.4, .4, 1) forwards;
+}
+.bigmoment.is-win span, .bigmoment--gold span { color: #ffe08a; }
+.bigmoment.is-lose span { font-size: clamp(24px, 7vw, 40px); color: #f1e6d0; box-shadow: 0 0 0 2px rgba(240, 225, 180, .4), 0 18px 40px rgba(0, 0, 0, .6); }
+.bigmoment--red span { color: #ffd2c8; box-shadow: 0 0 0 3px #e0553b, 0 18px 40px rgba(0, 0, 0, .6); }
+.bigmoment--green span { color: #d6ffe4; box-shadow: 0 0 0 3px #3ddc84, 0 18px 40px rgba(0, 0, 0, .6); }
+@keyframes bigmoment-pop {
+  0% { transform: scale(.3); opacity: 0; }
+  18% { transform: scale(1.08); opacity: 1; }
+  30% { transform: scale(1); }
+  80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+.endcard__veil { position: fixed; inset: 0; z-index: 110; background: rgba(4, 10, 8, .55); animation: fade-in .2s ease; }
+.endcard {
+  position: fixed; left: 50%; top: 50%; z-index: 111; transform: translate(-50%, -50%);
+  width: min(92vw, 360px); padding: 22px 18px 16px; border-radius: 22px; text-align: center; color: var(--cream);
+  background: var(--noise), radial-gradient(120% 80% at 50% 0%, #2f5a48 0%, #15302a 60%, #0b1c18 100%);
+  box-shadow: 0 0 0 2px #e2b85a, 0 0 0 4px #5b3d10, 0 24px 60px rgba(0, 0, 0, .7);
+  animation: endcard-in .45s cubic-bezier(.2, 1.3, .4, 1);
+}
+.endcard.is-lost { background: var(--noise), radial-gradient(120% 80% at 50% 0%, #3c3a44 0%, #1f1d26 60%, #121117 100%); box-shadow: 0 0 0 2px rgba(240, 225, 180, .35), 0 24px 60px rgba(0, 0, 0, .7); }
+@keyframes endcard-in { from { opacity: 0; transform: translate(-50%, -40%) scale(.9); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.endcard__x { position: absolute; top: 8px; inset-inline-end: 10px; border: 0; background: none; color: var(--cream-dim); font-size: 18px; cursor: pointer; }
+.endcard__trophy { font-size: 56px; line-height: 1; margin-bottom: 4px; animation: trophy-bounce 1.2s ease-in-out infinite alternate; }
+@keyframes trophy-bounce { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6px) rotate(4deg); } }
+.endcard h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
+.endcard.is-won h2 { color: #ffe08a; }
+.endcard__why { margin: 0 0 6px; font-size: 13px; color: var(--cream-dim); }
+.endcard__chips { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.endcard__chips.is-plus { color: #ffe08a; }
+.endcard__chips.is-minus { color: #ffb4a6; }
+.endcard__chips .chipicon { width: 26px; height: 26px; }
+.endcard__xp { display: grid; gap: 4px; justify-items: center; margin: 6px 0 10px; font-weight: 800; color: #9fe3b5; }
+.xpbar { width: 80%; height: 8px; border-radius: 99px; background: rgba(0, 0, 0, .4); overflow: hidden; }
+.xpbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3ddc84, #b6f36b); animation: xp-fill 1.2s ease-out; transform-origin: left; }
+@keyframes xp-fill { from { transform: scaleX(0); } }
+.endcard__xp small { color: var(--cream-dim); font-weight: 600; }
+.endcard__friends { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 10px; }
+.endcard__friends small { width: 100%; color: var(--cream-dim); }
+.endcard__actions { display: grid; gap: 8px; }
+.endcard__rematch { background: linear-gradient(180deg, #2fbf6c, #17804a) !important; color: #fff !important; font-weight: 800; }
+
+/* ===== Sira suresi halkasi (cevrimici) ===== */
+[data-clock] .avatar--turn::after {
+  inset: -7px !important;
+  border: 0 !important;
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  background: conic-gradient(#3ddc84 calc(var(--tleft, 1) * 360deg), rgba(0, 0, 0, 0.35) 0) !important;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+}
+[data-hurry] .avatar--turn::after { background: conic-gradient(#ff4d3d calc(var(--tleft, 1) * 360deg), rgba(0, 0, 0, 0.35) 0) !important; }
+[data-hurry] .avatar--turn { animation: hurry-shake .5s ease-in-out infinite; }
+@keyframes hurry-shake { 25% { translate: -1px 0; } 75% { translate: 1px 0; } }
+
+/* Geri sayim: aktif oyuncunun "SIRA" etiketinde kalan saniye (masadaki herkes gorur) */
+[data-clock] .avatar--turn::before { content: var(--turn-label, '▶') var(--tsec, ''); font-size: 10px; padding: 1px 7px; }
+[data-hurry] .avatar--turn::before { background: linear-gradient(180deg, #ff8a7a, #e0453b); color: #fff; }
+
+/* "Sira sende!" kisa notu */
+.turntoast {
+  position: fixed; left: 50%; top: 38%; z-index: 130; transform: translateX(-50%);
+  padding: 10px 20px; border-radius: 999px; pointer-events: none;
+  font: 900 20px/1.2 system-ui, sans-serif; color: #2a1a08; white-space: nowrap;
+  background: linear-gradient(180deg, #ffe39a, #e2b85a);
+  box-shadow: 0 0 0 2px #6b4a14, 0 12px 28px rgba(0, 0, 0, 0.55);
+  animation: turntoast 1.9s ease forwards;
+}
+@keyframes turntoast {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(.8); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+  20% { transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -10px); }
+}

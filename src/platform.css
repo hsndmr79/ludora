@@ -505,3 +505,15 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .flist__head--on { color:#3ddc6f; }
 .frow__where { display:block; margin-top:2px; color:#9fe3b5; font-weight:600; }
 .flist--off .frow { opacity:.72; }
+
+/* Hizli tepkiler */
+.qreact__btn { position: fixed; z-index: 40; inset-inline-end: 12px; top: calc(184px + env(safe-area-inset-top)); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(10, 40, 35, 0.92); font-size: 22px; cursor: pointer; }
+.chat--ro ~ .qreact__btn { top: calc(240px + env(safe-area-inset-top)); }
+.qreact__bar { position: fixed; z-index: 47; inset-inline-end: 66px; top: calc(178px + env(safe-area-inset-top)); display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; padding: 6px; border-radius: 16px; background: rgba(9, 30, 26, 0.96); border: 1px solid var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); animation: fade-in .15s ease; }
+.qreact__bar button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 24px; cursor: pointer; }
+.qreact__bar button:active { transform: scale(.9); }
+.qreact__layer { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
+.qreact__bubble { position: absolute; bottom: 30%; display: flex; flex-direction: column; align-items: center; animation: qreact-up 2.4s ease-out forwards; }
+.qreact__emoji { font-size: 44px; line-height: 1; }
+.qreact__bubble small { margin-top: 2px; padding: 2px 8px; border-radius: 99px; background: rgba(9, 34, 30, 0.9); font-size: 11px; font-weight: 700; color: var(--cream); }
+@keyframes qreact-up { 0% { transform: translateY(40px) scale(.5); opacity: 0; } 15% { transform: translateY(0) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-220px) scale(.9); opacity: 0; } }

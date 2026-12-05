@@ -96,6 +96,7 @@ function soundFor(game: SoundGame, a: Snap, b: Snap): Sfx | null {
 /** Oyun durumunu izler ve hamlelere uygun sesi calar. */
 export function useGameSounds(game: SoundGame, state: unknown, mySeat: number) {
   const prev = useRef<Snap | null>(null);
+  const waitSince = useRef(Date.now());
   useEffect(() => {
     if (!state) return;
     const b = snap(game, state, mySeat);
@@ -104,6 +105,40 @@ export function useGameSounds(game: SoundGame, state: unknown, mySeat: number) {
     if (!a) return; // ilk acilista ses yok
     const s = soundFor(game, a, b);
     if (s) play(s);
-    if (b.myTurn && !a.myTurn && !b.over) setTimeout(() => play('turn'), s ? 260 : 0);
+    // Zil + not: rakipler en az 3 sn oynadiysa (oyuncu dikkatini dagitmis olabilir). Hizli bot
+    // turlarinda her elde zil calmasin diye.
+    if (a.myTurn && !b.myTurn) waitSince.current = Date.now();
+    if (b.myTurn && !a.myTurn && !b.over && Date.now() - waitSince.current >= 3000) {
+      setTimeout(() => play('turn'), s ? 260 : 0);
+      turnAlert();
+    }
   }, [game, state, mySeat]);
+}
+
+/** Sira sana geldi: kisa titresim, ekranda "Sira sende!" notu, sekme arkadaysa baslikta uyari. */
+function turnAlert() {
+  try {
+    navigator.vibrate?.([70, 50, 70]);
+  } catch {
+    /* titresim yoksa sorun degil */
+  }
+  const label = getComputedStyle(document.documentElement).getPropertyValue('--your-turn').trim().replace(/^["']|["']$/g, '') || '🔔';
+  document.querySelector('.turntoast')?.remove();
+  const el = document.createElement('div');
+  el.className = 'turntoast';
+  el.setAttribute('role', 'status');
+  el.textContent = `🔔 ${label}`;
+  document.body.appendChild(el);
+  window.setTimeout(() => el.remove(), 1900);
+  if (document.hidden) {
+    const old = document.title;
+    let n = 0;
+    const id = window.setInterval(() => {
+      document.title = n++ % 2 ? old : `🔔 ${label}`;
+      if (!document.hidden || n > 20) {
+        window.clearInterval(id);
+        document.title = old;
+      }
+    }, 800);
+  }
 }

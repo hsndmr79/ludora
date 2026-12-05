@@ -11,6 +11,7 @@ import type { BotAction } from './bot';
 import '../okey/okey.css';
 import { useDoubleTap } from '../okey/doubleTap';
 import './okey101.css';
+import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 
 const COLS = 15;
 const SLOTS = COLS * 2;
@@ -143,6 +144,16 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
     return () => window.clearInterval(id);
   }, [deadline]);
   const secondsLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
+  useTurnClock(deadline);
+  // Buyuk anlar: kisa tam ekran yazi
+  const [moment, setMoment] = useState<{ k: number; text: string; tone?: 'gold' | 'red' | 'green' } | null>(null);
+  const finishKey = state.result && state.result.winner !== null ? `${state.handNo}` : '';
+  useEffect(() => {
+    const r = state.result;
+    if (!finishKey || !r) return;
+    const text = r.elden ? t('fx.elden') : r.okeyFinish ? t('fx.okeyFinish') : r.pairsFinish ? t('fx.pairsFinish') : null;
+    if (text) setMoment({ k: Date.now(), text });
+  }, [finishKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const myTurn = state.turn === ME && (state.phase === 'draw' || state.phase === 'play') && !busy;
   const canDraw = myTurn && state.phase === 'draw';
@@ -484,6 +495,8 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
         </div>
       )}
 
+      {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
+      {state.phase === 'gameOver' && state.winner !== null && <WinFx win={config.teams ? state.winner % 2 === ME % 2 : state.winner === ME} />}
       {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME || (config.teams && result.winner === partnerOf(ME)) ? 'result--win' : 'result--lose'}`}>

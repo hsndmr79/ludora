@@ -1419,5 +1419,24 @@
     "reload": "Reload",
     "close": "Close",
     "crashed": "Something went wrong. The problem was reported automatically."
+  },
+  "fx": {
+    "youWon": "YOU WON!",
+    "nextTime": "Better luck next time!",
+    "rematch": "Rematch",
+    "playAgain": "New table, same settings",
+    "toSalon": "Back to lounge",
+    "seeScores": "See scores",
+    "addFriendHint": "Add the players you met as friends:",
+    "okeyFinish": "OKEY FINISH!",
+    "pairsFinish": "PAIRS FINISH!",
+    "pairsOkeyFinish": "PAIRS + OKEY!",
+    "elden": "FINISHED FROM HAND!",
+    "duses": "DOUBLE SIX!",
+    "mars": "GAMMON!",
+    "react": "Quick reaction",
+    "reactMute": "Mute reactions",
+    "reactUnmute": "Unmute reactions",
+    "yourTurn": "Your turn!"
   }
 }

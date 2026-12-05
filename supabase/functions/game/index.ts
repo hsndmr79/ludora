@@ -129,7 +129,15 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
   const turn = adapter.turnOf(state);
   const turnSeat = seats.find((s) => s.seat === turn);
   let deadline: string | null = null;
-  if (turn !== null && turnSeat && !turnSeat.is_bot) deadline = new Date(Date.now() + TURN_SECONDS * 1000).toISOString();
+  if (turn !== null && turnSeat && !turnSeat.is_bot) {
+    // Hamle suresi (40 sn) butun hamle icindir: ayni oyuncu devam ediyorsa (tas cekti, simdi atacak;
+    // zar atti, simdi oynayacak) sure bastan baslamaz.
+    if (prevState && adapter.turnOf(prevState) === turn) {
+      const { data: old } = await admin.from('room_state').select('turn_deadline').eq('room_id', room.id).maybeSingle();
+      if (old?.turn_deadline) deadline = old.turn_deadline;
+    }
+    if (!deadline) deadline = new Date(Date.now() + TURN_SECONDS * 1000).toISOString();
+  }
   else if (turn === null && !adapter.isOver(state)) deadline = new Date(Date.now() + BETWEEN_HANDS_SECONDS * 1000).toISOString();
   await admin.from('room_state').upsert({ room_id: room.id, version, public: adapter.publicView(state, prevState), turn_deadline: deadline, updated_at: new Date().toISOString() });
   const hands = seats.filter((s) => s.user_id && !s.is_bot).map((s) => ({ room_id: room.id, user_id: s.user_id, version, hand: adapter.privateView(state, s.seat) }));

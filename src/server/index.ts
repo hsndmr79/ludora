@@ -22,7 +22,7 @@ export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
 };
 
 /** Insan oyuncunun hamle suresi (saniye). Sure dolunca sunucu otomatik oynar. */
-export const TURN_SECONDS = 25;
+export const TURN_SECONDS = 40;
 /** El arasi bekleme (saniye). */
 export const BETWEEN_HANDS_SECONDS = 8;
 /** Bot hamleleri arasi bekleme (milisaniye). */

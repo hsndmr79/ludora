@@ -72,6 +72,7 @@ function applyDocumentLang(lng: string) {
   // Oyunlarda sirasi gelen oyuncunun uzerindeki "SIRA" etiketi (CSS icinden okunur)
   const badge = i18n.t('online.turnBadge', { lng, defaultValue: '' });
   document.documentElement.style.setProperty('--turn-label', JSON.stringify(badge || '▶'));
+  document.documentElement.style.setProperty('--your-turn', JSON.stringify(i18n.t('fx.yourTurn', { lng, defaultValue: '' }) || '🔔'));
 }
 
 async function ensureBundle(lng: string) {

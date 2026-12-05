@@ -146,8 +146,12 @@ function synth(s: Sfx) {
       tone(2400, 0.06, 0.04, 'triangle', 0.05);
       break;
     case 'turn':
-      tone(740, 0.12, 0.035);
-      tone(988, 0.16, 0.03, 'sine', 0.1);
+      // Kisa uyari zili: iki vurus "ding-ding" (zil tinisi icin uyumsuz ust tonlar)
+      for (const at of [0, 0.28]) {
+        tone(1318, 0.9, 0.11, 'sine', at);
+        tone(1318 * 2.76, 0.45, 0.035, 'sine', at);
+        tone(1318 * 5.4, 0.2, 0.015, 'sine', at);
+      }
       break;
     case 'pisti':
       [660, 880, 1100].forEach((f, i) => tone(f, 0.12, 0.06, 'triangle', i * 0.07));
@@ -170,7 +174,7 @@ export function play(s: Sfx) {
   try {
     void preloadSfx();
     if (s === 'pisti') playFile('cardTake');
-    if (!playFile(s)) synth(s);
+    if (s === 'turn' || !playFile(s)) synth(s);
   } catch {
     /* ses calinamazsa oyun etkilenmez */
   }

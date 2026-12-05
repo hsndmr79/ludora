@@ -7,6 +7,7 @@ import { arrangePairs, arrangeRuns, COLS, SLOTS, syncRack, type Rack } from './r
 import { TileView } from './TileView';
 import { useDoubleTap } from './doubleTap';
 import './okey.css';
+import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 
 type Pos = 'bottom' | 'right' | 'top' | 'left';
 const POS: Pos[] = ['bottom', 'right', 'top', 'left'];
@@ -98,6 +99,15 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
     return () => window.clearInterval(id);
   }, [deadline]);
   const secondsLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
+  useTurnClock(deadline);
+  // Buyuk anlar: kisa tam ekran yazi
+  const [moment, setMoment] = useState<{ k: number; text: string; tone?: 'gold' | 'red' | 'green' } | null>(null);
+  const finishKey = state.result && state.result.winner !== null ? `${state.handNo}:${state.result.kind}` : '';
+  useEffect(() => {
+    if (!finishKey || !state.result || state.result.kind === 'draw' || state.result.kind === 'normal') return;
+    const k = state.result.kind;
+    setMoment({ k: Date.now(), text: k === 'okey' ? t('fx.okeyFinish') : k === 'pairs' ? t('fx.pairsFinish') : t('fx.pairsOkeyFinish') });
+  }, [finishKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const myTurn = state.turn === ME && (state.phase === 'draw' || state.phase === 'discard') && !busy;
   const canDraw = myTurn && state.phase === 'draw';
@@ -375,6 +385,8 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
         </div>
       )}
 
+      {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
+      {state.phase === 'gameOver' && state.winner !== null && <WinFx win={state.winner === ME} />}
       {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME ? 'result--win' : 'result--lose'}`}>

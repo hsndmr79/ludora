@@ -1419,5 +1419,24 @@
     "reload": "Yenile",
     "close": "Kapat",
     "crashed": "Bir şeyler ters gitti. Sorun otomatik olarak bildirildi."
+  },
+  "fx": {
+    "youWon": "KAZANDIN!",
+    "nextTime": "Bir dahaki sefere!",
+    "rematch": "Rövanş",
+    "playAgain": "Aynı ayarla yeni masa",
+    "toSalon": "Salona dön",
+    "seeScores": "Skorları gör",
+    "addFriendHint": "Birlikte oynadığın oyuncuyu arkadaş ekle:",
+    "okeyFinish": "OKEY ATTI!",
+    "pairsFinish": "ÇİFTE BİTTİ!",
+    "pairsOkeyFinish": "ÇİFTE + OKEY!",
+    "elden": "ELDEN BİTTİ!",
+    "duses": "DÜŞEŞ!",
+    "mars": "MARS!",
+    "react": "Hızlı tepki",
+    "reactMute": "Tepkileri sessize al",
+    "reactUnmute": "Tepkileri aç",
+    "yourTurn": "Sıra sende!"
   }
 }

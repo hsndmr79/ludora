@@ -1,0 +1,132 @@
+// Cevrimici oyun sonu karti: kazanan icin konfeti, sayarak artan cip, dolan XP cubugu,
+// "Rovans" (ayni ayarlarla yeni masa + rakiplere davet) ve "Arkadas ekle" onerisi.
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { callGame } from '../net/supabase';
+import { useProfile } from '../net/profile';
+import { useSocial } from '../net/social';
+import type { RoomRow, SeatRow } from '../net/rooms';
+import { XP_PLAY, XP_WIN } from '../server/economy';
+import { formatNumber } from '../ui/format';
+import { CountUp } from '../ui/Celebrate';
+
+interface Props {
+  room: RoomRow;
+  seats: SeatRow[];
+  userId: string | null;
+  onLeave: () => void;
+  onRematch: (roomId: string) => void;
+}
+
+export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const social = useSocial();
+  const result = room.result!;
+  const seat = seats.find((s) => s.user_id === userId || s.away_user === userId)?.seat ?? -1;
+  const [hide, setHide] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [added, setAdded] = useState<Set<string>>(new Set());
+  const won = seat >= 0 && result.winners.includes(seat);
+  const forfeit = result.forfeit != null;
+
+  useEffect(() => {
+    prof?.refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (hide || seat < 0) return null;
+
+  const xp = won ? XP_PLAY + XP_WIN : XP_PLAY;
+  const lvl = prof?.profile?.level;
+  const pct = lvl ? Math.min(100, Math.round((lvl.into / Math.max(1, lvl.need)) * 100)) : 0;
+  const opponents = seats.filter((s) => s.user_id && s.user_id !== userId && !s.is_bot);
+  const strangers = opponents.filter((s) => !social?.friends.has(s.user_id!));
+
+  const rematch = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      const r = await callGame<{ roomId: string }>('create', {
+        game: room.game,
+        salon: room.salon,
+        stake: room.stake,
+        config: room.config,
+        spectators: room.spectators !== false,
+      });
+      await Promise.all(opponents.map((s) => callGame('inviteToRoom', { userId: s.user_id, roomId: r.roomId }).catch(() => {})));
+      onRematch(r.roomId);
+    } catch (e: any) {
+      const m = String(e?.message ?? '');
+      setErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : t('online.failed'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const addFriend = (id: string) => {
+    setAdded((a) => new Set(a).add(id));
+    callGame('friendRequest', { userId: id }).catch(() => {});
+  };
+
+  return (
+    <>
+      <div className="endcard__veil" onClick={() => setHide(true)} />
+      <section className={`endcard ${won ? 'is-won' : 'is-lost'}`} role="dialog" aria-label={won ? t('fx.youWon') : t('fx.nextTime')}>
+        <button className="endcard__x" onClick={() => setHide(true)} aria-label={t('common.close')}>
+          ✕
+        </button>
+        <div className="endcard__trophy" aria-hidden="true">
+          {won ? '🏆' : '🎲'}
+        </div>
+        <h2>{won ? t('fx.youWon') : t('fx.nextTime')}</h2>
+        {forfeit && won && <p className="endcard__why">🏳️ {t('online.oppLeft')}</p>}
+        {!!result.stake && (
+          <p className={`endcard__chips ${won ? 'is-plus' : 'is-minus'}`}>
+            <i className="chipicon" aria-hidden="true" />
+            {won ? '+' : '−'}
+            <CountUp to={won ? result.prize : result.stake} format={(v) => formatNumber(v, i18n.language)} />
+          </p>
+        )}
+        <div className="endcard__xp">
+          <span>
+            +<CountUp to={xp} ms={900} /> XP
+          </span>
+          {lvl && (
+            <>
+              <div className="xpbar">
+                <i style={{ width: `${pct}%` }} />
+              </div>
+              <small>{t('profile.level', { n: lvl.level })}</small>
+            </>
+          )}
+        </div>
+
+        {strangers.length > 0 && (
+          <div className="endcard__friends">
+            <small>{t('fx.addFriendHint')}</small>
+            {strangers.map((s) => (
+              <button key={s.user_id} className="btn btn--sm btn--ghost" disabled={added.has(s.user_id!)} onClick={() => addFriend(s.user_id!)}>
+                {added.has(s.user_id!) ? `✓ ${s.name}` : `➕ ${s.name}`}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {err && <p className="okmsg okmsg--err">{err}</p>}
+        <div className="endcard__actions">
+          <button className="btn endcard__rematch" disabled={busy} onClick={rematch}>
+            🔁 {opponents.length ? t('fx.rematch') : t('fx.playAgain')}
+          </button>
+          <button className="btn btn--ghost" onClick={onLeave}>
+            {t('fx.toSalon')}
+          </button>
+          <button className="btn btn--ghost btn--sm" onClick={() => setHide(true)}>
+            📊 {t('fx.seeScores')}
+          </button>
+        </div>
+      </section>
+    </>
+  );
+}

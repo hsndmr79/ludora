@@ -6,6 +6,7 @@ import { Modal } from '../../ui/Modal';
 import { legalMoves, pipCount, type Move, type Player, type TavlaState } from './engine';
 import './tavla.css';
 import { useDoubleTap } from '../okey/doubleTap';
+import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 
 const W = 1000;
 const H = 620;
@@ -185,6 +186,16 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
     return () => window.clearInterval(id);
   }, [deadline]);
   const secondsLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
+  useTurnClock(deadline);
+  // Buyuk anlar: kisa tam ekran yazi
+  const [moment, setMoment] = useState<{ k: number; text: string; tone?: 'gold' | 'red' | 'green' } | null>(null);
+  const prevPhase = useRef(state.phase);
+  useEffect(() => {
+    const was = prevPhase.current;
+    prevPhase.current = state.phase;
+    if (was === 'rolling' && state.phase === 'moving' && state.rolled[0] === 6 && state.rolled[1] === 6) setMoment({ k: Date.now(), text: t('fx.duses'), tone: 'green' });
+    if (was !== state.phase && (state.phase === 'gameOver' || state.phase === 'matchOver') && state.lastResult?.mars) setMoment({ k: Date.now(), text: t('fx.mars'), tone: 'red' });
+  }, [state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const myTurn = state.turn === me && state.phase === 'moving' && !busy;
   const legal = useMemo(() => (state.turn === me && state.phase === 'moving' ? legalMoves(state) : []), [state, me]);
@@ -502,6 +513,8 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
         </div>
       </footer>
 
+      {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
+      {state.phase === 'matchOver' && state.matchWinner != null && <WinFx win={state.matchWinner === me} />}
       {showEnd && (
         <Modal title={state.phase === 'matchOver' ? t('tavla.matchOver') : t('tavla.gameOver', { n: state.gameNo })}>
           <p className={`result ${result!.winner === me ? 'result--win' : 'result--lose'}`}>

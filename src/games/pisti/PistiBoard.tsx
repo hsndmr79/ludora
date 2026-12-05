@@ -7,6 +7,7 @@ import { preloadClassic } from '../../ui/cards/deck';
 import { formatNumber } from '../../ui/format';
 import { sideCount, sideOf, wouldCapture, type PistiConfig, type SideHandScore } from './engine';
 import './pisti.css';
+import { useTurnClock, WinFx } from '../../ui/Celebrate';
 
 /** Masanin ekrana cizilen hali (bota karsi ya da cevrimici fark etmez). */
 export interface PistiView {
@@ -122,6 +123,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
     return () => window.clearInterval(id);
   }, [deadline]);
   const secondsLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
+  useTurnClock(deadline);
 
   const myTurn = view.phase === 'playing' && view.turn === mySeat && !busy;
   const myHand = view.myHand;
@@ -272,6 +274,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
         </div>
       </section>
 
+      {view.phase === 'gameOver' && view.winnerSide !== null && <WinFx win={view.winnerSide === mySide} />}
       {view.phase !== 'playing' && view.lastHandScores && (
         <Modal title={view.phase === 'gameOver' ? t('pisti.gameOver') : t('pisti.handOver', { n: view.handNo })}>
           {view.phase === 'gameOver' && view.winnerSide !== null && (

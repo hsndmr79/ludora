@@ -9,10 +9,11 @@ import { useSocial, type PublicCard } from '../net/social';
 import { ChatPanel } from '../social/ChatPanel';
 import { RoomOverlay } from '../online/RoomOverlay';
 import { SpectatorToggle } from '../online/SpectatorToggle';
+import { EndCard } from '../online/EndCard';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Flag } from '../ui/Flag';
 import type { Nav } from '../App';
-import { canEnterSalon, payouts, SALONS, salonOf, XP_PLAY, XP_WIN, type SalonId } from '../server/economy';
+import { canEnterSalon, payouts, SALONS, salonOf, type SalonId } from '../server/economy';
 import { formatCompact, formatNumber } from '../ui/format';
 import { play } from '../ui/sfx';
 
@@ -130,9 +131,11 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
   if (roomId)
     return (
       <RoomScreen
+        key={roomId}
         game={game}
         roomId={roomId}
         joinName={name}
+        onRematch={(id) => setRoomId(id)}
         onLeave={() => {
           setRoomId(null);
           if (initialRoom) onExit();
@@ -753,7 +756,7 @@ function isFull(r: RoomWithSeats) {
   return r.status !== 'waiting' || r.room_seats.filter((s) => s.user_id || s.is_bot).length >= r.seats;
 }
 
-function RoomScreen({ game, roomId, onLeave, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: () => void; spectator?: boolean; handOf?: string; joinName?: string }) {
+function RoomScreen({ game, roomId, onLeave, onRematch, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: () => void; onRematch?: (id: string) => void; spectator?: boolean; handOf?: string; joinName?: string }) {
   const { t, i18n } = useTranslation();
   const live0 = useRoom(roomId);
   // Davetle (ya da baglantiyla) gelen oyuncu masada degilse otomatik oturur
@@ -800,7 +803,9 @@ function RoomScreen({ game, roomId, onLeave, spectator = false, handOf, joinName
     return (
       <Suspense fallback={null}>
         <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
-        {live.room.status === 'finished' && live.room.result && <SettleBanner result={live.room.result} seat={live.seats.find((s) => s.user_id === live.userId || s.away_user === live.userId)?.seat ?? -1} />}
+        {live.room.status === 'finished' && live.room.result && !spectator && (
+          <EndCard room={live.room} seats={live.seats} userId={live.userId} onLeave={onLeave} onRematch={(id) => (onRematch ? onRematch(id) : onLeave())} />
+        )}
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}
@@ -897,27 +902,3 @@ function ReadyCheck({ roomId, room, seats, me, now }: { roomId: string; room: Ro
   );
 }
 
-function SettleBanner({ result, seat }: { result: NonNullable<RoomWithSeats['result']>; seat: number }) {
-  const { t, i18n } = useTranslation();
-  const prof = useProfile();
-  const [hide, setHide] = useState(false);
-  useEffect(() => {
-    prof?.refresh();
-    // Rakip masadan ayrildiysa oyun hemen biter: mesaj dokunana kadar kalir
-    if (result.forfeit != null) return;
-    const id = window.setTimeout(() => setHide(true), 7000);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  const forfeit = result.forfeit != null;
-  if (hide || seat < 0 || (!result.stake && !forfeit)) return null;
-  const won = result.winners.includes(seat);
-  return (
-    <div className={`settle ${won ? 'is-won' : 'is-lost'}`} role="status" onClick={() => setHide(true)}>
-      <i className="chipicon" aria-hidden="true" />
-      {forfeit && won && <strong className="settle__why">🏳️ {t('online.oppLeft')}</strong>}
-      {won ? t('salon.won', { n: formatNumber(result.prize, i18n.language) }) : t('salon.lost', { n: formatNumber(result.stake, i18n.language) })}
-      <small>{t('salon.xp', { n: won ? XP_PLAY + XP_WIN : XP_PLAY })}</small>
-    </div>
-  );
-}
