@@ -1055,7 +1055,11 @@
     "table_master": "Master’s table",
     "emoji_fun": "Fun emojis",
     "emoji_food": "Tasty emojis",
-    "emoji_sport": "Sport emojis"
+    "emoji_sport": "Sport emojis",
+    "table_night": "Midnight table",
+    "table_gold": "Gold VIP table",
+    "back_gold": "Gold card back",
+    "tile_pearl": "Pearl tiles"
   },
   "help": {
     "title": "Help",

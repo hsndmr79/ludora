@@ -350,9 +350,9 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
               <stop offset="1" stopColor="#4c2811" />
             </linearGradient>
             <linearGradient id="tv-field" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#173f31" />
-              <stop offset="0.5" stopColor="#1d4d3c" />
-              <stop offset="1" stopColor="#143628" />
+              <stop offset="0" style={{ stopColor: 'var(--tv-1, #173f31)' }} />
+              <stop offset="0.5" style={{ stopColor: 'var(--tv-2, #1d4d3c)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--tv-3, #143628)' }} />
             </linearGradient>
             <linearGradient id="tv-light" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#f4ead3" />

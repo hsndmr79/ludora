@@ -7,6 +7,11 @@
   --grain-v: url('/tex/grain-v.webp');
   --walnut: linear-gradient(180deg, #8d5631, #6a3b1d 55%, #4f2b14);
   --gold: linear-gradient(180deg, #f6dc94, #d4a548 45%, #9c7128 100%);
+  /* Kozmetik temalar bu degiskenleri degistirir (masa cuhasi, kart arkasi, tas arkasi) */
+  --felt-1: #1f8a66; --felt-2: #136247; --felt-3: #0a3a2b;
+  --tv-1: #173f31; --tv-2: #1d4d3c; --tv-3: #143628;
+  --back-1: #f27453; --back-2: #c8432f; --back-3: #8f2a1e;
+  --tback-1: #e9654a; --tback-2: #b8392a; --tback-3: #7a2016;
 }
 
 /* --- Oda / zemin: koyu deri, sicak lamba isigi --- */
@@ -23,7 +28,7 @@
   background:
     var(--noise) padding-box,
     radial-gradient(60% 50% at 50% 42%, rgba(255, 240, 200, 0.22), transparent 70%) padding-box,
-    radial-gradient(95% 85% at 50% 45%, #1f8a66 0%, #136247 55%, #0a3a2b 100%) padding-box,
+    radial-gradient(95% 85% at 50% 45%, var(--felt-1) 0%, var(--felt-2) 55%, var(--felt-3) 100%) padding-box,
     var(--grain) border-box,
     var(--walnut) border-box !important;
   outline: 1.5px dashed rgba(240, 225, 180, 0.22);
@@ -87,7 +92,7 @@
   background:
     repeating-linear-gradient(45deg, rgba(255, 220, 190, 0.13) 0 2px, transparent 2px 7px),
     repeating-linear-gradient(-45deg, rgba(255, 220, 190, 0.13) 0 2px, transparent 2px 7px),
-    radial-gradient(circle at 50% 35%, #e9654a, #b8392a 60%, #7a2016) !important;
+    radial-gradient(circle at 50% 35%, var(--tback-1), var(--tback-2) 60%, var(--tback-3)) !important;
   box-shadow:
     inset 0 0 0 2px rgba(246, 210, 150, 0.85),
     inset 0 0 0 4px rgba(120, 30, 20, 0.6),
@@ -112,7 +117,7 @@
   background:
     var(--noise),
     radial-gradient(50% 38% at 50% 42%, rgba(255, 240, 200, 0.24), transparent 72%),
-    radial-gradient(80% 70% at 50% 44%, #1f8a66 0%, #136247 50%, #0a3a2b 100%) !important;
+    radial-gradient(80% 70% at 50% 44%, var(--felt-1) 0%, var(--felt-2) 50%, var(--felt-3) 100%) !important;
   outline: 1.5px dashed rgba(240, 225, 180, 0.2);
   outline-offset: -12px;
   box-shadow:
@@ -406,3 +411,44 @@
 .autopilot__menu { position: absolute; bottom: calc(100% + 6px); inset-inline-start: 0; display: grid; gap: 4px; width: 190px; padding: 8px; border-radius: 12px; background: rgba(12, 22, 18, 0.97); border: 1px solid var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); animation: fade-in .15s ease; }
 .autopilot__menu small { color: var(--cream-dim); font-size: 11px; line-height: 1.3; }
 .autopilot__shield { position: fixed; inset: 64px 0 0 0; z-index: 31; background: rgba(0, 0, 0, 0.08); }
+
+
+/* ===== Kozmetik temalar (magaza): masa cuhasi ===== */
+[data-table='navy'] { --felt-1: #2f62a6; --felt-2: #1d3f73; --felt-3: #0e2244; --tv-1: #142b52; --tv-2: #1b3866; --tv-3: #10223f; }
+[data-table='burgundy'] { --felt-1: #a63650; --felt-2: #6e1f30; --felt-3: #3d0f1a; --tv-1: #4a1422; --tv-2: #5e1a2b; --tv-3: #3a0f1a; }
+[data-table='wood'] { --felt-1: #9a7440; --felt-2: #664a24; --felt-3: #35250f; --tv-1: #4a351a; --tv-2: #5c4221; --tv-3: #3a2912; }
+[data-table='master'] { --felt-1: #1f8aa6; --felt-2: #135a70; --felt-3: #082e3c; --tv-1: #0e3a4a; --tv-2: #134a5c; --tv-3: #0a2c38; }
+[data-table='night'] { --felt-1: #34457e; --felt-2: #1d2850; --felt-3: #0a0f24; --tv-1: #151d3d; --tv-2: #1c264c; --tv-3: #0f1630; }
+[data-table='gold'] { --felt-1: #4a4130; --felt-2: #2a2418; --felt-3: #100d07; --tv-1: #241f15; --tv-2: #2f281b; --tv-3: #1a160e; }
+[data-table='gold'] .ofelt, [data-table='gold'] .ptable__felt { outline-color: rgba(243, 213, 138, 0.6) !important; }
+[data-table='event-newyear'] { --felt-1: #2f68a0; --felt-2: #1d4570; --felt-3: #0e2440; --tv-1: #143052; --tv-2: #1a3c66; --tv-3: #0f2440; }
+[data-table='event-piday'] { --felt-1: #3a8f78; --felt-2: #22604f; --felt-3: #123a31; --tv-1: #1a4a3e; --tv-2: #22584a; --tv-3: #133a30; }
+[data-table='event-summer'] { --felt-1: #26a39a; --felt-2: #17706a; --felt-3: #0c3f3b; --tv-1: #10524c; --tv-2: #156560; --tv-3: #0c3f3b; }
+
+/* Kart arkasi */
+[data-back='ocean'] { --back-1: #4fb4e0; --back-2: #1f6f9c; --back-3: #0f3f5e; }
+[data-back='sunset'] { --back-1: #f8ad5a; --back-2: #e0573b; --back-3: #8a2a3c; }
+[data-back='geo'] { --back-1: #9c7ae0; --back-2: #5a3ea8; --back-3: #2e1f63; }
+[data-back='forest'] { --back-1: #5cc07e; --back-2: #2a7a4a; --back-3: #134226; }
+[data-back='gold'] { --back-1: #f6dc94; --back-2: #c9962e; --back-3: #7a5410; }
+
+/* Okey taslari: arka yuz ve on yuz */
+[data-tile='marble'] { --tback-1: #9fb3ad; --tback-2: #5f7a73; --tback-3: #2f443f; }
+[data-tile='marble'] .otile:not(.otile--back) {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(120, 120, 130, 0.18) 31%, transparent 34%, transparent 62%, rgba(120, 120, 130, 0.14) 63%, transparent 66%),
+    radial-gradient(120% 60% at 30% 8%, rgba(255, 255, 255, 0.95), transparent 55%),
+    linear-gradient(170deg, #ffffff 0%, #eef0f2 50%, #d6dade 100%) !important;
+}
+[data-tile='night'] { --tback-1: #3a5aa8; --tback-2: #1d2f63; --tback-3: #0b1430; }
+[data-tile='night'] .otile:not(.otile--back) {
+  background:
+    radial-gradient(120% 60% at 30% 8%, rgba(255, 255, 255, 0.9), transparent 55%),
+    linear-gradient(170deg, #f3f6ff 0%, #dfe6f8 50%, #c3cde8 100%) !important;
+}
+[data-tile='pearl'] { --tback-1: #e8d9f2; --tback-2: #a98fc4; --tback-3: #5e4a7a; }
+[data-tile='pearl'] .otile:not(.otile--back) {
+  background:
+    radial-gradient(120% 60% at 30% 8%, rgba(255, 255, 255, 0.95), transparent 55%),
+    linear-gradient(135deg, #fff7fb 0%, #eef3ff 35%, #f7f0ff 65%, #e9e2f2 100%) !important;
+}

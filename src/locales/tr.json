@@ -1055,7 +1055,11 @@
     "table_master": "Usta masası",
     "emoji_fun": "Eğlenceli emojiler",
     "emoji_food": "Lezzetli emojiler",
-    "emoji_sport": "Spor emojileri"
+    "emoji_sport": "Spor emojileri",
+    "table_night": "Gece mavisi masa",
+    "table_gold": "Altın VIP masa",
+    "back_gold": "Altın kart arkası",
+    "tile_pearl": "Sedef taşlar"
   },
   "help": {
     "title": "Yardım",

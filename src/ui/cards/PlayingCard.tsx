@@ -54,9 +54,9 @@ export function CardDefs() {
           <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
         <radialGradient id="ld-back" cx="0.5" cy="0.45" r="0.75">
-          <stop offset="0" stopColor="#F27453" />
-          <stop offset="0.65" stopColor="#C8432F" />
-          <stop offset="1" stopColor="#8F2A1E" />
+          <stop offset="0" style={{ stopColor: 'var(--back-1, #F27453)' }} />
+          <stop offset="0.65" style={{ stopColor: 'var(--back-2, #C8432F)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--back-3, #8F2A1E)' }} />
         </radialGradient>
         <radialGradient id="ld-medal" cx="0.4" cy="0.35" r="0.75">
           <stop offset="0" stopColor="#FFF8EC" />
