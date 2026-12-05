@@ -91,6 +91,9 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   const [rack, setRack] = useState<Rack>(() => Array(SLOTS).fill(null));
   const [selected, setSelected] = useState<string[]>([]);
   const tap = useDoubleTap();
+  // Desteden / yerden istakaya surukleyerek tas cekme
+  const [pull, setPull] = useState<{ from: 'pile' | 'discard'; x: number; y: number; sx: number; sy: number; moved: boolean } | null>(null);
+  const pullClick = useRef(false);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
@@ -281,8 +284,29 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   const dragTile = drag?.moved ? tileById.get(drag.id) : null;
   const teamOf = (seat: number) => (config.teams ? (seat % 2 === ME % 2 ? 'mate' : 'rival') : undefined);
 
+  const startPull = (e: RPointerEvent, from: 'pile' | 'discard') => {
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    setPull({ from, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false });
+  };
+  const movePull = (e: RPointerEvent) => {
+    if (!pull) return;
+    const moved = pull.moved || Math.hypot(e.clientX - pull.sx, e.clientY - pull.sy) > 8;
+    setPull({ ...pull, x: e.clientX, y: e.clientY, moved });
+  };
+  const endPull = (e: RPointerEvent) => {
+    const p = pull;
+    setPull(null);
+    if (!p?.moved) return;
+    pullClick.current = true; // ardindan gelen "click" dokunus sayilmasin
+    window.setTimeout(() => (pullClick.current = false), 400);
+    const onRack = document.elementFromPoint(e.clientX, e.clientY)?.closest('.orack');
+    if (!onRack) return;
+    if (p.from === 'pile') canDraw && onAction({ type: 'draw' });
+    else canTakeDiscard(state, ME) && onAction({ type: 'take' });
+  };
+
   return (
-    <div className={`okey o101 ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
+    <div className={`okey o101 ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={(e) => (pull ? movePull(e) : onMove(e))} onPointerUp={(e) => (pull ? endPull(e) : onUp(e))} onPointerCancel={() => (setDrag(null), setPull(null))}>
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -334,7 +358,9 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
                   key={seat}
                   className={`odiscard odiscard--${CORNER[disp(seat)]} ${active ? 'is-active' : ''}`}
                   data-drop={mine ? 'discard' : undefined}
+                  onPointerDown={(e) => takeable && canTakeDiscard(state, ME) && startPull(e, 'discard')}
                   onClick={() => {
+                    if (pullClick.current) return;
                     if (takeable && canTakeDiscard(state, ME)) tap('take', () => onAction({ type: 'take' }), () => say(t('okey.dblTake')));
                     else if (mine && one) doDiscard(one.id);
                   }}
@@ -346,7 +372,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             })}
 
             <div className="o101-top">
-              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => canDraw && tap('pile', () => onAction({ type: 'draw' }), () => say(t('okey.dblDraw')))} disabled={!canDraw}>
+              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => !pullClick.current && canDraw && tap('pile', () => onAction({ type: 'draw' }), () => say(t('okey.dblDraw')))} onPointerDown={(e) => canDraw && startPull(e, 'pile')} disabled={!canDraw}>
                 {state.pile.length > 0 && <TileView faceDown okey={state.okey} />}
                 <span className="opile__count">{state.pile.length}</span>
               </button>
@@ -447,6 +473,11 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
         </div>
       </section>
 
+      {pull?.moved && (
+        <div className="odrag" style={{ transform: `translate(${pull.x}px, ${pull.y}px)` }}>
+          {pull.from === 'pile' || !state.discards[prevSeat(ME)][state.discards[prevSeat(ME)].length - 1] ? <TileView faceDown okey={state.okey} /> : <TileView tile={state.discards[prevSeat(ME)][state.discards[prevSeat(ME)].length - 1]!} okey={state.okey} />}
+        </div>
+      )}
       {dragTile && (
         <div className="odrag" style={{ transform: `translate(${drag!.x}px, ${drag!.y}px)` }}>
           <TileView tile={dragTile} okey={state.okey} />

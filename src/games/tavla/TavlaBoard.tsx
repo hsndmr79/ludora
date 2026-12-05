@@ -119,6 +119,10 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   const opp: Player = me === 0 ? 1 : 0;
   const [selected, setSelected] = useState<Loc | null>(null);
   const tap = useDoubleTap();
+  // Surukle-birak: pulu tutup gidecegi haneye birak
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [pdrag, setPdrag] = useState<{ from: Loc; id: string; x: number; y: number; sx: number; sy: number; moved: boolean } | null>(null);
+  const dragClick = useRef(false);
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
@@ -187,8 +191,47 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   const sources = useMemo(() => new Set(legal.map((m) => String(m.from))), [legal]);
   const targets = useMemo(() => (selected === null ? [] : legal.filter((m) => m.from === selected)), [legal, selected]);
 
-  const tapLoc = (loc: Loc) => {
+  const toSvg = (cx: number, cy: number): [number, number] => {
+    const svg = svgRef.current;
+    const m = svg?.getScreenCTM();
+    if (!svg || !m) return [0, 0];
+    const pt = svg.createSVGPoint();
+    pt.x = cx;
+    pt.y = cy;
+    const r = pt.matrixTransform(m.inverse());
+    return [r.x, r.y];
+  };
+  const startDrag = (e: React.PointerEvent, from: Loc, id: string) => {
     if (!myTurn) return;
+    (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+    const [x, y] = toSvg(e.clientX, e.clientY);
+    setPdrag({ from, id, x, y, sx: e.clientX, sy: e.clientY, moved: false });
+  };
+  const moveDrag = (e: React.PointerEvent) => {
+    if (!pdrag) return;
+    const moved = pdrag.moved || Math.hypot(e.clientX - pdrag.sx, e.clientY - pdrag.sy) > 8;
+    const [x, y] = toSvg(e.clientX, e.clientY);
+    if (moved && !pdrag.moved) setSelected(pdrag.from); // gidebilecegi haneler parlasin
+    setPdrag({ ...pdrag, x, y, moved });
+  };
+  const endDrag = (e: React.PointerEvent) => {
+    const d = pdrag;
+    setPdrag(null);
+    if (!d?.moved) return;
+    dragClick.current = true;
+    window.setTimeout(() => (dragClick.current = false), 400);
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-loc]') as Element | null;
+    const raw = el?.getAttribute('data-loc');
+    const to: Loc | null = raw == null ? null : raw === 'bar' || raw === 'off' ? raw : Number(raw);
+    const m = to === null ? null : legal.find((x) => String(x.from) === String(d.from) && String(x.to) === String(to));
+    if (m) {
+      setSelected(null);
+      onMove(m);
+    }
+  };
+
+  const tapLoc = (loc: Loc) => {
+    if (!myTurn || dragClick.current) return;
     if (selected !== null) {
       const m = targets.find((x) => x.to === loc);
       if (m) {
@@ -286,7 +329,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </div>
 
       <section className="tboard-wrap">
-        <svg className="tboard" viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
+        <svg ref={svgRef} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={() => setPdrag(null)} className={`tboard ${pdrag?.moved ? 'is-dragging' : ''}`} viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
           <defs>
             <linearGradient id="tv-wood" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#9a6136" />
@@ -356,11 +399,12 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                 height={TRI + 30}
                 fill="transparent"
                 onClick={() => tapLoc(vi(di))}
+                data-loc={vi(di)}
                 className="tv-hit"
               />
             ))}
-            <rect x={BAR_L} y={TOP} width={BAR_R - BAR_L} height={BOT - TOP} fill="transparent" onClick={() => tapLoc('bar')} className="tv-hit" />
-            <rect x="906" y={H / 2} width="84" height={BOT - H / 2} fill="transparent" onClick={() => tapLoc('off')} className="tv-hit" />
+            <rect x={BAR_L} y={TOP} width={BAR_R - BAR_L} height={BOT - TOP} fill="transparent" onClick={() => tapLoc('bar')} data-loc="bar" className="tv-hit" />
+            <rect x="906" y={H / 2} width="84" height={BOT - H / 2} fill="transparent" onClick={() => tapLoc('off')} data-loc="off" className="tv-hit" />
           </g>
 
           {([0, 1] as Player[]).map((p) =>
@@ -372,15 +416,18 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                 const d = side(p);
                 return ids.map((id, idx) => {
                   const [x0, y0] = checkerXY(loc, idx, d, typeof loc === 'number' ? vi(loc) : 0);
-                  const [x, y] = map(x0, y0);
+                  const dragging = pdrag?.moved && pdrag.id === id;
+                  const [x, y] = dragging ? [pdrag!.x, pdrag!.y] : map(x0, y0);
                   const flat = loc === 'off' ? (land ? 'scale(1, 0.24)' : 'scale(0.24, 1)') : '';
                   const isSrc = p === me && myTurn && sources.has(String(loc)) && idx === ids.length - 1;
                   const isSel = p === me && selected !== null && String(selected) === String(loc) && idx === ids.length - 1;
                   return (
                     <g
                       key={id}
-                      className="tv-checker"
-                      style={{ transform: `translate(${x}px, ${y}px) ${flat}`, pointerEvents: p === me ? 'auto' : 'none' }}
+                      className={`tv-checker ${dragging ? 'is-drag' : ''}`}
+                      data-loc={p === me ? String(loc) : undefined}
+                      style={{ transform: `translate(${x}px, ${y}px) ${dragging ? 'scale(1.15)' : flat}`, pointerEvents: p === me && !dragging ? 'auto' : 'none' }}
+                      onPointerDown={(e) => isSrc && startDrag(e, loc, id)}
                       onClick={() => p === me && tapLoc(loc)}
                     >
                       <circle r={R} cy="3" fill="#000" opacity="0.35" />

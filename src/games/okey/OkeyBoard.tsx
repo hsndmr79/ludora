@@ -48,6 +48,9 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   const [rack, setRack] = useState<Rack>(() => Array(SLOTS).fill(null));
   const [selected, setSelected] = useState<string | null>(null);
   const tap = useDoubleTap();
+  // Desteden / yerden istakaya surukleyerek tas cekme
+  const [pull, setPull] = useState<{ from: 'pile' | 'discard'; x: number; y: number; sx: number; sy: number; moved: boolean } | null>(null);
+  const pullClick = useRef(false);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
@@ -191,8 +194,29 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   const result = state.result;
   const dragTile = drag?.moved ? tileById.get(drag.id) : null;
 
+  const startPull = (e: RPointerEvent, from: 'pile' | 'discard') => {
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    setPull({ from, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false });
+  };
+  const movePull = (e: RPointerEvent) => {
+    if (!pull) return;
+    const moved = pull.moved || Math.hypot(e.clientX - pull.sx, e.clientY - pull.sy) > 8;
+    setPull({ ...pull, x: e.clientX, y: e.clientY, moved });
+  };
+  const endPull = (e: RPointerEvent) => {
+    const p = pull;
+    setPull(null);
+    if (!p?.moved) return;
+    pullClick.current = true; // ardindan gelen "click" dokunus sayilmasin
+    window.setTimeout(() => (pullClick.current = false), 400);
+    const onRack = document.elementFromPoint(e.clientX, e.clientY)?.closest('.orack');
+    if (!onRack) return;
+    if (p.from === 'pile') doDraw('pile');
+    else doDraw('discard');
+  };
+
   return (
-    <div className={`okey ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
+    <div className={`okey ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={(e) => (pull ? movePull(e) : onMove(e))} onPointerUp={(e) => (pull ? endPull(e) : onUp(e))} onPointerCancel={() => (setDrag(null), setPull(null))}>
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -243,7 +267,9 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
                   key={seat}
                   className={`odiscard odiscard--${CORNER[disp(seat)]} ${active ? 'is-active' : ''}`}
                   data-drop={mine ? 'discard' : undefined}
+                  onPointerDown={(e) => takeable && canDraw && top && startPull(e, 'discard')}
                   onClick={() => {
+                    if (pullClick.current) return;
                     if (takeable && canDraw && top) tap('take', () => doDraw('discard'), () => say(t('okey.dblTake')));
                     else if (mine && selected) doDiscard(selected);
                   }}
@@ -256,7 +282,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
 
             {/* Orta: deste + gosterge (+ canak) */}
             <div className="ocenter" data-drop="finish">
-              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => tap('pile', () => doDraw('pile'), () => say(t('okey.dblDraw')))} disabled={!canDraw} aria-label={t('okey.pile')}>
+              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => !pullClick.current && tap('pile', () => doDraw('pile'), () => say(t('okey.dblDraw')))} onPointerDown={(e) => canDraw && startPull(e, 'pile')} disabled={!canDraw} aria-label={t('okey.pile')}>
                 {state.pile.length > 0 && (
                   <>
                     <TileView faceDown okey={state.okey} className="opile__b2" />
@@ -338,6 +364,11 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
         </div>
       </section>
 
+      {pull?.moved && (
+        <div className="odrag" style={{ transform: `translate(${pull.x}px, ${pull.y}px)` }}>
+          {pull.from === 'pile' || !leftTop ? <TileView faceDown okey={state.okey} /> : <TileView tile={leftTop!} okey={state.okey} />}
+        </div>
+      )}
       {dragTile && (
         <div className="odrag" style={{ transform: `translate(${drag!.x}px, ${drag!.y}px)` }}>
           <TileView tile={dragTile} okey={state.okey} />

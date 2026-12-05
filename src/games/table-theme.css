@@ -276,3 +276,8 @@
 .readycheck__list li.is-ready { background: rgba(61, 220, 132, 0.14); }
 .readycheck__go { width: 100%; min-height: 48px; font-size: 16px; }
 .settle__why { display: block; font-size: 13px; }
+
+/* Tavla: surukelenen pul parmagi gecikmeden izlesin */
+.tv-checker.is-drag { transition: none !important; filter: none; }
+.tv-checker.is-drag circle:nth-child(1) { opacity: 0.5; transform: translate(4px, 8px); }
+.tboard { touch-action: none; }
