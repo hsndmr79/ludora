@@ -57,10 +57,15 @@ export default function Okey101Game({ config, onExit }: Props) {
     setState(next);
   };
 
+  // Oyun botu: oyuncu oyunu bota devrettiyse onun yerine de bot oynar (oyun bitince kapanir)
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    if (state.phase === 'gameOver') setAuto(false);
+  }, [state.phase]);
   // Botlar
   useEffect(() => {
     const s = state;
-    if ((s.turn === ME && !ROBOT) || s.phase === 'handOver' || s.phase === 'gameOver') {
+    if ((s.turn === ME && !ROBOT && !auto) || s.phase === 'handOver' || s.phase === 'gameOver') {
       botQueue.current = [];
       return;
     }
@@ -92,7 +97,7 @@ export default function Okey101Game({ config, onExit }: Props) {
       s.phase === 'draw' ? 550 : botQueue.current.length ? 520 : 750,
     );
     return () => window.clearTimeout(id);
-  }, [state]);
+  }, [state, auto]);
 
   const hint = (): Hint | null => {
     const s = stateRef.current;
@@ -118,6 +123,7 @@ export default function Okey101Game({ config, onExit }: Props) {
     <>
     <Coach game="okey101" hint={hint} />
     <Okey101Board
+      autopilot={{ on: auto, onChange: setAuto }}
       state={state}
       me={ME}
       names={names}

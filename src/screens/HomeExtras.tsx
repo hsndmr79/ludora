@@ -7,8 +7,9 @@ import { useSocial } from '../net/social';
 import { Modal } from '../ui/Modal';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatNumber } from '../ui/format';
-import { ACHIEVEMENTS, seasonEndsIn, type TaskDef } from '../server/progress';
+import { ACHIEVEMENTS, seasonEndsIn, type LeagueId, type TaskDef } from '../server/progress';
 import { currentEvent } from '../shop/cosmetics';
+import { play } from '../ui/sfx';
 import type { Nav } from '../App';
 
 interface TasksResp {
@@ -64,6 +65,9 @@ export function HomeExtras({ nav }: { nav: Nav }) {
           🎉 {ev.name[i18n.language] ?? ev.name.en ?? ev.name.tr}
         </div>
       )}
+
+      {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
+      <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />
 
       <div className="quick">
         <button className="quick__btn" onClick={() => setOpenTasks(true)}>
@@ -234,5 +238,118 @@ function TasksModal({ data, onClose, onChange }: { data: TasksResp; onClose: () 
         </ul>
       )}
     </Modal>
+  );
+}
+
+/** Ana ekranda gunluk gorevler: ilerleme cubuklari, tek dokunusla odul alma, yenilenmeye kalan sure. */
+function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: TasksResp) => void; onMore: () => void }) {
+  const { t, i18n } = useTranslation();
+  const prof = useProfile();
+  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const mid = new Date(now);
+  mid.setHours(24, 0, 0, 0);
+  const left = Math.max(0, mid.getTime() - now);
+  const hh = Math.floor(left / 3600_000);
+  const mm = Math.floor((left % 3600_000) / 60_000);
+  const allDone = data.tasks.claimed.every(Boolean);
+
+  const claim = async (i: number) => {
+    setBusy(true);
+    try {
+      const r = await callGame<{ tasks: TasksResp['tasks']; profile: any }>('claimTask', { index: i });
+      onChange({ ...data, tasks: r.tasks });
+      prof?.setProfile(r.profile);
+      play('chip');
+    } catch {
+      /* tekrar denenebilir */
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="taskcard">
+      <header>
+        <strong>✅ {t('tasks.daily')}</strong>
+        <small>⏳ {t('tasks.resetIn', { h: hh, m: mm })}</small>
+      </header>
+      <ul>
+        {data.tasks.ids.map((id, i) => {
+          const d = data.defs[i];
+          if (!d) return null;
+          const p = data.tasks.progress[i];
+          const done = p >= d.goal;
+          const claimed = data.tasks.claimed[i];
+          return (
+            <li key={id} className={`taskrow ${done ? 'is-done' : ''} ${claimed ? 'is-claimed' : ''}`}>
+              <div className="taskrow__text">
+                <span>{t(`task.${d.on}`, { n: d.goal, game: d.game ? t(`games.${d.game}.name`) : t('tasks.anyGame') })}</span>
+                <div className="lvlbar">
+                  <i style={{ width: `${Math.round((p / d.goal) * 100)}%` }} />
+                </div>
+              </div>
+              {claimed ? (
+                <span className="taskrow__ok">✓</span>
+              ) : done ? (
+                <button className="btn btn--sm btn--gold" disabled={busy} onClick={() => claim(i)}>
+                  +{formatNumber(d.chips, i18n.language)}
+                </button>
+              ) : (
+                <small className="taskrow__n">
+                  {p}/{d.goal}
+                </small>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <footer>
+        <small>{allDone ? `🎉 ${t('tasks.allDone')}` : `💎 ${t('tasks.bonus', { n: data.bonusGems })}`}</small>
+        <button className="linkbtn" onClick={onMore}>
+          🏅 {t('ach.title')}
+        </button>
+      </footer>
+    </section>
+  );
+}
+
+/** Aylik lig karti: Bronz > Gumus > Altin > Elmas > Usta. Dokununca siralama. */
+const LEAGUE_ICON: Record<LeagueId, string> = { bronze: '🥉', silver: '🥈', gold: '🥇', diamond: '💎', master: '👑' };
+function LeagueCard({ onOpen }: { onOpen: () => void }) {
+  const { t } = useTranslation();
+  const prof = useProfile();
+  const [lg, setLg] = useState<{ points: number; wins: number; league: { id: LeagueId; min: number; next: { id: LeagueId; min: number } | null }; endsIn: number } | null>(null);
+  useEffect(() => {
+    if (!prof?.profile) return;
+    callGame('myLeague', {}).then(setLg).catch(() => {});
+  }, [prof?.profile?.id, prof?.profile?.xp]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!lg) return null;
+  const { league, points } = lg;
+  const next = league.next;
+  const pct = next ? Math.min(100, Math.round(((points - league.min) / (next.min - league.min)) * 100)) : 100;
+  const days = Math.ceil(lg.endsIn / 86400_000);
+  return (
+    <button className={`leaguecard leaguecard--${league.id}`} onClick={onOpen}>
+      <span className="leaguecard__icon" aria-hidden="true">
+        {LEAGUE_ICON[league.id]}
+      </span>
+      <span className="leaguecard__body">
+        <strong>{t(`league.${league.id}`)}</strong>
+        <span className="lvlbar">
+          <i style={{ width: `${pct}%` }} />
+        </span>
+        <small>{next ? t('league.toNext', { n: next.min - points, name: t(`league.${next.id}`) }) : t('league.top')}</small>
+      </span>
+      <span className="leaguecard__side">
+        <b>{points}</b>
+        <small>{t('league.points')}</small>
+        <small>⏳ {t('lb.daysLeft', { n: days })}</small>
+      </span>
+    </button>
   );
 }

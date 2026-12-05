@@ -51,7 +51,8 @@
     "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 2 dakika sonra bot oturur.",
     "learn": "Nasıl oynanır?",
     "learnDesc": "Kuralları resimli ve adım adım öğren",
-    "onlineIn": "{{n}} kişi online"
+    "onlineIn": "{{n}} kişi online",
+    "quickPlay": "Hemen oyna"
   },
   "games": {
     "pisti": {
@@ -767,7 +768,9 @@
     "claim": "Al",
     "anyGame": "herhangi bir oyunda",
     "bonus": "Üç görevi de tamamlarsan +{{n}} elmas.",
-    "vipExtra": "VIP üyelere dördüncü bir görev verilir."
+    "vipExtra": "VIP üyelere dördüncü bir görev verilir.",
+    "resetIn": "{{h}} sa {{m}} dk sonra yenilenir",
+    "allDone": "Bugünkü görevlerin hepsi tamam!"
   },
   "task": {
     "play": "{{game}} {{n}} oyun oyna",
@@ -1438,5 +1441,35 @@
     "reactMute": "Tepkileri sessize al",
     "reactUnmute": "Tepkileri aç",
     "yourTurn": "Sıra sende!"
+  },
+  "league": {
+    "bronze": "Bronz Lig",
+    "silver": "Gümüş Lig",
+    "gold": "Altın Lig",
+    "diamond": "Elmas Lig",
+    "master": "Usta Lig",
+    "toNext": "{{name}} için {{n}} puan daha",
+    "top": "En üst ligdesin!",
+    "points": "puan",
+    "how": "Çevrimiçi kazandığın her oyun lig puanı verir (Acemi 1, Orta 2, Usta 3, VIP 4). Lig her ayın 1'inde sıfırlanır."
+  },
+  "welcome": {
+    "s1t": "Ludora'ya hoş geldin!",
+    "s1b": "Hesabında {{n}} çip seni bekliyor. Pişti, Tavla, Okey ve 101 Okey'i gerçek oyuncularla oyna.",
+    "s2t": "10 saniyede masaya otur",
+    "s2b": "\"⚡ Hemen oyna\"ya dokun; seni uygun bir masaya oturtalım. Oyunu altındaki düğmelerden değiştirebilirsin.",
+    "s3t": "Görevleri bitir, çip kazan",
+    "s3b": "Her gün yeni görevler gelir. Kazandıkça ligin yükselir: Bronz, Gümüş, Altın, Elmas, Usta.",
+    "skip": "Geç",
+    "next": "İleri",
+    "start": "Başlayalım!"
+  },
+  "autopilot": {
+    "label": "Oyun botu",
+    "playing": "Bot oynuyor",
+    "handOver": "Oyunu bota devret",
+    "takeBack": "Oyunu devral",
+    "handOverHint": "Bot senin yerine oynar. Oyun bitmeden istediğin an geri alabilirsin. Kazanç/kayıp sana yazılır.",
+    "takeBackHint": "Oyunu geri alıp kendin oynamaya devam edersin."
   }
 }

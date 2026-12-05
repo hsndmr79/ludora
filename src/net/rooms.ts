@@ -27,6 +27,8 @@ export interface SeatRow {
   user_id: string | null;
   name: string | null;
   is_bot: boolean;
+  /** Oyuncu oyunu bota devretti (koltuk onda kalir). */
+  auto?: boolean;
   /** Baglantisi koptu: yerine bot oynuyor (oyuncu geri donunce koltuguna oturur). */
   away_user?: string | null;
   away_name?: string | null;

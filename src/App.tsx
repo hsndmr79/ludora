@@ -53,7 +53,7 @@ export type Route =
   | { name: 'clubs'; id?: string }
   | { name: 'tournaments'; id?: string }
   | { name: 'admin' }
-  | { name: 'online'; game: OnlineGameId; roomId?: string; spectate?: { roomId: string; handOf?: string } }
+  | { name: 'online'; game: OnlineGameId; roomId?: string; spectate?: { roomId: string; handOf?: string }; quick?: boolean }
   | { name: 'pisti'; config: PistiConfig }
   | { name: 'tavla'; config: TavlaConfig }
   | { name: 'okey'; config: OkeyConfig }
@@ -176,7 +176,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'clubs' && <ClubsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'tournaments' && <TournamentsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'admin' && <AdminScreen onExit={back} />}
-        {route.name === 'online' && <OnlineLobby game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} nav={nav} />}
+        {route.name === 'online' && <OnlineLobby game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} quick={route.quick} nav={nav} />}
         {route.name === 'okey101' && <Okey101Game config={route.config} onExit={back} />}
         {route.name === 'okey' && <OkeyGame config={route.config} onExit={back} />}
         {route.name === 'tavla' && <TavlaGame config={route.config} onExit={back} />}

@@ -17,6 +17,7 @@ import {
   weekKey,
   displayName,
   levelOf,
+  leagueFor,
 } from '../_shared/games.js';
 import { admin, getConfig, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
 
@@ -229,6 +230,15 @@ export const PROGRESS_OPS: Record<string, (user: any, p: any, body: any) => Prom
     await admin.rpc('wallet_apply', { p_user: user.id, p_chips: def.chips, p_gems: bonus, p_reason: 'task', p_ref: `${t.date}:${def.id}` });
     const { data: fresh } = await admin.from('profiles').select('*').eq('id', user.id).single();
     return { tasks: next, chips: def.chips, gems: bonus, profile: profileOut(fresh) };
+  },
+
+  /** Oyuncunun bu ayki ligi: tum oyunlardaki sezon puani toplami. */
+  async myLeague(user) {
+    const now = Date.now();
+    const { data } = await admin.from('scores').select('points,wins').eq('user_id', user.id).eq('period', `m:${monthKey(now)}`);
+    const points = (data ?? []).reduce((a, r) => a + (r.points ?? 0), 0);
+    const wins = (data ?? []).reduce((a, r) => a + (r.wins ?? 0), 0);
+    return { points, wins, league: leagueFor(points), endsIn: seasonEndsIn(now) };
   },
 
   /** Siralama: kind = 'week' | 'all' | 'season'. Oyuncunun kendi sirasi da doner. */

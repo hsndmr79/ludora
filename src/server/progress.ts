@@ -156,3 +156,22 @@ export const ACHIEVEMENTS: AchievementDef[] = [
 export function achievementsUnlocked(before: Record<string, number>, after: Record<string, number>, have: string[]): AchievementDef[] {
   return ACHIEVEMENTS.filter((a) => !have.includes(`ach:${a.id}`) && (after[a.counter] ?? 0) >= a.goal && (before[a.counter] ?? 0) < a.goal + 1);
 }
+
+// ---------------- Lig (aylik sezon puanina gore) ----------------
+
+export type LeagueId = 'bronze' | 'silver' | 'gold' | 'diamond' | 'master';
+/** Ayin tum oyunlardaki sezon puani toplami bu esikleri gecince lig yukselir. Her ay basinda sifirlanir. */
+export const LEAGUES: { id: LeagueId; min: number }[] = [
+  { id: 'bronze', min: 0 },
+  { id: 'silver', min: 20 },
+  { id: 'gold', min: 60 },
+  { id: 'diamond', min: 150 },
+  { id: 'master', min: 400 },
+];
+export function leagueFor(points: number) {
+  let i = 0;
+  LEAGUES.forEach((l, k) => {
+    if (points >= l.min) i = k;
+  });
+  return { id: LEAGUES[i].id, min: LEAGUES[i].min, next: LEAGUES[i + 1] ?? null };
+}

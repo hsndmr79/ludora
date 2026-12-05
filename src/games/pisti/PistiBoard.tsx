@@ -8,6 +8,7 @@ import { formatNumber } from '../../ui/format';
 import { sideCount, sideOf, wouldCapture, type PistiConfig, type SideHandScore } from './engine';
 import './pisti.css';
 import { useTurnClock, WinFx } from '../../ui/Celebrate';
+import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 
 /** Masanin ekrana cizilen hali (bota karsi ya da cevrimici fark etmez). */
 export interface PistiView {
@@ -54,6 +55,7 @@ interface Props {
   onNextHand?: () => void;
   onRestart?: () => void;
   onExit: () => void;
+  autopilot?: AutoPilotProps;
   leaveText?: string;
   /** Sunucuya gonderilen hamle bekleniyor */
   busy?: boolean;
@@ -65,7 +67,7 @@ interface Sweep {
   to: Pos;
 }
 
-export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNextHand, onRestart, onExit, leaveText, busy }: Props) {
+export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNextHand, onRestart, onExit, leaveText, busy, autopilot }: Props) {
   const { t, i18n } = useTranslation();
   const config = view.config;
   const n = config.players;
@@ -253,6 +255,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
             </span>
           </div>
           <Won count={view.capturedCounts[mySeat]} label={t('pisti.taken')} />
+          {autopilot && <AutoPilot {...autopilot} />}
           <span className={`me__hint ${myTurn ? 'me__hint--on' : ''}`}>{hint}</span>
         </div>
         <div className="hand" style={{ ['--n' as string]: myHand.length }}>

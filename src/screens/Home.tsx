@@ -53,12 +53,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const [chooser, setChooser] = useState<GameId | null>(null);
   const prof = useProfile();
   const [showDaily, setShowDaily] = useState(false);
+  const [welcome, setWelcome] = useState(() => onlineAvailable && localStorage.getItem('ludora.welcomed') !== '1');
   useEffect(() => {
+    if (welcome) return;
     if (prof?.daily?.canClaim && !dailyShownThisSession) {
       dailyShownThisSession = true;
       setShowDaily(true);
     }
-  }, [prof?.daily?.canClaim]);
+  }, [prof?.daily?.canClaim, welcome]);
   // Her oyunda kac kisi cevrimici (30 sn'de bir yenilenir)
   const [online, setOnline] = useState<Record<string, number> | null>(null);
   useEffect(() => {
@@ -112,6 +114,8 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         </button>
       )}
 
+      {onlineAvailable && prof?.profile && <QuickPlay online={online} onGo={(g) => nav({ name: 'online', game: g, quick: true })} />}
+
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
@@ -132,6 +136,15 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       </div>
 
       <HomeExtras nav={nav} />
+      {welcome && prof?.profile && (
+        <Welcome
+          chips={prof.profile.chips}
+          onDone={() => {
+            localStorage.setItem('ludora.welcomed', '1');
+            setWelcome(false);
+          }}
+        />
+      )}
 
       <footer className="home__credits">
         {t('home.credits')}{' '}
@@ -360,5 +373,73 @@ function PistiArt() {
         J
       </text>
     </svg>
+  );
+}
+
+/** "Hemen oyna": tek dokunusla son oynanan oyunda uygun bir masaya oturur. Oyun degistirilebilir. */
+function QuickPlay({ online, onGo }: { online: Record<string, number> | null; onGo: (g: OnlineGameId) => void }) {
+  const { t } = useTranslation();
+  const order: OnlineGameId[] = ['okey', 'tavla', 'okey101', 'pisti'];
+  const saved = localStorage.getItem('ludora.lastGame') as OnlineGameId | null;
+  const [g, setG] = useState<OnlineGameId>(saved && order.includes(saved) ? saved : 'okey');
+  const n = online?.[g];
+  return (
+    <div className="quickplay">
+      <button className={`quickplay__go quickplay__go--${g}`} onClick={() => onGo(g)}>
+        <span className="quickplay__bolt" aria-hidden="true">
+          ⚡
+        </span>
+        <span className="quickplay__txt">
+          <strong>{t('home.quickPlay')}</strong>
+          <small>
+            {t(`games.${g}.name`)}
+            {n ? ` · ${t('home.onlineIn', { n })}` : ''}
+          </small>
+        </span>
+      </button>
+      <div className="quickplay__pick" role="radiogroup" aria-label={t('home.games')}>
+        {order.map((x) => (
+          <button key={x} role="radio" aria-checked={g === x} className={g === x ? 'is-on' : ''} onClick={() => setG(x)}>
+            {t(`games.${x}.name`)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Ilk acilista 3 adimlik kisa tanitim. */
+function Welcome({ chips, onDone }: { chips: number; onDone: () => void }) {
+  const { t, i18n } = useTranslation();
+  const [step, setStep] = useState(0);
+  const steps = [
+    { icon: '👋', title: t('welcome.s1t'), body: t('welcome.s1b', { n: formatCompact(chips, i18n.language) }) },
+    { icon: '⚡', title: t('welcome.s2t'), body: t('welcome.s2b') },
+    { icon: '✅', title: t('welcome.s3t'), body: t('welcome.s3b') },
+  ];
+  const cur = steps[step];
+  return (
+    <Modal title="" onClose={onDone}>
+      <div className="welcome">
+        <div className="welcome__icon" aria-hidden="true">
+          {cur.icon}
+        </div>
+        <h2>{cur.title}</h2>
+        <p>{cur.body}</p>
+        <div className="welcome__dots" aria-hidden="true">
+          {steps.map((_, i) => (
+            <i key={i} className={i === step ? 'is-on' : ''} />
+          ))}
+        </div>
+        <div className="modal__actions">
+          <button className="btn btn--ghost" onClick={onDone}>
+            {t('welcome.skip')}
+          </button>
+          <button className="btn" onClick={() => (step < steps.length - 1 ? setStep(step + 1) : onDone())}>
+            {step < steps.length - 1 ? t('welcome.next') : t('welcome.start')}
+          </button>
+        </div>
+      </div>
+    </Modal>
   );
 }

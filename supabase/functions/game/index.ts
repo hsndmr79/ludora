@@ -129,7 +129,10 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
   const turn = adapter.turnOf(state);
   const turnSeat = seats.find((s) => s.seat === turn);
   let deadline: string | null = null;
-  if (turn !== null && turnSeat && !turnSeat.is_bot) {
+  if (turn !== null && turnSeat && turnSeat.auto && !turnSeat.is_bot) {
+    // Oyunu bota devreden oyuncu: kisa bir sure sonra istemcinin durtmesiyle bot onun yerine oynar
+    deadline = new Date(Date.now() + 1200).toISOString();
+  } else if (turn !== null && turnSeat && !turnSeat.is_bot) {
     // Hamle suresi (40 sn) butun hamle icindir: ayni oyuncu devam ediyorsa (tas cekti, simdi atacak;
     // zar atti, simdi oynayacak) sure bastan baslamaz.
     if (prevState && adapter.turnOf(prevState) === turn) {
@@ -261,8 +264,8 @@ async function runBots(roomId: string, maxMoves = 12) {
     } else {
       const seat = seats.find((s) => s.seat === turn);
       if (!seat) return;
-      if (!seat.is_bot && !expired) return;
-      if (seat.is_bot) await sleep(BOT_DELAY_MS);
+      if (!seat.is_bot && !seat.auto && !expired) return;
+      if (seat.is_bot || seat.auto) await sleep(BOT_DELAY_MS);
       // Baglantisi kopan oyuncu: yerine hemen bot oynar; sonuc (kazanc/kayip) yine o oyuncuya yazilir
       if (!seat.is_bot && seat.user_id && Date.now() - new Date(seat.last_seen).getTime() > DISCONNECT_MS) {
         await makeAway(roomId, seat, room.game);
@@ -270,7 +273,7 @@ async function runBots(roomId: string, maxMoves = 12) {
       }
       const botMove = adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal');
       next = adapter.act(st, turn, botMove, cryptoRng);
-      move = { seat: turn, by: seat.is_bot ? 'bot' : 'timeout', action: botMove };
+      move = { seat: turn, by: seat.is_bot ? 'bot' : seat.auto ? 'autopilot' : 'timeout', action: botMove };
     }
     if (!next) return;
     const ok = await saveState(room, seats, priv.version, next, st, move);
@@ -403,6 +406,25 @@ async function setPhoto(user: any, _p: any, body: any) {
 const TABLE_WAIT_MS = 120_000;
 
 const ROOM_OPS = {
+  /** Oyun botu: oyuncu oyunu bota devreder (on) ya da geri alir (off). Sadece o oyun icin. */
+  async autopilot(user, _p, body) {
+    const { room, seats } = await loadRoom(body.roomId);
+    if (room.status !== 'playing') throw new HttpError(409, 'room not playing');
+    const mine = seats.find((s) => s.user_id === user.id && !s.is_bot);
+    if (!mine) throw new HttpError(403, 'not seated');
+    const on = !!body.on;
+    await admin.from('room_seats').update({ auto: on, last_seen: new Date().toISOString() }).eq('room_id', room.id).eq('seat', mine.seat);
+    const priv = await loadPrivate(room.id);
+    const myTurn = priv && ADAPTERS[room.game].turnOf(priv.state) === mine.seat;
+    if (myTurn) {
+      // Sira oyuncudaysa: devret -> bot hemen oynar; devral -> oyuncuya yeni tam hamle suresi
+      const deadline = new Date(Date.now() + (on ? 0 : TURN_SECONDS * 1000)).toISOString();
+      await admin.from('room_state').update({ turn_deadline: deadline }).eq('room_id', room.id);
+      if (on) await runBots(room.id);
+    }
+    return { ok: true, on };
+  },
+
   /** Masa sahibi masayi disaridan izlemeye acar / kapatir. */
   async setSpectators(user, _p, body) {
     const { data: room } = await admin.from('rooms').select('id,host,status,tournament_id').eq('id', body.roomId).maybeSingle();

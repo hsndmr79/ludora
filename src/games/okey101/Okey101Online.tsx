@@ -9,6 +9,7 @@ import type { BotAction } from './bot';
 import { Okey101Board } from './Okey101Board';
 import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
+import { useAutopilot } from '../../online/useAutopilot';
 
 interface Props {
   live: RoomLive<Okey101Public, { hand: Tile[] }>;
@@ -42,6 +43,7 @@ export default function Okey101Online({ live, roomId, onExit }: Props) {
     }
   };
 
+  const autopilot = useAutopilot(live as any, roomId);
   const leave = async () => {
     if (pub.phase !== 'gameOver') await callGame('leave', { roomId }).catch(() => {});
     onExit();
@@ -49,7 +51,7 @@ export default function Okey101Online({ live, roomId, onExit }: Props) {
 
   return (
     <>
-      <Okey101Board state={state} me={me} names={names} bots={bots} deadline={live.deadline} busy={busy} onAction={send} onExit={leave} leaveText={t('online.leaveText')} />
+      <Okey101Board autopilot={autopilot} state={state} me={me} names={names} bots={bots} deadline={live.deadline} busy={busy} onAction={send} onExit={leave} leaveText={t('online.leaveText')} />
       {error && (
         <div className="net-error" role="alert" onClick={() => setError(null)}>
           {error}

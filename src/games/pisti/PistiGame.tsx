@@ -63,13 +63,18 @@ export default function PistiGame({ config, onExit }: Props) {
     setState(next);
   };
 
+  // Oyun botu: oyuncu oyunu bota devrettiyse onun yerine de bot oynar (oyun bitince kapanir)
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    if (state.phase === 'gameOver') setAuto(false);
+  }, [state.phase]);
   // Bot hamleleri
   useEffect(() => {
-    if (state.phase !== 'playing' || (state.turn === MY_SEAT && !ROBOT)) return;
+    if (state.phase !== 'playing' || (state.turn === MY_SEAT && !ROBOT && !auto)) return;
     const seat = state.turn;
     const id = window.setTimeout(() => apply(seat, chooseCard(stateRef.current, seat, cryptoRng, 'normal').id), 650 + Math.random() * 500);
     return () => window.clearTimeout(id);
-  }, [state]);
+  }, [state, auto]);
 
   const view = useMemo(() => toView(state, prevRef.current, MY_SEAT), [state]);
 
@@ -89,6 +94,7 @@ export default function PistiGame({ config, onExit }: Props) {
     <>
     <Coach game="pisti" hint={hint} />
     <PistiBoard
+      autopilot={{ on: auto, onChange: setAuto }}
       view={view}
       mySeat={MY_SEAT}
       names={names}

@@ -8,6 +8,7 @@ import { TileView } from './TileView';
 import { useDoubleTap } from './doubleTap';
 import './okey.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 
 type Pos = 'bottom' | 'right' | 'top' | 'left';
 const POS: Pos[] = ['bottom', 'right', 'top', 'left'];
@@ -39,10 +40,11 @@ export interface OkeyBoardProps {
   onNextHand?: () => void;
   onRestart?: () => void;
   onExit: () => void;
+  autopilot?: AutoPilotProps;
   leaveText?: string;
 }
 
-export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDiscard, onFinish, onShow, onNextHand, onRestart, onExit, leaveText }: OkeyBoardProps) {
+export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDiscard, onFinish, onShow, onNextHand, onRestart, onExit, leaveText, autopilot }: OkeyBoardProps) {
   const { t, i18n } = useTranslation();
   const ME = me;
   const config = state.config;
@@ -334,6 +336,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
               <span className="plate__stat">{canak ? `${formatNumber(state.chips[ME], i18n.language)} ${t('okey.chips')}` : t('okey.pointsN', { n: state.points[ME] })}</span>
             </span>
           </div>
+          {autopilot && <AutoPilot {...autopilot} />}
           <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>
         </div>
         <div className="orack">

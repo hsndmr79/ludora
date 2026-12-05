@@ -8,6 +8,7 @@ import type { PistiPublic } from '../../server/pistiAdapter';
 import { PistiBoard } from './PistiBoard';
 import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
+import { useAutopilot } from '../../online/useAutopilot';
 
 interface Props {
   live: RoomLive<PistiPublic, Card[]>;
@@ -47,6 +48,7 @@ export default function PistiOnline({ live, roomId, onExit }: Props) {
     }
   };
 
+  const autopilot = useAutopilot(live as any, roomId);
   const leave = async () => {
     if (pub.phase !== 'gameOver') await callGame('leave', { roomId }).catch(() => {});
     onExit();
@@ -54,7 +56,7 @@ export default function PistiOnline({ live, roomId, onExit }: Props) {
 
   return (
     <>
-      <PistiBoard view={view} mySeat={mySeat} names={names} bots={bots} deadline={live.deadline} onPlay={play} onExit={leave} leaveText={t('online.leaveText')} busy={busy} />
+      <PistiBoard autopilot={autopilot} view={view} mySeat={mySeat} names={names} bots={bots} deadline={live.deadline} onPlay={play} onExit={leave} leaveText={t('online.leaveText')} busy={busy} />
       {error && (
         <div className="net-error" role="alert" onClick={() => setError(null)}>
           {error}

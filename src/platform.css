@@ -517,3 +517,56 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .qreact__emoji { font-size: 44px; line-height: 1; }
 .qreact__bubble small { margin-top: 2px; padding: 2px 8px; border-radius: 99px; background: rgba(9, 34, 30, 0.9); font-size: 11px; font-weight: 700; color: var(--cream); }
 @keyframes qreact-up { 0% { transform: translateY(40px) scale(.5); opacity: 0; } 15% { transform: translateY(0) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-220px) scale(.9); opacity: 0; } }
+
+/* Ana ekran: gunluk gorev karti */
+.taskcard { margin: 14px 0 10px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(180deg, rgba(31, 122, 100, 0.35), rgba(13, 59, 52, 0.6)); border: 1px solid rgba(243, 201, 105, 0.35); }
+.taskcard header, .taskcard footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.taskcard header strong { font-size: 15px; }
+.taskcard header small, .taskcard footer small { color: var(--cream-dim); font-size: 12px; }
+.taskcard ul { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.taskrow { display: flex; align-items: center; gap: 10px; }
+.taskrow__text { flex: 1; display: grid; gap: 4px; font-size: 13px; }
+.taskrow .lvlbar { margin: 0; }
+.taskrow.is-done .lvlbar i { background: linear-gradient(90deg, #f3c969, #ffe08a); }
+.taskrow.is-claimed .taskrow__text { opacity: .55; text-decoration: line-through; }
+.taskrow__ok { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #1f9d55; color: #fff; font-weight: 900; }
+.taskrow__n { min-width: 34px; text-align: end; color: var(--cream-dim); font-weight: 700; }
+.taskrow .btn--gold { animation: claim-pulse 1.2s ease-in-out infinite; }
+@keyframes claim-pulse { 50% { transform: scale(1.07); } }
+
+/* Ana ekran: lig karti */
+.leaguecard { width: 100%; display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.15); color: var(--cream); font: inherit; text-align: start; cursor: pointer; background: linear-gradient(135deg, #7a4a24, #3d230f); }
+.leaguecard--silver { background: linear-gradient(135deg, #6d7883, #2f363d); }
+.leaguecard--gold { background: linear-gradient(135deg, #b0821f, #5a3d08); }
+.leaguecard--diamond { background: linear-gradient(135deg, #2f8fb8, #173f66); }
+.leaguecard--master { background: linear-gradient(135deg, #8a3fb8, #3a145e); }
+.leaguecard__icon { font-size: 36px; line-height: 1; }
+.leaguecard__body { flex: 1; display: grid; gap: 4px; }
+.leaguecard__body strong { font-size: 16px; }
+.leaguecard__body small, .leaguecard__side small { color: rgba(255, 255, 255, 0.75); font-size: 11.5px; }
+.leaguecard .lvlbar { margin: 0; background: rgba(0, 0, 0, 0.35); }
+.leaguecard__side { display: grid; justify-items: end; gap: 1px; }
+.leaguecard__side b { font-size: 22px; line-height: 1; }
+.leaguecard .lvlbar { display: block; }
+
+/* Hemen oyna */
+.quickplay { margin: 4px 0 14px; display: grid; gap: 8px; }
+.quickplay__go { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; border-radius: 18px; color: #fff; font: inherit; text-align: start; cursor: pointer; background: linear-gradient(135deg, #2fbf6c, #17804a); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15) inset, 0 10px 24px rgba(0, 0, 0, 0.4); }
+.quickplay__go:active { transform: scale(.98); }
+.quickplay__bolt { font-size: 30px; animation: bolt 1.6s ease-in-out infinite; }
+@keyframes bolt { 50% { transform: scale(1.15) rotate(-8deg); } }
+.quickplay__txt { display: grid; }
+.quickplay__txt strong { font-size: 20px; font-weight: 900; }
+.quickplay__txt small { font-size: 13px; opacity: .9; }
+.quickplay__pick { display: flex; gap: 6px; overflow-x: auto; }
+.quickplay__pick button { flex: 1; white-space: nowrap; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.25); color: var(--cream-dim); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.quickplay__pick button.is-on { background: var(--cream); color: #0d3b34; }
+
+/* Ilk acilis tanitimi */
+.welcome { text-align: center; }
+.welcome__icon { font-size: 56px; margin-bottom: 6px; }
+.welcome h2 { margin: 0 0 8px; font-size: 22px; }
+.welcome p { margin: 0 0 12px; color: var(--cream-dim); line-height: 1.45; }
+.welcome__dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.welcome__dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+.welcome__dots i.is-on { background: var(--gold); width: 20px; border-radius: 99px; }

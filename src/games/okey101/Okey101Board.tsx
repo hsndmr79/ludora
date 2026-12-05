@@ -12,6 +12,7 @@ import '../okey/okey.css';
 import { useDoubleTap } from '../okey/doubleTap';
 import './okey101.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 
 const COLS = 15;
 const SLOTS = COLS * 2;
@@ -82,10 +83,11 @@ export interface Okey101BoardProps {
   onNextHand?: () => void;
   onRestart?: () => void;
   onExit: () => void;
+  autopilot?: AutoPilotProps;
   leaveText?: string;
 }
 
-export function Okey101Board({ state, me, names, bots, deadline, busy, onAction, onNextHand, onRestart, onExit, leaveText }: Okey101BoardProps) {
+export function Okey101Board({ state, me, names, bots, deadline, busy, onAction, onNextHand, onRestart, onExit, leaveText, autopilot }: Okey101BoardProps) {
   const { t } = useTranslation();
   const ME = me;
   const config = state.config;
@@ -429,6 +431,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               </span>
             </span>
           </div>
+          {autopilot && <AutoPilot {...autopilot} />}
           <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>
         </div>
         <div className="orack o101-rack">

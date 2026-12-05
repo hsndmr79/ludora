@@ -51,7 +51,8 @@
     "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 2 minutes.",
     "learn": "How to play",
     "learnDesc": "Learn the rules step by step with pictures",
-    "onlineIn": "{{n}} online"
+    "onlineIn": "{{n}} online",
+    "quickPlay": "Play now"
   },
   "games": {
     "pisti": {
@@ -767,7 +768,9 @@
     "claim": "Claim",
     "anyGame": "in any game",
     "bonus": "Complete all three for +{{n}} gem.",
-    "vipExtra": "VIP members get a fourth task."
+    "vipExtra": "VIP members get a fourth task.",
+    "resetIn": "resets in {{h}}h {{m}}m",
+    "allDone": "All of today's tasks are done!"
   },
   "task": {
     "play": "Play {{n}} games ({{game}})",
@@ -1438,5 +1441,35 @@
     "reactMute": "Mute reactions",
     "reactUnmute": "Unmute reactions",
     "yourTurn": "Your turn!"
+  },
+  "league": {
+    "bronze": "Bronze League",
+    "silver": "Silver League",
+    "gold": "Gold League",
+    "diamond": "Diamond League",
+    "master": "Master League",
+    "toNext": "{{n}} more points for {{name}}",
+    "top": "You are in the top league!",
+    "points": "points",
+    "how": "Every online win gives league points (Beginner 1, Middle 2, Master 3, VIP 4). Leagues reset on the 1st of each month."
+  },
+  "welcome": {
+    "s1t": "Welcome to Ludora!",
+    "s1b": "{{n}} chips are waiting in your account. Play Pişti, Backgammon, Okey and 101 Okey with real people.",
+    "s2t": "Sit at a table in 10 seconds",
+    "s2b": "Tap \"⚡ Play now\" and we will seat you at a fitting table. Change the game with the buttons below it.",
+    "s3t": "Finish tasks, earn chips",
+    "s3b": "New tasks arrive every day. Win to climb the leagues: Bronze, Silver, Gold, Diamond, Master.",
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Let's go!"
+  },
+  "autopilot": {
+    "label": "Game bot",
+    "playing": "Bot playing",
+    "handOver": "Hand over to bot",
+    "takeBack": "Take back",
+    "handOverHint": "The bot plays for you. Take it back any time before the game ends. Wins/losses are yours.",
+    "takeBackHint": "Take the game back and keep playing yourself."
   }
 }

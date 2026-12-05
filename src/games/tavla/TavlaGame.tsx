@@ -34,9 +34,14 @@ export default function TavlaGame({ config, onExit }: Props) {
     setState(next);
   };
 
+  // Oyun botu: oyuncu oyunu bota devrettiyse onun yerine de bot oynar (oyun bitince kapanir)
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    if (state.phase === 'matchOver') setAuto(false);
+  }, [state.phase]);
   // Bot
   useEffect(() => {
-    if (state.turn !== BOT_P && !ROBOT) {
+    if (state.turn !== BOT_P && !ROBOT && !auto) {
       botPlan.current = null;
       return;
     }
@@ -52,7 +57,7 @@ export default function TavlaGame({ config, onExit }: Props) {
       const id = window.setTimeout(() => update(move(stateRef.current, m)), state.movesThisTurn.length === 0 ? 900 : 650);
       return () => window.clearTimeout(id);
     }
-  }, [state]);
+  }, [state, auto]);
 
   // Benim turum bitince geri al yigini temizlenir
   useEffect(() => {
@@ -75,6 +80,7 @@ export default function TavlaGame({ config, onExit }: Props) {
     <>
     <Coach game="tavla" hint={hint} />
     <TavlaBoard
+      autopilot={{ on: auto, onChange: setAuto }}
       state={state}
       me={ME}
       names={[t('tavla.you'), t('tavla.botName')]}

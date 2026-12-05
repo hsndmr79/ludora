@@ -8,6 +8,7 @@ import type { Tile } from './tiles';
 import { OkeyBoard } from './OkeyBoard';
 import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
+import { useAutopilot } from '../../online/useAutopilot';
 
 interface Props {
   live: RoomLive<OkeyPublic, { hand: Tile[] }>;
@@ -41,6 +42,7 @@ export default function OkeyOnline({ live, roomId, onExit }: Props) {
     }
   };
 
+  const autopilot = useAutopilot(live as any, roomId);
   const leave = async () => {
     if (pub.phase !== 'gameOver') await callGame('leave', { roomId }).catch(() => {});
     onExit();
@@ -48,7 +50,7 @@ export default function OkeyOnline({ live, roomId, onExit }: Props) {
 
   return (
     <>
-      <OkeyBoard
+      <OkeyBoard autopilot={autopilot}
         state={state}
         me={me}
         names={names}

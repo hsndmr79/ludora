@@ -108,7 +108,7 @@ export function useGameSounds(game: SoundGame, state: unknown, mySeat: number) {
     // Zil + not: rakipler en az 3 sn oynadiysa (oyuncu dikkatini dagitmis olabilir). Hizli bot
     // turlarinda her elde zil calmasin diye.
     if (a.myTurn && !b.myTurn) waitSince.current = Date.now();
-    if (b.myTurn && !a.myTurn && !b.over && Date.now() - waitSince.current >= 3000) {
+    if (b.myTurn && !a.myTurn && !b.over && !document.documentElement.dataset.autopilot && Date.now() - waitSince.current >= 3000) {
       setTimeout(() => play('turn'), s ? 260 : 0);
       turnAlert();
     }

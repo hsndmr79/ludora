@@ -30,6 +30,8 @@ interface Props {
   onExit: () => void;
   initialRoom?: string;
   spectate?: { roomId: string; handOf?: string };
+  /** Ana ekrandaki "Hemen oyna": salona girer girmez uygun masaya oturur. */
+  quick?: boolean;
   nav?: Nav;
 }
 
@@ -45,7 +47,7 @@ function describe(t: any, game: GameId, config: any): string {
   return '';
 }
 
-export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
+export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQuick }: Props) {
   const { t, i18n } = useTranslation();
   const prof = useProfile();
   const [name, setName] = useState(prof?.profile?.nickname ?? savedName());
@@ -114,6 +116,18 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
   const p = prof?.profile;
   const salonBlock = p ? canEnterSalon(salonOf(salon), { chips: p.chips, xp: p.xp, vip: p.vip }) : null;
 
+  // Son oynanan oyun ("Hemen oyna" bunu acar) ve otomatik hizli eslesme
+  useEffect(() => {
+    localStorage.setItem('ludora.lastGame', game);
+  }, [game]);
+  const quickRef = useRef<(() => void) | null>(null);
+  const autoDone = useRef(false);
+  useEffect(() => {
+    if (!autoQuick || autoDone.current || !ready || salonBlock || roomId || watch || !quickRef.current) return;
+    autoDone.current = true;
+    quickRef.current();
+  });
+
   if (watch)
     return (
       <RoomScreen
@@ -179,6 +193,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate }: Props) {
       const c = await callGame<{ roomId: string }>('create', { game, name, ...r.create });
       setRoomId(c.roomId);
     });
+  quickRef.current = quick;
 
   return (
     <main className="home lobby">

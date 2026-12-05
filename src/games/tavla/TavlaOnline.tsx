@@ -7,6 +7,7 @@ import type { Move, Player, TavlaState } from './engine';
 import { TavlaBoard } from './TavlaBoard';
 import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
+import { useAutopilot } from '../../online/useAutopilot';
 
 interface Props {
   live: RoomLive<TavlaState, null>;
@@ -41,6 +42,7 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
     }
   };
 
+  const autopilot = useAutopilot(live as any, roomId);
   const leave = async () => {
     if (state.phase !== 'matchOver') await callGame('leave', { roomId }).catch(() => {});
     onExit();
@@ -48,7 +50,7 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
 
   return (
     <>
-      <TavlaBoard
+      <TavlaBoard autopilot={autopilot}
         state={state}
         me={me}
         names={names}

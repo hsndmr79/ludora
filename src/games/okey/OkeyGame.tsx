@@ -34,10 +34,15 @@ export default function OkeyGame({ config, onExit }: Props) {
     setState(next);
   };
 
+  // Oyun botu: oyuncu oyunu bota devrettiyse onun yerine de bot oynar (oyun bitince kapanir)
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    if (state.phase === 'gameOver') setAuto(false);
+  }, [state.phase]);
   // Botlar
   useEffect(() => {
     const s = state;
-    if ((s.turn === ME && !ROBOT) || s.phase === 'handOver' || s.phase === 'gameOver') return;
+    if ((s.turn === ME && !ROBOT && !auto) || s.phase === 'handOver' || s.phase === 'gameOver') return;
     const seat = s.turn;
     const id = window.setTimeout(
       () => {
@@ -55,7 +60,7 @@ export default function OkeyGame({ config, onExit }: Props) {
       s.phase === 'draw' ? 550 : 750,
     );
     return () => window.clearTimeout(id);
-  }, [state]);
+  }, [state, auto]);
 
   const hint = (): Hint | null => {
     const s = stateRef.current;
@@ -71,6 +76,7 @@ export default function OkeyGame({ config, onExit }: Props) {
     <>
     <Coach game="okey" hint={hint} />
     <OkeyBoard
+      autopilot={{ on: auto, onChange: setAuto }}
       state={state}
       me={ME}
       names={names}

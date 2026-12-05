@@ -7,6 +7,7 @@ import { legalMoves, pipCount, type Move, type Player, type TavlaState } from '.
 import './tavla.css';
 import { useDoubleTap } from '../okey/doubleTap';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 
 const W = 1000;
 const H = 620;
@@ -109,12 +110,13 @@ export interface TavlaBoardProps {
   onNextGame?: () => void;
   onRestart?: () => void;
   onExit: () => void;
+  autopilot?: AutoPilotProps;
   leaveText?: string;
   deadline?: number | null;
   busy?: boolean;
 }
 
-export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, canUndo, onNextGame, onRestart, onExit, leaveText, deadline, busy }: TavlaBoardProps) {
+export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, canUndo, onNextGame, onRestart, onExit, leaveText, deadline, busy, autopilot }: TavlaBoardProps) {
   const { t } = useTranslation();
   const land = useLandscape();
   const opp: Player = me === 0 ? 1 : 0;
@@ -486,6 +488,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       <div className={`tplate tplate--me ${state.turn === me ? 'tplate--active' : ''}`}>
         <span className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}>{t('tavla.you').slice(0, 1)}</span>
         <span className="tplate__name">{t('tavla.you')}</span>
+        {autopilot && <AutoPilot {...autopilot} />}
         <span className="tplate__pip">
           {t('tavla.pip')}: {pips[0]}
         </span>
