@@ -5,7 +5,7 @@ import { cryptoRng } from '../cards';
 import { newGame, nextHand, playCard, type PistiConfig, type PistiState } from './engine';
 import { chooseCard } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
-import { play as sfx } from '../../ui/sfx';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { PistiBoard, type PistiView } from './PistiBoard';
 import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
@@ -45,6 +45,7 @@ export default function PistiGame({ config, onExit }: Props) {
   const [state, setState] = useState<PistiState>(() => newGame(config, cryptoRng, config.players - 1));
   // 🐞 test donemi: hata bildiriminde o anki oyun durumu
   useBugSnapshot(() => ({ game: 'pisti', mode: 'bot', state }));
+  useGameSounds('pisti', state, MY_SEAT);
   const prevRef = useRef<PistiState | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -58,7 +59,6 @@ export default function PistiGame({ config, onExit }: Props) {
     if (prev.phase !== 'playing' || prev.turn !== seat) return;
     prevRef.current = prev;
     const next = playCard(prev, seat, cardId);
-    sfx(next.lastEvent?.pisti ? 'pisti' : 'card');
     stateRef.current = next;
     setState(next);
   };

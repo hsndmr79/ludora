@@ -106,7 +106,7 @@
   background: radial-gradient(circle at 38% 32%, #fffaf0, #eadbc0 60%, #cdb791);
 }
 .tchip--dark {
-  background: radial-gradient(circle at 38% 32%, #8e3b30, #5e2219 60%, #3f150f);
+  background: radial-gradient(circle at 38% 32%, #5a5a5a, #1e1e1e 60%, #050505);
 }
 .tavla .avatar {
   position: relative;

@@ -1,0 +1,170 @@
+/* ===== Gercekci masa temasi: ceviz cerceve, dokulu cuha, fildisi taslar, ahsap istaka =====
+   Dokular hazir PNG (public/tex): telefonda canli SVG filtresi yok (GPU cokmesi riski). */
+:root {
+  --noise: url('/tex/noise.webp');
+  --noise-light: url('/tex/noise-light.webp');
+  --grain: url('/tex/grain.webp');
+  --grain-v: url('/tex/grain-v.webp');
+  --walnut: linear-gradient(180deg, #8d5631, #6a3b1d 55%, #4f2b14);
+  --gold: linear-gradient(180deg, #f6dc94, #d4a548 45%, #9c7128 100%);
+}
+
+/* --- Oda / zemin: koyu deri, sicak lamba isigi --- */
+.okey, .pisti, .tavla {
+  background:
+    var(--noise),
+    radial-gradient(70% 45% at 50% 38%, rgba(255, 196, 120, 0.16), transparent 70%),
+    radial-gradient(140% 100% at 50% 40%, #3a2416 0%, #1e120a 55%, #0b0604 100%) !important;
+}
+
+/* ================= OKEY ================= */
+.ofelt {
+  border: 13px solid transparent;
+  background:
+    var(--noise) padding-box,
+    radial-gradient(60% 50% at 50% 42%, rgba(255, 240, 200, 0.22), transparent 70%) padding-box,
+    radial-gradient(95% 85% at 50% 45%, #1f8a66 0%, #136247 55%, #0a3a2b 100%) padding-box,
+    var(--grain) border-box,
+    var(--walnut) border-box !important;
+  outline: 1.5px dashed rgba(240, 225, 180, 0.22);
+  outline-offset: -20px;
+  box-shadow:
+    0 0 0 2px #e2b85a,
+    0 0 0 3.5px #6b4a14,
+    0 22px 40px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1.5px rgba(226, 184, 90, 0.9),
+    inset 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Istaka: ceviz govde, iki raf, pirinc kose */
+.orack {
+  position: relative;
+  padding: 9px 7px 12px !important;
+  border-radius: 12px 12px 16px 16px !important;
+  background:
+    linear-gradient(180deg, transparent calc(50% - 4px), rgba(0, 0, 0, 0.55) calc(50% - 4px), rgba(0, 0, 0, 0.2) calc(50% + 1px), rgba(255, 225, 180, 0.25) calc(50% + 1px), transparent calc(50% + 3px)),
+    linear-gradient(180deg, rgba(255, 230, 190, 0.28), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.35)),
+    var(--grain),
+    linear-gradient(180deg, #9a6136, #7b4824 50%, #5d3418) !important;
+  box-shadow:
+    0 0 0 1.5px #3a1f0c,
+    0 0 0 3px rgba(226, 184, 90, 0.55),
+    0 14px 26px rgba(0, 0, 0, 0.7),
+    inset 0 2px 0 rgba(255, 236, 205, 0.45),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.35) !important;
+}
+.oslot { background: rgba(0, 0, 0, 0.18) !important; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35); }
+
+/* Taslar: kemik / fildisi, kalin pah, kazinmis rakam */
+.otile:not(.otile--back) {
+  background:
+    radial-gradient(120% 60% at 30% 8%, rgba(255, 255, 255, 0.95), transparent 55%),
+    var(--noise-light),
+    linear-gradient(170deg, #fffdf6 0%, #f6efdf 45%, #e6d8bc 100%) !important;
+  border-radius: 16% / 11% !important;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -3px 4px rgba(150, 118, 70, 0.28),
+    inset 1px 0 0 rgba(255, 255, 255, 0.7),
+    0 1px 0 #dccaa6,
+    0 2px 0 #c9b086,
+    0 3px 0 #ad9264,
+    0 5px 8px rgba(0, 0, 0, 0.5) !important;
+}
+.otile__num {
+  font-family: 'Segoe UI Black', 'Arial Black', system-ui, sans-serif !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+.otile--okey:not(.otile--back) {
+  box-shadow:
+    inset 0 0 0 2px #e0b14f,
+    inset 0 0 10px rgba(224, 177, 79, 0.45),
+    0 1px 0 #dccaa6, 0 2px 0 #c9b086, 0 3px 0 #ad9264,
+    0 0 12px rgba(240, 190, 80, 0.55),
+    0 5px 8px rgba(0, 0, 0, 0.5) !important;
+}
+.otile--back {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 220, 190, 0.13) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(255, 220, 190, 0.13) 0 2px, transparent 2px 7px),
+    radial-gradient(circle at 50% 35%, #e9654a, #b8392a 60%, #7a2016) !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(246, 210, 150, 0.85),
+    inset 0 0 0 4px rgba(120, 30, 20, 0.6),
+    0 1px 0 #7a2418, 0 2px 0 #5e1a10, 0 4px 7px rgba(0, 0, 0, 0.5) !important;
+}
+.oindicator .otile, .opile .otile { transform: translateZ(0); }
+
+/* ================= PISTI ================= */
+.ptable {
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255, 236, 205, 0.34), transparent 45%),
+    radial-gradient(110% 70% at 50% 100%, rgba(0, 0, 0, 0.4), transparent 50%),
+    var(--grain),
+    var(--walnut) !important;
+  box-shadow:
+    0 40px 70px rgba(0, 0, 0, 0.75),
+    0 0 0 2px #2a170a,
+    inset 0 3px 2px rgba(255, 240, 215, 0.4),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.55) !important;
+}
+.ptable__felt {
+  background:
+    var(--noise),
+    radial-gradient(50% 38% at 50% 42%, rgba(255, 240, 200, 0.24), transparent 72%),
+    radial-gradient(80% 70% at 50% 44%, #1f8a66 0%, #136247 50%, #0a3a2b 100%) !important;
+  outline: 1.5px dashed rgba(240, 225, 180, 0.2);
+  outline-offset: -12px;
+  box-shadow:
+    0 0 0 2.5px #e2b85a,
+    0 0 0 4.5px #6b4a14,
+    inset 0 16px 34px rgba(0, 0, 0, 0.55),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.4) !important;
+}
+.pcard {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 0 #cfc6b4, 0 6px 14px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ================= TAVLA ================= */
+.tdie {
+  background:
+    radial-gradient(90% 70% at 30% 20%, #ffffff, transparent 60%),
+    var(--noise-light),
+    linear-gradient(145deg, #fffdf6, #efe6d2 60%, #d9cbab) !important;
+  border-radius: 22% !important;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -4px 6px rgba(120, 95, 55, 0.35),
+    inset -3px 0 5px rgba(120, 95, 55, 0.2),
+    0 2px 0 #c9b88f,
+    0 4px 0 #a8946a,
+    0 8px 14px rgba(0, 0, 0, 0.55) !important;
+}
+.tdie i.on {
+  background: radial-gradient(circle at 45% 40%, #2a2a2a, #000 70%) !important;
+  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.tdie--dark {
+  background:
+    radial-gradient(90% 70% at 30% 20%, rgba(255, 180, 160, 0.5), transparent 60%),
+    linear-gradient(145deg, #a4402f, #6e2418 60%, #4a150c) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 200, 180, 0.6),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.4),
+    0 2px 0 #4a150c, 0 4px 0 #300c06, 0 8px 14px rgba(0, 0, 0, 0.55) !important;
+}
+.tdie--dark i.on { background: radial-gradient(circle at 45% 40%, #fffaf0, #e2d2b0) !important; }
+.tplate, .plate { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 230, 190, 0.18) !important; }
+
+/* Zar: havadan dusup iki kez seker, donerek durur (3D perspektif yok: telefon icin hafif) */
+.tdie { animation: tv-tumble 950ms cubic-bezier(0.25, 0.7, 0.3, 1) both !important; }
+.tdice .tdie:nth-child(2) { animation-delay: 70ms !important; }
+@keyframes tv-tumble {
+  0% { transform: translate(-60px, -70px) rotate(-320deg) scale(0.7); opacity: 0; }
+  35% { transform: translate(-6px, 0) rotate(-40deg) scale(1.08, 0.9); opacity: 1; }
+  50% { transform: translate(-2px, -14px) rotate(-12deg) scale(1); }
+  65% { transform: translate(0, 0) rotate(6deg) scale(1.04, 0.95); }
+  78% { transform: translate(0, -4px) rotate(-2deg); }
+  100% { transform: none; }
+}
+.reduce-motion .tdie { animation: none !important; }

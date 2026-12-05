@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './i18n';
 import './styles.css';
 import './platform.css';
+import './games/table-theme.css';
 import App from './App';
 import { installBugCapture } from './debug/bugs';
 import { installRobot } from './debug/robot';

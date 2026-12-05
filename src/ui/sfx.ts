@@ -1,4 +1,5 @@
-// Hafif ses efektleri: dosya indirmeden WebAudio ile uretilir (kart, zar, pul, tas, cip, kutlama).
+// Oyun sesleri: gercek kayitlar (Kenney, CC0) /sfx klasorunden, WebAudio ile calinir.
+// Dosyalar ilk sesten once arka planda yuklenir; yuklenmemisse eski yapay ses calar.
 import { isSoundOn } from '../net/settings';
 
 let ctx: AudioContext | null = null;
@@ -46,44 +47,140 @@ function tone(freq: number, dur: number, gain = 0.08, type: OscillatorType = 'si
   o.stop(t0 + dur + 0.02);
 }
 
-export type Sfx = 'card' | 'dice' | 'checker' | 'tile' | 'chip' | 'win' | 'pisti' | 'notify' | 'gift';
+export type Sfx =
+  | 'card' // kart masaya atildi
+  | 'cardDraw' // kart cekildi / dagitildi
+  | 'cardTake' // yerdeki kartlar toplandi
+  | 'shuffle' // deste karildi
+  | 'tile' // tas masaya atildi
+  | 'tileDraw' // tas cekildi
+  | 'tileLay' // per acildi / isleme
+  | 'tileShuffle' // taslar karildi
+  | 'dice'
+  | 'checker'
+  | 'chip'
+  | 'turn' // sira sende
+  | 'win'
+  | 'pisti'
+  | 'notify'
+  | 'gift';
+
+// Her ses icin birkac kayit: ayni ses ust uste tekdüze duyulmasin diye rastgele secilir.
+const FILES: Partial<Record<Sfx, { files: string[]; gain: number }>> = {
+  card: { files: ['card-place-1', 'card-place-2', 'card-place-3'], gain: 0.8 },
+  cardDraw: { files: ['card-slide-1', 'card-slide-2', 'card-slide-3'], gain: 0.7 },
+  cardTake: { files: ['card-shove-1', 'card-shove-2'], gain: 0.8 },
+  shuffle: { files: ['card-shuffle'], gain: 0.7 },
+  tile: { files: ['tile-place-1', 'tile-place-2', 'tile-place-3'], gain: 0.8 },
+  tileDraw: { files: ['tile-draw-1', 'tile-draw-2'], gain: 0.6 },
+  tileLay: { files: ['tile-lay-1', 'tile-lay-2'], gain: 0.75 },
+  tileShuffle: { files: ['tile-shuffle'], gain: 0.6 },
+  dice: { files: ['dice-throw-1', 'dice-throw-2', 'dice-throw-3'], gain: 0.85 },
+  checker: { files: ['checker-1', 'checker-2', 'checker-3'], gain: 0.85 },
+  chip: { files: ['chip-1', 'chip-2'], gain: 0.7 },
+};
+
+const buffers = new Map<string, AudioBuffer>();
+let loading: Promise<void> | null = null;
+
+/** Ses dosyalarini arka planda yukler (ilk dokunusta cagrilir). */
+export function preloadSfx() {
+  if (loading) return loading;
+  const a = ac();
+  if (!a) return Promise.resolve();
+  const names = new Set(Object.values(FILES).flatMap((v) => v!.files));
+  loading = Promise.all(
+    [...names].map(async (n) => {
+      try {
+        const res = await fetch(`/sfx/${n}.mp3`);
+        if (!res.ok) return;
+        const buf = await a.decodeAudioData(await res.arrayBuffer());
+        buffers.set(n, buf);
+      } catch {
+        /* dosya yoksa yapay ses kullanilir */
+      }
+    }),
+  ).then(() => {});
+  return loading;
+}
+
+function playFile(s: Sfx): boolean {
+  const spec = FILES[s];
+  const a = ac();
+  if (!spec || !a) return false;
+  const ready = spec.files.filter((f) => buffers.has(f));
+  if (!ready.length) return false;
+  const src = a.createBufferSource();
+  src.buffer = buffers.get(ready[Math.floor(Math.random() * ready.length)])!;
+  src.playbackRate.value = 0.96 + Math.random() * 0.08; // hafif dogal farklilik
+  const g = a.createGain();
+  g.gain.value = spec.gain;
+  src.connect(g).connect(a.destination);
+  src.start();
+  return true;
+}
+
+function synth(s: Sfx) {
+  switch (s) {
+    case 'card':
+    case 'cardDraw':
+    case 'cardTake':
+    case 'shuffle':
+      noise(0.08, 2400, 0.25);
+      break;
+    case 'tile':
+    case 'tileDraw':
+    case 'tileLay':
+    case 'tileShuffle':
+      noise(0.05, 1500, 0.35, 'lowpass');
+      tone(900, 0.05, 0.03, 'triangle');
+      break;
+    case 'checker':
+      noise(0.06, 700, 0.4, 'lowpass');
+      break;
+    case 'dice':
+      for (let i = 0; i < 4; i++) setTimeout(() => noise(0.04, 1200 + i * 200, 0.3), i * 70);
+      break;
+    case 'chip':
+      tone(1800, 0.07, 0.05, 'triangle');
+      tone(2400, 0.06, 0.04, 'triangle', 0.05);
+      break;
+    case 'turn':
+      tone(740, 0.12, 0.035);
+      tone(988, 0.16, 0.03, 'sine', 0.1);
+      break;
+    case 'pisti':
+      [660, 880, 1100].forEach((f, i) => tone(f, 0.12, 0.06, 'triangle', i * 0.07));
+      break;
+    case 'win':
+      [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 0.07, 'triangle', i * 0.11));
+      break;
+    case 'gift':
+      [988, 1319].forEach((f, i) => tone(f, 0.15, 0.05, 'sine', i * 0.08));
+      break;
+    case 'notify':
+      tone(880, 0.1, 0.05);
+      tone(1320, 0.12, 0.04, 'sine', 0.09);
+      break;
+  }
+}
 
 export function play(s: Sfx) {
   if (!isSoundOn()) return;
   try {
-    switch (s) {
-      case 'card':
-        noise(0.08, 2400, 0.25);
-        break;
-      case 'tile':
-        noise(0.05, 1500, 0.35, 'lowpass');
-        tone(900, 0.05, 0.03, 'triangle');
-        break;
-      case 'checker':
-        noise(0.06, 700, 0.4, 'lowpass');
-        break;
-      case 'dice':
-        for (let i = 0; i < 4; i++) setTimeout(() => noise(0.04, 1200 + i * 200, 0.3), i * 70);
-        break;
-      case 'chip':
-        tone(1800, 0.07, 0.05, 'triangle');
-        tone(2400, 0.06, 0.04, 'triangle', 0.05);
-        break;
-      case 'pisti':
-        [660, 880, 1100].forEach((f, i) => tone(f, 0.12, 0.06, 'triangle', i * 0.07));
-        break;
-      case 'win':
-        [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 0.07, 'triangle', i * 0.11));
-        break;
-      case 'gift':
-        [988, 1319].forEach((f, i) => tone(f, 0.15, 0.05, 'sine', i * 0.08));
-        break;
-      case 'notify':
-        tone(880, 0.1, 0.05);
-        tone(1320, 0.12, 0.04, 'sine', 0.09);
-        break;
-    }
+    void preloadSfx();
+    if (s === 'pisti') playFile('cardTake');
+    if (!playFile(s)) synth(s);
   } catch {
     /* ses calinamazsa oyun etkilenmez */
   }
+}
+
+// Tarayici sesi ancak bir dokunustan sonra acar: ilk dokunusta dosyalari yukle.
+if (typeof window !== 'undefined') {
+  const first = () => {
+    if (isSoundOn()) void preloadSfx();
+    window.removeEventListener('pointerdown', first);
+  };
+  window.addEventListener('pointerdown', first);
 }

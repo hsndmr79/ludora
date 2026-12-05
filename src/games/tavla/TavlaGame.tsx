@@ -5,7 +5,7 @@ import { cryptoRng } from '../cards';
 import { move, newMatch, nextGame, roll, type Move, type TavlaConfig, type TavlaState } from './engine';
 import { chooseSequence } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
-import { play as sfx } from '../../ui/sfx';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { TavlaBoard } from './TavlaBoard';
 import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
@@ -23,14 +23,13 @@ export default function TavlaGame({ config, onExit }: Props) {
   const [state, setState] = useState<TavlaState>(() => newMatch(config, cryptoRng));
   // 🐞 test donemi: hata bildiriminde o anki oyun durumu
   useBugSnapshot(() => ({ game: 'tavla', mode: 'bot', state }));
+  useGameSounds('tavla', state, ME);
   const [undoStack, setUndoStack] = useState<TavlaState[]>([]);
   const botPlan = useRef<Move[] | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
 
   const update = (next: TavlaState) => {
-    if (next.dice !== stateRef.current.dice && next.phase === 'moving') sfx('dice');
-    else if (next.movesThisTurn.length !== stateRef.current.movesThisTurn.length) sfx('checker');
     stateRef.current = next;
     setState(next);
   };

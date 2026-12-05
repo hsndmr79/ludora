@@ -6,7 +6,7 @@ import { isJoker } from '../okey/tiles';
 import { attach, discard, drawPile, layMeld, newGame, nextHand, open, returnDiscard, swapOkey, takeDiscard, type Okey101Config, type Okey101State } from './engine';
 import { planDraw, planPlay, type BotAction } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
-import { play as sfx } from '../../ui/sfx';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { Okey101Board } from './Okey101Board';
 import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
@@ -45,6 +45,7 @@ export default function Okey101Game({ config, onExit }: Props) {
   const [state, setState] = useState<Okey101State>(() => newGame(config, cryptoRng));
   // 🐞 test donemi: hata bildiriminde o anki oyun durumu
   useBugSnapshot(() => ({ game: 'okey101', mode: 'bot', state }));
+  useGameSounds('okey101', state, ME);
   const stateRef = useRef(state);
   stateRef.current = state;
   const botQueue = useRef<BotAction[]>([]);
@@ -52,7 +53,6 @@ export default function Okey101Game({ config, onExit }: Props) {
   const bots = [false, true, true, true];
 
   const update = (next: Okey101State) => {
-    if (next !== stateRef.current) sfx(next.phase === 'handOver' || next.phase === 'gameOver' ? 'win' : 'tile');
     stateRef.current = next;
     setState(next);
   };

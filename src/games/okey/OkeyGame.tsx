@@ -5,7 +5,7 @@ import { cryptoRng } from '../cards';
 import { discard, draw, finish, newGame, nextHand, showIndicator, takeableDiscard, type OkeyConfig, type OkeyState } from './engine';
 import { botShouldShow, chooseDiscard, chooseDraw } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
-import { play as sfx } from '../../ui/sfx';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { OkeyBoard } from './OkeyBoard';
 import { useBugSnapshot } from '../../debug/bugs';
 import { ROBOT } from '../../debug/robot';
@@ -23,13 +23,13 @@ export default function OkeyGame({ config, onExit }: Props) {
   const [state, setState] = useState<OkeyState>(() => newGame(config, cryptoRng));
   // 🐞 test donemi: hata bildiriminde o anki oyun durumu
   useBugSnapshot(() => ({ game: 'okey', mode: 'bot', state }));
+  useGameSounds('okey', state, ME);
   const stateRef = useRef(state);
   stateRef.current = state;
   const names = useMemo(() => [t('okey.you'), ...BOT_NAMES], [t]);
   const bots = [false, true, true, true];
 
   const update = (next: OkeyState) => {
-    if (next !== stateRef.current) sfx(next.phase === 'handOver' || next.phase === 'gameOver' ? 'win' : 'tile');
     stateRef.current = next;
     setState(next);
   };

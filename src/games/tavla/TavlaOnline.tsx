@@ -5,6 +5,7 @@ import { callGame } from '../../net/supabase';
 import type { RoomLive } from '../../net/rooms';
 import type { Move, Player, TavlaState } from './engine';
 import { TavlaBoard } from './TavlaBoard';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
 
 interface Props {
@@ -21,6 +22,7 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
   const [error, setError] = useState<string | null>(null);
   const state = live.pub!;
   const me = (live.mySeat ?? 0) as Player;
+  useGameSounds('tavla', live.pub, me);
   const opp = (1 - me) as Player;
   const oppSeat = live.seats.find((s) => s.seat === opp);
   const names: [string, string] = me === 0 ? [t('tavla.you'), oppSeat?.name ?? '?'] : [oppSeat?.name ?? '?', t('tavla.you')];

@@ -275,46 +275,56 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
         <svg className="tboard" viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
           <defs>
             <linearGradient id="tv-wood" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#8a5530" />
-              <stop offset="0.5" stopColor="#6d3f22" />
-              <stop offset="1" stopColor="#59321a" />
+              <stop offset="0" stopColor="#9a6136" />
+              <stop offset="0.5" stopColor="#6e3c1c" />
+              <stop offset="1" stopColor="#4c2811" />
             </linearGradient>
             <linearGradient id="tv-field" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#3d2c1f" />
-              <stop offset="0.5" stopColor="#4a3626" />
-              <stop offset="1" stopColor="#3d2c1f" />
+              <stop offset="0" stopColor="#173f31" />
+              <stop offset="0.5" stopColor="#1d4d3c" />
+              <stop offset="1" stopColor="#143628" />
             </linearGradient>
             <linearGradient id="tv-light" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#dcc79f" />
-              <stop offset="1" stopColor="#c3a97b" />
+              <stop offset="0" stopColor="#f4ead3" />
+              <stop offset="1" stopColor="#d6c194" />
             </linearGradient>
             <linearGradient id="tv-dark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#9a4b39" />
-              <stop offset="1" stopColor="#7c3a2b" />
+              <stop offset="0" stopColor="#a3352a" />
+              <stop offset="1" stopColor="#6a1d14" />
             </linearGradient>
             <radialGradient id="tv-c0" cx="0.38" cy="0.32" r="0.75">
-              <stop offset="0" stopColor="#fffaf0" />
-              <stop offset="0.6" stopColor="#eadbc0" />
-              <stop offset="1" stopColor="#cdb791" />
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.6" stopColor="#efe4cf" />
+              <stop offset="1" stopColor="#c9b48a" />
             </radialGradient>
             <radialGradient id="tv-c1" cx="0.38" cy="0.32" r="0.75">
-              <stop offset="0" stopColor="#8e3b30" />
-              <stop offset="0.6" stopColor="#5e2219" />
-              <stop offset="1" stopColor="#3f150f" />
+              <stop offset="0" stopColor="#5a5a5a" />
+              <stop offset="0.6" stopColor="#1e1e1e" />
+              <stop offset="1" stopColor="#050505" />
             </radialGradient>
+            {/* Hazir doku resimleri (canli SVG filtresi yok: telefon GPU'su icin hafif) */}
+            <pattern id="tv-grain" patternUnits="userSpaceOnUse" width="600" height="300">
+              <image href="/tex/grain.webp" width="600" height="300" />
+            </pattern>
+            <pattern id="tv-suede" patternUnits="userSpaceOnUse" width="180" height="180">
+              <image href="/tex/noise.webp" width="180" height="180" />
+            </pattern>
           </defs>
 
           <g transform={land ? undefined : `translate(${H} 0) rotate(90)`}>
             <rect x="0" y="0" width={W} height={H} rx="22" fill="url(#tv-wood)" />
-            <rect x="6" y="6" width={W - 12} height={H - 12} rx="18" fill="none" stroke="#a8713f" strokeOpacity="0.5" strokeWidth="2" />
+            <rect x="0" y="0" width={W} height={H} rx="22" fill="url(#tv-grain)" pointerEvents="none" />
+            <rect x="6" y="6" width={W - 12} height={H - 12} rx="18" fill="none" stroke="#e2b85a" strokeOpacity="0.9" strokeWidth="3" />
             <rect x={L0} y={TOP} width={BAR_L - L0} height={BOT - TOP} rx="6" fill="url(#tv-field)" />
             <rect x={BAR_R} y={TOP} width={R0 - BAR_R} height={BOT - TOP} rx="6" fill="url(#tv-field)" />
+            <rect x={L0} y={TOP} width={BAR_L - L0} height={BOT - TOP} rx="6" fill="url(#tv-suede)" pointerEvents="none" />
+            <rect x={BAR_R} y={TOP} width={R0 - BAR_R} height={BOT - TOP} rx="6" fill="url(#tv-suede)" pointerEvents="none" />
             <rect x={BAR_L} y={TOP - 8} width={BAR_R - BAR_L} height={BOT - TOP + 16} fill="#5a331b" />
             <rect x={BAR_L + 4} y={TOP - 8} width={BAR_R - BAR_L - 8} height={BOT - TOP + 16} fill="none" stroke="#3a2010" strokeWidth="2" />
             <rect x="906" y={TOP} width="84" height={(BOT - TOP) / 2 - 6} rx="8" fill="#3a2717" />
             <rect x="906" y={H / 2 + 6} width="84" height={(BOT - TOP) / 2 - 6} rx="8" fill="#3a2717" />
             {Array.from({ length: 24 }, (_, di) => (
-              <polygon key={di} points={triPts(di)} fill={di % 2 ? 'url(#tv-dark)' : 'url(#tv-light)'} opacity="0.95" />
+              <polygon key={di} points={triPts(di)} fill={di % 2 ? 'url(#tv-dark)' : 'url(#tv-light)'} stroke="#e2b85a" strokeOpacity="0.55" strokeWidth="1.5" />
             ))}
             {targets.map((m, idx) =>
               m.to === 'off' ? (
@@ -361,8 +371,8 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                     >
                       <circle r={R} cy="3" fill="#000" opacity="0.35" />
                       <circle r={R} fill={`url(#tv-c${d})`} />
-                      <circle r={R - 8} fill="none" stroke={d === 0 ? '#b99d6e' : '#2c0d08'} strokeWidth="2" opacity="0.7" />
-                      <circle r={R - 16} fill="none" stroke={d === 0 ? '#fffaf0' : '#a0493c'} strokeWidth="1.2" opacity="0.6" />
+                      <circle r={R - 8} fill="none" stroke={d === 0 ? '#b8a275' : '#000'} strokeWidth="2" opacity="0.7" />
+                      <circle r={R - 16} fill="none" stroke={d === 0 ? '#fffaf0' : '#9a9a9a'} strokeWidth="1.2" opacity={d === 0 ? 0.6 : 0.5} />
                       {(isSrc || isSel) && <circle r={R + 4} fill="none" stroke="#f2795b" strokeWidth={isSel ? 6 : 4} className={isSel ? '' : 'tv-pulse'} />}
                     </g>
                   );

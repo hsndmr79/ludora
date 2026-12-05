@@ -10,3 +10,8 @@
 - Dosyalar degistirilmeden kullanilmistir / Files are used unmodified.
 
 Ludora logosu, Ludora kart destesi ve kart arkasi Ludora'ya aittir.
+
+## Oyun sesleri (public/sfx)
+
+Kenney Vleugels (www.kenney.nl) — "Casino Audio" ve "Impact Sounds" paketlerinden secilip kisaltilmis kayitlar.
+Lisans: Creative Commons Zero (CC0) — http://creativecommons.org/publicdomain/zero/1.0/

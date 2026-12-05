@@ -6,6 +6,7 @@ import { callGame } from '../../net/supabase';
 import type { RoomLive } from '../../net/rooms';
 import type { PistiPublic } from '../../server/pistiAdapter';
 import { PistiBoard } from './PistiBoard';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
 
 interface Props {
@@ -22,6 +23,7 @@ export default function PistiOnline({ live, roomId, onExit }: Props) {
   const [error, setError] = useState<string | null>(null);
   const pub = live.pub!;
   const mySeat = live.mySeat ?? 0;
+  useGameSounds('pisti', live.pub, mySeat);
   const n = pub.config.players;
 
   const names = useMemo(

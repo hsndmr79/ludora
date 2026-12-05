@@ -6,6 +6,7 @@ import type { RoomLive } from '../../net/rooms';
 import { okeyViewState, type OkeyPublic } from '../../server/okeyAdapter';
 import type { Tile } from './tiles';
 import { OkeyBoard } from './OkeyBoard';
+import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
 
 interface Props {
@@ -22,6 +23,7 @@ export default function OkeyOnline({ live, roomId, onExit }: Props) {
   const [error, setError] = useState<string | null>(null);
   const pub = live.pub!;
   const me = live.mySeat ?? 0;
+  useGameSounds('okey', live.pub, me);
   const state = useMemo(() => okeyViewState(pub, me, live.hand?.hand ?? []), [pub, me, live.hand]);
   const names = useMemo(() => [0, 1, 2, 3].map((i) => (i === me ? t('okey.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t]);
   const bots = useMemo(() => [0, 1, 2, 3].map((i) => !!live.seats.find((s) => s.seat === i)?.is_bot), [live.seats]);
