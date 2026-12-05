@@ -119,6 +119,7 @@ export const COSMETICS: Cosmetic[] = [
   { id: 'table:wood', slot: 'table', gems: 120 },
   { id: 'table:master', slot: 'table', gems: 0, earnOnly: true },
   { id: 'table:night', slot: 'table', gems: 100 },
+  { id: 'table:sedef', slot: 'table', gems: 180 },
   { id: 'table:gold', slot: 'table', gems: 250, vipOnly: true },
   { id: 'back:gold', slot: 'back', gems: 150 },
   { id: 'tile:pearl', slot: 'tile', gems: 120 },

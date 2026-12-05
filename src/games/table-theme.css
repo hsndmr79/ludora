@@ -547,3 +547,17 @@
   100% { transform: translate(var(--tx), var(--ty)) scale(.55) rotate(12deg); opacity: 0; }
 }
 .reduce-motion .dealfx { display: none; }
+
+/* ===== Sedef kakmali masa (magaza) ===== */
+.tv-inlay { display: none; }
+[data-table='sedef'] .tv-inlay { display: inline; }
+[data-table='sedef'] {
+  --wood-1: #6b3a1a; --wood-2: #45220d; --wood-3: #2a1407;
+  --felt-1: #2a6f55; --felt-2: #1a4c3a; --felt-3: #0c2a20;
+  --tv-1: #163a2c; --tv-2: #1c4a38; --tv-3: #102c21;
+  --walnut: linear-gradient(180deg, #6b3a1a, #45220d 55%, #2a1407);
+}
+/* Okey/Pisti cercevesinde sedef serit */
+[data-table='sedef'] .ofelt, [data-table='sedef'] .ptable__felt { outline: 3px dotted rgba(240, 245, 255, 0.75) !important; outline-offset: -8px !important; }
+.prev--sedef { background: radial-gradient(#2a6f55, #0c2a20); border: 4px dotted #eef3ff !important; outline: 3px solid #45220d; }
+.tavla--land .tea { display: none; }

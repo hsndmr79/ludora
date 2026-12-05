@@ -347,9 +347,15 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
         <svg ref={svgRef} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={() => setPdrag(null)} className={`tboard ${pdrag?.moved ? 'is-dragging' : ''}`} viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
           <defs>
             <linearGradient id="tv-wood" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#9a6136" />
-              <stop offset="0.5" stopColor="#6e3c1c" />
-              <stop offset="1" stopColor="#4c2811" />
+              <stop offset="0" style={{ stopColor: 'var(--wood-1, #9a6136)' }} />
+              <stop offset="0.5" style={{ stopColor: 'var(--wood-2, #6e3c1c)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--wood-3, #4c2811)' }} />
+            </linearGradient>
+            <linearGradient id="tv-pearl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.35" stopColor="#e6f0ff" />
+              <stop offset="0.65" stopColor="#f6e9ff" />
+              <stop offset="1" stopColor="#d9e6ee" />
             </linearGradient>
             <linearGradient id="tv-field" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" style={{ stopColor: 'var(--tv-1, #173f31)' }} />
@@ -392,6 +398,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
             <rect x={L0} y={TOP} width={BAR_L - L0} height={BOT - TOP} rx="6" fill="url(#tv-suede)" pointerEvents="none" />
             <rect x={BAR_R} y={TOP} width={R0 - BAR_R} height={BOT - TOP} rx="6" fill="url(#tv-suede)" pointerEvents="none" />
             <rect x={BAR_L} y={TOP - 8} width={BAR_R - BAR_L} height={BOT - TOP + 16} fill="#5a331b" />
+            <SedefInlay />
             <rect x={BAR_L + 4} y={TOP - 8} width={BAR_R - BAR_L - 8} height={BOT - TOP + 16} fill="none" stroke="#3a2010" strokeWidth="2" />
             <rect x="906" y={TOP} width="84" height={(BOT - TOP) / 2 - 6} rx="8" fill="#3a2717" />
             <rect x="906" y={H / 2 + 6} width="84" height={(BOT - TOP) / 2 - 6} rx="8" fill="#3a2717" />
@@ -656,5 +663,26 @@ function ThrownDice({ values, fromTop, dark }: { values: [number, number]; fromT
         </span>
       ))}
     </div>
+  );
+}
+
+/** Sedef kakma (magazadaki "Sedef tavla" temasi): cercevede ve ortadaki cubukta sedef desenler. */
+function SedefInlay() {
+  const diamond = (x: number, y: number, w: number, h: number, k: string) => <path key={k} d={`M${x} ${y - h} L${x + w} ${y} L${x} ${y + h} L${x - w} ${y} Z`} />;
+  const star = (cx: number, cy: number, r: number) => (
+    <g transform={`translate(${cx} ${cy})`}>
+      <path d={Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8; const rr = i % 2 ? r * 0.45 : r; return `${i ? 'L' : 'M'}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`; }).join(' ') + 'Z'} />
+      <circle r={r * 0.22} fill="#5a2f14" />
+    </g>
+  );
+  return (
+    <g className="tv-inlay" fill="url(#tv-pearl)" stroke="#3a1d0b" strokeWidth="0.8" pointerEvents="none">
+      {Array.from({ length: 20 }, (_, i) => diamond(40 + i * 21.5, 12, 7, 5, `t${i}`))}
+      {Array.from({ length: 20 }, (_, i) => diamond(40 + i * 21.5, 608, 7, 5, `b${i}`))}
+      {Array.from({ length: 12 }, (_, i) => diamond(460, 60 + i * 46, 9, 14, `m${i}`))}
+      {star(948, 110, 30)}
+      {star(948, 510, 30)}
+      {star(460, 310, 16)}
+    </g>
   );
 }

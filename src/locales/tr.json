@@ -1063,7 +1063,8 @@
     "table_night": "Gece mavisi masa",
     "table_gold": "Altın VIP masa",
     "back_gold": "Altın kart arkası",
-    "tile_pearl": "Sedef taşlar"
+    "tile_pearl": "Sedef taşlar",
+    "table_sedef": "Sedef kakmalı masa"
   },
   "help": {
     "title": "Yardım",
