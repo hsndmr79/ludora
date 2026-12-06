@@ -963,3 +963,47 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Oyun kartlari: Gemini gorseli arka plan; yazilar altta, okunurluk icin koyu gecis.
+   Oyunun kendi renk tonu (kart arka plani) alt kenarda ince bir isik olarak kalir. */
+.gametile--photo {
+  justify-content: flex-end;
+  min-height: 196px;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(217, 174, 79, 0.35);
+}
+.gametile--photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(4, 12, 9, 0) 30%, rgba(4, 12, 9, 0.55) 58%, rgba(4, 12, 9, 0.92) 100%),
+    var(--art) center 28% / cover no-repeat;
+}
+/* Oyunun renk tonu: alt kenarda yumusak parilti */
+.gametile--photo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  z-index: 0;
+  background: inherit;
+  opacity: 0.9;
+}
+.gametile--photo .gametile__name {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.gametile--photo .gametile__desc {
+  color: #efe3cc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.gametile--photo .gametile__online {
+  margin-top: 4px;
+}
+@media (min-width: 600px) {
+  .gametile--photo {
+    min-height: 230px;
+  }
+}

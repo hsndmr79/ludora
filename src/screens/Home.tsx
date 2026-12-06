@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { callGame, onlineAvailable } from '../net/supabase';
@@ -34,6 +34,9 @@ const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'poker', ready: true },
   { id: 'bilardo', ready: true },
 ];
+
+/** Gemini ile uretilen kart gorselleri (public/games/<id>.webp). Listede olmayan oyun eski SVG cizimini kullanir. */
+const GAME_PHOTOS: ReadonlySet<GameId> = new Set<GameId>(['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker', 'bilardo']);
 
 interface Props {
   deck: DeckStyle;
@@ -139,10 +142,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       <h1 className="home__title home__title--sr">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? nav({ name: 'bilardo' }) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
-            <span className="gametile__art" aria-hidden="true">
+          <button
+            key={g.id}
+            className={`gametile gametile--${g.id}${GAME_PHOTOS.has(g.id) ? ' gametile--photo' : ''}`}
+            style={GAME_PHOTOS.has(g.id) ? ({ '--art': `url(/games/${g.id}.webp)` } as CSSProperties) : undefined}
+            disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? nav({ name: 'bilardo' }) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
+            {!GAME_PHOTOS.has(g.id) && <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
-            </span>
+            </span>}
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
             <span className="gametile__badge">{g.ready ? t('home.practice') : t('home.inProgress')}</span>
