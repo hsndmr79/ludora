@@ -283,8 +283,8 @@ export const ADMIN_OPS: Record<string, (user: any, p: any, body: any) => Promise
   /** Isletme sponsorlugu: markali sanal masa (masada isletmenin adi ve logosu gorunur). */
   async adminSponsorTable(user, p, body) {
     requireAdmin(p);
-    const game = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'].includes(body.game) ? body.game : 'okey';
-    const configs = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 } };
+    const game = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'].includes(body.game) ? body.game : 'okey';
+    const configs = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 }, bilardo: {} };
     const seats = game === 'pisti' || game === 'tavla' ? 2 : 4;
     const sponsor = { name: String(body.name ?? '').slice(0, 40), logo: String(body.logo ?? '').slice(0, 300), url: String(body.url ?? '').slice(0, 200) };
     if (!sponsor.name) throw new HttpError(422, 'sponsor:name');

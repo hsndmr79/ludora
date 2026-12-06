@@ -185,16 +185,17 @@ export function step(w: World, ev: ShotEvents) {
 export const newEvents = (): ShotEvents => ({ firstContact: null, pocketed: [], railAfterContact: false });
 
 /** Atisi sonuna kadar simule eder (bot planlama ve testler icin). */
-export function simulate(w0: World, maxSeconds = 25): { world: World; events: ShotEvents } {
+export function simulate(w0: World, maxSeconds = 25): { world: World; events: ShotEvents; seconds: number } {
   const w = cloneWorld(w0);
   const ev = newEvents();
   const maxSteps = Math.round(maxSeconds / DT);
-  for (let i = 0; i < maxSteps && moving(w); i++) step(w, ev);
+  let i = 0;
+  for (; i < maxSteps && moving(w); i++) step(w, ev);
   for (const b of w.balls) {
     b.vx = 0;
     b.vy = 0;
   }
-  return { world: w, events: ev };
+  return { world: w, events: ev, seconds: i * DT };
 }
 
 /** Bir noktanin baska toplarla cakismadan beyaz konulabilecek yer olup olmadigi. */

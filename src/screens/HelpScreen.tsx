@@ -8,7 +8,7 @@ import { PlayingCard } from '../ui/cards/PlayingCard';
 import { resetTutorials } from '../progress/tutorial';
 import { compressImage } from '../ui/image';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 const FAQ_KEYS = ['chips', 'gems', 'noBuyChips', 'vip', 'calendar', 'titles', 'friends', 'report', 'block', 'delete', 'bots', 'disconnect', 'age', 'pi', 'ads', 'season', 'clubs', 'tournaments', 'spectate', 'birthday', 'invite'];
 
 export default function HelpScreen({ onExit, game, section }: { onExit: () => void; game?: string; section?: string }) {

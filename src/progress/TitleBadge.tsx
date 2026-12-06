@@ -3,7 +3,7 @@
 import { memo, useId } from 'react';
 import { titleFor, type TitleDef } from '../server/progress';
 
-type Game = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'all';
+type Game = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'all';
 
 const PAL: Record<TitleDef['id'], { a: string; b: string; c: string; rim: string; star: string }> = {
   caylak: { a: '#c9ced3', b: '#8e979f', c: '#5f676e', rim: '#e9edf0', star: '#ffffff' },

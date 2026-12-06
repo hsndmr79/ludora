@@ -67,7 +67,9 @@
     "assistOnHint": "Playable tiles glow, risky discards ask first, and you are warned about melds in hand.",
     "assistOffHint": "No warnings or highlights; penalties still apply. For experienced players.",
     "bannerAlt": "Ludora game hall: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker and Pool",
-    "deck_osmanli": "Ottoman"
+    "deck_osmanli": "Ottoman",
+    "bilardoSetup": "Pool table",
+    "bilardoNote": "2-player 8-ball pool. If nobody joins, a bot sits down after 2 minutes."
   },
   "games": {
     "pisti": {
@@ -1579,6 +1581,18 @@
           "Weakest"
         ]
       ]
+    },
+    "bilardo": {
+      "intro": "In 8-ball, pocket your group — solids (1–7) or stripes (9–15) — then sink the black 8 to win. Once groups are set, your balls get a green ring and your opponent's a red ring.",
+      "steps": [
+        "The table has the white cue ball, solids 1–7, stripes 9–15 and the black 8.",
+        "Aim: touch or drag on the table; hold ◀ ▶ for fine aim. The dashed line shows the cue ball's path, the ring the first contact, the gold line where the object ball will go.",
+        "Shoot: press the power bar, pull right and release. The further you pull, the harder the shot.",
+        "After the break the table is open: the group of the first ball you pocket (solids or stripes) is yours.",
+        "Pocket one of your group and you shoot again; otherwise it's your opponent's turn.",
+        "Fouls: scratching the cue ball, hitting no ball, or hitting the wrong group (or the 8 too early) first. After a foul the opponent gets ball in hand.",
+        "Clear your group, then pocket the 8 to win. Sinking the 8 early or with a foul loses. If the 8 drops on the break it is re-spotted."
+      ]
     }
   },
   "admin": {
@@ -2064,6 +2078,10 @@
       "Pocket one of your group and you shoot again; otherwise it's your opponent's turn.",
       "Fouls: scratching the cue ball, hitting no ball, or hitting the wrong group (or the 8 too early) first. After a foul the opponent gets ball in hand.",
       "Clear your group, then pocket the 8 to win. Sinking the 8 early or with a foul loses. If the 8 drops on the break it is re-spotted."
-    ]
+    ],
+    "oppTurn": "{{name}} is aiming…",
+    "legendMine": "Yours: {{group}}",
+    "legendOpp": "Opponent: {{group}}",
+    "eightBall": "8-ball"
   }
 }

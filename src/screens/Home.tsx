@@ -146,14 +146,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             key={g.id}
             className={`gametile gametile--${g.id}${GAME_PHOTOS.has(g.id) ? ' gametile--photo' : ''}`}
             style={GAME_PHOTOS.has(g.id) ? ({ '--art': `url(/games/${g.id}.webp)` } as CSSProperties) : undefined}
-            disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? nav({ name: 'bilardo' }) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
+            disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? (onlineAvailable ? setChooser('bilardo') : nav({ name: 'bilardo' })) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
             {!GAME_PHOTOS.has(g.id) && <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>}
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
-            <span className="gametile__badge">{g.ready ? t('home.practice') : t('home.inProgress')}</span>
-            {online && g.id !== 'bilardo' && (
+            {!g.ready && <span className="gametile__badge">{t('home.inProgress')}</span>}
+            {online && (
               <span className="gametile__online">
                 <i aria-hidden="true" /> {t('home.onlineIn', { n: online[g.id] ?? 0 })}
               </span>
@@ -204,6 +204,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 if (chooser === 'okey' || chooser === 'canak') setOkeySetup(chooser);
                 if (chooser === 'okey101') setSetup101(true);
                 if (chooser === 'batak' || chooser === 'poker') setSetupNew(chooser);
+                if (chooser === 'bilardo') nav({ name: 'bilardo' });
               }}
             >
               <strong>🤖 {t('home.practiceVsBot')}</strong>

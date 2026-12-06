@@ -2,7 +2,7 @@
 // Bu dosya ve oyun motorlari hem tarayicida (testler) hem Supabase Edge Function'da (Deno) calisir.
 import type { Rng } from '../games/cards';
 
-export type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker';
+export type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'bilardo';
 
 export class GameRuleError extends Error {}
 

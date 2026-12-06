@@ -19,7 +19,7 @@ import { giftOf } from '../server/catalog';
 import type { Nav } from '../App';
 import { ELO_START, skillTier } from '../server/elo';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 
 export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
   const { t, i18n } = useTranslation();

@@ -13,6 +13,8 @@ import { BigMoment, WinFx } from '../../ui/Celebrate';
 import { personaName } from '../../ui/BotTalk';
 import { play, playPool } from '../../ui/sfx';
 import { useBugSnapshot } from '../../debug/bugs';
+import { useTurnClock } from '../../ui/Celebrate';
+import type { BilardoAction, BilardoServerState } from '../../server/bilardoAdapter';
 import './bilardo.css';
 
 export interface BilardoConfig {
@@ -20,8 +22,20 @@ export interface BilardoConfig {
 }
 export const DEFAULT_BILARDO: BilardoConfig = { level: 'normal' };
 
-const ME = 0;
-const BOT = 1;
+/** Cevrimici: durum sunucudan gelir, atis sunucuya gider; rakibin atisi ekranda ayni fizikle canlanir. */
+export interface BilardoOnline {
+  pub: BilardoServerState;
+  me: 0 | 1;
+  names: [string, string];
+  bots: [boolean, boolean];
+  deadline?: number | null;
+  send: (a: BilardoAction) => Promise<boolean>;
+}
+
+const stripShot = (p: BilardoServerState): PoolState => {
+  const { shot: _s, config: _c, ...rest } = p;
+  return rest;
+};
 
 interface Anim {
   before: PoolState;
@@ -31,6 +45,8 @@ interface Anim {
   last: number;
   seenPocket: number;
   seenHits: number;
+  /** Cevrimici atis sirasi (sunucunun shot.seq'i) */
+  seq?: number;
 }
 interface Sink {
   n: number;
@@ -64,14 +80,22 @@ const POCKET_CENTERS = [
 ];
 const nearestPocket = (x: number, y: number) => POCKET_CENTERS.reduce((a, p) => ((p.x - x) ** 2 + (p.y - y) ** 2 < (a.x - x) ** 2 + (a.y - y) ** 2 ? p : a));
 
-export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { config?: BilardoConfig; onExit: () => void }) {
+export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }: { config?: BilardoConfig; onExit: () => void; online?: BilardoOnline }) {
   const { t } = useTranslation();
+  const ME: 0 | 1 = online?.me ?? 0;
+  const BOT: 0 | 1 = ME === 0 ? 1 : 0;
   const [level, setLevel] = useState<BotLevel>(config.level);
-  const [game, setGame] = useState<PoolState>(() => newMatch(cryptoRng, ME));
+  const [game, setGame] = useState<PoolState>(() => (online ? stripShot(online.pub) : newMatch(cryptoRng, ME)));
   const gameRef = useRef(game);
   gameRef.current = game;
-  useBugSnapshot(() => ({ game: 'bilardo', mode: 'bot', state: { ...game, world: { balls: game.world.balls.map((b) => [b.n, Math.round(b.x), Math.round(b.y), b.inPlay]) } } }));
-  const names = useMemo(() => [t('pisti.you'), personaName(1)], [t]);
+  useBugSnapshot(() => ({ game: 'bilardo', mode: online ? 'online' : 'bot', state: { ...game, world: { balls: game.world.balls.map((b) => [b.n, Math.round(b.x), Math.round(b.y), b.inPlay]) } } }));
+  const botNames = useMemo(() => [t('pisti.you'), personaName(1)], [t]);
+  const names = online ? online.names : botNames;
+  useTurnClock(online?.deadline ?? null);
+  const pubRef = useRef(online?.pub);
+  pubRef.current = online?.pub;
+  /** Ekrana islenmis son sunucu atisi */
+  const appliedSeq = useRef(online?.pub.shot?.seq ?? 0);
 
   const [shooting, setShooting] = useState(false);
   const [power, setPower] = useState(0);
@@ -133,6 +157,23 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
       ctx.globalAlpha = 1;
     }
     const labelUp = v.portrait ? -Math.PI / 2 : 0;
+    // Top sahipligi: benim toplarim yesil-altin halka, rakibinkiler kirmizi halka (gruplar belli olunca)
+    const myG = s.groups[ME];
+    if (myG && !anim.current) {
+      const mine = new Set(targets(s, ME));
+      ctx.lineWidth = 0.55;
+      for (const b of balls) {
+        if (b.n === 0) continue;
+        const g = groupOf(b.n);
+        const own = mine.has(b.n);
+        const opp = !own && g !== null && g !== myG;
+        if (!own && !opp) continue;
+        ctx.strokeStyle = own ? 'rgba(120, 255, 170, 0.95)' : 'rgba(255, 96, 80, 0.75)';
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, R * 1.42, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
     for (const b of balls) {
       const bb = b.n === 0 ? { ...b, x: cuePos.x, y: cuePos.y } : b;
       drawBall(ctx, bb, dirs.current.get(b.n) ?? 0, 1, labelUp);
@@ -171,12 +212,10 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
   }, []);
 
   // Fizik dongusu: sabit adim, kare basina en fazla 50 ms
-  const finishShot = useCallback(
-    (a: Anim) => {
-      anim.current = null;
-      for (const b of a.world.balls) (b.vx = 0), (b.vy = 0);
-      const next = resolveShot(a.before, a.world, a.ev);
-      const ls = next.lastShot!;
+  const announce = useCallback(
+    (next: PoolState) => {
+      const ls = next.lastShot;
+      if (!ls) return;
       const who = names[ls.shooter];
       const opp = names[ls.shooter === ME ? BOT : ME];
       if (next.phase === 'gameOver') {
@@ -197,11 +236,53 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
         if (tg && c.inPlay) aim.current = Math.atan2(tg.y - c.y, tg.x - c.x);
         if (ls.shooter !== ME || ls.foul) play('turn');
       }
+    },
+    [names, say, t, ME, BOT],
+  );
+
+  const startAnim = useRef<(before: PoolState, dx: number, dy: number, pw: number, seq?: number) => void>(() => {});
+
+  /** Cevrimici: sunucunun durumunu ekrana isle (atis canlandirmasi bittiyse). */
+  const applyPub = useCallback(
+    (p: BilardoServerState) => {
+      const next = stripShot(p);
+      const seq = p.shot?.seq ?? 0;
+      const fresh = seq > appliedSeq.current;
+      appliedSeq.current = seq;
+      if (fresh) announce(next);
       gameRef.current = next;
       setGame(next);
       setShooting(false);
     },
-    [names, say, t],
+    [announce],
+  );
+
+  const finishShot = useCallback(
+    (a: Anim) => {
+      anim.current = null;
+      for (const b of a.world.balls) (b.vx = 0), (b.vy = 0);
+      if (online) {
+        const p = pubRef.current!;
+        const seq = p.shot?.seq ?? 0;
+        if (seq > (a.seq ?? 0) && p.shot) {
+          // Bu arada yeni atis(lar) geldi: en yenisini canlandir
+          const sh = p.shot;
+          startAnim.current({ ...stripShot(p), world: sh.before, turn: sh.shooter }, sh.dx, sh.dy, sh.power, sh.seq);
+        } else if (seq === (a.seq ?? 0)) applyPub(p);
+        else {
+          // Kendi atisim: sunucunun cevabi bekleniyor (gelince efekt isler)
+          gameRef.current = { ...a.before, world: a.world };
+          setGame(gameRef.current);
+        }
+        return;
+      }
+      const next = resolveShot(a.before, a.world, a.ev);
+      announce(next);
+      gameRef.current = next;
+      setGame(next);
+      setShooting(false);
+    },
+    [online, announce, applyPub],
   );
 
   loopOnce.current = () => {
@@ -235,23 +316,64 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
     if (anim.current || sinks.current.length || botAim.current.active || pulling) kick();
   };
 
+  startAnim.current = (before, dx, dy, pw, seq) => {
+    const world = strike(before.world, dx, dy, pw);
+    dirs.current.set(0, Math.atan2(dy, dx));
+    anim.current = { before, world, ev: { firstContact: null, pocketed: [], railAfterContact: false, hits: [] }, acc: 0, last: performance.now(), seenPocket: 0, seenHits: 0, seq };
+    playPool('cue', 0.3 + pw * 0.7);
+    setShooting(true);
+    kick();
+  };
+
   const shoot = useCallback(
     (pw: number) => {
       const s = gameRef.current;
       if (s.phase !== 'aim' || anim.current) return;
       const dx = Math.cos(aim.current);
       const dy = Math.sin(aim.current);
-      const world = strike(s.world, dx, dy, pw);
-      dirs.current.set(0, aim.current);
-      anim.current = { before: s, world, ev: { firstContact: null, pocketed: [], railAfterContact: false, hits: [] }, acc: 0, last: performance.now(), seenPocket: 0, seenHits: 0 };
-      playPool('cue', 0.3 + pw * 0.7);
       powerRef.current = 0;
       setPower(0);
-      setShooting(true);
-      kick();
+      if (online) {
+        const seq = appliedSeq.current + 1;
+        const cue = cueOf(s.world);
+        const place = s.ballInHand ? { x: cue.x, y: cue.y } : undefined;
+        startAnim.current(s, dx, dy, pw, seq);
+        online.send({ type: 'shoot', dx, dy, power: pw, ...(place ? { place } : {}) }).then((ok) => {
+          if (ok) return;
+          // Sunucu reddetti: canlandirmayi birak, sunucudaki duruma don
+          anim.current = null;
+          sinks.current = [];
+          if (pubRef.current) applyPub(pubRef.current);
+        });
+        return;
+      }
+      startAnim.current(s, dx, dy, pw);
     },
-    [kick],
+    [online, applyPub],
   );
+
+  // Cevrimici: sunucudan yeni durum geldi
+  useEffect(() => {
+    const p = online?.pub;
+    if (!p) return;
+    const seq = p.shot?.seq ?? 0;
+    const a = anim.current;
+    if (a) {
+      // Bir atis canlaniyor: bitince finishShot en yeni duruma bakar
+      return;
+    }
+    if (seq > appliedSeq.current && p.shot) {
+      const sh = p.shot;
+      if (shooting) {
+        // Kendi atisim bitti, cevap simdi geldi
+        applyPub(p);
+        return;
+      }
+      startAnim.current({ ...stripShot(p), world: sh.before, turn: sh.shooter }, sh.dx, sh.dy, sh.power, sh.seq);
+      return;
+    }
+    if (seq === appliedSeq.current) applyPub(p);
+  }, [online?.pub]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------------- Boyut / sabit katman ----------------
   useEffect(() => {
@@ -309,7 +431,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
 
   // ---------------- Bot ----------------
   useEffect(() => {
-    if (game.phase !== 'aim' || game.turn !== BOT || shooting) return;
+    if (online || game.phase !== 'aim' || game.turn !== BOT || shooting) return;
     let cancelled = false;
     const timers: number[] = [];
     timers.push(
@@ -359,7 +481,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
       timers.forEach(clearTimeout);
       botAim.current = { power: 0, active: false };
     };
-  }, [game, shooting, level, draw, shoot]);
+  }, [game, shooting, level, draw, shoot, online, BOT]);
 
   // ---------------- Giris: nisan / beyazi yerlestirme ----------------
   const pt = (e: RPointerEvent) => {
@@ -479,7 +601,9 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
       : shooting
         ? t('bilardo.rolling')
         : game.turn === BOT
-          ? t('bilardo.botThinking', { name: names[BOT] })
+          ? online && !online.bots[BOT]
+            ? t('bilardo.oppTurn', { name: names[BOT] })
+            : t('bilardo.botThinking', { name: names[BOT] })
           : game.ballInHand
             ? game.isBreak
               ? t('bilardo.breakHint')
@@ -498,7 +622,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
         </span>
         <span className="pool-plate__meta">
           <strong>
-            {names[p]} {p === BOT && <em className="botbadge">{t('common.bot')}</em>}
+            {names[p]} {(online ? online.bots[p] : p === BOT) && <em className="botbadge">{t('common.bot')}</em>}
           </strong>
           <span className="pool-plate__balls">
             {g ? (
@@ -525,9 +649,11 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
         <Plate p={ME} />
         <span className="pool-vs">VS</span>
         <Plate p={BOT} />
-        <button className="iconbtn" onClick={() => setConfirm('restart')} aria-label={t('bilardo.restart')}>
-          ⟳
-        </button>
+        {!online && (
+          <button className="iconbtn" onClick={() => setConfirm('restart')} aria-label={t('bilardo.restart')}>
+            ⟳
+          </button>
+        )}
         <button className="iconbtn" onClick={() => setShowHelp(true)} aria-label={t('common.howToPlay')}>
           ?
         </button>
@@ -546,6 +672,12 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
 
       <footer className="pool-foot">
         <span className={`pool-status ${myTurn ? 'is-on' : ''}`}>{status}</span>
+        {game.groups[ME] && game.phase === 'aim' && (
+          <span className="pool-legend">
+            <i className="pool-legend__dot pool-legend__dot--mine" /> {t('bilardo.legendMine', { group: t(`bilardo.${game.groups[ME]}`) })}
+            <i className="pool-legend__dot pool-legend__dot--opp" /> {t('bilardo.legendOpp', { group: t(`bilardo.${game.groups[BOT]}`) })}
+          </span>
+        )}
         <div className="pool-ctrl">
           <button className="pool-nudge" disabled={!myTurn} onPointerDown={() => nudge(-1)} onPointerUp={stopNudge} onPointerLeave={stopNudge} onPointerCancel={stopNudge} aria-label={t('bilardo.left')}>
             ◀
@@ -577,7 +709,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
       {game.phase === 'gameOver' && (
         <>
           <WinFx win={won} />
-          <Modal title={won ? t('bilardo.youWon') : t('bilardo.youLost', { name: names[BOT] })} onClose={() => restart()}>
+          {!online && <Modal title={won ? t('bilardo.youWon') : t('bilardo.youLost', { name: names[BOT] })} onClose={() => restart()}>
             <p className="pool-end">{won ? '🏆 ' : '🎱 '}{t(won ? 'bilardo.wonText' : 'bilardo.lostText')}</p>
             <div className="seg">
               {(['easy', 'normal'] as const).map((lv) => (
@@ -594,7 +726,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
                 {t('pisti.playAgain')}
               </button>
             </div>
-          </Modal>
+          </Modal>}
         </>
       )}
 
@@ -615,7 +747,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { conf
 
       {confirm && (
         <Modal title={confirm === 'exit' ? t('pisti.leaveTitle') : t('bilardo.restartTitle')} onClose={() => setConfirm(null)}>
-          <p>{confirm === 'exit' ? t('pisti.leaveText') : t('bilardo.restartText')}</p>
+          <p>{confirm === 'exit' ? (online ? t('online.leaveText') : t('pisti.leaveText')) : t('bilardo.restartText')}</p>
           {confirm === 'restart' && (
             <div className="seg">
               {(['easy', 'normal'] as const).map((lv) => (

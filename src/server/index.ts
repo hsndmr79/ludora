@@ -6,6 +6,7 @@ import { okeyAdapter } from './okeyAdapter';
 import { okey101Adapter } from './okey101Adapter';
 import { batakAdapter } from './batakAdapter';
 import { pokerAdapter } from './pokerAdapter';
+import { bilardoAdapter } from './bilardoAdapter';
 
 export { GameRuleError } from './adapter';
 export type { GameAdapter, GameId } from './adapter';
@@ -23,6 +24,7 @@ export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
   okey101: okey101Adapter,
   batak: batakAdapter,
   poker: pokerAdapter,
+  bilardo: bilardoAdapter,
 };
 
 /** Insan oyuncunun hamle suresi (saniye). Sure dolunca sunucu otomatik oynar. */

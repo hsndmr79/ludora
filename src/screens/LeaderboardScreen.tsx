@@ -11,7 +11,7 @@ import { SEASON_PRIZES } from '../server/progress';
 import { formatNumber } from '../ui/format';
 import type { Nav } from '../App';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 type Kind = 'season' | 'week' | 'all';
 
 export default function LeaderboardScreen({ onExit, game: g0 }: { onExit: () => void; game?: string; nav: Nav }) {

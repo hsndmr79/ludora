@@ -303,7 +303,8 @@ async function runBots(roomId: string, maxMoves = 12) {
       const seat = seats.find((s) => s.seat === turn);
       if (!seat) return;
       if (!seat.is_bot && !seat.auto && !expired) return;
-      if (seat.is_bot || seat.auto) await sleep(BOT_DELAY_MS);
+      // Bilardo: onceki atisin canlandirmasi ekranda bitsin, sonra bot vursun
+      if (seat.is_bot || seat.auto) await sleep(room.game === 'bilardo' ? Math.min(9000, (st.shot?.ms ?? 0) + 1800) : BOT_DELAY_MS);
       // Baglantisi kopan oyuncu: yerine hemen bot oynar; sonuc (kazanc/kayip) yine o oyuncuya yazilir
       if (!seat.is_bot && seat.user_id && Date.now() - new Date(seat.last_seen).getTime() > DISCONNECT_MS) {
         await makeAway(roomId, seat, room.game);
@@ -321,7 +322,7 @@ async function runBots(roomId: string, maxMoves = 12) {
 
 // ---------------- Hizli oyun, izleyici, foto ----------------
 
-const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 } };
+const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 }, bilardo: {} };
 
 async function areFriends(a: string, b: string) {
   const { data } = await admin.from('friends').select('user_id').eq('user_id', a).eq('friend_id', b).limit(1);

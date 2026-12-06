@@ -1,8 +1,8 @@
 // Ilerleme: unvanlar (oyun basina, kalici), sezon puani, gunluk gorevler, basarimlar.
 // Sayilar varsayilandir; yonetici panelinden degistirilebilir (app_config).
 
-export type GameKey = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker';
-export const GAME_KEYS: GameKey[] = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'];
+export type GameKey = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'bilardo';
+export const GAME_KEYS: GameKey[] = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'];
 
 export interface TitleDef {
   id: 'caylak' | 'cirak' | 'acemi' | 'kalfa' | 'usta' | 'buyukusta' | 'ustat' | 'efsane';

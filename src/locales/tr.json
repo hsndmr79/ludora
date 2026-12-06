@@ -67,7 +67,9 @@
     "assistOnHint": "İşler taşlar parlar, cezalı atışta onay sorulur, eldeki perler için uyarı çıkar.",
     "assistOffHint": "Uyarı ve parlama yok; cezalar yine aynen yazılır. Usta oyuncular için.",
     "bannerAlt": "Ludora oyun salonu: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker ve Bilardo",
-    "deck_osmanli": "Osmanlı"
+    "deck_osmanli": "Osmanlı",
+    "bilardoSetup": "Bilardo masası",
+    "bilardoNote": "2 kişilik 8 top bilardo. Rakip gelmezse 2 dakika sonra bot oturur."
   },
   "games": {
     "pisti": {
@@ -1579,6 +1581,18 @@
           "En zayıf"
         ]
       ]
+    },
+    "bilardo": {
+      "intro": "8 top bilardoda düz (1–7) ya da çizgili (9–15) toplarını sokup en son siyah 8'i sokan kazanır. Gruplar belli olunca senin topların yeşil, rakibinkiler kırmızı halkayla gösterilir.",
+      "steps": [
+        "Masada beyaz top ile 1–7 düz, 9–15 çizgili toplar ve siyah 8 vardır.",
+        "Nişan: masaya dokun ya da sürükle; ince ayar için ◀ ▶ düğmelerini basılı tut. Kesik çizgi beyazın yolunu, halka ilk temas yerini, altın çizgi hedef topun gideceği yönü gösterir.",
+        "Vuruş: alttaki güç çubuğuna bas, sağa doğru çek ve bırak. Ne kadar çekersen o kadar sert vurursun.",
+        "Açıştan sonra masa açıktır: ilk soktuğun topun grubu (düz ya da çizgili) senin olur.",
+        "Kendi grubundan top sokarsan tekrar vurursun; sokamazsan sıra rakibe geçer.",
+        "Faul: beyazın cebe girmesi, hiçbir topa değmemek ya da önce rakibin topuna (ya da erken 8'e) vurmak. Faulden sonra rakip \"elde top\" alır: beyazı istediği yere koyar.",
+        "Grubunu bitirince 8'i sokan kazanır. 8'i grubun bitmeden ya da faulle sokarsan kaybedersin. Açışta 8 düşerse yerine konur."
+      ]
     }
   },
   "admin": {
@@ -2064,6 +2078,10 @@
       "Kendi grubundan top sokarsan tekrar vurursun; sokamazsan sıra rakibe geçer.",
       "Faul: beyazın cebe girmesi, hiçbir topa değmemek ya da önce rakibin topuna (ya da erken 8'e) vurmak. Faulden sonra rakip \"elde top\" alır: beyazı istediği yere koyar.",
       "Grubunu bitirince 8'i sokan kazanır. 8'i grubun bitmeden ya da faulle sokarsan kaybedersin. Açışta 8 düşerse yerine konur."
-    ]
+    ],
+    "oppTurn": "{{name}} nişan alıyor…",
+    "legendMine": "Senin: {{group}}",
+    "legendOpp": "Rakip: {{group}}",
+    "eightBall": "8 top"
   }
 }

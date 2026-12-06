@@ -297,3 +297,36 @@
     animation: none;
   }
 }
+
+/* Top sahipligi aciklamasi: yesil halka benim, kirmizi halka rakibin */
+.pool-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e8dcc4;
+}
+.pool-legend__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid;
+  margin-left: 6px;
+}
+.pool-legend__dot--mine { border-color: #78ffaa; box-shadow: 0 0 6px rgba(120, 255, 170, 0.6); }
+.pool-legend__dot--opp { border-color: #ff6050; }
+@media (max-height: 460px) {
+  .pool-legend { grid-column: 1 / -1; order: -1; justify-content: flex-start; }
+}
+/* Dar ekran: plaka kendi alaninda kalsin (mini toplar kuculur, tasma gizlenir) */
+.pool-plate__meta { overflow: hidden; }
+.pool-plate__balls { flex-wrap: nowrap; overflow: hidden; }
+@media (max-width: 460px) {
+  .pool-plate { gap: 5px; padding-right: 6px; }
+  .pool-plate .avatar { width: 30px; height: 30px; }
+  .pool-plate__balls { gap: 1px; }
+  .mini { width: 8px; height: 8px; }
+  .pool-bar .iconbtn { width: 34px; height: 34px; }
+}
