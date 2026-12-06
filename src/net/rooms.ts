@@ -19,6 +19,11 @@ export interface RoomRow {
   /** Masa doldu: bu ana kadar "Baslat" onayi beklenir. */
   ready_at?: string | null;
   ready_seats?: number[];
+  tournament_id?: string | null;
+  /** Oyun bitti: "Devam Et" diyenlerin gectigi ayni numarali masa. */
+  next_room?: string | null;
+  /** Masa sahibine: daveti reddedenler. */
+  declines?: { name: string; at: number }[];
   result?: { winners: number[]; stake: number; pot: number; rake: number; prize: number; forfeit?: number | null; elo?: Record<string, { r: number; d: number }> | null } | null;
 }
 export interface SeatRow {

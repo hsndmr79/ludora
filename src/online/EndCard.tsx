@@ -1,5 +1,5 @@
 // Cevrimici oyun sonu karti: kazanan icin konfeti, sayarak artan cip, dolan XP cubugu,
-// "Rovans" (ayni ayarlarla yeni masa + rakiplere davet) ve "Arkadas ekle" onerisi.
+// "Devam Et" (ayni masada, ayni koltukta yeni oyun; basmayan lobiye doner) ve "Arkadas ekle" onerisi.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../net/supabase';
@@ -12,7 +12,7 @@ import { CountUp } from '../ui/Celebrate';
 import { skillTier } from '../server/elo';
 import { ShareMoment } from '../ui/ShareMoment';
 
-const AUTO_LOBBY_S = 30;
+const AUTO_LOBBY_S = 15;
 
 interface Props {
   room: RoomRow;
@@ -59,24 +59,21 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
   const opponents = seats.filter((s) => s.user_id && s.user_id !== userId && !s.is_bot);
   const strangers = opponents.filter((s) => !social?.friends.has(s.user_id!));
 
-  const rematch = async () => {
+  // Devam: ayni masa numarasi, ayni ayarlar, ayni koltuk. Giris cipi yetmiyorsa dugme kapali.
+  const chips = prof?.profile?.chips;
+  const noChips = !!room.stake && chips != null && chips < room.stake;
+  const canContinue = !room.tournament_id;
+  const cont = async () => {
     setBusy(true);
     setErr(null);
     try {
-      const r = await callGame<{ roomId: string }>('create', {
-        game: room.game,
-        salon: room.salon,
-        stake: room.stake,
-        config: room.config,
-        spectators: room.spectators !== false,
-      });
-      await Promise.all(opponents.map((s) => callGame('inviteToRoom', { userId: s.user_id, roomId: r.roomId }).catch(() => {})));
+      const r = await callGame<{ roomId: string }>('continue', { roomId: room.id });
       onRematch(r.roomId);
     } catch (e: any) {
       const m = String(e?.message ?? '');
-      setErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : t('online.failed'));
-    } finally {
+      setErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : m.includes('continue:') ? t('fx.continueGone') : t('online.failed'));
       setBusy(false);
+      window.setTimeout(onLeave, 2500);
     }
   };
 
@@ -140,12 +137,15 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
 
         {err && <p className="okmsg okmsg--err">{err}</p>}
         <div className="endcard__actions">
-          <button className="btn endcard__rematch" disabled={busy} onClick={rematch}>
-            🔁 {opponents.length ? t('fx.rematch') : t('fx.playAgain')}
-          </button>
+          {canContinue && (
+            <button className="btn endcard__rematch" disabled={busy || noChips} onClick={cont}>
+              ▶ {t('fx.continue')}
+            </button>
+          )}
+          {canContinue && noChips && <small className="endcard__auto">{t('fx.noChipsToContinue', { n: formatNumber(room.stake ?? 0, i18n.language) })}</small>}
           {won && <ShareMoment info={{ game: room.game, won: true, headline: t('share.iWon'), detail: result.stake ? `+${formatNumber(result.prize, i18n.language)} 🪙` : undefined }} />}
           <button className="btn btn--ghost" onClick={onLeave}>
-            {t('fx.toSalon')}
+            {t('fx.toLobby')}
           </button>
           <small className="endcard__auto">{t('fx.autoLobby', { n: left })}</small>
           <button className="btn btn--ghost btn--sm" onClick={() => setHide(true)}>

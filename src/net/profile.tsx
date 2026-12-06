@@ -7,7 +7,7 @@ export interface Profile {
   realName?: string | null;
   photoUrl?: string | null;
   countrySetAt?: string | null;
-  privacy: { friendReq: 'all' | 'fof' | 'none'; hideOnline: boolean; hideChips: boolean; handWatch: boolean; nickOnly: boolean; birthdayBanner: boolean };
+  privacy: { friendReq: 'all' | 'fof' | 'none'; hideOnline: boolean; hideChips: boolean; handWatch: boolean; nickOnly: boolean; birthdayBanner: boolean; invites?: 'all' | 'friends' | 'none' };
   settings: Record<string, boolean>;
   fairPlay: number;
   verified: boolean;

@@ -40,6 +40,9 @@ describe('sikayet ve gizlilik', () => {
   it('gizlilik ayarlari dogrulanir', () => {
     expect(cleanPrivacy({ friendReq: 'xx', hideOnline: 1 }).friendReq).toBe('all');
     expect(cleanPrivacy({ friendReq: 'none', hideOnline: 1 }).hideOnline).toBe(true);
+    expect(cleanPrivacy({}).invites).toBe('all');
+    expect(cleanPrivacy({ invites: 'friends' }).invites).toBe('friends');
+    expect(cleanPrivacy({ invites: 'xx' }, { ...cleanPrivacy({}), invites: 'none' }).invites).toBe('none');
   });
   it('gorunen ad onceligi', () => {
     expect(displayName({ real_name: 'Ayşe Yılmaz', nickname: 'ayse', privacy: { nickOnly: true } })).toBe('ayse');

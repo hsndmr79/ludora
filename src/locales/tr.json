@@ -394,7 +394,16 @@
     "tableNo": "Masa {{n}}",
     "table": "Masa",
     "stateFull": "DOLU",
-    "stateFree": "BOŞ · {{n}} yer"
+    "stateFree": "BOŞ · {{n}} yer",
+    "startWithBots": "Botlarla Hemen Başlat",
+    "countdownTitle": "Masa doldu! Oyun başlıyor",
+    "countdownHint": "Biri masadan kalkarsa sayım durur ve masa yeniden oyuncu bekler.",
+    "inviteDeclined": "{{name}} daveti reddetti",
+    "inviteClosed": "Bu oyuncu masa davetlerini kapatmış.",
+    "invitedMany": "{{n}} oyuncuya davet gönderildi",
+    "inviteSelected": "Seçilenleri Davet Et ({{n}})",
+    "inviteAll": "Hepsini Davet Et ({{n}})",
+    "invitesOff": "davet kapalı"
   },
   "profile": {
     "title": "Profil",
@@ -561,7 +570,12 @@
     "nickOnly": "Başkalarına sadece takma adımı göster",
     "nickOnlyHint": "Ad-soyad girdiysen gizli kalır",
     "birthdayBanner": "Doğum günümde adım duyurulabilir",
-    "birthdayBannerHint": "Global kutlama şeridinde görünürsün"
+    "birthdayBannerHint": "Global kutlama şeridinde görünürsün",
+    "invites": "Masa davetleri",
+    "inv_all": "Herkesten",
+    "inv_friends": "Sadece arkadaşlar",
+    "inv_none": "Kapalı",
+    "invitesHint": "Kapalıyken kimse seni masasına davet edemez; davet listesinde \"davet kapalı\" görünürsün."
   },
   "chat": {
     "title": "Sohbet",
@@ -783,7 +797,8 @@
     "go": "Git",
     "gift": "{{name}} sana {{gift}} gönderdi",
     "friendBirthday": "Bugün {{name}} adlı arkadaşının doğum günü!",
-    "newMessage": "Yeni mesajın var"
+    "newMessage": "Yeni mesajın var",
+    "decline": "Reddet"
   },
   "celebrate": {
     "title": "Tebrikler! {{game}} unvanın: {{title}}",
@@ -1621,7 +1636,11 @@
     "throw": "At:",
     "throwAt": "kime atılsın?",
     "teaFor": "{{name}} çay ısmarladı!",
-    "autoLobby": "{{n}} sn sonra lobiye dönülecek"
+    "autoLobby": "{{n}} sn sonra lobiye dönülecek",
+    "continue": "Devam Et",
+    "toLobby": "Lobiye Dön",
+    "continueGone": "Masa artık açık değil, lobiye dönülüyor.",
+    "noChipsToContinue": "Devam etmek için {{n}} çip gerekli"
   },
   "league": {
     "bronze": "Bronz Lig",

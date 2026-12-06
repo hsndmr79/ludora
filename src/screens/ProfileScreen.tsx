@@ -288,6 +288,17 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
           </span>
           <input type="checkbox" role="switch" checked={profile.privacy.nickOnly} onChange={(e) => settings({ privacy: { nickOnly: e.target.checked } })} />
         </label>
+        <div className="field">
+          <span className="field__label">{t('privacy.invites')}</span>
+          <div className="seg">
+            {(['all', 'friends', 'none'] as const).map((v) => (
+              <button key={v} className={(profile.privacy.invites ?? 'all') === v ? 'is-on' : ''} onClick={() => settings({ privacy: { invites: v } })}>
+                {t(`privacy.inv_${v}`)}
+              </button>
+            ))}
+          </div>
+          <span className="field__hint">{t('privacy.invitesHint')}</span>
+        </div>
       </section>
 
       <section className="lobby__card">

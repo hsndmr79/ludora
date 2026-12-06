@@ -922,3 +922,15 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
 .hseat--sw { left: 6px; bottom: 10px; }
 .hall--poker .htable__felt { background: radial-gradient(circle at 40% 35%, #2b8f70, #0e4436); border-radius: 50% / 40%; }
 .hall--batak .htable__felt { background: radial-gradient(circle at 40% 35%, #3d6a52, #173a2a); }
+
+/* Masa daveti: toplu secim, davetleri kapali oyuncu, reddetme bildirimi, baslama geri sayimi */
+.invitesalon__bulk { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+.invitesalon__msg { color: var(--gold); }
+.invitesalon__check { width: 20px; height: 20px; flex: none; accent-color: #e2b85a; }
+.invitesalon .frow { gap: 10px; }
+.invitesalon .frow__who { flex: 1; cursor: pointer; }
+.invitesalon .frow.is-closed { opacity: 0.5; }
+.lobby__decline { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 120; padding: 8px 16px; border-radius: 999px; font-weight: 700; color: #fff; background: rgba(20, 12, 8, 0.92); border: 1px solid rgba(255, 140, 120, 0.5); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); animation: fade-in 200ms ease; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.readycheck__ring b.cd-pop { animation: cd-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes cd-pop { from { transform: scale(1.7); opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .readycheck__ring b.cd-pop { animation: none; } }

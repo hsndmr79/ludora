@@ -76,6 +76,16 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
               ))}
             </div>
           </label>
+          <label className="field">
+            <span>{t('privacy.invites')}</span>
+            <div className="seg">
+              {(['all', 'friends', 'none'] as const).map((v) => (
+                <button key={v} className={(p.privacy.invites ?? 'all') === v ? 'is-on' : ''} onClick={() => callGame<{ profile: any }>('setSettings', { privacy: { invites: v } }).then((r) => prof?.setProfile(r.profile))}>
+                  {t(`privacy.inv_${v}`)}
+                </button>
+              ))}
+            </div>
+          </label>
           {(['hideOnline', 'hideChips', 'handWatch', 'nickOnly', 'birthdayBanner'] as const).map(privacy)}
         </section>
       )}

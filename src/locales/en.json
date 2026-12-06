@@ -394,7 +394,16 @@
     "tableNo": "Table {{n}}",
     "table": "Table",
     "stateFull": "FULL",
-    "stateFree": "OPEN · {{n}} seat(s)"
+    "stateFree": "OPEN · {{n}} seat(s)",
+    "startWithBots": "Start Now with Bots",
+    "countdownTitle": "Table full! Game starting",
+    "countdownHint": "If someone leaves, the countdown stops and the table waits again.",
+    "inviteDeclined": "{{name}} declined the invite",
+    "inviteClosed": "This player has turned off table invites.",
+    "invitedMany": "Invites sent to {{n}} players",
+    "inviteSelected": "Invite Selected ({{n}})",
+    "inviteAll": "Invite All ({{n}})",
+    "invitesOff": "invites off"
   },
   "profile": {
     "title": "Profile",
@@ -561,7 +570,12 @@
     "nickOnly": "Show only my nickname to others",
     "nickOnlyHint": "Your full name stays private",
     "birthdayBanner": "My name may appear on my birthday",
-    "birthdayBannerHint": "You appear in the global celebration banner"
+    "birthdayBannerHint": "You appear in the global celebration banner",
+    "invites": "Table invites",
+    "inv_all": "Everyone",
+    "inv_friends": "Friends only",
+    "inv_none": "Off",
+    "invitesHint": "When off, nobody can invite you to a table; you show as \"invites off\" in invite lists."
   },
   "chat": {
     "title": "Chat",
@@ -783,7 +797,8 @@
     "go": "Go",
     "gift": "{{name}} sent you {{gift}}",
     "friendBirthday": "Today is your friend {{name}}’s birthday!",
-    "newMessage": "You have a new message"
+    "newMessage": "You have a new message",
+    "decline": "Decline"
   },
   "celebrate": {
     "title": "Congratulations! Your {{game}} title: {{title}}",
@@ -1621,7 +1636,11 @@
     "throw": "Throw:",
     "throwAt": "throw at whom?",
     "teaFor": "{{name}} bought you a tea!",
-    "autoLobby": "Back to the lobby in {{n}}s"
+    "autoLobby": "Back to the lobby in {{n}}s",
+    "continue": "Continue",
+    "toLobby": "Back to Lobby",
+    "continueGone": "The table is no longer open, returning to the lobby.",
+    "noChipsToContinue": "You need {{n}} chips to continue"
   },
   "league": {
     "bronze": "Bronze League",

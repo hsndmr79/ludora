@@ -544,54 +544,87 @@ function SalonOnline({ where, rooms, myId, onAll }: { where: string; rooms: Room
   );
 }
 
-/** Masa sahibi: salonda bekleyen oyunculari masasina davet eder. */
+/** Masa sahibi: salonda bekleyen oyunculari masasina davet eder (tek tek, secerek ya da hepsini). */
 function InviteSalon({ roomId, where, seated }: { roomId: string; where: string; seated: Set<string> }) {
   const { t } = useTranslation();
-  const [list, setList] = useState<(PublicCard & { friend?: boolean })[] | null>(null);
+  const [list, setList] = useState<(PublicCard & { friend?: boolean; inviteOk?: boolean })[] | null>(null);
   const [sent, setSent] = useState<Set<string>>(new Set());
+  const [pick, setPick] = useState<Set<string>>(new Set());
   const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     const load = () => callGame<{ players: any[] }>('lobbyPlayers', { where }).then((r) => setList(r.players)).catch(() => setList([]));
     load();
     const id = window.setInterval(load, 15_000);
     return () => window.clearInterval(id);
   }, [where]);
+  // Ayni kisiye dakikada bir davet: gonderildi isareti 60 sn sonra kalkar
+  const markSent = (ids: string[]) => {
+    setSent((s) => new Set([...s, ...ids]));
+    window.setTimeout(() => setSent((s) => new Set([...s].filter((x) => !ids.includes(x)))), 60_000);
+  };
   const invite = (id: string) => {
-    setSent((s) => new Set([...s, id]));
+    markSent([id]);
     callGame('inviteToRoom', { roomId, userId: id }).catch((e: any) => {
       setSent((s) => new Set([...s].filter((x) => x !== id)));
       const m = String(e?.message ?? '');
-      setMsg(m.includes('slow') ? t('online.inviteSlow') : m.includes('blocked') ? t('online.inviteBlocked') : t('online.failed'));
+      setMsg(m.includes('slow') ? t('online.inviteSlow') : m.includes('blocked') ? t('online.inviteBlocked') : m.includes('invite:off') || m.includes('friendsOnly') ? t('online.inviteClosed') : t('online.failed'));
     });
   };
   const shown = (list ?? []).filter((p) => !seated.has(p.id));
+  const open = shown.filter((p) => p.inviteOk !== false && !sent.has(p.id));
+  const many = (ids: string[]) => {
+    if (!ids.length) return;
+    setBusy(true);
+    markSent(ids);
+    callGame<{ sent: number; skipped: number }>('inviteMany', { roomId, userIds: ids.slice(0, 20) })
+      .then((r) => setMsg(t('online.invitedMany', { n: r.sent })))
+      .catch(() => setMsg(t('online.failed')))
+      .finally(() => (setBusy(false), setPick(new Set())));
+  };
+  const toggle = (id: string) => setPick((s) => (s.has(id) ? new Set([...s].filter((x) => x !== id)) : new Set([...s, id])));
   return (
     <section className="lobby__card invitesalon">
-      <h2 className="home__title">{t('online.inviteSalon')}</h2>
+      <h2 className="home__title">👥 {t('online.inviteSalon')}</h2>
       <p className="field__hint">{t('online.inviteSalonHint')}</p>
-      {msg && <p className="net-error-inline">{msg}</p>}
+      {msg && <p className="field__hint invitesalon__msg">{msg}</p>}
       {!list && <p className="field__hint">{t('online.loading')}</p>}
       {list && shown.length === 0 && <p className="lobby__empty">{t('online.noPlayersToInvite')}</p>}
+      {open.length > 0 && (
+        <div className="invitesalon__bulk">
+          <button className="btn btn--sm btn--gold" disabled={busy || pick.size === 0} onClick={() => many([...pick])}>
+            {t('online.inviteSelected', { n: pick.size })}
+          </button>
+          <button className="btn btn--sm" disabled={busy} onClick={() => many(open.map((p) => p.id))}>
+            {t('online.inviteAll', { n: Math.min(20, open.length) })}
+          </button>
+        </div>
+      )}
       <ul className="flist">
-        {shown.slice(0, 40).map((p) => (
-          <li key={p.id} className="frow">
-            <span className="frow__who">
-              <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={36} />
-              <span className="frow__meta">
-                <strong>
-                  {p.friend && '🤝 '}
-                  {p.name} <Flag code={p.country} size={14} />
-                </strong>
-                <small>
-                  {t('profile.level', { n: p.level })} · {p.where?.startsWith('room:') ? t('online.playing') : t('online.idle')}
-                </small>
+        {shown.slice(0, 40).map((p) => {
+          const closed = p.inviteOk === false;
+          const done = sent.has(p.id);
+          return (
+            <li key={p.id} className={`frow ${closed ? 'is-closed' : ''}`}>
+              {!closed && !done && <input type="checkbox" className="invitesalon__check" checked={pick.has(p.id)} onChange={() => toggle(p.id)} aria-label={p.name} />}
+              <span className="frow__who" onClick={() => !closed && !done && toggle(p.id)}>
+                <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={36} />
+                <span className="frow__meta">
+                  <strong>
+                    {p.friend && '🤝 '}
+                    {p.name} <Flag code={p.country} size={14} />
+                  </strong>
+                  <small>
+                    {t('profile.level', { n: p.level })} · {closed ? t('online.invitesOff') : p.where?.startsWith('room:') ? t('online.playing') : t('online.idle')}
+                  </small>
+                </span>
               </span>
-            </span>
-            <button className="btn btn--sm" disabled={sent.has(p.id)} onClick={() => invite(p.id)}>
-              {sent.has(p.id) ? `✓ ${t('online.invited')}` : t('online.invite')}
-            </button>
-          </li>
-        ))}
+              <button className="btn btn--sm" disabled={closed || done} onClick={() => invite(p.id)}>
+                {done ? `✓ ${t('online.invited')}` : closed ? '🔕' : t('online.invite')}
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -891,13 +924,19 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
         {!!live.room.stake && (
           <p className="field__hint">{t('salon.potInfo', { stake: formatNumber(live.room.stake, i18n.language), pot: formatNumber(payouts(live.room.stake, live.room.seats, [0]).prize, i18n.language) })}</p>
         )}
-        <p className="lobby__countdown">{left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
+        <p className="lobby__countdown">{live.room.ready_at ? t('online.startingNow') : left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
+        {live.room.host === live.userId && !live.room.ready_at && live.seats.some((x) => !x.user_id && !x.is_bot) && (
+          <button className="btn btn--gold" onClick={() => callGame('fillBots', { roomId }).catch(() => {})}>
+            🤖 {t('online.startWithBots')}
+          </button>
+        )}
         {live.room.host === live.userId && <SpectatorToggle roomId={roomId} on={live.room.spectators !== false} />}
         <button className="btn btn--ghost" onClick={leave}>
           {t('online.leaveTable')}
         </button>
       </section>
-      {live.room.ready_at && <ReadyCheck roomId={roomId} room={live.room} seats={live.seats} me={live.mySeat} now={now} />}
+      {live.room.ready_at && <StartCountdown room={live.room} seats={live.seats} me={live.mySeat} now={now} />}
+      {live.room.host === live.userId && <DeclineNotes declines={live.room.declines ?? []} />}
       {live.room.host === live.userId && live.seats.some((x) => !x.user_id && !x.is_bot) && (
         <InviteSalon roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />
       )}
@@ -905,32 +944,26 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
   );
 }
 
-/** Masa doldu: herkesten "Baslat" onayi; herkes basinca hemen, basmazsa sure bitince baslar. */
-function ReadyCheck({ roomId, room, seats, me, now }: { roomId: string; room: RoomWithSeats | any; seats: SeatRow[]; me: number | null; now: number }) {
+/** Masa doldu: 10 sn geri sayim, bitince oyun baslar (biri kalkarsa sayim durur). */
+function StartCountdown({ room, seats, me, now }: { room: RoomWithSeats | any; seats: SeatRow[]; me: number | null; now: number }) {
   const { t } = useTranslation();
-  const [sent, setSent] = useState(false);
   const left = Math.max(0, Math.ceil((new Date(room.ready_at).getTime() - now) / 1000));
-  const ready: number[] = room.ready_seats ?? [];
-  const iAmReady = sent || (me !== null && ready.includes(me));
+  const total = 10;
   useEffect(() => {
-    play('notify');
-  }, []);
-  const go = () => {
-    setSent(true);
-    callGame('ready', { roomId }).catch(() => setSent(false));
-  };
+    if (left > 0 && left <= 3) play('notify');
+  }, [left]);
   return (
-    <div className="readycheck" role="dialog" aria-modal="true" aria-label={t('online.readyTitle')}>
+    <div className="readycheck" role="dialog" aria-modal="true" aria-label={t('online.countdownTitle')}>
       <div className="readycheck__box">
-        <h2>{t('online.readyTitle')}</h2>
-        <div className="readycheck__ring" style={{ ['--p' as string]: `${(left / 59) * 100}%` }}>
-          <b>{left}</b>
+        <h2>{t('online.countdownTitle')}</h2>
+        <div className="readycheck__ring" style={{ ['--p' as string]: `${(Math.min(left, total) / total) * 100}%` }}>
+          <b key={left} className="cd-pop">{left}</b>
           <small>{t('online.sec')}</small>
         </div>
         <ul className="readycheck__list">
           {seats.map((s) => (
-            <li key={s.seat} className={s.is_bot || ready.includes(s.seat) ? 'is-ready' : ''}>
-              <span>{s.is_bot ? '🤖' : ready.includes(s.seat) ? '✅' : '⏳'}</span>
+            <li key={s.seat} className="is-ready">
+              <span>{s.is_bot ? '🤖' : '✅'}</span>
               <strong>
                 {s.name ?? '?'}
                 {s.seat === me && ` (${t('pisti.you')})`}
@@ -938,17 +971,32 @@ function ReadyCheck({ roomId, room, seats, me, now }: { roomId: string; room: Ro
             </li>
           ))}
         </ul>
-        {me !== null && (
-          <button className="btn btn--gold readycheck__go" disabled={iAmReady} onClick={go}>
-            {iAmReady ? `✓ ${t('online.readyWaiting')}` : `▶ ${t('online.readyStart')}`}
-          </button>
-        )}
-        <p className="field__hint">{t('online.readyHint')}</p>
+        <p className="field__hint">{t('online.countdownHint')}</p>
       </div>
     </div>
   );
 }
 
+/** Masa sahibine: daveti reddeden oyuncular (kisa bildirim). */
+function DeclineNotes({ declines }: { declines: { name: string; at: number }[] }) {
+  const { t } = useTranslation();
+  const seen = useRef<number>(Date.now() - 5000);
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    const fresh = declines.filter((d) => d.at > seen.current);
+    if (!fresh.length) return;
+    seen.current = Math.max(...fresh.map((d) => d.at));
+    setNote(fresh.map((d) => d.name).join(', '));
+    const id = window.setTimeout(() => setNote(null), 4000);
+    return () => window.clearTimeout(id);
+  }, [declines]);
+  if (!note) return null;
+  return (
+    <div className="lobby__decline" role="status">
+      🙅 {t('online.inviteDeclined', { name: note })}
+    </div>
+  );
+}
 
 /** Masa kapandiginda kisa bir bildirimden sonra kendiliginden lobiye doner. */
 function AutoBack({ onBack, children }: { onBack: () => void; children: React.ReactNode }) {

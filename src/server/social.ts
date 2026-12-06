@@ -74,6 +74,8 @@ export function mentionsMinorAge(text: string): boolean {
 
 /** Gizlilik: arkadaslik istegi kimden gelebilir. */
 export type FriendReqPolicy = 'all' | 'fof' | 'none';
+/** Masa davetleri kimden gelebilir. */
+export type InvitePolicy = 'all' | 'friends' | 'none';
 export interface Privacy {
   friendReq: FriendReqPolicy;
   hideOnline: boolean;
@@ -84,12 +86,15 @@ export interface Privacy {
   nickOnly: boolean;
   /** Dogum gunumde adim global duyuruda gorunebilir. */
   birthdayBanner: boolean;
+  /** Masa davetleri: herkesten / sadece arkadaslardan / kapali. */
+  invites: InvitePolicy;
 }
-export const DEFAULT_PRIVACY: Privacy = { friendReq: 'all', hideOnline: false, hideChips: false, handWatch: false, nickOnly: true, birthdayBanner: true };
+export const DEFAULT_PRIVACY: Privacy = { friendReq: 'all', hideOnline: false, hideChips: false, handWatch: false, nickOnly: true, birthdayBanner: true, invites: 'all' };
 export function cleanPrivacy(raw: any, prev: Privacy = DEFAULT_PRIVACY): Privacy {
   const p = { ...DEFAULT_PRIVACY, ...prev };
   if (raw && typeof raw === 'object') {
     if (['all', 'fof', 'none'].includes(raw.friendReq)) p.friendReq = raw.friendReq;
+    if (['all', 'friends', 'none'].includes(raw.invites)) p.invites = raw.invites;
     for (const k of ['hideOnline', 'hideChips', 'handWatch', 'nickOnly', 'birthdayBanner'] as const) if (k in raw) p[k] = !!raw[k];
   }
   return p;

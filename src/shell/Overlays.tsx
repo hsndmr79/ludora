@@ -47,7 +47,13 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
       prof?.refresh();
       return;
     }
-    const id = window.setTimeout(() => social?.dismissToast(), 8000);
+    // Masa daveti: oyun oynarken pencere acilmaz (mesaj kutusunda durur); acilirsa 20 sn sonra kapanir
+    const tableInvite = it.kind === 'invite' && !it.data?.tournament && !it.data?.watch;
+    if (tableInvite && (social?.whereNow() ?? '').startsWith('room:')) {
+      social?.dismissToast();
+      return;
+    }
+    const id = window.setTimeout(() => social?.dismissToast(), tableInvite ? 20_000 : 8000);
     return () => window.clearTimeout(id);
   }, [it]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -72,8 +78,24 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
           ) : it.kind === 'invite' ? (
             <>
               <span>🎲 {t('toast.tableInvite', { name: it.body, game: t(`games.${it.data?.game}.name`) })}</span>
-              <button className="btn btn--sm" onClick={() => (social?.dismissToast(), nav({ name: 'online', game: it.data.game, roomId: it.data.roomId }))}>
+              <button
+                className="btn btn--sm"
+                onClick={() => {
+                  social?.dismissToast();
+                  callGame('inviteReply', { id: it.id, accept: true }).catch(() => {});
+                  nav({ name: 'online', game: it.data.game === 'okey' && it.data.mode === 'canak' ? 'canak' : it.data.game, roomId: it.data.roomId });
+                }}
+              >
                 {t('toast.join')}
+              </button>
+              <button
+                className="btn btn--sm btn--ghost"
+                onClick={() => {
+                  social?.dismissToast();
+                  callGame('inviteReply', { id: it.id, accept: false }).catch(() => {});
+                }}
+              >
+                {t('toast.decline')}
               </button>
             </>
           ) : it.kind === 'gift' ? (

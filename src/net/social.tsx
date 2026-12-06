@@ -58,6 +58,8 @@ interface Ctx {
   card: { userId: string; roomId?: string; context?: string } | null;
   closeCard: () => void;
   setWhere: (w: string | null) => void;
+  /** Oyuncunun su an bulundugu yer (lobi / masa). */
+  whereNow: () => string | null;
   toast: InboxItem | null;
   dismissToast: () => void;
 }
@@ -138,6 +140,7 @@ export function SocialProvider({ children }: { children: ReactNode }) {
     card,
     closeCard: () => setCard(null),
     setWhere,
+    whereNow: () => where.current,
     toast,
     dismissToast: () => setToast(null),
   };

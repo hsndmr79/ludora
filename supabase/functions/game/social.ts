@@ -73,6 +73,31 @@ async function canWrite(userId: string, channel: string) {
   return false;
 }
 
+/** Davet gonderilebilecek masa: bekliyor ve istek sahibi masa sahibi. */
+async function inviteRoom(user: any, roomId: string) {
+  const { data: room } = await admin.from('rooms').select('id,game,status,host,salon,stake,config').eq('id', roomId).maybeSingle();
+  if (!room || room.status !== 'waiting') throw new HttpError(409, 'room not open');
+  if (room.host !== user.id) throw new HttpError(403, 'invite:notHost');
+  return room;
+}
+
+/** Tek davet: engel, davet tercihi (herkes / arkadaslar / kapali), ayni masaya dakikada bir, kisiye dakikada 3. */
+async function sendInvite(user: any, p: any, room: any, targetId: string): Promise<'sent' | 'already' | 'off' | 'friendsOnly' | 'blocked' | 'slow'> {
+  const t = await mustProfile(targetId);
+  if (await isBlockedEither(user.id, t.id)) return 'blocked';
+  const pol = privacyOf(t).invites ?? 'all';
+  if (pol === 'none') return 'off';
+  if (pol === 'friends' && !(await areFriends(t.id, user.id))) return 'friendsOnly';
+  const minute = new Date(Date.now() - 60_000).toISOString();
+  const { data: dup } = await admin.from('inbox').select('id').eq('user_id', t.id).eq('kind', 'invite').contains('data', { roomId: room.id }).gte('created_at', minute).limit(1);
+  if (dup?.length) return 'already';
+  const { count } = await admin.from('inbox').select('*', { count: 'exact', head: true }).eq('user_id', t.id).eq('kind', 'invite').gte('created_at', minute);
+  if ((count ?? 0) >= 3) return 'slow';
+  const name = displayName({ ...p, privacy: privacyOf(p) });
+  await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, mode: room.config?.mode ?? null, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0 } });
+  return 'sent';
+}
+
 export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promise<unknown>> = {
   async presence(user, _p, body) {
     const where = typeof body.where === 'string' ? body.where.slice(0, 60) : null;
@@ -287,26 +312,55 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     const hidden = new Set((bl ?? []).map((b) => (b.blocker === user.id ? b.blocked : b.blocker)));
     const { data: fr } = await admin.from('friends').select('friend_id').eq('user_id', user.id);
     const friends = new Set((fr ?? []).map((f) => f.friend_id));
-    const list = (data ?? []).filter((x) => !hidden.has(x.id) && !privacyOf(x).hideOnline && !x.age_blocked).map((x) => ({ ...publicCard(x), friend: friends.has(x.id) }));
+    const list = (data ?? [])
+      .filter((x) => !hidden.has(x.id) && !privacyOf(x).hideOnline && !x.age_blocked)
+      .map((x) => {
+        const pol = privacyOf(x).invites ?? 'all';
+        // Davet edilebilir mi (davetleri kapali / sadece arkadaslarindan)
+        const inviteOk = pol === 'all' || (pol === 'friends' && friends.has(x.id));
+        return { ...publicCard(x), friend: friends.has(x.id), inviteOk };
+      });
     list.sort((a, b) => Number(b.friend) - Number(a.friend));
     return { players: list };
   },
 
   async inviteToRoom(user, p, body) {
-    const t = await mustProfile(body.userId);
-    if (await isBlockedEither(user.id, t.id)) throw new HttpError(403, 'blocked');
-    const { data: room } = await admin.from('rooms').select('id,game,status,host,salon,stake').eq('id', body.roomId).maybeSingle();
-    if (!room || room.status !== 'waiting') throw new HttpError(409, 'room not open');
-    // Sadece masa sahibi davet gonderebilir
-    if (room.host !== user.id) throw new HttpError(403, 'invite:notHost');
-    // Ayni oyuncuya ayni masa icin tek davet
-    const { data: dup } = await admin.from('inbox').select('id').eq('user_id', t.id).eq('kind', 'invite').contains('data', { roomId: room.id }).limit(1);
-    if (dup?.length) return { ok: true, already: true };
-    const since = new Date(Date.now() - 60_000).toISOString();
-    const { count } = await admin.from('inbox').select('*', { count: 'exact', head: true }).eq('user_id', t.id).eq('kind', 'invite').gte('created_at', since);
-    if ((count ?? 0) >= 3) throw new HttpError(429, 'invite:slow');
-    const name = displayName({ ...p, privacy: privacyOf(p) });
-    await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0 } });
+    const room = await inviteRoom(user, body.roomId);
+    const r = await sendInvite(user, p, room, String(body.userId));
+    if (r === 'off' || r === 'friendsOnly') throw new HttpError(403, `invite:${r}`);
+    if (r === 'blocked') throw new HttpError(403, 'blocked');
+    if (r === 'slow') throw new HttpError(429, 'invite:slow');
+    return { ok: true, already: r === 'already' };
+  },
+
+  /** Masa sahibi: secilen (ya da listedeki tum) oyunculari tek seferde davet eder (en fazla 20). */
+  async inviteMany(user, p, body) {
+    const room = await inviteRoom(user, body.roomId);
+    const ids = (Array.isArray(body.userIds) ? body.userIds : []).map(String).filter((x: string) => x && x !== user.id);
+    const uniq = [...new Set(ids)].slice(0, 20) as string[];
+    let sent = 0;
+    let skipped = 0;
+    for (const id of uniq) {
+      const r = await sendInvite(user, p, room, id).catch(() => 'err');
+      if (r === 'sent') sent++;
+      else skipped++;
+    }
+    return { sent, skipped };
+  },
+
+  /** Davet edilen oyuncu daveti reddeder: masa sahibi "X reddetti" gorur. */
+  async inviteReply(user, p, body) {
+    const id = Number(body.id);
+    const { data: it } = await admin.from('inbox').select('id,data').eq('id', id).eq('user_id', user.id).eq('kind', 'invite').maybeSingle();
+    if (!it) return { ok: true };
+    await admin.from('inbox').update({ read_at: new Date().toISOString() }).eq('id', id);
+    if (body.accept || !it.data?.roomId || it.data?.tournament || it.data?.watch) return { ok: true };
+    const { data: room } = await admin.from('rooms').select('id,status,declines').eq('id', it.data.roomId).maybeSingle();
+    if (room?.status === 'waiting') {
+      const name = displayName({ ...p, privacy: privacyOf(p) });
+      const declines = [...(room.declines ?? []), { name, at: Date.now() }].slice(-20);
+      await admin.from('rooms').update({ declines }).eq('id', room.id);
+    }
     return { ok: true };
   },
 

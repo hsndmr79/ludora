@@ -49,8 +49,10 @@ async function sha256(text: string) {
 let clubWeekChecked = '';
 /** Bu kadar sure "buradayim" demeyen oyuncunun yerine hemen bot gecer (sonuc yine o oyuncuya yazilir). */
 const DISCONNECT_MS = 25_000;
-/** Masa dolunca oyunculardan "Baslat" onayi beklenir; gelmezse bu sure sonunda oyun kendiliginden baslar. */
-const READY_MS = 59_000;
+/** Masa dolunca 10 sn geri sayim; sayim bitince oyun kendiliginden baslar (biri kalkarsa sayim durur). */
+const READY_MS = 10_000;
+/** Oyun bittikten sonra "Devam Et" icin taninan sure (istemci 15 sn gosterir; ag gecikmesi payi). */
+const CONTINUE_MS = 45_000;
 
 /** Baglantisi kopan oyuncunun yerine bot oturtur; oyuncu "away" olarak koltukta kayitli kalir (geri donebilir). */
 async function makeAway(roomId: string, seat: any, game: string) {
@@ -67,7 +69,7 @@ async function makeAway(roomId: string, seat: any, game: string) {
   await track(seat.user_id, 'abandon', { reason: 'disconnect' }, game);
 }
 
-/** Masa doldu: tek gercek oyuncu varsa hemen baslar, yoksa herkesten "Baslat" onayi beklenir. */
+/** Masa doldu: tek gercek oyuncu varsa hemen baslar, yoksa 10 sn geri sayim baslar. */
 async function beginReady(room: any, seats: any[]) {
   const humans = seats.filter((s) => s.user_id && !s.is_bot);
   if (humans.length <= 1 || room.tournament_id) return startGame(room, seats);
@@ -453,7 +455,103 @@ async function setPhoto(user: any, _p: any, body: any) {
 /** Masa acildiktan sonra oyuncu bekleme suresi; dolmazsa bos sandalyelere bot oturur. */
 const TABLE_WAIT_MS = 120_000;
 
+/** Bos sandalyelere bot oturtur; masa dolarsa geri sayim baslar. */
+async function fillBots(room: any) {
+  const { seats } = await loadRoom(room.id);
+  for (const s of seats.filter((x) => !x.user_id && !x.is_bot)) {
+    await admin
+      .from('room_seats')
+      .update({ is_bot: true, name: `${BOT_NAMES[s.seat % BOT_NAMES.length]}` })
+      .eq('room_id', room.id)
+      .eq('seat', s.seat)
+      .is('user_id', null);
+  }
+  const after = (await loadRoom(room.id)).seats;
+  const { data: fresh } = await admin.from('rooms').select('status').eq('id', room.id).single();
+  if (fresh?.status === 'waiting' && after.every((s) => s.user_id || s.is_bot)) await beginReady(room, after);
+}
+
+/** Bu oyunda acik/oynanan masalarin kullanmadigi en kucuk masa numarasi (tercih edilen numara bossa o). */
+async function freeTableNo(game: string, prefer?: number | null) {
+  const { data: used } = await admin.from('rooms').select('table_no').eq('game', game).in('status', ['waiting', 'playing']).not('table_no', 'is', null);
+  const taken = new Set((used ?? []).map((r: any) => r.table_no));
+  if (prefer && !taken.has(prefer)) return prefer;
+  let n = 1;
+  while (taken.has(n)) n++;
+  return n;
+}
+
 const ROOM_OPS = {
+  /** Masa sahibi: beklemeden bos sandalyelere bot oturtup oyunu baslatir. */
+  async fillBots(user, _p, body) {
+    const { room } = await loadRoom(body.roomId);
+    if (room.host !== user.id) throw new HttpError(403, 'notHost');
+    if (room.status !== 'waiting' || room.ready_at) return { ok: true };
+    await fillBots(room);
+    return { ok: true };
+  },
+
+  /** Oyun bitti, "Devam Et": ayni masa numarasi ve ayarlarla yeni oyun; oyuncu ayni koltuga oturur.
+   *  Ilk devam eden yeni masayi acar, digerleri ona katilir. Bos kalan koltuklar davet / lobi / bot ile dolar. */
+  async continue(user, prof, body) {
+    const { room, seats } = await loadRoom(body.roomId);
+    if (room.status !== 'finished' || room.tournament_id) throw new HttpError(409, 'continue:closed');
+    if (Date.now() - new Date(room.updated_at).getTime() > CONTINUE_MS) throw new HttpError(409, 'continue:late');
+    const mine = seats.find((s) => s.user_id === user.id || s.away_user === user.id);
+    if (!mine) throw new HttpError(403, 'not seated');
+    const cfg = await getConfig();
+    checkSalon(salonOf(room.salon, cfg.economy.salons), prof, room.stake);
+    let nextId: string | null = room.next_room;
+    if (!nextId) {
+      const passRoom = room.pass_room ?? null;
+      const { data: secret } = await admin.from('room_secrets').select('pass_hash').eq('room_id', room.id).maybeSingle();
+      const { data: nr, error } = await admin
+        .from('rooms')
+        .insert({
+          game: room.game,
+          table_no: await freeTableNo(room.game, room.table_no),
+          config: room.config,
+          seats: room.seats,
+          host: user.id,
+          is_private: room.is_private,
+          salon: room.salon,
+          stake: room.stake,
+          spectators: room.spectators !== false,
+          bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString(),
+          pass_room: secret ? (passRoom ?? room.id) : null,
+        })
+        .select()
+        .single();
+      if (error) throw new HttpError(500, error.message);
+      await admin.from('room_seats').insert(Array.from({ length: room.seats }, (_, i) => ({ room_id: nr.id, seat: i, user_id: null, name: null })));
+      if (secret) await admin.from('room_secrets').insert({ room_id: nr.id, pass_hash: secret.pass_hash });
+      const { data: claimed } = await admin.from('rooms').update({ next_room: nr.id }).eq('id', room.id).is('next_room', null).select('id');
+      if (claimed?.length) nextId = nr.id;
+      else {
+        // Ayni anda baska biri de acti: onunkini kullan
+        await admin.from('rooms').delete().eq('id', nr.id);
+        const { data: again } = await admin.from('rooms').select('next_room').eq('id', room.id).single();
+        nextId = again?.next_room ?? null;
+      }
+    }
+    if (!nextId) throw new HttpError(409, 'continue:closed');
+    const next = await loadRoom(nextId);
+    if (next.room.status !== 'waiting') throw new HttpError(409, 'continue:started');
+    const already = next.seats.find((s) => s.user_id === user.id);
+    if (already) return { roomId: nextId, seat: already.seat };
+    const free = next.seats.find((s) => s.seat === mine.seat && !s.user_id && !s.is_bot) ?? next.seats.find((s) => !s.user_id && !s.is_bot);
+    if (!free) throw new HttpError(409, 'continue:full');
+    const name = displayName({ ...prof, privacy: privacyOf(prof) });
+    const { data: taken } = await admin.from('room_seats').update({ user_id: user.id, name, last_seen: new Date().toISOString() }).eq('room_id', nextId).eq('seat', free.seat).is('user_id', null).select();
+    if (!taken?.length) throw new HttpError(409, 'seat taken, try again');
+    // Masa sahibi: eski masanin sahibi devam ettiyse o; yoksa ilk devam eden
+    const seatedIds = new Set(next.seats.filter((s) => s.user_id).map((s) => s.user_id));
+    if (user.id === room.host || !seatedIds.has(next.room.host)) await admin.from('rooms').update({ host: user.id }).eq('id', nextId);
+    const after = (await loadRoom(nextId)).seats;
+    if (after.every((s) => s.user_id || s.is_bot)) await beginReady(next.room, after);
+    return { roomId: nextId, seat: free.seat };
+  },
+
   /** Oyun botu: oyuncu oyunu bota devreder (on) ya da geri alir (off). Sadece o oyun icin. */
   async autopilot(user, _p, body) {
     const { room, seats } = await loadRoom(body.roomId);
@@ -668,10 +766,7 @@ Deno.serve(async (req) => {
       const name = prof.nickname || prof.pi_username ? displayName({ ...prof, privacy: privacyOf(prof) }) : cleanName(body.name);
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       // Masa numarasi: bu oyunda acik/oynanan masalarin kullanmadigi en kucuk numara
-      const { data: used } = await admin.from('rooms').select('table_no').eq('game', body.game).in('status', ['waiting', 'playing']).not('table_no', 'is', null);
-      const taken = new Set((used ?? []).map((r: any) => r.table_no));
-      let tableNo = 1;
-      while (taken.has(tableNo)) tableNo++;
+      const tableNo = await freeTableNo(body.game);
       const { data: room, error } = await admin
         .from('rooms')
         .insert({ game: body.game, table_no: tableNo, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false, bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() })
@@ -691,7 +786,7 @@ Deno.serve(async (req) => {
       if (mine) return json(req, { roomId: room.id, seat: mine.seat });
       if (room.status !== 'waiting') throw new HttpError(409, 'room not open');
       const { data: secret } = await admin.from('room_secrets').select('pass_hash').eq('room_id', room.id).maybeSingle();
-      if (secret && secret.pass_hash !== (await sha256(`${room.id}:${String(body.password ?? '').slice(0, 16)}`))) {
+      if (secret && secret.pass_hash !== (await sha256(`${room.pass_room ?? room.id}:${String(body.password ?? '').slice(0, 16)}`))) {
         // Masa sahibinin davet ettigi oyuncu sifre sormadan oturur (son 30 dk icindeki davet)
         const since = new Date(Date.now() - 30 * 60_000).toISOString();
         const { data: inv } = await admin.from('inbox').select('id').eq('user_id', user.id).eq('kind', 'invite').contains('data', { roomId: room.id }).gte('created_at', since).limit(1);
@@ -737,6 +832,11 @@ Deno.serve(async (req) => {
         if (humans.length <= 1) await admin.from('rooms').delete().eq('id', room.id);
         else {
           await admin.from('room_seats').update({ user_id: null, name: null }).eq('room_id', room.id).eq('seat', mine.seat);
+          // Masa sahibi kalktiysa sahiplik masada kalan siradaki oyuncuya gecer
+          if (room.host === user.id) {
+            const heir = humans.find((s) => s.user_id !== user.id && !s.is_bot);
+            if (heir) await admin.from('rooms').update({ host: heir.user_id }).eq('id', room.id);
+          }
           // Baslat onayi sirasinda biri kalktiysa onay iptal; masa tekrar oyuncu bekler
           if (room.ready_at) await admin.from('rooms').update({ ready_at: null, ready_seats: [], bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() }).eq('id', room.id);
         }
@@ -817,18 +917,7 @@ Deno.serve(async (req) => {
           else await admin.from('rooms').update({ ready_at: null, ready_seats: [] }).eq('id', room.id);
         }
       } else if (room.status === 'waiting' && new Date(room.bots_at).getTime() <= Date.now()) {
-        const empties = seats.filter((s) => !s.user_id && !s.is_bot);
-        for (const s of empties) {
-          await admin
-            .from('room_seats')
-            .update({ is_bot: true, name: `${BOT_NAMES[s.seat % BOT_NAMES.length]}` })
-            .eq('room_id', room.id)
-            .eq('seat', s.seat)
-            .is('user_id', null);
-        }
-        const after = (await loadRoom(room.id)).seats;
-        const { data: fresh } = await admin.from('rooms').select('status').eq('id', room.id).single();
-        if (fresh?.status === 'waiting' && after.every((s) => s.user_id || s.is_bot)) await beginReady(room, after);
+        await fillBots(room);
       } else if (room.status === 'playing') {
         // Sessiz kalan (baglantisi kopan) oyuncularin yerine hemen bot gecer
         for (const s of seats) if (s.user_id && !s.is_bot && s.user_id !== user.id && Date.now() - new Date(s.last_seen).getTime() > DISCONNECT_MS) await makeAway(room.id, s, room.game);
