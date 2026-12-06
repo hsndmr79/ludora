@@ -11,6 +11,7 @@ const PERSONA_PHOTO: Record<string, string> = {
   'Nuri Dayı': '/bots/nuri.webp',
   'Ayşe Abla': '/bots/ayse.webp',
   'Recep Abi': '/bots/recep.webp',
+  'Selma Hanım': '/bots/selma.webp',
 };
 
 function faceFor(name: string) {

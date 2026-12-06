@@ -368,8 +368,8 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
               <stop offset="1" style={{ stopColor: 'var(--tv-3, #143628)' }} />
             </linearGradient>
             <linearGradient id="tv-light" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#f4ead3" />
-              <stop offset="1" stopColor="#d6c194" />
+              <stop offset="0" style={{ stopColor: 'var(--tv-tri-1, #f4ead3)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--tv-tri-2, #d6c194)' }} />
             </linearGradient>
             <linearGradient id="tv-dark" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#a3352a" />
@@ -389,6 +389,13 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
             <pattern id="tv-grain" patternUnits="userSpaceOnUse" width="600" height="300">
               <image href="/tex/grain.webp" width="600" height="300" />
             </pattern>
+            {/* Gemini dokulari: ceviz cerceve, akcaagac oyun alani */}
+            <pattern id="tv-walnut" patternUnits="userSpaceOnUse" width="320" height="320">
+              <image href="/tex/walnut.webp" width="320" height="320" preserveAspectRatio="none" />
+            </pattern>
+            <pattern id="tv-maple" patternUnits="userSpaceOnUse" width="420" height="420">
+              <image href="/tex/maple.webp" width="420" height="420" preserveAspectRatio="none" />
+            </pattern>
             <pattern id="tv-suede" patternUnits="userSpaceOnUse" width="180" height="180">
               <image href="/tex/noise.webp" width="180" height="180" />
             </pattern>
@@ -396,13 +403,16 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
 
           <g transform={land ? undefined : `translate(${H} 0) rotate(90)`}>
             <rect x="0" y="0" width={W} height={H} rx="22" fill="url(#tv-wood)" />
-            <rect x="0" y="0" width={W} height={H} rx="22" fill="url(#tv-grain)" pointerEvents="none" />
+            <rect x="0" y="0" width={W} height={H} rx="22" fill="url(#tv-walnut)" pointerEvents="none" />
             <rect x="6" y="6" width={W - 12} height={H - 12} rx="18" fill="none" stroke="#e2b85a" strokeOpacity="0.9" strokeWidth="3" />
             <rect x={L0} y={TOP} width={BAR_L - L0} height={BOT - TOP} rx="6" fill="url(#tv-field)" />
             <rect x={BAR_R} y={TOP} width={R0 - BAR_R} height={BOT - TOP} rx="6" fill="url(#tv-field)" />
             <rect x={L0} y={TOP} width={BAR_L - L0} height={BOT - TOP} rx="6" fill="url(#tv-suede)" pointerEvents="none" />
             <rect x={BAR_R} y={TOP} width={R0 - BAR_R} height={BOT - TOP} rx="6" fill="url(#tv-suede)" pointerEvents="none" />
-            <rect x={BAR_L} y={TOP - 8} width={BAR_R - BAR_L} height={BOT - TOP + 16} fill="#5a331b" />
+            {/* Varsayilan masada akcaagac alan (magaza masasi secilince gizlenir) */}
+            <rect className="tv-maple" x={L0} y={TOP} width={BAR_L - L0} height={BOT - TOP} rx="6" fill="url(#tv-maple)" pointerEvents="none" />
+            <rect className="tv-maple" x={BAR_R} y={TOP} width={R0 - BAR_R} height={BOT - TOP} rx="6" fill="url(#tv-maple)" pointerEvents="none" />
+            <rect x={BAR_L} y={TOP - 8} width={BAR_R - BAR_L} height={BOT - TOP + 16} fill="url(#tv-walnut)" />
             <SedefInlay />
             <rect x={BAR_L + 4} y={TOP - 8} width={BAR_R - BAR_L - 8} height={BOT - TOP + 16} fill="none" stroke="#3a2010" strokeWidth="2" />
             <rect x="906" y={TOP} width="84" height={(BOT - TOP) / 2 - 6} rx="8" fill="#3a2717" />
@@ -460,10 +470,8 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                       <circle r={R + 1} cy="5" fill="#000" opacity="0.4" />
                       <circle r={R} cy="2.6" fill={d === 0 ? '#9c8558' : '#000'} />
                       <circle r={R} fill={`url(#tv-c${d})`} />
-                      <circle r={R - 3} fill="none" stroke="#fff" strokeWidth="1.6" opacity={d === 0 ? 0.55 : 0.18} />
-                      <circle r={R - 8} fill="none" stroke={d === 0 ? '#b8a275' : '#000'} strokeWidth="2" opacity="0.7" />
-                      <circle r={R - 16} fill="none" stroke={d === 0 ? '#fffaf0' : '#9a9a9a'} strokeWidth="1.2" opacity={d === 0 ? 0.6 : 0.5} />
-                      <ellipse cx={-R * 0.28} cy={-R * 0.4} rx={R * 0.48} ry={R * 0.2} fill="#fff" opacity={d === 0 ? 0.6 : 0.2} transform={`rotate(-22 ${-R * 0.28} ${-R * 0.4})`} />
+                      {/* Gemini mermer pul */}
+                      <image href={d === 0 ? '/tex/checker-white.webp' : '/tex/checker-dark.webp'} x={-R} y={-R} width={R * 2} height={R * 2} />
                       {(isSrc || isSel) && <circle r={R + 4} fill="none" stroke="#f2795b" strokeWidth={isSel ? 6 : 4} className={isSel ? '' : 'tv-pulse'} />}
                     </g>
                   );

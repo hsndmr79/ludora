@@ -688,3 +688,7 @@ html:not([data-tile]), html[data-tile=''] { --tback-1: #2a8a7c; --tback-2: #0f5a
 .canak__rim, .canak__body, .canak__stack { display: none !important; }
 .oseat__rack { background: url('/tex/walnut.webp') center / 120px repeat, #5a3418 !important; }
 .oseat__rack i { background: linear-gradient(180deg, var(--tback-1), var(--tback-2) 60%, var(--tback-3)) !important; box-shadow: inset 0 0 0 0.5px rgba(226, 184, 90, 0.6); }
+
+/* ===== Tavla: ceviz cerceve, akcaagac alan, mermer pullar (Gemini) ===== */
+html[data-table]:not([data-table='']) .tv-maple { display: none; }
+html:not([data-table]) .tavla, html[data-table=''] .tavla { --tv-tri-1: #6e3d1d; --tv-tri-2: #3f1f0c; }
