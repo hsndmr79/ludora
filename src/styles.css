@@ -925,3 +925,8 @@ body {
 .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .roomlist__stake { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #f3c969; }
 .roomlist__stake .chipicon { width: 12px; height: 12px; }
+
+/* Yeni amblem: acilis ekrani ve ust kosedeki kucuk logo */
+.splash__name:has(.splash__logo) { margin: 0 0 10px; line-height: 0; }
+.splash__logo { display: block; width: min(64vw, 260px); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.home__logo { border-radius: 0; box-shadow: none; flex: none; object-fit: contain; }

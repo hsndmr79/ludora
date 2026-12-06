@@ -205,8 +205,12 @@ function Splash() {
   const { t } = useTranslation();
   return (
     <main className="splash">
-      <img className="splash__icon" src="/ludora-icon.svg" alt="" width={144} height={144} />
-      <h1 className="splash__name">Ludora</h1>
+      <h1 className="splash__name">
+        <picture>
+          <source srcSet="/ludora-logo.webp" type="image/webp" />
+          <img className="splash__logo" src="/ludora-logo.png" alt="Ludora" width={932} height={931} />
+        </picture>
+      </h1>
       <p className="splash__tagline">{t('app.tagline')}</p>
       <div className="splash__loader" role="progressbar" aria-label={t('app.preparing')}>
         <span />

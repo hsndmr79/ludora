@@ -19,7 +19,7 @@ export function BlockedScreen({ kind }: { kind: 'age' | 'suspended' }) {
   };
   return (
     <main className="home gate">
-      <img src="/ludora-icon.svg" alt="" width={72} height={72} className="gate__logo" />
+      <img src="/ludora-logo.webp" alt="Ludora" width={120} height={120} className="gate__logo" />
       <h1 className="gate__title">{kind === 'age' ? t('blocked.ageTitle') : t('blocked.suspendedTitle')}</h1>
       <p className="gate__text">{kind === 'age' ? t('blocked.age') : t('blocked.suspended')}</p>
       {kind === 'suspended' && prof?.profile && <p className="field__hint">{t('blocked.reasonHint')}</p>}

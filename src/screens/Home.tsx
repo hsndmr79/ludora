@@ -1,4 +1,3 @@
-import { BrandLogo } from '../ui/BrandLogo';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
@@ -77,7 +76,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   return (
     <main className="home home--tabs">
       <header className="home__top">
-        <img src="/ludora-icon.svg" alt="" width={40} height={40} className="home__logo" />
+        <img src="/ludora-logo.webp" alt="" width={48} height={48} className="home__logo" />
         <div className="home__brand">
           <strong>Ludora</strong>
           <span>{t('app.tagline')}</span>
@@ -100,10 +99,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
           </svg>
         </button>
       </header>
-
-      <div className="home__hero">
-        <BrandLogo width="min(80vw, 320px)" />
-      </div>
 
       {onlineAvailable && prof?.flags?.piLogin && prof.profile && !prof.profile.verified && (
         <button
