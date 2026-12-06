@@ -503,6 +503,9 @@ export function drawAim(ctx: CanvasRenderingContext2D, cx: number, cy: number, d
   ctx.restore();
 }
 
+const cueImg: HTMLImageElement | null = typeof Image !== 'undefined' ? new Image() : null;
+if (cueImg) cueImg.src = '/pool/cue.webp';
+
 /** Istaka: beyazin arkasinda, guce gore geri cekilmis. */
 export function drawCue(ctx: CanvasRenderingContext2D, cx: number, cy: number, dx: number, dy: number, pull: number) {
   const gap = R + 1 + pull * 22;
@@ -511,6 +514,23 @@ export function drawCue(ctx: CanvasRenderingContext2D, cx: number, cy: number, d
   const sy = cy - dy * gap;
   const ex = sx - dx * len;
   const ey = sy - dy * len;
+  if (cueImg?.complete && cueImg.naturalWidth) {
+    // Gemini ıstaka: gorselde uc sagda; +x eksenini nisan yonune cevir, ucu beyazin arkasina koy
+    const th = (len * 28) / 900;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(sx + 1.2, sy + 1.8);
+    ctx.lineTo(ex + 1.2, ey + 1.8);
+    ctx.stroke();
+    ctx.translate(sx, sy);
+    ctx.rotate(Math.atan2(dy, dx));
+    ctx.drawImage(cueImg, -len, -th / 2, len, th);
+    ctx.restore();
+    return;
+  }
   ctx.save();
   // golge
   ctx.strokeStyle = 'rgba(0,0,0,0.3)';

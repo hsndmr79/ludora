@@ -494,16 +494,16 @@ function Welcome({ chips, onDone }: { chips: number; onDone: () => void }) {
   const { t, i18n } = useTranslation();
   const [step, setStep] = useState(0);
   const steps = [
-    { icon: '👋', title: t('welcome.s1t'), body: t('welcome.s1b', { n: formatCompact(chips, i18n.language) }) },
-    { icon: '☕', title: t('welcome.s2t'), body: t('welcome.s2b') },
-    { icon: '✅', title: t('welcome.s3t'), body: t('welcome.s3b') },
+    { icon: '/icons/welcome-chest.webp', title: t('welcome.s1t'), body: t('welcome.s1b', { n: formatCompact(chips, i18n.language) }) },
+    { icon: '/icons/welcome-table.webp', title: t('welcome.s2t'), body: t('welcome.s2b') },
+    { icon: '/icons/welcome-seal.webp', title: t('welcome.s3t'), body: t('welcome.s3b') },
   ];
   const cur = steps[step];
   return (
     <Modal title="" onClose={onDone}>
       <div className="welcome">
         <div className="welcome__icon" aria-hidden="true">
-          {cur.icon}
+          <img src={cur.icon} width="96" height="96" alt="" />
         </div>
         <h2>{cur.title}</h2>
         <p>{cur.body}</p>

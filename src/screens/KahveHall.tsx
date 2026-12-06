@@ -40,16 +40,14 @@ export function KahveHall({ game, rooms, icon, isFull, canSit, onJoin, onWatch }
       </div>
       <div className="hall__floor">
         <div className="hall__ocak" aria-hidden="true">
-          <span className="hall__samovar">♨️</span>
+          <img className="hall__samovar" src="/icons/samovar.webp" alt="" />
           <span className="hall__steam">
             <i />
             <i />
           </span>
           <small>{t('hall.ocak')}</small>
         </div>
-        <span className="hall__waiter" aria-hidden="true">
-          👨<em>☕</em>
-        </span>
+        <img className="hall__waiter" src="/icons/waiter.webp" alt="" aria-hidden="true" />
         <div className="hall__tables">
           {rooms.map((r) => {
             const playing = r.status === 'playing';
