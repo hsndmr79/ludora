@@ -58,7 +58,7 @@ export function publicCard(p: any) {
 
 /** Kanal yazma yetkisi: lobi herkese, masa sohbeti sadece oturanlara, izleyici sohbeti izleyicilere. */
 async function canWrite(userId: string, channel: string) {
-  if (channel === 'lobby' || /^lobby:(pisti|tavla|okey|okey101):(acemi|orta|usta|vip)$/.test(channel)) return true;
+  if (channel === 'lobby' || /^lobby:(pisti|tavla|okey|canak|okey101|batak|poker):(acemi|orta|usta|vip)$/.test(channel)) return true;
   const m = /^(room|spec):([0-9a-f-]{36})$/.exec(channel);
   if (m) {
     const { data: seat } = await admin.from('room_seats').select('seat').eq('room_id', m[2]).eq('user_id', userId).limit(1);

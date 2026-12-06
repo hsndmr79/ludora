@@ -1,5 +1,7 @@
 // Cevrimici oyun salonu: misafir adi, acik masalar, masa acma, hizli oyun, bekleme ekrani.
 import { KahveHall } from './KahveHall';
+import { DEFAULT_BATAK, HAND_OPTIONS } from '../games/batak/engine';
+import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
@@ -22,9 +24,11 @@ const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
 const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
 const OkeyOnline = lazy(() => import('../games/okey/OkeyOnline'));
 const Okey101Online = lazy(() => import('../games/okey101/Okey101Online'));
+const BatakOnline = lazy(() => import('../games/batak/BatakOnline'));
+const PokerOnline = lazy(() => import('../games/poker/PokerOnline'));
 
 /** Lobi kimligi: 'canak' sunucuda 'okey' oyunudur (mode: canak), ama kendi lobisi, sohbeti ve masa listesi vardir. */
-export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101';
+export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker';
 type GameId = Exclude<OnlineGameId, 'canak'>;
 const serverGame = (g: OnlineGameId): GameId => (g === 'canak' ? 'okey' : g);
 
@@ -43,6 +47,8 @@ function describe(t: any, game: GameId, config: any): string {
   if (game === 'tavla') return t('tavla.matchTo', { n: config.matchLength });
   if (game === 'okey') return config.mode === 'canak' ? t('okey.modeCanak') : t('okey.modeClassic');
   if (game === 'okey101') return `${t('home.handsN', { n: config.hands })} · ${config.teams ? t('home.teams') : t('home.solo')}`;
+  if (game === 'batak') return t('home.handsN', { n: config.hands });
+  if (game === 'poker') return `${t('home.playersN', { n: config.players })} · ${t('poker.blinds', { sb: 10, bb: 20 })}`;
   if (game === 'pisti') {
     const p = `${t('home.playersN', { n: config.players })}${config.players === 4 ? ` · ${config.teams ? t('home.teams') : t('home.solo')}` : ''}`;
     return `${p} · ${t('pisti.target')} ${config.target}`;
@@ -75,6 +81,8 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
   const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
+  const [batakHands, setBatakHands] = useState(DEFAULT_BATAK.hands);
+  const [pokerSeats, setPokerSeats] = useState(DEFAULT_POKER.players);
   const [ready, setReady] = useState(false);
   const [myId, setMyId] = useState<string | null>(null);
   const [salon, setSalon] = useState<SalonId>('acemi');
@@ -192,7 +200,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength } : sg === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength } : sg === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : game === 'batak' ? { hands: batakHands } : game === 'poker' ? { players: pokerSeats } : { players, teams: players === 4 && teams, target } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -300,8 +308,33 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
       )}
 
       {create && (
-        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : sg === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
-          {sg === 'okey' ? (
+        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : sg === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : game === 'batak' ? 'batakSetup' : game === 'poker' ? 'pokerSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
+          {game === 'batak' ? (
+            <div className="field">
+              <span className="field__label">{t('home.batakHands')}</span>
+              <div className="seg">
+                {HAND_OPTIONS.map((n) => (
+                  <button key={n} className={batakHands === n ? 'is-on' : ''} onClick={() => setBatakHands(n)}>
+                    {t('home.handsN', { n })}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : game === 'poker' ? (
+            <>
+              <div className="field">
+                <span className="field__label">{t('home.pokerSeats')}</span>
+                <div className="seg">
+                  {SEAT_OPTIONS.map((n) => (
+                    <button key={n} className={pokerSeats === n ? 'is-on' : ''} onClick={() => setPokerSeats(n)}>
+                      {t('home.playersN', { n })}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="field__hint">{t('home.pokerNote')}</p>
+            </>
+          ) : sg === 'okey' ? (
             <p className="field__hint">{okeyMode === 'canak' ? t('home.okeyNoteCanak') : t('home.okeyNote')}</p>
           ) : game === 'okey101' ? (
             <>
@@ -620,10 +653,11 @@ function SalonTabs({ value, onChange }: { value: SalonId; onChange: (s: SalonId)
   );
 }
 
-const GAME_ICON: Record<GameId, string> = { pisti: '🃏', tavla: '🎲', okey: '🀄', okey101: '💯' };
+const GAME_ICON: Record<GameId, string> = { pisti: '🃏', tavla: '🎲', okey: '🀄', okey101: '💯', batak: '♠️', poker: '💰' };
 /** Koltuk yeri: 0 = alt (masa sahibi); 2 kisilikte karsisi ust; 4 kisilikte saat yonunun tersine sag, ust, sol. */
 function seatPos(i: number, n: number) {
   if (n === 2) return i === 0 ? 'b' : 't';
+  if (n === 6) return ['b', 'rb', 'rt', 't', 'lt', 'lb'][i];
   return ['b', 'r', 't', 'l'][i % 4];
 }
 
@@ -852,6 +886,8 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'okey101' && <Okey101Online live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'batak' && <BatakOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'poker' && <PokerOnline live={live as any} roomId={roomId} onExit={onLeave} />}
       </Suspense>
     );
   }

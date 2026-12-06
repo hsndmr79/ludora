@@ -13,7 +13,7 @@ import { titleFor } from '../server/progress';
 import { GiftMenu } from '../shop/GiftMenu';
 
 type Relation = 'none' | 'friends' | 'sent' | 'received' | 'blocked';
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'] as const;
 
 export function PlayerCardHost({ onMessage }: { onMessage?: (userId: string) => void }) {
   const social = useSocial();

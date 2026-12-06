@@ -40,7 +40,7 @@ import {
 } from '../_shared/games.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const BOT_NAMES = ['Mira', 'Kaan', 'Leo', 'Ada'];
+const BOT_NAMES = ['Mira', 'Kaan', 'Leo', 'Ada', 'Deniz', 'Ece'];
 let seasonChecked = '';
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -56,7 +56,7 @@ const READY_MS = 59_000;
 async function makeAway(roomId: string, seat: any, game: string) {
   const { data: upd } = await admin
     .from('room_seats')
-    .update({ is_bot: true, name: `${seat.name ?? BOT_NAMES[seat.seat % 4]} (Bot)`, user_id: null, away_user: seat.user_id, away_name: seat.name })
+    .update({ is_bot: true, name: `${seat.name ?? BOT_NAMES[seat.seat % BOT_NAMES.length]} (Bot)`, user_id: null, away_user: seat.user_id, away_name: seat.name })
     .eq('room_id', roomId)
     .eq('seat', seat.seat)
     .eq('user_id', seat.user_id)
@@ -319,7 +319,7 @@ async function runBots(roomId: string, maxMoves = 12) {
 
 // ---------------- Hizli oyun, izleyici, foto ----------------
 
-const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 11, teams: false } };
+const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 11, teams: false }, batak: { hands: 5 }, poker: { players: 6 } };
 
 async function areFriends(a: string, b: string) {
   const { data } = await admin.from('friends').select('user_id').eq('user_id', a).eq('friend_id', b).limit(1);

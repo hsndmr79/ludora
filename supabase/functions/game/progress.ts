@@ -21,7 +21,7 @@ import {
 } from '../_shared/games.js';
 import { admin, getConfig, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101'];
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'];
 
 async function inbox(userId: string, kind: string, title: string, body: string, data: any = null) {
   await admin.from('inbox').insert({ user_id: userId, kind, title, body, data });

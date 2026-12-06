@@ -1,0 +1,494 @@
+/* ================= Poker: pisti.css masasinin uzerine ================= */
+.poker {
+  --bw: clamp(40px, 12.2vw, 72px); /* ortak kart genisligi */
+}
+
+/* Oval masa: koltuklar kenarda, masa biraz iceride */
+.poker .pk-table {
+  inset: 58px 42px 46px;
+  border-radius: 50% / 34%;
+}
+.poker .pk-table .ptable__felt {
+  background:
+    radial-gradient(50% 32% at 50% 46%, rgba(255, 244, 214, 0.22), transparent 72%),
+    radial-gradient(70% 60% at 50% 46%, #2b8f70 0%, #1c6e56 50%, #0e4436 100%);
+}
+.poker .felt-emblem {
+  top: 66%;
+  width: min(58%, 260px);
+  opacity: 0.1;
+}
+
+/* Orta: pot + ortak kartlar */
+.pk-center {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+.pk-pot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px 3px 6px;
+  border-radius: 999px;
+  background: rgba(8, 26, 20, 0.72);
+  border: 1px solid rgba(217, 174, 79, 0.55);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  min-height: 30px;
+}
+.pk-pot__label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3dfb4;
+}
+.pk-pot__val {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff6e6;
+  font-variant-numeric: tabular-nums;
+}
+.pk-board {
+  display: flex;
+  gap: 4px;
+}
+.pk-board__slot {
+  width: var(--bw);
+  aspect-ratio: 100 / 140;
+  border-radius: 9% / 6.4%;
+  border: 1.5px dashed rgba(246, 235, 217, 0.2);
+}
+.pk-board__slot.is-on {
+  border: 0;
+  animation: pk-flip 420ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) backwards;
+}
+.pk-board__slot .pcard,
+.pk-hole__card .pcard,
+.pk-seat__card .pcard {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 #e9e1cf, 0 2px 0 #cfc6b4, 0 3px 0 #b8ad96, 0 7px 12px rgba(0, 0, 0, 0.45);
+}
+.pk-board__slot.is-best .pcard,
+.pk-hole__card.is-best .pcard,
+.pk-seat__card.is-best .pcard {
+  box-shadow: 0 0 0 2px #ffd27a, 0 0 14px rgba(255, 210, 122, 0.9), 0 6px 10px rgba(0, 0, 0, 0.45);
+}
+@keyframes pk-flip {
+  from {
+    transform: translateY(-40px) scaleX(0.1);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scaleX(1.06);
+    opacity: 1;
+  }
+}
+
+/* ---------- 3D parlak casino jetonlari ---------- */
+.chips {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: calc(22px + 6 * 3px);
+  flex: none;
+  vertical-align: middle;
+}
+.chip3d {
+  --c: #eae6dc;
+  --e: #9a948a;
+  --s: #b23a2e;
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--k, 0) * 3px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.55), transparent 32%),
+    radial-gradient(circle, var(--c) 0 44%, var(--s) 45% 48%, var(--c) 49% 62%, transparent 63%),
+    repeating-conic-gradient(#fbf7ee 0 16deg, var(--c) 16deg 45deg);
+  box-shadow: 0 2px 0 var(--e), 0 3px 0 rgba(0, 0, 0, 0.35), 0 4px 5px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+.chip3d--1 { --c: #f1ede3; --e: #a39d90; --s: #6c6a63; }
+.chip3d--5 { --c: #d23b2c; --e: #7c1910; --s: #fbe7c6; }
+.chip3d--25 { --c: #2a9a5a; --e: #145230; --s: #fbe7c6; }
+.chip3d--100 { --c: #23272c; --e: #050607; --s: #e8c470; }
+.chip3d--500 { --c: #7a3cc2; --e: #3d176b; --s: #fbe7c6; }
+.chip3d--1000 { --c: #e2b440; --e: #85600f; --s: #fff4cf; }
+.chip3d--mini {
+  position: relative;
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+.chips--pot {
+  transform: scale(0.9);
+}
+
+/* ---------- Koltuklar ---------- */
+.pk-seat {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 78px;
+  transition: opacity 200ms ease;
+}
+.pk-seat .plate {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 5px 5px;
+  border-radius: 14px;
+  text-align: center;
+  width: 100%;
+}
+.pk-seat .plate__name {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 11px;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pk-seat .avatar {
+  width: 34px;
+  height: 34px;
+}
+.pk-stack {
+  font-weight: 900;
+  color: #ffe6a6 !important;
+}
+.pk-seat__cards {
+  display: flex;
+  height: 30px;
+  justify-content: center;
+}
+.pk-seat__card {
+  width: 22px;
+  margin: 0 -2px;
+}
+.pk-seat__card:first-child { transform: rotate(-7deg); }
+.pk-seat__card:last-child { transform: rotate(7deg); }
+.pk-seat__card.is-open {
+  width: 32px;
+  margin: -10px -3px 0;
+}
+.pk-seat.is-folded .plate,
+.pk-seat.is-out .plate {
+  opacity: 0.45;
+  filter: none;
+}
+.pk-seat.is-win .plate {
+  border-color: #ffd27a;
+  box-shadow: 0 0 0 2px #ffd27a, 0 0 18px rgba(255, 210, 122, 0.8);
+}
+.plate--win {
+  border-color: #ffd27a !important;
+  box-shadow: 0 0 0 2px #ffd27a, 0 0 18px rgba(255, 210, 122, 0.8) !important;
+}
+
+/* Koltuk yerleri (masa kenari) */
+.pk-seat--t { top: 0; left: 50%; transform: translateX(-50%); }
+.pk-seat--rt { top: 15%; right: 2px; }
+.pk-seat--lt { top: 15%; left: 2px; }
+.pk-seat--rb { top: 50%; right: 2px; }
+.pk-seat--lb { top: 50%; left: 2px; }
+.pk-seat--r { top: 34%; right: 2px; }
+.pk-seat--l { top: 34%; left: 2px; }
+
+/* Bahis jetonlari ve D dugmesi: masanin icine dogru */
+.pk-seat__bet {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.pk-seat--t .pk-seat__bet { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+.pk-seat--rt .pk-seat__bet,
+.pk-seat--rb .pk-seat__bet,
+.pk-seat--r .pk-seat__bet { right: calc(100% + 4px); top: 52%; flex-direction: row-reverse; }
+.pk-seat--lt .pk-seat__bet,
+.pk-seat--lb .pk-seat__bet,
+.pk-seat--l .pk-seat__bet { left: calc(100% + 4px); top: 52%; }
+.pk-bet {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  animation: pk-bet 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pk-bet b {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #fff6e6;
+  background: rgba(0, 0, 0, 0.55);
+}
+.pk-mybet {
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+.pk-dealer {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1a1a1a;
+  background: radial-gradient(circle at 40% 35%, #ffffff, #e9e3d6 60%, #bdb4a2);
+  box-shadow: 0 2px 0 #8c8473, 0 4px 6px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #d9ae4f;
+}
+@keyframes pk-bet {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Son hamle balonu */
+.pk-act {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: #3d4a55;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  animation: bb-pop 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  z-index: 2;
+}
+.pk-act--fold { background: #6b5a4a; }
+.pk-act--check { background: #2f6fb8; }
+.pk-act--call { background: #2a9a5a; }
+.pk-act--raise { background: #d0842a; }
+.pk-act--allin { background: linear-gradient(180deg, #ff6a4d, #b8241a); }
+@keyframes bb-pop {
+  from {
+    transform: translateX(-50%) scale(0.3);
+  }
+}
+
+/* ---------- Benim alanim ---------- */
+.pk-me .me__info {
+  gap: 10px;
+}
+.pk-hole {
+  position: relative;
+  display: flex;
+  margin-inline-start: auto;
+  padding-top: 6px;
+}
+.pk-hole__card {
+  width: clamp(54px, 16vw, 80px);
+  margin-left: -18px;
+  transform: rotate(calc((var(--i) - 0.5) * 9deg)) translateY(calc(var(--i) * 3px));
+  animation: deal-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 120ms);
+}
+.pk-hole__card:first-child {
+  margin-left: 0;
+}
+.pk-hole.is-folded .pk-hole__card {
+  opacity: 0.4;
+}
+.pk-handname {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 900;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #b9831e);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+.pk-status {
+  margin: 4px 6px 6px;
+  min-height: 18px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cream-dim);
+}
+.pk-status.is-on {
+  color: #ffe6a6;
+}
+
+/* Aksiyon cubugu: fiziksel basmali dugmeler */
+.pk-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr 1fr;
+  gap: 7px;
+  padding: 0 4px calc(8px + env(safe-area-inset-bottom));
+}
+.pk-actions.is-wait {
+  opacity: 0.55;
+}
+.pkbtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 50px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  --edge: #333;
+  box-shadow: 0 5px 0 var(--edge), 0 8px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.pkbtn small {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.9;
+}
+.pkbtn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--edge), 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.pkbtn:disabled {
+  filter: saturate(0.4) brightness(0.75);
+  cursor: default;
+}
+.pkbtn--fold { background: linear-gradient(180deg, #e2624a 0%, #b8352a 55%, #8e2219 100%); --edge: #5a130f; }
+.pkbtn--call { background: linear-gradient(180deg, #4cc77f 0%, #23934f 55%, #16703a 100%); --edge: #0d4423; }
+.pkbtn--raise { background: linear-gradient(180deg, #ffe08a 0%, #f0b93a 50%, #c2841a 100%); --edge: #7d5510; color: #3a2300; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.pkbtn--allin { background: linear-gradient(180deg, #8f5bd8 0%, #6331a8 55%, #4a2185 100%); --edge: #2a0f52; }
+.pkbtn--ghost { background: linear-gradient(180deg, #5d4a3a, #3a2c21); --edge: #1d140d; }
+.pkbtn--wide { grid-column: 1 / -1; }
+
+/* Artir: kaydirmali bahis cubugu */
+.pk-raise {
+  grid-column: 1 / -1;
+  padding: 10px 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2b1e14, #150e09);
+  box-shadow: 0 0 0 2px #e8c470, 0 0 0 4px #7a5418, 0 10px 20px rgba(0, 0, 0, 0.6);
+  animation: bp-up 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.pk-raise__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pk-quick {
+  padding: 5px 9px;
+  border: 1px solid rgba(232, 196, 112, 0.6);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffe6a6;
+  background: rgba(232, 196, 112, 0.12);
+  cursor: pointer;
+}
+.pk-raise__val {
+  margin-inline-start: auto;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffe6a6;
+  font-variant-numeric: tabular-nums;
+}
+.pk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  margin: 14px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0c24f 0 var(--p), rgba(255, 255, 255, 0.15) var(--p) 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+  outline: none;
+}
+.pk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.6), transparent 34%), radial-gradient(circle, #e2b440 0 44%, #fff4cf 45% 50%, #e2b440 51%);
+  box-shadow: 0 3px 0 #85600f, 0 5px 8px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+.pk-slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #e2b440;
+  box-shadow: 0 3px 0 #85600f, 0 5px 8px rgba(0, 0, 0, 0.5);
+}
+.pk-raise__btns {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+}
+@keyframes bp-up {
+  from {
+    transform: translateY(12px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+/* Kurallar: el siralamasi */
+.pk-ranks__title {
+  margin: 14px 0 6px;
+  color: #ffe6a6;
+}
+.pk-ranks {
+  margin: 0;
+  padding-inline-start: 22px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.pk-ranks span {
+  color: var(--cream-dim);
+}
+
+@media (min-width: 700px) {
+  .poker .pk-table { inset: 70px 16% 50px; }
+  .pk-seat--rt, .pk-seat--rb, .pk-seat--r { right: 6%; }
+  .pk-seat--lt, .pk-seat--lb, .pk-seat--l { left: 6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-board__slot.is-on,
+  .pk-bet,
+  .pk-act,
+  .pk-raise {
+    animation: none;
+  }
+}

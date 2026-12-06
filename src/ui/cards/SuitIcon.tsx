@@ -24,3 +24,12 @@ interface Props {
 export function SuitGlyph({ suit, x, y, size, fill }: Props) {
   return <path d={PATHS[suit]} fill={fill} transform={`translate(${x} ${y}) scale(${size / 100})`} />;
 }
+
+/** Tek basina renk simgesi (HTML icinde): koz gostergesi, ihale paneli, poker vb. */
+export function SuitMark({ suit, size = 18, className }: { suit: Suit; size?: number; className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
+      <path d={PATHS[suit]} fill={suit === 'H' || suit === 'D' ? '#d0342a' : '#1b2228'} />
+    </svg>
+  );
+}

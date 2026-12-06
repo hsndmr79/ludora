@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { TitleIcon } from './TitleBadge';
 import { TITLES } from '../server/progress';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'all'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'all'] as const;
 
 export default function BadgePreview() {
   const { t } = useTranslation();

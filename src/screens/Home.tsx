@@ -17,8 +17,10 @@ import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
 import { DEFAULT_OKEY, type OkeyConfig } from '../games/okey/engine';
 import type { Okey101Config } from '../games/okey101/engine';
+import { DEFAULT_BATAK, HAND_OPTIONS } from '../games/batak/engine';
+import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 
-type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101';
+type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
@@ -26,6 +28,8 @@ const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'okey', ready: true },
   { id: 'canak', ready: true },
   { id: 'okey101', ready: true },
+  { id: 'batak', ready: true },
+  { id: 'poker', ready: true },
 ];
 
 interface Props {
@@ -50,6 +54,9 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const [tavlaSetup, setTavlaSetup] = useState(false);
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
   const [setup101, setSetup101] = useState(false);
+  const [setupNew, setSetupNew] = useState<'batak' | 'poker' | null>(null);
+  const [batakHands, setBatakHands] = useState(DEFAULT_BATAK.hands);
+  const [pokerSeats, setPokerSeats] = useState(DEFAULT_POKER.players);
   const [chooser, setChooser] = useState<GameId | null>(null);
   const prof = useProfile();
   const [showDaily, setShowDaily] = useState(false);
@@ -119,9 +126,9 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : startOkey(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : startOkey(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
-              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
+              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
@@ -176,6 +183,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 if (chooser === 'tavla') setTavlaSetup(true);
                 if (chooser === 'okey' || chooser === 'canak') startOkey(chooser);
                 if (chooser === 'okey101') setSetup101(true);
+                if (chooser === 'batak' || chooser === 'poker') setSetupNew(chooser);
               }}
             >
               <strong>🤖 {t('home.practiceVsBot')}</strong>
@@ -190,6 +198,46 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             >
               <strong>📖 {t('home.learn')}</strong>
               <span>{t('home.learnDesc')}</span>
+            </button>
+          </div>
+        </Modal>
+      )}
+
+      {setupNew && (
+        <Modal title={t(setupNew === 'batak' ? 'home.batakSetup' : 'home.pokerSetup')} onClose={() => setSetupNew(null)}>
+          {setupNew === 'batak' ? (
+            <div className="field">
+              <span className="field__label">{t('home.batakHands')}</span>
+              <div className="seg">
+                {HAND_OPTIONS.map((n) => (
+                  <button key={n} className={batakHands === n ? 'is-on' : ''} onClick={() => setBatakHands(n)}>
+                    {t('home.handsN', { n })}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="field">
+              <span className="field__label">{t('home.pokerSeats')}</span>
+              <div className="seg">
+                {SEAT_OPTIONS.map((n) => (
+                  <button key={n} className={pokerSeats === n ? 'is-on' : ''} onClick={() => setPokerSeats(n)}>
+                    {t('home.playersN', { n })}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <p className="field__hint">{t(setupNew === 'batak' ? 'home.batakNote' : 'home.pokerNote')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setSetupNew(null)}>
+              {t('common.cancel')}
+            </button>
+            <button
+              className="btn"
+              onClick={() => (setupNew === 'batak' ? nav({ name: 'batak', config: { hands: batakHands } }) : nav({ name: 'poker', config: { ...DEFAULT_POKER, players: pokerSeats } }))}
+            >
+              {t('home.start')}
             </button>
           </div>
         </Modal>
@@ -365,6 +413,32 @@ function CanakArt() {
   );
 }
 
+function BatakArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <rect x="9" y="8" width="24" height="34" rx="4" fill="url(#ld-face)" stroke="#D6C8AE" transform="rotate(-14 21 25)" />
+      <rect x="20" y="5" width="24" height="34" rx="4" fill="url(#ld-face)" stroke="#D6C8AE" />
+      <path d="M32 11 C36 17 42 20 42 25 C42 28.5 39.5 30.5 36.8 30.5 C35 30.5 33.6 29.6 32.8 28.4 C33 31 34 33 36 34.5 L28 34.5 C30 33 31 31 31.2 28.4 C30.4 29.6 29 30.5 27.2 30.5 C24.5 30.5 22 28.5 22 25 C22 20 28 17 32 11 Z" fill="#1C2A28" />
+      <circle cx="49" cy="33" r="9" fill="#d9ae4f" stroke="#fff4c8" strokeWidth="1.5" />
+      <text x="49" y="37" textAnchor="middle" fontSize="11" fontWeight="900" fill="#3a2300" fontFamily="system-ui, sans-serif">8</text>
+    </svg>
+  );
+}
+
+function PokerArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <rect x="6" y="8" width="22" height="31" rx="3.5" fill="url(#ld-face)" stroke="#D6C8AE" transform="rotate(-12 17 24)" />
+      <rect x="15" y="6" width="22" height="31" rx="3.5" fill="url(#ld-face)" stroke="#D6C8AE" transform="rotate(6 26 22)" />
+      <text x="26" y="25" textAnchor="middle" fontSize="13" fontWeight="900" fill="#C2362B" fontFamily="Georgia, serif" transform="rotate(6 26 22)">A</text>
+      <ellipse cx="47" cy="40" rx="11" ry="4" fill="#1d1d1d" />
+      <ellipse cx="47" cy="37" rx="11" ry="4" fill="#d23b2c" stroke="#fff" strokeDasharray="2.5 2.5" strokeWidth="1.2" />
+      <ellipse cx="47" cy="33" rx="11" ry="4" fill="#23272c" stroke="#e8c470" strokeDasharray="2.5 2.5" strokeWidth="1.2" />
+      <ellipse cx="47" cy="29" rx="11" ry="4" fill="#e2b440" stroke="#fff4cf" strokeDasharray="2.5 2.5" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
 function PistiArt() {
   return (
     <svg viewBox="0 0 64 48" width="64" height="48">
@@ -380,7 +454,7 @@ function PistiArt() {
 /** "Hemen oyna": tek dokunusla son oynanan oyunda uygun bir masaya oturur. Oyun degistirilebilir. */
 function QuickPlay({ online, onGo }: { online: Record<string, number> | null; onGo: (g: OnlineGameId) => void }) {
   const { t } = useTranslation();
-  const order: OnlineGameId[] = ['okey', 'canak', 'tavla', 'okey101', 'pisti'];
+  const order: OnlineGameId[] = ['okey', 'canak', 'tavla', 'okey101', 'batak', 'pisti', 'poker'];
   const saved = localStorage.getItem('ludora.lastGame') as OnlineGameId | null;
   const [g, setG] = useState<OnlineGameId>(saved && order.includes(saved) ? saved : 'okey');
   const n = online?.[g];

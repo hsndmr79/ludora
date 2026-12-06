@@ -13,6 +13,8 @@ import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
 import type { OkeyConfig } from './games/okey/engine';
 import type { Okey101Config } from './games/okey101/engine';
+import type { BatakConfig } from './games/batak/engine';
+import type { PokerConfig } from './games/poker/engine';
 import { DeckContext, loadDeck, saveDeck, type DeckStyle } from './ui/cards/deck';
 import { TabBar, type Tab } from './shell/TabBar';
 import { Overlays } from './shell/Overlays';
@@ -29,6 +31,8 @@ const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
 const TavlaGame = lazy(() => import('./games/tavla/TavlaGame'));
 const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
 const Okey101Game = lazy(() => import('./games/okey101/Okey101Game'));
+const BatakGame = lazy(() => import('./games/batak/BatakGame'));
+const PokerGame = lazy(() => import('./games/poker/PokerGame'));
 const SocialScreen = lazy(() => import('./screens/SocialScreen'));
 const MessagesScreen = lazy(() => import('./screens/MessagesScreen'));
 const ShopScreen = lazy(() => import('./screens/ShopScreen'));
@@ -57,7 +61,9 @@ export type Route =
   | { name: 'pisti'; config: PistiConfig }
   | { name: 'tavla'; config: TavlaConfig }
   | { name: 'okey'; config: OkeyConfig }
-  | { name: 'okey101'; config: Okey101Config };
+  | { name: 'okey101'; config: Okey101Config }
+  | { name: 'batak'; config: BatakConfig }
+  | { name: 'poker'; config: PokerConfig };
 
 export type Nav = (r: Route) => void;
 
@@ -169,7 +175,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     );
 
   const tab = TAB_OF[route.name];
-  const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'online'].includes(route.name);
+  const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'online'].includes(route.name);
 
   return (
     <>
@@ -189,6 +195,8 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'admin' && <AdminScreen onExit={back} />}
         {route.name === 'online' && <OnlineLobby game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} quick={route.quick} nav={nav} />}
         {route.name === 'okey101' && <Okey101Game config={route.config} onExit={back} />}
+        {route.name === 'batak' && <BatakGame config={route.config} onExit={back} />}
+        {route.name === 'poker' && <PokerGame config={route.config} onExit={back} />}
         {route.name === 'okey' && <OkeyGame config={route.config} onExit={back} />}
         {route.name === 'tavla' && <TavlaGame config={route.config} onExit={back} />}
         {route.name === 'pisti' && <PistiGame config={route.config} onExit={back} />}

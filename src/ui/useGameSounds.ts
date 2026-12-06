@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { play, type Sfx } from './sfx';
 
-export type SoundGame = 'pisti' | 'tavla' | 'okey' | 'okey101';
+export type SoundGame = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker';
 
 interface Snap {
   ev: string; // son olayin anahtari
@@ -50,6 +50,22 @@ function snap(game: SoundGame, s: any, me: number): Snap {
         over: s.phase === 'gameOver' || s.phase === 'matchOver',
         myTurn: s.phase === 'rolling' && s.turn === me,
       };
+    case 'batak':
+      return {
+        ...base,
+        hand: s.handNo ?? 0,
+        dealt: 0,
+        over: s.phase === 'handOver' || s.phase === 'gameOver',
+        myTurn: (s.phase === 'bid' || s.phase === 'trump' || s.phase === 'play') && s.turn === me,
+      };
+    case 'poker':
+      return {
+        ...base,
+        hand: s.handNo ?? 0,
+        dealt: (s.board ?? []).length,
+        over: s.phase === 'gameOver',
+        myTurn: s.phase === 'betting' && s.turn === me,
+      };
     default:
       return {
         ...base,
@@ -63,7 +79,16 @@ function snap(game: SoundGame, s: any, me: number): Snap {
 
 function soundFor(game: SoundGame, a: Snap, b: Snap): Sfx | null {
   if (b.over && !a.over) return 'win';
-  if (b.hand !== a.hand) return game === 'pisti' ? 'shuffle' : game === 'tavla' ? null : 'tileShuffle';
+  if (b.hand !== a.hand) return game === 'pisti' || game === 'batak' || game === 'poker' ? 'shuffle' : game === 'tavla' ? null : 'tileShuffle';
+  if (game === 'poker') {
+    if (b.dealt > a.dealt) return 'cardDraw';
+    if (b.ev && b.ev !== a.ev) return b.evType === 'fold' ? 'card' : b.evType === 'check' ? 'tile' : b.evType === 'win' ? 'cardTake' : 'chip';
+    return null;
+  }
+  if (game === 'batak') {
+    if (b.ev && b.ev !== a.ev) return b.evType === 'trick' ? 'cardTake' : b.evType === 'play' ? 'card' : b.evType === 'trump' ? 'notify' : 'chip';
+    return null;
+  }
   if (game === 'tavla') {
     if (b.dice && b.dice !== a.dice) return 'dice';
     if (b.moves > a.moves) return 'checker';

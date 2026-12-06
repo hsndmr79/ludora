@@ -53,7 +53,13 @@
     "learnDesc": "Kuralları resimli ve adım adım öğren",
     "onlineIn": "{{n}} kişi online",
     "quickPlay": "Hemen oyna",
-    "enterLobby": "Lobiye gir"
+    "enterLobby": "Lobiye gir",
+    "batakNote": "Herkes bir kez ihale verir, ihaleyi alan kozu seçer. (Oyun içi puan, gerçek değeri yok.)",
+    "batakSetup": "Batak ayarları",
+    "batakHands": "El sayısı",
+    "pokerNote": "Herkes 2.000 masa çipiyle başlar; körler 6 elde bir yükselir. (Oyun içi çip, gerçek değeri yok.)",
+    "pokerSetup": "Poker ayarları",
+    "pokerSeats": "Masa"
   },
   "games": {
     "pisti": {
@@ -75,6 +81,14 @@
     "canak": {
       "name": "Çanak Okey",
       "desc": "Okeyle ya da çifte bitir, büyüyen çanağı kır."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "İhaleyi al, kozu seç, elleri topla."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: blöf yap, potu topla."
     }
   },
   "pisti": {
@@ -1139,6 +1153,19 @@
       "Elinde kalan taşlar ceza puanı yazar; az puanlı olan kazanır.",
       "Okey atarak bitirmek puanları ikiye katlar.",
       "Takılırsan 💡 İpucu düğmesine dokun."
+    ],
+    "batak": [
+      "Batak'a hoş geldin! Önce ihale verilir: kaç el alabileceğini düşünüp 5–13 arası bir sayı söyle ya da Pas de.",
+      "İhaleyi alan kozu seçer. Koz, diğer renklerin hepsini keser.",
+      "Atılan renge uymak ve geçebiliyorsan büyük kart atmak zorunlu. Atabileceğin kartlar parlar.",
+      "İhaleyi tutturursan aldığın el kadar puan, tutturamazsan ihale kadar eksi yazarsın.",
+      "Takılırsan sol alttaki 💡 İpucu düğmesine dokun."
+    ],
+    "poker": [
+      "Poker'e hoş geldin! Elindeki 2 kart ve ortaya açılacak 5 kartla en iyi 5'li eli kurmaya çalışırsın.",
+      "Sıra sana gelince alttaki düğmeleri kullan: Pas Geç, Kontrol/Gör, Artır ya da All-In.",
+      "Artır'a basınca kaydırmalı çubukla bahsini seç.",
+      "El sıralamasını ? düğmesinden görebilirsin. Takılırsan 💡 İpucu kazanma şansını söyler."
     ]
   },
   "hint": {
@@ -1164,7 +1191,16 @@
     "o101Lay": "Yeni bir per indir.",
     "o101Attach": "Masadaki bir pere taş işle.",
     "o101Discard": "Şu taşı at: {{tile}}",
-    "o101Think": "En yüksek puanlı tek taşlarından kurtul."
+    "o101Think": "En yüksek puanlı tek taşlarından kurtul.",
+    "batakBid": "Elin {{n}} ihaleye yetiyor gibi.",
+    "batakPass": "Bu elle ihale almak riskli; Pas geç.",
+    "batakTrump": "En güçlü rengin {{suit}}; onu koz yap.",
+    "batakCard": "{{card}} atmayı dene.",
+    "poker_fold": "Kazanma şansın yaklaşık %{{p}}; bu bahsi görmek pahalı, pas geç.",
+    "poker_check": "Kazanma şansın yaklaşık %{{p}}; kontrol edip bekle.",
+    "poker_call": "Kazanma şansın yaklaşık %{{p}}; görmeye değer.",
+    "poker_raise": "Kazanma şansın yaklaşık %{{p}}; artırarak potu büyüt.",
+    "poker_allin": "Kazanma şansın yaklaşık %{{p}}; All-In için iyi bir an."
   },
   "faq": {
     "chips": {
@@ -1419,6 +1455,88 @@
           "Puanlar ×2"
         ]
       ]
+    },
+    "batak": {
+      "intro": "İhaleli Batak dört kişiyle, herkes kendi adına oynanır. Amaç ihaleyi alıp tutturmak ya da ihaleyi alanı batırmaktır.",
+      "steps": [
+        "Herkese 13 kart dağıtılır; ihale 5'ten başlar, en fazla 13'tür.",
+        "Herkes bir kez söz alır: daha yüksek bir ihale ya da Pas.",
+        "İhaleyi alan kozu seçer ve ilk kartı atar.",
+        "Renge uymak ve geçebiliyorsan büyük kart atmak zorunludur.",
+        "Rengin yoksa koz atmalısın; koz kırılmadan koz açılamaz.",
+        "Eli en büyük kart ya da en büyük koz alır."
+      ],
+      "scoring": [
+        [
+          "İhaleyi tutturmak",
+          "Aldığın el kadar +"
+        ],
+        [
+          "İhaleyi tutturamamak",
+          "İhale kadar − (batar)"
+        ],
+        [
+          "Diğer oyuncular",
+          "Aldıkları el kadar +"
+        ],
+        [
+          "Oyun sonu",
+          "En yüksek toplam kazanır"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em, 2 kapalı kart ve ortadaki 5 açık kartla en iyi eli kurmaya ya da rakipleri pas geçirmeye dayanır.",
+      "steps": [
+        "Dealer'ın solundaki küçük kör, onun solundaki büyük kör koyar.",
+        "Herkese 2 kapalı kart; ilk bahis turu.",
+        "Flop: ortaya 3 kart, bahis turu.",
+        "Turn: 4. kart, bahis turu.",
+        "River: 5. kart, son bahis turu.",
+        "Kalanlar kartlarını açar, en iyi 5'li el potu alır."
+      ],
+      "scoring": [
+        [
+          "Royal Floş",
+          "En iyi el"
+        ],
+        [
+          "Floş",
+          "Sıralı aynı renk"
+        ],
+        [
+          "Kare",
+          "4 aynı değer"
+        ],
+        [
+          "Full",
+          "Üçlü + per"
+        ],
+        [
+          "Renk",
+          "5 aynı renk"
+        ],
+        [
+          "Kent",
+          "5 sıralı"
+        ],
+        [
+          "Üçlü",
+          "3 aynı değer"
+        ],
+        [
+          "Döper",
+          "İki per"
+        ],
+        [
+          "Per",
+          "2 aynı değer"
+        ],
+        [
+          "Yüksek Kart",
+          "En zayıf"
+        ]
+      ]
     }
   },
   "admin": {
@@ -1536,7 +1654,15 @@
     "valeBenden": "Vale benden 🃏",
     "yerdekilerBenim": "Yerdekiler benim 😎",
     "kartSay": "Kartları say bakalım 🤓",
-    "sansli": "Şanslı günündesin 🍀"
+    "sansli": "Şanslı günündesin 🍀",
+    "ihaleBenim": "İhale benim! 💪",
+    "kozCek": "Kozları çekiyorum ♠️",
+    "battin": "Battın gibi 😏",
+    "elBenim": "Bu el benim ✋",
+    "blof": "Blöf mü bu? 🤨",
+    "gordum": "Gördüm 👀",
+    "allinGeliyor": "All-In geliyor 🔥",
+    "guzelEl": "Güzel el 👏"
   },
   "tea": {
     "sip": "Çayından bir yudum al",
@@ -1689,7 +1815,10 @@
       "hands": "el",
       "hits": "kırdığın pul",
       "hitTaken": "kırılan pulun",
-      "doubles": "çift zar"
+      "doubles": "çift zar",
+      "bidsMade": "tuttuğun ihale",
+      "chips": "çipin",
+      "biggestPot": "en büyük pot"
     },
     "tip": {
       "okeyWin": "Harika oyun! Sıradaki hedef: okeyle bitirip iki kat puan almak.",
@@ -1704,7 +1833,13 @@
       "tavlaBlots": "Pullarını tek bırakma; ikişer ikişer kapı yaparsan rakip kıramaz.",
       "tavlaAggro": "Cesur oyun! Rakibi kırıp kapıları kapatman maçı kazandırdı.",
       "tavlaPrime": "Arka arkaya 6 kapı kurarsan rakibin pulu hiç geçemez. Bunu dene!",
-      "tavlaRace": "Öndeysen kırmaya değil, pullarını eve koşturmaya bak; geride kalınca da kapı kurmaya."
+      "tavlaRace": "Öndeysen kırmaya değil, pullarını eve koşturmaya bak; geride kalınca da kapı kurmaya.",
+      "batakWin": "Harika! Güçlü elde ihaleyi biraz daha yüksek tutarak daha çok puan toplayabilirsin.",
+      "batakBidLow": "İhaleyi elindeki kesin ellere göre ver: As'lar, uzun koz ve kısa renkler.",
+      "batakTrump": "İhaleyi alınca önce kozları çek; rakiplerin kozu bitince büyük kartların el alır.",
+      "pokerWin": "Tebrikler! Güçlü ellerde artırarak potu büyütmeyi sürdür.",
+      "pokerTight": "Her eli görme; zayıf başlangıç ellerinde pas geçmek çip korur.",
+      "pokerPosition": "Dealer'a yakın oturduğunda (sonda konuşurken) daha çok el oynayabilirsin."
     }
   },
   "hall": {
@@ -1741,5 +1876,103 @@
     "carry": "Çanak devretti, çarpan ×{{m}} oldu",
     "renk": "Renk okey! Kazanç iki katı",
     "mult": "Çarpan"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Maça",
+      "H": "Kupa",
+      "D": "Karo",
+      "C": "Sinek"
+    },
+    "handOf": "{{n}}/{{total}}. el",
+    "pts": "{{n}} puan",
+    "tricksN": "{{n}} el",
+    "cardsN": "{{n}} kart",
+    "pass": "Pas",
+    "bidTitle": "İhale ver",
+    "mustBid": "Herkes pas geçti; dağıtan olarak en az 5 almalısın.",
+    "pickTrump": "Kozu seç",
+    "yourBid": "İhale sırası sende",
+    "waitBid": "{{name}} ihale veriyor…",
+    "waitTrump": "{{name}} kozu seçiyor…",
+    "waiting": "{{name}} oynuyor…",
+    "highBid": "En yüksek ihale: {{n}}",
+    "noBidYet": "Henüz ihale yok",
+    "made": "{{name}} ihaleyi tuttu ({{n}})!",
+    "sank": "{{name}} battı! ({{n}} ihale)",
+    "colTricks": "Alınan",
+    "colHand": "El puanı",
+    "colTotal": "Toplam",
+    "rulesTitle": "Batak nasıl oynanır?",
+    "rules": [
+      "4 kişi tek tek oynanır, herkese 13 kart dağıtılır.",
+      "İhale: dağıtanın sağındaki oyuncudan başlayarak herkes bir kez söz alır; 5 ile 13 arasında öncekinden yüksek bir sayı söyler ya da Pas der. Herkes pas geçerse dağıtan en az 5 almak zorundadır.",
+      "İhaleyi alan kozu (Maça, Kupa, Karo, Sinek) seçer ve ilk kartı atar.",
+      "Atılan renge uymak zorunludur; masadaki en büyük kartı geçebiliyorsan geçmek zorundasın.",
+      "Elinde o renk yoksa koz atmak zorundasın; masada koz varsa ve geçebiliyorsan daha büyük koz atmalısın. Koz da yoksa istediğin kartı atarsın.",
+      "Koz, biri ilk kez koz atana kadar yerden açılamaz (elinde sadece koz kalmadıysa).",
+      "Eli en büyük kart alır; koz varsa en büyük koz alır. Eli alan sıradaki ilk kartı atar.",
+      "Puan: ihaleyi tutturan aldığı el kadar artı yazar, tutturamayan ihale kadar eksi yazar (batar). Diğerleri aldıkları el kadar artı yazar.",
+      "Seçilen el sayısı bitince en yüksek puanlı oyuncu kazanır."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Kör {{sb}}/{{bb}}",
+    "handN": "El {{n}}/{{max}}",
+    "busted": "Çipin bitti; masayı izliyorsun.",
+    "out": "Elendi",
+    "waiting": "{{name}} düşünüyor…",
+    "wonWith": "{{name}} potu aldı: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} potu aldı (+{{n}})",
+    "fold": "Pas Geç",
+    "check": "Kontrol",
+    "call": "Gör",
+    "bet": "Bahis",
+    "raise": "Artır",
+    "raiseTo": "{{n}} yap",
+    "act": {
+      "fold": "Pas",
+      "check": "Kontrol",
+      "call": "Gördü",
+      "raise": "Artırdı",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "Yüksek Kart",
+      "pair": "Per",
+      "twoPair": "Döper",
+      "trips": "Üçlü",
+      "straight": "Kent",
+      "flush": "Renk",
+      "full": "Full",
+      "quads": "Kare",
+      "straightFlush": "Floş",
+      "royal": "Royal Floş"
+    },
+    "handDesc": {
+      "royal": "Aynı renkten 10-J-Q-K-A",
+      "straightFlush": "Aynı renkten sıralı 5 kart",
+      "quads": "Aynı değerden 4 kart",
+      "full": "Üçlü + per",
+      "flush": "Aynı renkten 5 kart",
+      "straight": "Sıralı 5 kart (renk fark etmez)",
+      "trips": "Aynı değerden 3 kart",
+      "twoPair": "İki ayrı per",
+      "pair": "Aynı değerden 2 kart",
+      "high": "Hiçbiri yoksa en büyük kart"
+    },
+    "ranksTitle": "El sıralaması (büyükten küçüğe)",
+    "rulesTitle": "Poker (Texas Hold'em) nasıl oynanır?",
+    "rules": [
+      "Herkes aynı miktarda masa çipiyle başlar (oyun içi çip, gerçek değeri yok).",
+      "Her elde Dealer (D) düğmesi bir sonraki oyuncuya geçer. Solundaki küçük kör, onun solundaki büyük kör koyar. Körler 6 elde bir yükselir.",
+      "Herkese 2 kapalı kart dağıtılır. Sonra ortaya sırayla 3 kart (Flop), 1 kart (Turn) ve 1 kart (River) açılır.",
+      "Her turda sırası gelen: Pas Geç (elden çekil), Kontrol (bahis yoksa bekle), Gör (bahsi karşıla), Artır (bahsi yükselt) ya da All-In (tüm çipini koy).",
+      "Herkes pas geçerse son kalan potu alır. River sonunda kalanlar kartlarını açar: 2 kartın ve ortadaki 5 karttan oluşan en iyi 5'li el kazanır.",
+      "All-In olan oyuncu sadece koyduğu kadar kazanabilir; fazlası yan potta diğerleri arasında paylaşılır. Eşit ellerde pot bölünür.",
+      "Bir oyuncu dışında herkesin çipi bitince ya da el sınırı dolunca oyun biter; en çok çipi olan kazanır."
+    ]
   }
 }

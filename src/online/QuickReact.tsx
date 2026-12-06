@@ -20,6 +20,8 @@ const PHRASES: Record<string, string[]> = {
   okey: ['okeyBende', 'cifteGidiyorum', 'gosterge', 'tasVer', 'bitiyorum'],
   okey101: ['actim', 'isledim', 'cezaYedin', 'okeyBende', 'bitiyorum'],
   pisti: ['pisti', 'valeBenden', 'yerdekilerBenim', 'kartSay', 'sansli'],
+  batak: ['ihaleBenim', 'kozCek', 'battin', 'elBenim', 'sansli'],
+  poker: ['blof', 'gordum', 'allinGeliyor', 'guzelEl', 'sansli'],
 };
 const isSticker = (e: string) => e.startsWith('s:') && (STICKERS as readonly string[]).includes(e.slice(2));
 const isPhrase = (e: string) => e.startsWith('p:') && Object.values(PHRASES).some((l) => l.includes(e.slice(2)));

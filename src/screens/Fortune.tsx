@@ -9,7 +9,7 @@ import type { Nav } from '../App';
 
 const SYMBOLS = ['bird', 'road', 'fish', 'ring', 'mountain', 'heart', 'key', 'star', 'tree', 'horse', 'moon', 'eye'] as const;
 const SYMBOL_ICON: Record<string, string> = { bird: '🕊️', road: '🛤️', fish: '🐟', ring: '💍', mountain: '⛰️', heart: '❤️', key: '🗝️', star: '⭐', tree: '🌳', horse: '🐎', moon: '🌙', eye: '🧿' };
-const GAMES = ['okey', 'okey101', 'tavla', 'pisti'] as const;
+const GAMES = ['okey', 'okey101', 'tavla', 'pisti', 'batak', 'poker'] as const;
 
 function hash(s: string) {
   let h = 2166136261;

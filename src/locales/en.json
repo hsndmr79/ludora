@@ -53,7 +53,13 @@
     "learnDesc": "Learn the rules step by step with pictures",
     "onlineIn": "{{n}} online",
     "quickPlay": "Play now",
-    "enterLobby": "Enter lobby"
+    "enterLobby": "Enter lobby",
+    "batakNote": "Everyone bids once; the bidder picks trumps. (In-game points, no real value.)",
+    "batakSetup": "Batak settings",
+    "batakHands": "Number of hands",
+    "pokerNote": "Everyone starts with 2,000 table chips; blinds rise every 6 hands. (In-game chips, no real value.)",
+    "pokerSetup": "Poker settings",
+    "pokerSeats": "Table"
   },
   "games": {
     "pisti": {
@@ -75,6 +81,14 @@
     "canak": {
       "name": "Çanak Okey",
       "desc": "Finish with the okey or pairs to crack the growing pot."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Win the bid, pick trumps, take the tricks."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: bluff and take the pot."
     }
   },
   "pisti": {
@@ -1139,6 +1153,19 @@
       "Tiles left in your hand count as penalty points; the lowest score wins.",
       "Finishing with the okey tile doubles the points.",
       "Stuck? Tap the 💡 Hint button."
+    ],
+    "batak": [
+      "Welcome to Batak! First comes the bidding: guess how many tricks you can take and bid 5–13, or pass.",
+      "The highest bidder picks trumps. Trumps beat every other suit.",
+      "You must follow suit and beat the table if you can. Playable cards glow.",
+      "Make your bid and you score the tricks you took; miss it and you lose the bid.",
+      "Stuck? Tap the 💡 Hint button at the bottom left."
+    ],
+    "poker": [
+      "Welcome to Poker! Make the best 5-card hand from your 2 cards and the 5 shared cards.",
+      "On your turn use the buttons below: Fold, Check/Call, Raise or All-In.",
+      "Tap Raise to choose your bet with the slider.",
+      "See hand rankings with the ? button. Stuck? 💡 Hint tells you your odds."
     ]
   },
   "hint": {
@@ -1164,7 +1191,16 @@
     "o101Lay": "Lay down a new meld.",
     "o101Attach": "Add a tile to a meld on the table.",
     "o101Discard": "Discard this tile: {{tile}}",
-    "o101Think": "Get rid of your highest single tiles."
+    "o101Think": "Get rid of your highest single tiles.",
+    "batakBid": "Your hand looks good for a bid of {{n}}.",
+    "batakPass": "Bidding with this hand is risky; pass.",
+    "batakTrump": "Your strongest suit is {{suit}}; make it trumps.",
+    "batakCard": "Try playing {{card}}.",
+    "poker_fold": "About {{p}}% to win; calling is too expensive, fold.",
+    "poker_check": "About {{p}}% to win; check and wait.",
+    "poker_call": "About {{p}}% to win; worth a call.",
+    "poker_raise": "About {{p}}% to win; raise to build the pot.",
+    "poker_allin": "About {{p}}% to win; a good moment to go all-in."
   },
   "faq": {
     "chips": {
@@ -1419,6 +1455,88 @@
           "Points ×2"
         ]
       ]
+    },
+    "batak": {
+      "intro": "Bidding Batak is played by four players, each for themselves. Win the bid and make it, or sink the bidder.",
+      "steps": [
+        "Everyone gets 13 cards; bids go from 5 to 13.",
+        "Each player speaks once: a higher bid or Pass.",
+        "The bidder picks trumps and leads.",
+        "Follow suit and beat the table if you can.",
+        "No card of the suit? Play a trump; trumps can't be led until broken.",
+        "The highest card or highest trump takes the trick."
+      ],
+      "scoring": [
+        [
+          "Making the bid",
+          "+ tricks taken"
+        ],
+        [
+          "Missing the bid",
+          "− the bid"
+        ],
+        [
+          "Other players",
+          "+ tricks taken"
+        ],
+        [
+          "End of game",
+          "Highest total wins"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: make the best hand from 2 hidden cards and 5 shared cards, or make everyone else fold.",
+      "steps": [
+        "Small and big blinds are posted left of the dealer.",
+        "2 hidden cards each; first betting round.",
+        "Flop: 3 shared cards, betting round.",
+        "Turn: 4th card, betting round.",
+        "River: 5th card, last betting round.",
+        "Remaining players show; the best 5-card hand wins."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Best hand"
+        ],
+        [
+          "Straight Flush",
+          "Run in one suit"
+        ],
+        [
+          "Four of a Kind",
+          "4 of a rank"
+        ],
+        [
+          "Full House",
+          "Trips + pair"
+        ],
+        [
+          "Flush",
+          "5 of a suit"
+        ],
+        [
+          "Straight",
+          "5 in a row"
+        ],
+        [
+          "Three of a Kind",
+          "3 of a rank"
+        ],
+        [
+          "Two Pair",
+          "Two pairs"
+        ],
+        [
+          "Pair",
+          "2 of a rank"
+        ],
+        [
+          "High Card",
+          "Weakest"
+        ]
+      ]
     }
   },
   "admin": {
@@ -1536,7 +1654,15 @@
     "valeBenden": "Jack is mine 🃏",
     "yerdekilerBenim": "The pile is mine 😎",
     "kartSay": "Count the cards 🤓",
-    "sansli": "Lucky day for you 🍀"
+    "sansli": "Lucky day for you 🍀",
+    "ihaleBenim": "The bid is mine! 💪",
+    "kozCek": "Pulling trumps ♠️",
+    "battin": "Looks like you're sinking 😏",
+    "elBenim": "This trick is mine ✋",
+    "blof": "Is that a bluff? 🤨",
+    "gordum": "I call 👀",
+    "allinGeliyor": "All-in incoming 🔥",
+    "guzelEl": "Nice hand 👏"
   },
   "tea": {
     "sip": "Sip your tea",
@@ -1689,7 +1815,10 @@
       "hands": "hands",
       "hits": "checkers hit",
       "hitTaken": "got hit",
-      "doubles": "doubles"
+      "doubles": "doubles",
+      "bidsMade": "bids made",
+      "chips": "your chips",
+      "biggestPot": "biggest pot"
     },
     "tip": {
       "okeyWin": "Great game! Next goal: finish with the okey tile for double points.",
@@ -1704,7 +1833,13 @@
       "tavlaBlots": "Don't leave single checkers; make points with two so they can't be hit.",
       "tavlaAggro": "Bold play! Hitting and closing points won you the match.",
       "tavlaPrime": "Build 6 points in a row and the opponent cannot pass. Give it a try!",
-      "tavlaRace": "When ahead, race home instead of hitting; when behind, build points."
+      "tavlaRace": "When ahead, race home instead of hitting; when behind, build points.",
+      "batakWin": "Great! With strong hands, bid a little higher to score more.",
+      "batakBidLow": "Bid on sure tricks: aces, long trumps and short suits.",
+      "batakTrump": "After winning the bid, pull trumps first; once opponents are out, your high cards take tricks.",
+      "pokerWin": "Congratulations! Keep raising with strong hands to build the pot.",
+      "pokerTight": "Don't play every hand; folding weak starting hands saves chips.",
+      "pokerPosition": "Close to the dealer (acting last) you can play more hands."
     }
   },
   "hall": {
@@ -1741,5 +1876,103 @@
     "carry": "The pot carries over, multiplier now ×{{m}}",
     "renk": "Colour okey! Winnings doubled",
     "mult": "Multiplier"
+  },
+  "batak": {
+    "trump": "Trump",
+    "suit": {
+      "S": "Spades",
+      "H": "Hearts",
+      "D": "Diamonds",
+      "C": "Clubs"
+    },
+    "handOf": "Hand {{n}}/{{total}}",
+    "pts": "{{n}} pts",
+    "tricksN": "{{n}} tricks",
+    "cardsN": "{{n}} cards",
+    "pass": "Pass",
+    "bidTitle": "Make a bid",
+    "mustBid": "Everyone passed; as dealer you must bid at least 5.",
+    "pickTrump": "Choose trumps",
+    "yourBid": "Your turn to bid",
+    "waitBid": "{{name}} is bidding…",
+    "waitTrump": "{{name}} is choosing trumps…",
+    "waiting": "{{name}} is playing…",
+    "highBid": "Highest bid: {{n}}",
+    "noBidYet": "No bids yet",
+    "made": "{{name}} made the bid ({{n}})!",
+    "sank": "{{name}} went down! (bid {{n}})",
+    "colTricks": "Tricks",
+    "colHand": "Hand",
+    "colTotal": "Total",
+    "rulesTitle": "How to play Batak",
+    "rules": [
+      "Four players, each for themselves; everyone gets 13 cards.",
+      "Bidding: starting right of the dealer, each player speaks once, bidding higher than before (5 to 13) or passing. If everyone passes, the dealer must bid at least 5.",
+      "The highest bidder chooses trumps (Spades, Hearts, Diamonds, Clubs) and leads the first card.",
+      "You must follow suit, and if you can beat the highest card on the table you must.",
+      "If you can't follow suit you must play a trump, over-trumping if you can. With no trumps, play anything.",
+      "Trumps can't be led until someone has played a trump (unless you hold only trumps).",
+      "The highest card of the led suit wins the trick, unless a trump was played. The winner leads next.",
+      "Scoring: if the bidder makes the bid they score the tricks taken, otherwise minus the bid. The others score their tricks.",
+      "After the chosen number of hands the highest total wins."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Blinds {{sb}}/{{bb}}",
+    "handN": "Hand {{n}}/{{max}}",
+    "busted": "You're out of chips; watching the table.",
+    "out": "Out",
+    "waiting": "{{name}} is thinking…",
+    "wonWith": "{{name}} wins the pot: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} wins the pot (+{{n}})",
+    "fold": "Fold",
+    "check": "Check",
+    "call": "Call",
+    "bet": "Bet",
+    "raise": "Raise",
+    "raiseTo": "Make it {{n}}",
+    "act": {
+      "fold": "Fold",
+      "check": "Check",
+      "call": "Call",
+      "raise": "Raise",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "High Card",
+      "pair": "Pair",
+      "twoPair": "Two Pair",
+      "trips": "Three of a Kind",
+      "straight": "Straight",
+      "flush": "Flush",
+      "full": "Full House",
+      "quads": "Four of a Kind",
+      "straightFlush": "Straight Flush",
+      "royal": "Royal Flush"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A of one suit",
+      "straightFlush": "Five in a row, same suit",
+      "quads": "Four cards of one rank",
+      "full": "Three of a kind + a pair",
+      "flush": "Five cards of one suit",
+      "straight": "Five in a row, any suits",
+      "trips": "Three cards of one rank",
+      "twoPair": "Two different pairs",
+      "pair": "Two cards of one rank",
+      "high": "Nothing else: highest card"
+    },
+    "ranksTitle": "Hand rankings (best first)",
+    "rulesTitle": "How to play Poker (Texas Hold'em)",
+    "rules": [
+      "Everyone starts with the same table chips (in-game chips, no real value).",
+      "The Dealer (D) button moves each hand. The player to its left posts the small blind, the next one the big blind. Blinds rise every 6 hands.",
+      "Everyone gets 2 face-down cards. Then 3 cards (Flop), 1 card (Turn) and 1 card (River) are dealt face up in the middle.",
+      "On your turn: Fold, Check (if there's no bet), Call (match the bet), Raise, or All-In.",
+      "If everyone else folds, the last player wins the pot. After the River the remaining players show: the best 5-card hand from your 2 cards and the 5 on the table wins.",
+      "An all-in player can only win what they put in; the rest goes to a side pot. Tied hands split the pot.",
+      "The game ends when only one player has chips or the hand limit is reached; most chips wins."
+    ]
   }
 }

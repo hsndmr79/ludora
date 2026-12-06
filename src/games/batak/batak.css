@@ -1,0 +1,353 @@
+/* ================= Batak: pisti.css masasinin uzerine ================= */
+.batak {
+  --bcw: clamp(50px, 15vw, 84px); /* ortadaki el kartlari */
+}
+
+/* Ust bar: ihale rozeti */
+.bcontract {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(48, 32, 18, 0.95), rgba(20, 13, 8, 0.95));
+  border: 1px solid var(--brass);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 236, 190, 0.25);
+  font-size: 12px;
+  font-weight: 800;
+  color: #f3dfb4;
+  max-width: 46vw;
+}
+.bcontract span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bcontract b {
+  padding: 0 7px;
+  border-radius: 999px;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #b9831e);
+}
+.bcontract svg {
+  flex: none;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fbf4e4;
+}
+
+/* Koz madalyonu (masa kosesi) */
+.btrump {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  z-index: 2;
+}
+.btrump svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffdf6, #efe2c6 70%, #d6c29a);
+  box-shadow: 0 0 0 2px #e8c470, 0 0 0 4px #8a6420, 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 -3px 5px rgba(120, 90, 40, 0.35);
+}
+.btrump small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f3dfb4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Ortadaki el: her oyuncunun karti kendi yonunde */
+.btrick {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+.btrick__card {
+  position: absolute;
+  width: var(--bcw);
+  margin: calc(var(--bcw) * -0.7) 0 0 calc(var(--bcw) * -0.5);
+  animation: bt-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.btrick__card .pcard {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 #e9e1cf, 0 2px 0 #cfc6b4, 0 3px 0 #b8ad96, 0 8px 14px rgba(0, 0, 0, 0.45);
+}
+.btrick__card--bottom { transform: translate(0, calc(var(--bcw) * 0.55)) rotate(-3deg); --fx: 0; --fy: 60vh; }
+.btrick__card--top { transform: translate(0, calc(var(--bcw) * -0.55)) rotate(4deg); --fx: 0; --fy: -50vh; }
+.btrick__card--left { transform: translate(calc(var(--bcw) * -0.62), 0) rotate(-8deg); --fx: -60vw; --fy: 0; }
+.btrick__card--right { transform: translate(calc(var(--bcw) * 0.62), 0) rotate(7deg); --fx: 60vw; --fy: 0; }
+.btrick__card.is-win {
+  z-index: 2;
+}
+.btrick__card.is-win .pcard {
+  box-shadow: 0 0 0 2px #ffd27a, 0 0 16px rgba(255, 210, 122, 0.9), 0 8px 14px rgba(0, 0, 0, 0.45);
+}
+@keyframes bt-in {
+  from {
+    translate: var(--fx) var(--fy);
+    opacity: 0;
+  }
+}
+/* El kazanana kayar */
+.btrick--sweep {
+  animation: bt-sweep 520ms ease-in 900ms forwards;
+}
+.btrick--to-bottom { --sx: 0; --sy: 40vh; }
+.btrick--to-top { --sx: 0; --sy: -34vh; }
+.btrick--to-left { --sx: -46vw; --sy: -4vh; }
+.btrick--to-right { --sx: 46vw; --sy: -4vh; }
+@keyframes bt-sweep {
+  to {
+    transform: translate(var(--sx), var(--sy)) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.bbids {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #f3dfb4;
+  background: rgba(10, 30, 24, 0.7);
+  border: 1px solid rgba(217, 174, 79, 0.5);
+}
+
+/* Koltuk: teklif balonu */
+.bbubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 28px;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #b9831e);
+  border: 1px solid #fff5cf;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 -2px 0 rgba(120, 70, 0, 0.35);
+  animation: bb-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.bbubble.is-pass {
+  color: #f6ebd9;
+  background: linear-gradient(180deg, #6b5a4a, #3d3128);
+  border-color: rgba(246, 235, 217, 0.35);
+  font-size: 12px;
+}
+.bbubble svg {
+  padding: 1px;
+  border-radius: 50%;
+  background: #fbf4e4;
+}
+.plate--bidder {
+  box-shadow: 0 0 0 1.5px #e8c470, 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+@keyframes bb-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+.batak .seat--left .seat__hand,
+.batak .seat--right .seat__hand {
+  display: none;
+}
+.batak .seat__card {
+  width: 20px;
+  margin-left: -14px;
+}
+
+/* Benim elim: 13 kart tek sirada, sik yelpaze */
+.batak .bhand {
+  --hcw: clamp(50px, 15.5vw, 92px);
+  height: calc(var(--hcw) * 1.4 + 46px);
+  padding-top: 16px;
+}
+.batak .bhand .hand__card {
+  margin: 0 calc(var(--hcw) * -0.31);
+  animation-delay: calc(var(--i) * 45ms);
+}
+.batak .hand__card.is-illegal .pcard {
+  filter: none;
+  opacity: 0.55;
+}
+.batak .hand__card.is-illegal {
+  transform: translateY(calc(var(--lift) + 8px)) rotate(var(--rot));
+}
+.batak .hand__card.is-legal .pcard {
+  box-shadow: 0 0 0 1.5px rgba(255, 220, 150, 0.85), 0 8px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Altin cerceveli ihale / koz paneli */
+.bpanel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: min(94vw, 420px);
+  padding: 12px 12px 14px;
+  border-radius: 18px;
+  z-index: 20;
+  text-align: center;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 220, 150, 0.16), transparent 60%),
+    linear-gradient(180deg, #2b1e14, #150e09);
+  box-shadow:
+    0 0 0 2px #e8c470,
+    0 0 0 4px #7a5418,
+    0 18px 36px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 240, 200, 0.3);
+  animation: bp-up 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.bpanel__title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #ffe6a6;
+}
+.bpanel__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.bpanel__num,
+.bpanel__pass,
+.bpanel__suit {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.bpanel__num {
+  height: 44px;
+  font-size: 19px;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff3c4 0%, #f0c24f 50%, #c78f22 100%);
+  box-shadow: 0 4px 0 #7d5510, 0 6px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.bpanel__pass {
+  height: 44px;
+  font-size: 15px;
+  color: #fff;
+  background: linear-gradient(180deg, #e2624a 0%, #b8352a 55%, #84201a 100%);
+  box-shadow: 0 4px 0 #5a130f, 0 6px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 200, 180, 0.6);
+}
+.bpanel__num:active:not(:disabled),
+.bpanel__pass:active:not(:disabled),
+.bpanel__suit:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #5a3c0a, 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.bpanel__num:disabled,
+.bpanel__pass:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.bpanel__note {
+  display: block;
+  margin-top: 8px;
+  color: #ffcf8a;
+  font-size: 12px;
+}
+.bpanel__suits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.bpanel__suit {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 2px 8px;
+  color: #2a1d14;
+  background: linear-gradient(180deg, #fffdf6 0%, #f1e6cf 60%, #d9c7a2 100%);
+  box-shadow: 0 4px 0 #8a7650, 0 6px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 #fff, 0 0 0 1.5px #e8c470;
+}
+.bpanel__suit span {
+  font-size: 13px;
+}
+.bpanel__suit small {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7b6346;
+}
+@keyframes bp-up {
+  from {
+    transform: translate(-50%, 16px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+/* Puan tablosu */
+.btable td:first-child {
+  white-space: nowrap;
+}
+.btable__bid {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 900;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f);
+}
+.btable .is-plus {
+  color: #7ee2a0;
+  font-weight: 800;
+}
+.btable .is-minus {
+  color: #ff9a8a;
+  font-weight: 800;
+}
+.btable tr.is-best td {
+  color: #ffd27a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btrick__card,
+  .btrick--sweep,
+  .bpanel,
+  .bbubble {
+    animation: none;
+  }
+}
+
+/* Koltuk: puan ve alinan el ayri satirda (yan koltuklar dar) */
+.bstat {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+}
+.seat--left .bstat,
+.seat--right .bstat {
+  flex-direction: column;
+  align-items: center;
+}
+.bstat__tricks {
+  color: #ffe6a6;
+  font-weight: 800;
+}

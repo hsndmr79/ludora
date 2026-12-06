@@ -4,6 +4,8 @@ import { pistiAdapter } from './pistiAdapter';
 import { tavlaAdapter } from './tavlaAdapter';
 import { okeyAdapter } from './okeyAdapter';
 import { okey101Adapter } from './okey101Adapter';
+import { batakAdapter } from './batakAdapter';
+import { pokerAdapter } from './pokerAdapter';
 
 export { GameRuleError } from './adapter';
 export type { GameAdapter, GameId } from './adapter';
@@ -19,6 +21,8 @@ export const ADAPTERS: Partial<Record<GameId, GameAdapter<any, any, any>>> = {
   tavla: tavlaAdapter,
   okey: okeyAdapter,
   okey101: okey101Adapter,
+  batak: batakAdapter,
+  poker: pokerAdapter,
 };
 
 /** Insan oyuncunun hamle suresi (saniye). Sure dolunca sunucu otomatik oynar. */

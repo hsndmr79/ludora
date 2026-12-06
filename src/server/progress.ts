@@ -1,8 +1,8 @@
 // Ilerleme: unvanlar (oyun basina, kalici), sezon puani, gunluk gorevler, basarimlar.
 // Sayilar varsayilandir; yonetici panelinden degistirilebilir (app_config).
 
-export type GameKey = 'pisti' | 'tavla' | 'okey' | 'okey101';
-export const GAME_KEYS: GameKey[] = ['pisti', 'tavla', 'okey', 'okey101'];
+export type GameKey = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker';
+export const GAME_KEYS: GameKey[] = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'];
 
 export interface TitleDef {
   id: 'caylak' | 'cirak' | 'acemi' | 'kalfa' | 'usta' | 'buyukusta' | 'ustat' | 'efsane';
@@ -87,6 +87,8 @@ export const TASK_POOL: TaskDef[] = [
   { id: 'okeyWin1', on: 'win', game: 'okey', goal: 1, chips: 700 },
   { id: 'o101Play2', on: 'play', game: 'okey101', goal: 2, chips: 600 },
   { id: 'pistiWin1', on: 'win', game: 'pisti', goal: 1, chips: 500 },
+  { id: 'batakPlay2', on: 'play', game: 'batak', goal: 2, chips: 600 },
+  { id: 'pokerPlay2', on: 'play', game: 'poker', goal: 2, chips: 600 },
   { id: 'gift1', on: 'gift', goal: 1, chips: 500 },
   { id: 'okeyFinish1', on: 'okeyFinish', goal: 1, chips: 1000 },
   { id: 'friend1', on: 'friend', goal: 1, chips: 300 },

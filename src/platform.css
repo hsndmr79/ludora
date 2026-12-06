@@ -904,3 +904,21 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
   text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7);
 }
 .endcard__auto { display: block; text-align: center; opacity: .65; font-size: 12px; }
+
+/* ===== Batak / Poker: ana ekran kartlari, lobi masalari (6 kisilik) ===== */
+.gametile--batak { background: radial-gradient(120% 90% at 20% 0%, #4a5a6e 0%, #253244 60%, #141c28 100%); }
+.gametile--poker { background: radial-gradient(120% 90% at 20% 0%, #2a9a6a 0%, #135c3d 60%, #0a3824 100%); }
+.gametile--canak { background: radial-gradient(120% 90% at 20% 0%, #2a8f86 0%, #155a55 60%, #0b3532 100%); }
+.tcard--poker .tcard__felt { border-radius: 50% / 40%; }
+.tseat--rt { right: -4px; top: 18%; width: 27%; }
+.tseat--rb { right: -4px; bottom: 18%; width: 27%; }
+.tseat--lt { left: -4px; top: 18%; width: 27%; }
+.tseat--lb { left: -4px; bottom: 18%; width: 27%; }
+.tcard--s6 .tcard__felt { inset: 24% 30%; }
+.tcard--s6 .tseat small { max-width: 50px; }
+.hseat--se { right: 6px; bottom: 10px; }
+.hseat--ne { right: 6px; top: 10px; }
+.hseat--nw { left: 6px; top: 10px; }
+.hseat--sw { left: 6px; bottom: 10px; }
+.hall--poker .htable__felt { background: radial-gradient(circle at 40% 35%, #2b8f70, #0e4436); border-radius: 50% / 40%; }
+.hall--batak .htable__felt { background: radial-gradient(circle at 40% 35%, #3d6a52, #173a2a); }

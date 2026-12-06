@@ -6,12 +6,14 @@ import { useTranslation } from 'react-i18next';
 import { useProfile } from '../net/profile';
 import { inPiBrowser, shareText } from '../net/pi';
 
-const GAME_ICON: Record<string, string> = { okey: '🀄', okey101: '💯', tavla: '🎲', pisti: '🃏' };
+const GAME_ICON: Record<string, string> = { okey: '🀄', okey101: '💯', tavla: '🎲', pisti: '🃏', batak: '♠️', poker: '💰' };
 const GAME_COLOR: Record<string, [string, string]> = {
   okey: ['#0f5a3a', '#06301f'],
   okey101: ['#5a1f6e', '#2a0c36'],
   tavla: ['#7a3b12', '#3a1a06'],
   pisti: ['#123f7a', '#071d3d'],
+  batak: ['#253244', '#0d131c'],
+  poker: ['#135c3d', '#06281a'],
 };
 
 export interface MomentInfo {

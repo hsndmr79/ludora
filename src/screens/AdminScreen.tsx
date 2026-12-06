@@ -730,7 +730,7 @@ function Events() {
         <input className="textin" value={sp.name} onChange={(e) => setSp({ ...sp, name: e.target.value })} placeholder="İşletme adı" />
         <input className="textin" value={sp.logo} onChange={(e) => setSp({ ...sp, logo: e.target.value })} placeholder="Logo adresi (https://...) veya emoji" />
         <div className="seg seg--scroll">
-          {['pisti', 'tavla', 'okey', 'okey101'].map((g) => (
+          {['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker'].map((g) => (
             <button key={g} className={sp.game === g ? 'is-on' : ''} onClick={() => setSp({ ...sp, game: g })}>
               {g}
             </button>
