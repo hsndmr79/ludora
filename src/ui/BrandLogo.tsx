@@ -1,4 +1,4 @@
-// Ludora amblemi + cevrilebilir slogan. Gorselde slogan yok (public/ludora-logo.*); slogan, eski yazinin
+// Ludora amblemi (v2, seffaf arka plan) + istege bagli cevrilebilir slogan (varsayilan kapali; yeni amblemde konumu yeniden ayarlanmali).
 // yerine ("LUDORA" yazisinin hemen altindaki lacivert seride) HTML metni olarak bindirilir ve secili dile
 // gore aninda degisir. Uzun dillerde metin tek satirda kalacak sekilde once harf araligi, sonra yazi boyutu
 // kademeli kuculur (alt sinir 9px). Kapsayici ya da dil degisince olcum yeniden yapilir.
@@ -56,7 +56,7 @@ export function BrandLogo({ width = 260, className = '', tagline = false }: { wi
     <div ref={boxRef} className={`brandlogo ${className}`} style={{ width }}>
       <picture>
         <source srcSet="/ludora-logo.webp" type="image/webp" />
-        <img className="brandlogo__img" src="/ludora-logo.png" alt="Ludora" width={597} height={622} decoding="async" />
+        <img className="brandlogo__img" src="/ludora-logo.png" alt="Ludora" width={932} height={931} decoding="async" />
       </picture>
       {tagline && (
       <div className="brandlogo__tagwrap">
