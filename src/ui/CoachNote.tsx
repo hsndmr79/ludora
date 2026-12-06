@@ -1,6 +1,7 @@
 // Oyun sonu koc notu: bota karsi oyun bitince skor penceresinde kisa bir ozet (istatistikler)
 // ve oyuncunun oyununa gore secilmis tek bir ipucu gosterir.
 import { useTranslation } from 'react-i18next';
+import { GIcon } from './GIcon';
 
 export interface CoachStat {
   key: string;
@@ -20,7 +21,7 @@ export function CoachNote({ stats, tip }: { stats: CoachStat[]; tip: string }) {
           </li>
         ))}
       </ul>
-      <p className="coachnote__tip">💡 {t(`coachNote.tip.${tip}`)}</p>
+      <p className="coachnote__tip"><GIcon name="bulb" /> {t(`coachNote.tip.${tip}`)}</p>
     </div>
   );
 }

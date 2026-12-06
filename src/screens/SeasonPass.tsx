@@ -117,7 +117,7 @@ export function SeasonPassCard() {
       {open && (
         <Modal title={`🎫 ${t('pass.title')}`} onClose={() => setOpen(false)}>
           <p className="spass__top">
-            {t('pass.points', { n: points })} · ⏳ {t('pass.ends', { n: days })}
+            {t('pass.points', { n: points })} · <GIcon name="hourglass" /> {t('pass.ends', { n: days })}
           </p>
           {!pass.gold ? (
             <button className="btn btn--gold spass__buy" disabled={busy} onClick={() => act('buyPass', {})}>

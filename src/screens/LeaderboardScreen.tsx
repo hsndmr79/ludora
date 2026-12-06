@@ -48,7 +48,7 @@ export default function LeaderboardScreen({ onExit, game: g0 }: { onExit: () => 
       </div>
       {kind === 'season' && (
         <section className="lobby__card lb__season">
-          {ends !== null && <strong>⏳ {t('lb.seasonEnds', { n: ends })}</strong>}
+          {ends !== null && <strong><GIcon name="hourglass" /> {t('lb.seasonEnds', { n: ends })}</strong>}
           <small>{t('lb.seasonHow')}</small>
           <small>{SEASON_PRIZES.map((p) => `${p.from === p.to ? p.from : `${p.from}-${p.to}`}. ${formatNumber(p.chips, i18n.language)}`).join(' · ')}</small>
         </section>

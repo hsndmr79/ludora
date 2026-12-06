@@ -282,7 +282,7 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
     <section className="taskcard">
       <header>
         <strong>✅ {t('tasks.daily')}</strong>
-        <small>⏳ {t('tasks.resetIn', { h: hh, m: mm })}</small>
+        <small><GIcon name="hourglass" /> {t('tasks.resetIn', { h: hh, m: mm })}</small>
       </header>
       <ul>
         {data.tasks.ids.map((id, i) => {
@@ -353,7 +353,7 @@ function LeagueCard({ onOpen }: { onOpen: () => void }) {
       <span className="leaguecard__side">
         <b>{points}</b>
         <small>{t('league.points')}</small>
-        <small>⏳ {t('lb.daysLeft', { n: days })}</small>
+        <small><GIcon name="hourglass" /> {t('lb.daysLeft', { n: days })}</small>
       </span>
     </button>
   );

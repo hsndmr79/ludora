@@ -212,6 +212,15 @@ const PHOTO: Record<string, string> = {
   '🥚': '/icons/throw-egg.webp',
   '💋': '/icons/throw-kiss.webp',
   '☕': '/icons/throw-tea.webp',
+  '😂': '/react/laugh.webp',
+  '😮': '/react/wow.webp',
+  '😡': '/react/angry.webp',
+  '😎': '/react/cool.webp',
+  '🔥': '/react/fire.webp',
+  '👍': '/react/like.webp',
+  '🙏': '/react/pray.webp',
+  '⚡': '/react/bolt.webp',
+  '👏': '/react/clap.webp',
 };
 
 export const hasReactIcon = (e: string) => e in DRAW;

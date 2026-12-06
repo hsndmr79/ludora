@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { markTutorial, tutorialSeen } from './tutorial';
 import { useSettings } from '../net/settings';
+import { GIcon } from '../ui/GIcon';
 
 export interface Hint {
   key: string;
@@ -53,12 +54,12 @@ export function Coach({ game, hint }: { game: string; hint: () => Hint | null })
           }}
           aria-label={t('hint.button')}
         >
-          💡
+          <GIcon name="bulb" className="gicon--lg" />
         </button>
       )}
       {bubble && (
         <div className="hintbubble" role="status" onClick={() => setBubble(null)}>
-          💡 {bubble}
+          <GIcon name="bulb" /> {bubble}
         </div>
       )}
     </>

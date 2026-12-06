@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { capturePacket, myReports, sendBugReport, setBugReporting, type MyReport } from './bugs';
 import './bug.css';
+import { GIcon } from '../ui/GIcon';
 
 const CATS = ['dondu', 'kural', 'goruntu', 'baglanti', 'diger'] as const;
 const ICON: Record<string, string> = { dondu: '🧊', kural: '📏', goruntu: '🖼️', baglanti: '📶', diger: '💬' };
@@ -96,7 +97,7 @@ export function BugButton({ testMode }: { testMode: boolean }) {
   return (
     <>
       <button type="button" className="bugfab" onClick={start} aria-label={t('bug.button')}>
-        🐞
+        <GIcon name="bug" className="gicon--lg" />
       </button>
 
       {fixed && (
