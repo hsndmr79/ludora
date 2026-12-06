@@ -413,6 +413,7 @@ const FEATURES: [string, string][] = [
   ['dailyCup', 'Günün Turnuvası'],
   ['seasonPass', 'Sezon kartı'],
   ['league', 'Lig kartı (Bronz lig vb.)'],
+  ['piLogin', 'Pi ile giriş düğmesi'],
 ];
 
 function Config() {
@@ -441,7 +442,7 @@ function Config() {
     <>
       <p className="field__hint">Değişiklikler koda dokunmadan hemen uygulanır ve geçmişe kaydedilir; istenirse geri alınır. Varsayılan model (b): iki ayrı para birimi.</p>
       <section className="lobby__card">
-        <span className="field__label">Ana sayfa bölümleri</span>
+        <span className="field__label">Özellikler (aç / kapat)</span>
         <small className="field__hint">Kapalı bölümler oyunculara görünmez. Açıp kapatmak hemen uygulanır.</small>
         {FEATURES.map(([k, n]) => {
           const on = !!d.config.flags?.[k];
