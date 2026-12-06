@@ -647,7 +647,7 @@ function SalonTabs({ value, onChange }: { value: SalonId; onChange: (s: SalonId)
           <button key={s.id} role="tab" aria-selected={value === s.id} className={`salon salon--${s.id} ${value === s.id ? 'is-on' : ''} ${denied ? 'is-locked' : ''}`} onClick={() => onChange(s.id)}>
             <strong>
               {t(`salon.${s.id}`)}
-              {denied === 'level' ? ' 🔒' : ''}
+              {denied === 'level' ? <> <GIcon name="lock" /></> : ''}
             </strong>
             <span>
               <i className="chipicon" aria-hidden="true" /> {formatCompact(s.min, i18n.language)}
@@ -660,7 +660,8 @@ function SalonTabs({ value, onChange }: { value: SalonId; onChange: (s: SalonId)
   );
 }
 
-const GAME_ICON: Record<GameId, string> = { pisti: '🃏', tavla: '🎲', okey: '🀄', okey101: '💯', batak: '♠️', poker: '💰', bilardo: '🎱' };
+/** Gemini oyun simgesi (masa kartlari ve kahvehane masalari). */
+const gameIcon = (g: GameId) => <GIcon name={`game-${g}`} />;
 /** Koltuk yeri: 0 = alt (masa sahibi); 2 kisilikte karsisi ust; 4 kisilikte saat yonunun tersine sag, ust, sol. */
 function seatPos(i: number, n: number) {
   if (n === 2) return i === 0 ? 'b' : 't';
@@ -764,7 +765,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
     </div>
     {!rooms.length && <p className="lobby__empty">{t('online.noTablesFilter')}</p>}
     {view === 'hall' ? (
-      <KahveHall game={game} rooms={rooms} icon={GAME_ICON[game]} isFull={isFull} canSit={(r) => !busy && chips >= (r.stake ?? 0)} onJoin={onJoin} onWatch={onWatch} />
+      <KahveHall game={game} rooms={rooms} icon={gameIcon(game)} isFull={isFull} canSit={(r) => !busy && chips >= (r.stake ?? 0)} onJoin={onJoin} onWatch={onWatch} />
     ) : (
     <ul className="tablegrid">
       {rooms.map((r: RoomWithSeats) => {
@@ -785,7 +786,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
             </div>
             <div className="tcard__table">
               <button className="tcard__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableOf', { name: host })}>
-                <span className="tcard__logo">{GAME_ICON[game]}</span>
+                <span className="tcard__logo">{gameIcon(game)}</span>
                 <span className="tcard__count">{playing ? `▶ ${t('online.playingNow')}` : r.ready_at ? `🚦 ${t('online.starting')}` : `⏳ ${mmss(left)}`}</span>
                 {canWatch && <span className="tcard__watch">👀 {t('online.watch')}</span>}
               </button>
@@ -801,7 +802,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
                     onClick={() => sit && onJoin(r.id, r.is_private, i)}
                     aria-label={who ?? t('online.sitHere')}
                   >
-                    <i aria-hidden="true">{who ? (i === 0 ? '👑' : s?.is_bot ? '🤖' : '👤') : '🪑'}</i>
+                    <i aria-hidden="true">{who ? (i === 0 ? '👑' : s?.is_bot ? <GIcon name="robot2" /> : '👤') : <GIcon name="chair" />}</i>
                     <small>{who ?? (playing ? t('online.freeSeat') : t('online.sitHere'))}</small>
                   </button>
                 );
@@ -809,7 +810,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
             </div>
             <div className="tcard__info">
               <strong>
-                {r.is_private && '🔒 '}
+                {r.is_private && <><GIcon name="lock" /> </>}
                 {(r as any).sponsor?.name ? `★ ${(r as any).sponsor.name}` : t('online.tableOf', { name: host })}
                 {fresh.has(r.id) && <em className="newpill">{t('online.new')}</em>}
               </strong>
@@ -933,7 +934,7 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
         <p className="lobby__countdown">{live.room.ready_at ? t('online.startingNow') : left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
         {live.room.host === live.userId && !live.room.ready_at && live.seats.some((x) => !x.user_id && !x.is_bot) && (
           <button className="btn btn--gold" onClick={() => callGame('fillBots', { roomId }).catch(() => {})}>
-            🤖 {t('online.startWithBots')}
+            <GIcon name="robot2" /> {t('online.startWithBots')}
           </button>
         )}
         {live.room.host === live.userId && <SpectatorToggle roomId={roomId} on={live.room.spectators !== false} />}
@@ -969,7 +970,7 @@ function StartCountdown({ room, seats, me, now }: { room: RoomWithSeats | any; s
         <ul className="readycheck__list">
           {seats.map((s) => (
             <li key={s.seat} className="is-ready">
-              <span>{s.is_bot ? '🤖' : '✅'}</span>
+              <span>{s.is_bot ? <GIcon name="robot2" /> : '✅'}</span>
               <strong>
                 {s.name ?? '?'}
                 {s.seat === me && ` (${t('pisti.you')})`}

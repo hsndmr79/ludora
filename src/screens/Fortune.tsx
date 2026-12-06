@@ -74,7 +74,7 @@ export function CoffeeFortune({ nav }: { nav: Nav }) {
           <strong><GIcon name="coffee" /> {t('fortune.title')}</strong>
           <small>{stage === 'cup' ? t('fortune.tap') : stage === 'brew' ? t('fortune.brewing') : t('fortune.seen', { s: t(`fortune.sym.${f.symbol}`) })}</small>
         </span>
-        {stage === 'open' && <span className="fortune__sym">{SYMBOL_ICON[f.symbol]}</span>}
+        {stage === 'open' && <span className="fortune__sym">{SYMBOL_ICON[f.symbol] ? <img className="fortune__symimg" src={`/fortune/${f.symbol}.webp`} alt="" /> : null}</span>}
       </button>
       {stage === 'open' && show && (
         <div className="fortune__body">

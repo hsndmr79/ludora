@@ -1,6 +1,7 @@
 // Canli kahvehane gorunumu: salondaki masalar, yukaridan bakilan bir kahvehane icinde yuvarlak masalar
 // olarak cizilir. Oturan oyuncular masanin etrafinda bas harfleriyle gorunur; bos sandalyeye dokununca
 // oturulur, oynanan masaya dokununca izlenir. Duvarda tabela, kosede cay ocagi, arada dolasan caycı.
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RoomWithSeats } from '../net/rooms';
 import { GIcon } from '../ui/GIcon';
@@ -22,7 +23,7 @@ const POS6 = ['s', 'se', 'ne', 'n', 'nw', 'sw'];
 interface Props {
   game: string;
   rooms: RoomWithSeats[];
-  icon: string;
+  icon: ReactNode;
   isFull: (r: RoomWithSeats) => boolean;
   canSit: (r: RoomWithSeats) => boolean;
   onJoin: (id: string, isPrivate: boolean, seat: number) => void;
@@ -59,7 +60,7 @@ export function KahveHall({ game, rooms, icon, isFull, canSit, onJoin, onWatch }
                 <button className="htable__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableNo', { n: r.table_no ?? '' })}>
                   <b>{r.table_no ?? '•'}</b>
                   <span>{playing ? (canWatch ? '👀' : '▶') : icon}</span>
-                  {r.is_private && <em>🔒</em>}
+                  {r.is_private && <em><GIcon name="lock" /></em>}
                 </button>
                 {Array.from({ length: r.seats }, (_, i) => {
                   const s = r.room_seats.find((x) => x.seat === i);
@@ -75,7 +76,7 @@ export function KahveHall({ game, rooms, icon, isFull, canSit, onJoin, onWatch }
                       aria-label={who ?? t('online.sitHere')}
                       title={who ?? t('online.sitHere')}
                     >
-                      {who ? (s?.is_bot ? '🤖' : initials(who)) : '+'}
+                      {who ? (s?.is_bot ? <GIcon name="robot2" /> : initials(who)) : '+'}
                     </button>
                   );
                 })}

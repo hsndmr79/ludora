@@ -77,12 +77,12 @@ export function HomeExtras({ nav }: { nav: Nav }) {
 
       <div className="quick">
         <button className="quick__btn" onClick={() => setOpenTasks(true)}>
-          <span className="quick__icon">✅</span>
+          <span className="quick__icon"><GIcon name="tasks" className="gicon--lg" /></span>
           <span>{t('tasks.title')}</span>
           {tasks && <em>{done}/{tasks.tasks.ids.length}</em>}
         </button>
         <button className="quick__btn" onClick={() => nav({ name: 'leaderboard' })}>
-          <span className="quick__icon">🏅</span>
+          <span className="quick__icon"><GIcon name="podium" className="gicon--lg" /></span>
           <span>{t('lb.title')}</span>
           <em>{t('lb.daysLeft', { n: days })}</em>
         </button>
@@ -95,16 +95,16 @@ export function HomeExtras({ nav }: { nav: Nav }) {
           <span>{t('club.title')}</span>
         </button>
         <button className="quick__btn" onClick={() => callGame<{ list: any[] }>('liveTables', {}).then((r) => setLive(r.list)).catch(() => setLive([]))}>
-          <span className="quick__icon">👀</span>
+          <span className="quick__icon"><GIcon name="binoculars" className="gicon--lg" /></span>
           <span>{t('spec.masters')}</span>
         </button>
         <button className="quick__btn" onClick={() => nav({ name: 'help' })}>
-          <span className="quick__icon">❓</span>
+          <span className="quick__icon"><GIcon name="help" className="gicon--lg" /></span>
           <span>{t('help.title')}</span>
         </button>
         {prof?.profile?.role === 'admin' && (
           <button className="quick__btn quick__btn--admin" onClick={() => nav({ name: 'admin' })}>
-            <span className="quick__icon">🛠️</span>
+            <span className="quick__icon"><GIcon name="tools" className="gicon--lg" /></span>
             <span>{t('admin.title')}</span>
           </button>
         )}
@@ -225,7 +225,7 @@ function TasksModal({ data, onClose, onChange }: { data: TasksResp; onClose: () 
             const cur = Math.min(a.goal, ach[a.counter] ?? 0);
             return (
               <li key={a.id} className={`ach ${got ? 'is-got' : ''}`}>
-                <span className="ach__icon">{got ? '🏅' : '🔒'}</span>
+                <span className="ach__icon">{got ? '🏅' : <GIcon name="lock" />}</span>
                 <div>
                   <strong>{t(`ach.${a.id}.name`)}</strong>
                   <small>{t(`ach.${a.id}.desc`)}</small>
@@ -281,7 +281,7 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
   return (
     <section className="taskcard">
       <header>
-        <strong>✅ {t('tasks.daily')}</strong>
+        <strong><GIcon name="tasks" /> {t('tasks.daily')}</strong>
         <small><GIcon name="hourglass" /> {t('tasks.resetIn', { h: hh, m: mm })}</small>
       </header>
       <ul>

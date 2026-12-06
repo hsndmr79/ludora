@@ -133,7 +133,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
           <span>{profile.verified ? `✓ ${t('card.verified')}` : t('profile.guest')}</span>
         </div>
         <button className="iconbtn" onClick={() => nav({ name: 'settings' })} aria-label={t('settings.title')}>
-          ⚙
+          <GIcon name="gear" className="gicon--lg" />
         </button>
       </header>
 
@@ -361,12 +361,12 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
         <span className="field__label">{t('profile.avatar')}</span>
         <div className="nickrow">
           <label className={'btn btn--ghost' + (photoOk && !busy ? '' : ' is-disabled')} aria-disabled={!photoOk || busy}>
-            🖼️ {t('profile.pickGallery')}
+            <GIcon name="frame" /> {t('profile.pickGallery')}
             <input type="file" accept="image/*" hidden disabled={!photoOk || busy}
               onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) uploadPhoto(f); }} />
           </label>
           <label className={'btn btn--ghost' + (photoOk && !busy ? '' : ' is-disabled')} aria-disabled={!photoOk || busy}>
-            📷 {t('profile.takePhoto')}
+            <GIcon name="camera" /> {t('profile.takePhoto')}
             <input type="file" accept="image/*" capture="user" hidden disabled={!photoOk || busy}
               onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) uploadPhoto(f); }} />
           </label>

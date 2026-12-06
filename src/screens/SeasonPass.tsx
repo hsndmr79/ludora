@@ -86,7 +86,7 @@ export function SeasonPassCard() {
             {t('pass.claim')}
           </button>
         ) : (
-          <small>{lockedGold ? '🔒' : t('pass.locked', { n: x.need })}</small>
+          <small>{lockedGold ? <GIcon name="lock" /> : t('pass.locked', { n: x.need })}</small>
         )}
       </div>
     );

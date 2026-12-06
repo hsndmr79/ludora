@@ -193,7 +193,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 onOnline(chooser as OnlineGameId);
               }}
             >
-              <strong>🌐 {t('home.playOnline')}</strong>
+              <strong><GIcon name="globe" className="gicon--lg" /> {t('home.playOnline')}</strong>
               <span>{t('home.playOnlineDesc')}</span>
             </button>
             <button
@@ -208,7 +208,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 if (chooser === 'bilardo') nav({ name: 'bilardo' });
               }}
             >
-              <strong>🤖 {t('home.practiceVsBot')}</strong>
+              <strong><GIcon name="robot" className="gicon--lg" /> {t('home.practiceVsBot')}</strong>
               <span>{t('home.practiceVsBotDesc')}</span>
             </button>
             <button
@@ -218,7 +218,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 nav({ name: 'help', game: chooser });
               }}
             >
-              <strong>📖 {t('home.learn')}</strong>
+              <strong><GIcon name="book" className="gicon--lg" /> {t('home.learn')}</strong>
               <span>{t('home.learnDesc')}</span>
             </button>
           </div>

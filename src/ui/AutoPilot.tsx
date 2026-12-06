@@ -3,6 +3,7 @@
 // Bot oynarken masa dokunuslara kapanir (yanlislikla hamle olmasin); dugme ve ust cubuk acik kalir.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { GIcon } from './GIcon';
 
 export interface AutoPilotProps {
   on: boolean;
@@ -28,7 +29,7 @@ export function AutoPilot({ on, onChange, busy }: AutoPilotProps) {
       <span className="autopilot">
         <button className={`autopilot__btn ${on ? 'is-on' : ''}`} onClick={() => setAsk((a) => !a)} aria-expanded={ask} disabled={busy}>
           <span className="autopilot__face" aria-hidden="true">
-            🤖
+            <GIcon name="robot" />
           </span>
           <small>{on ? t('autopilot.playing') : t('autopilot.label')}</small>
         </button>
@@ -41,7 +42,7 @@ export function AutoPilot({ on, onChange, busy }: AutoPilotProps) {
                 onChange(!on);
               }}
             >
-              {on ? `✋ ${t('autopilot.takeBack')}` : `🤖 ${t('autopilot.handOver')}`}
+              {on ? `✋ ${t('autopilot.takeBack')}` : <><GIcon name="robot" /> {t('autopilot.handOver')}</>}
             </button>
             <small>{on ? t('autopilot.takeBackHint') : t('autopilot.handOverHint')}</small>
           </span>

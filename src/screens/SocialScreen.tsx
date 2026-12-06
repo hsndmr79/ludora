@@ -277,7 +277,7 @@ function InviteTab() {
       <div className="invite__badges">
         {[5, 10, 25].map((n) => (
           <span key={n} className={`pill ${done >= n ? 'pill--gold' : ''}`}>
-            {done >= n ? '🏅' : '🔒'} {n}
+            {done >= n ? '🏅' : <GIcon name="lock" />} {n}
           </span>
         ))}
       </div>
