@@ -1,4 +1,5 @@
 import type React from 'react';
+import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -346,7 +347,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
           {[1, 2, 3].map((k) => (ME + k) % 4).map((seat) => (
             <div key={seat} className={`oseat oseat--${POS[disp(seat)]} ${state.turn === seat ? 'is-turn' : ''}`}>
               <div className={`plate ${state.turn === seat ? 'plate--active' : ''} ${teamOf(seat) ? `plate--${teamOf(seat)}` : ''}`}>
-                <span data-seat={seat} className={`avatar ${state.turn === seat ? 'avatar--turn' : ''}`}>{names[seat].slice(0, 1)}</span>
+                <span data-seat={seat} className={`avatar ${state.turn === seat ? 'avatar--turn' : ''}`}><SeatFace name={names[seat]} /></span>
                 <span className="plate__meta">
                   <span className="plate__name">
                     {names[seat]} {bots[seat] && <em className="botbadge">{t('common.bot')}</em>}
@@ -440,7 +441,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
       <section className="ome">
         <div className="ome__bar">
           <div className={`plate ${state.turn === ME ? 'plate--active' : ''}`}>
-            <span data-seat={ME} className={`avatar ${state.turn === ME ? 'avatar--turn' : ''}`}>{names[ME].slice(0, 1)}</span>
+            <span data-seat={ME} className={`avatar ${state.turn === ME ? 'avatar--turn' : ''}`}><SeatFace name={names[ME]} me /></span>
             <span className="plate__meta">
               <span className="plate__name">{names[ME]}</span>
               <span className="plate__stat">

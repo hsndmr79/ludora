@@ -1,6 +1,7 @@
 // Tavla tahtasi (bota karsi ve cevrimici ortak). Oyuncu her zaman kendi evini sag altta,
 // kendi pullarini krem renkte gorur (ikinci oyuncu icin tahta ters cevrilir).
 import type React from 'react';
+import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -336,7 +337,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </header>
 
       <div className={`tplate tplate--opp ${state.turn === opp ? 'tplate--active' : ''}`}>
-        <span data-seat={opp} className={`avatar avatar--dark ${state.turn === opp ? 'avatar--turn' : ''}`}>{names[opp].slice(0, 1)}</span>
+        <span data-seat={opp} className={`avatar avatar--dark ${state.turn === opp ? 'avatar--turn' : ''}`}><SeatFace name={names[opp]} /></span>
         <span className="tplate__name">
           {names[opp]} {bots[opp] && <em className="botbadge">{t('common.bot')}</em>}
         </span>
@@ -456,10 +457,13 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                       onPointerDown={(e) => isSrc && startDrag(e, loc, id)}
                       onClick={() => p === me && tapLoc(loc)}
                     >
-                      <circle r={R} cy="3" fill="#000" opacity="0.35" />
+                      <circle r={R + 1} cy="5" fill="#000" opacity="0.4" />
+                      <circle r={R} cy="2.6" fill={d === 0 ? '#9c8558' : '#000'} />
                       <circle r={R} fill={`url(#tv-c${d})`} />
+                      <circle r={R - 3} fill="none" stroke="#fff" strokeWidth="1.6" opacity={d === 0 ? 0.55 : 0.18} />
                       <circle r={R - 8} fill="none" stroke={d === 0 ? '#b8a275' : '#000'} strokeWidth="2" opacity="0.7" />
                       <circle r={R - 16} fill="none" stroke={d === 0 ? '#fffaf0' : '#9a9a9a'} strokeWidth="1.2" opacity={d === 0 ? 0.6 : 0.5} />
+                      <ellipse cx={-R * 0.28} cy={-R * 0.4} rx={R * 0.48} ry={R * 0.2} fill="#fff" opacity={d === 0 ? 0.6 : 0.2} transform={`rotate(-22 ${-R * 0.28} ${-R * 0.4})`} />
                       {(isSrc || isSel) && <circle r={R + 4} fill="none" stroke="#f2795b" strokeWidth={isSel ? 6 : 4} className={isSel ? '' : 'tv-pulse'} />}
                     </g>
                   );
@@ -499,7 +503,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </section>
 
       <div className={`tplate tplate--me ${state.turn === me ? 'tplate--active' : ''}`}>
-        <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}>{t('tavla.you').slice(0, 1)}</span>
+        <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}><SeatFace name={names[me]} me /></span>
         <span className="tplate__name">{t('tavla.you')}</span>
         {autopilot && <AutoPilot {...autopilot} />}
         <TeaGlass />

@@ -1,4 +1,5 @@
 import type React from 'react';
+import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -250,7 +251,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
       <section className={`me ${myTurn ? 'me--turn' : ''}`}>
         <div className="me__info">
           <div className={`plate ${myTurn ? 'plate--active' : ''}`}>
-            <span data-seat={mySeat} className={`avatar ${myTurn ? 'avatar--turn' : ''}`}>{names[mySeat].slice(0, 1)}</span>
+            <span data-seat={mySeat} className={`avatar ${myTurn ? 'avatar--turn' : ''}`}><SeatFace name={names[mySeat]} me /></span>
             <span className="plate__meta">
               <span className="plate__name">{names[mySeat]}</span>
               {view.pistiPoints[mySeat] > 0 && (
@@ -410,7 +411,7 @@ function Seat({ seat, pos, name, bot, active, cards, captured, pisti, team, t }:
   return (
     <div className={`seat seat--${pos} ${active ? 'seat--active' : ''}`}>
       <div className={`plate ${active ? 'plate--active' : ''} ${team ? `plate--${team}` : ''}`}>
-        <span data-seat={seat} className={`avatar ${active ? 'avatar--turn' : ''}`}>{name.slice(0, 1)}</span>
+        <span data-seat={seat} className={`avatar ${active ? 'avatar--turn' : ''}`}><SeatFace name={name} /></span>
         <span className="plate__meta">
           <span className="plate__name">
             {name}
