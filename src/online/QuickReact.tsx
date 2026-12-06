@@ -9,6 +9,7 @@ import { supabase } from '../net/supabase';
 import type { SeatRow } from '../net/rooms';
 import { play } from '../ui/sfx';
 import { STICKERS, Sticker } from '../ui/Stickers';
+import { ReactIcon } from '../ui/ReactIcons';
 
 const EMOJIS = ['👏', '😂', '😮', '😡', '🔥', '👍', '🙏', '😎'];
 const THROWS = ['☕', '🍅', '🥚', '🌹', '💋', '⚡'];
@@ -128,7 +129,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
               ) : f.e.startsWith('s:') ? (
                 <Sticker id={f.e.slice(2)} size={84} />
               ) : (
-                <span className="qreact__emoji">{f.e}</span>
+                <span className="qreact__emoji"><ReactIcon e={f.e} size={54} className="ricon--pop" /></span>
               )}
               <small>{f.name}</small>
             </div>
@@ -138,7 +139,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
               className={`qthrow ${f.hit ? `is-hit qthrow--${IMPACT[f.e] ?? 'pop'}` : ''}`}
               style={{ left: f.tx, top: f.ty, ['--fx' as string]: `${f.x - f.tx!}px`, ['--fy' as string]: `${f.y - f.ty!}px` }}
             >
-              <span className="qthrow__item">{f.e}</span>
+              <span className="qthrow__item"><ReactIcon e={f.e} size={40} /></span>
               {f.hit && <span className="qthrow__impact" />}
               {f.hit && f.e === '☕' && <span className="qthrow__tea">{t('fx.teaFor', { name: f.name })}</span>}
               {f.hit && f.e === '🌹' && (
@@ -154,7 +155,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
       </div>
       {canSend && (
         <button className="qreact__btn" onClick={() => (setOpen((o) => !o), setPick(null))} aria-label={t('fx.react')} aria-expanded={open}>
-          😀
+          <ReactIcon e="😂" size={30} />
         </button>
       )}
       {open && (
@@ -163,8 +164,8 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
             <>
               <div className="qreact__grid">
                 {EMOJIS.map((e) => (
-                  <button key={e} role="menuitem" onClick={() => send(e)}>
-                    {e}
+                  <button key={e} role="menuitem" onClick={() => send(e)} aria-label={e}>
+                    <ReactIcon e={e} size={32} />
                   </button>
                 ))}
               </div>
@@ -189,8 +190,8 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
                   <small className="qreact__label">{t('fx.throw')}</small>
                   <div className="qreact__grid qreact__grid--throw">
                     {THROWS.map((e) => (
-                      <button key={e} role="menuitem" onClick={() => throwAt(e)}>
-                        {e}
+                      <button key={e} role="menuitem" onClick={() => throwAt(e)} aria-label={e}>
+                        <ReactIcon e={e} size={32} />
                       </button>
                     ))}
                   </div>
@@ -203,7 +204,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
           ) : (
             <>
               <small className="qreact__label">
-                {pick} {t('fx.throwAt')}
+                <ReactIcon e={pick} size={22} /> {t('fx.throwAt')}
               </small>
               <div className="qreact__targets">
                 {others.map((s) => (

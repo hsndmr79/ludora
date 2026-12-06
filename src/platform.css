@@ -11,9 +11,10 @@
   --line: rgba(246, 235, 217, 0.16);
   --tabbar-h: 64px;
 }
-.btn--gold { background: linear-gradient(180deg, #ffd978, #e2a92b); color: #3a2706; box-shadow: 0 6px 14px rgba(226, 169, 43, 0.35); }
-.btn--danger { background: linear-gradient(180deg, #ff7a8c, #d63a52); }
+.btn--gold { background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0) 52%), linear-gradient(180deg, #ffe08a, #e2a92b 60%, #c98f1c); color: #3a2706; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6); --edge: #8a5e0e; }
+.btn--danger { background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 48%, rgba(0, 0, 0, 0) 52%), linear-gradient(180deg, #ff8496, #d63a52 60%, #b82a42); --edge: #7a1426; }
 .btn--sm { min-height: 36px; padding: 0 12px; font-size: 14px; border-radius: 11px; }
+.btn--sm { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 var(--edge), 0 5px 10px rgba(0, 0, 0, 0.3); }
 .iconbtn--sm { width: 32px; height: 32px; font-size: 14px; border-radius: 9px; }
 .linkbtn--danger { color: #ff8b9b !important; }
 .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(246, 235, 217, 0.1); border: 1px solid var(--line); font-size: 12px; color: var(--cream); font-style: normal; }
@@ -831,3 +832,43 @@ html[data-night='1'] .hall__window::after { content: '🌙'; display: block; fon
 .brandlogo__tag.is-plain { letter-spacing: 0; font-family: inherit; }
 .home__hero { display: flex; justify-content: center; margin: 4px 0 10px; }
 .gate .brandlogo { margin-bottom: 4px; }
+
+/* ===== Parlak oyun arayuzu: tepki simgeleri ===== */
+.ricon { display: block; overflow: visible; }
+.ricon--pop { animation: ricon-pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both, ricon-bob 1.2s 0.5s ease-in-out infinite; }
+@keyframes ricon-pop { 0% { transform: scale(0.2) rotate(-20deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes ricon-bob { 50% { transform: translateY(-4px) rotate(4deg); } }
+.ricon__clap { transform-box: fill-box; transform-origin: 80% 80%; animation: ricon-clap 0.5s ease-in-out infinite; }
+@keyframes ricon-clap { 50% { transform: rotate(-12deg); } }
+.ricon__steam { animation: stk-steam 1.4s ease-out infinite; }
+.qreact__emoji { display: block; font-size: 0; }
+.qthrow__item { font-size: 0; }
+.qreact__grid button { display: grid; place-items: center; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 rgba(0, 0, 0, 0.35); transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.qreact__grid button:active { transform: translateY(2px) scale(0.92); transition-duration: 0.05s; }
+.qreact__grid button .ricon { transition: transform 0.2s; }
+.qreact__grid button:hover .ricon { transform: scale(1.15) rotate(-6deg); }
+.qreact__btn { display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, rgba(60, 110, 95, 0.95), rgba(8, 34, 28, 0.95)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 rgba(0, 0, 0, 0.45), 0 6px 14px rgba(0, 0, 0, 0.4); transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.qreact__btn:active { transform: translateY(2px) scale(0.94); transition-duration: 0.05s; }
+
+/* ===== Fiziksel basma hissi: diger dugmeler ===== */
+.iconbtn, .choose__btn, .gametile, .quick__btn, .mepill { transition: transform 0.22s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.2s; }
+.iconbtn:active, .choose__btn:active:not(:disabled), .gametile:active:not(:disabled), .quick__btn:active, .mepill:active { transform: translateY(2px) scale(0.97); transition-duration: 0.05s; }
+.iconbtn { background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 0 rgba(0, 0, 0, 0.4); }
+
+/* ===== Ortam: kenar kararmasi (vignette) ===== */
+body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0, 0, 0, 0.45) 100%), radial-gradient(90% 50% at 50% 0%, rgba(255, 214, 150, 0.06), transparent 70%), var(--night); background-attachment: fixed; }
+.okey, .pisti, .tavla { position: relative; }
+.okey::after, .pisti::after, .tavla::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(125% 100% at 50% 45%, transparent 62%, rgba(0, 0, 0, 0.38) 100%); }
+
+/* ===== Secili tas/kart: altin cerceve + isilti, yumusak kalkis ===== */
+.oslot__tile { transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.oslot__tile.is-selected .otile {
+  box-shadow: 0 0 0 2px #ffe08a, 0 0 0 3.5px #b07a1a, 0 0 14px rgba(255, 210, 110, 0.85), 0 1px 0 #dccaa6, 0 2px 0 #c9b086, 0 3px 0 #ad9264, 0 12px 14px rgba(0, 0, 0, 0.5) !important;
+}
+.hand__card.is-selected .pcard { box-shadow: 0 0 0 2px #ffe08a, 0 0 0 3.5px #b07a1a, 0 0 16px rgba(255, 210, 110, 0.9), 0 16px 18px rgba(0, 0, 0, 0.5) !important; }
+.hand__card { transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+/* ===== Oyuncu simgeleri: metal (altin) cerceve ===== */
+.okey .avatar, .pisti .avatar, .tavla .avatar {
+  box-shadow: 0 0 0 2px #ffe7a6, 0 0 0 3.5px #b8862a, 0 0 0 5px #5a3a0c, inset 0 -3px 5px rgba(0, 0, 0, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.6), 0 4px 10px rgba(0, 0, 0, 0.55) !important;
+}
