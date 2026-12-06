@@ -186,12 +186,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             </button>
           ))}
         </nav>
-        <p>
-          {t('home.credits')}{' '}
-          <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
-            LGPL-3.0
-          </a>
-        </p>
         <p className="home__copy">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
       </footer>
 

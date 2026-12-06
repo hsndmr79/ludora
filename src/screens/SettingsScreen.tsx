@@ -136,6 +136,13 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
           </li>
         </ul>
         <p className="field__hint">{t('settings.publicLinks')} {location.origin}/#/legal/privacy</p>
+        {/* Klasik deste lisansi (LGPL-3.0) bu bildirimin uygulamada kalmasini ister */}
+        <p className="field__hint">
+          {t('home.credits')}{' '}
+          <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
+            LGPL-3.0
+          </a>
+        </p>
       </section>
 
       {langOpen && (
