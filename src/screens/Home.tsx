@@ -24,7 +24,7 @@ import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { GIcon } from '../ui/GIcon';
 
 import { EmojiText } from '../ui/Emoji';
-type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo';
+type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'rulet';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
@@ -35,6 +35,7 @@ const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'batak', ready: true },
   { id: 'poker', ready: true },
   { id: 'bilardo', ready: true },
+  { id: 'rulet', ready: true },
 ];
 
 /** Gemini ile uretilen kart gorselleri (public/games/<id>.webp). Listede olmayan oyun eski SVG cizimini kullanir. */
@@ -148,14 +149,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             key={g.id}
             className={`gametile gametile--${g.id}${GAME_PHOTOS.has(g.id) ? ' gametile--photo' : ''}`}
             style={GAME_PHOTOS.has(g.id) ? ({ '--art': `url(/games/${g.id}.webp)` } as CSSProperties) : undefined}
-            disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? (onlineAvailable ? setChooser('bilardo') : nav({ name: 'bilardo' })) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
+            disabled={!g.ready} onClick={() => (g.id === 'rulet' ? nav({ name: 'rulet' }) : g.id === 'bilardo' ? (onlineAvailable ? setChooser('bilardo') : nav({ name: 'bilardo' })) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
             {!GAME_PHOTOS.has(g.id) && <span className="gametile__art" aria-hidden="true">
-              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
+              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : g.id === 'rulet' ? <RuletArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>}
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
             {!g.ready && <span className="gametile__badge">{t('home.inProgress')}</span>}
-            {online && (
+            {online && g.id !== 'rulet' && (
               <span className="gametile__online">
                 <i aria-hidden="true" /> {t('home.onlineIn', { n: online[g.id] ?? 0 })}
               </span>
@@ -426,6 +427,23 @@ function BatakArt() {
       <path d="M32 11 C36 17 42 20 42 25 C42 28.5 39.5 30.5 36.8 30.5 C35 30.5 33.6 29.6 32.8 28.4 C33 31 34 33 36 34.5 L28 34.5 C30 33 31 31 31.2 28.4 C30.4 29.6 29 30.5 27.2 30.5 C24.5 30.5 22 28.5 22 25 C22 20 28 17 32 11 Z" fill="#1C2A28" />
       <circle cx="49" cy="33" r="9" fill="#d9ae4f" stroke="#fff4c8" strokeWidth="1.5" />
       <text x="49" y="37" textAnchor="middle" fontSize="11" fontWeight="900" fill="#3a2300" fontFamily="system-ui, sans-serif">8</text>
+    </svg>
+  );
+}
+
+function RuletArt() {
+  const reds = [1, 3, 5, 7, 9, 11, 13, 15, 17];
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <ellipse cx="32" cy="44" rx="20" ry="3" fill="rgba(0,0,0,0.35)" />
+      <circle cx="32" cy="24" r="21" fill="#5a3412" stroke="#d9ae4f" strokeWidth="1.5" />
+      {Array.from({ length: 18 }, (_, i) => (
+        <path key={i} d="M32 24 L32 6 A18 18 0 0 1 38.2 7.1 Z" fill={i === 0 ? '#138a4a' : reds.includes(i) ? '#b3191f' : '#151515'} transform={`rotate(${i * 20} 32 24)`} />
+      ))}
+      <circle cx="32" cy="24" r="10" fill="#b8843a" stroke="#f3d58c" />
+      <circle cx="32" cy="24" r="3" fill="#f3d58c" />
+      <circle cx="41" cy="11" r="2.2" fill="#fff" />
+      <path d="M50 2 43 15h5l-3 9 9-13h-5z" fill="#fff6a8" stroke="#2a7cff" strokeWidth="1" />
     </svg>
   );
 }

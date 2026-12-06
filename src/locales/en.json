@@ -103,6 +103,10 @@
     "bilardo": {
       "name": "Pool",
       "desc": "8-ball: aim, set the power, clear your group and sink the 8."
+    },
+    "rulet": {
+      "name": "Multiplier Roulette",
+      "desc": "European roulette + lightning: up to 500x on lucky numbers."
     }
   },
   "pisti": {
@@ -2083,5 +2087,71 @@
     "legendMine": "Yours: {{group}}",
     "legendOpp": "Opponent: {{group}}",
     "eightBall": "8-ball"
+  },
+  "rulet": {
+    "balance": "Balance",
+    "bet": "Bet",
+    "practice": "Practice chips · your real chips are not used",
+    "noHistory": "No rounds yet",
+    "straightPays": "Straight {{n}}:1",
+    "spin": "Spin",
+    "spinning": "Spinning…",
+    "undo": "Undo",
+    "clear": "Clear",
+    "rebet": "Rebet",
+    "auto": "Auto mode (countdown)",
+    "sound": "Sound",
+    "chip": "Pick a chip",
+    "noFunds": "Not enough balance",
+    "refill": "Refill balance",
+    "refilled": "Balance reset to 10,000",
+    "striking": "Lightning strikes!",
+    "result": "Round result",
+    "youWon": "You won +{{n}}!",
+    "partial": "{{n}} returned",
+    "noWin": "No win this round",
+    "strikeHit": "{{n}} was a lightning number: ×{{m}}",
+    "totals": "Bet {{staked}} · Returned {{returned}}",
+    "next": "New round",
+    "autoNext": "auto",
+    "odd": "Odd",
+    "even": "Even",
+    "red": "Red",
+    "black": "Black",
+    "column": "Column {{n}}",
+    "kind": {
+      "split": "Split",
+      "street": "Street",
+      "corner": "Corner",
+      "line": "Six line"
+    },
+    "stats": "Statistics",
+    "statsNote": "Based on the last {{n}} rounds",
+    "hot": "Hot",
+    "cold": "Cold",
+    "oddEven": "Odd / Even",
+    "strikesWon": "Lightning hits",
+    "best": "Best round",
+    "rulesTitle": "How to play Multiplier Roulette",
+    "rules": [
+      "Pick a chip and tap a number or area on the table. Tap the lines and corners between numbers for split, street, corner and six line bets.",
+      "Press \"Spin\" (or turn on the auto countdown with the hourglass button). Bets close.",
+      "Lightning strikes: 1 to 5 numbers are chosen and each gets a 50x, 100x, 200x, 300x, 400x or 500x multiplier.",
+      "The wheel spins and the ball lands on a number. Winning bets glow and the payout goes to your balance.",
+      "A straight bet normally pays 29:1. If the ball lands on a lightning number, your straight bet on it pays the multiplier (e.g. 10 chips × 100x = 1,000 win, 1,010 back with your bet).",
+      "Lightning only affects straight bets. On 0, all outside bets (colour, odd/even, 1-18/19-36, dozens, columns) lose.",
+      "This game uses practice chips, not your account chips. If you run out you can refill for free."
+    ],
+    "paysTitle": "Payouts (net win : bet)",
+    "paysList": [
+      "Straight|29:1",
+      "Straight + lightning|50:1 – 500:1",
+      "Split|17:1",
+      "Street|11:1",
+      "Corner|8:1",
+      "Six line|5:1",
+      "Dozen / Column|2:1",
+      "Red-Black · Odd-Even · 1-18/19-36|1:1"
+    ]
   }
 }

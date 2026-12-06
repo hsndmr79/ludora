@@ -103,6 +103,10 @@
     "bilardo": {
       "name": "Bilardo",
       "desc": "8 top: nişan al, gücü ayarla, grubunu bitirip 8'i sok."
+    },
+    "rulet": {
+      "name": "Çarpan Rulet",
+      "desc": "Avrupa ruleti + yıldırım: şanslı sayılarda 500 kata kadar."
     }
   },
   "pisti": {
@@ -2083,5 +2087,71 @@
     "legendMine": "Senin: {{group}}",
     "legendOpp": "Rakip: {{group}}",
     "eightBall": "8 top"
+  },
+  "rulet": {
+    "balance": "Bakiye",
+    "bet": "Bahis",
+    "practice": "Antrenman çipi · gerçek çiplerine dokunmaz",
+    "noHistory": "Henüz tur yok",
+    "straightPays": "Tek sayı {{n}}:1",
+    "spin": "Çarkı çevir",
+    "spinning": "Dönüyor…",
+    "undo": "Geri al",
+    "clear": "Temizle",
+    "rebet": "Tekrarla",
+    "auto": "Otomatik mod (geri sayım)",
+    "sound": "Ses",
+    "chip": "Çip seç",
+    "noFunds": "Bakiye yetmiyor",
+    "refill": "Bakiyeyi yenile",
+    "refilled": "Bakiye 10.000 oldu",
+    "striking": "Yıldırım düşüyor!",
+    "result": "Tur sonucu",
+    "youWon": "+{{n}} kazandın!",
+    "partial": "{{n}} geri aldın",
+    "noWin": "Bu tur kazanç yok",
+    "strikeHit": "{{n}} yıldırımlıydı: ×{{m}}",
+    "totals": "Bahis {{staked}} · Dönen {{returned}}",
+    "next": "Yeni tur",
+    "autoNext": "otomatik",
+    "odd": "Tek",
+    "even": "Çift",
+    "red": "Kırmızı",
+    "black": "Siyah",
+    "column": "{{n}}. kolon",
+    "kind": {
+      "split": "İkili",
+      "street": "Üçlü",
+      "corner": "Dörtlü",
+      "line": "Altılı"
+    },
+    "stats": "İstatistik",
+    "statsNote": "Son {{n}} tura göre",
+    "hot": "Sıcak",
+    "cold": "Soğuk",
+    "oddEven": "Tek / Çift",
+    "strikesWon": "Yakalanan yıldırımlar",
+    "best": "En iyi tur",
+    "rulesTitle": "Çarpan Rulet nasıl oynanır?",
+    "rules": [
+      "Çipini seç, masada sayıya ya da alana dokun. Sayıların arasına (çizgi ve köşelere) dokunarak ikili, üçlü, dörtlü ve altılı bahis koyarsın.",
+      "\"Çarkı çevir\"e bas (ya da kum saati düğmesiyle otomatik geri sayımı aç). Bahisler kapanır.",
+      "Yıldırım düşer: 1 ile 5 arasında sayı seçilir ve her birine 50x, 100x, 200x, 300x, 400x ya da 500x çarpan verilir.",
+      "Çark döner, top bir sayıda durur. Kazanan bahisler parlar ve ödeme bakiyene eklenir.",
+      "Tek sayı bahsi normalde 29:1 öder. Top yıldırımlı sayıya düşerse o sayıdaki tek sayı bahsin çarpan kadar öder (örn. 10 çip × 100x = 1.000 kazanç, bahsinle birlikte 1.010).",
+      "Yıldırım sadece tek sayı bahsini etkiler. 0 gelirse tüm dış bahisler (renk, tek/çift, 1-18/19-36, düzine, kolon) kaybeder.",
+      "Bu oyun antrenman çipiyle oynanır; hesabındaki çiplerle ilgisi yoktur. Bakiye biterse ücretsiz yenileyebilirsin."
+    ],
+    "paysTitle": "Ödemeler (net kazanç : bahis)",
+    "paysList": [
+      "Tek sayı|29:1",
+      "Tek sayı + yıldırım|50:1 – 500:1",
+      "İkili|17:1",
+      "Üçlü|11:1",
+      "Dörtlü|8:1",
+      "Altılı|5:1",
+      "Düzine / Kolon|2:1",
+      "Kırmızı-Siyah · Tek-Çift · 1-18/19-36|1:1"
+    ]
   }
 }

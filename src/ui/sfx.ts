@@ -213,3 +213,25 @@ if (typeof window !== 'undefined') {
   };
   window.addEventListener('pointerdown', first);
 }
+
+/** Rulet sesleri (yapay): top tikirtisi, cebe dusus, simsek gurlemesi. */
+export function playRulet(kind: 'tick' | 'drop' | 'thunder', k = 0.5) {
+  if (!isSoundOn()) return;
+  try {
+    const v = Math.max(0.05, Math.min(1, k));
+    if (kind === 'tick') {
+      tone(2200 + Math.random() * 400, 0.03, 0.035 * v, 'triangle');
+      noise(0.015, 3000, 0.12 * v);
+    } else if (kind === 'drop') {
+      tone(1800, 0.06, 0.06, 'sine');
+      noise(0.05, 2400, 0.25);
+      tone(900, 0.08, 0.04, 'triangle');
+    } else {
+      noise(0.08, 3500, 0.5, 'highpass');
+      noise(1.1, 140, 0.7, 'lowpass');
+      tone(55, 0.9, 0.12, 'sine');
+    }
+  } catch {
+    /* ses calinamazsa oyun etkilenmez */
+  }
+}
