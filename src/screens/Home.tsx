@@ -39,7 +39,7 @@ const GAMES: { id: GameId; ready: boolean }[] = [
 ];
 
 /** Gemini ile uretilen kart gorselleri (public/games/<id>.webp). Listede olmayan oyun eski SVG cizimini kullanir. */
-const GAME_PHOTOS: ReadonlySet<GameId> = new Set<GameId>(['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker', 'bilardo']);
+const GAME_PHOTOS: ReadonlySet<GameId> = new Set<GameId>(['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker', 'bilardo', 'rulet']);
 
 interface Props {
   deck: DeckStyle;
