@@ -60,15 +60,8 @@ export function CoffeeFortune({ nav }: { nav: Nav }) {
     <div className={`fortune fortune--${stage}`}>
       <button className="fortune__head" onClick={tap} disabled={stage === 'brew'}>
         <span className="fortune__cup" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <ellipse cx="32" cy="52" rx="24" ry="6" fill="#f3ead8" stroke="#c9b086" strokeWidth="1.5" />
-            <g className="fortune__cupbody">
-              <path d="M14 22 L50 22 L46 46 C45 49 42 50 40 50 L24 50 C22 50 19 49 18 46 Z" fill="#fffaf0" stroke="#c9b086" strokeWidth="1.5" />
-              <path d="M15 28 L49 28" stroke="#b32424" strokeWidth="2.5" />
-              <path d="M50 27 C58 27 58 39 48 39" fill="none" stroke="#c9b086" strokeWidth="3" />
-              <ellipse cx="32" cy="22" rx="18" ry="3" fill="#3a2010" />
-            </g>
-          </svg>
+          {/* Gemini fincanlari: kapali (ters cevrilmis) ve acik (telveli) */}
+          <img className="fortune__cupbody fortune__cupimg" src={stage === 'open' ? '/icons/fortune-open.webp' : '/icons/fortune-cup.webp'} width="52" height="52" alt="" />
           {stage === 'brew' && (
             <span className="fortune__steam">
               <i />

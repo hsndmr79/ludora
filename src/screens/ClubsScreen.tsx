@@ -14,6 +14,11 @@ import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
 const EMBLEMS: Record<string, string> = { star: '⭐', crown: '👑', diamond: '💎', shield: '🛡️', flame: '🔥', leaf: '🍀', wave: '🌊', bolt: '⚡', moon: '🌙', sun: '☀️', heart: '❤️', anchor: '⚓' };
+/** Gemini ile cizilmis kulup amblemi (bilinmeyen kimlikte emojiye duser). */
+function Emblem({ id }: { id: string }) {
+  if (!(id in EMBLEMS)) return <>{id}</>;
+  return <img className="clubemblem" src={`/emblems/${id}.webp`} alt="" draggable={false} />;
+}
 
 export default function ClubsScreen({ onExit, id, nav }: { onExit: () => void; id?: string; nav: Nav }) {
   const { t } = useTranslation();
@@ -34,7 +39,7 @@ export default function ClubsScreen({ onExit, id, nav }: { onExit: () => void; i
       <ScreenHeader title={t('club.title')} onBack={onExit} />
       {mine && (
         <button className="clubcard clubcard--mine" onClick={() => setView(mine.club.id)}>
-          <span className="clubcard__emblem">{EMBLEMS[mine.club.emblem]}</span>
+          <span className="clubcard__emblem"><Emblem id={mine.club.emblem} /></span>
           <span>
             <strong>{mine.club.name}</strong>
             <small>{t('club.myClub', { rank: mine.week.rank, pts: mine.week.points })}</small>
@@ -78,7 +83,7 @@ function ClubList({ onOpen, canCreate }: { onOpen: (id: string) => void; canCrea
             <li key={c.id} className="lb__row">
               <span className="lb__rank">{i + 1}</span>
               <button className="frow__who" onClick={() => onOpen(c.id)}>
-                <span className="clubcard__emblem">{EMBLEMS[c.emblem]}</span>
+                <span className="clubcard__emblem"><Emblem id={c.emblem} /></span>
                 <span className="frow__meta">
                   <strong>{c.name}</strong>
                   <small>
