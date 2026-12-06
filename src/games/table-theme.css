@@ -572,3 +572,25 @@
 [data-back='pass'] { --back-1: #4fd1c5; --back-2: #1f6f9a; --back-3: #0b2f55; }
 .prev--pass { background: radial-gradient(#1f6f9a, #08223a); border: 4px dashed #40e0d0 !important; }
 .prev--back-pass { background: radial-gradient(#4fd1c5, #0b2f55); }
+
+/* ===== Gemini gorselleri (varsayilan tema) =====
+   Magazadan tema secilmemisse: gorsel kart arkasi, gercek cuha dokusu, salon arka plani. */
+html[data-back]:not([data-back='']) .pcard__backimg { display: none; }
+.pcard__backimg { pointer-events: none; }
+
+/* Pisti: salon arka plani (bulanik, koyu); ustte sicak lamba isigi, kenarlar karartilir */
+.pisti {
+  background:
+    radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.15), rgba(10, 6, 3, 0.7) 100%),
+    url('/tex/lounge.webp') center / cover no-repeat,
+    #120b06 !important;
+}
+/* Pisti cuhasi: gercek kumas dokusu + ortada isik, kenarlarda golge (sadece varsayilan masa) */
+html:not([data-table]) .pisti .ptable__felt,
+html[data-table=''] .pisti .ptable__felt {
+  background:
+    radial-gradient(50% 38% at 50% 42%, rgba(255, 240, 200, 0.18), transparent 72%),
+    radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(0, 20, 8, 0.55) 100%),
+    url('/tex/felt.webp') center / 320px repeat,
+    #1a6e3a !important;
+}

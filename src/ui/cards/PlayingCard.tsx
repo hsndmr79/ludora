@@ -67,6 +67,9 @@ export function CardDefs() {
           <stop offset="0.5" stopColor="#D9AE4F" />
           <stop offset="1" stopColor="#B4862F" />
         </linearGradient>
+        <clipPath id="ld-backclip">
+          <rect x="4" y="4" width="92" height="132" rx="6.5" />
+        </clipPath>
         <pattern id="ld-backpat" width="10" height="10" patternUnits="userSpaceOnUse">
           <path d="M5 0.6 L9.4 5 L5 9.4 L0.6 5 Z" fill="none" stroke="#FFE7D6" strokeOpacity="0.35" strokeWidth="0.7" />
           <circle cx="5" cy="5" r="0.9" fill="#FFE7D6" fillOpacity="0.45" />
@@ -377,6 +380,8 @@ function CardBack({ className, title }: { className?: string; title?: string }) 
       ].map(([x, y], i) => (
         <path key={i} d={`M${x} ${y - 3.2} L${x + 3.2} ${y} L${x} ${y + 3.2} L${x - 3.2} ${y} Z`} fill="url(#ld-goldline)" />
       ))}
+      {/* Varsayilan arka: Gemini gorseli. Magazadan baska arka secilince CSS gizler, cizim gorunur. */}
+      <image className="pcard__backimg" href="/cards/back.webp" x="4" y="4" width="92" height="132" preserveAspectRatio="xMidYMid slice" clipPath="url(#ld-backclip)" />
       <rect x="0.75" y="0.75" width="98.5" height="138.5" rx="9" fill="url(#ld-gloss)" />
       <rect x="0.75" y="0.75" width="98.5" height="138.5" rx="9" fill="none" stroke="#7A2418" strokeOpacity="0.35" strokeWidth="1" />
     </svg>
