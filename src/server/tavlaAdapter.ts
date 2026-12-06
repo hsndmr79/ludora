@@ -2,6 +2,7 @@
 // Tavlada gizli bilgi yoktur; acik durum tum oyunculara aynidir.
 import { move, newMatch, nextGame, roll, TavlaError, type Move, type TavlaConfig, type TavlaState } from '../games/tavla/engine';
 import { chooseSequence } from '../games/tavla/bot';
+import { pickRounds } from '../games/rounds';
 import { GameRuleError, type GameAdapter } from './adapter';
 
 export type TavlaAction = { type: 'roll' } | { type: 'move'; move: Move } | { type: 'nextGame' };
@@ -19,7 +20,7 @@ export const tavlaAdapter: GameAdapter<TavlaState, TavlaAction, TavlaConfig> = {
   id: 'tavla',
   normalizeConfig(raw) {
     const m = (raw as Partial<TavlaConfig> | null)?.matchLength;
-    return { matchLength: m === 3 || m === 7 ? m : 5 };
+    return { matchLength: pickRounds(m) };
   },
   seatsFor: () => 2,
   init: (c, rng) => newMatch(c, rng),

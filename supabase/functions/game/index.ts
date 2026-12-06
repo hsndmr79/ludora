@@ -319,7 +319,7 @@ async function runBots(roomId: string, maxMoves = 12) {
 
 // ---------------- Hizli oyun, izleyici, foto ----------------
 
-const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 11, teams: false }, batak: { hands: 5 }, poker: { players: 6 } };
+const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 } };
 
 async function areFriends(a: string, b: string) {
   const { data } = await admin.from('friends').select('user_id').eq('user_id', a).eq('friend_id', b).limit(1);

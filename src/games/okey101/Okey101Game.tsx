@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
 import { isJoker } from '../okey/tiles';
-import { attach, discard, drawPile, layMeld, newGame, nextHand, open, returnDiscard, swapOkey, takeDiscard, type Okey101Config, type Okey101State } from './engine';
+import { attach, discard, drawPile, layMeld, layMelds, newGame, nextHand, open, returnDiscard, swapOkey, takeDiscard, type Okey101Config, type Okey101State } from './engine';
 import { planDraw, planPlay, type BotAction } from './bot';
 import { Coach, type Hint } from '../../progress/Coach';
 import { useGameSounds } from '../../ui/useGameSounds';
@@ -28,6 +28,8 @@ export function apply101(s: Okey101State, seat: number, a: BotAction): Okey101St
       return open(s, seat, a.groups, a.kind);
     case 'lay':
       return layMeld(s, seat, a.ids);
+    case 'layMany':
+      return layMelds(s, seat, a.groups);
     case 'attach':
       return attach(s, seat, a.tileId, a.meldId);
     case 'swap':

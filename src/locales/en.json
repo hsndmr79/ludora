@@ -59,7 +59,13 @@
     "batakHands": "Number of hands",
     "pokerNote": "Everyone starts with 2,000 table chips; blinds rise every 6 hands. (In-game chips, no real value.)",
     "pokerSetup": "Poker settings",
-    "pokerSeats": "Table"
+    "pokerSeats": "Table",
+    "gameCount": "Number of games",
+    "assist": "Table type",
+    "assistOn": "Assisted",
+    "assistOff": "Unassisted",
+    "assistOnHint": "Playable tiles glow, risky discards ask first, and you are warned about melds in hand.",
+    "assistOffHint": "No warnings or highlights; penalties still apply. For experienced players."
   },
   "games": {
     "pisti": {
@@ -117,7 +123,7 @@
       "Taking a single card with the same rank is a PİŞTİ: 10 points. Jack on a single Jack: 20 points.",
       "Points: each Ace and each Jack 1, Ten of Diamonds 3, Two of Clubs 2. The side with the most cards gets 3.",
       "When the deck runs out, the last player to capture takes the remaining cards.",
-      "The first side to reach the target score (101 or 151) wins.",
+      "After the chosen number of hands (1, 3, 5, 9 or 13), the side with the most points wins.",
       "Tip: cards that can capture glow softly. Tap a card once to lift it, tap again to play."
     ],
     "leaveTitle": "Leave the table?",
@@ -236,7 +242,9 @@
       "The game ends when someone drops to 0 points; the player with the most chips wins."
     ],
     "dblDraw": "Double-tap the pile to draw",
-    "dblTake": "Double-tap the discarded tile to take it"
+    "dblTake": "Double-tap the discarded tile to take it",
+    "okeyArrived": "★ You got an okey!",
+    "okeyArrived2": "★★ You got both okeys!"
   },
   "o101": {
     "handOf": "Hand {{n}} / {{total}}",
@@ -285,7 +293,18 @@
       "The finisher scores −101. Players who never opened score +202. Players who opened score the tiles left in hand (okey 101, pair-openers ×2). Finishing with the okey, with pairs, or in one go doubles the scores.",
       "After the chosen number of hands, the LOWEST total wins. In partners mode, the finisher's partner scores 0 that hand."
     ],
-    "dblPenalty": "Discarding this tile gives a penalty. Use the button below if you still want to."
+    "dblPenalty": "Discarding this tile gives a penalty. Use the button below if you still want to.",
+    "layRack": "Lay Melds ({{n}})",
+    "layRackPairs": "Lay Pairs ({{n}})",
+    "warnMelds": "You have a meld you can lay",
+    "warnPairs": "You have a pair you can lay",
+    "warnAttach": "{{n}} of your tiles fit melds on the table — don't discard them!",
+    "penTitle": "Penalty tile!",
+    "penAttach": "This tile fits a meld on the table. Discarding it costs 101 penalty points.",
+    "penOkey": "This tile is the okey. Discarding it costs 101 penalty points.",
+    "penConfirm": "Discard anyway (+101)",
+    "openHintPlain": "Arrange your melds and open at 101 or 5 pairs.",
+    "openPlain": "Open Hand"
   },
   "online": {
     "title": "Online lobby",
@@ -1297,7 +1316,7 @@
         "A Jack (J) always takes the pile.",
         "Taking a single card with the same rank is a Pişti (10 points); Jack on Jack is 20 points.",
         "When hands run out 4 new cards are dealt; when the deck ends, the last player who captured takes the remaining cards.",
-        "The game continues to the target score chosen when the table is created (101 or 151)."
+        "The number of games is chosen when the table is created (1, 3, 5, 9 or 13 hands); the highest score after the last hand wins."
       ],
       "scoring": [
         [
@@ -1338,7 +1357,7 @@
         "A single checker can be hit and sent to the bar; it must re-enter before other moves.",
         "Once all your checkers are home you start bearing off.",
         "If no move is possible your turn passes automatically.",
-        "Match length is chosen when the table is created (3, 5 or 7 points)."
+        "Match length is chosen when the table is created (1, 3, 5, 9 or 13 points)."
       ],
       "scoring": [
         [
@@ -1360,7 +1379,7 @@
         "When your hand is all runs (same colour, consecutive) and sets (same number, different colours), discard your last tile to finish.",
         "You can also finish with 7 pairs.",
         "Showing the indicator in the first round earns a bonus.",
-        "Everyone starts with 20 points; when a player reaches 0 the game ends and the highest score wins."
+        "Everyone starts with 20 points. The game ends when the chosen number of hands (1, 3, 5, 9 or 13) is played or a player reaches 0; the highest score wins."
       ],
       "scoring": [
         [
@@ -1431,7 +1450,9 @@
         "After opening you can add tiles to your own and opponents’ melds.",
         "A tile taken from the side must be used in the same turn.",
         "The player who empties their hand wins the hand; tiles left in hand become penalty points.",
-        "A score table is shown after each hand; when the chosen number of hands is done, the lowest total wins."
+        "A score table is shown after each hand; when the chosen number of hands (1, 3, 5, 9 or 13) is done, the lowest total wins.",
+        "Discarding a tile that fits a meld on the table (except your finishing tile) or the okey costs 101 penalty points, whether you have opened or not.",
+        "On assisted tables, playable tiles glow green, layable melds glow gold and risky discards ask first. Unassisted tables have no warnings."
       ],
       "scoring": [
         [

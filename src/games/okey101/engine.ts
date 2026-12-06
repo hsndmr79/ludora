@@ -17,9 +17,11 @@ import { canAttach, isPair, penaltyValue, validateMeld } from './melds';
 export interface Okey101Config {
   hands: number;
   teams: boolean;
+  /** Yardimli masa: isler tas / per uyarilari ve cezali atma onayi (varsayilan acik). */
+  assist?: boolean;
 }
 
-export const DEFAULT_101: Okey101Config = { hands: 11, teams: false };
+export const DEFAULT_101: Okey101Config = { hands: 5, teams: false, assist: true };
 
 export type OpenKind = 'melds' | 'pairs';
 
@@ -305,6 +307,14 @@ export function layMeld(s: Okey101State, seat: number, ids: string[]): Okey101St
     mustUse: s.mustUse && ids.includes(s.mustUse) ? null : s.mustUse,
     lastEvent: { type: 'lay', seat },
   };
+}
+
+/** Istakada dizili birden cok peri (ciftle acan: cifti) tek hamlede masaya koyar. */
+export function layMelds(s: Okey101State, seat: number, groups: string[][]): Okey101State {
+  if (!groups.length) throw new Okey101Error('nothing to lay');
+  const total = groups.reduce((n, g) => n + g.length, 0);
+  if (total >= s.hands[seat].length) throw new Okey101Error('must keep a tile to discard');
+  return groups.reduce((acc, g) => layMeld(acc, seat, g), s);
 }
 
 /** Acmis oyuncu yerdeki bir seri/gruba tas isler. */

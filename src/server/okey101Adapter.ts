@@ -7,6 +7,7 @@ import {
   discardPenalty,
   drawPile,
   layMeld,
+  layMelds,
   newGame,
   nextHand,
   Okey101Error,
@@ -18,6 +19,7 @@ import {
   type Okey101State,
 } from '../games/okey101/engine';
 import { planDraw, planPlay, type BotAction } from '../games/okey101/bot';
+import { pickRounds } from '../games/rounds';
 import { GameRuleError, type GameAdapter } from './adapter';
 
 export type Okey101Action = BotAction | { type: 'nextHand' };
@@ -38,6 +40,9 @@ function apply(s: Okey101State, seat: number, a: Okey101Action, rng: Rng): Okey1
         return open(s, seat, a.groups.map((g) => g.map(String)), a.kind === 'pairs' ? 'pairs' : 'melds');
       case 'lay':
         return layMeld(s, seat, (a.ids ?? []).map(String));
+      case 'layMany':
+        if (!Array.isArray(a.groups) || a.groups.length > 10 || a.groups.some((g) => !Array.isArray(g))) throw new GameRuleError('bad groups');
+        return layMelds(s, seat, a.groups.map((g) => g.map(String)));
       case 'attach':
         return attach(s, seat, String(a.tileId), Number(a.meldId));
       case 'swap':
@@ -71,8 +76,7 @@ export const okey101Adapter: GameAdapter<Okey101State, Okey101Action, Okey101Con
   id: 'okey101',
   normalizeConfig(raw) {
     const r = (raw ?? {}) as Partial<Okey101Config>;
-    const hands = Math.max(1, Math.min(21, Math.round(Number(r.hands) || 11)));
-    return { hands, teams: !!r.teams };
+    return { hands: pickRounds(r.hands), teams: !!r.teams, assist: r.assist !== false };
   },
   seatsFor: () => 4,
   init: (c, rng) => newGame(c, rng),

@@ -14,6 +14,7 @@ import {
   type OkeyState,
 } from '../games/okey/engine';
 import { botShouldShow, chooseDiscard, chooseDraw } from '../games/okey/bot';
+import { pickRounds } from '../games/rounds';
 import { GameRuleError, type GameAdapter } from './adapter';
 
 export type OkeyAction =
@@ -38,8 +39,9 @@ function wrap<T>(fn: () => T): T {
 export const okeyAdapter: GameAdapter<OkeyState, OkeyAction, OkeyConfig> = {
   id: 'okey',
   normalizeConfig(raw) {
-    const mode = (raw as Partial<OkeyConfig> | null)?.mode === 'canak' ? 'canak' : 'classic';
-    return { ...DEFAULT_OKEY, mode };
+    const r = (raw ?? {}) as Partial<OkeyConfig>;
+    const mode = r.mode === 'canak' ? 'canak' : 'classic';
+    return { ...DEFAULT_OKEY, mode, hands: pickRounds(r.hands) };
   },
   seatsFor: () => 4,
   init: (c, rng) => newGame(c, rng),

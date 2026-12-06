@@ -7,7 +7,9 @@ import {
   checkOpen,
   DEFAULT_101,
   discard,
+  discardPenalty,
   drawPile,
+  layMelds,
   newGame,
   nextHand,
   open,
@@ -156,6 +158,32 @@ describe('el sonu puanlama', () => {
     expect(r.result?.deltas).toEqual([-202, 104, 404, 404]);
   });
 
+  it('acmis oyuncu istakadaki perleri tek hamlede masaya acar', () => {
+    const run = [T(1, 7), T(1, 8), T(1, 9)];
+    const grp = [T(0, 11), T(2, 11), T(3, 11)];
+    const keep = T(2, 2);
+    const s = setup([...run, ...grp, keep], { opened: ['melds', null, null, null] });
+    const r = layMelds(s, 0, [ids(run), ids(grp)]);
+    expect(r.hands[0].map((x) => x.id)).toEqual([keep.id]);
+    expect(r.table.length).toBe(s.table.length + 2);
+    // elde atacak tas kalmazsa reddedilir
+    const s2 = setup([...run, ...grp], { opened: ['melds', null, null, null] });
+    expect(() => layMelds(s2, 0, [ids(run), ids(grp)])).toThrow(Okey101Error);
+    // acmamis oyuncu koyamaz
+    expect(() => layMelds({ ...s, opened: [null, null, null, null] }, 0, [ids(run)])).toThrow(Okey101Error);
+  });
+
+  it('isler tasi atan (acmamis olsa da) 101 ceza yer, bitis tasi haric', () => {
+    const fits = T(1, 10);
+    const other = T(3, 2);
+    const table = [{ id: 1, owner: 1, kind: 'run' as const, tiles: [T(1, 7), T(1, 8), T(1, 9)], jokerOwner: 1 }];
+    const s = setup([fits, other], { table, opened: [null, 'melds', null, null] });
+    expect(discardPenalty(s, 0, fits.id)).toBe(101);
+    expect(discardPenalty(s, 0, other.id)).toBe(0);
+    const fin = setup([fits], { table, opened: ['melds', 'melds', null, null] });
+    expect(discardPenalty(fin, 0, fits.id)).toBe(0);
+  });
+
   it('el sayisi dolunca oyun biter, en dusuk puan kazanir', () => {
     const last = T(1, 2);
     const s = setup([last], { config: { hands: 1, teams: false }, handNo: 1, opened: ['melds', null, null, null], hands: [[last], [T(1, 1)], [T(1, 1)], [T(1, 1)]] });
@@ -179,6 +207,8 @@ function applyBot(s: Okey101State, seat: number, a: BotAction): Okey101State {
       return e.open(s, seat, a.groups, a.kind);
     case 'lay':
       return e.layMeld(s, seat, a.ids);
+    case 'layMany':
+      return e.layMelds(s, seat, a.groups);
     case 'attach':
       return e.attach(s, seat, a.tileId, a.meldId);
     case 'swap':

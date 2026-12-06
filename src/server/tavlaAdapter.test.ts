@@ -14,7 +14,8 @@ function seeded(seed: number): Rng {
 
 describe('Tavla sunucu adaptoru', () => {
   it('ayarlar', () => {
-    expect(A.normalizeConfig({ matchLength: 7 })).toEqual({ matchLength: 7 });
+    expect(A.normalizeConfig({ matchLength: 9 })).toEqual({ matchLength: 9 });
+    expect(A.normalizeConfig({ matchLength: 7 })).toEqual({ matchLength: 5 });
     expect(A.normalizeConfig({ matchLength: 99 })).toEqual({ matchLength: 5 });
   });
 

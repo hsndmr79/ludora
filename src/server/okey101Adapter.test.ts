@@ -13,10 +13,10 @@ function seeded(seed: number): Rng {
 
 describe('101 sunucu adaptoru', () => {
   it('ayarlar sinirlanir', () => {
-    expect(A.normalizeConfig({ hands: 50, teams: 1 })).toEqual({ hands: 21, teams: true });
-    expect(A.normalizeConfig({ hands: -5 })).toEqual({ hands: 1, teams: false });
-    expect(A.normalizeConfig({ hands: 'abc' })).toEqual({ hands: 11, teams: false });
-    expect(A.normalizeConfig(null)).toEqual({ hands: 11, teams: false });
+    expect(A.normalizeConfig({ hands: 50, teams: 1 })).toEqual({ hands: 5, teams: true, assist: true });
+    expect(A.normalizeConfig({ hands: 9, assist: false })).toEqual({ hands: 9, teams: false, assist: false });
+    expect(A.normalizeConfig({ hands: 'abc' })).toEqual({ hands: 5, teams: false, assist: true });
+    expect(A.normalizeConfig(null)).toEqual({ hands: 5, teams: false, assist: true });
   });
 
   it('acik gorunumde eller ve deste yok', () => {

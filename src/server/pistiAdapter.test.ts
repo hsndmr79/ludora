@@ -18,6 +18,21 @@ describe('Pisti sunucu adaptoru', () => {
     expect(A.normalizeConfig(null)).toEqual({ players: 2, teams: false, target: 101 });
   });
 
+  it('el sayisi secilirse oyun o kadar elde biter', () => {
+    expect(A.normalizeConfig({ players: 2, hands: 3 })).toEqual({ players: 2, teams: false, target: 101, hands: 3 });
+    expect(A.normalizeConfig({ players: 2, hands: 4 })).toEqual({ players: 2, teams: false, target: 101, hands: 5 });
+    const rng = seeded(9);
+    let s = A.init(A.normalizeConfig({ players: 2, hands: 1 }), rng);
+    let guard = 0;
+    while (s.phase === 'playing' && guard++ < 200) {
+      const card = s.hands[s.turn][0];
+      s = A.act(s, s.turn, { type: 'play', cardId: card.id }, rng);
+    }
+    // tek el: berabere degilse oyun biter
+    if (s.totals[0] !== s.totals[1]) expect(s.phase).toBe('gameOver');
+    else expect(s.phase).toBe('handOver');
+  });
+
   it('herkese acik gorunumde rakip eli, deste sirasi ve kapali kartlar yok', () => {
     const s = A.init({ players: 2, teams: false, target: 101 }, seeded(1));
     const pub = A.publicView(s, null) as PistiPublic;

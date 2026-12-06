@@ -22,6 +22,7 @@ export type BotAction =
   | { type: 'return' }
   | { type: 'open'; groups: string[][]; kind: 'melds' | 'pairs' }
   | { type: 'lay'; ids: string[] }
+  | { type: 'layMany'; groups: string[][] }
   | { type: 'attach'; tileId: string; meldId: number }
   | { type: 'swap'; tileId: string; meldId: number }
   | { type: 'discard'; tileId: string };

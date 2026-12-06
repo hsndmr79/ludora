@@ -3,13 +3,14 @@ import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useOkeyArrival } from '../okey/useOkeyArrival';
 import { Modal } from '../../ui/Modal';
 import { TileView } from '../okey/TileView';
 import { layout, syncRack, type Rack } from '../okey/rack';
-import { pairsInfo, type Tile } from '../okey/tiles';
+import { isJoker, pairsInfo, type Tile } from '../okey/tiles';
 import { canAttach, isPair, validateMeld } from './melds';
 import { bestPointMelds } from './solver';
-import { canSwapOkey, canTakeDiscard, checkOpen, discardPenalty, partnerOf, prevSeat, type Okey101State } from './engine';
+import { canSwapOkey, canTakeDiscard, checkOpen, discardPenalty, isAttachable, partnerOf, prevSeat, type Okey101State } from './engine';
 import type { BotAction } from './bot';
 import '../okey/okey.css';
 import { useDoubleTap } from '../okey/doubleTap';
@@ -108,6 +109,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null);
   const [showHelp, setShowHelp] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
+  const [confirmPen, setConfirmPen] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const toastKey = useRef(0);
   const stateRef = useRef(state);
@@ -118,6 +120,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   const tileById = useMemo(() => new Map(myHand.map((x) => [x.id, x])), [myHand]);
 
   const say = useCallback((text: string) => setToast({ key: ++toastKey.current, text }), []);
+  useOkeyArrival(myHand, state.okey, state.handNo, (n) => say(t(n > 1 ? 'okey.okeyArrived2' : 'okey.okeyArrived')));
   useEffect(() => {
     if (!toast) return;
     const id = window.setTimeout(() => setToast((x) => (x?.key === toast.key ? null : x)), 2600);
@@ -168,6 +171,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   const canDraw = myTurn && state.phase === 'draw';
   const inPlay = myTurn && state.phase === 'play';
   const opened = state.opened[ME];
+  const assist = config.assist !== false;
 
   // Istakadaki perler (acma onizlemesi)
   const segs = useMemo(() => segments(rack), [rack]);
@@ -201,6 +205,41 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   }, [inPlay, opened, one, state, myHand.length]);
   const penaltyIfDiscard = one && inPlay ? discardPenalty(state, ME, one.id) : 0;
 
+  // Acmis oyuncu: istakada dizdigi perler (ciftle acan: ciftler) tek dokunusla masaya
+  const laySegs = useMemo(() => {
+    if (!inPlay || !opened) return [];
+    const list = opened === 'pairs' ? pairSegs : meldSegs;
+    const out: string[][] = [];
+    let used = 0;
+    for (const g of list) {
+      if (used + g.length >= myHand.length) break; // atacak bir tas kalmali
+      out.push(g);
+      used += g.length;
+    }
+    return out;
+  }, [inPlay, opened, pairSegs, meldSegs, myHand.length]);
+
+  // Yardimli masa: yerdeki perlere islenebilen taslar (atilirsa ceza) ve elde acilabilecek per
+  const attachable = useMemo(() => {
+    const set = new Set<string>();
+    if (!assist || !state.table.some((m) => m.kind !== 'pair')) return set;
+    for (const x of myHand) if (!isJoker(x, state.okey) && isAttachable(state, x)) set.add(x.id);
+    return set;
+  }, [assist, state, myHand]);
+  const meldable = useMemo(() => {
+    const set = new Set<string>();
+    if (!assist || !opened || !inPlay) return set;
+    const groups = opened === 'pairs' ? pairsInfo(myHand, state.okey).groups.filter((g) => g.length === 2) : bestPointMelds(myHand, state.okey).melds;
+    let used = 0;
+    for (const g of groups) {
+      if (used + g.length >= myHand.length) break;
+      used += g.length;
+      for (const x of g) set.add(x.id);
+    }
+    return set;
+  }, [assist, opened, inPlay, myHand, state.okey]);
+  const warn = !assist || !inPlay || state.mustUse ? null : meldable.size ? t(opened === 'pairs' ? 'o101.warnPairs' : 'o101.warnMelds') : attachable.size ? t('o101.warnAttach', { n: attachable.size }) : null;
+
   const err = (key: string) => say(t(`o101.err.${key}`));
 
   const doOpen = (kind: 'melds' | 'pairs') => {
@@ -209,6 +248,11 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
     if (!c.ok) return err(c.error ?? 'invalidMeld');
     setSelected([]);
     onAction({ type: 'open', groups, kind });
+  };
+  const doLayRack = () => {
+    if (!laySegs.length) return;
+    setSelected([]);
+    onAction({ type: 'layMany', groups: laySegs });
   };
   const doLay = () => {
     try {
@@ -224,9 +268,12 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
     else onAction({ type: 'attach', tileId: one.id, meldId });
     setSelected([]);
   };
-  const doDiscard = (id: string) => {
+  const doDiscard = (id: string, force = false) => {
     if (!inPlay) return;
     if (state.mustUse) return err('mustUse');
+    // Yardimli masa: cezali atista once sor
+    if (assist && !force && discardPenalty(state, ME, id) > 0) return setConfirmPen(id);
+    setConfirmPen(null);
     setSelected([]);
     onAction({ type: 'discard', tileId: id });
   };
@@ -249,7 +296,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
       // cift dokunus: tasi at (ceza getirecekse atmaz, uyarir)
       if (inPlay && tap(`tile:${d.id}`, () => {
         if (state.mustUse) return err('mustUse');
-        if (discardPenalty(state, ME, d.id) > 0) return say(t('o101.dblPenalty'));
+        if (assist && discardPenalty(state, ME, d.id) > 0) return say(t('o101.dblPenalty'));
         doDiscard(d.id);
       })) return;
       setSelected((s) => (s.includes(d.id) ? s.filter((x) => x !== d.id) : [...s, d.id]));
@@ -296,7 +343,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
     if (state.turn !== ME) return t('okey.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
     if (state.phase === 'draw') return t('o101.drawHint') + (secondsLeft !== null ? ` · ${secondsLeft} ${t('online.sec')}` : '');
     if (state.mustUse) return t('o101.mustUseHint');
-    if (!opened) return t('o101.openHint', { n: rackPoints });
+    if (!opened) return assist ? t('o101.openHint', { n: rackPoints }) : t('o101.openHintPlain');
     return t('o101.playHint');
   })();
 
@@ -419,7 +466,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               {state.table.map((m) => (
                 <div
                   key={m.id}
-                  className={`o101-meld o101-meld--s${disp(m.owner)} ${attachTargets.has(m.id) ? 'is-target' : ''}`}
+                  className={`o101-meld o101-meld--s${disp(m.owner)} ${assist && attachTargets.has(m.id) ? 'is-target' : ''}`}
                   data-drop={`meld:${m.id}`}
                   onClick={() => tapMeld(m.id)}
                 >
@@ -454,6 +501,11 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
           <TeaGlass />
           <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>
         </div>
+        {warn && (
+          <div className={`o101-warn ${attachable.size && !meldable.size ? 'is-attach' : ''}`} role="status">
+            {warn}
+          </div>
+        )}
         <div className="orack o101-rack">
           {rack.map((id, i) => {
             const tile = id ? tileById.get(id) : null;
@@ -462,7 +514,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               <div key={i} className="oslot" data-drop={`slot:${i}`} onClick={() => !tile && onSlotTap(i)}>
                 {tile && !hidden && (
                   <span
-                    className={`oslot__tile ${selected.includes(tile.id) ? 'is-selected' : ''} ${state.mustUse === tile.id ? 'is-must' : ''}`}
+                    className={`oslot__tile ${selected.includes(tile.id) ? 'is-selected' : ''} ${state.mustUse === tile.id ? 'is-must' : ''} ${attachable.has(tile.id) ? 'is-attach' : meldable.has(tile.id) ? 'is-meldable' : ''}`}
                     onPointerDown={(e) => onTileDown(e, tile.id, i)}
                   >
                     <TileView tile={tile} okey={state.okey} />
@@ -481,12 +533,17 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
           </button>
           {inPlay && !opened && openMelds && (
             <button className={`btn ${openMelds.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('melds')}>
-              {t('o101.open', { n: rackPoints })}
+              {assist ? t('o101.open', { n: rackPoints }) : t('o101.openPlain')}
             </button>
           )}
           {inPlay && !opened && openPairs && pairSegs.length >= 5 && (
             <button className={`btn ${openPairs.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('pairs')}>
               {t('o101.openPairs', { n: pairSegs.length })}
+            </button>
+          )}
+          {laySegs.length > 0 && !canLaySelected && (
+            <button className="btn btn--gold o101-layrack" onClick={doLayRack}>
+              {t(opened === 'pairs' ? 'o101.layRackPairs' : 'o101.layRack', { n: laySegs.length })}
             </button>
           )}
           {canLaySelected && (
@@ -500,8 +557,8 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             </button>
           )}
           {inPlay && one && !state.mustUse && (
-            <button className={`btn ${penaltyIfDiscard ? 'btn--danger' : ''}`} onClick={() => doDiscard(one.id)}>
-              {myHand.length === 1 ? t('okey.finish') : penaltyIfDiscard ? t('o101.discardPenalty') : t('okey.discard')}
+            <button className={`btn ${assist && penaltyIfDiscard ? 'btn--danger' : ''}`} onClick={() => doDiscard(one.id)}>
+              {myHand.length === 1 ? t('okey.finish') : assist && penaltyIfDiscard ? t('o101.discardPenalty') : t('okey.discard')}
             </button>
           )}
         </div>
@@ -606,6 +663,19 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
         </Modal>
       )}
 
+      {confirmPen && (
+        <Modal title={t('o101.penTitle')} onClose={() => setConfirmPen(null)}>
+          <p>{t(tileById.get(confirmPen) && isJoker(tileById.get(confirmPen)!, state.okey) ? 'o101.penOkey' : 'o101.penAttach')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setConfirmPen(null)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn btn--danger" onClick={() => doDiscard(confirmPen, true)}>
+              {t('o101.penConfirm')}
+            </button>
+          </div>
+        </Modal>
+      )}
       {confirmExit && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setConfirmExit(false)}>
           <p>{leaveText ?? t('pisti.leaveText')}</p>

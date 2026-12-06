@@ -1,6 +1,7 @@
 import type { Card } from '../games/cards';
 import { newGame, nextHand, playCard, PistiError, sideOf, type PistiConfig, type PistiState } from '../games/pisti/engine';
 import { chooseCard } from '../games/pisti/bot';
+import { pickRounds } from '../games/rounds';
 import { GameRuleError, type GameAdapter } from './adapter';
 
 export type PistiAction = { type: 'play'; cardId: string } | { type: 'nextHand' };
@@ -45,7 +46,8 @@ export const pistiAdapter: GameAdapter<PistiState, PistiAction, PistiConfig> = {
     const r = (raw ?? {}) as Partial<PistiConfig>;
     const players = r.players === 4 ? 4 : 2;
     const target = r.target === 151 ? 151 : 101;
-    return { players, teams: players === 4 && !!r.teams, target };
+    const base = { players, teams: players === 4 && !!r.teams, target } as PistiConfig;
+    return r.hands != null ? { ...base, hands: pickRounds(r.hands) } : base;
   },
   seatsFor: (c) => c.players,
   init: (c, rng) => newGame(c, rng, c.players - 1),

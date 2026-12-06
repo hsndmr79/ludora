@@ -45,6 +45,15 @@ export const TileView = memo(function TileView({ tile, okey, faceDown, className
     );
   }
   const joker = isJoker(tile, okey);
+  // Okey: on yuz yerine kapali, altin "OKEY" tasi - oyuncu eline okey geldigini hemen fark etsin
+  if (joker) {
+    return (
+      <span className={`otile otile--okeyface ${className ?? ''}`} aria-label="okey">
+        <i className="otile__okeystar">★</i>
+        <b className="otile__okeytxt">OKEY</b>
+      </span>
+    );
+  }
   return (
     <span className={`otile c${tile.color} ${joker ? 'otile--okey' : ''} ${className ?? ''}`} aria-label={`${tile.num}`}>
       <b className="otile__num">{tile.num}</b>

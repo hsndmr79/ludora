@@ -59,7 +59,13 @@
     "batakHands": "El sayısı",
     "pokerNote": "Herkes 2.000 masa çipiyle başlar; körler 6 elde bir yükselir. (Oyun içi çip, gerçek değeri yok.)",
     "pokerSetup": "Poker ayarları",
-    "pokerSeats": "Masa"
+    "pokerSeats": "Masa",
+    "gameCount": "Oyun sayısı",
+    "assist": "Masa türü",
+    "assistOn": "Yardımlı",
+    "assistOff": "Yardımsız",
+    "assistOnHint": "İşler taşlar parlar, cezalı atışta onay sorulur, eldeki perler için uyarı çıkar.",
+    "assistOffHint": "Uyarı ve parlama yok; cezalar yine aynen yazılır. Usta oyuncular için."
   },
   "games": {
     "pisti": {
@@ -117,7 +123,7 @@
       "Yerde tek kart varken aynı değerdeki kartla alırsan PİŞTİ olur: 10 puan. Vale ile Vale piştisi 20 puan.",
       "Puanlar: her As ve her Vale 1, Karo 10 3, Sinek 2 2 puan. En çok kartı alan taraf 3 puan kazanır.",
       "Deste bitince yerde kalan kartları en son alan oyuncu alır.",
-      "Oyun, seçilen hedef puana (101 veya 151) ilk ulaşan tarafın zaferiyle biter.",
+      "Masada seçilen el sayısı (1, 3, 5, 9 veya 13) bitince en çok puanı olan taraf kazanır.",
       "İpucu: Yerdekileri alabileceğin kartlar hafifçe parlar. Karta bir kez dokun (kalkar), oynamak için tekrar dokun."
     ],
     "leaveTitle": "Masadan çıkılsın mı?",
@@ -236,7 +242,9 @@
       "Biri 0 puana düşünce oyun biter; en çok çipi olan kazanır."
     ],
     "dblDraw": "Taş çekmek için desteye iki kez dokun",
-    "dblTake": "Yerdeki taşı almak için iki kez dokun"
+    "dblTake": "Yerdeki taşı almak için iki kez dokun",
+    "okeyArrived": "★ Okey geldi!",
+    "okeyArrived2": "★★ Çift okey geldi!"
   },
   "o101": {
     "handOf": "{{n}}. el / {{total}}",
@@ -285,7 +293,18 @@
       "Eli bitiren −101 alır. Hiç açamayan +202. Açanlar elinde kalan taşların toplamını alır (okey 101, çiftle açanların taşları ×2). Okey atarak, çifte ya da elden (açıp aynı turda) bitirince puanlar katlanır.",
       "Masa kurucunun seçtiği el sayısı bitince toplam puanı EN DÜŞÜK olan kazanır. Eşli oyunda bitirenin eşi o eli 0 ile kapatır."
     ],
-    "dblPenalty": "Bu taşı atmak ceza getirir. Yine de atmak istersen alttaki düğmeyi kullan."
+    "dblPenalty": "Bu taşı atmak ceza getirir. Yine de atmak istersen alttaki düğmeyi kullan.",
+    "layRack": "Perleri Masaya Aç ({{n}})",
+    "layRackPairs": "Çiftleri Masaya Aç ({{n}})",
+    "warnMelds": "Elinde masaya açılabilecek per var",
+    "warnPairs": "Elinde masaya açılabilecek çift var",
+    "warnAttach": "{{n}} taşın yerdeki perlere işler — yere atma!",
+    "penTitle": "Cezalı taş!",
+    "penAttach": "Bu taş yerdeki bir pere işler. Yere atarsan 101 ceza puanı yazılır.",
+    "penOkey": "Bu taş okey. Yere atarsan 101 ceza puanı yazılır.",
+    "penConfirm": "Yine de at (+101)",
+    "openHintPlain": "Perlerini diz, 101 ya da 5 çift olunca elini aç.",
+    "openPlain": "Elini Aç"
   },
   "online": {
     "title": "Çevrimiçi salon",
@@ -1297,7 +1316,7 @@
         "Vale (J) her zaman yığını alır.",
         "Ortada tek kart varken aynı kartla almak Pişti’dir (10 puan); Vale ile Vale pişti 20 puandır.",
         "Eller bitince yeniden 4’er kart dağıtılır; deste bitince son kartları en son alan oyuncu alır.",
-        "Oyun masa açılırken seçilen hedef puana (101 veya 151) kadar sürer."
+        "Masa açılırken oyun sayısı seçilir (1, 3, 5, 9 veya 13 el); eller bitince en çok puanı olan kazanır."
       ],
       "scoring": [
         [
@@ -1338,7 +1357,7 @@
         "Tek duran pul kırılabilir ve bara gider; bardaki pul önce oyuna girmek zorundadır.",
         "Tüm pulların evindeyken toplamaya başlarsın.",
         "Oynanabilecek hamle yoksa sıra otomatik geçer.",
-        "Maç uzunluğu masa açılırken seçilir (3, 5 veya 7 sayı)."
+        "Maç uzunluğu masa açılırken seçilir (1, 3, 5, 9 veya 13 sayı)."
       ],
       "scoring": [
         [
@@ -1360,7 +1379,7 @@
         "Elini seri (aynı renk ardışık) ve gruplarla (aynı sayı farklı renk) tamamlayınca son taşı atarak bitirirsin.",
         "7 çift ile de bitebilirsin (çifte gitme).",
         "Göstergeyi ilk elde gösteren oyuncu bonus kazanır.",
-        "Herkes 20 puanla başlar; bir oyuncunun puanı 0’a inince oyun biter ve en yüksek puanlı kazanır."
+        "Herkes 20 puanla başlar. Masada seçilen el sayısı (1, 3, 5, 9 veya 13) bitince ya da bir oyuncunun puanı 0’a inince oyun biter; en yüksek puanlı kazanır."
       ],
       "scoring": [
         [
@@ -1431,7 +1450,9 @@
         "Açtıktan sonra kendi ve rakiplerin açtığı perlere işleme yapabilirsin.",
         "Yandan aldığın taşı aynı tur kullanmak zorundasın.",
         "Elini bitiren kazanır; elinde kalan taşlar ceza puanı yazar.",
-        "Her el sonunda puan tablosu gösterilir; masada seçilen el sayısı bitince en az puanlı kazanır."
+        "Her el sonunda puan tablosu gösterilir; masada seçilen el sayısı (1, 3, 5, 9 veya 13) bitince en az puanlı kazanır.",
+        "İşlenebilen bir taşı (bitiş taşı hariç) ya da okeyi yere atan, eli açmış olsun olmasın 101 ceza puanı yer.",
+        "Yardımlı masada işler taşlar yeşil, açılabilir perler altın çerçeveyle parlar ve cezalı atışta onay sorulur. Yardımsız masada bu uyarılar yoktur."
       ],
       "scoring": [
         [

@@ -17,7 +17,9 @@ import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
 import { DEFAULT_OKEY, type OkeyConfig } from '../games/okey/engine';
 import type { Okey101Config } from '../games/okey101/engine';
-import { DEFAULT_BATAK, HAND_OPTIONS } from '../games/batak/engine';
+import { DEFAULT_BATAK } from '../games/batak/engine';
+import { DEFAULT_ROUNDS } from '../games/rounds';
+import { AssistField, RoundsField } from '../ui/RoundsField';
 import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 
 type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker';
@@ -42,7 +44,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const onStartPisti = (config: PistiConfig) => nav({ name: 'pisti', config });
   const onStartTavla = (config: TavlaConfig) => nav({ name: 'tavla', config });
   const onStartOkey = (config: OkeyConfig) => nav({ name: 'okey', config });
-  const startOkey = (m: 'okey' | 'canak') => onStartOkey({ ...DEFAULT_OKEY, mode: m === 'canak' ? 'canak' : 'classic' });
+  const startOkey = (m: 'okey' | 'canak', hands: number) => onStartOkey({ ...DEFAULT_OKEY, mode: m === 'canak' ? 'canak' : 'classic', hands });
   const onStart101 = (config: Okey101Config) => nav({ name: 'okey101', config });
   const onOnline = (game: OnlineGameId) => nav({ name: 'online', game });
   const onProfile = () => nav({ name: 'profile' });
@@ -50,12 +52,12 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const [setup, setSetup] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
   const [teams, setTeams] = useState(true);
-  const [target, setTarget] = useState(101);
+  const [rounds, setRounds] = useState<number>(DEFAULT_ROUNDS);
+  const [assist101, setAssist101] = useState(true);
+  const [okeySetup, setOkeySetup] = useState<'okey' | 'canak' | null>(null);
   const [tavlaSetup, setTavlaSetup] = useState(false);
-  const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
   const [setup101, setSetup101] = useState(false);
   const [setupNew, setSetupNew] = useState<'batak' | 'poker' | null>(null);
-  const [batakHands, setBatakHands] = useState(DEFAULT_BATAK.hands);
   const [pokerSeats, setPokerSeats] = useState(DEFAULT_POKER.players);
   const [chooser, setChooser] = useState<GameId | null>(null);
   const prof = useProfile();
@@ -77,7 +79,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
     const id = window.setInterval(load, 30_000);
     return () => window.clearInterval(id);
   }, []);
-  const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
 
   return (
@@ -126,7 +127,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : startOkey(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
               {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
@@ -181,7 +182,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 setChooser(null);
                 if (chooser === 'pisti') setSetup(true);
                 if (chooser === 'tavla') setTavlaSetup(true);
-                if (chooser === 'okey' || chooser === 'canak') startOkey(chooser);
+                if (chooser === 'okey' || chooser === 'canak') setOkeySetup(chooser);
                 if (chooser === 'okey101') setSetup101(true);
                 if (chooser === 'batak' || chooser === 'poker') setSetupNew(chooser);
               }}
@@ -206,16 +207,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       {setupNew && (
         <Modal title={t(setupNew === 'batak' ? 'home.batakSetup' : 'home.pokerSetup')} onClose={() => setSetupNew(null)}>
           {setupNew === 'batak' ? (
-            <div className="field">
-              <span className="field__label">{t('home.batakHands')}</span>
-              <div className="seg">
-                {HAND_OPTIONS.map((n) => (
-                  <button key={n} className={batakHands === n ? 'is-on' : ''} onClick={() => setBatakHands(n)}>
-                    {t('home.handsN', { n })}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <RoundsField value={rounds} onChange={setRounds} />
           ) : (
             <div className="field">
               <span className="field__label">{t('home.pokerSeats')}</span>
@@ -235,8 +227,23 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             </button>
             <button
               className="btn"
-              onClick={() => (setupNew === 'batak' ? nav({ name: 'batak', config: { hands: batakHands } }) : nav({ name: 'poker', config: { ...DEFAULT_POKER, players: pokerSeats } }))}
+              onClick={() => (setupNew === 'batak' ? nav({ name: 'batak', config: { ...DEFAULT_BATAK, hands: rounds } }) : nav({ name: 'poker', config: { ...DEFAULT_POKER, players: pokerSeats } }))}
             >
+              {t('home.start')}
+            </button>
+          </div>
+        </Modal>
+      )}
+
+      {okeySetup && (
+        <Modal title={t(`games.${okeySetup}.name`)} onClose={() => setOkeySetup(null)}>
+          <RoundsField value={rounds} onChange={setRounds} />
+          <p className="field__hint">{t(okeySetup === 'canak' ? 'home.okeyNoteCanak' : 'home.okeyNote')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setOkeySetup(null)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn" onClick={() => (setOkeySetup(null), startOkey(okeySetup, rounds))}>
               {t('home.start')}
             </button>
           </div>
@@ -245,14 +252,8 @@ export function Home({ deck, onDeckChange, nav }: Props) {
 
       {setup101 && (
         <Modal title={t('home.setup101')} onClose={() => setSetup101(false)}>
-          <div className="field">
-            <span className="field__label">{t('home.handsCount')}</span>
-            <div className="stepper">
-              <button onClick={() => setHands101((n) => Math.max(1, n - 1))} aria-label="-">−</button>
-              <span className="stepper__val">{t('home.handsN', { n: hands101 })}</span>
-              <button onClick={() => setHands101((n) => Math.min(21, n + 1))} aria-label="+">+</button>
-            </div>
-          </div>
+          <RoundsField value={rounds} onChange={setRounds} />
+          <AssistField value={assist101} onChange={setAssist101} />
           <div className="field">
             <span className="field__label">{t('home.mode')}</span>
             <div className="seg">
@@ -269,7 +270,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             <button className="btn btn--ghost" onClick={() => setSetup101(false)}>
               {t('common.cancel')}
             </button>
-            <button className="btn" onClick={() => onStart101({ hands: hands101, teams: teams101 })}>
+            <button className="btn" onClick={() => onStart101({ hands: rounds, teams: teams101, assist: assist101 })}>
               {t('home.start')}
             </button>
           </div>
@@ -279,22 +280,13 @@ export function Home({ deck, onDeckChange, nav }: Props) {
 
       {tavlaSetup && (
         <Modal title={t('home.tavlaSetup')} onClose={() => setTavlaSetup(false)}>
-          <div className="field">
-            <span className="field__label">{t('home.matchLength')}</span>
-            <div className="seg">
-              {([3, 5, 7] as const).map((n) => (
-                <button key={n} className={matchLength === n ? 'is-on' : ''} onClick={() => setMatchLength(n)}>
-                  {t('home.points', { n })}
-                </button>
-              ))}
-            </div>
-          </div>
+          <RoundsField value={rounds} onChange={setRounds} unit="points" />
           <p className="field__hint">{t('home.tavlaNote')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setTavlaSetup(false)}>
               {t('common.cancel')}
             </button>
-            <button className="btn" onClick={() => onStartTavla({ matchLength })}>
+            <button className="btn" onClick={() => onStartTavla({ matchLength: rounds })}>
               {t('home.start')}
             </button>
           </div>
@@ -326,16 +318,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
               </div>
             </div>
           )}
-          <div className="field">
-            <span className="field__label">{t('home.target')}</span>
-            <div className="seg">
-              {[101, 151].map((v) => (
-                <button key={v} className={target === v ? 'is-on' : ''} onClick={() => setTarget(v)}>
-                  {v}
-                </button>
-              ))}
-            </div>
-          </div>
+          <RoundsField value={rounds} onChange={setRounds} />
           <div className="field">
             <span className="field__label">{t('home.deck')}</span>
             <div className="seg">
@@ -351,7 +334,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             <button className="btn btn--ghost" onClick={() => setSetup(false)}>
               {t('common.cancel')}
             </button>
-            <button className="btn" onClick={() => onStartPisti({ players, teams: players === 4 && teams, target })}>
+            <button className="btn" onClick={() => onStartPisti({ players, teams: players === 4 && teams, target: 101, hands: rounds })}>
               {t('home.start')}
             </button>
           </div>

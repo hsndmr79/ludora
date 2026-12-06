@@ -28,9 +28,11 @@ export interface OkeyConfig {
   potShare: number;
   /** Pratik masasinda oyuncularin baslangic cipi (sadece canak modunda gosterilir). */
   startChips: number;
+  /** Oynanacak el sayisi (0 / yok: biri puansiz kalana kadar). */
+  hands?: number;
 }
 
-export const DEFAULT_OKEY: OkeyConfig = { mode: 'classic', startPoints: 20, potShare: 100, startChips: 5000 };
+export const DEFAULT_OKEY: OkeyConfig = { mode: 'classic', startPoints: 20, potShare: 100, startChips: 5000, hands: 5 };
 
 export type FinishKind = 'normal' | 'okey' | 'pairs' | 'pairsOkey';
 
@@ -297,7 +299,7 @@ function endHand(s: OkeyState, winner: number | null, kind: FinishKind | 'draw')
     potMult = Math.min(MAX_POT_MULT, potMult + 1);
   }
   const points = s.points.map((p, i) => p + pointDeltas[i]);
-  const over = points.some((p) => p <= 0);
+  const over = points.some((p) => p <= 0) || (!!s.config.hands && s.handNo >= s.config.hands);
   let gameWinner: number | null = null;
   if (over) {
     if (s.config.mode === 'canak') {

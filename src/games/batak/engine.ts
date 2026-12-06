@@ -13,11 +13,12 @@
 // - Masa kurucusunun sectigi el sayisi oynanir; en yuksek toplam puan kazanir.
 
 import { createDeck, shuffle, type Card, type Rank, type Rng, type Suit } from '../cards';
+import { pickRounds, ROUND_OPTIONS } from '../rounds';
 
 export const PLAYERS = 4;
 export const MIN_BID = 5;
 export const MAX_BID = 13;
-export const HAND_OPTIONS = [3, 5, 7, 11] as const;
+export const HAND_OPTIONS = ROUND_OPTIONS;
 
 export interface BatakConfig {
   /** Oynanacak el sayisi. */
@@ -92,8 +93,7 @@ export function sortHand(hand: Card[], trump?: Suit | null): Card[] {
 }
 
 export function normalizeConfig(raw: unknown): BatakConfig {
-  const h = Number((raw as Partial<BatakConfig> | null)?.hands);
-  return { hands: (HAND_OPTIONS as readonly number[]).includes(h) ? h : DEFAULT_BATAK.hands };
+  return { hands: pickRounds((raw as Partial<BatakConfig> | null)?.hands) };
 }
 
 export function newGame(config: BatakConfig, rng: Rng, dealer = PLAYERS - 1): BatakState {

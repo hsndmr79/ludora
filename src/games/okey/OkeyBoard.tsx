@@ -3,6 +3,7 @@ import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useOkeyArrival } from './useOkeyArrival';
 import { Modal } from '../../ui/Modal';
 import { formatNumber } from '../../ui/format';
 import { canShowIndicator, finishKindIf, potMultOf, prevSeat, takeableDiscard, type FinishKind, type OkeyState } from './engine';
@@ -78,6 +79,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   const tileById = useMemo(() => new Map(myHand.map((x) => [x.id, x])), [myHand]);
 
   const say = useCallback((text: string) => setToast({ key: ++toastKey.current, text }), []);
+  useOkeyArrival(myHand, state.okey, state.handNo, (n) => say(t(n > 1 ? 'okey.okeyArrived2' : 'okey.okeyArrived')));
   useEffect(() => {
     if (!toast) return;
     const id = window.setTimeout(() => setToast((x) => (x?.key === toast.key ? null : x)), 2400);
@@ -255,7 +257,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
         </button>
         <div className="gbar__scores">
           <div className="gbar__target">{canak ? t('okey.modeCanak') : t('okey.modeClassic')}</div>
-          <div className="gbar__target">{t('okey.handNo', { n: state.handNo })}</div>
+          <div className="gbar__target">{state.config.hands ? t('o101.handOf', { n: state.handNo, total: state.config.hands }) : t('okey.handNo', { n: state.handNo })}</div>
         </div>
         <button className="iconbtn" onClick={() => setShowHelp(true)} aria-label={t('common.howToPlay')}>
           ?

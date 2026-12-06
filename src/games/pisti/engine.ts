@@ -7,7 +7,8 @@
 // - Yerde tek kart varken ayni degerdeki kartla almak PISTI (10 puan); Vale ile Vale pistisi 20 puan.
 // - Puanlar: her As 1, her Vale 1, Karo 10'u 3, Sinek 2'si 2, en cok kart alan taraf 3 (esitlikte kimse).
 // - El sonunda yerde kalan kartlari son alan oyuncu alir.
-// - Oyun, masa acilirken secilen hedef puana (ornek 101 / 151) ulasilana kadar surer.
+// - Oyun, masa acilirken secilen el sayisi (1/3/5/9/13) oynanana kadar surer; en cok puan alan kazanir.
+//   (Eski masalar / turnuvalar: hedef puana ulasilana kadar.)
 
 import { createDeck, shuffle, type Card, type Rng } from '../cards';
 
@@ -16,6 +17,8 @@ export interface PistiConfig {
   /** 4 kiside esli oyun: 0+2 ve 1+3 ayni takim. */
   teams: boolean;
   target: number;
+  /** Oynanacak el (deste) sayisi; verilirse hedef puan yerine bu kullanilir. */
+  hands?: number;
 }
 
 export interface PistiEvent {
@@ -200,7 +203,8 @@ function finishHand(state: PistiState): PistiState {
   let phase: PistiState['phase'] = 'handOver';
   let winnerSide: number | null = null;
   const best = Math.max(...totals);
-  if (best >= state.config.target) {
+  const done = state.config.hands ? state.handNo >= state.config.hands : best >= state.config.target;
+  if (done) {
     const leaders = totals.flatMap((t, i) => (t === best ? [i] : []));
     if (leaders.length === 1) {
       phase = 'gameOver';

@@ -175,7 +175,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
             </div>
           ))}
           <div className="gbar__target">
-            {t('pisti.target')} {config.target}
+            {config.hands ? t('o101.handOf', { n: Math.max(1, view.handNo), total: config.hands }) : `${t('pisti.target')} ${config.target}`}
           </div>
         </div>
         <button className="iconbtn" onClick={() => setShowHelp(true)} aria-label={t('common.howToPlay')}>

@@ -1,6 +1,7 @@
 // Cevrimici oyun salonu: misafir adi, acik masalar, masa acma, hizli oyun, bekleme ekrani.
 import { KahveHall } from './KahveHall';
-import { DEFAULT_BATAK, HAND_OPTIONS } from '../games/batak/engine';
+import { DEFAULT_ROUNDS } from '../games/rounds';
+import { AssistField, RoundsField } from '../ui/RoundsField';
 import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,13 +46,13 @@ interface Props {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function describe(t: any, game: GameId, config: any): string {
   if (game === 'tavla') return t('tavla.matchTo', { n: config.matchLength });
-  if (game === 'okey') return config.mode === 'canak' ? t('okey.modeCanak') : t('okey.modeClassic');
-  if (game === 'okey101') return `${t('home.handsN', { n: config.hands })} · ${config.teams ? t('home.teams') : t('home.solo')}`;
+  if (game === 'okey') return `${config.mode === 'canak' ? t('okey.modeCanak') : t('okey.modeClassic')}${config.hands ? ` · ${t('home.handsN', { n: config.hands })}` : ''}`;
+  if (game === 'okey101') return `${t('home.handsN', { n: config.hands })} · ${config.teams ? t('home.teams') : t('home.solo')} · ${config.assist === false ? t('home.assistOff') : t('home.assistOn')}`;
   if (game === 'batak') return t('home.handsN', { n: config.hands });
   if (game === 'poker') return `${t('home.playersN', { n: config.players })} · ${t('poker.blinds', { sb: 10, bb: 20 })}`;
   if (game === 'pisti') {
     const p = `${t('home.playersN', { n: config.players })}${config.players === 4 ? ` · ${config.teams ? t('home.teams') : t('home.solo')}` : ''}`;
-    return `${p} · ${t('pisti.target')} ${config.target}`;
+    return `${p} · ${config.hands ? t('home.handsN', { n: config.hands }) : `${t('pisti.target')} ${config.target}`}`;
   }
   return '';
 }
@@ -77,11 +78,9 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const [create, setCreate] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
   const [teams, setTeams] = useState(true);
-  const [target, setTarget] = useState(101);
-  const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
-  const [hands101, setHands101] = useState(11);
+  const [rounds, setRounds] = useState<number>(DEFAULT_ROUNDS);
+  const [assist101, setAssist101] = useState(true);
   const [teams101, setTeams101] = useState(false);
-  const [batakHands, setBatakHands] = useState(DEFAULT_BATAK.hands);
   const [pokerSeats, setPokerSeats] = useState(DEFAULT_POKER.players);
   const [ready, setReady] = useState(false);
   const [myId, setMyId] = useState<string | null>(null);
@@ -200,7 +199,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength } : sg === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : game === 'batak' ? { hands: batakHands } : game === 'poker' ? { players: pokerSeats } : { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength: rounds } : sg === 'okey' ? { mode: okeyMode, hands: rounds } : game === 'okey101' ? { hands: rounds, teams: teams101, assist: assist101 } : game === 'batak' ? { hands: rounds } : game === 'poker' ? { players: pokerSeats } : { players, teams: players === 4 && teams, target: 101, hands: rounds } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -310,16 +309,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
       {create && (
         <Modal title={t(`home.${game === 'okey101' ? 'setup101' : sg === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : game === 'batak' ? 'batakSetup' : game === 'poker' ? 'pokerSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
           {game === 'batak' ? (
-            <div className="field">
-              <span className="field__label">{t('home.batakHands')}</span>
-              <div className="seg">
-                {HAND_OPTIONS.map((n) => (
-                  <button key={n} className={batakHands === n ? 'is-on' : ''} onClick={() => setBatakHands(n)}>
-                    {t('home.handsN', { n })}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <RoundsField value={rounds} onChange={setRounds} />
           ) : game === 'poker' ? (
             <>
               <div className="field">
@@ -335,17 +325,14 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
               <p className="field__hint">{t('home.pokerNote')}</p>
             </>
           ) : sg === 'okey' ? (
-            <p className="field__hint">{okeyMode === 'canak' ? t('home.okeyNoteCanak') : t('home.okeyNote')}</p>
+            <>
+              <RoundsField value={rounds} onChange={setRounds} />
+              <p className="field__hint">{okeyMode === 'canak' ? t('home.okeyNoteCanak') : t('home.okeyNote')}</p>
+            </>
           ) : game === 'okey101' ? (
             <>
-              <div className="field">
-                <span className="field__label">{t('home.handsCount')}</span>
-                <div className="stepper">
-                  <button onClick={() => setHands101((n) => Math.max(1, n - 1))} aria-label="-">−</button>
-                  <span className="stepper__val">{t('home.handsN', { n: hands101 })}</span>
-                  <button onClick={() => setHands101((n) => Math.min(21, n + 1))} aria-label="+">+</button>
-                </div>
-              </div>
+              <RoundsField value={rounds} onChange={setRounds} />
+              <AssistField value={assist101} onChange={setAssist101} />
               <div className="field">
                 <span className="field__label">{t('home.mode')}</span>
                 <div className="seg">
@@ -359,16 +346,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
               </div>
             </>
           ) : game === 'tavla' ? (
-            <div className="field">
-              <span className="field__label">{t('home.matchLength')}</span>
-              <div className="seg">
-                {([3, 5, 7] as const).map((n) => (
-                  <button key={n} className={matchLength === n ? 'is-on' : ''} onClick={() => setMatchLength(n)}>
-                    {t('home.points', { n })}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <RoundsField value={rounds} onChange={setRounds} unit="points" />
           ) : (
           <>
           <div className="field">
@@ -394,16 +372,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
               </div>
             </div>
           )}
-          <div className="field">
-            <span className="field__label">{t('home.target')}</span>
-            <div className="seg">
-              {[101, 151].map((v) => (
-                <button key={v} className={target === v ? 'is-on' : ''} onClick={() => setTarget(v)}>
-                  {v}
-                </button>
-              ))}
-            </div>
-          </div>
+          <RoundsField value={rounds} onChange={setRounds} />
           </>
           )}
           <div className="field">

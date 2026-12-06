@@ -23,7 +23,8 @@ export interface Move {
 }
 
 export interface TavlaConfig {
-  matchLength: 3 | 5 | 7;
+  /** Mac kac puana: 1 / 3 / 5 / 9 / 13. */
+  matchLength: number;
 }
 
 export interface GameResult {
