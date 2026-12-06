@@ -74,7 +74,8 @@
     "satrancNote": "2-player chess. Colours are drawn at random; you have 40 seconds per move. If no opponent arrives, a bot sits down after 2 minutes.",
     "satrancDesc": "2 players · 40 s per move",
     "ruletSetup": "Multiplier Roulette table",
-    "ruletNote": "Everyone sits down with 1,000 points and bets on the same wheel. Up to 500 points per round. When the rounds are over, the highest score wins the pot. Bots fill empty seats after 2 minutes."
+    "ruletNote": "Everyone sits down with 1,000 points and bets on the same wheel. Up to 500 points per round. When the rounds are over, the highest score wins the pot. Bots fill empty seats after 2 minutes.",
+    "rights": "All Rights Reserved."
   },
   "games": {
     "pisti": {

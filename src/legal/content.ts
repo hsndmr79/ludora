@@ -41,7 +41,7 @@ const tr: Record<LegalPage, LegalDoc> = {
       { h: 'Paylaşım', p: ['Verileriniz satılmaz. Yalnızca hizmeti sunmak için gerekli altyapı sağlayıcılarıyla (barındırma, veritabanı, Pi Network ödeme ve reklam API’si, yapay zekâ sağlayıcısı - yalnızca yukarıda belirtilen sınırlı veri) paylaşılır.'] },
       { h: 'Yetkili makamlarla paylaşım', p: ['Cinsel istismar, reşit olmayanlara yönelik suç, tehdit, şantaj gibi ciddi suç şüphesinde; ilgili deliller (tarih, saat, kullanıcı kimlikleri, mesajlar) ilgili ülkenin yasalarına (Türkiye için KVKK, AB için GDPR) uygun olarak yetkili makamlarla paylaşılabilir.'] },
       { h: 'Haklarınız', p: ['Verilerinize erişme, düzeltme, silme, işlemeye itiraz ve taşınabilirlik haklarına sahipsiniz. Talepler için uygulama içindeki Yardım > Destek Talebi formunu veya [e-posta adresi] adresini kullanabilirsiniz. Türkiye’deki kullanıcılar için KVKK Aydınlatma Metni ayrıca geçerlidir.'] },
-      { h: 'İletişim', p: ['Veri sorumlusu: [Proje sahibinin adı/unvanı], [adres], [e-posta adresi].'] },
+      { h: 'İletişim', p: ['Veri sorumlusu: H&A Sanal Ofis, [adres], [e-posta adresi].'] },
     ],
   },
   terms: {
@@ -70,7 +70,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     title: 'KVKK Aydınlatma Metni',
     updated: UPDATED,
     sections: [
-      { h: 'Veri sorumlusu', p: ['6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu: [Proje sahibinin adı/unvanı], [adres], [e-posta adresi].'] },
+      { h: 'Veri sorumlusu', p: ['6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu: H&A Sanal Ofis, [adres], [e-posta adresi].'] },
       { h: 'İşlenen kişisel veriler', p: ['Kimlik (Pi kullanıcı adı, Pi kimliği, görünen ad, isteğe bağlı ad-soyad), görsel (profil fotoğrafı), iletişim (sohbet ve özel mesajlar, destek talepleri), işlem güvenliği (oturum kayıtları), müşteri işlem (oyun, çip/elmas hareketleri, satın alma kayıtları), ülke, dil, saat dilimi, isteğe bağlı doğum günü (gün/ay).'] },
       { h: 'İşleme amaçları', p: ['Üyelik ve oyun hizmetinin sunulması, sözleşmenin ifası, ödeme işlemlerinin doğrulanması, bilgi güvenliği ve hile önleme, şikâyet ve destek süreçlerinin yürütülmesi, yasal yükümlülüklerin yerine getirilmesi, anonim istatistiklerle hizmetin geliştirilmesi.'] },
       { h: 'Hukuki sebepler', p: ['KVKK m.5/2-c (sözleşmenin kurulması ve ifası), m.5/2-ç (hukuki yükümlülük), m.5/2-f (meşru menfaat: güvenlik ve hile önleme), m.5/2-e (hakkın tesisi ve korunması); isteğe bağlı veriler (ad-soyad, fotoğraf, doğum günü) için açık rıza.'] },
@@ -128,7 +128,7 @@ const en: Record<LegalPage, LegalDoc> = {
       { h: 'Sharing', p: ['We never sell your data. It is shared only with providers needed to run the service (hosting, database, Pi Network payment and ad API, AI provider - limited data as described above).'] },
       { h: 'Sharing with authorities', p: ['In case of suspected serious crimes such as sexual abuse, crimes against minors, threats or blackmail, relevant evidence (date, time, user IDs, messages) may be shared with competent authorities in accordance with applicable law (e.g. KVKK in Türkiye, GDPR in the EU).'] },
       { h: 'Your rights', p: ['You have the right to access, rectify, delete, object to processing and data portability. Use Help > Support ticket in the app or [email address]. EU users may also complain to their local supervisory authority.'] },
-      { h: 'Contact', p: ['Data controller: [Owner name/company], [address], [email address].'] },
+      { h: 'Contact', p: ['Data controller: H&A Sanal Ofis, [address], [email address].'] },
     ],
   },
   terms: {
@@ -157,7 +157,7 @@ const en: Record<LegalPage, LegalDoc> = {
     title: 'KVKK Information Notice (Türkiye)',
     updated: UPDATED,
     sections: [
-      { h: 'Data controller', p: ['Under Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is: [Owner name/company], [address], [email address].'] },
+      { h: 'Data controller', p: ['Under Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is: H&A Sanal Ofis, [address], [email address].'] },
       { h: 'Personal data processed', p: ['Identity (Pi username, Pi ID, display name, optional full name), visual (profile photo), communication (chat and private messages, support tickets), transaction security (session logs), customer transactions (games, chip/gem movements, purchases), country, language, time zone, optional birthday (day/month).'] },
       { h: 'Purposes', p: ['Providing membership and game services, performing the contract, verifying payments, information security and cheat prevention, handling reports and support, legal obligations, improving the service with anonymous statistics.'] },
       { h: 'Legal grounds', p: ['KVKK art. 5/2-c (contract), 5/2-ç (legal obligation), 5/2-f (legitimate interest: security and cheat prevention), 5/2-e (establishment and protection of rights); explicit consent for optional data (full name, photo, birthday).'] },

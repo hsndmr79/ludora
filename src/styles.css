@@ -440,12 +440,12 @@ body {
   margin-top: 28px;
   font-size: 11px;
   color: var(--cream-dim);
-  opacity: 0.75;
   text-align: center;
+  padding-bottom: 8px;
 }
-.home__credits a {
-  color: inherit;
-}
+.home__credits p { margin: 10px 0 0; opacity: 0.8; }
+.home__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.home__copy { font-size: 12px; opacity: 0.9 !important; }
 .pcard.pcard--img {
   border-radius: 7% / 5%;
 }

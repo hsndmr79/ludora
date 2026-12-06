@@ -10,6 +10,7 @@ import { DailyModal } from './DailyModal';
 import { HomeExtras } from './HomeExtras';
 import { piSignIn } from '../net/pi';
 import type { Nav } from '../App';
+import { legalFor } from '../legal/content';
 
 let dailyShownThisSession = false;
 import type { PistiConfig } from '../games/pisti/engine';
@@ -178,10 +179,20 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       )}
 
       <footer className="home__credits">
-        {t('home.credits')}{' '}
-        <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
-          LGPL-3.0
-        </a>
+        <nav className="home__legal" aria-label={t('settings.legal', { defaultValue: 'Yasal' })}>
+          {(['kvkk', 'privacy', 'terms'] as const).map((pg) => (
+            <button key={pg} className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
+              {legalFor(i18n.language)[pg].title}
+            </button>
+          ))}
+        </nav>
+        <p>
+          {t('home.credits')}{' '}
+          <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
+            LGPL-3.0
+          </a>
+        </p>
+        <p className="home__copy">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
       </footer>
 
       {showDaily && <DailyModal onClose={() => setShowDaily(false)} />}
