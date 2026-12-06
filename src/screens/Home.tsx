@@ -22,7 +22,7 @@ import { DEFAULT_ROUNDS } from '../games/rounds';
 import { AssistField, RoundsField } from '../ui/RoundsField';
 import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 
-type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker';
+type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
@@ -32,6 +32,7 @@ const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'okey101', ready: true },
   { id: 'batak', ready: true },
   { id: 'poker', ready: true },
+  { id: 'bilardo', ready: true },
 ];
 
 interface Props {
@@ -127,14 +128,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? nav({ name: 'bilardo' }) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
-              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
+              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
             <span className="gametile__badge">{g.ready ? t('home.practice') : t('home.inProgress')}</span>
-            {online && (
+            {online && g.id !== 'bilardo' && (
               <span className="gametile__online">
                 <i aria-hidden="true" /> {t('home.onlineIn', { n: online[g.id] ?? 0 })}
               </span>
@@ -404,6 +405,39 @@ function BatakArt() {
       <path d="M32 11 C36 17 42 20 42 25 C42 28.5 39.5 30.5 36.8 30.5 C35 30.5 33.6 29.6 32.8 28.4 C33 31 34 33 36 34.5 L28 34.5 C30 33 31 31 31.2 28.4 C30.4 29.6 29 30.5 27.2 30.5 C24.5 30.5 22 28.5 22 25 C22 20 28 17 32 11 Z" fill="#1C2A28" />
       <circle cx="49" cy="33" r="9" fill="#d9ae4f" stroke="#fff4c8" strokeWidth="1.5" />
       <text x="49" y="37" textAnchor="middle" fontSize="11" fontWeight="900" fill="#3a2300" fontFamily="system-ui, sans-serif">8</text>
+    </svg>
+  );
+}
+
+function BilardoArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <defs>
+        <radialGradient id="bl-8" cx="35%" cy="30%" r="70%">
+          <stop offset="0" stopColor="#6a6a6a" />
+          <stop offset="0.45" stopColor="#151515" />
+          <stop offset="1" stopColor="#000" />
+        </radialGradient>
+        <radialGradient id="bl-9" cx="35%" cy="30%" r="70%">
+          <stop offset="0" stopColor="#fff6c8" />
+          <stop offset="0.5" stopColor="#f2c230" />
+          <stop offset="1" stopColor="#9a7410" />
+        </radialGradient>
+        <radialGradient id="bl-c" cx="35%" cy="30%" r="70%">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.6" stopColor="#efe9d8" />
+          <stop offset="1" stopColor="#a8a08a" />
+        </radialGradient>
+      </defs>
+      <rect x="2" y="40" width="58" height="3" rx="1.5" fill="#d9c08a" transform="rotate(-14 31 41)" />
+      <ellipse cx="22" cy="40" rx="11" ry="2.6" fill="rgba(0,0,0,0.35)" />
+      <circle cx="21" cy="27" r="12" fill="url(#bl-8)" />
+      <circle cx="21" cy="27" r="5" fill="#fbf8ee" />
+      <text x="21" y="30.5" textAnchor="middle" fontSize="9" fontWeight="900" fill="#111" fontFamily="system-ui, Arial">8</text>
+      <ellipse cx="17" cy="21" rx="4" ry="2.4" fill="rgba(255,255,255,0.45)" />
+      <ellipse cx="45" cy="40" rx="8" ry="2" fill="rgba(0,0,0,0.3)" />
+      <circle cx="45" cy="31" r="9" fill="url(#bl-c)" />
+      <circle cx="54" cy="17" r="7" fill="url(#bl-9)" />
     </svg>
   );
 }

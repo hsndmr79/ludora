@@ -95,6 +95,10 @@
     "poker": {
       "name": "Poker",
       "desc": "Texas Hold'em: bluff and take the pot."
+    },
+    "bilardo": {
+      "name": "Pool",
+      "desc": "8-ball: aim, set the power, clear your group and sink the 8."
     }
   },
   "pisti": {
@@ -2013,6 +2017,51 @@
       "If everyone else folds, the last player wins the pot. After the River the remaining players show: the best 5-card hand from your 2 cards and the 5 on the table wins.",
       "An all-in player can only win what they put in; the rest goes to a side pot. Tied hands split the pot.",
       "The game ends when only one player has chips or the hand limit is reached; most chips wins."
+    ]
+  },
+  "bilardo": {
+    "solids": "Solids",
+    "stripes": "Stripes",
+    "open": "Open table",
+    "eightIn": "{{name}} sank the 8!",
+    "eightLost": "{{name}} sank the 8 illegally!",
+    "foul": {
+      "scratch": "Foul: the cue ball went in — ball in hand for {{opp}}",
+      "noContact": "Foul: no ball was hit — ball in hand for {{opp}}",
+      "wrongFirst": "Foul: wrong ball hit first — ball in hand for {{opp}}"
+    },
+    "assigned": "{{name}}: {{group}}",
+    "respot": "The 8 dropped on the break and was re-spotted",
+    "again": "{{name}} shoots again",
+    "badSpot": "The cue ball can't go there",
+    "rolling": "Balls rolling…",
+    "botThinking": "{{name}} is aiming…",
+    "breakHint": "Break: drag the cue ball behind the line. Aim, then pull and release the power bar.",
+    "ballInHand": "Ball in hand: drag the cue ball anywhere, then shoot.",
+    "goEight": "Group cleared! Now sink the 8.",
+    "yourShot": "Touch the table to aim, then pull and release the power bar.",
+    "restart": "Restart",
+    "restartTitle": "Restart the game?",
+    "restartText": "This game ends and the balls are racked again.",
+    "left": "Turn aim left",
+    "right": "Turn aim right",
+    "power": "Shot power",
+    "pullToShoot": "Pull and release",
+    "youWon": "You won!",
+    "youLost": "{{name}} won",
+    "wonText": "You cleared your group and sank the 8. Well done!",
+    "lostText": "Not this time. Another game?",
+    "level_easy": "Easy bot",
+    "level_normal": "Expert bot",
+    "rulesTitle": "How to play Pool (8-ball)",
+    "rules": [
+      "The table has the white cue ball, solids 1–7, stripes 9–15 and the black 8.",
+      "Aim: touch or drag on the table; hold ◀ ▶ for fine aim. The dashed line shows the cue ball's path, the ring the first contact, the gold line where the object ball will go.",
+      "Shoot: press the power bar, pull right and release. The further you pull, the harder the shot.",
+      "After the break the table is open: the group of the first ball you pocket (solids or stripes) is yours.",
+      "Pocket one of your group and you shoot again; otherwise it's your opponent's turn.",
+      "Fouls: scratching the cue ball, hitting no ball, or hitting the wrong group (or the 8 too early) first. After a foul the opponent gets ball in hand.",
+      "Clear your group, then pocket the 8 to win. Sinking the 8 early or with a foul loses. If the 8 drops on the break it is re-spotted."
     ]
   }
 }

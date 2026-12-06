@@ -1,0 +1,650 @@
+// Bilardo (8 top) - bota karsi. Fizik physics.ts, kurallar rules.ts, bot bot.ts; masa Canvas ile cizilir.
+// Akis: nisan (parmak/fare + ince ayar) -> guc cubugunu cek-birak -> sabit adimli fizik -> kurallar -> sira.
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { cryptoRng } from '../cards';
+import { DT, H, moving, R, step, strike, W, type ShotEvents, type World } from './physics';
+import { groupOf, HEAD_X, newMatch, placeCue, resolveShot, targets, validCuePlacement, type Group, type PoolState } from './rules';
+import { choosePlacement, chooseShot, type BotLevel } from './bot';
+import { applyWorld, castAim, drawAim, drawBall, drawCue, drawShadow, drawTable, makeView, toWorld, type View } from './render';
+import { Modal } from '../../ui/Modal';
+import { SeatFace } from '../../ui/SeatFace';
+import { BigMoment, WinFx } from '../../ui/Celebrate';
+import { personaName } from '../../ui/BotTalk';
+import { play, playPool } from '../../ui/sfx';
+import { useBugSnapshot } from '../../debug/bugs';
+import './bilardo.css';
+
+export interface BilardoConfig {
+  level: BotLevel;
+}
+export const DEFAULT_BILARDO: BilardoConfig = { level: 'normal' };
+
+const ME = 0;
+const BOT = 1;
+
+interface Anim {
+  before: PoolState;
+  world: World;
+  ev: ShotEvents;
+  acc: number;
+  last: number;
+  seenPocket: number;
+  seenHits: number;
+}
+interface Sink {
+  n: number;
+  x: number;
+  y: number;
+  px: number;
+  py: number;
+  t0: number;
+}
+
+/** Elde topta beyaz icin uygun ilk yer (acis cizgisi gerisi ya da ortaya yakin). */
+function defaultSpot(s: PoolState) {
+  const xs = s.isBreak ? [HEAD_X - 2, HEAD_X - 12, HEAD_X - 24] : [HEAD_X, W / 2, HEAD_X - 20, (W * 3) / 4];
+  for (const x of xs) for (const dy of [0, 12, -12, 24, -24, 40, -40]) if (validCuePlacement(s, x, H / 2 + dy)) return { x, y: H / 2 + dy };
+  for (let k = 0; k < 400; k++) {
+    const x = R + Math.random() * (s.isBreak ? HEAD_X - 2 * R : W - 2 * R);
+    const y = R + Math.random() * (H - 2 * R);
+    if (validCuePlacement(s, x, y)) return { x, y };
+  }
+  return { x: HEAD_X - 2, y: H / 2 };
+}
+
+const cueOf = (w: World) => w.balls.find((b) => b.n === 0)!;
+const POCKET_CENTERS = [
+  { x: -1.6, y: -1.6 },
+  { x: W / 2, y: -2.6 },
+  { x: W + 1.6, y: -1.6 },
+  { x: -1.6, y: H + 1.6 },
+  { x: W / 2, y: H + 2.6 },
+  { x: W + 1.6, y: H + 1.6 },
+];
+const nearestPocket = (x: number, y: number) => POCKET_CENTERS.reduce((a, p) => ((p.x - x) ** 2 + (p.y - y) ** 2 < (a.x - x) ** 2 + (a.y - y) ** 2 ? p : a));
+
+export default function BilardoGame({ config = DEFAULT_BILARDO, onExit }: { config?: BilardoConfig; onExit: () => void }) {
+  const { t } = useTranslation();
+  const [level, setLevel] = useState<BotLevel>(config.level);
+  const [game, setGame] = useState<PoolState>(() => newMatch(cryptoRng, ME));
+  const gameRef = useRef(game);
+  gameRef.current = game;
+  useBugSnapshot(() => ({ game: 'bilardo', mode: 'bot', state: { ...game, world: { balls: game.world.balls.map((b) => [b.n, Math.round(b.x), Math.round(b.y), b.inPlay]) } } }));
+  const names = useMemo(() => [t('pisti.you'), personaName(1)], [t]);
+
+  const [shooting, setShooting] = useState(false);
+  const [power, setPower] = useState(0);
+  const [pulling, setPulling] = useState(false);
+  const [toast, setToast] = useState<{ k: number; text: string; tone?: 'red' | 'gold' } | null>(null);
+  const [moment, setMoment] = useState<{ k: number; text: string; tone?: 'gold' | 'red' | 'green' } | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
+  const [confirm, setConfirm] = useState<'exit' | 'restart' | null>(null);
+
+  const wrap = useRef<HTMLDivElement>(null);
+  const base = useRef<HTMLCanvasElement>(null);
+  const top = useRef<HTMLCanvasElement>(null);
+  const viewRef = useRef<View | null>(null);
+  const anim = useRef<Anim | null>(null);
+  const sinks = useRef<Sink[]>([]);
+  const dirs = useRef(new Map<number, number>());
+  const aim = useRef(0); // radyan (dunya)
+  const powerRef = useRef(0);
+  const botAim = useRef<{ power: number; active: boolean }>({ power: 0, active: false });
+  const drag = useRef<{ mode: 'aim' | 'cue'; x: number; y: number; ok: boolean } | null>(null);
+  const raf = useRef(0);
+
+  const say = useCallback((text: string, tone?: 'red' | 'gold') => setToast({ k: Date.now(), text, tone }), []);
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast((x) => (x?.k === toast.k ? null : x)), 2600);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  const myTurn = game.phase === 'aim' && game.turn === ME && !shooting;
+  const myTurnRef = useRef(myTurn);
+  myTurnRef.current = myTurn;
+
+  // ---------------- Cizim ----------------
+  const draw = useCallback(() => {
+    const v = viewRef.current;
+    const cv = top.current;
+    if (!v || !cv) return;
+    const ctx = cv.getContext('2d')!;
+    ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
+    ctx.clearRect(0, 0, v.cw, v.ch);
+    applyWorld(ctx, v);
+    const s = gameRef.current;
+    const world = anim.current?.world ?? s.world;
+    const now = performance.now();
+    const balls = world.balls.filter((b) => b.inPlay || (b.n === 0 && drag.current?.mode === 'cue'));
+    const d = drag.current;
+    const cueBall = cueOf(world);
+    const cuePos = d?.mode === 'cue' ? { x: d.x, y: d.y } : { x: cueBall.x, y: cueBall.y };
+    for (const b of balls) drawShadow(ctx, b.n === 0 ? cuePos.x : b.x, b.n === 0 ? cuePos.y : b.y);
+    // Cebe dusen toplar: cebe dogru kayip kuculur
+    sinks.current = sinks.current.filter((k) => now - k.t0 < 320);
+    for (const k of sinks.current) {
+      const p = Math.min(1, (now - k.t0) / 320);
+      const x = k.x + (k.px - k.x) * p;
+      const y = k.y + (k.py - k.y) * p;
+      ctx.globalAlpha = 1 - p * 0.8;
+      drawBall(ctx, { n: k.n, x, y, vx: 0, vy: 0, inPlay: true, roll: 0 }, 0, 1 - p * 0.45);
+      ctx.globalAlpha = 1;
+    }
+    const labelUp = v.portrait ? -Math.PI / 2 : 0;
+    for (const b of balls) {
+      const bb = b.n === 0 ? { ...b, x: cuePos.x, y: cuePos.y } : b;
+      drawBall(ctx, bb, dirs.current.get(b.n) ?? 0, 1, labelUp);
+    }
+    // Elde top: beyazin etrafinda halka (gecersiz yerde kirmizi)
+    if (!anim.current && s.phase === 'aim' && s.ballInHand && s.turn === ME) {
+      ctx.strokeStyle = d?.mode === 'cue' && !d.ok ? 'rgba(255,90,70,0.95)' : 'rgba(255,224,140,0.9)';
+      ctx.lineWidth = 0.5;
+      ctx.setLineDash([1.2, 1]);
+      ctx.beginPath();
+      ctx.arc(cuePos.x, cuePos.y, R * 1.9, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (s.isBreak) {
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(0, 0, HEAD_X, H);
+      }
+    }
+    // Nisan + istaka (benim siram ya da botun nisan alma ani)
+    const showCue = !anim.current && s.phase === 'aim' && cueBall.inPlay && d?.mode !== 'cue' && (s.turn === ME || botAim.current.active);
+    if (showCue) {
+      const dx = Math.cos(aim.current);
+      const dy = Math.sin(aim.current);
+      if (s.turn === ME) {
+        const a = castAim(world, cueBall.x, cueBall.y, dx, dy);
+        const legal = !a.hitBall || s.isBreak || targets(s, ME).includes(a.hitBall.n);
+        drawAim(ctx, cueBall.x, cueBall.y, dx, dy, a, legal);
+      }
+      drawCue(ctx, cueBall.x, cueBall.y, dx, dy, s.turn === ME ? powerRef.current : botAim.current.power);
+    }
+  }, []);
+
+  const loopOnce = useRef<() => void>(() => {});
+  const kick = useCallback(() => {
+    if (!raf.current) raf.current = requestAnimationFrame(() => loopOnce.current());
+  }, []);
+
+  // Fizik dongusu: sabit adim, kare basina en fazla 50 ms
+  const finishShot = useCallback(
+    (a: Anim) => {
+      anim.current = null;
+      for (const b of a.world.balls) (b.vx = 0), (b.vy = 0);
+      const next = resolveShot(a.before, a.world, a.ev);
+      const ls = next.lastShot!;
+      const who = names[ls.shooter];
+      const opp = names[ls.shooter === ME ? BOT : ME];
+      if (next.phase === 'gameOver') {
+        const iWon = next.winner === ME;
+        play(iWon ? 'win' : 'notify');
+        setMoment({ k: Date.now(), text: ls.eightResult === 'win' ? t('bilardo.eightIn', { name: who }) : t('bilardo.eightLost', { name: who }), tone: iWon ? 'gold' : 'red' });
+      } else if (ls.foul) say(t(`bilardo.foul.${ls.foul}`, { name: who, opp }), 'red');
+      else if (ls.assigned) say(t('bilardo.assigned', { name: who, group: t(`bilardo.${ls.assigned}`) }), 'gold');
+      else if (ls.eightResult === 'respot') say(t('bilardo.respot'));
+      else if (ls.keepsTurn) say(t('bilardo.again', { name: who }));
+      // Benim siram gelirse nisani en yakin hedefe cevir (kolaylik)
+      if (next.phase === 'aim' && next.turn === ME) {
+        const c = cueOf(next.world);
+        const tg = targets(next, ME)
+          .map((n) => next.world.balls.find((b) => b.n === n && b.inPlay)!)
+          .filter(Boolean)
+          .sort((p, q) => (p.x - c.x) ** 2 + (p.y - c.y) ** 2 - ((q.x - c.x) ** 2 + (q.y - c.y) ** 2))[0];
+        if (tg && c.inPlay) aim.current = Math.atan2(tg.y - c.y, tg.x - c.x);
+        if (ls.shooter !== ME || ls.foul) play('turn');
+      }
+      gameRef.current = next;
+      setGame(next);
+      setShooting(false);
+    },
+    [names, say, t],
+  );
+
+  loopOnce.current = () => {
+    raf.current = 0;
+    const a = anim.current;
+    const now = performance.now();
+    if (a) {
+      a.acc += Math.min(0.05, (now - a.last) / 1000);
+      a.last = now;
+      while (a.acc >= DT) {
+        step(a.world, a.ev);
+        a.acc -= DT;
+        if (!moving(a.world)) break;
+      }
+      // Sesler (kare basina en fazla 2)
+      const hits = a.ev.hits!.slice(a.seenHits);
+      a.seenHits = a.ev.hits!.length;
+      hits.sort((p, q) => q.v - p.v).slice(0, 2).forEach((h) => h.v > 8 && playPool(h.kind, h.v / 500));
+      // Cebe dusenler
+      for (const n of a.ev.pocketed.slice(a.seenPocket)) {
+        const b = a.world.balls.find((x) => x.n === n)!;
+        const p = nearestPocket(b.x, b.y);
+        sinks.current.push({ n, x: b.x, y: b.y, px: p.x, py: p.y, t0: now });
+        playPool('pocket');
+      }
+      a.seenPocket = a.ev.pocketed.length;
+      for (const b of a.world.balls) if (b.vx || b.vy) dirs.current.set(b.n, Math.atan2(b.vy, b.vx));
+      if (!moving(a.world)) finishShot(a);
+    }
+    draw();
+    if (anim.current || sinks.current.length || botAim.current.active || pulling) kick();
+  };
+
+  const shoot = useCallback(
+    (pw: number) => {
+      const s = gameRef.current;
+      if (s.phase !== 'aim' || anim.current) return;
+      const dx = Math.cos(aim.current);
+      const dy = Math.sin(aim.current);
+      const world = strike(s.world, dx, dy, pw);
+      dirs.current.set(0, aim.current);
+      anim.current = { before: s, world, ev: { firstContact: null, pocketed: [], railAfterContact: false, hits: [] }, acc: 0, last: performance.now(), seenPocket: 0, seenHits: 0 };
+      playPool('cue', 0.3 + pw * 0.7);
+      powerRef.current = 0;
+      setPower(0);
+      setShooting(true);
+      kick();
+    },
+    [kick],
+  );
+
+  // ---------------- Boyut / sabit katman ----------------
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const fit = () => {
+      const r = el.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const v = makeView(r.width, r.height, dpr);
+      viewRef.current = v;
+      for (const c of [base.current, top.current]) {
+        if (!c) continue;
+        c.width = Math.round(r.width * dpr);
+        c.height = Math.round(r.height * dpr);
+        c.style.width = `${r.width}px`;
+        c.style.height = `${r.height}px`;
+      }
+      drawTable(base.current!.getContext('2d')!, v);
+      draw();
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [draw]);
+
+  useEffect(() => {
+    draw();
+  }, [game, draw]);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  // Elde top: beyaz masada degilse uygun bir yere koy
+  useEffect(() => {
+    if (game.phase !== 'aim' || !game.ballInHand || shooting) return;
+    if (!cueOf(game.world).inPlay) {
+      try {
+        const p = defaultSpot(game);
+        const next = placeCue(game, p.x, p.y);
+        gameRef.current = next;
+        setGame(next);
+      } catch {
+        /* yer bulunamazsa bir sonraki cizimde tekrar denenir */
+      }
+    }
+  }, [game, shooting]);
+
+  // Ilk acilista nisan rakibe (ucgene) dogru
+  useEffect(() => {
+    if (game.isBreak && game.turn === ME) {
+      const c = cueOf(game.world);
+      aim.current = Math.atan2(H / 2 - c.y, (W * 3) / 4 - c.x);
+      draw();
+    }
+  }, [game.shotNo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------------- Bot ----------------
+  useEffect(() => {
+    if (game.phase !== 'aim' || game.turn !== BOT || shooting) return;
+    let cancelled = false;
+    const timers: number[] = [];
+    timers.push(
+      window.setTimeout(() => {
+        if (cancelled) return;
+        let s = gameRef.current;
+        if (s.ballInHand) {
+          // Yerlestirme: yeniden cizim tetiklemeden (bu efekt iptal olmasin); vurusta state'e islenir
+          try {
+            const p = choosePlacement(s, cryptoRng);
+            s = placeCue(s, p.x, p.y);
+          } catch {
+            const p = defaultSpot(s);
+            s = placeCue(s, p.x, p.y);
+          }
+          gameRef.current = s;
+        }
+        const shot = chooseShot(s, cryptoRng, level);
+        const target = Math.atan2(shot.dy, shot.dx);
+        const from = aim.current;
+        let delta = target - from;
+        while (delta > Math.PI) delta -= Math.PI * 2;
+        while (delta < -Math.PI) delta += Math.PI * 2;
+        botAim.current = { power: 0, active: true };
+        const t0 = performance.now();
+        const AIM_MS = 650;
+        const POW_MS = 450;
+        const tick = () => {
+          if (cancelled) return;
+          const e = performance.now() - t0;
+          const p = Math.min(1, e / AIM_MS);
+          aim.current = from + delta * (1 - (1 - p) ** 3);
+          botAim.current.power = e > AIM_MS ? Math.min(1, (e - AIM_MS) / POW_MS) * shot.power : 0;
+          draw();
+          if (e < AIM_MS + POW_MS + 120) requestAnimationFrame(tick);
+          else {
+            botAim.current = { power: 0, active: false };
+            aim.current = target;
+            shoot(shot.power);
+          }
+        };
+        requestAnimationFrame(tick);
+      }, 700 + Math.random() * 400),
+    );
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      botAim.current = { power: 0, active: false };
+    };
+  }, [game, shooting, level, draw, shoot]);
+
+  // ---------------- Giris: nisan / beyazi yerlestirme ----------------
+  const pt = (e: RPointerEvent) => {
+    const r = top.current!.getBoundingClientRect();
+    return toWorld(viewRef.current!, e.clientX - r.left, e.clientY - r.top);
+  };
+  const onDown = (e: RPointerEvent) => {
+    if (!myTurnRef.current || !viewRef.current) return;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    const p = pt(e);
+    const s = gameRef.current;
+    const c = cueOf(s.world);
+    const grab = Math.max(R * 2.2, 26 / viewRef.current.s);
+    if (s.ballInHand && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 < grab * grab) {
+      drag.current = { mode: 'cue', x: c.x, y: c.y, ok: true };
+    } else {
+      drag.current = { mode: 'aim', x: p.x, y: p.y, ok: true };
+      aim.current = Math.atan2(p.y - c.y, p.x - c.x);
+    }
+    draw();
+  };
+  const onMove = (e: RPointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const p = pt(e);
+    const s = gameRef.current;
+    if (d.mode === 'cue') {
+      d.x = Math.max(R, Math.min((s.isBreak ? HEAD_X : W) - R, p.x));
+      d.y = Math.max(R, Math.min(H - R, p.y));
+      d.ok = validCuePlacement(s, d.x, d.y);
+    } else {
+      const c = cueOf(s.world);
+      aim.current = Math.atan2(p.y - c.y, p.x - c.x);
+    }
+    draw();
+  };
+  const onUp = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d?.mode === 'cue') {
+      const s = gameRef.current;
+      if (d.ok) {
+        const next = placeCue(s, d.x, d.y);
+        gameRef.current = next;
+        setGame(next);
+        playPool('rail', 0.2);
+      } else say(t('bilardo.badSpot'), 'red');
+    }
+    draw();
+  };
+
+  // Ince ayar: basili tutunca tekrarlar
+  const nudgeTimer = useRef<number | null>(null);
+  const nudge = (dir: number) => {
+    const once = () => {
+      aim.current += dir * 0.0045;
+      draw();
+    };
+    once();
+    nudgeTimer.current = window.setInterval(once, 60);
+  };
+  const stopNudge = () => {
+    if (nudgeTimer.current) window.clearInterval(nudgeTimer.current);
+    nudgeTimer.current = null;
+  };
+
+  // Guc cubugu: bas, cek, birak -> vurus
+  const barRef = useRef<HTMLDivElement>(null);
+  const setPw = (e: RPointerEvent) => {
+    const r = barRef.current!.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    powerRef.current = p;
+    setPower(p);
+    draw();
+  };
+  const barDown = (e: RPointerEvent) => {
+    if (!myTurnRef.current || !cueOf(gameRef.current.world).inPlay) return;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    setPulling(true);
+    setPw(e);
+  };
+  const barMove = (e: RPointerEvent) => pulling && setPw(e);
+  const barUp = () => {
+    if (!pulling) return;
+    setPulling(false);
+    const p = powerRef.current;
+    if (p < 0.03) {
+      powerRef.current = 0;
+      setPower(0);
+      draw();
+      return;
+    }
+    shoot(p);
+  };
+
+  const restart = (lv: BotLevel = level) => {
+    anim.current = null;
+    sinks.current = [];
+    setLevel(lv);
+    const s = newMatch(cryptoRng, ME);
+    gameRef.current = s;
+    setGame(s);
+    setShooting(false);
+    setConfirm(null);
+  };
+
+  // ---------------- Arayuz ----------------
+  const groupLabel = (g: Group | null) => (g ? t(`bilardo.${g}`) : t('bilardo.open'));
+  const remaining = (g: Group | null) => {
+    if (!g) return [];
+    return [1, 2, 3, 4, 5, 6, 7].map((k) => (g === 'stripes' ? k + 8 : k));
+  };
+  const inPlay = new Set(game.world.balls.filter((b) => b.inPlay).map((b) => b.n));
+  const status =
+    game.phase === 'gameOver'
+      ? ''
+      : shooting
+        ? t('bilardo.rolling')
+        : game.turn === BOT
+          ? t('bilardo.botThinking', { name: names[BOT] })
+          : game.ballInHand
+            ? game.isBreak
+              ? t('bilardo.breakHint')
+              : t('bilardo.ballInHand')
+            : groupCleared(game)
+              ? t('bilardo.goEight')
+              : t('bilardo.yourShot');
+
+  const Plate = ({ p }: { p: 0 | 1 }) => {
+    const g = game.groups[p];
+    const active = game.turn === p && game.phase === 'aim';
+    return (
+      <div className={`pool-plate ${active ? 'is-turn' : ''}`}>
+        <span className={`avatar ${active ? 'avatar--turn' : ''}`}>
+          <SeatFace name={names[p]} me={p === ME} />
+        </span>
+        <span className="pool-plate__meta">
+          <strong>
+            {names[p]} {p === BOT && <em className="botbadge">{t('common.bot')}</em>}
+          </strong>
+          <span className="pool-plate__balls">
+            {g ? (
+              remaining(g).map((n) => <i key={n} className={`mini mini--${n > 8 ? 'stripe' : 'solid'} ${inPlay.has(n) ? '' : 'is-gone'}`} style={{ ['--c' as string]: miniColor(n) }} />)
+            ) : (
+              <small>{groupLabel(g)}</small>
+            )}
+            {g && remaining(g).every((n) => !inPlay.has(n)) && <i className="mini mini--eight" />}
+          </span>
+        </span>
+      </div>
+    );
+  };
+
+  const won = game.winner === ME;
+  return (
+    <div className={`pool ${shooting ? 'is-shooting' : ''}`}>
+      <header className="pool-bar">
+        <button className="iconbtn" onClick={() => setConfirm('exit')} aria-label={t('common.back')}>
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <Plate p={ME} />
+        <span className="pool-vs">VS</span>
+        <Plate p={BOT} />
+        <button className="iconbtn" onClick={() => setConfirm('restart')} aria-label={t('bilardo.restart')}>
+          ⟳
+        </button>
+        <button className="iconbtn" onClick={() => setShowHelp(true)} aria-label={t('common.howToPlay')}>
+          ?
+        </button>
+      </header>
+
+      <section className="pool-stage" ref={wrap}>
+        <canvas ref={base} className="pool-cv" />
+        <canvas ref={top} className="pool-cv pool-cv--top" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
+        <div className="pool-lamp" aria-hidden="true" />
+        {toast && (
+          <div key={toast.k} className={`pool-toast ${toast.tone ? `is-${toast.tone}` : ''}`} role="status">
+            {toast.text}
+          </div>
+        )}
+      </section>
+
+      <footer className="pool-foot">
+        <span className={`pool-status ${myTurn ? 'is-on' : ''}`}>{status}</span>
+        <div className="pool-ctrl">
+          <button className="pool-nudge" disabled={!myTurn} onPointerDown={() => nudge(-1)} onPointerUp={stopNudge} onPointerLeave={stopNudge} onPointerCancel={stopNudge} aria-label={t('bilardo.left')}>
+            ◀
+          </button>
+          <div
+            ref={barRef}
+            className={`pool-power ${myTurn ? 'is-on' : ''} ${pulling ? 'is-pull' : ''}`}
+            onPointerDown={barDown}
+            onPointerMove={barMove}
+            onPointerUp={barUp}
+            onPointerCancel={barUp}
+            role="slider"
+            aria-label={t('bilardo.power')}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(power * 100)}
+          >
+            <i className="pool-power__fill" style={{ transform: `scaleX(${power})` }} />
+            <span className="pool-power__label">{pulling ? `${Math.round(power * 100)}%` : t('bilardo.pullToShoot')}</span>
+            <b className="pool-power__knob" style={{ left: `${power * 100}%` }} />
+          </div>
+          <button className="pool-nudge" disabled={!myTurn} onPointerDown={() => nudge(1)} onPointerUp={stopNudge} onPointerLeave={stopNudge} onPointerCancel={stopNudge} aria-label={t('bilardo.right')}>
+            ▶
+          </button>
+        </div>
+      </footer>
+
+      {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
+      {game.phase === 'gameOver' && (
+        <>
+          <WinFx win={won} />
+          <Modal title={won ? t('bilardo.youWon') : t('bilardo.youLost', { name: names[BOT] })} onClose={() => restart()}>
+            <p className="pool-end">{won ? '🏆 ' : '🎱 '}{t(won ? 'bilardo.wonText' : 'bilardo.lostText')}</p>
+            <div className="seg">
+              {(['easy', 'normal'] as const).map((lv) => (
+                <button key={lv} className={level === lv ? 'is-on' : ''} onClick={() => setLevel(lv)}>
+                  {t(`bilardo.level_${lv}`)}
+                </button>
+              ))}
+            </div>
+            <div className="modal__actions">
+              <button className="btn btn--ghost" onClick={onExit}>
+                {t('pisti.leave')}
+              </button>
+              <button className="btn btn--gold" onClick={() => restart()}>
+                {t('pisti.playAgain')}
+              </button>
+            </div>
+          </Modal>
+        </>
+      )}
+
+      {showHelp && (
+        <Modal title={t('bilardo.rulesTitle')} onClose={() => setShowHelp(false)}>
+          <ul className="rules">
+            {(t('bilardo.rules', { returnObjects: true }) as string[]).map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+          <div className="modal__actions">
+            <button className="btn" onClick={() => setShowHelp(false)}>
+              {t('common.gotIt')}
+            </button>
+          </div>
+        </Modal>
+      )}
+
+      {confirm && (
+        <Modal title={confirm === 'exit' ? t('pisti.leaveTitle') : t('bilardo.restartTitle')} onClose={() => setConfirm(null)}>
+          <p>{confirm === 'exit' ? t('pisti.leaveText') : t('bilardo.restartText')}</p>
+          {confirm === 'restart' && (
+            <div className="seg">
+              {(['easy', 'normal'] as const).map((lv) => (
+                <button key={lv} className={level === lv ? 'is-on' : ''} onClick={() => setLevel(lv)}>
+                  {t(`bilardo.level_${lv}`)}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setConfirm(null)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn" onClick={() => (confirm === 'exit' ? onExit() : restart())}>
+              {confirm === 'exit' ? t('pisti.leave') : t('bilardo.restart')}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+
+  function groupCleared(s: PoolState) {
+    const g = s.groups[ME];
+    return !!g && !s.world.balls.some((b) => b.inPlay && groupOf(b.n) === g);
+  }
+}
+
+function miniColor(n: number) {
+  const c: Record<number, string> = { 1: '#f2c230', 2: '#1f4fbf', 3: '#d0302a', 4: '#5b2a8a', 5: '#f07a1a', 6: '#1d7a3e', 7: '#7a1f1f' };
+  return c[n > 8 ? n - 8 : n];
+}

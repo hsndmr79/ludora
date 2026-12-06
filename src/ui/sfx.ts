@@ -180,6 +180,31 @@ export function play(s: Sfx) {
   }
 }
 
+/** Bilardo sesleri (yapay): top-top tik, bant, istaka vurusu, cebe dusme. k = siddet 0..1 */
+export function playPool(kind: 'ball' | 'rail' | 'cue' | 'pocket', k = 0.5) {
+  if (!isSoundOn()) return;
+  try {
+    const v = Math.max(0.05, Math.min(1, k));
+    if (kind === 'ball') {
+      // sert, parlak "tik": kisa yuksek ton + cok kisa gurultu
+      tone(2600 + Math.random() * 500, 0.045, 0.06 * v, 'sine');
+      tone(4100, 0.03, 0.025 * v, 'triangle');
+      noise(0.02, 3200, 0.25 * v);
+    } else if (kind === 'rail') noise(0.06, 260, 0.35 * v, 'lowpass');
+    else if (kind === 'cue') {
+      noise(0.03, 1400, 0.35 * v);
+      tone(520, 0.05, 0.05 * v, 'triangle');
+    } else {
+      // cep: bos tok ses + hafif tıngırtı
+      tone(140, 0.18, 0.12, 'sine');
+      noise(0.12, 500, 0.3, 'lowpass');
+      tone(900, 0.06, 0.03, 'triangle', 0.12);
+    }
+  } catch {
+    /* ses calinamazsa oyun etkilenmez */
+  }
+}
+
 // Tarayici sesi ancak bir dokunustan sonra acar: ilk dokunusta dosyalari yukle.
 if (typeof window !== 'undefined') {
   const first = () => {

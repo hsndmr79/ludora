@@ -40,13 +40,15 @@ export const POCKETS: Pocket[] = [
   { x: W / 2, y: H + 2.4, r: 5.6 },
   { x: W + 1.2, y: H + 1.2, r: 6.2 },
 ];
-const CORNER_MOUTH = 8.2; // kose agzi: bant yok
-const SIDE_MOUTH = 6.4; // yan delik agzi (yarim genislik)
+export const CORNER_MOUTH = 8.2; // kose agzi: bant yok
+export const SIDE_MOUTH = 6.4; // yan delik agzi (yarim genislik)
 
 export interface ShotEvents {
   firstContact: number | null; // beyazin ilk degdigi top
   pocketed: number[]; // sirayla deliğe giren toplar
   railAfterContact: boolean;
+  /** Ses icin (istege bagli): carpisma turu ve siddeti (cm/s). */
+  hits?: { kind: 'ball' | 'rail'; v: number }[];
 }
 
 export interface World {
@@ -140,6 +142,7 @@ export function step(w: World, ev: ShotEvents) {
       continue;
     }
     if (hit && ev.firstContact !== null) ev.railAfterContact = true;
+    if (hit && ev.hits) ev.hits.push({ kind: 'rail', v: Math.sqrt(b.vx * b.vx + b.vy * b.vy) });
   }
   // 4) Top-top carpismalari
   for (let i = 0; i < balls.length; i++) {
@@ -166,6 +169,7 @@ export function step(w: World, ev: ShotEvents) {
       const rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
       if (rel <= 0) continue;
       const imp = ((1 + BALL_E) / 2) * rel;
+      if (ev.hits) ev.hits.push({ kind: 'ball', v: rel });
       a.vx -= imp * nx;
       a.vy -= imp * ny;
       b.vx += imp * nx;

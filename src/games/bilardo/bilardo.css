@@ -1,0 +1,299 @@
+/* ================= Bilardo ================= */
+.pool {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  color: #f6ebd9;
+  background:
+    radial-gradient(90% 60% at 50% 40%, rgba(255, 196, 120, 0.12), transparent 70%),
+    radial-gradient(140% 100% at 50% 120%, #1a0f08, #0d0805 70%);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* Ust bar: geri, iki oyuncu plakasi, yeniden baslat, kurallar */
+.pool-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  background: linear-gradient(180deg, rgba(40, 24, 12, 0.95), rgba(20, 12, 6, 0.7));
+  box-shadow: inset 0 -1px 0 rgba(217, 174, 79, 0.35);
+  z-index: 3;
+}
+.pool-bar .iconbtn {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+  font-weight: 900;
+}
+.pool-vs {
+  flex: none;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #d9ae4f;
+}
+.pool-plate {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.25));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 200ms ease;
+}
+.pool-plate.is-turn {
+  box-shadow: 0 0 0 1.5px #e8c470, 0 0 14px rgba(232, 196, 112, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.pool-plate .avatar {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.pool-plate__meta {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.pool-plate__meta strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pool-plate__balls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 12px;
+}
+.pool-plate__balls small {
+  font-size: 11px;
+  color: #d8c6a5;
+}
+/* Mini toplar: grubun kalanlari (cebe girenler soluk) */
+.mini {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 40%), var(--c);
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+}
+.mini--stripe {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 40%),
+    linear-gradient(180deg, #f7f3e6 0 28%, var(--c) 28% 72%, #f7f3e6 72%);
+}
+.mini--eight {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 40%), #141414;
+  box-shadow: 0 0 0 1.5px #e8c470;
+}
+.mini.is-gone {
+  opacity: 0.18;
+}
+
+/* Masa sahnesi */
+.pool-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 4px 6px 0;
+}
+.pool-cv {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.pool-cv--top {
+  z-index: 1;
+  cursor: crosshair;
+}
+.is-shooting .pool-cv--top {
+  cursor: default;
+}
+/* Salon lambasi: ust kisimdan sicak isik (sabit katman, animasyonsuz) */
+.pool-lamp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(60% 45% at 50% 30%, rgba(255, 230, 170, 0.07), transparent 70%);
+}
+.pool-toast {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 4;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(14, 9, 5, 0.88);
+  border: 1px solid rgba(217, 174, 79, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  animation: pool-toast 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
+}
+.pool-toast.is-red {
+  border-color: rgba(255, 120, 100, 0.8);
+  color: #ffd2c8;
+}
+.pool-toast.is-gold {
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #c99a2e);
+  border-color: #fff5cf;
+}
+@keyframes pool-toast {
+  from {
+    transform: translate(-50%, -8px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* Alt bar: durum + ince ayar + guc cubugu */
+.pool-foot {
+  display: grid;
+  gap: 6px;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  z-index: 3;
+}
+.pool-status {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d8c6a5;
+  min-height: 17px;
+}
+.pool-status.is-on {
+  color: #ffe6a6;
+}
+.pool-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+.pool-nudge {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #3a2300;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fff3c4 0%, #f0c24f 50%, #c78f22 100%);
+  box-shadow: 0 4px 0 #7d5510, 0 6px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  touch-action: none;
+}
+.pool-nudge:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #7d5510, 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.pool-nudge:disabled {
+  opacity: 0.35;
+}
+/* Guc cubugu: bevelli oluk + yesil->sari->kirmizi dolgu + altin topuz */
+.pool-power {
+  position: relative;
+  flex: 1;
+  height: 46px;
+  border-radius: 999px;
+  overflow: visible;
+  background: linear-gradient(180deg, #120b06, #2a1a0e);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 220, 160, 0.15), 0 0 0 2px #6b4a1a, 0 0 0 3.5px #d9ae4f;
+  touch-action: none;
+  cursor: pointer;
+  opacity: 0.45;
+}
+.pool-power.is-on {
+  opacity: 1;
+}
+.pool-power__fill {
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #3ddc84, #f0d24f 55%, #f07a1a 80%, #e0402a);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+.pool-power__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff6dc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.pool-power__knob {
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 38% 32%, #fff8dc, #f0c24f 45%, #9a6a12);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 -2px 3px rgba(90, 50, 0, 0.5);
+}
+.pool-power.is-pull .pool-power__knob {
+  transform: scale(1.12);
+}
+.pool-end {
+  font-size: 15px;
+}
+
+/* Yatay telefon: bar ve alt kisim daha ince */
+@media (max-height: 460px) {
+  .pool-bar {
+    padding-top: calc(3px + env(safe-area-inset-top));
+    padding-bottom: 3px;
+  }
+  .pool-plate .avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .pool-foot {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding-top: 3px;
+  }
+  .pool-status {
+    text-align: left;
+    max-width: 30vw;
+  }
+  .pool-nudge,
+  .pool-power {
+    height: 38px;
+  }
+  .pool-nudge {
+    width: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pool-toast {
+    animation: none;
+  }
+}

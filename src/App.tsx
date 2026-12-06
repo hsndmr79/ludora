@@ -33,6 +33,7 @@ const OkeyGame = lazy(() => import('./games/okey/OkeyGame'));
 const Okey101Game = lazy(() => import('./games/okey101/Okey101Game'));
 const BatakGame = lazy(() => import('./games/batak/BatakGame'));
 const PokerGame = lazy(() => import('./games/poker/PokerGame'));
+const BilardoGame = lazy(() => import('./games/bilardo/BilardoGame'));
 const SocialScreen = lazy(() => import('./screens/SocialScreen'));
 const MessagesScreen = lazy(() => import('./screens/MessagesScreen'));
 const ShopScreen = lazy(() => import('./screens/ShopScreen'));
@@ -63,7 +64,8 @@ export type Route =
   | { name: 'okey'; config: OkeyConfig }
   | { name: 'okey101'; config: Okey101Config }
   | { name: 'batak'; config: BatakConfig }
-  | { name: 'poker'; config: PokerConfig };
+  | { name: 'poker'; config: PokerConfig }
+  | { name: 'bilardo'; level?: 'easy' | 'normal' };
 
 export type Nav = (r: Route) => void;
 
@@ -175,7 +177,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     );
 
   const tab = TAB_OF[route.name];
-  const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'online'].includes(route.name);
+  const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'online'].includes(route.name);
 
   return (
     <>
@@ -197,6 +199,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'okey101' && <Okey101Game config={route.config} onExit={back} />}
         {route.name === 'batak' && <BatakGame config={route.config} onExit={back} />}
         {route.name === 'poker' && <PokerGame config={route.config} onExit={back} />}
+        {route.name === 'bilardo' && <BilardoGame config={{ level: route.level ?? 'normal' }} onExit={back} />}
         {route.name === 'okey' && <OkeyGame config={route.config} onExit={back} />}
         {route.name === 'tavla' && <TavlaGame config={route.config} onExit={back} />}
         {route.name === 'pisti' && <PistiGame config={route.config} onExit={back} />}

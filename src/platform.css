@@ -934,3 +934,4 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
 .readycheck__ring b.cd-pop { animation: cd-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1); }
 @keyframes cd-pop { from { transform: scale(1.7); opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) { .readycheck__ring b.cd-pop { animation: none; } }
+.gametile--bilardo { background: radial-gradient(120% 90% at 20% 0%, #2f8a5a 0%, #165b37 55%, #3a1e0e 100%); }

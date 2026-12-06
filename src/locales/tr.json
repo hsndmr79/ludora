@@ -95,6 +95,10 @@
     "poker": {
       "name": "Poker",
       "desc": "Texas Hold'em: blöf yap, potu topla."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8 top: nişan al, gücü ayarla, grubunu bitirip 8'i sok."
     }
   },
   "pisti": {
@@ -2013,6 +2017,51 @@
       "Herkes pas geçerse son kalan potu alır. River sonunda kalanlar kartlarını açar: 2 kartın ve ortadaki 5 karttan oluşan en iyi 5'li el kazanır.",
       "All-In olan oyuncu sadece koyduğu kadar kazanabilir; fazlası yan potta diğerleri arasında paylaşılır. Eşit ellerde pot bölünür.",
       "Bir oyuncu dışında herkesin çipi bitince ya da el sınırı dolunca oyun biter; en çok çipi olan kazanır."
+    ]
+  },
+  "bilardo": {
+    "solids": "Düz",
+    "stripes": "Çizgili",
+    "open": "Açık masa",
+    "eightIn": "{{name}} 8'i soktu!",
+    "eightLost": "{{name}} 8'i kurala aykırı soktu!",
+    "foul": {
+      "scratch": "Faul: beyaz cebe girdi — {{opp}} elde top",
+      "noContact": "Faul: hiçbir topa değmedi — {{opp}} elde top",
+      "wrongFirst": "Faul: önce yanlış topa vuruldu — {{opp}} elde top"
+    },
+    "assigned": "{{name}}: {{group}} toplar",
+    "respot": "8 açışta düştü, yerine kondu",
+    "again": "{{name}} tekrar vuruyor",
+    "badSpot": "Beyaz buraya konamaz",
+    "rolling": "Toplar yuvarlanıyor…",
+    "botThinking": "{{name}} nişan alıyor…",
+    "breakHint": "Açış: beyazı çizginin gerisinde sürükleyebilirsin. Nişan al, gücü çekip bırak.",
+    "ballInHand": "Elde top: beyazı istediğin yere sürükle, sonra vur.",
+    "goEight": "Grubun bitti! Şimdi 8'i sok.",
+    "yourShot": "Masaya dokunarak nişan al, güç çubuğunu çekip bırak.",
+    "restart": "Yeniden başlat",
+    "restartTitle": "Oyun yeniden başlasın mı?",
+    "restartText": "Bu oyun silinir ve toplar yeniden dizilir.",
+    "left": "Nişanı sola çevir",
+    "right": "Nişanı sağa çevir",
+    "power": "Vuruş gücü",
+    "pullToShoot": "Gücü çek ve bırak",
+    "youWon": "Kazandın!",
+    "youLost": "{{name}} kazandı",
+    "wonText": "Grubunu bitirip 8'i soktun. Tebrikler!",
+    "lostText": "Bu sefer olmadı. Bir oyun daha?",
+    "level_easy": "Kolay bot",
+    "level_normal": "Usta bot",
+    "rulesTitle": "Bilardo (8 top) nasıl oynanır?",
+    "rules": [
+      "Masada beyaz top ile 1–7 düz, 9–15 çizgili toplar ve siyah 8 vardır.",
+      "Nişan: masaya dokun ya da sürükle; ince ayar için ◀ ▶ düğmelerini basılı tut. Kesik çizgi beyazın yolunu, halka ilk temas yerini, altın çizgi hedef topun gideceği yönü gösterir.",
+      "Vuruş: alttaki güç çubuğuna bas, sağa doğru çek ve bırak. Ne kadar çekersen o kadar sert vurursun.",
+      "Açıştan sonra masa açıktır: ilk soktuğun topun grubu (düz ya da çizgili) senin olur.",
+      "Kendi grubundan top sokarsan tekrar vurursun; sokamazsan sıra rakibe geçer.",
+      "Faul: beyazın cebe girmesi, hiçbir topa değmemek ya da önce rakibin topuna (ya da erken 8'e) vurmak. Faulden sonra rakip \"elde top\" alır: beyazı istediği yere koyar.",
+      "Grubunu bitirince 8'i sokan kazanır. 8'i grubun bitmeden ya da faulle sokarsan kaybedersin. Açışta 8 düşerse yerine konur."
     ]
   }
 }
