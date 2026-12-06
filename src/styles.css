@@ -553,15 +553,35 @@ body {
   font: inherit;
   font-size: 16px;
 }
+/* Kucuk ikincil dugme (eskiden alti cizili baglanti gibiydi): sayfaya uyumlu, ustune gelince renk degistirir. */
 .linkbtn {
-  border: 0;
-  background: none;
-  color: var(--coral);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(243, 201, 105, 0.45);
+  background: rgba(243, 201, 105, 0.1);
+  color: #f3c969;
   font: inherit;
-  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
   cursor: pointer;
-  padding: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  vertical-align: middle;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
 }
+.linkbtn:hover,
+.linkbtn:focus-visible {
+  background: #f3c969;
+  border-color: #f3c969;
+  color: #1d140a;
+  outline: none;
+}
+.linkbtn:active { transform: scale(0.96); }
+.linkbtn:disabled { opacity: 0.5; cursor: default; }
+.linkbtn:disabled:hover { background: rgba(243, 201, 105, 0.1); color: #f3c969; }
 .roomlist {
   list-style: none;
   margin: 0;

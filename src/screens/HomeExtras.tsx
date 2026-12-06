@@ -71,10 +71,10 @@ export function HomeExtras({ nav }: { nav: Nav }) {
       )}
 
       {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
-      <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />
-      <SeasonPassCard />
-      <DailyCup onOpen={() => nav({ name: 'tournaments' })} />
-      <CoffeeFortune nav={nav} />
+      {prof?.flags?.league && <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />}
+      {prof?.flags?.seasonPass && <SeasonPassCard />}
+      {prof?.flags?.dailyCup && <DailyCup onOpen={() => nav({ name: 'tournaments' })} />}
+      {prof?.flags?.fortune && <CoffeeFortune nav={nav} />}
 
       <div className="quick">
         <button className="quick__btn" onClick={() => setOpenTasks(true)}>

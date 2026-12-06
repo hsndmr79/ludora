@@ -405,7 +405,14 @@ const SECTIONS: [string, string, string][] = [
   ['season', 'Sezon', 'Sıralama ödülleri ve salon ağırlıkları'],
   ['invite', 'Davet', 'Davet eden/edilen ödülleri, gereken oyun sayısı, aylık sınır'],
   ['birthday', 'Doğum günü', 'Sistem hediyesi miktarları'],
-  ['flags', 'Özellik anahtarları', 'piLogin, piPayments, ads, translate, push, guestLogin, testMode (🐞 test düğmesi) (true/false)'],
+  ['flags', 'Özellik anahtarları', 'piLogin, piPayments, ads, translate, push, guestLogin, testMode (🐞 test düğmesi), fortune, dailyCup, seasonPass, league (true/false)'],
+];
+
+const FEATURES: [string, string][] = [
+  ['fortune', 'Kahve Falı'],
+  ['dailyCup', 'Günün Turnuvası'],
+  ['seasonPass', 'Sezon kartı'],
+  ['league', 'Lig kartı (Bronz lig vb.)'],
 ];
 
 function Config() {
@@ -433,6 +440,24 @@ function Config() {
   return (
     <>
       <p className="field__hint">Değişiklikler koda dokunmadan hemen uygulanır ve geçmişe kaydedilir; istenirse geri alınır. Varsayılan model (b): iki ayrı para birimi.</p>
+      <section className="lobby__card">
+        <span className="field__label">Ana sayfa bölümleri</span>
+        <small className="field__hint">Kapalı bölümler oyunculara görünmez. Açıp kapatmak hemen uygulanır.</small>
+        {FEATURES.map(([k, n]) => {
+          const on = !!d.config.flags?.[k];
+          return (
+            <label key={k} className="checkrow">
+              <input
+                type="checkbox"
+                checked={on}
+                onChange={() => api('adminConfigSet', { key: 'flags', value: { ...d.config.flags, [k]: !on }, note: `${n}: ${on ? 'kapatıldı' : 'açıldı'}` }).then(load)}
+              />
+              <span>{n}</span>
+              <small className="field__hint">{on ? 'Açık' : 'Kapalı'}</small>
+            </label>
+          );
+        })}
+      </section>
       {SECTIONS.map(([k, n, h]) => (
         <section key={k} className="lobby__card">
           <span className="field__label">{n}</span>

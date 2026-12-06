@@ -46,6 +46,11 @@ export interface Flags {
   guestLogin: boolean;
   /** Test donemi: 🐞 hata bildirme dugmesi gorunur */
   testMode?: boolean;
+  /** Ana sayfa bolumleri (yonetim panelinden acilir/kapanir) */
+  fortune?: boolean;
+  dailyCup?: boolean;
+  seasonPass?: boolean;
+  league?: boolean;
 }
 
 export interface DailyInfo {

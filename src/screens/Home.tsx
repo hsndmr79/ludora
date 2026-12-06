@@ -179,7 +179,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
 
       <footer className="home__credits">
         {t('home.credits')}{' '}
-        <a href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
+        <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
           LGPL-3.0
         </a>
       </footer>

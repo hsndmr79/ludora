@@ -24,7 +24,7 @@ export interface AppConfig {
   season: { prizes: typeof SEASON_PRIZES; weights: Record<string, number> };
   invite: { inviterChips: number; inviterGems: number; inviteeChips: number; gamesNeeded: number; monthlyCap: number };
   birthday: { chips: number; gems: number; vipChips: number; vipGems: number };
-  flags: { piLogin: boolean; piPayments: boolean; ads: boolean; push: boolean; translate: boolean; guestLogin: boolean; testMode: boolean };
+  flags: { piLogin: boolean; piPayments: boolean; ads: boolean; push: boolean; translate: boolean; guestLogin: boolean; testMode: boolean; fortune: boolean; dailyCup: boolean; seasonPass: boolean; league: boolean };
 }
 
 export const DEFAULT_CONFIG: AppConfig = {
@@ -46,7 +46,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   season: { prizes: SEASON_PRIZES, weights: { acemi: 1, orta: 2, usta: 3, vip: 4 } },
   invite: { inviterChips: 2000, inviterGems: 5, inviteeChips: 2000, gamesNeeded: 5, monthlyCap: 20 },
   birthday: { chips: 10_000, gems: 20, vipChips: 30_000, vipGems: 50 },
-  flags: { piLogin: false, piPayments: false, ads: false, push: false, translate: false, guestLogin: true, testMode: false },
+  flags: { piLogin: false, piPayments: false, ads: false, push: false, translate: false, guestLogin: true, testMode: false, fortune: false, dailyCup: false, seasonPass: false, league: false },
 };
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
