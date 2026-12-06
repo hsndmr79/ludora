@@ -47,6 +47,16 @@ export function toWorld(v: View, sx: number, sy: number) {
 
 // ---------------- Sabit katman ----------------
 
+/** Gemini ile cizilmis cep (pirinc kapak + deri ag). Yuklenince masa yeniden cizilir. */
+const pocketImg: HTMLImageElement | null = typeof Image !== 'undefined' ? new Image() : null;
+export const pocketReady: Promise<void> = pocketImg
+  ? new Promise((res) => {
+      pocketImg.onload = () => res();
+      pocketImg.onerror = () => res();
+      pocketImg.src = '/pool/pocket.webp';
+    })
+  : Promise.resolve();
+
 function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -173,6 +183,12 @@ export function drawTable(ctx: CanvasRenderingContext2D, v: View) {
     const px = corner ? (p.x < W / 2 ? -1.6 : W + 1.6) : p.x;
     const py = p.y < H / 2 ? (corner ? -1.6 : -2.6) : corner ? H + 1.6 : H + 2.6;
     const hr = corner ? 5.6 : 5.1;
+    if (pocketImg?.complete && pocketImg.naturalWidth) {
+      // gorselde kapak dis yaricapi kenarin ~%98'i; ic agiz ~%80'i
+      const rad = (hr + 2.8) / 0.98;
+      ctx.drawImage(pocketImg, px - rad, py - rad, rad * 2, rad * 2);
+      continue;
+    }
     // metal kapak (ahsap uzerinde)
     const cap = ctx.createRadialGradient(px - 1.5, py - 1.5, 1, px, py, hr + 3.4);
     cap.addColorStop(0, '#fff2c0');

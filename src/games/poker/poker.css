@@ -120,6 +120,16 @@
 .chip3d--100 { --c: #23272c; --e: #050607; --s: #e8c470; }
 .chip3d--500 { --c: #7a3cc2; --e: #3d176b; --s: #fbe7c6; }
 .chip3d--1000 { --c: #e2b440; --e: #85600f; --s: #fff4cf; }
+/* Gemini fis gorselleri (ustten gorunus); kenar kalinligi golgeyle */
+.chip3d--1, .chip3d--5, .chip3d--25, .chip3d--100, .chip3d--500, .chip3d--1000 {
+  background: center / 100% 100% no-repeat var(--img);
+}
+.chip3d--1 { --img: url(/chips/1.webp); }
+.chip3d--5 { --img: url(/chips/5.webp); }
+.chip3d--25 { --img: url(/chips/25.webp); --e: #142a5e; }
+.chip3d--100 { --img: url(/chips/100.webp); }
+.chip3d--500 { --img: url(/chips/25.webp); --e: #3d176b; filter: hue-rotate(45deg) saturate(1.2); }
+.chip3d--1000 { --img: url(/chips/1.webp); --e: #85600f; filter: sepia(0.9) saturate(2.4) hue-rotate(-8deg) brightness(0.97); }
 .chip3d--mini {
   position: relative;
   display: inline-block;

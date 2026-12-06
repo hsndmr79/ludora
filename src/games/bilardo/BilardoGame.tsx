@@ -6,7 +6,7 @@ import { cryptoRng } from '../cards';
 import { DT, H, moving, R, step, strike, W, type ShotEvents, type World } from './physics';
 import { groupOf, HEAD_X, newMatch, placeCue, resolveShot, targets, validCuePlacement, type Group, type PoolState } from './rules';
 import { choosePlacement, chooseShot, type BotLevel } from './bot';
-import { applyWorld, castAim, drawAim, drawBall, drawCue, drawShadow, drawTable, makeView, toWorld, type View } from './render';
+import { applyWorld, castAim, drawAim, drawBall, drawCue, drawShadow, drawTable, makeView, pocketReady, toWorld, type View } from './render';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { BigMoment, WinFx } from '../../ui/Celebrate';
@@ -395,9 +395,14 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
       draw();
     };
     fit();
+    let alive = true;
+    pocketReady.then(() => alive && fit());
     const ro = new ResizeObserver(fit);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      alive = false;
+      ro.disconnect();
+    };
   }, [draw]);
 
   useEffect(() => {
