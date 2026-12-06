@@ -65,7 +65,8 @@
     "assistOn": "Yardımlı",
     "assistOff": "Yardımsız",
     "assistOnHint": "İşler taşlar parlar, cezalı atışta onay sorulur, eldeki perler için uyarı çıkar.",
-    "assistOffHint": "Uyarı ve parlama yok; cezalar yine aynen yazılır. Usta oyuncular için."
+    "assistOffHint": "Uyarı ve parlama yok; cezalar yine aynen yazılır. Usta oyuncular için.",
+    "bannerAlt": "Ludora oyun salonu: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker ve Bilardo"
   },
   "games": {
     "pisti": {

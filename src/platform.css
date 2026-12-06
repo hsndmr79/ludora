@@ -577,18 +577,6 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .leaguecard__side b { font-size: 22px; line-height: 1; }
 .leaguecard .lvlbar { display: block; }
 
-/* Hemen oyna */
-.quickplay { margin: 4px 0 14px; display: grid; gap: 8px; }
-.quickplay__go { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; border-radius: 18px; color: #fff; font: inherit; text-align: start; cursor: pointer; background: linear-gradient(135deg, #2fbf6c, #17804a); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15) inset, 0 10px 24px rgba(0, 0, 0, 0.4); }
-.quickplay__go:active { transform: scale(.98); }
-.quickplay__bolt { font-size: 30px; animation: bolt 1.6s ease-in-out infinite; }
-@keyframes bolt { 50% { transform: scale(1.15) rotate(-8deg); } }
-.quickplay__txt { display: grid; }
-.quickplay__txt strong { font-size: 20px; font-weight: 900; }
-.quickplay__txt small { font-size: 13px; opacity: .9; }
-.quickplay__pick { display: flex; gap: 6px; overflow-x: auto; }
-.quickplay__pick button { flex: 1; white-space: nowrap; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.25); color: var(--cream-dim); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-.quickplay__pick button.is-on { background: var(--cream); color: #0d3b34; }
 
 /* Ilk acilis tanitimi */
 .welcome { text-align: center; }
@@ -935,3 +923,43 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
 @keyframes cd-pop { from { transform: scale(1.7); opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) { .readycheck__ring b.cd-pop { animation: none; } }
 .gametile--bilardo { background: radial-gradient(120% 90% at 20% 0%, #2f8a5a 0%, #165b37 55%, #3a1e0e 100%); }
+
+/* Lobi afisi: oran korunur, kenarlar kesilmez; altin cerceve + yumusak golge */
+.lobbybanner {
+  position: relative;
+  margin: 4px 0 14px;
+  aspect-ratio: 1728 / 608;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b3b28;
+  box-shadow: 0 0 0 1.5px #d9ae4f, 0 0 0 3px rgba(60, 36, 10, 0.9), 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+.lobbybanner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Ust kenarda ince isik yansimasi (cam hissi) */
+.lobbybanner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.35);
+}
+@media (max-width: 420px) {
+  .lobbybanner {
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+}
+.home__title--sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

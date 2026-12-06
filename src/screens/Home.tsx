@@ -123,9 +123,20 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         </button>
       )}
 
-      {onlineAvailable && prof?.profile && <QuickPlay online={online} onGo={(g) => nav({ name: 'online', game: g })} />}
+      <figure className="lobbybanner">
+        <img
+          src="/lobby-banner.webp"
+          srcSet="/lobby-banner-864.webp 864w, /lobby-banner.webp 1728w"
+          sizes="(max-width: 720px) 100vw, 720px"
+          width={1728}
+          height={608}
+          alt={t('home.bannerAlt')}
+          decoding="async"
+          fetchPriority="high"
+        />
+      </figure>
 
-      <h1 className="home__title">{t('home.games')}</h1>
+      <h1 className="home__title home__title--sr">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
           <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'bilardo' ? nav({ name: 'bilardo' }) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
@@ -469,37 +480,6 @@ function PistiArt() {
 }
 
 /** "Hemen oyna": tek dokunusla son oynanan oyunda uygun bir masaya oturur. Oyun degistirilebilir. */
-function QuickPlay({ online, onGo }: { online: Record<string, number> | null; onGo: (g: OnlineGameId) => void }) {
-  const { t } = useTranslation();
-  const order: OnlineGameId[] = ['okey', 'canak', 'tavla', 'okey101', 'batak', 'pisti', 'poker'];
-  const saved = localStorage.getItem('ludora.lastGame') as OnlineGameId | null;
-  const [g, setG] = useState<OnlineGameId>(saved && order.includes(saved) ? saved : 'okey');
-  const n = online?.[g];
-  return (
-    <div className="quickplay">
-      <button className={`quickplay__go quickplay__go--${g}`} onClick={() => onGo(g)}>
-        <span className="quickplay__bolt" aria-hidden="true">
-          ☕
-        </span>
-        <span className="quickplay__txt">
-          <strong>{t('home.enterLobby')}</strong>
-          <small>
-            {t(`games.${g}.name`)}
-            {n ? ` · ${t('home.onlineIn', { n })}` : ''}
-          </small>
-        </span>
-      </button>
-      <div className="quickplay__pick" role="radiogroup" aria-label={t('home.games')}>
-        {order.map((x) => (
-          <button key={x} role="radio" aria-checked={g === x} className={g === x ? 'is-on' : ''} onClick={() => setG(x)}>
-            {t(`games.${x}.name`)}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** Ilk acilista 3 adimlik kisa tanitim. */
 function Welcome({ chips, onDone }: { chips: number; onDone: () => void }) {
   const { t, i18n } = useTranslation();

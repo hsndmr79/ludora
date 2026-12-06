@@ -65,7 +65,8 @@
     "assistOn": "Assisted",
     "assistOff": "Unassisted",
     "assistOnHint": "Playable tiles glow, risky discards ask first, and you are warned about melds in hand.",
-    "assistOffHint": "No warnings or highlights; penalties still apply. For experienced players."
+    "assistOffHint": "No warnings or highlights; penalties still apply. For experienced players.",
+    "bannerAlt": "Ludora game hall: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker and Pool"
   },
   "games": {
     "pisti": {
