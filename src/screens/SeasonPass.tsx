@@ -10,6 +10,7 @@ import { play } from '../ui/sfx';
 import type { PassReward, PassState, PassTier, PassTrack } from '../server/pass';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 interface PassResp {
   pass: PassState;
   points: number;
@@ -105,7 +106,7 @@ export function SeasonPassCard() {
           <span className="lvlbar">
             <i style={{ width: `${pct}%` }} />
           </span>
-          <small>{next ? t('pass.next', { n: next.need - points }) : '🏁'}</small>
+          <small>{next ? t('pass.next', { n: next.need - points }) : <Emo e="🏁" />}</small>
         </span>
         <span className="spasscard__side">
           <b>
@@ -121,7 +122,7 @@ export function SeasonPassCard() {
           </p>
           {!pass.gold ? (
             <button className="btn btn--gold spass__buy" disabled={busy} onClick={() => act('buyPass', {})}>
-              {t('pass.buy', { n: data.price })}
+              <EmojiText text={t('pass.buy', { n: data.price })} />
             </button>
           ) : (
             <p className="spass__owned">{t('pass.owned')}</p>
@@ -130,7 +131,7 @@ export function SeasonPassCard() {
           <div className="spass__grid">
             <span className="spass__h" />
             <span className="spass__h">{t('pass.free')}</span>
-            <span className="spass__h spass__h--gold">⭐ {t('pass.gold')}</span>
+            <span className="spass__h spass__h--gold"><Emo e="⭐" /> {t('pass.gold')}</span>
             {tiers.map((x, i) => (
               <div key={i} className={`spass__row ${points >= x.need ? 'is-reached' : ''}`}>
                 <span className="spass__tier">{i + 1}</span>

@@ -16,6 +16,7 @@ import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 import { GiftIcon } from '../ui/GiftIcon';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 interface Banner {
   id: number;
   kind: string;
@@ -72,7 +73,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
             </>
           ) : it.kind === 'invite' && it.data?.watch ? (
             <>
-              <span>👀 {t('toast.watchInvite', { name: it.body })}</span>
+              <span><Emo e="👀" /> {t('toast.watchInvite', { name: it.body })}</span>
               <button className="btn btn--sm" onClick={() => (social?.dismissToast(), nav({ name: 'online', game: 'okey', spectate: { roomId: it.data.roomId, handOf: it.data.from } }))}>
                 {t('toast.watch')}
               </button>
@@ -106,13 +107,13 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
             </span>
           ) : it.kind === 'announcement' ? (
             <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
-              📢 {it.title}
+              <Emo e="📢" /> <EmojiText text={it.title} />
             </button>
           ) : it.kind === 'birthday' && it.data?.type === 'friendBirthday' ? (
             <span><GIcon name="cake" /> {t('toast.friendBirthday', { name: it.body })}</span>
           ) : (
             <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
-              ✉️ {t('toast.newMessage')}
+              <Emo e="✉️" /> {t('toast.newMessage')}
             </button>
           )}
           <button className="iconbtn iconbtn--sm" onClick={() => social?.dismissToast()} aria-label={t('common.close')}>
@@ -247,7 +248,7 @@ function BirthdayWelcome() {
     <div className="celebrate" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
       <div className="celebrate__box">
         <div className="celebrate__big" aria-hidden="true">
-          <GIcon name="cake" className="gicon--lg" />🥳
+          <GIcon name="cake" className="gicon--lg" /><Emo e="🥳" />
         </div>
         <h2>{t('bday.happy', { name: prof?.profile?.name ?? '' })}</h2>
         <p className="celebrate__reward">

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useProfile } from '../net/profile';
 import { inPiBrowser, shareText } from '../net/pi';
 
+import { Emo } from './Emoji';
 const GAME_ICON: Record<string, string> = { okey: '🀄', okey101: '💯', tavla: '🎲', pisti: '🃏', batak: '♠️', poker: '💰' };
 const GAME_COLOR: Record<string, [string, string]> = {
   okey: ['#0f5a3a', '#06301f'],
@@ -156,7 +157,7 @@ export function ShareMoment({ info, className = 'btn btn--ghost' }: { info: Mome
   return (
     <>
       <button className={`${className} sharemoment`} disabled={busy} onClick={share}>
-        📸 {t('share.button')}
+        <Emo e="📸" /> {t('share.button')}
       </button>
       {msg && <small className="sharemoment__msg">{msg}</small>}
     </>

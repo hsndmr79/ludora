@@ -22,6 +22,7 @@ import { formatCompact, formatNumber } from '../ui/format';
 import { play } from '../ui/sfx';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo } from '../ui/Emoji';
 const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
 const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
 const OkeyOnline = lazy(() => import('../games/okey/OkeyOnline'));
@@ -274,7 +275,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
           />
           <div className="lobby__actions">
             <button className="btn btn--gold" disabled={!ready || busy || !!salonBlock} onClick={quick}>
-              ⚡ {t('online.quick')}
+              <Emo e="⚡" /> {t('online.quick')}
             </button>
             <button className="btn" disabled={!ready || busy || !!salonBlock} onClick={() => setCreate(true)}>
               {t('online.createTable')}
@@ -479,7 +480,7 @@ function SalonPlayers({ where }: { where: string }) {
               <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={40} />
               <span className="frow__meta">
                 <strong>
-                  {p.friend && '🤝 '}
+                  {p.friend && <><Emo e="🤝" /> </>}
                   {p.name} <Flag code={p.country} size={14} />
                 </strong>
                 <small>
@@ -537,7 +538,7 @@ function SalonOnline({ where, rooms, myId, onAll }: { where: string; rooms: Room
                   {p.atTable && <i aria-hidden="true">🎲</i>}
                 </span>
                 <small>
-                  {p.friend ? '🤝 ' : ''}
+                  {p.friend ? <><Emo e="🤝" /> </> : ''}
                   {p.name}
                 </small>
               </button>
@@ -590,7 +591,7 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
   const toggle = (id: string) => setPick((s) => (s.has(id) ? new Set([...s].filter((x) => x !== id)) : new Set([...s, id])));
   return (
     <section className="lobby__card invitesalon">
-      <h2 className="home__title">👥 {t('online.inviteSalon')}</h2>
+      <h2 className="home__title"><Emo e="👥" /> {t('online.inviteSalon')}</h2>
       <p className="field__hint">{t('online.inviteSalonHint')}</p>
       {msg && <p className="field__hint invitesalon__msg">{msg}</p>}
       {!list && <p className="field__hint">{t('online.loading')}</p>}
@@ -616,7 +617,7 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
                 <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={36} />
                 <span className="frow__meta">
                   <strong>
-                    {p.friend && '🤝 '}
+                    {p.friend && <><Emo e="🤝" /> </>}
                     {p.name} <Flag code={p.country} size={14} />
                   </strong>
                   <small>
@@ -625,7 +626,7 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
                 </span>
               </span>
               <button className="btn btn--sm" disabled={closed || done} onClick={() => invite(p.id)}>
-                {done ? `✓ ${t('online.invited')}` : closed ? '🔕' : t('online.invite')}
+                {done ? `✓ ${t('online.invited')}` : closed ? <Emo e="🔕" /> : t('online.invite')}
               </button>
             </li>
           );
@@ -756,8 +757,8 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
     <>
     <div className="seg tablefilter" role="tablist">
       <button className={show === 'all' ? 'is-on' : ''} onClick={() => setShow('all')}>{t('online.filterAll')} ({visible.length})</button>
-      <button className={show === 'free' ? 'is-on' : ''} onClick={() => setShow('free')}>🟢 {t('online.filterFree')} ({visible.length - nFull})</button>
-      <button className={show === 'full' ? 'is-on' : ''} onClick={() => setShow('full')}>🔴 {t('online.filterFull')} ({nFull})</button>
+      <button className={show === 'free' ? 'is-on' : ''} onClick={() => setShow('free')}><Emo e="🟢" /> {t('online.filterFree')} ({visible.length - nFull})</button>
+      <button className={show === 'full' ? 'is-on' : ''} onClick={() => setShow('full')}><Emo e="🔴" /> {t('online.filterFull')} ({nFull})</button>
     </div>
     <div className="seg viewtoggle" role="tablist">
       <button className={view === 'list' ? 'is-on' : ''} onClick={() => pickView('list')}>▦ {t('hall.list')}</button>
@@ -787,8 +788,8 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
             <div className="tcard__table">
               <button className="tcard__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableOf', { name: host })}>
                 <span className="tcard__logo">{gameIcon(game)}</span>
-                <span className="tcard__count">{playing ? `▶ ${t('online.playingNow')}` : r.ready_at ? `🚦 ${t('online.starting')}` : `⏳ ${mmss(left)}`}</span>
-                {canWatch && <span className="tcard__watch">👀 {t('online.watch')}</span>}
+                <span className="tcard__count">{playing ? `▶ ${t('online.playingNow')}` : r.ready_at ? <><Emo e="🚦" /> {t('online.starting')}</> : <><Emo e="⏳" /> {mmss(left)}</>}</span>
+                {canWatch && <span className="tcard__watch"><Emo e="👀" /> {t('online.watch')}</span>}
               </button>
               {Array.from({ length: r.seats }, (_, i) => {
                 const s = r.room_seats.find((x) => x.seat === i);
@@ -802,7 +803,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
                     onClick={() => sit && onJoin(r.id, r.is_private, i)}
                     aria-label={who ?? t('online.sitHere')}
                   >
-                    <i aria-hidden="true">{who ? (i === 0 ? '👑' : s?.is_bot ? <GIcon name="robot2" /> : '👤') : <GIcon name="chair" />}</i>
+                    <i aria-hidden="true">{who ? (i === 0 ? <Emo e="👑" /> : s?.is_bot ? <GIcon name="robot2" /> : <Emo e="👤" />) : <GIcon name="chair" />}</i>
                     <small>{who ?? (playing ? t('online.freeSeat') : t('online.sitHere'))}</small>
                   </button>
                 );
@@ -1000,7 +1001,7 @@ function DeclineNotes({ declines }: { declines: { name: string; at: number }[] }
   if (!note) return null;
   return (
     <div className="lobby__decline" role="status">
-      🙅 {t('online.inviteDeclined', { name: note })}
+      <Emo e="🙅" /> {t('online.inviteDeclined', { name: note })}
     </div>
   );
 }

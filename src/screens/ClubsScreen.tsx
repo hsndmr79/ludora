@@ -13,6 +13,7 @@ import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS } from '../server/catalog';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
+import { EmojiText } from '../ui/Emoji';
 const EMBLEMS: Record<string, string> = { star: '⭐', crown: '👑', diamond: '💎', shield: '🛡️', flame: '🔥', leaf: '🍀', wave: '🌊', bolt: '⚡', moon: '🌙', sun: '☀️', heart: '❤️', anchor: '⚓' };
 /** Gemini ile cizilmis kulup amblemi (bilinmeyen kimlikte emojiye duser). */
 function Emblem({ id }: { id: string }) {
@@ -71,7 +72,7 @@ function ClubList({ onOpen, canCreate }: { onOpen: (id: string) => void; canCrea
       </div>
       {canCreate && (
         <button className="btn btn--gold" onClick={() => setCreate(true)}>
-          {t('club.create', { n: CLUB_COST_GEMS })}
+          <EmojiText text={t('club.create', { n: CLUB_COST_GEMS })} />
         </button>
       )}
       <h2 className="home__title">{t('club.weekly')}</h2>

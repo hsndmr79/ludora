@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GIcon } from './GIcon';
 
+import { Emo } from './Emoji';
 export interface AutoPilotProps {
   on: boolean;
   onChange: (on: boolean) => void;
@@ -42,7 +43,7 @@ export function AutoPilot({ on, onChange, busy }: AutoPilotProps) {
                 onChange(!on);
               }}
             >
-              {on ? `✋ ${t('autopilot.takeBack')}` : <><GIcon name="robot" /> {t('autopilot.handOver')}</>}
+              {on ? <><Emo e="✋" /> {t('autopilot.takeBack')}</> : <><GIcon name="robot" /> {t('autopilot.handOver')}</>}
             </button>
             <small>{on ? t('autopilot.takeBackHint') : t('autopilot.handOverHint')}</small>
           </span>

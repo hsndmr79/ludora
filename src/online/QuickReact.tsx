@@ -11,6 +11,7 @@ import { play } from '../ui/sfx';
 import { STICKERS, Sticker } from '../ui/Stickers';
 import { ReactIcon } from '../ui/ReactIcons';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 const EMOJIS = ['👏', '😂', '😮', '😡', '🔥', '👍', '🙏', '😎'];
 const THROWS = ['☕', '🍅', '🥚', '🌹', '💋', '⚡'];
 const IMPACT: Record<string, string> = { '☕': 'tea', '🍅': 'splat-red', '🥚': 'splat-yellow', '🌹': 'petals', '💋': 'pop', '⚡': 'flash' };
@@ -127,7 +128,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
           f.kind === 'float' ? (
             <div key={f.id} className={`qreact__bubble ${f.e.startsWith('p:') ? 'is-say' : f.e.startsWith('s:') ? 'is-sticker' : ''}`} style={{ left: f.x, top: f.y }}>
               {f.e.startsWith('p:') ? (
-                <span className="qreact__say">{t(`say.${f.e.slice(2)}`)}</span>
+                <span className="qreact__say"><EmojiText text={t(`say.${f.e.slice(2)}`)} /></span>
               ) : f.e.startsWith('s:') ? (
                 <Sticker id={f.e.slice(2)} size={84} />
               ) : (
@@ -182,7 +183,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
                 <div className="qreact__says">
                   {PHRASES[game].map((k) => (
                     <button key={k} role="menuitem" onClick={() => send(`p:${k}`)}>
-                      {t(`say.${k}`)}
+                      <EmojiText text={t(`say.${k}`)} />
                     </button>
                   ))}
                 </div>
@@ -200,7 +201,7 @@ export function QuickReact({ roomId, seats, userId, canSend, game }: { roomId: s
                 </>
               )}
               <button className="qreact__mute" onClick={toggleMute} aria-label={muted ? t('fx.reactUnmute') : t('fx.reactMute')}>
-                {muted ? '🔕' : '🔔'} <small>{muted ? t('fx.reactUnmute') : t('fx.reactMute')}</small>
+                <Emo e={muted ? '🔕' : '🔔'} /> <small>{muted ? t('fx.reactUnmute') : t('fx.reactMute')}</small>
               </button>
             </>
           ) : (

@@ -17,6 +17,7 @@ import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 import { DealFx } from '../../ui/DealFx';
 
+import { Emo, EmojiText } from '../../ui/Emoji';
 type Pos = 'bottom' | 'right' | 'top' | 'left';
 const POS: Pos[] = ['bottom', 'right', 'top', 'left'];
 // Her oyuncunun attigi taslar sagindaki koseye gider
@@ -421,10 +422,10 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
       {ended && result && resultShown === state.handNo && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME ? 'result--win' : 'result--lose'}`}>
-            {result.winner === null ? t('okey.drawHand') : result.winner === ME ? t('okey.youFinished') : t('okey.finishedBy', { name: names[result.winner] })}
+            {result.winner === null ? t('okey.drawHand') : result.winner === ME ? <EmojiText text={t('okey.youFinished')} /> : t('okey.finishedBy', { name: names[result.winner] })}
           </p>
           {result.kind !== 'draw' && <p className="okind">{t(`okey.kind.${result.kind}`)}</p>}
-          {canak && result.renk && <p className="okind okind--renk">🌈 {t('canak.renk')}</p>}
+          {canak && result.renk && <p className="okind okind--renk"><Emo e="🌈" /> {t('canak.renk')}</p>}
           {canak && result.potWon > 0 && <p className="okind okind--pot">{t('canak.broke', { name: names[result.winner!], n: formatNumber(result.chipDeltas?.[result.winner!] ?? result.potWon, i18n.language), m: result.mult ?? 1 })}</p>}
           {canak && result.potWon === 0 && <p className="okind okind--pot">{t('canak.carry', { m: potMultOf(state) })}</p>}
           <table className="scoretable">
@@ -445,7 +446,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
             </tbody>
           </table>
           {state.phase === 'gameOver' && state.winner !== null && (
-            <p className={`result ${state.winner === ME ? 'result--win' : 'result--lose'}`}>{state.winner === ME ? t('okey.youWonGame') : t('okey.wonGame', { name: names[state.winner] })}</p>
+            <p className={`result ${state.winner === ME ? 'result--win' : 'result--lose'}`}>{state.winner === ME ? <EmojiText text={t('okey.youWonGame')} /> : t('okey.wonGame', { name: names[state.winner] })}</p>
           )}
           {state.phase === 'gameOver' && endNote}
           <div className="modal__actions">

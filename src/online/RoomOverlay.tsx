@@ -15,6 +15,7 @@ import { QuickReact } from './QuickReact';
 import { Modal } from '../ui/Modal';
 import { GiftIcon } from '../ui/GiftIcon';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 interface Fx {
   id: number;
   gift: string;
@@ -105,7 +106,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
     <>
       {spectator && (
         <div className="specbar" role="status">
-          👀 {live.watchHand ? t('spec.watchingHand') : t('spec.watching')}
+          <Emo e="👀" /> {live.watchHand ? t('spec.watchingHand') : t('spec.watching')}
         </div>
       )}
       {sponsor?.name && (
@@ -115,10 +116,10 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
       )}
       {bday && (
         <button className="bdaynote" onClick={() => setBday(null)}>
-          🎂 {t('room.birthday', { name: bday })}
+          <Emo e="🎂" /> {t('room.birthday', { name: bday })}
         </button>
       )}
-      {sys && <div className="sysnote">🏅 {sys}</div>}
+      {sys && <div className="sysnote"><Emo e="🏅" /> <EmojiText text={sys} /></div>}
 
       <div className="roomfx" aria-hidden="true">
         {fx.map((f) => (
@@ -131,7 +132,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
         ))}
       </div>
 
-      {!spectator && live.room?.status === 'playing' && live.seats.some((s) => s.away_user === live.userId) && <div className="awaynote">🔌 {t('online.awayBack')}</div>}
+      {!spectator && live.room?.status === 'playing' && live.seats.some((s) => s.away_user === live.userId) && <div className="awaynote"><Emo e="🔌" /> {t('online.awayBack')}</div>}
       <button className="roomplayers" onClick={() => setPanel(true)} aria-label={t('room.players')}>
         👥
         {Object.keys(treats).length > 0 && <i className="roomplayers__dot" />}
@@ -175,7 +176,7 @@ function InviteWatch({ roomId }: { roomId: string }) {
   const [sent, setSent] = useState<Set<string>>(new Set());
   return friends === null ? (
     <button className="btn btn--sm btn--ghost" onClick={() => callGame<{ friends: any[] }>('friendsList', {}).then((r) => setFriends(r.friends.filter((f) => f.online)))}>
-      👀 {t('spec.inviteWatch')}
+      <Emo e="👀" /> {t('spec.inviteWatch')}
     </button>
   ) : (
     <ul className="flist">

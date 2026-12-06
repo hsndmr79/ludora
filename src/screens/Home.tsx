@@ -23,6 +23,7 @@ import { AssistField, RoundsField } from '../ui/RoundsField';
 import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { GIcon } from '../ui/GIcon';
 
+import { EmojiText } from '../ui/Emoji';
 type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
@@ -506,7 +507,7 @@ function Welcome({ chips, onDone }: { chips: number; onDone: () => void }) {
           <img src={cur.icon} width="96" height="96" alt="" />
         </div>
         <h2>{cur.title}</h2>
-        <p>{cur.body}</p>
+        <p><EmojiText text={cur.body} /></p>
         <div className="welcome__dots" aria-hidden="true">
           {steps.map((_, i) => (
             <i key={i} className={i === step ? 'is-on' : ''} />

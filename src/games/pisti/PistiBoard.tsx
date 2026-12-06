@@ -14,6 +14,7 @@ import { useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 
+import { EmojiText } from '../../ui/Emoji';
 /** Masanin ekrana cizilen hali (bota karsi ya da cevrimici fark etmez). */
 export interface PistiView {
   config: PistiConfig;
@@ -290,7 +291,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
         <Modal title={view.phase === 'gameOver' ? t('pisti.gameOver') : t('pisti.handOver', { n: view.handNo })}>
           {view.phase === 'gameOver' && view.winnerSide !== null && (
             <p className={`result ${view.winnerSide === mySide ? 'result--win' : 'result--lose'}`}>
-              {view.winnerSide === mySide ? t('pisti.youWon') : t('pisti.winnerIs', { name: sideLabel(view.winnerSide) })}
+              {view.winnerSide === mySide ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: sideLabel(view.winnerSide) })}
             </p>
           )}
           <table className="scoretable">

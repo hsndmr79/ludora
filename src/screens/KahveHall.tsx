@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { RoomWithSeats } from '../net/rooms';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo } from '../ui/Emoji';
 const COLORS = ['#c0392b', '#2980b9', '#27ae60', '#8e44ad', '#d35400', '#16a085', '#b7950b', '#2c3e50'];
 const colorOf = (s: string) => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 const initials = (n: string) =>
@@ -59,7 +60,7 @@ export function KahveHall({ game, rooms, icon, isFull, canSit, onJoin, onWatch }
               <div key={r.id} className={`htable ${playing ? 'is-playing' : full ? 'is-full' : 'is-open'}`}>
                 <button className="htable__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableNo', { n: r.table_no ?? '' })}>
                   <b>{r.table_no ?? '•'}</b>
-                  <span>{playing ? (canWatch ? '👀' : '▶') : icon}</span>
+                  <span>{playing ? (canWatch ? <Emo e="👀" /> : '▶') : icon}</span>
                   {r.is_private && <em><GIcon name="lock" /></em>}
                 </button>
                 {Array.from({ length: r.seats }, (_, i) => {

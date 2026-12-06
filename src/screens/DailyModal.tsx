@@ -6,6 +6,7 @@ import { DAILY_CALENDAR, daysInMonth, type Reward } from '../server/economy';
 import { useProfile } from '../net/profile';
 import { GIcon } from '../ui/GIcon';
 
+import { EmojiText } from '../ui/Emoji';
 const SPECIAL = new Set([7, 14, 15, 21, 28]);
 
 export function DailyModal({ onClose }: { onClose: () => void }) {
@@ -35,7 +36,7 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal title={t('daily.title')} onClose={onClose}>
-      <p className="field__hint">{t('daily.subtitle')}</p>
+      <p className="field__hint"><EmojiText text={t('daily.subtitle')} /></p>
       <div className="dailygrid">
         {Array.from({ length: n }, (_, i) => {
           const day = i + 1;
@@ -46,7 +47,7 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
             <div key={day} className={`dailycell ${done ? 'is-done' : ''} ${isToday ? 'is-today' : ''} ${SPECIAL.has(day) && (r.badge || r.gems) ? 'is-special' : ''}`}>
               <span className="dailycell__day">{day}</span>
               {r.badge ? <span className="dailycell__chest" aria-hidden="true"><GIcon name="gift" /></span> : null}
-              <span className="dailycell__val">{label(r)}</span>
+              <span className="dailycell__val"><EmojiText text={label(r)} /></span>
               {done && <span className="dailycell__check">✓</span>}
             </div>
           );

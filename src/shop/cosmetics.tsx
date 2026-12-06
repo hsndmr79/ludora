@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useProfile } from '../net/profile';
 import { supabase } from '../net/supabase';
 
+import { Emo } from '../ui/Emoji';
 export interface AppEvent {
   id: number;
   name: Record<string, string>;
@@ -57,7 +58,7 @@ export function Framed({ frame, crown, children }: { frame?: string | null; crow
   return (
     <span className={`framed ${f ? `framed--${f}` : ''}`}>
       {children}
-      {crown && <span className="framed__crown" aria-hidden="true">{crown === 'hat:party' ? '🥳' : crown === 'goldThrone' ? '🪑' : '👑'}</span>}
+      {crown && <span className="framed__crown" aria-hidden="true"><Emo e={crown === 'hat:party' ? '🥳' : crown === 'goldThrone' ? '🪑' : '👑'} /></span>}
     </span>
   );
 }

@@ -12,6 +12,7 @@ import { shareText } from '../net/pi';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 type Tab = 'friends' | 'requests' | 'search' | 'blocked' | 'invite' | 'lobby';
 
 interface Lists {
@@ -94,7 +95,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
             {p.unread === undefined ? '' : p.online ? '' : ` · ${ago(p.lastSeen)}`}
             {p.unread === undefined && ` · ${p.online ? t('card.online') : t('card.offline')}`}
           </small>
-          {p.unread !== undefined && p.online && <small className="frow__where">{whereText(p)}</small>}
+          {p.unread !== undefined && p.online && <small className="frow__where"><EmojiText text={whereText(p)} /></small>}
         </span>
         {!!p.unread && <i className="tabbar__badge tabbar__badge--inline">{p.unread}</i>}
       </button>
@@ -277,7 +278,7 @@ function InviteTab() {
       <div className="invite__badges">
         {[5, 10, 25].map((n) => (
           <span key={n} className={`pill ${done >= n ? 'pill--gold' : ''}`}>
-            {done >= n ? '🏅' : <GIcon name="lock" />} {n}
+            {done >= n ? <Emo e="🏅" /> : <GIcon name="lock" />} {n}
           </span>
         ))}
       </div>

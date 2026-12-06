@@ -10,6 +10,7 @@ import { formatNumber } from '../ui/format';
 import { giftOf } from '../server/catalog';
 import type { Nav } from '../App';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 export default function MessagesScreen({ nav, dm }: { nav: Nav; dm?: string }) {
   const { t } = useTranslation();
   const social = useSocial();
@@ -138,12 +139,12 @@ function Inbox({ nav }: { nav: Nav }) {
               )}
               <button className="inbox__head" onClick={() => read(it)}>
                 {it.kind === 'announcement' && <em className="pill pill--official">{t('inbox.official')}</em>}
-                <strong>{x.title}</strong>
+                <strong><EmojiText text={x.title} /></strong>
                 <small>{new Date(it.created_at).toLocaleString(i18n.language)}</small>
               </button>
               {open === it.id && (
                 <div className="inbox__body">
-                  {x.body && <p>{x.body}</p>}
+                  {x.body && <p><EmojiText text={x.body} /></p>}
                   {it.kind === 'invite' && it.data?.roomId && (
                     <button className="btn btn--sm" onClick={() => nav(it.data.watch ? { name: 'online', game: it.data.game ?? 'okey', spectate: { roomId: it.data.roomId, handOf: it.data.from } } : { name: 'online', game: it.data.game, roomId: it.data.roomId })}>
                       {it.data.watch ? t('toast.watch') : t('toast.join')}
@@ -276,7 +277,7 @@ export function DmThread({ userId, onBack }: { userId: string; onBack: () => voi
       <div className="dm__list" ref={listRef}>
         {msgs.map((m) => (
           <div key={m.id} className={`dm__msg ${m.from_id === me ? 'is-me' : ''}`}>
-            <span>{m.body}</span>
+            <span><EmojiText text={m.body} /></span>
             <small>
               {new Date(m.created_at).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}
               {m.from_id === me && (m.read_at ? ' ✓✓' : ' ✓')}
@@ -288,7 +289,7 @@ export function DmThread({ userId, onBack }: { userId: string; onBack: () => voi
       <div className="dm__emoji">
         {EMOJI.map((e) => (
           <button key={e} onClick={() => setText((x) => (x + e).slice(0, 500))} aria-label={e}>
-            {e}
+            <Emo e={e} />
           </button>
         ))}
       </div>

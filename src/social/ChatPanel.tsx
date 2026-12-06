@@ -6,6 +6,7 @@ import { onlineAvailable } from '../net/supabase';
 import { translateText } from './translate';
 import { GiftMenu } from '../shop/GiftMenu';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 // Sohbette hizli emoji secici (en sik kullanilanlar)
 // Isimden sabit renk (her oyuncu sohbette hep ayni renkte)
 const HUES = [12, 38, 145, 175, 200, 265, 310, 340];
@@ -81,7 +82,7 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
     <div className={`chat ${inline ? 'chat--inline' : 'chat--panel'} ${className ?? ''}`} role="log" aria-label={title ?? t('chat.title')}>
       {!inline && (
         <div className="chat__head">
-          <strong>💬 {title ?? t('chat.title')}</strong>
+          <strong><Emo e="💬" /> {title ?? t('chat.title')}</strong>
           <button className="iconbtn iconbtn--sm" onClick={() => setOpen(false)} aria-label={t('common.close')}>
             ✕
           </button>
@@ -105,20 +106,20 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
                     {m.name}
                   </button>
                 )}
-                <span className="chat__body">{tr[m.id] ?? m.body}</span>
+                <span className="chat__body"><EmojiText text={tr[m.id] ?? m.body} /></span>
                 <span className="chat__tools">
                   {other && !tr[m.id] && m.lang && !i18n.language.startsWith(m.lang.slice(0, 2)) && (
                     <button className="chat__tool" onClick={() => doTranslate(m.id, m.body)} title={t('chat.translate')} aria-label={t('chat.translate')}>
-                      🌐
+                      <Emo e="🌐" />
                     </button>
                   )}
                   {other && (
                     <>
                       <button className="chat__tool" onClick={() => setGiftTo({ id: m.user_id!, name: m.name ?? '?' })} title={t('chat.sendGift')} aria-label={t('chat.sendGift')}>
-                        🎁
+                        <Emo e="🎁" />
                       </button>
                       <button className="chat__tool" onClick={() => social?.openCard(m.user_id!, { context: channel })} title={t('chat.profile')} aria-label={t('chat.profile')}>
-                        👤
+                        <Emo e="👤" />
                       </button>
                     </>
                   )}
@@ -132,8 +133,8 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
       {!readOnly && emo && (
         <div className="chat__emogrid" role="listbox" aria-label={t('chat.emoji')}>
           {EMOJIS.map((e) => (
-            <button key={e} type="button" onClick={() => addEmoji(e)}>
-              {e}
+            <button key={e} type="button" onClick={() => addEmoji(e)} aria-label={e}>
+              <Emo e={e} />
             </button>
           ))}
         </div>
@@ -150,7 +151,7 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
           }}
         >
           <button type="button" className={`chat__emo ${emo ? 'is-on' : ''}`} onClick={() => setEmo((v) => !v)} aria-label={t('chat.emoji')} aria-expanded={emo}>
-            😊
+            <Emo e="😊" />
           </button>
           <input ref={inputRef} className="textin" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} placeholder={t('chat.placeholder')} aria-label={t('chat.placeholder')} />
           <button className="chat__send" type="submit" disabled={!text.trim()} aria-label={t('chat.send')}>

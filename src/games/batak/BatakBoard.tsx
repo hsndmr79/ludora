@@ -19,6 +19,7 @@ import { canPass, highestBid, legalCards, MAX_BID, minBid, PLAYERS, type BatakSt
 import '../pisti/pisti.css';
 import './batak.css';
 
+import { EmojiText } from '../../ui/Emoji';
 type Pos = 'bottom' | 'right' | 'top' | 'left';
 const POS: Pos[] = ['bottom', 'right', 'top', 'left'];
 const SUITS: Suit[] = ['S', 'H', 'D', 'C'];
@@ -243,7 +244,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
             </tbody>
           </table>
           {state.phase === 'gameOver' && state.winner !== null && (
-            <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? t('pisti.youWon') : t('pisti.winnerIs', { name: names[state.winner] })}</p>
+            <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner] })}</p>
           )}
           {state.phase === 'gameOver' && endNote}
           <div className="modal__actions">

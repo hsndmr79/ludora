@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../net/supabase';
 
+import { Emo } from '../ui/Emoji';
 export function SpectatorToggle({ roomId, on }: { roomId: string; on: boolean }) {
   const { t } = useTranslation();
   const [val, setVal] = useState(on);
@@ -19,7 +20,7 @@ export function SpectatorToggle({ roomId, on }: { roomId: string; on: boolean })
   return (
     <label className="switchrow">
       <span>
-        <strong>👀 {val ? t('online.spectatorsOn') : t('online.spectatorsOff')}</strong>
+        <strong><Emo e="👀" /> {val ? t('online.spectatorsOn') : t('online.spectatorsOff')}</strong>
       </span>
       <input type="checkbox" role="switch" checked={val} disabled={busy} onChange={flip} />
     </label>

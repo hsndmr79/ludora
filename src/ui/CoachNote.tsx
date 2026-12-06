@@ -3,6 +3,7 @@
 import { useTranslation } from 'react-i18next';
 import { GIcon } from './GIcon';
 
+import { Emo } from './Emoji';
 export interface CoachStat {
   key: string;
   value: string | number;
@@ -12,7 +13,7 @@ export function CoachNote({ stats, tip }: { stats: CoachStat[]; tip: string }) {
   const { t } = useTranslation();
   return (
     <div className="coachnote">
-      <strong className="coachnote__title">🎓 {t('coachNote.title')}</strong>
+      <strong className="coachnote__title"><Emo e="🎓" /> {t('coachNote.title')}</strong>
       <ul className="coachnote__stats">
         {stats.map((s) => (
           <li key={s.key}>

@@ -954,3 +954,6 @@ body {
   flex: none;
 }
 .gicon--lg { width: 2em; height: 2em; vertical-align: middle; }
+
+/* Yazi icindeki emoji -> Gemini gorseli */
+.emo{display:inline-block;width:1.25em;height:1.25em;object-fit:contain;vertical-align:-0.28em}

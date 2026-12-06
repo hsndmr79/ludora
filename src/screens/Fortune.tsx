@@ -8,6 +8,7 @@ import { play } from '../ui/sfx';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo } from '../ui/Emoji';
 const SYMBOLS = ['bird', 'road', 'fish', 'ring', 'mountain', 'heart', 'key', 'star', 'tree', 'horse', 'moon', 'eye'] as const;
 const SYMBOL_ICON: Record<string, string> = { bird: '🕊️', road: '🛤️', fish: '🐟', ring: '💍', mountain: '⛰️', heart: '❤️', key: '🗝️', star: '⭐', tree: '🌳', horse: '🐎', moon: '🌙', eye: '🧿' };
 const GAMES = ['okey', 'okey101', 'tavla', 'pisti', 'batak', 'poker'] as const;
@@ -83,10 +84,10 @@ export function CoffeeFortune({ nav }: { nav: Nav }) {
           </p>
           <div className="fortune__lucky">
             <button className="btn btn--sm" onClick={() => nav({ name: 'online', game: f.game } as any)}>
-              🍀 {t('fortune.luckyGame', { g: t(`games.${f.game}.name`) })}
+              <Emo e="🍀" /> {t('fortune.luckyGame', { g: t(`games.${f.game}.name`) })}
             </button>
             <span>
-              🔢 {t('fortune.luckyNo')} <b>{f.number}</b>
+              <Emo e="🔢" /> {t('fortune.luckyNo')} <b>{f.number}</b>
             </span>
           </div>
           <small className="fortune__note">{t('fortune.note')}</small>

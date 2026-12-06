@@ -13,6 +13,7 @@ import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 
+import { EmojiText } from '../../ui/Emoji';
 const W = 1000;
 const H = 620;
 const L0 = 24;
@@ -554,7 +555,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
             +{result!.points} · {t('tavla.you')} {state.score[me]} – {state.score[opp]} {names[opp]}
           </p>
           {state.phase === 'matchOver' && (
-            <p className={`result ${state.matchWinner === me ? 'result--win' : 'result--lose'}`}>{state.matchWinner === me ? t('tavla.youWonMatch') : t('tavla.wonMatchBy', { name: names[opp] })}</p>
+            <p className={`result ${state.matchWinner === me ? 'result--win' : 'result--lose'}`}>{state.matchWinner === me ? <EmojiText text={t('tavla.youWonMatch')} /> : t('tavla.wonMatchBy', { name: names[opp] })}</p>
           )}
           {state.phase === 'matchOver' && endNote}
           <div className="modal__actions">

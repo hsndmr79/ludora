@@ -20,6 +20,7 @@ import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 import { DealFx } from '../../ui/DealFx';
 
+import { EmojiText } from '../../ui/Emoji';
 const COLS = 15;
 const SLOTS = COLS * 2;
 type Pos = 'bottom' | 'right' | 'top' | 'left';
@@ -581,7 +582,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
       {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME || (config.teams && result.winner === partnerOf(ME)) ? 'result--win' : 'result--lose'}`}>
-            {result.winner === null ? t('o101.pileOut') : result.winner === ME ? t('okey.youFinished') : t('okey.finishedBy', { name: names[result.winner] })}
+            {result.winner === null ? t('o101.pileOut') : result.winner === ME ? <EmojiText text={t('okey.youFinished')} /> : t('okey.finishedBy', { name: names[result.winner] })}
           </p>
           {result.winner !== null && (
             <p className="okind">
@@ -612,10 +613,10 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             <p className={`result ${(config.teams ? state.winner % 2 === ME % 2 : state.winner === ME) ? 'result--win' : 'result--lose'}`}>
               {config.teams
                 ? state.winner % 2 === ME % 2
-                  ? t('o101.teamWon')
+                  ? <EmojiText text={t('o101.teamWon')} />
                   : t('o101.teamLost')
                 : state.winner === ME
-                  ? t('okey.youWonGame')
+                  ? <EmojiText text={t('okey.youWonGame')} />
                   : t('okey.wonGame', { name: names[state.winner] })}
             </p>
           )}

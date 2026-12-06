@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { EmojiText } from './Emoji';
 const COLORS = ['#f6d36b', '#ff7a59', '#3ddc84', '#5aa2ff', '#c58cff', '#ffffff'];
 
 /** Ekrana yagan konfeti (birkac saniye sonra kendiliginden kaybolur). */
@@ -77,7 +78,7 @@ export function WinFx({ win, text }: { win: boolean; text?: string }) {
       {win && <Confetti />}
       {big && (
         <div className={`bigmoment ${win ? 'is-win' : 'is-lose'}`} aria-hidden="true">
-          <span>{text ?? (win ? `🏆 ${t('fx.youWon')}` : t('fx.nextTime'))}</span>
+          <span><EmojiText text={text ?? (win ? `🏆 ${t('fx.youWon')}` : t('fx.nextTime'))} /></span>
         </div>
       )}
     </>
@@ -94,7 +95,7 @@ export function BigMoment({ text, tone = 'gold' }: { text: string; tone?: 'gold'
   if (!on) return null;
   return (
     <div className={`bigmoment bigmoment--${tone}`} aria-live="polite">
-      <span>{text}</span>
+      <span><EmojiText text={text} /></span>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { CoffeeFortune } from './Fortune';
 import { SeasonPassCard } from './SeasonPass';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo } from '../ui/Emoji';
 interface TasksResp {
   tasks: { date: string; ids: string[]; progress: number[]; claimed: boolean[]; bonus: boolean };
   defs: TaskDef[];
@@ -65,7 +66,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
     <>
       {ev && (
         <div className={`eventbar eventbar--${ev.theme}`}>
-          🎉 {ev.name[i18n.language] ?? ev.name.en ?? ev.name.tr}
+          <Emo e="🎉" /> {ev.name[i18n.language] ?? ev.name.en ?? ev.name.tr}
         </div>
       )}
 
@@ -135,7 +136,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
                 <div>
                   <strong>
                     {t(`games.${r.game}.name`)} · {t(`salon.${r.salon}`)}
-                    {r.friend && ' · 🤝'}
+                    {r.friend && <> · <Emo e="🤝" /></>}
                     {r.tournament && <> · <GIcon name="trophy" /></>}
                   </strong>
                   <span>{r.players.map((p: any) => (p.bot ? `${p.name} (${t('common.bot')})` : p.name)).join(', ')}</span>
@@ -225,7 +226,7 @@ function TasksModal({ data, onClose, onChange }: { data: TasksResp; onClose: () 
             const cur = Math.min(a.goal, ach[a.counter] ?? 0);
             return (
               <li key={a.id} className={`ach ${got ? 'is-got' : ''}`}>
-                <span className="ach__icon">{got ? '🏅' : <GIcon name="lock" />}</span>
+                <span className="ach__icon">{got ? <Emo e="🏅" /> : <GIcon name="lock" />}</span>
                 <div>
                   <strong>{t(`ach.${a.id}.name`)}</strong>
                   <small>{t(`ach.${a.id}.desc`)}</small>
@@ -315,9 +316,9 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
         })}
       </ul>
       <footer>
-        <small>{allDone ? `🎉 ${t('tasks.allDone')}` : <><GIcon name="gem" /> {t('tasks.bonus', { n: data.bonusGems })}</>}</small>
+        <small>{allDone ? <><Emo e="🎉" /> {t('tasks.allDone')}</> : <><GIcon name="gem" /> {t('tasks.bonus', { n: data.bonusGems })}</>}</small>
         <button className="linkbtn" onClick={onMore}>
-          🏅 {t('ach.title')}
+          <Emo e="🏅" /> {t('ach.title')}
         </button>
       </footer>
     </section>

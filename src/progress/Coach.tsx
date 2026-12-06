@@ -7,6 +7,7 @@ import { markTutorial, tutorialSeen } from './tutorial';
 import { useSettings } from '../net/settings';
 import { GIcon } from '../ui/GIcon';
 
+import { EmojiText } from '../ui/Emoji';
 export interface Hint {
   key: string;
   params?: Record<string, string | number>;
@@ -32,7 +33,7 @@ export function Coach({ game, hint }: { game: string; hint: () => Hint | null })
             <span className="tutorial__count">
               {step + 1}/{steps.length}
             </span>
-            <p>{steps[step]}</p>
+            <p><EmojiText text={steps[step]} /></p>
             <div className="modal__actions">
               <button className="btn btn--ghost" onClick={close}>
                 {t('tutorial.skip')}

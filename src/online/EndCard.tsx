@@ -13,6 +13,7 @@ import { skillTier } from '../server/elo';
 import { ShareMoment } from '../ui/ShareMoment';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo } from '../ui/Emoji';
 const AUTO_LOBBY_S = 15;
 
 interface Props {
@@ -94,7 +95,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           {won ? <GIcon name="trophy" className="gicon--lg" /> : '🎲'}
         </div>
         <h2>{won ? t('fx.youWon') : t('fx.nextTime')}</h2>
-        {forfeit && won && <p className="endcard__why">🏳️ {t('online.oppLeft')}</p>}
+        {forfeit && won && <p className="endcard__why"><Emo e="🏳️" /> {t('online.oppLeft')}</p>}
         {!!result.stake && (
           <p className={`endcard__chips ${won ? 'is-plus' : 'is-minus'}`}>
             <i className="chipicon" aria-hidden="true" />
@@ -104,7 +105,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
         )}
         {result.elo?.[String(seat)] && (
           <p className={`endcard__elo ${result.elo[String(seat)].d >= 0 ? 'is-plus' : 'is-minus'}`}>
-            🎯 {t(`skill.${skillTier(result.elo[String(seat)].r)}`)} · {result.elo[String(seat)].r}{' '}
+            <Emo e="🎯" /> {t(`skill.${skillTier(result.elo[String(seat)].r)}`)} · {result.elo[String(seat)].r}{' '}
             <b>
               ({result.elo[String(seat)].d >= 0 ? '+' : ''}
               {result.elo[String(seat)].d})
@@ -150,7 +151,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           </button>
           <small className="endcard__auto">{t('fx.autoLobby', { n: left })}</small>
           <button className="btn btn--ghost btn--sm" onClick={() => setHide(true)}>
-            📊 {t('fx.seeScores')}
+            <Emo e="📊" /> {t('fx.seeScores')}
           </button>
         </div>
       </section>

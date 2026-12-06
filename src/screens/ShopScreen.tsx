@@ -14,6 +14,7 @@ import { UserAvatar } from '../ui/UserAvatar';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
+import { Emo, EmojiText } from '../ui/Emoji';
 type Tab = 'gems' | 'vip' | 'items' | 'earn' | 'history';
 const SLOTS: CosmeticSlot[] = ['frame', 'table', 'back', 'tile', 'emoji'];
 
@@ -200,7 +201,7 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
                     }
                   }}
                 >
-                  📅 {t('shop.makeup', { n: ads.makeupLeft })}
+                  <Emo e="📅" /> {t('shop.makeup', { n: ads.makeupLeft })}
                 </button>
               )}
             </>
@@ -241,5 +242,5 @@ function ItemPreview({ id, avatar }: { id: string; avatar: string }) {
   if (slot === 'table') return <span className={`prev prev--table prev--${name}`} />;
   if (slot === 'back') return <span className={`prev prev--back prev--back-${name}`} />;
   if (slot === 'tile') return <span className={`prev prev--tile prev--tile-${name}`}>7</span>;
-  return <span className="prev prev--emoji">{name === 'fun' ? '🤪😜🥳' : name === 'food' ? '🍩🍓🍔' : '⚽🏀🎾'}</span>;
+  return <span className="prev prev--emoji"><EmojiText text={name === 'fun' ? '🤪😜🥳' : name === 'food' ? '🍩🍓🍔' : '⚽🏀🎾'} /></span>;
 }

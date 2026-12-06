@@ -18,6 +18,7 @@ import { legalOf, pot, type PokerActionType, type PokerState } from './engine';
 import '../pisti/pisti.css';
 import './poker.css';
 
+import { EmojiText } from '../../ui/Emoji';
 /** Ekrandaki koltuk yerleri (ben her zaman alttayim; sira saat yonunun tersine: sag, ust, sol). */
 const LAYOUT: Record<number, string[]> = {
   2: ['b', 't'],
@@ -312,7 +313,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
       {state.phase === 'gameOver' && state.winner !== null && <WinFx win={state.winner === mySeat} />}
       {state.phase === 'gameOver' && (
         <Modal title={t('pisti.gameOver')}>
-          <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? t('pisti.youWon') : t('pisti.winnerIs', { name: names[state.winner ?? 0] })}</p>
+          <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner ?? 0] })}</p>
           <table className="scoretable">
             <tbody>
               {names

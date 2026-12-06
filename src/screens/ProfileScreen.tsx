@@ -20,6 +20,7 @@ import { ELO_START, skillTier } from '../server/elo';
 import { GIcon } from '../ui/GIcon';
 import { GiftIcon } from '../ui/GiftIcon';
 
+import { Emo } from '../ui/Emoji';
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 
 export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
@@ -229,7 +230,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
           })}
           {badgesOther.map((b, i) => (
             <button key={i} className="vitrine__item" onClick={() => setBadge({ title: badgeName(b.id, t), text: new Date(b.at).toLocaleDateString(i18n.language) })}>
-              <span className="vitrine__emoji">{badgeEmoji(b.id)}</span>
+              <span className="vitrine__emoji"><Emo e={badgeEmoji(b.id)} /></span>
               <small>{badgeName(b.id, t)}</small>
             </button>
           ))}
@@ -474,7 +475,7 @@ function SkillCard({ userId }: { userId: string }) {
   if (!rows) return null;
   return (
     <section className="lobby__card skillcard">
-      <span className="field__label">🎯 {t('skill.title')}</span>
+      <span className="field__label"><Emo e="🎯" /> {t('skill.title')}</span>
       <ul>
         {GAMES.map((g) => {
           const r = rows.find((x) => x.game === g);
