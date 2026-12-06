@@ -40,7 +40,7 @@
     "okeyMode_classic": "Klasik Okey",
     "okeyMode_canak": "Çanak Okey",
     "okeyNote": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Herkes 20 puanla başlar.",
-    "okeyNoteCanak": "Her elde çanağa çip eklenir. Okey atarak ya da çifte giderek biten çanağın tamamını alır. (Pratik çipleri, gerçek değeri yok.)",
+    "okeyNoteCanak": "Her elde çanağa pay konur. Okeyle ya da çifte biten çanağı kırar; kırılmazsa çanak büyür, çarpan artar. (Oyun içi çip, gerçek değeri yok.)",
     "setup101": "101 Okey masası",
     "handsCount": "Kaç el oynanacak?",
     "handsN": "{{n}} el",
@@ -71,6 +71,10 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "101 ile el aç, perlere işle, cezadan kaç."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Okeyle ya da çifte bitir, büyüyen çanağı kır."
     }
   },
   "pisti": {
@@ -210,8 +214,12 @@
       "Istaka: taşları sürükleyerek istediğin yere koyabilirsin. \"Seriye diz\" ve \"Çifte diz\" taşları otomatik dizer."
     ],
     "rulesCanak": [
-      "Çanak Okey'de her elin başında herkes çanağa çip koyar ve çanak eller boyunca birikir.",
-      "Okey atarak ya da çifte giderek biten oyuncu çanağın tamamını alır. Göstergeyi gösteren çanağın yarısını alır. Normal bitişte çanak bir sonraki ele kalır."
+      "Çanak Okey'de her elin başında herkes çanağa bir pay koyar.",
+      "Okey atarak ya da çifte giderek biten çanağı kırar ve hepsini alır. Göstergeyi gösteren çanağın yarısını alır.",
+      "Normal bitişte (ya da deste bitince) çanak devreder ve çarpan bir artar: ×2, ×3… en fazla ×5. Çanağı kıran, her rakipten pay × (çarpan − 1) kadar ek çip alır.",
+      "Çifte + okey ile biten her rakipten bir pay daha alır. Okeyi yere atan çanağa bir pay ceza koyar.",
+      "Renk okey: bitirdiğin elin tüm taşları gösterge renginde ise kazancın iki katına çıkar.",
+      "Biri 0 puana düşünce oyun biter; en çok çipi olan kazanır."
     ],
     "dblDraw": "Taş çekmek için desteye iki kez dokun",
     "dblTake": "Yerdeki taşı almak için iki kez dokun"
@@ -1342,25 +1350,40 @@
       ]
     },
     "canak": {
-      "intro": "Çanak Okey, klasik okey kurallarıyla oynanır; masada eller boyunca biriken bir “çanak” vardır.",
+      "intro": "Çanak Okey, klasik okey kurallarıyla oynanır; masanın ortasında eller boyunca büyüyen bir çanak ve çarpanı vardır.",
       "steps": [
-        "Her elde masa girişinden bir pay çanağa eklenir; çanak masanın ortasında sürekli görünür.",
-        "Okey atarak veya çifte giderek biten oyuncu çanağın tamamını kazanır.",
-        "Gösterge yapan oyuncu çanağın yarısını alır.",
+        "Her elin başında herkes çanağa bir pay koyar.",
+        "Okey atarak ya da çifte giderek biten çanağı kırar ve tamamını alır.",
+        "Normal bitişte ya da deste bitince çanak devreder, çarpan bir artar (en fazla ×5).",
+        "Çanağı kıran her rakipten pay × (çarpan − 1) kadar ek çip alır.",
+        "Okeyi yere atan çanağa bir pay ceza koyar.",
+        "Biri 0 puana düşünce oyun biter; en çok çipi olan kazanır.",
         "Diğer kurallar klasik okeyle aynıdır."
       ],
       "scoring": [
         [
           "Okey ile bitiş",
-          "Çanağın tamamı"
+          "Çanak + çarpan bonusu"
         ],
         [
           "Çifte ile bitiş",
-          "Çanağın tamamı"
+          "Çanak + çarpan bonusu"
+        ],
+        [
+          "Çifte + okey",
+          "Ek olarak her rakipten 1 pay"
+        ],
+        [
+          "Renk okey",
+          "Kazanç ×2"
         ],
         [
           "Gösterge",
           "Çanağın yarısı"
+        ],
+        [
+          "Okeyi yere atmak",
+          "Çanağa 1 pay ceza"
         ]
       ]
     },
@@ -1711,5 +1734,12 @@
   },
   "brand": {
     "tagline": "ONLINE OYUN SALONU"
+  },
+  "canak": {
+    "penalty": "{{name}} okeyi yere attı: çanağa {{n}} çip ceza",
+    "broke": "{{name}} çanağı kırdı! +{{n}} çip (×{{m}})",
+    "carry": "Çanak devretti, çarpan ×{{m}} oldu",
+    "renk": "Renk okey! Kazanç iki katı",
+    "mult": "Çarpan"
   }
 }

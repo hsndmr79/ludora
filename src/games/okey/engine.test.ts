@@ -167,3 +167,55 @@ describe('botlarla tam oyun simulasyonu', () => {
     }, 240_000);
   }
 });
+
+describe('canak okey kurallari', () => {
+  const C = { ...DEFAULT_OKEY, mode: 'canak' as const };
+  const share = C.potShare;
+  // Bitmis el (seri + grup), okey = kirmizi 5, gosterge kirmizi 4
+  const melds = () => [T(1, 1), T(1, 2), T(1, 3), T(2, 7), T(3, 7), T(1, 7), T(2, 10), T(2, 11), T(2, 12), T(2, 13), T(3, 4), T(3, 5), T(3, 6), T(3, 7)];
+  const redMelds = () => [T(0, 1), T(0, 2), T(0, 3), T(0, 7), T(0, 8), T(0, 9), T(0, 10), T(0, 11), T(0, 12), T(0, 13), T(0, 2), T(0, 3), T(0, 4), T(0, 6)];
+  const setup = (hand: Tile[], last: Tile, mult = 1, pot = share * 4): OkeyState => {
+    const base = newGame(C, seeded(11));
+    const s: OkeyState = { ...base, indicator: { id: 'ind', color: 0, num: 4 }, okey: OKEY, turn: 0, phase: 'discard', pot, potMult: mult };
+    return { ...s, hands: [[...hand, last], ...base.hands.slice(1)] };
+  };
+
+  it('normal bitis: canak devreder, carpan artar', () => {
+    const s = setup(melds(), T(2, 1), 1);
+    const r = finish(s, 0, s.hands[0][14].id);
+    expect(r.result?.kind).toBe('normal');
+    expect(r.pot).toBe(share * 4);
+    expect(r.potMult).toBe(2);
+    expect(r.chips).toEqual(s.chips);
+  });
+
+  it('okey atarak bitis: canak + carpan bonusu, carpan sifirlanir', () => {
+    const okeyTile = T(0, 5);
+    const s = setup(melds(), okeyTile, 3, 1000);
+    const r = finish(s, 0, okeyTile.id);
+    const per = share * 2;
+    expect(r.result?.potWon).toBe(1000);
+    expect(r.chips[0] - s.chips[0]).toBe(1000 + per * 3);
+    expect(r.chips[1] - s.chips[1]).toBe(-per);
+    expect(r.pot).toBe(0);
+    expect(r.potMult).toBe(1);
+  });
+
+  it('renk okey kazanci iki katina cikarir', () => {
+    const okeyTile = T(0, 5);
+    const s = setup(redMelds(), okeyTile, 1, 900);
+    const r = finish(s, 0, okeyTile.id);
+    expect(r.result?.renk).toBe(true);
+    expect(r.chips[0] - s.chips[0]).toBe(1800);
+    expect(r.result?.pointDeltas).toEqual([0, -8, -8, -8]);
+  });
+
+  it('okeyi yere atan canaga bir pay ceza koyar', () => {
+    const okeyTile = T(0, 5);
+    const s = setup(melds().slice(0, 13).concat(T(1, 13)), okeyTile);
+    const r = discard(s, 0, okeyTile.id);
+    expect(r.pot).toBe(s.pot + share);
+    expect(r.chips[0]).toBe(s.chips[0] - share);
+    expect(r.lastEvent?.penalty).toBe(share);
+  });
+});

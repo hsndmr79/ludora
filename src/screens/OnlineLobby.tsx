@@ -23,11 +23,13 @@ const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
 const OkeyOnline = lazy(() => import('../games/okey/OkeyOnline'));
 const Okey101Online = lazy(() => import('../games/okey101/Okey101Online'));
 
-export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
-type GameId = OnlineGameId;
+/** Lobi kimligi: 'canak' sunucuda 'okey' oyunudur (mode: canak), ama kendi lobisi, sohbeti ve masa listesi vardir. */
+export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101';
+type GameId = Exclude<OnlineGameId, 'canak'>;
+const serverGame = (g: OnlineGameId): GameId => (g === 'canak' ? 'okey' : g);
 
 interface Props {
-  game: GameId;
+  game: OnlineGameId;
   onExit: () => void;
   initialRoom?: string;
   spectate?: { roomId: string; handOf?: string };
@@ -48,8 +50,10 @@ function describe(t: any, game: GameId, config: any): string {
   return '';
 }
 
-export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQuick }: Props) {
+export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQuick, nav }: Props) {
   const { t, i18n } = useTranslation();
+  const sg = serverGame(game);
+  const okeyMode = game === 'canak' ? 'canak' : 'classic';
   const prof = useProfile();
   const [name, setName] = useState(prof?.profile?.nickname ?? savedName());
   const [nameDraft, setNameDraft] = useState(savedName());
@@ -69,14 +73,18 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const [teams, setTeams] = useState(true);
   const [target, setTarget] = useState(101);
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
-  const [okeyMode, setOkeyMode] = useState<'classic' | 'canak'>('classic');
   const [hands101, setHands101] = useState(11);
   const [teams101, setTeams101] = useState(false);
   const [ready, setReady] = useState(false);
   const [myId, setMyId] = useState<string | null>(null);
   const [salon, setSalon] = useState<SalonId>('acemi');
   const [stake, setStake] = useState(100);
-  const roomList = useRoomList(game);
+  const roomList0 = useRoomList(sg);
+  // Okey ve Canak Okey ayni sunucu oyunu: her lobi sadece kendi turundeki masalari gosterir
+  const roomList = useMemo(
+    () => (sg === 'okey' ? { ...roomList0, rooms: roomList0.rooms.filter((r) => ((r.config as any)?.mode === 'canak') === (game === 'canak')) } : roomList0),
+    [roomList0, sg, game],
+  );
   const fresh = useNewRooms(roomList.rooms, roomList.loading, salon, myId, !roomId && !watch);
 
   useEffect(() => {
@@ -130,7 +138,9 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   });
 
   // Masadan cikinca / oyun bitince / masa kapaninca: bu oyunun lobisine, masanin oldugu salona donulur
-  const backToLobby = (sl?: string | null) => {
+  const backToLobby = (sl?: string | null, mode?: string | null) => {
+    // Davetle Canak masasina girildiyse Canak lobisine (ya da tersi) donulur
+    if (sg === 'okey' && mode && (mode === 'canak') !== (game === 'canak') && nav) nav({ name: 'online', game: mode === 'canak' ? 'canak' : 'okey' });
     if (sl && sl !== salon) {
       setSalon(sl as SalonId);
       setStake(salonOf(sl as SalonId).min);
@@ -140,14 +150,14 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   if (watch)
     return (
       <RoomScreen
-        game={game}
+        game={sg}
         roomId={watch.roomId}
         spectator
         handOf={watch.handOf}
-        onLeave={(sl) => {
+        onLeave={(sl, md) => {
           callGame('unwatch', { roomId: watch.roomId }).catch(() => {});
           setWatch(null);
-          backToLobby(sl);
+          backToLobby(sl, md);
         }}
       />
     );
@@ -155,13 +165,13 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
     return (
       <RoomScreen
         key={roomId}
-        game={game}
+        game={sg}
         roomId={roomId}
         joinName={name}
         onRematch={(id) => setRoomId(id)}
-        onLeave={(sl) => {
+        onLeave={(sl, md) => {
           setRoomId(null);
-          backToLobby(sl);
+          backToLobby(sl, md);
         }}
       />
     );
@@ -182,7 +192,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength } : game === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
+      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength } : sg === 'okey' ? { mode: okeyMode } : game === 'okey101' ? { hands: hands101, teams: teams101 } : { players, teams: players === 4 && teams, target } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -193,13 +203,13 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
     });
   const quick = () =>
     run(async () => {
-      const r = await callGame<{ roomId?: string; join?: string; create?: any }>('quickMatch', { game, salon });
+      const r = await callGame<{ roomId?: string; join?: string; create?: any }>('quickMatch', { game: sg, salon, mode: sg === 'okey' ? okeyMode : undefined });
       if (r.roomId) return setRoomId(r.roomId);
       if (r.join) {
         const j = await callGame<{ roomId: string }>('join', { roomId: r.join, name });
         return setRoomId(j.roomId);
       }
-      const c = await callGame<{ roomId: string }>('create', { game, name, ...r.create });
+      const c = await callGame<{ roomId: string }>('create', { game: sg, name, ...r.create, ...(sg === 'okey' ? { config: { mode: okeyMode } } : {}) });
       setRoomId(c.roomId);
     });
   quickRef.current = quick;
@@ -280,7 +290,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
           {lobbyTab === 'tables' && (
             <>
               <TablesSummary rooms={roomList.rooms.filter((r) => (r.salon ?? 'acemi') === salon)} />
-              <RoomList game={game} salon={salon} list={roomList} fresh={fresh.ids} onWatch={(id) => setWatch({ roomId: id })} onJoin={(id, isPriv, seat) => (isPriv ? (setAskPass({ id, seat }), setPassTry('')) : doJoin(id, undefined, seat))} busy={busy || !ready || !!salonBlock} />
+              <RoomList game={sg} salon={salon} list={roomList} fresh={fresh.ids} onWatch={(id) => setWatch({ roomId: id })} onJoin={(id, isPriv, seat) => (isPriv ? (setAskPass({ id, seat }), setPassTry('')) : doJoin(id, undefined, seat))} busy={busy || !ready || !!salonBlock} />
               <p className="field__hint">{t('online.testTip')}</p>
             </>
           )}
@@ -290,18 +300,9 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
       )}
 
       {create && (
-        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : game === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
-          {game === 'okey' ? (
-            <div className="field">
-              <span className="field__label">{t('home.okeyMode')}</span>
-              <div className="seg">
-                {(['classic', 'canak'] as const).map((m) => (
-                  <button key={m} className={okeyMode === m ? 'is-on' : ''} onClick={() => setOkeyMode(m)}>
-                    {t(`home.okeyMode_${m}`)}
-                  </button>
-                ))}
-              </div>
-            </div>
+        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : sg === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
+          {sg === 'okey' ? (
+            <p className="field__hint">{okeyMode === 'canak' ? t('home.okeyNoteCanak') : t('home.okeyNote')}</p>
           ) : game === 'okey101' ? (
             <>
               <div className="field">
@@ -790,12 +791,14 @@ function isFull(r: RoomWithSeats) {
   return r.status !== 'waiting' || r.room_seats.filter((s) => s.user_id || s.is_bot).length >= r.seats;
 }
 
-function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: (salon?: string | null) => void; onRematch?: (id: string) => void; spectator?: boolean; handOf?: string; joinName?: string }) {
+function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: (salon?: string | null, mode?: string | null) => void; onRematch?: (id: string) => void; spectator?: boolean; handOf?: string; joinName?: string }) {
   const { t, i18n } = useTranslation();
   const live0 = useRoom(roomId);
   const salonRef = useRef<string | null>(null);
+  const modeRef = useRef<string | null>(null);
   if (live0.room?.salon) salonRef.current = live0.room.salon;
-  const onLeave = () => leaveTo(salonRef.current);
+  if (live0.room?.config) modeRef.current = (live0.room.config as any).mode ?? null;
+  const onLeave = () => leaveTo(salonRef.current, modeRef.current);
   // Davetle (ya da baglantiyla) gelen oyuncu masada degilse otomatik oturur
   const [joinErr, setJoinErr] = useState<string | null>(null);
   const tried = useRef(false);
@@ -863,7 +866,7 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
     <main className="home lobby">
       <header className="home__top">
         <div className="home__brand">
-          <strong>{t(`games.${game}.name`)}</strong>
+          <strong>{t(`games.${game === 'okey' && (live.room.config as any)?.mode === 'canak' ? 'canak' : game}.name`)}</strong>
           <span>{describe(t, game, live.room.config)}</span>
         </div>
       </header>

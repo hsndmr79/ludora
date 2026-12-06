@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../../ui/Modal';
 import { formatNumber } from '../../ui/format';
-import { canShowIndicator, finishKindIf, prevSeat, takeableDiscard, type FinishKind, type OkeyState } from './engine';
+import { canShowIndicator, finishKindIf, potMultOf, prevSeat, takeableDiscard, type FinishKind, type OkeyState } from './engine';
+import { CanakPot } from './CanakPot';
 import { arrangePairs, arrangeRuns, COLS, SLOTS, syncRack, type Rack } from './rack';
 import { TileView } from './TileView';
 import { useDoubleTap } from './doubleTap';
@@ -99,6 +100,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   useEffect(() => {
     const ev = state.lastEvent;
     if (ev && ev !== lastEv.current && ev.type === 'show') say(t('okey.shown', { name: names[ev.seat] }));
+    if (ev && ev !== lastEv.current && ev.type === 'discard' && ev.penalty) say(t('canak.penalty', { name: names[ev.seat], n: ev.penalty }));
     lastEv.current = ev;
   }, [state.lastEvent, names, say, t]);
 
@@ -211,6 +213,15 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   })();
 
   const result = state.result;
+  const ended = state.phase === 'handOver' || state.phase === 'gameOver';
+  // Canak kirildiysa sonuc penceresi, kirilma animasyonu gorunsun diye biraz gecikir
+  const broke = canak && ended && result && result.winner !== null && result.potWon > 0 ? { seat: result.winner, amount: result.chipDeltas?.[result.winner] ?? result.potWon, key: `h${state.handNo}` } : null;
+  const [resultShown, setResultShown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!ended) return setResultShown(null);
+    const id = window.setTimeout(() => setResultShown(state.handNo), broke ? 2300 : 0);
+    return () => window.clearTimeout(id);
+  }, [ended, state.handNo, !!broke]); // eslint-disable-line react-hooks/exhaustive-deps
   const dragTile = drag?.moved ? tileById.get(drag.id) : null;
 
   const startPull = (e: RPointerEvent, from: 'pile' | 'discard') => {
@@ -327,13 +338,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
                 <TileView tile={state.indicator} okey={{ color: state.indicator.color, num: -1 }} />
                 <span className="oindicator__label">{t('okey.indicator')}</span>
               </div>
-              {canak && (
-                <div className="ocanak" aria-label={t('okey.pot')}>
-                  <span className="ocanak__bowl" aria-hidden="true" />
-                  <span className="ocanak__label">{t('okey.pot')}</span>
-                  <span className="ocanak__val">{formatNumber(state.pot, i18n.language)}</span>
-                </div>
-              )}
+              {canak && <CanakPot pot={broke ? result!.potWon : state.pot} mult={broke ? (result!.mult ?? 1) : potMultOf(state)} broke={broke} />}
               {canDiscard && anyFinish && <span className="ofinish-hint">{t('okey.dropToFinish')}</span>}
             </div>
           </div>
@@ -411,13 +416,15 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
       {state.phase !== 'handOver' && state.phase !== 'gameOver' && state.handNo > 0 && <DealFx key={state.handNo} seats={[0, 1, 2, 3]} />}
       {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
       {state.phase === 'gameOver' && state.winner !== null && <WinFx win={state.winner === ME} />}
-      {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (
+      {ended && result && resultShown === state.handNo && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME ? 'result--win' : 'result--lose'}`}>
             {result.winner === null ? t('okey.drawHand') : result.winner === ME ? t('okey.youFinished') : t('okey.finishedBy', { name: names[result.winner] })}
           </p>
           {result.kind !== 'draw' && <p className="okind">{t(`okey.kind.${result.kind}`)}</p>}
-          {canak && result.potWon > 0 && <p className="okind okind--pot">{t('okey.potWon', { name: names[result.winner!], n: formatNumber(result.potWon, i18n.language) })}</p>}
+          {canak && result.renk && <p className="okind okind--renk">🌈 {t('canak.renk')}</p>}
+          {canak && result.potWon > 0 && <p className="okind okind--pot">{t('canak.broke', { name: names[result.winner!], n: formatNumber(result.chipDeltas?.[result.winner!] ?? result.potWon, i18n.language), m: result.mult ?? 1 })}</p>}
+          {canak && result.potWon === 0 && <p className="okind okind--pot">{t('canak.carry', { m: potMultOf(state) })}</p>}
           <table className="scoretable">
             <tbody>
               {names.map((n, i) => (
@@ -425,7 +432,12 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
                   <td>{n}</td>
                   <td>{result.pointDeltas[i] ? result.pointDeltas[i] : '–'}</td>
                   <td>{t('okey.pointsN', { n: state.points[i] })}</td>
-                  {canak && <td>{formatNumber(state.chips[i], i18n.language)}</td>}
+                  {canak && (
+                    <td className={(result.chipDeltas?.[i] ?? 0) > 0 ? 'is-plus' : (result.chipDeltas?.[i] ?? 0) < 0 ? 'is-minus' : ''}>
+                      {result.chipDeltas?.[i] ? `${result.chipDeltas[i] > 0 ? '+' : ''}${formatNumber(result.chipDeltas[i], i18n.language)} · ` : ''}
+                      {formatNumber(state.chips[i], i18n.language)}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

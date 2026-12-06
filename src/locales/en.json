@@ -40,7 +40,7 @@
     "okeyMode_classic": "Classic Okey",
     "okeyMode_canak": "Çanak Okey (pot)",
     "okeyNote": "You play with 3 computer players labelled \"Bot\". Everyone starts with 20 points.",
-    "okeyNoteCanak": "Each hand adds chips to the pot. Finishing by discarding the okey or with pairs wins the whole pot. (Practice chips, no real value.)",
+    "okeyNoteCanak": "Each hand adds a share to the pot. Finishing with the okey or pairs cracks it; otherwise it grows and the multiplier rises. (In-game chips, no real value.)",
     "setup101": "101 Okey table",
     "handsCount": "How many hands?",
     "handsN": "{{n}} hands",
@@ -71,6 +71,10 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Open with 101 points, add to melds, avoid penalties."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Finish with the okey or pairs to crack the growing pot."
     }
   },
   "pisti": {
@@ -210,8 +214,12 @@
       "Rack: drag tiles anywhere you like. \"Sort runs\" and \"Sort pairs\" arrange them automatically."
     ],
     "rulesCanak": [
-      "In Çanak Okey everyone adds chips to the pot at the start of each hand, and the pot grows over the hands.",
-      "Finishing by discarding the okey or with pairs wins the whole pot. Showing the indicator wins half of it. After a normal finish the pot carries over."
+      "In Çanak Okey everyone puts one share into the pot at the start of each hand.",
+      "Finishing by discarding the okey or with pairs cracks the pot and wins all of it. Showing the indicator wins half.",
+      "After a normal finish (or when the pile runs out) the pot carries over and the multiplier goes up: ×2, ×3… up to ×5. Whoever cracks the pot also takes share × (multiplier − 1) from each opponent.",
+      "Pairs + okey takes one more share from each opponent. Discarding the okey costs one share into the pot.",
+      "Colour okey: if every tile in your finished hand is the indicator's colour, your winnings are doubled.",
+      "The game ends when someone drops to 0 points; the player with the most chips wins."
     ],
     "dblDraw": "Double-tap the pile to draw",
     "dblTake": "Double-tap the discarded tile to take it"
@@ -1342,25 +1350,40 @@
       ]
     },
     "canak": {
-      "intro": "Çanak Okey uses classic okey rules plus a “pot” that grows over the hands.",
+      "intro": "Çanak Okey uses classic okey rules, plus a pot with a multiplier in the middle that grows over the hands.",
       "steps": [
-        "Each hand a share of the table entry goes into the pot; the pot is always visible in the middle.",
-        "A player who finishes with the okey tile or with pairs wins the whole pot.",
-        "Showing the indicator wins half of the pot.",
-        "All other rules are the same as classic okey."
+        "At the start of each hand everyone puts one share into the pot.",
+        "Finishing by discarding the okey or with pairs cracks the pot and wins all of it.",
+        "After a normal finish or an empty pile the pot carries over and the multiplier rises (up to ×5).",
+        "Whoever cracks the pot takes share × (multiplier − 1) from each opponent.",
+        "Discarding the okey costs one share into the pot.",
+        "The game ends when someone drops to 0 points; the player with the most chips wins.",
+        "Everything else is the same as classic okey."
       ],
       "scoring": [
         [
-          "Finish with okey",
-          "Whole pot"
+          "Okey finish",
+          "Pot + multiplier bonus"
         ],
         [
-          "Finish with pairs",
-          "Whole pot"
+          "Pairs finish",
+          "Pot + multiplier bonus"
+        ],
+        [
+          "Pairs + okey",
+          "Plus 1 share from each opponent"
+        ],
+        [
+          "Colour okey",
+          "Winnings ×2"
         ],
         [
           "Indicator",
-          "Half of the pot"
+          "Half the pot"
+        ],
+        [
+          "Discarding the okey",
+          "1 share into the pot"
         ]
       ]
     },
@@ -1711,5 +1734,12 @@
   },
   "brand": {
     "tagline": "ONLINE GAME LOUNGE"
+  },
+  "canak": {
+    "penalty": "{{name}} discarded the okey: {{n}} chips into the pot",
+    "broke": "{{name}} cracked the pot! +{{n}} chips (×{{m}})",
+    "carry": "The pot carries over, multiplier now ×{{m}}",
+    "renk": "Colour okey! Winnings doubled",
+    "mult": "Multiplier"
   }
 }

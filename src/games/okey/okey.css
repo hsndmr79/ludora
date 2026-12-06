@@ -391,34 +391,6 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.ocanak {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 6px 12px;
-  border-radius: 14px;
-  background: rgba(16, 12, 9, 0.6);
-  border: 1px solid rgba(217, 174, 79, 0.55);
-}
-.ocanak__bowl {
-  width: 40px;
-  height: 20px;
-  border-radius: 0 0 22px 22px;
-  background: radial-gradient(ellipse at 50% 0%, #f3d58a 0%, #d9ae4f 40%, #8a6420 100%);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
-}
-.ocanak__label {
-  font-size: 10px;
-  color: #f3dfb4;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.ocanak__val {
-  font-size: 16px;
-  font-weight: 900;
-  color: #fff6e6;
-}
 .ofinish-hint {
   width: 100%;
   text-align: center;
@@ -645,4 +617,239 @@
   .ome__status {
     font-size: 11px;
   }
+}
+
+/* ---------- Canak Okey: parlak altin canak ---------- */
+.canak {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 2px 8px 3px;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 214, 120, 0.18), rgba(16, 12, 9, 0.55) 70%);
+  border: 1px solid rgba(217, 174, 79, 0.6);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 200, 0.25);
+}
+.canak__bowl {
+  position: relative;
+  width: 56px;
+  height: 38px;
+  animation: canak-bump 0.45s ease-out;
+}
+.canak__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  bottom: 0;
+  border-radius: 6px 6px 30px 30px / 6px 6px 24px 24px;
+  background:
+    linear-gradient(100deg, transparent 18%, rgba(255, 255, 255, 0.55) 24%, transparent 32%),
+    linear-gradient(180deg, #ffe7a3 0%, #e2b453 30%, #b4832c 62%, #6e4a14 100%);
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.5), inset 0 -5px 8px rgba(70, 40, 5, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+.canak__rim {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff3c4, #d4a443 55%, #8a6420);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+.canak__stack {
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  width: 0;
+  height: 0;
+  z-index: 0;
+}
+.canak__chip {
+  position: absolute;
+  left: -12px;
+  bottom: calc(var(--i) * 2.4px);
+  width: 24px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #ff6f5e 0 34%, #fff 35% 42%, #d8382a 43%);
+  box-shadow: 0 2px 0 #861d14, 0 3px 3px rgba(0, 0, 0, 0.45);
+}
+.canak__chip--1 {
+  background: radial-gradient(ellipse at 50% 40%, #5aa8ff 0 34%, #fff 35% 42%, #2268c4 43%);
+  box-shadow: 0 2px 0 #123e78, 0 3px 3px rgba(0, 0, 0, 0.45);
+}
+.canak__chip--2 {
+  background: radial-gradient(ellipse at 50% 40%, #ffe08a 0 34%, #fff 35% 42%, #d1a02e 43%);
+  box-shadow: 0 2px 0 #7d5a10, 0 3px 3px rgba(0, 0, 0, 0.45);
+}
+.canak__mult {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 30px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #b9831e);
+  border: 1px solid #fff5cf;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 -2px 0 rgba(120, 70, 0, 0.35);
+  z-index: 2;
+  animation: canak-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.canak.is-hot .canak__mult {
+  color: #fff;
+  background: linear-gradient(180deg, #ff8a5c, #e0362a 55%, #8e1610);
+  border-color: #ffc4a8;
+}
+.canak.is-hot::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 190, 80, 0.45), transparent 70%);
+  animation: canak-glow 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.canak__val {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 900;
+  color: #fff6e6;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.canak__val .chipicon {
+  width: 13px;
+  height: 13px;
+}
+.canak__label {
+  font-size: 9px;
+  color: #f3dfb4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* Kirilma */
+.canak.is-broken .canak__bowl {
+  animation: canak-shake 0.4s ease-in-out 2;
+}
+.canak.is-broken .canak__stack {
+  animation: canak-empty 0.9s ease-in 0.25s forwards;
+}
+.canak__crack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  bottom: 0;
+  z-index: 1;
+  border-radius: 6px 6px 30px 30px / 6px 6px 24px 24px;
+  background:
+    linear-gradient(64deg, transparent 47%, #3b2405 48% 50%, transparent 51%) 30% 0 / 50% 100% no-repeat,
+    linear-gradient(-58deg, transparent 47%, #3b2405 48% 50%, transparent 51%) 75% 0 / 45% 100% no-repeat;
+  opacity: 0;
+  animation: canak-fade 0.2s 0.15s forwards;
+}
+.canak__flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 200, 0.95), rgba(255, 200, 80, 0.5) 35%, transparent 68%);
+  z-index: 3;
+  pointer-events: none;
+  animation: canak-flash 0.8s ease-out forwards;
+}
+.canakfly {
+  position: fixed;
+  z-index: 60;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffe08a 0 30%, #fff 31% 40%, #d1a02e 41%);
+  box-shadow: 0 2px 0 #7d5a10, 0 4px 6px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  animation: canak-fly 0.85s cubic-bezier(0.45, 0, 0.6, 1) forwards;
+}
+.canakgain {
+  position: fixed;
+  z-index: 61;
+  transform: translate(-50%, -100%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 16px;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #b9831e);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  animation: canak-gain 2.4s ease-out forwards;
+}
+.okind--renk {
+  color: #ffd27a;
+  font-weight: 800;
+}
+.scoretable td.is-plus {
+  color: #7ee2a0;
+}
+.scoretable td.is-minus {
+  color: #ff9a8a;
+}
+@keyframes canak-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.12, 0.92); }
+  70% { transform: scale(0.96, 1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes canak-pop {
+  0% { transform: scale(0.3); }
+  100% { transform: scale(1); }
+}
+@keyframes canak-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes canak-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-3px) rotate(-4deg); }
+  75% { transform: translateX(3px) rotate(4deg); }
+}
+@keyframes canak-empty {
+  to { transform: translateY(-14px) scale(0.6); opacity: 0; }
+}
+@keyframes canak-fade {
+  to { opacity: 1; }
+}
+@keyframes canak-flash {
+  0% { transform: scale(0.2); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@keyframes canak-fly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  45% { transform: translate(calc(var(--dx) * 0.45), calc(var(--dy) * 0.45 - 60px)) scale(1.15); }
+  92% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.7); }
+}
+@keyframes canak-gain {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(0.6); }
+  15% { opacity: 1; transform: translate(-50%, -110%) scale(1.1); }
+  25% { transform: translate(-50%, -110%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -190%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .canak__bowl, .canak.is-hot::before, .canakfly { animation: none; }
 }

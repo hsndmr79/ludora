@@ -332,7 +332,8 @@ async function quickMatch(user: any, prof: any, body: any) {
   const game = ADAPTERS[body.game] ? body.game : 'pisti';
   const salon = salonOf(body.salon, cfg.economy.salons);
   checkSalon(salon, prof, salon.min);
-  const { data: rooms } = await admin
+  const okeyMode = body.mode === 'canak' ? 'canak' : 'classic';
+  let q = admin
     .from('rooms')
     .select('*, room_seats(*)')
     .eq('game', game)
@@ -340,9 +341,10 @@ async function quickMatch(user: any, prof: any, body: any) {
     .eq('status', 'waiting')
     .eq('is_private', false)
     .is('tournament_id', null)
-    .lte('stake', Number(prof.chips))
-    .order('created_at')
-    .limit(20);
+    .lte('stake', Number(prof.chips));
+  // Okey ve Canak Okey ayni oyun: sadece istenen turdeki masalar
+  if (game === 'okey') q = q.eq('config->>mode', okeyMode);
+  const { data: rooms } = await q.order('created_at').limit(20);
   const { data: bl } = await admin.from('blocks').select('blocker,blocked').or(`blocker.eq.${user.id},blocked.eq.${user.id}`);
   const hidden = new Set((bl ?? []).map((b) => (b.blocker === user.id ? b.blocked : b.blocker)));
   // Beceri eslestirme: bekleyen masalar, oturanlarin ortalama puani bana en yakin olandan baslayarak denenir.
@@ -362,7 +364,7 @@ async function quickMatch(user: any, prof: any, body: any) {
     if (seats.some((s) => s.user_id && hidden.has(s.user_id))) continue;
     return { join: r.id };
   }
-  return { create: { game, salon: salon.id, stake: salon.min, config: DEFAULT_CONFIGS[game] } };
+  return { create: { game, salon: salon.id, stake: salon.min, config: game === 'okey' ? { mode: okeyMode } : DEFAULT_CONFIGS[game] } };
 }
 
 /** Izleyici olarak masaya bak. handOf: eli izlenecek oyuncu (arkadas + izin ya da "elimi izle" daveti). */

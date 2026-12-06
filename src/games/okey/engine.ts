@@ -7,8 +7,13 @@
 // - Puan (klasik): herkes 20 puanla baslar. Normal bitis: digerleri -2. Okey atarak bitis: -4.
 //   Cifte bitis: -4. Cifte + okey atarak: -8. Gosterge gosteren: digerleri -1.
 //   Puani 0 veya altina dusen olunca oyun biter; en yuksek puanli kazanir.
+// - Canak Okey: oyun (puani 0'a dusen olunca) biter, en cok cipi olan kazanir.
 // - Canak Okey: her el basinda herkes canaga pay koyar. Okey atarak ya da cifte giderek biten
-//   canagin tamamini alir; gostergeyi gosteren canagin yarisini alir.
+//   canagi kirar (tamamini alir); gostergeyi gosteren canagin yarisini alir.
+//   Normal bitiste (ya da deste bitince) canak devreder ve carpan bir artar (en fazla x5).
+//   Canagi kiran, carpan kadar ek payi her rakipten alir: rakip basi pay x (carpan - 1).
+//   Cift + okey ile bitiste her rakip bir pay daha oder. Okeyi (bitis disinda) yere atan canaga
+//   bir pay ceza koyar. Renk okey: biten el tamamen gosterge renginde ise kazanc iki katidir.
 // - Orta deste biterse el berabere biter.
 
 import type { Rng } from '../cards';
@@ -34,6 +39,14 @@ export interface HandResult {
   kind: FinishKind | 'draw';
   pointDeltas: number[];
   potWon: number;
+  /** Canak: bu elde gecerli olan carpan. */
+  mult?: number;
+  /** Canak: kazananin rakiplerden aldigi toplam ek cip. */
+  bonus?: number;
+  /** Renk okey: el gosterge renginde bitti. */
+  renk?: boolean;
+  /** Canak: el sonunda her koltugun cip degisimi (pay ve cezalar haric). */
+  chipDeltas?: number[];
 }
 
 export interface OkeyEvent {
@@ -41,6 +54,8 @@ export interface OkeyEvent {
   seat: number;
   from?: 'pile' | 'discard';
   tile?: Tile;
+  /** Canak: okeyi yere attigi icin canaga ceza koydu. */
+  penalty?: number;
 }
 
 export interface OkeyState {
@@ -57,6 +72,8 @@ export interface OkeyState {
   points: number[];
   chips: number[];
   pot: number;
+  /** Canak carpani (x1..x5); eski kayitlarda yoksa 1 sayilir. */
+  potMult?: number;
   /** Bu elde ilk tasini atmis mi (gosterge sadece ilk turda gosterilebilir). */
   played: boolean[];
   shown: boolean[];
@@ -68,6 +85,13 @@ export interface OkeyState {
 export class OkeyError extends Error {}
 
 export const PLAYERS = 4;
+export const MAX_POT_MULT = 5;
+export const potMultOf = (s: Pick<OkeyState, 'potMult'>) => s.potMult ?? 1;
+
+/** Renk okey: biten 14 tasin (okeyler haric) hepsi gosterge renginde mi. */
+export function isRenk(hand: Tile[], s: Pick<OkeyState, 'okey' | 'indicator'>): boolean {
+  return hand.every((t) => isJoker(t, s.okey) || (t.fake ? s.okey.color : t.color) === s.indicator.color);
+}
 export const prevSeat = (s: number) => (s + PLAYERS - 1) % PLAYERS;
 export const nextSeat = (s: number) => (s + 1) % PLAYERS;
 
@@ -86,6 +110,7 @@ export function newGame(config: OkeyConfig, rng: Rng, dealer = PLAYERS - 1): Oke
     points: Array(PLAYERS).fill(config.startPoints),
     chips: Array(PLAYERS).fill(config.startChips),
     pot: 0,
+    potMult: 1,
     played: [],
     shown: [],
     lastEvent: null,
@@ -195,7 +220,15 @@ export function discard(s: OkeyState, seat: number, tileId: string): OkeyState {
   const discards = s.discards.map((d, i) => (i === seat ? [...d, tile] : d));
   const played = s.played.slice();
   played[seat] = true;
-  let next: OkeyState = { ...s, hands, discards, played, turn: nextSeat(seat), phase: 'draw', lastEvent: { type: 'discard', seat, tile } };
+  let chips = s.chips;
+  let pot = s.pot;
+  let penalty: number | undefined;
+  if (s.config.mode === 'canak' && isJoker(tile, s.okey)) {
+    penalty = s.config.potShare;
+    chips = chips.map((c, i) => (i === seat ? c - penalty! : c));
+    pot += penalty;
+  }
+  let next: OkeyState = { ...s, hands, discards, played, chips, pot, turn: nextSeat(seat), phase: 'draw', lastEvent: { type: 'discard', seat, tile, ...(penalty ? { penalty } : {}) } };
   // Orta deste bittiyse ve siradaki oyuncu soldan almak istemiyorsa el berabere biter:
   // basitlik icin: deste bittiginde el sona erer.
   if (next.pile.length === 0) next = endHand(next, null, 'draw');
@@ -233,32 +266,56 @@ function endHand(s: OkeyState, winner: number | null, kind: FinishKind | 'draw')
   let potWon = 0;
   let chips = s.chips;
   let pot = s.pot;
+  let potMult = potMultOf(s);
+  const extra: Pick<HandResult, 'mult' | 'bonus' | 'renk' | 'chipDeltas'> = {};
   if (winner !== null && kind !== 'draw') {
-    if (s.config.mode === 'classic') {
-      pointDeltas = pointDeltas.map((_, i) => (i === winner ? 0 : -PENALTY[kind]));
-    } else {
-      pointDeltas = pointDeltas.map((_, i) => (i === winner ? 0 : -PENALTY[kind]));
+    pointDeltas = pointDeltas.map((_, i) => (i === winner ? 0 : -PENALTY[kind]));
+    if (s.config.mode === 'canak') {
+      const renk = isRenk(s.hands[winner], s);
+      if (renk) pointDeltas = pointDeltas.map((d) => d * 2);
+      const share = s.config.potShare;
+      const mult = potMult;
+      const chipDeltas = Array(PLAYERS).fill(0);
       if (kind !== 'normal') {
+        // Canak kirildi
         potWon = pot;
-        chips = chips.map((c, i) => (i === winner ? c + pot : c));
+        let perOpp = share * (mult - 1) + (kind === 'pairsOkey' ? share : 0);
+        // Renk okey: toplam kazanc iki katina cikar (fark rakiplerden esit alinir)
+        if (renk) perOpp = perOpp * 2 + Math.ceil(pot / (PLAYERS - 1));
+        for (let i = 0; i < PLAYERS; i++) chipDeltas[i] = i === winner ? pot + perOpp * (PLAYERS - 1) : -perOpp;
+        extra.bonus = perOpp * (PLAYERS - 1);
         pot = 0;
+        potMult = 1;
+      } else {
+        potMult = Math.min(MAX_POT_MULT, potMult + 1);
       }
+      chips = chips.map((c, i) => c + chipDeltas[i]);
+      Object.assign(extra, { mult, renk, chipDeltas });
     }
+  } else if (s.config.mode === 'canak') {
+    extra.mult = potMult;
+    potMult = Math.min(MAX_POT_MULT, potMult + 1);
   }
   const points = s.points.map((p, i) => p + pointDeltas[i]);
   const over = points.some((p) => p <= 0);
   let gameWinner: number | null = null;
   if (over) {
-    const max = Math.max(...points);
-    gameWinner = points.indexOf(max);
+    if (s.config.mode === 'canak') {
+      // Canak Okey: oyun bitince en cok cipi olan kazanir (esitlikte puani yuksek olan)
+      gameWinner = chips.reduce((b, c, i) => (c > chips[b] || (c === chips[b] && points[i] > points[b]) ? i : b), 0);
+    } else {
+      const max = Math.max(...points);
+      gameWinner = points.indexOf(max);
+    }
   }
   return {
     ...s,
     points,
     chips,
     pot,
+    potMult,
     phase: over ? 'gameOver' : 'handOver',
-    result: { winner, kind, pointDeltas, potWon },
+    result: { winner, kind, pointDeltas, potWon, ...extra },
     winner: gameWinner,
   };
 }

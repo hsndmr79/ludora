@@ -15,15 +15,16 @@ let dailyShownThisSession = false;
 import type { PistiConfig } from '../games/pisti/engine';
 import type { DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
-import { DEFAULT_OKEY, type OkeyConfig, type OkeyMode } from '../games/okey/engine';
+import { DEFAULT_OKEY, type OkeyConfig } from '../games/okey/engine';
 import type { Okey101Config } from '../games/okey101/engine';
 
-type GameId = 'pisti' | 'tavla' | 'okey' | 'okey101';
+type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
   { id: 'tavla', ready: true },
   { id: 'okey', ready: true },
+  { id: 'canak', ready: true },
   { id: 'okey101', ready: true },
 ];
 
@@ -37,6 +38,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const onStartPisti = (config: PistiConfig) => nav({ name: 'pisti', config });
   const onStartTavla = (config: TavlaConfig) => nav({ name: 'tavla', config });
   const onStartOkey = (config: OkeyConfig) => nav({ name: 'okey', config });
+  const startOkey = (m: 'okey' | 'canak') => onStartOkey({ ...DEFAULT_OKEY, mode: m === 'canak' ? 'canak' : 'classic' });
   const onStart101 = (config: Okey101Config) => nav({ name: 'okey101', config });
   const onOnline = (game: OnlineGameId) => nav({ name: 'online', game });
   const onProfile = () => nav({ name: 'profile' });
@@ -47,8 +49,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const [target, setTarget] = useState(101);
   const [tavlaSetup, setTavlaSetup] = useState(false);
   const [matchLength, setMatchLength] = useState<3 | 5 | 7>(5);
-  const [okeySetup, setOkeySetup] = useState(false);
-  const [okeyMode, setOkeyMode] = useState<OkeyMode>('classic');
   const [setup101, setSetup101] = useState(false);
   const [chooser, setChooser] = useState<GameId | null>(null);
   const prof = useProfile();
@@ -119,9 +119,9 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
         {GAMES.map((g) => (
-          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' ? (onlineAvailable ? setChooser('okey') : setOkeySetup(true)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : undefined)}>
+          <button key={g.id} className={`gametile gametile--${g.id}`} disabled={!g.ready} onClick={() => (g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : startOkey(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : undefined)}>
             <span className="gametile__art" aria-hidden="true">
-              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
+              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
@@ -174,7 +174,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
                 setChooser(null);
                 if (chooser === 'pisti') setSetup(true);
                 if (chooser === 'tavla') setTavlaSetup(true);
-                if (chooser === 'okey') setOkeySetup(true);
+                if (chooser === 'okey' || chooser === 'canak') startOkey(chooser);
                 if (chooser === 'okey101') setSetup101(true);
               }}
             >
@@ -228,29 +228,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         </Modal>
       )}
 
-      {okeySetup && (
-        <Modal title={t('home.okeySetup')} onClose={() => setOkeySetup(false)}>
-          <div className="field">
-            <span className="field__label">{t('home.okeyMode')}</span>
-            <div className="seg">
-              {(['classic', 'canak'] as const).map((m) => (
-                <button key={m} className={okeyMode === m ? 'is-on' : ''} onClick={() => setOkeyMode(m)}>
-                  {t(`home.okeyMode_${m}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-          <p className="field__hint">{okeyMode === 'canak' ? t('home.okeyNoteCanak') : t('home.okeyNote')}</p>
-          <div className="modal__actions">
-            <button className="btn btn--ghost" onClick={() => setOkeySetup(false)}>
-              {t('common.cancel')}
-            </button>
-            <button className="btn" onClick={() => onStartOkey({ ...DEFAULT_OKEY, mode: okeyMode })}>
-              {t('home.start')}
-            </button>
-          </div>
-        </Modal>
-      )}
 
       {tavlaSetup && (
         <Modal title={t('home.tavlaSetup')} onClose={() => setTavlaSetup(false)}>
@@ -364,6 +341,30 @@ function OkeyArt({ label }: { label: string }) {
   );
 }
 
+function CanakArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <defs>
+        <linearGradient id="ld-bowl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe9a8" />
+          <stop offset=".45" stopColor="#d9ae4f" />
+          <stop offset="1" stopColor="#7a5418" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="25" cy="15" rx="7" ry="2.6" fill="#b8322a" />
+      <ellipse cx="25" cy="13" rx="7" ry="2.6" fill="#e04b3c" stroke="#fff" strokeDasharray="2 2" strokeWidth=".8" />
+      <ellipse cx="38" cy="14" rx="7" ry="2.6" fill="#1d5fa8" />
+      <ellipse cx="38" cy="12" rx="7" ry="2.6" fill="#2f86e0" stroke="#fff" strokeDasharray="2 2" strokeWidth=".8" />
+      <ellipse cx="32" cy="18" rx="7" ry="2.6" fill="#1f7a45" />
+      <ellipse cx="32" cy="16" rx="7" ry="2.6" fill="#33b06a" stroke="#fff" strokeDasharray="2 2" strokeWidth=".8" />
+      <path d="M10 19 h44 c0 13 -9 22 -22 22 s-22 -9 -22 -22z" fill="url(#ld-bowl)" />
+      <ellipse cx="32" cy="19" rx="22" ry="3.4" fill="none" stroke="#fff4c8" strokeWidth="1.6" />
+      <path d="M17 25 c2 7 7 11 12 12" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="2" strokeLinecap="round" />
+      <rect x="22" y="40" width="20" height="4" rx="2" fill="#7a5418" />
+    </svg>
+  );
+}
+
 function PistiArt() {
   return (
     <svg viewBox="0 0 64 48" width="64" height="48">
@@ -379,7 +380,7 @@ function PistiArt() {
 /** "Hemen oyna": tek dokunusla son oynanan oyunda uygun bir masaya oturur. Oyun degistirilebilir. */
 function QuickPlay({ online, onGo }: { online: Record<string, number> | null; onGo: (g: OnlineGameId) => void }) {
   const { t } = useTranslation();
-  const order: OnlineGameId[] = ['okey', 'tavla', 'okey101', 'pisti'];
+  const order: OnlineGameId[] = ['okey', 'canak', 'tavla', 'okey101', 'pisti'];
   const saved = localStorage.getItem('ludora.lastGame') as OnlineGameId | null;
   const [g, setG] = useState<OnlineGameId>(saved && order.includes(saved) ? saved : 'okey');
   const n = online?.[g];
