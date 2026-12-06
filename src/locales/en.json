@@ -52,7 +52,8 @@
     "learn": "How to play",
     "learnDesc": "Learn the rules step by step with pictures",
     "onlineIn": "{{n}} online",
-    "quickPlay": "Play now"
+    "quickPlay": "Play now",
+    "enterLobby": "Enter lobby"
   },
   "games": {
     "pisti": {
@@ -1473,8 +1474,8 @@
   "welcome": {
     "s1t": "Welcome to Ludora!",
     "s1b": "{{n}} chips are waiting in your account. Play Pişti, Backgammon, Okey and 101 Okey with real people.",
-    "s2t": "Sit at a table in 10 seconds",
-    "s2b": "Tap \"⚡ Play now\" and we will seat you at a fitting table. Change the game with the buttons below it.",
+    "s2t": "Start in the lobby",
+    "s2b": "Tap \"☕ Enter lobby\" to see who is online, which tables are full or free, and chat with the room. When you are ready, sit at a table or tap \"Quick game\".",
     "s3t": "Finish tasks, earn chips",
     "s3b": "New tasks arrive every day. Win to climb the leagues: Bronze, Silver, Gold, Diamond, Master.",
     "skip": "Skip",

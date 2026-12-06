@@ -114,7 +114,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         </button>
       )}
 
-      {onlineAvailable && prof?.profile && <QuickPlay online={online} onGo={(g) => nav({ name: 'online', game: g, quick: true })} />}
+      {onlineAvailable && prof?.profile && <QuickPlay online={online} onGo={(g) => nav({ name: 'online', game: g })} />}
 
       <h1 className="home__title">{t('home.games')}</h1>
       <div className="gamegrid">
@@ -387,10 +387,10 @@ function QuickPlay({ online, onGo }: { online: Record<string, number> | null; on
     <div className="quickplay">
       <button className={`quickplay__go quickplay__go--${g}`} onClick={() => onGo(g)}>
         <span className="quickplay__bolt" aria-hidden="true">
-          ⚡
+          ☕
         </span>
         <span className="quickplay__txt">
-          <strong>{t('home.quickPlay')}</strong>
+          <strong>{t('home.enterLobby')}</strong>
           <small>
             {t(`games.${g}.name`)}
             {n ? ` · ${t('home.onlineIn', { n })}` : ''}
@@ -414,7 +414,7 @@ function Welcome({ chips, onDone }: { chips: number; onDone: () => void }) {
   const [step, setStep] = useState(0);
   const steps = [
     { icon: '👋', title: t('welcome.s1t'), body: t('welcome.s1b', { n: formatCompact(chips, i18n.language) }) },
-    { icon: '⚡', title: t('welcome.s2t'), body: t('welcome.s2b') },
+    { icon: '☕', title: t('welcome.s2t'), body: t('welcome.s2b') },
     { icon: '✅', title: t('welcome.s3t'), body: t('welcome.s3b') },
   ];
   const cur = steps[step];

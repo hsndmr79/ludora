@@ -52,7 +52,8 @@
     "learn": "Nasıl oynanır?",
     "learnDesc": "Kuralları resimli ve adım adım öğren",
     "onlineIn": "{{n}} kişi online",
-    "quickPlay": "Hemen oyna"
+    "quickPlay": "Hemen oyna",
+    "enterLobby": "Lobiye gir"
   },
   "games": {
     "pisti": {
@@ -1473,8 +1474,8 @@
   "welcome": {
     "s1t": "Ludora'ya hoş geldin!",
     "s1b": "Hesabında {{n}} çip seni bekliyor. Pişti, Tavla, Okey ve 101 Okey'i gerçek oyuncularla oyna.",
-    "s2t": "10 saniyede masaya otur",
-    "s2b": "\"⚡ Hemen oyna\"ya dokun; seni uygun bir masaya oturtalım. Oyunu altındaki düğmelerden değiştirebilirsin.",
+    "s2t": "Önce lobiye gir",
+    "s2b": "\"☕ Lobiye gir\"e dokun: kimlerin çevrimiçi olduğunu, dolu ve boş masaları gör, salondakilerle sohbet et. Hazır olunca bir masaya otur ya da \"Hızlı oyun\"a bas.",
     "s3t": "Görevleri bitir, çip kazan",
     "s3b": "Her gün yeni görevler gelir. Kazandıkça ligin yükselir: Bronz, Gümüş, Altın, Elmas, Usta.",
     "skip": "Geç",
