@@ -70,6 +70,17 @@ function hashLegal(): LegalPage | null {
 export default function App() {
   const [deck, setDeck] = useState<DeckStyle>(loadDeck);
   const [legal, setLegal] = useState<LegalPage | null>(hashLegal);
+  // Gece/gunduz isigi: yerel saat 20:00-06:00 arasi salon gece moduna gecer (pencereler karanlik, sicak isik)
+  useEffect(() => {
+    const set = () => {
+      const h = new Date().getHours();
+      if (h >= 20 || h < 6) document.documentElement.dataset.night = '1';
+      else delete document.documentElement.dataset.night;
+    };
+    set();
+    const id = window.setInterval(set, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   useEffect(() => {
     const on = () => setLegal(hashLegal());
     window.addEventListener('hashchange', on);
