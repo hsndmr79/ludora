@@ -91,7 +91,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
           <span>{t('tour.title')}</span>
         </button>
         <button className="quick__btn" onClick={() => nav({ name: 'clubs' })}>
-          <span className="quick__icon">🛡️</span>
+          <span className="quick__icon"><GIcon name="club" className="gicon--lg" /></span>
           <span>{t('club.title')}</span>
         </button>
         <button className="quick__btn" onClick={() => callGame<{ list: any[] }>('liveTables', {}).then((r) => setLive(r.list)).catch(() => setLive([]))}>
@@ -112,7 +112,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
 
       {bdays.length > 0 && (
         <section className="bdays">
-          <h2 className="home__title">🎂 {t('bday.todayList')}</h2>
+          <h2 className="home__title"><GIcon name="cake" /> {t('bday.todayList')}</h2>
           <div className="bdays__row">
             {bdays.map((b) => (
               <button key={b.id} className="bdays__item" onClick={() => social?.openCard(b.id)}>

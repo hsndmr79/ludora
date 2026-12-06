@@ -3,6 +3,7 @@
 // oturulur, oynanan masaya dokununca izlenir. Duvarda tabela, kosede cay ocagi, arada dolasan caycı.
 import { useTranslation } from 'react-i18next';
 import type { RoomWithSeats } from '../net/rooms';
+import { GIcon } from '../ui/GIcon';
 
 const COLORS = ['#c0392b', '#2980b9', '#27ae60', '#8e44ad', '#d35400', '#16a085', '#b7950b', '#2c3e50'];
 const colorOf = (s: string) => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
@@ -34,7 +35,7 @@ export function KahveHall({ game, rooms, icon, isFull, canSit, onJoin, onWatch }
     <div className={`hall hall--${game}`}>
       <div className="hall__wall">
         <span className="hall__window" aria-hidden="true" />
-        <span className="hall__sign">☕ {t('hall.sign')}</span>
+        <span className="hall__sign"><GIcon name="coffee" /> {t('hall.sign')}</span>
         <span className="hall__window" aria-hidden="true" />
       </div>
       <div className="hall__floor">

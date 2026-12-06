@@ -11,6 +11,7 @@ import { ReportModal } from './ReportModal';
 import { TitleBadge } from '../progress/TitleBadge';
 import { titleFor } from '../server/progress';
 import { GiftMenu } from '../shop/GiftMenu';
+import { GIcon } from '../ui/GIcon';
 
 type Relation = 'none' | 'friends' | 'sent' | 'received' | 'blocked';
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
@@ -83,7 +84,7 @@ function PlayerCard({ userId, roomId, context, onClose, onMessage }: { userId: s
                     <Flag code={card.country} size={16} title={card.country ? countryName(card.country, i18n.language) : t('card.hiddenFlag')} />
                   </>
                 )}
-                {card.birthday && isToday(card.birthday) && <span title={t('bday.today')}> 🎂</span>}
+                {card.birthday && isToday(card.birthday) && <span title={t('bday.today')}> <GIcon name="cake" /></span>}
               </span>
               {!card.limited && (
                 <span className="pcard__sub">

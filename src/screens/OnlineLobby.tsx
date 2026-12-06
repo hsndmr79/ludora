@@ -20,6 +20,7 @@ import type { Nav } from '../App';
 import { canEnterSalon, payouts, SALONS, salonOf, type SalonId } from '../server/economy';
 import { formatCompact, formatNumber } from '../ui/format';
 import { play } from '../ui/sfx';
+import { GIcon } from '../ui/GIcon';
 
 const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
 const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
@@ -759,7 +760,7 @@ function RoomList({ game, salon, list, fresh, onJoin, onWatch, busy }: { game: G
     </div>
     <div className="seg viewtoggle" role="tablist">
       <button className={view === 'list' ? 'is-on' : ''} onClick={() => pickView('list')}>▦ {t('hall.list')}</button>
-      <button className={view === 'hall' ? 'is-on' : ''} onClick={() => pickView('hall')}>☕ {t('hall.view')}</button>
+      <button className={view === 'hall' ? 'is-on' : ''} onClick={() => pickView('hall')}><GIcon name="coffee" /> {t('hall.view')}</button>
     </div>
     {!rooms.length && <p className="lobby__empty">{t('online.noTablesFilter')}</p>}
     {view === 'hall' ? (

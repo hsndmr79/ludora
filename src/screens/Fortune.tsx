@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useProfile } from '../net/profile';
 import { play } from '../ui/sfx';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 const SYMBOLS = ['bird', 'road', 'fish', 'ring', 'mountain', 'heart', 'key', 'star', 'tree', 'horse', 'moon', 'eye'] as const;
 const SYMBOL_ICON: Record<string, string> = { bird: '🕊️', road: '🛤️', fish: '🐟', ring: '💍', mountain: '⛰️', heart: '❤️', key: '🗝️', star: '⭐', tree: '🌳', horse: '🐎', moon: '🌙', eye: '🧿' };
@@ -77,7 +78,7 @@ export function CoffeeFortune({ nav }: { nav: Nav }) {
           )}
         </span>
         <span className="fortune__text">
-          <strong>☕ {t('fortune.title')}</strong>
+          <strong><GIcon name="coffee" /> {t('fortune.title')}</strong>
           <small>{stage === 'cup' ? t('fortune.tap') : stage === 'brew' ? t('fortune.brewing') : t('fortune.seen', { s: t(`fortune.sym.${f.symbol}`) })}</small>
         </span>
         {stage === 'open' && <span className="fortune__sym">{SYMBOL_ICON[f.symbol]}</span>}

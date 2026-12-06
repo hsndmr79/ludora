@@ -96,7 +96,7 @@ export function SeasonPassCard() {
     <>
       <button className="spasscard" onClick={() => setOpen(true)}>
         <span className="spasscard__icon" aria-hidden="true">
-          🎫
+          <GIcon name="ticket" className="gicon--lg" />
         </span>
         <span className="spasscard__body">
           <strong>

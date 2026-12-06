@@ -10,6 +10,7 @@ import { Flag } from '../ui/Flag';
 import { ChatPanel } from '../social/ChatPanel';
 import { shareText } from '../net/pi';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 type Tab = 'friends' | 'requests' | 'search' | 'blocked' | 'invite' | 'lobby';
 
@@ -86,7 +87,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
         <span className="frow__meta">
           <strong>
             {p.name} {p.country !== undefined && <Flag code={p.country} size={14} />}
-            {bdayToday(p.birthday) && ' 🎂'}
+            {bdayToday(p.birthday) && <> <GIcon name="cake" /></>}
           </strong>
           <small>
             <i className={`dot ${p.online ? 'dot--on' : ''}`} /> {t('profile.level', { n: p.level })}
@@ -115,7 +116,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
 
       {tab === 'friends' && (
         <>
-          {todays.length > 0 && <p className="okmsg">🎂 {t('friends.birthdayToday', { names: todays.map((f) => f.name).join(', ') })}</p>}
+          {todays.length > 0 && <p className="okmsg"><GIcon name="cake" /> {t('friends.birthdayToday', { names: todays.map((f) => f.name).join(', ') })}</p>}
           {!lists ? (
             <p className="field__hint">{t('online.loading')}</p>
           ) : sorted.length === 0 ? (

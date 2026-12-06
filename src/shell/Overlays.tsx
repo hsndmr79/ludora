@@ -108,7 +108,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
               📢 {it.title}
             </button>
           ) : it.kind === 'birthday' && it.data?.type === 'friendBirthday' ? (
-            <span>🎂 {t('toast.friendBirthday', { name: it.body })}</span>
+            <span><GIcon name="cake" /> {t('toast.friendBirthday', { name: it.body })}</span>
           ) : (
             <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
               ✉️ {t('toast.newMessage')}
@@ -246,7 +246,7 @@ function BirthdayWelcome() {
     <div className="celebrate" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
       <div className="celebrate__box">
         <div className="celebrate__big" aria-hidden="true">
-          🎂🥳
+          <GIcon name="cake" className="gicon--lg" />🥳
         </div>
         <h2>{t('bday.happy', { name: prof?.profile?.name ?? '' })}</h2>
         <p className="celebrate__reward">

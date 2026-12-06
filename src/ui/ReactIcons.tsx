@@ -205,12 +205,22 @@ const DRAW: Record<string, Draw> = {
   ),
 };
 
+/** Gemini ile cizilmis atilan hediyeler (varsa SVG cizim yerine bunlar gosterilir). */
+const PHOTO: Record<string, string> = {
+  '🌹': '/icons/throw-rose.webp',
+  '🍅': '/icons/throw-tomato.webp',
+  '🥚': '/icons/throw-egg.webp',
+  '💋': '/icons/throw-kiss.webp',
+  '☕': '/icons/throw-tea.webp',
+};
+
 export const hasReactIcon = (e: string) => e in DRAW;
 
 /** Parlak tepki simgesi. Cizimi olmayan karakterler icin sistem emojisine duser. */
 export function ReactIcon({ e, size = 36, className = '' }: { e: string; size?: number; className?: string }) {
   const uid = useId().replace(/:/g, '');
   const draw = DRAW[e];
+  if (PHOTO[e]) return <img className={`ricon ${className}`} src={PHOTO[e]} width={size} height={size} alt="" aria-hidden="true" draggable={false} />;
   if (!draw) return <span style={{ fontSize: size * 0.85, lineHeight: 1 }}>{e}</span>;
   return (
     <svg className={`ricon ${className}`} viewBox="-2 -4 68 72" width={size} height={size} aria-hidden="true">

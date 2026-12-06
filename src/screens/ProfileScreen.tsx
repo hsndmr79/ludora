@@ -250,7 +250,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
 
       {memories.length > 0 && (
         <section className="lobby__card">
-          <span className="field__label">🎂 {t('profile.bdayMemories')}</span>
+          <span className="field__label"><GIcon name="cake" /> {t('profile.bdayMemories')}</span>
           <div className="memories">
             {memories.map((m, i) => (
               <span key={i} className="pill">
@@ -326,7 +326,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
         <span className="field__label">{t('profile.birthday')}</span>
         {profile.birthday ? (
           <p>
-            🎂 {new Date(2000, Number(profile.birthday.slice(0, 2)) - 1, Number(profile.birthday.slice(3))).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })}{' '}
+            <GIcon name="cake" /> {new Date(2000, Number(profile.birthday.slice(0, 2)) - 1, Number(profile.birthday.slice(3))).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })}{' '}
             <button className="linkbtn" onClick={() => nav({ name: 'help', section: 'support' })}>
               {t('profile.bdayChange')}
             </button>
