@@ -1,8 +1,10 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type FunctionRegion, type SupabaseClient } from '@supabase/supabase-js';
 import { captureError, crumb } from '../debug/trail';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+/** Veritabaninin bolgesi (Supabase projesi). Proje tasinirsa VITE_SUPABASE_REGION ile degistirilir; 'none' = kapali. */
+const FN_REGION = ((import.meta.env.VITE_SUPABASE_REGION as string | undefined) ?? 'ap-southeast-2').replace('none', '');
 
 /** Cevrimici mod acik (sunucu kuruldu). Kapatmak icin VITE_ONLINE_ENABLED=0. */
 export const onlineAvailable = !!(url && key) && import.meta.env.VITE_ONLINE_ENABLED !== '0';
@@ -55,7 +57,8 @@ export async function callGame<T = any>(op: string, payload: Record<string, unkn
   if (!supabase) throw new GameApiError(0, 'online disabled');
   await ensureSession();
   const started = performance.now();
-  const { data, error } = await supabase.functions.invoke('game', { body: { op, ...payload } });
+  // Oyun fonksiyonu veritabaniyla ayni bolgede calissin (her istekte onlarca DB sorgusu var; uzak bolgede her biri ~300 ms)
+  const { data, error } = await supabase.functions.invoke('game', { body: { op, ...payload }, ...(FN_REGION ? { region: FN_REGION as FunctionRegion } : {}) });
   const ms = Math.round(performance.now() - started);
   if (!error && op !== 'bugReport' && op !== 'tick') crumb('api', `${op} ✓ ${ms}ms`);
   if (error) {
