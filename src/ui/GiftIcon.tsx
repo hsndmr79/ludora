@@ -7,6 +7,8 @@ const DRAWN = new Set([
   'caketray', 'rose', 'heart', 'applause', 'bravo', 'bouquet',
   'pillow', 'tomato', 'splash', 'zzz', 'turtle', 'clock',
   'medal', 'trophy', 'fireworks', 'crown', 'diamondShow', 'punch',
+  'rooster', 'bdayCard', 'bdayBalloons', 'bdayCake', 'bdayFlowers', 'bdayFireworks',
+  'queenCrown', 'kingCrown', 'goldThrone', 'starSky',
 ]);
 
 export function GiftIcon({ id, className = '' }: { id: string; className?: string }) {
