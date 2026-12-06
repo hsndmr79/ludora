@@ -15,10 +15,10 @@ import { TitleIcon } from '../progress/TitleBadge';
 import { compressImage } from '../ui/image';
 import { Framed } from '../shop/cosmetics';
 import { Modal } from '../ui/Modal';
-import { giftOf } from '../server/catalog';
 import type { Nav } from '../App';
 import { ELO_START, skillTier } from '../server/elo';
 import { GIcon } from '../ui/GIcon';
+import { GiftIcon } from '../ui/GiftIcon';
 
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 
@@ -254,7 +254,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
           <div className="memories">
             {memories.map((m, i) => (
               <span key={i} className="pill">
-                {giftOf(m.gift)?.emoji} {t(`gift.${m.gift}`)}
+                <GiftIcon id={m.gift} /> {t(`gift.${m.gift}`)}
                 {m.note ? ` “${m.note}”` : ''}
               </span>
             ))}

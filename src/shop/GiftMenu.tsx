@@ -6,6 +6,7 @@ import { callGame } from '../net/supabase';
 import { useProfile } from '../net/profile';
 import { GIFTS, type GiftKind } from '../server/catalog';
 import { GIcon } from '../ui/GIcon';
+import { GiftIcon } from '../ui/GiftIcon';
 
 const TABS: GiftKind[] = ['treat', 'love', 'show', 'prank', 'birthday'];
 
@@ -57,7 +58,7 @@ export function GiftMenu({ to, roomId, onClose, initialTab }: { to: { id: string
         {list.map((g) => (
           <button key={g.id} className="giftbtn" disabled={busy || gems < g.gems} onClick={() => send(g.id)}>
             <span className="giftbtn__emoji" aria-hidden="true">
-              {g.emoji}
+              <GiftIcon id={g.id} />
             </span>
             <span className="giftbtn__name">{t(`gift.${g.id}`)}</span>
             <span className="giftbtn__price"><GIcon name="gem" /> {g.gems}</span>

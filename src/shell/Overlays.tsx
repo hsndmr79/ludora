@@ -14,6 +14,7 @@ import { giftOf } from '../server/catalog';
 import { shareMoment } from '../progress/shareCard';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
+import { GiftIcon } from '../ui/GiftIcon';
 
 interface Banner {
   id: number;
@@ -101,7 +102,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
             </>
           ) : it.kind === 'gift' ? (
             <span>
-              {giftOf(it.title)?.emoji} {t('toast.gift', { name: it.body, gift: t(`gift.${it.title}`) })}
+              <GiftIcon id={it.title} /> {t('toast.gift', { name: it.body, gift: t(`gift.${it.title}`) })}
             </span>
           ) : it.kind === 'announcement' ? (
             <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
@@ -216,7 +217,7 @@ function BannerTicker() {
       {cur && (
         <div className="ticker" role="status">
           <span className="ticker__text">
-            {g?.emoji}{' '}
+            {g && <GiftIcon id={g.id} />}{' '}
             {cur.data.birthday ? t('banner.birthday', { to: cur.data.toName, from: cur.data.fromName, gift: t(`gift.${cur.data.gift}`) }) : t('banner.gift', { to: cur.data.toName, from: cur.data.fromName, gift: t(`gift.${cur.data.gift}`) })}
           </span>
           {cur.data.to && (

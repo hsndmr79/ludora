@@ -13,6 +13,7 @@ import { play } from '../ui/sfx';
 import { SpectatorToggle } from './SpectatorToggle';
 import { QuickReact } from './QuickReact';
 import { Modal } from '../ui/Modal';
+import { GiftIcon } from '../ui/GiftIcon';
 
 interface Fx {
   id: number;
@@ -48,7 +49,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
         setFx((xs) => [...xs, item]);
         play('gift');
         window.setTimeout(() => setFx((xs) => xs.filter((x) => x.id !== item.id)), 2600);
-        if (def.kind === 'treat') setTreats((m) => ({ ...m, [g.to_id]: [...(m[g.to_id] ?? []), def.emoji].slice(-4) }));
+        if (def.kind === 'treat') setTreats((m) => ({ ...m, [g.to_id]: [...(m[g.to_id] ?? []), g.gift].slice(-4) }));
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `channel=eq.room:${roomId}` }, (p) => {
         const m = p.new as any;
@@ -122,7 +123,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
       <div className="roomfx" aria-hidden="true">
         {fx.map((f) => (
           <div key={f.id} className={`roomfx__item roomfx__item--${f.kind}`}>
-            <span className="roomfx__emoji">{giftOf(f.gift)?.emoji}</span>
+            <span className="roomfx__emoji"><GiftIcon id={f.gift} /></span>
             <span className="roomfx__text">
               {f.fromName} → {f.toName}
             </span>
@@ -152,7 +153,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
                       {s.is_bot && <em className="pill">{t('common.bot')}</em>}
                       {s.user_id === social?.userId && ` (${t('pisti.you')})`}
                     </strong>
-                    {s.user_id && treats[s.user_id] && <small>{treats[s.user_id].join(' ')}</small>}
+                    {s.user_id && treats[s.user_id] && <small>{treats[s.user_id].map((id, i) => <GiftIcon key={i} id={id} />)}</small>}
                   </span>
                 </button>
               </li>
