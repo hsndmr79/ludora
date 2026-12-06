@@ -578,7 +578,7 @@
 html[data-back]:not([data-back='']) .pcard__backimg { display: none; }
 .pcard__backimg { pointer-events: none; }
 
-/* Pisti: salon arka plani (bulanik, koyu); ustte sicak lamba isigi, kenarlar karartilir */
+/* Kagit oyunlari (Pisti, Batak, Poker): salon arka plani (bulanik, koyu); kenarlar karartilir */
 .pisti {
   background:
     radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.15), rgba(10, 6, 3, 0.7) 100%),
@@ -593,4 +593,30 @@ html[data-table=''] .pisti .ptable__felt {
     radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(0, 20, 8, 0.55) 100%),
     url('/tex/felt.webp') center / 320px repeat,
     #1a6e3a !important;
+}
+
+/* Masa kenari: gercek ceviz dokusu + ustte isik, altta golge (sekil ne olursa olsun sarar) */
+.ptable {
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255, 236, 205, 0.3), transparent 45%),
+    radial-gradient(110% 70% at 50% 100%, rgba(0, 0, 0, 0.45), transparent 50%),
+    url('/tex/walnut.webp') center / 260px repeat,
+    #5a3418 !important;
+}
+/* Poker: bordo cuha (varsayilan masa) */
+html:not([data-table]) .poker .ptable__felt,
+html[data-table=''] .poker .ptable__felt {
+  background:
+    radial-gradient(50% 36% at 50% 46%, rgba(255, 228, 200, 0.16), transparent 72%),
+    radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(20, 0, 5, 0.6) 100%),
+    url('/tex/felt-burgundy.webp') center / 320px repeat,
+    #5e1424 !important;
+}
+/* Orta amblem: altin Ludora armasi, cuhaya islenmis gibi soluk */
+.felt-emblem {
+  background: url('/tex/emblem.webp') center / contain no-repeat !important;
+  opacity: 0.3 !important;
+}
+.poker .felt-emblem {
+  opacity: 0.2 !important;
 }
