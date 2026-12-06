@@ -12,7 +12,8 @@ const MIN_PX = 9;
 const MAX_TRACK = 0.18; // em
 const MIN_TRACK = 0.04; // em
 
-export function BrandLogo({ width = 260, className = '' }: { width?: number | string; className?: string }) {
+/** tagline: slogan gosterilsin mi (varsayilan kapali; sadece amblem). */
+export function BrandLogo({ width = 260, className = '', tagline = false }: { width?: number | string; className?: string; tagline?: boolean }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.split('-')[0];
   const text = t('brand.tagline');
@@ -22,7 +23,7 @@ export function BrandLogo({ width = 260, className = '' }: { width?: number | st
   useLayoutEffect(() => {
     const box = boxRef.current;
     const tag = tagRef.current;
-    if (!box || !tag) return;
+    if (!tagline || !box || !tag) return;
     const tracking = !NO_TRACKING.has(lang);
     const fit = () => {
       const w = box.clientWidth;
@@ -49,7 +50,7 @@ export function BrandLogo({ width = 260, className = '' }: { width?: number | st
     // Web yazi tipi yuklenince olculer degisir
     document.fonts?.ready.then(fit).catch(() => {});
     return () => ro.disconnect();
-  }, [text, lang]);
+  }, [text, lang, tagline]);
 
   return (
     <div ref={boxRef} className={`brandlogo ${className}`} style={{ width }}>
@@ -57,11 +58,13 @@ export function BrandLogo({ width = 260, className = '' }: { width?: number | st
         <source srcSet="/ludora-logo.webp" type="image/webp" />
         <img className="brandlogo__img" src="/ludora-logo.png" alt="Ludora" width={597} height={622} decoding="async" />
       </picture>
+      {tagline && (
       <div className="brandlogo__tagwrap">
         <span ref={tagRef} className={`brandlogo__tag ${NO_TRACKING.has(lang) ? 'is-plain' : ''}`} lang={lang} dir={i18n.dir(lang)}>
           {text}
         </span>
       </div>
+      )}
     </div>
   );
 }
