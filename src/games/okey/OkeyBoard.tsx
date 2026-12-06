@@ -438,7 +438,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
             {state.phase === 'gameOver' ? (
               <>
                 <button className="btn btn--ghost" onClick={onExit}>
-                  {t('common.backToMenu')}
+                  {onRestart ? t('common.backToMenu') : t('online.backToLobby')}
                 </button>
                 {state.winner === ME && (
                   <ShareMoment info={{ game: 'okey', won: true, headline: t('share.iWon'), detail: result.kind !== 'draw' ? t(`okey.kind.${result.kind}`) : undefined }} />

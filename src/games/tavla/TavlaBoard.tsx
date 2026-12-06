@@ -553,7 +553,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
             {state.phase === 'matchOver' ? (
               <>
                 <button className="btn btn--ghost" onClick={onExit}>
-                  {t('common.backToMenu')}
+                  {onRestart ? t('common.backToMenu') : t('online.backToLobby')}
                 </button>
                 {state.matchWinner === me && (
                   <ShareMoment

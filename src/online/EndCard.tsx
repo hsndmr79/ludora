@@ -12,6 +12,8 @@ import { CountUp } from '../ui/Celebrate';
 import { skillTier } from '../server/elo';
 import { ShareMoment } from '../ui/ShareMoment';
 
+const AUTO_LOBBY_S = 30;
+
 interface Props {
   room: RoomRow;
   seats: SeatRow[];
@@ -37,6 +39,17 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
     prof?.refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Oyun bitti: 30 sn icinde secim yapilmazsa lobiye donulur (Rovans ya da skorlara bakmak iptal eder)
+  const [left, setLeft] = useState(AUTO_LOBBY_S);
+  useEffect(() => {
+    if (hide || busy) return;
+    if (left <= 0) {
+      onLeave();
+      return;
+    }
+    const id = window.setTimeout(() => setLeft((n) => n - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [left, hide, busy]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (hide || seat < 0) return null;
 
@@ -134,6 +147,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           <button className="btn btn--ghost" onClick={onLeave}>
             {t('fx.toSalon')}
           </button>
+          <small className="endcard__auto">{t('fx.autoLobby', { n: left })}</small>
           <button className="btn btn--ghost btn--sm" onClick={() => setHide(true)}>
             📊 {t('fx.seeScores')}
           </button>

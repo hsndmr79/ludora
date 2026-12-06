@@ -1458,7 +1458,8 @@
     "yourTurn": "Your turn!",
     "throw": "Throw:",
     "throwAt": "throw at whom?",
-    "teaFor": "{{name}} bought you a tea!"
+    "teaFor": "{{name}} bought you a tea!",
+    "autoLobby": "Back to the lobby in {{n}}s"
   },
   "league": {
     "bronze": "Bronze League",

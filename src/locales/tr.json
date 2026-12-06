@@ -1458,7 +1458,8 @@
     "yourTurn": "Sıra sende!",
     "throw": "At:",
     "throwAt": "kime atılsın?",
-    "teaFor": "{{name}} çay ısmarladı!"
+    "teaFor": "{{name}} çay ısmarladı!",
+    "autoLobby": "{{n}} sn sonra lobiye dönülecek"
   },
   "league": {
     "bronze": "Bronz Lig",

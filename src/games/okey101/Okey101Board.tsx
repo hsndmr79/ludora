@@ -567,7 +567,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             {state.phase === 'gameOver' ? (
               <>
                 <button className="btn btn--ghost" onClick={onExit}>
-                  {t('common.backToMenu')}
+                  {onRestart ? t('common.backToMenu') : t('online.backToLobby')}
                 </button>
                 {state.winner !== null && (config.teams ? state.winner % 2 === ME % 2 : state.winner === ME) && (
                   <ShareMoment info={{ game: 'okey101', won: true, headline: t('share.iWon') }} />

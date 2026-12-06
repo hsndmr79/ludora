@@ -7,8 +7,6 @@ import { translateText } from './translate';
 import { GiftMenu } from '../shop/GiftMenu';
 
 // Sohbette hizli emoji secici (en sik kullanilanlar)
-// Tek dokunusla gonderilen hizli tepkiler
-const QUICK = ['👍', '😂', '👏', '🔥', '❤️', '🍀', '😮', '🙏'];
 // Isimden sabit renk (her oyuncu sohbette hep ayni renkte)
 const HUES = [12, 38, 145, 175, 200, 265, 310, 340];
 const hueOf = (s: string) => HUES[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
@@ -131,15 +129,6 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
         })}
       </div>
       {err && <p className="chat__err">{err}</p>}
-      {!readOnly && (
-        <div className="chat__quick">
-          {QUICK.map((e) => (
-            <button key={e} type="button" onClick={() => submit(e)} aria-label={e}>
-              {e}
-            </button>
-          ))}
-        </div>
-      )}
       {!readOnly && emo && (
         <div className="chat__emogrid" role="listbox" aria-label={t('chat.emoji')}>
           {EMOJIS.map((e) => (

@@ -340,7 +340,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
             {view.phase === 'gameOver' ? (
               <>
                 <button className="btn btn--ghost" onClick={onExit}>
-                  {t('common.backToMenu')}
+                  {onRestart ? t('common.backToMenu') : t('online.backToLobby')}
                 </button>
                 {view.winnerSide === mySide && (
                   <ShareMoment info={{ game: 'pisti', won: true, headline: t('share.iWon'), detail: view.totals.join(' – ') }} />

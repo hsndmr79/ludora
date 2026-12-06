@@ -129,6 +129,14 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
     quickRef.current();
   });
 
+  // Masadan cikinca / oyun bitince / masa kapaninca: bu oyunun lobisine, masanin oldugu salona donulur
+  const backToLobby = (sl?: string | null) => {
+    if (sl && sl !== salon) {
+      setSalon(sl as SalonId);
+      setStake(salonOf(sl as SalonId).min);
+    }
+    setLobbyTab('tables');
+  };
   if (watch)
     return (
       <RoomScreen
@@ -136,10 +144,10 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
         roomId={watch.roomId}
         spectator
         handOf={watch.handOf}
-        onLeave={() => {
+        onLeave={(sl) => {
           callGame('unwatch', { roomId: watch.roomId }).catch(() => {});
           setWatch(null);
-          if (spectate) onExit();
+          backToLobby(sl);
         }}
       />
     );
@@ -151,9 +159,9 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
         roomId={roomId}
         joinName={name}
         onRematch={(id) => setRoomId(id)}
-        onLeave={() => {
+        onLeave={(sl) => {
           setRoomId(null);
-          if (initialRoom) onExit();
+          backToLobby(sl);
         }}
       />
     );
@@ -782,9 +790,12 @@ function isFull(r: RoomWithSeats) {
   return r.status !== 'waiting' || r.room_seats.filter((s) => s.user_id || s.is_bot).length >= r.seats;
 }
 
-function RoomScreen({ game, roomId, onLeave, onRematch, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: () => void; onRematch?: (id: string) => void; spectator?: boolean; handOf?: string; joinName?: string }) {
+function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = false, handOf, joinName }: { game: GameId; roomId: string; onLeave: (salon?: string | null) => void; onRematch?: (id: string) => void; spectator?: boolean; handOf?: string; joinName?: string }) {
   const { t, i18n } = useTranslation();
   const live0 = useRoom(roomId);
+  const salonRef = useRef<string | null>(null);
+  if (live0.room?.salon) salonRef.current = live0.room.salon;
+  const onLeave = () => leaveTo(salonRef.current);
   // Davetle (ya da baglantiyla) gelen oyuncu masada degilse otomatik oturur
   const [joinErr, setJoinErr] = useState<string | null>(null);
   const tried = useRef(false);
@@ -815,12 +826,14 @@ function RoomScreen({ game, roomId, onLeave, onRematch, spectator = false, handO
 
   if (live.gone || joinErr) {
     return (
+      <AutoBack onBack={onLeave}>
       <main className="home">
         <p className="home__note">{joinErr ?? t('online.roomGone')}</p>
         <button className="btn" onClick={onLeave}>
           {t('online.backToLobby')}
         </button>
       </main>
+      </AutoBack>
     );
   }
   if (!live.room) return <main className="home"><p className="field__hint">{t('online.loading')}</p></main>;
@@ -928,3 +941,12 @@ function ReadyCheck({ roomId, room, seats, me, now }: { roomId: string; room: Ro
   );
 }
 
+
+/** Masa kapandiginda kisa bir bildirimden sonra kendiliginden lobiye doner. */
+function AutoBack({ onBack, children }: { onBack: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    const id = window.setTimeout(onBack, 3000);
+    return () => window.clearTimeout(id);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return <>{children}</>;
+}
