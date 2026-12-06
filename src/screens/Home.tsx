@@ -13,7 +13,7 @@ import type { Nav } from '../App';
 
 let dailyShownThisSession = false;
 import type { PistiConfig } from '../games/pisti/engine';
-import type { DeckStyle } from '../ui/cards/deck';
+import { DECKS, type DeckStyle } from '../ui/cards/deck';
 import type { TavlaConfig } from '../games/tavla/engine';
 import { DEFAULT_OKEY, type OkeyConfig } from '../games/okey/engine';
 import type { Okey101Config } from '../games/okey101/engine';
@@ -341,7 +341,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
           <div className="field">
             <span className="field__label">{t('home.deck')}</span>
             <div className="seg">
-              {(['classic', 'ludora'] as const).map((d) => (
+              {DECKS.map((d) => (
                 <button key={d} className={deck === d ? 'is-on' : ''} onClick={() => onDeckChange(d)}>
                   {t(`home.deck_${d}`)}
                 </button>

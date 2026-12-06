@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { isRed, type Card, type Rank, type Suit } from '../../games/cards';
 import { SuitGlyph } from './SuitIcon';
-import { classicUrl, useDeck } from './deck';
+import { classicUrl, osmFaceUrl, useDeck } from './deck';
 
 /*
  * Ludora kart seti - ozgun cizim, 2.5D gorunum.
@@ -67,6 +67,14 @@ export function CardDefs() {
           <stop offset="0.5" stopColor="#D9AE4F" />
           <stop offset="1" stopColor="#B4862F" />
         </linearGradient>
+        {/* Osmanli destesi: fildisi kagit + resim cercevesi kirpmasi */}
+        <linearGradient id="osm-paper" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stopColor="#FCF7EA" />
+          <stop offset="1" stopColor="#EFE3C6" />
+        </linearGradient>
+        <clipPath id="osm-faceclip">
+          <rect x="17" y="12" width="66" height="116" rx="2" />
+        </clipPath>
         <clipPath id="ld-backclip">
           <rect x="4" y="4" width="92" height="132" rx="6.5" />
         </clipPath>
@@ -393,6 +401,8 @@ export const PlayingCard = memo(function PlayingCard({ card, faceDown, className
   const deck = useDeck();
   if (faceDown || !card) return <CardBack className={className} title={title} />;
 
+  if (deck === 'osmanli') return <OsmanliCard card={card} className={className} title={title} />;
+
   if (deck === 'classic') {
     return (
       <span className={`pcard pcard--img ${className ?? ''}`} role="img" aria-label={title ?? `${card.rank}${card.suit}`}>
@@ -429,3 +439,70 @@ export const PlayingCard = memo(function PlayingCard({ card, faceDown, className
     </svg>
   );
 });
+
+/* ---------- Osmanli destesi ----------
+   Resimli kartlar (J/Q/K): Gemini portresi. Sayilar, aslar ve kose isaretleri kodla (hatasiz). */
+const OSM_RED = '#A8231B';
+const OSM_BLACK = '#1A2230';
+
+const OsmanliCard = memo(function OsmanliCard({ card, className, title }: { card: Card; className?: string; title?: string }) {
+  const color = isRed(card.suit) ? OSM_RED : OSM_BLACK;
+  const isFace = card.rank === 'J' || card.rank === 'Q' || card.rank === 'K';
+  return (
+    <svg className={`pcard pcard--osm ${className ?? ''}`} viewBox="0 0 100 140" role="img" aria-label={title ?? `${card.rank}${card.suit}`}>
+      <rect x="0.75" y="0.75" width="98.5" height="138.5" rx="9" fill="url(#osm-paper)" />
+      {/* cift altin cizgi */}
+      <rect x="3.4" y="3.4" width="93.2" height="133.2" rx="7" fill="none" stroke="url(#ld-goldline)" strokeWidth="0.9" />
+      <rect x="5.4" y="5.4" width="89.2" height="129.2" rx="5.6" fill="none" stroke="url(#ld-goldline)" strokeOpacity="0.45" strokeWidth="0.45" />
+
+      {isFace ? (
+        <g>
+          <image href={osmFaceUrl(card.rank, card.suit)} x="17" y="12" width="66" height="116" preserveAspectRatio="xMidYMid slice" clipPath="url(#osm-faceclip)" />
+          <rect x="17" y="12" width="66" height="116" rx="2" fill="none" stroke="#8A6420" strokeWidth="0.8" />
+        </g>
+      ) : card.rank === 'A' ? (
+        <OsmAce suit={card.suit} color={color} />
+      ) : (
+        <g>
+          <OsmMedallion />
+          <Pips rank={card.rank} suit={card.suit} color={color} />
+        </g>
+      )}
+
+      <rect x="0.75" y="0.75" width="98.5" height="138.5" rx="9" fill="url(#ld-gloss)" opacity="0.45" />
+      <Index label={card.rank} suit={card.suit} color={color} />
+      <g transform="rotate(180 50 70)">
+        <Index label={card.rank} suit={card.suit} color={color} />
+      </g>
+      <rect x="0.75" y="0.75" width="98.5" height="138.5" rx="9" fill="none" stroke="#C9B48A" strokeWidth="1" />
+    </svg>
+  );
+});
+
+/** Sayi kartlarinda ortada cok soluk altin rozet (Osmanli tezhip havasi). */
+function OsmMedallion() {
+  return (
+    <g opacity="0.22" fill="none" stroke="#B4862F" strokeWidth="0.7">
+      <circle cx="50" cy="70" r="22" />
+      <circle cx="50" cy="70" r="18.5" strokeDasharray="1.2 2" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <path key={i} d="M50 44 C53 48 53 51 50 54 C47 51 47 48 50 44 Z" transform={`rotate(${i * 45} 50 70)`} />
+      ))}
+    </g>
+  );
+}
+
+/** As: altin tezhipli madalyon icinde buyuk sembol. */
+function OsmAce({ suit, color }: { suit: Suit; color: string }) {
+  const big = suit === 'S' ? 40 : 34;
+  return (
+    <g>
+      <circle cx="50" cy="70" r="31" fill="#FFF9EC" stroke="url(#ld-goldline)" strokeWidth="1.6" />
+      <circle cx="50" cy="70" r="27.5" fill="none" stroke="url(#ld-goldline)" strokeWidth="0.6" strokeDasharray="1.4 1.8" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <path key={i} d="M50 34 C52.6 37 52.6 39.4 50 41.6 C47.4 39.4 47.4 37 50 34 Z" fill="url(#ld-goldline)" opacity="0.85" transform={`rotate(${i * 30} 50 70)`} />
+      ))}
+      <SuitGlyph suit={suit} x={50 - big / 2} y={70 - big / 2} size={big} fill={color} />
+    </g>
+  );
+}

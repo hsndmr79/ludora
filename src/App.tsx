@@ -110,8 +110,8 @@ export default function App() {
   return (
     <DeckContext.Provider value={deck}>
       <CardDefs />
-      {location.hash === '#kartlar' || location.hash === '#kartlar-ludora' ? (
-        <DeckContext.Provider value={location.hash === '#kartlar-ludora' ? 'ludora' : 'classic'}>
+      {location.hash.startsWith('#kartlar') ? (
+        <DeckContext.Provider value={location.hash === '#kartlar-ludora' ? 'ludora' : location.hash === '#kartlar-osmanli' ? 'osmanli' : 'classic'}>
           <CardSheet />
         </DeckContext.Provider>
       ) : (

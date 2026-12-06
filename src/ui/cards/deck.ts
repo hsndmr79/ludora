@@ -5,16 +5,18 @@ import type { Card } from '../../games/cards';
  * Kart deseni secimi.
  * - classic: Klasik Ingiliz/Amerikan deste - Chris Aguilar, LGPL-3.0 (bkz. THIRD_PARTY_NOTICES.md)
  * - ludora:  Ludora'nin ozgun destesi
+ * - osmanli: Osmanli sarayi destesi (resimli kartlar Gemini ile cizildi, sayilar/semboller kodla)
  */
-export type DeckStyle = 'classic' | 'ludora';
-export const DEFAULT_DECK: DeckStyle = 'classic';
+export type DeckStyle = 'osmanli' | 'classic' | 'ludora';
+export const DECKS: readonly DeckStyle[] = ['osmanli', 'classic', 'ludora'];
+export const DEFAULT_DECK: DeckStyle = 'osmanli';
 
 const KEY = 'ludora.deck';
 
 export function loadDeck(): DeckStyle {
   try {
     const v = localStorage.getItem(KEY);
-    return v === 'ludora' || v === 'classic' ? v : DEFAULT_DECK;
+    return v && (DECKS as readonly string[]).includes(v) ? (v as DeckStyle) : DEFAULT_DECK;
   } catch {
     return DEFAULT_DECK;
   }
@@ -46,9 +48,15 @@ let preloaded = false;
 export function preloadClassic() {
   if (preloaded) return;
   preloaded = true;
-  for (const url of Object.values(files)) {
+  const osm = ['J', 'Q', 'K'].flatMap((r) => ['S', 'H', 'D', 'C'].map((s) => osmFaceUrl(r, s)));
+  for (const url of [...osm, ...Object.values(files)]) {
     const img = new Image();
     img.decoding = 'async';
     img.src = url;
   }
+}
+
+/** Osmanli destesi: resimli kart portresi (public/cards/osm/<rank><suit>.webp). */
+export function osmFaceUrl(rank: string, suit: string): string {
+  return `/cards/osm/${rank}${suit}.webp`;
 }
