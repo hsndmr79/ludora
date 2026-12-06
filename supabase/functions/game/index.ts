@@ -48,7 +48,8 @@ async function sha256(text: string) {
 }
 let clubWeekChecked = '';
 /** Bu kadar sure "buradayim" demeyen oyuncunun yerine hemen bot gecer (sonuc yine o oyuncuya yazilir). */
-const DISCONNECT_MS = 25_000;
+/** Bu kadar sure sinyal gelmeyen oyuncunun yerine bot gecer (telefonda kisa kopmalar olagan: hemen degil). */
+const DISCONNECT_MS = 45_000;
 /** Masa dolunca 10 sn geri sayim; sayim bitince oyun kendiliginden baslar (biri kalkarsa sayim durur). */
 const READY_MS = 10_000;
 /** Oyun bittikten sonra "Devam Et" icin taninan sure (istemci 15 sn gosterir; ag gecikmesi payi). */
@@ -146,7 +147,8 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     if (!deadline) deadline = new Date(Date.now() + TURN_SECONDS * 1000).toISOString();
   }
   else if (turn === null && !adapter.isOver(state)) deadline = new Date(Date.now() + BETWEEN_HANDS_SECONDS * 1000).toISOString();
-  await admin.from('room_state').upsert({ room_id: room.id, version, public: adapter.publicView(state, prevState), turn_deadline: deadline, updated_at: new Date().toISOString() });
+  const pub = adapter.publicView(state, prevState);
+  await admin.from('room_state').upsert({ room_id: room.id, version, public: pub, turn_deadline: deadline, updated_at: new Date().toISOString() });
   const hands = seats.filter((s) => s.user_id && !s.is_bot).map((s) => ({ room_id: room.id, user_id: s.user_id, version, hand: adapter.privateView(state, s.seat) }));
   if (hands.length) await admin.from('room_hands').upsert(hands);
   // El izleyen izleyiciler (izin veren oyuncunun eli; turnuvada kapali)
@@ -164,7 +166,8 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     await settle(room.id, state);
   }
   else await admin.from('rooms').update({ updated_at: new Date().toISOString() }).eq('id', room.id);
-  return true;
+  // Hamleyi yapan istemci yeni durumu hemen gostersin (canli bildirim + yeniden okuma beklemesin)
+  return { version, pub, deadline };
 }
 
 async function startGame(room: any, seats: any[]) {
@@ -868,12 +871,13 @@ Deno.serve(async (req) => {
       const next = adapter.act(priv.state, mine.seat, body.action, cryptoRng);
       const ok = await saveState(room, seats, priv.version, next, priv.state, { seat: mine.seat, by: 'user', action: body.action });
       if (!ok) throw new HttpError(409, 'state changed, retry');
+      const fresh = { version: ok.version, pub: ok.pub, deadline: ok.deadline, hand: adapter.privateView(next, mine.seat), over: adapter.isOver(next) };
       await admin.from('room_seats').update({ last_seen: new Date().toISOString() }).eq('room_id', room.id).eq('seat', mine.seat);
       // Yanit hemen donsun; botlar arka planda oynasin
       // @ts-ignore EdgeRuntime Supabase'de tanimli
       if (typeof EdgeRuntime !== 'undefined') EdgeRuntime.waitUntil(runBots(room.id));
       else await runBots(room.id);
-      return json(req, { ok: true });
+      return json(req, { ok: true, room: body.roomId, ...fresh });
     }
 
     if (op === 'ready') {

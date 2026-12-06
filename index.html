@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0D3B34" />
+    <!-- Site zaten koyu: Samsung Internet / Chrome "karanlik mod"u renkleri kendisi degistirmesin
+         (kart yuzleri koyulasip kupa-karo / maca-sinek karisiyor, tavla pullari ayni renge donuyordu) -->
+    <meta name="color-scheme" content="dark light" />
+    <meta name="darkreader-lock" />
+    <style>
+      :root { color-scheme: dark; }
+      @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/ludora-icon.svg" />
     <link rel="apple-touch-icon" href="/ludora-icon-512.png" />
     <title>Ludora</title>

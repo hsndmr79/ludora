@@ -1,9 +1,9 @@
 // Cevrimici Tavla: zarlar ve hamleler sunucuda.
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../../net/supabase';
 import type { RoomLive } from '../../net/rooms';
-import type { Move, Player, TavlaState } from './engine';
+import { move as applyMove, type Move, type Player, type TavlaState } from './engine';
 import { TavlaBoard } from './TavlaBoard';
 import { useGameSounds } from '../../ui/useGameSounds';
 import { useBugSnapshot } from '../../debug/bugs';
@@ -21,7 +21,21 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
   // 🐞 test donemi: hata bildiriminde o anki masa durumu
   useBugSnapshot(() => ({ game: 'tavla', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
   const [error, setError] = useState<string | null>(null);
-  const state = live.pub!;
+  // Yaptigim ama sunucunun henuz onaylamadigi hamleler: ekranda hemen oynanir (pul beklemeden gider)
+  const [pending, setPending] = useState<Move[]>([]);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  /** Bir hamle reddedilince sirada bekleyenler gonderilmez. */
+  const gen = useRef(0);
+  const server = live.pub!;
+  const state = useMemo(() => {
+    let st = server;
+    try {
+      for (const m of pending) st = applyMove(st, m);
+      return st;
+    } catch {
+      return server;
+    }
+  }, [server, pending]);
   const me = (live.mySeat ?? 0) as Player;
   useGameSounds('tavla', live.pub, me);
   const opp = (1 - me) as Player;
@@ -41,6 +55,25 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
       setBusy(false);
     }
   };
+  /** Pul hamlesi: once ekranda, sonra sirayla sunucuya. */
+  const sendMove = (m: Move) => {
+    setError(null);
+    setPending((p) => [...p, m]);
+    const g = gen.current;
+    queue.current = queue.current.then(async () => {
+      if (g !== gen.current) return;
+      try {
+        await callGame('act', { roomId, action: { type: 'move', move: m } });
+        setPending((p) => p.slice(1));
+      } catch {
+        // reddedildi: bekleyenleri at, masa sunucudaki haline donsun
+        gen.current++;
+        setPending([]);
+        setError(t('online.moveFailed'));
+        live.refresh?.();
+      }
+    });
+  };
 
   const autopilot = useAutopilot(live as any, roomId);
   const leave = async () => {
@@ -56,7 +89,7 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
         names={names}
         bots={bots}
         onRoll={() => send({ type: 'roll' })}
-        onMove={(m: Move) => send({ type: 'move', move: m })}
+        onMove={sendMove}
         onExit={leave}
         leaveText={t('online.leaveText')}
         deadline={live.deadline}

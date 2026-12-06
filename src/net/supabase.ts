@@ -76,15 +76,34 @@ export class GameApiError extends Error {
   }
 }
 
+/** Hamle ('act') yaniti: sunucunun kaydettigi yeni durum. */
+export interface ActResult {
+  room: string;
+  version: number;
+  pub: unknown;
+  deadline: string | null;
+  hand: unknown;
+  over: boolean;
+}
+export const actListeners = new Set<(r: ActResult) => void>();
+
 /** Sunucudaki "game" fonksiyonunu cagirir. */
 export async function callGame<T = any>(op: string, payload: Record<string, unknown>): Promise<T> {
   if (!supabase) throw new GameApiError(0, 'online disabled');
   await ensureSession();
   const started = performance.now();
   // Oyun fonksiyonu veritabaniyla ayni bolgede calissin (her istekte onlarca DB sorgusu var; uzak bolgede her biri ~300 ms)
-  const { data, error } = await supabase.functions.invoke('game', { body: { op, ...payload }, ...(FN_REGION ? { region: FN_REGION as FunctionRegion } : {}) });
+  const invoke = () => supabase!.functions.invoke('game', { body: { op, ...payload }, ...(FN_REGION ? { region: FN_REGION as FunctionRegion } : {}) });
+  let { data, error } = await invoke();
+  // Telefonda anlik baglanti kopmasi: istek hic gidemediyse (sunucu yaniti yok) kisa bir beklemeyle tekrar dene
+  for (let i = 0; i < 2 && error && !(error as { context?: Response }).context; i++) {
+    await new Promise((r) => setTimeout(r, 700 * (i + 1)));
+    ({ data, error } = await invoke());
+  }
   const ms = Math.round(performance.now() - started);
   if (!error && op !== 'bugReport' && op !== 'tick') crumb('api', `${op} ✓ ${ms}ms`);
+  // Hamle yaniti yeni masa durumunu da getirir: masa ekrani hemen guncellensin
+  if (!error && op === 'act' && data && typeof data === 'object' && 'room' in data) for (const l of actListeners) l(data as ActResult);
   if (error) {
     let msg = error.message;
     let status = 500;

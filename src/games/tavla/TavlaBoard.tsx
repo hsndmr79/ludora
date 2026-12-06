@@ -174,11 +174,13 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   }, [state.gameNo]);
 
   // Zar animasyonu ve "hamle yok" uyarisi
-  const lastRolled = useRef(state.rolled);
+  // Zar sadece gercekten yeni atis olunca atilir (sunucudan ayni durumun yeni kopyasi gelince degil)
+  const rollId = `${state.gameNo}:${state.rollNo ?? state.rolled.join('-') + ':' + state.turn}`;
+  const lastRolled = useRef(rollId);
   useEffect(() => {
-    if (state.rolled !== lastRolled.current && state.rolled.length) setRollKey((k) => k + 1);
-    lastRolled.current = state.rolled;
-  }, [state.rolled]);
+    if (rollId !== lastRolled.current && state.rolled.length) setRollKey((k) => k + 1);
+    lastRolled.current = rollId;
+  }, [rollId, state.rolled.length]);
   const lastPassed = useRef(state.passed);
   useEffect(() => {
     if (state.passed !== null && state.passed !== lastPassed.current) say(state.passed === me ? t('tavla.youPass') : t('tavla.oppPass', { name: names[opp] }));

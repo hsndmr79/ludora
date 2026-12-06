@@ -48,7 +48,8 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
   const [showHelp, setShowHelp] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
   const [now, setNow] = useState(() => Date.now());
-  const [shownTrick, setShownTrick] = useState<{ cards: TrickCard[]; winner: number; key: number } | null>(null);
+  /** Masada gosterimi biten (kazanana kaymis) elin hamle numarasi. */
+  const [doneTrick, setDoneTrick] = useState<number | null>(null);
   const [moment, setMoment] = useState<{ k: number; text: string; tone: 'gold' | 'red' | 'green' } | null>(null);
   const disp = (seat: number) => (seat - mySeat + PLAYERS) % PLAYERS;
   const pos = (seat: number) => POS[disp(seat)];
@@ -71,18 +72,18 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
     seen.current = state.moves;
     setSelected(null);
     const ev = state.lastEvent;
-    if (ev?.type === 'trick' && state.lastTrick) setShownTrick({ ...state.lastTrick, key: state.moves });
     if (ev?.type === 'trump' && ev.suit) setMoment({ k: state.moves, text: `${t('batak.trump')}: ${t(`batak.suit.${ev.suit}`)}`, tone: 'gold' });
   }, [state.moves]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Biten el ayni cizimde dogrudan durumdan okunur (arada bos kare olmasin: yoksa kartlar bastan canlanir).
+  // Kartlar kisa sure masada kalir, sonra kazanana kayar; yeni el baslayinca zaten kalkar.
+  const shownTrick: { cards: TrickCard[]; winner: number; key: number } | null =
+    !state.trick.length && state.lastEvent?.type === 'trick' && state.lastTrick && doneTrick !== state.moves ? { ...state.lastTrick, key: state.moves } : null;
   useEffect(() => {
     if (!shownTrick) return;
-    const id = window.setTimeout(() => setShownTrick((s) => (s?.key === shownTrick.key ? null : s)), 1500);
+    const k = shownTrick.key;
+    const id = window.setTimeout(() => setDoneTrick(k), 1500);
     return () => window.clearTimeout(id);
-  }, [shownTrick]);
-  // Yeni el baslayinca eski el masadan kalkar
-  useEffect(() => {
-    if (state.trick.length) setShownTrick(null);
-  }, [state.trick.length]);
+  }, [shownTrick?.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const myTurn = state.turn === mySeat && !busy;
   const playing = state.phase === 'play';
@@ -150,7 +151,8 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
                 <small>{t('batak.trump')}</small>
               </div>
             )}
-            <div className={`btrick ${sweepTo ? `btrick--sweep btrick--to-${sweepTo}` : ''}`} key={sweepTo ? `s${shownTrick!.key}` : 'live'}>
+            {/* Ayni kutu kalir (yeniden olusturulmaz): onceki 3 kart tekrar "atilmis" gibi canlanmasin; sadece toplanma eklenir */}
+            <div className={`btrick ${sweepTo ? `btrick--sweep btrick--to-${sweepTo}` : ''}`} key="trick">
               {trick.map((tc) => (
                 <div key={tc.card.id} className={`btrick__card btrick__card--${pos(tc.seat)} ${shownTrick && !state.trick.length && tc.seat === shownTrick.winner ? 'is-win' : ''}`}>
                   <PlayingCard card={tc.card} />

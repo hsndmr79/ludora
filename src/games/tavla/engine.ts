@@ -53,6 +53,8 @@ export interface TavlaState {
   passed: Player | null;
   lastResult: GameResult | null;
   matchWinner: Player | null;
+  /** Kacinci zar atisi (ekran zari sadece bu artinca atar; eski kayitlarda yok). */
+  rollNo?: number;
 }
 
 export class TavlaError extends Error {}
@@ -122,6 +124,7 @@ function startGame(prev: TavlaState, rng: Rng): TavlaState {
     phase: 'moving',
     gameNo: prev.gameNo + 1,
     opening: [a, b],
+    rollNo: (prev.rollNo ?? 0) + 1,
     movesThisTurn: [],
     passed: null,
     lastResult: null,
@@ -139,7 +142,7 @@ export function roll(state: TavlaState, rng: Rng, forced?: [number, number]): Ta
   if (state.phase !== 'rolling') throw new TavlaError('not rolling phase');
   const [a, b] = forced ?? [rollDie(rng), rollDie(rng)];
   const dice = a === b ? [a, a, a, a] : [a, b];
-  const s: TavlaState = { ...state, dice, rolled: [a, b], phase: 'moving', movesThisTurn: [], passed: null, opening: null };
+  const s: TavlaState = { ...state, dice, rolled: [a, b], phase: 'moving', movesThisTurn: [], passed: null, opening: null, rollNo: (state.rollNo ?? 0) + 1 };
   if (legalMoves(s).length === 0) return endTurn({ ...s, passed: s.turn });
   return s;
 }

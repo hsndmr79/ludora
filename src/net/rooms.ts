@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { callGame, ensureSession, supabase } from './supabase';
+import { actListeners, callGame, ensureSession, supabase, type ActResult } from './supabase';
 
 export interface RoomRow {
   id: string;
@@ -138,6 +138,21 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
     });
   }, [roomId]);
 
+  // Kendi hamlemin yaniti: yeni durum hemen ekrana (canli bildirim ve yeniden okuma beklenmez)
+  useEffect(() => {
+    const on = (r: ActResult) => {
+      if (r.room !== roomId) return;
+      setLive((prev) => {
+        if (!prev.room || r.version <= prev.version) return prev;
+        return { ...prev, pub: r.pub as P, version: r.version, deadline: r.deadline ? new Date(r.deadline).getTime() : null, hand: (r.hand as Hd) ?? prev.hand };
+      });
+    };
+    actListeners.add(on);
+    return () => {
+      actListeners.delete(on);
+    };
+  }, [roomId]);
+
   useEffect(() => {
     if (!supabase) return;
     load();
@@ -173,14 +188,18 @@ export function useRoom<P = any, Hd = any>(roomId: string): RoomLive<P, Hd> & { 
         (r.status === 'waiting' && (r.ready_at ? new Date(r.ready_at).getTime() <= now : new Date(r.bots_at).getTime() <= now)) ||
         (r.status === 'playing' && live.deadline !== null && live.deadline <= now) ||
         (away && now - lastBeat.current > 3000);
-      // Oturan oyuncu 8 sn'de bir "buradayim" der (25 sn sessiz kalanin yerine bot gecer; geri gelince koltuguna doner)
+      // Oturan oyuncu 8 sn'de bir "buradayim" der (45 sn sessiz kalanin yerine bot gecer; geri gelince koltuguna doner)
       const beat = live.mySeat !== null && r.status !== 'finished' && now - lastBeat.current > 8_000;
       if (due || beat) {
         lastBeat.current = now;
         const t0 = performance.now();
         callGame('tick', { roomId })
           .then(() => setPing(Math.round(performance.now() - t0)))
-          .catch(() => setPing(-1));
+          .catch(() => {
+            setPing(-1);
+            // sinyal gidemedi: 8 sn beklemeden bir sonraki turda tekrar dene (koltuk bota gecmesin)
+            lastBeat.current = 0;
+          });
       }
     }, 2500);
     return () => window.clearInterval(id);
