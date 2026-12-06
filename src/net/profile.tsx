@@ -51,6 +51,9 @@ export interface Flags {
   dailyCup?: boolean;
   seasonPass?: boolean;
   league?: boolean;
+  /** Oyunlar (false = gizli; Pi incelemesi icin kapatilabilir) */
+  gamePoker?: boolean;
+  gameRulet?: boolean;
 }
 
 export interface DailyInfo {

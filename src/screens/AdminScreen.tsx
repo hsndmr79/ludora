@@ -414,6 +414,8 @@ const FEATURES: [string, string][] = [
   ['seasonPass', 'Sezon kartı'],
   ['league', 'Lig kartı (Bronz lig vb.)'],
   ['piLogin', 'Pi ile giriş düğmesi'],
+  ['gamePoker', 'Poker oyunu'],
+  ['gameRulet', 'Çarpan Rulet oyunu'],
 ];
 
 function Config() {

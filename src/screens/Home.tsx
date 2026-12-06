@@ -146,7 +146,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
 
       <h1 className="home__title home__title--sr">{t('home.games')}</h1>
       <div className="gamegrid">
-        {GAMES.map((g) => (
+        {GAMES.filter((g) => !((g.id === 'poker' && prof?.flags?.gamePoker === false) || (g.id === 'rulet' && prof?.flags?.gameRulet === false))).map((g) => (
           <button
             key={g.id}
             className={`gametile gametile--${g.id}${GAME_PHOTOS.has(g.id) ? ' gametile--photo' : ''}`}

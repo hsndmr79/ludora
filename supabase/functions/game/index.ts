@@ -765,6 +765,8 @@ Deno.serve(async (req) => {
       const prof = await getOrCreateProfile(user);
       gate(prof);
       const cfg = await getConfig();
+      // Yonetim panelinden kapatilan oyun icin yeni masa acilmaz
+      if ((body.game === 'poker' && cfg.flags.gamePoker === false) || (body.game === 'rulet' && cfg.flags.gameRulet === false)) throw new HttpError(403, 'game:disabled');
       const salon = salonOf(body.salon, cfg.economy.salons);
       const stake = cfg.economy.model === 'c' ? 0 : clampStake(salon, body.stake ?? salon.min);
       checkSalon(salon, prof, stake);
@@ -790,6 +792,10 @@ Deno.serve(async (req) => {
       const mine = seats.find((s) => s.user_id === user.id);
       if (mine) return json(req, { roomId: room.id, seat: mine.seat });
       if (room.status !== 'waiting') throw new HttpError(409, 'room not open');
+      if (room.game === 'poker' || room.game === 'rulet') {
+        const f = (await getConfig()).flags;
+        if ((room.game === 'poker' && f.gamePoker === false) || (room.game === 'rulet' && f.gameRulet === false)) throw new HttpError(403, 'game:disabled');
+      }
       const { data: secret } = await admin.from('room_secrets').select('pass_hash').eq('room_id', room.id).maybeSingle();
       if (secret && secret.pass_hash !== (await sha256(`${room.pass_room ?? room.id}:${String(body.password ?? '').slice(0, 16)}`))) {
         // Masa sahibinin davet ettigi oyuncu sifre sormadan oturur (son 30 dk icindeki davet)
