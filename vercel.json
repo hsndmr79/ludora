@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/validation-key.txt", "destination": "https://xjfgwcpsazfviekdcmuc.supabase.co/functions/v1/pi-key" }
+  ]
+}
