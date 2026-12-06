@@ -2,6 +2,7 @@
 // oyuncunun adi ve basarisiyla sik bir gorsel kart uretir; davet baglantisiyla paylasilir.
 import { shareText } from '../net/pi';
 
+import { drawIcon } from '../ui/emojiCanvas';
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -29,8 +30,7 @@ export async function makeShareImage(opts: { headline: string; name: string; emo
   roundRect(ctx, 40, 40, 1000, 1000, 60);
   ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.font = '220px system-ui, "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-  ctx.fillText(opts.emoji, 540, 420);
+  await drawIcon(ctx, opts.emoji, 540, 340, 250);
   ctx.fillStyle = '#f6ebd9';
   ctx.font = '800 64px system-ui, sans-serif';
   wrap(ctx, opts.headline, 540, 560, 900, 76);

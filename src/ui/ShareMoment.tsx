@@ -7,7 +7,7 @@ import { useProfile } from '../net/profile';
 import { inPiBrowser, shareText } from '../net/pi';
 
 import { Emo } from './Emoji';
-const GAME_ICON: Record<string, string> = { okey: '🀄', okey101: '💯', tavla: '🎲', pisti: '🃏', batak: '♠️', poker: '💰' };
+import { drawIcon, fillEmojiLine } from './emojiCanvas';
 const GAME_COLOR: Record<string, [string, string]> = {
   okey: ['#0f5a3a', '#06301f'],
   okey101: ['#5a1f6e', '#2a0c36'],
@@ -88,8 +88,7 @@ export async function drawMoment(m: MomentInfo, name: string, gameName: string, 
   ctx.font = '600 38px system-ui, sans-serif';
   ctx.fillText(gameName, W / 2, 215);
 
-  ctx.font = '260px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
-  ctx.fillText(m.won ? '🏆' : GAME_ICON[m.game] ?? '🎲', W / 2, 480);
+  await drawIcon(ctx, m.won ? '/icons/trophy.webp' : `/icons/game-${m.game}.webp`, W / 2, 390, 270);
 
   ctx.fillStyle = m.won ? '#f6d36b' : '#ffffff';
   ctx.font = '900 110px system-ui, sans-serif';
@@ -98,7 +97,7 @@ export async function drawMoment(m: MomentInfo, name: string, gameName: string, 
   if (m.detail) {
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
     ctx.font = '600 48px system-ui, sans-serif';
-    wrap(ctx, m.detail, W / 2, 900, W - 200, 60);
+    await fillEmojiLine(ctx, m.detail, W / 2, 900, 48);
   }
 
   ctx.fillStyle = 'rgba(0,0,0,0.3)';

@@ -7,6 +7,7 @@ import { callGame } from '../net/supabase';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Modal } from '../ui/Modal';
 
+import { Emo } from '../ui/Emoji';
 type Tab = 'summary' | 'reports' | 'users' | 'tickets' | 'config' | 'announce' | 'ai' | 'events' | 'log';
 const TABS: [Tab, string][] = [
   ['summary', 'Özet'],
@@ -200,7 +201,7 @@ function Reports() {
               <button className="frow__who" onClick={() => setOpen(r)}>
                 <span className="frow__meta">
                   <strong>
-                    {r.priority === 'urgent' ? '🚨 ACİL · ' : r.priority === 'high' ? '⚠️ ' : ''}
+                    {r.priority === 'urgent' ? <><Emo e="🚨" /> ACİL · </> : r.priority === 'high' ? <><Emo e="⚠️" /> </> : ''}
                     {CAT_TR[r.category] ?? r.category}
                   </strong>
                   <small>
@@ -303,7 +304,7 @@ function Users() {
           <li key={u.id} className="roomlist__item">
             <div className="frow__meta">
               <strong>
-                {u.name} {u.role === 'admin' && '🛠️'}
+                {u.name} {u.role === 'admin' && <Emo e="🛠️" />}
               </strong>
               <small>
                 Pi: {u.pi ?? '-'} · Çip {fmt(Number(u.chips))} · Elmas {u.gems} · FP {u.fairPlay} · {u.country ?? '??'}
@@ -649,7 +650,7 @@ function Ai() {
             {report.alerts?.length > 0 && (
               <ul className="alerts">
                 {report.alerts.map((a: string, i: number) => (
-                  <li key={i}>⚠️ {a}</li>
+                  <li key={i}><Emo e="⚠️" /> {a}</li>
                 ))}
               </ul>
             )}
@@ -675,7 +676,7 @@ function Ai() {
       </section>
       {hist.map((h, i) => (
         <section key={i} className="lobby__card">
-          <strong>❓ {h.question}</strong>
+          <strong><Emo e="❓" /> {h.question}</strong>
           <p className="aianswer">{h.answer}</p>
           <Proposals list={h.proposals} onDone={() => {}} />
         </section>
