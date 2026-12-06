@@ -1706,5 +1706,8 @@
     "legal": "Sezon Kartı yalnızca oyun içi çip, elmas ve kozmetik verir. Gerçek para, Pi veya kripto değeri yoktur; Pi’ye çevrilemez, devredilemez. Altın yol elmasla açılır, sezon bitince sona erer ve harcanan elmas iade edilmez. Alınmayan ödüller sezon sonunda düşer.",
     "item": "Eşya: {{name}}",
     "open": "Sezon Kartı"
+  },
+  "brand": {
+    "tagline": "ONLINE OYUN SALONU"
   }
 }

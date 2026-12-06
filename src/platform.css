@@ -813,3 +813,21 @@ html[data-night='1'] .hall__wall { background: repeating-linear-gradient(90deg, 
 html[data-night='1'] .hall__floor { box-shadow: inset 0 0 60px rgba(0, 0, 0, .45); }
 html[data-night='1'] .hall__floor::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(255, 196, 92, .22), transparent 70%); pointer-events: none; }
 html[data-night='1'] .hall__window::after { content: '🌙'; display: block; font-size: 12px; text-align: right; padding-right: 2px; }
+/* ===== Ludora amblemi + cevrilebilir slogan ===== */
+.brandlogo { position: relative; max-width: 100%; margin: 0 auto; container-type: inline-size; }
+.brandlogo__img { display: block; width: 100%; height: auto; }
+/* Slogan alani: "LUDORA" yazisinin alt kenari (%78) ile alttaki madalyon arasindaki lacivert serit */
+.brandlogo__tagwrap { position: absolute; left: 50%; top: 78%; width: 70%; transform: translateX(-50%); margin-top: clamp(2px, 1.2cqw, 12px); display: flex; justify-content: center; pointer-events: none; }
+.brandlogo__tag {
+  display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-align: center;
+  min-height: 1.2em; line-height: 1.2;
+  font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', Georgia, 'Times New Roman', serif;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em;
+  color: #e8c374;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75), 0 0 10px rgba(243, 210, 138, 0.22);
+}
+/* Harf araligi son harften sonra da bosluk birakir: gorsel ortalama icin dengelenir */
+.brandlogo__tag:not(.is-plain) { padding-inline-start: 0.18em; }
+.brandlogo__tag.is-plain { letter-spacing: 0; font-family: inherit; }
+.home__hero { display: flex; justify-content: center; margin: 4px 0 10px; }
+.gate .brandlogo { margin-bottom: 4px; }

@@ -1,4 +1,5 @@
 // Ilk giris: Kullanim Sartlari ve Gizlilik Politikasi onaylanmadan oynanamaz. 18+ bilgisi.
+import { BrandLogo } from '../ui/BrandLogo';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../net/supabase';
@@ -24,7 +25,7 @@ export function TermsGate({ onOpen, legalRoute, onBack }: { onOpen: (p: LegalPag
   };
   return (
     <main className="home gate">
-      <img src="/ludora-icon.svg" alt="" width={88} height={88} className="gate__logo" />
+      <BrandLogo width="min(62vw, 240px)" />
       <h1 className="gate__title">{t('gate.welcome')}</h1>
       <p className="gate__text">{t('gate.intro')}</p>
       <ul className="gate__list">

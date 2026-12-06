@@ -1706,5 +1706,8 @@
     "legal": "The Season Pass only gives in-game chips, gems and cosmetics. It has no real money, Pi or crypto value and cannot be converted to Pi or transferred. Gold is unlocked with gems, ends with the season, and spent gems are not refunded. Unclaimed rewards expire at season end.",
     "item": "Item: {{name}}",
     "open": "Season Pass"
+  },
+  "brand": {
+    "tagline": "ONLINE GAME LOUNGE"
   }
 }

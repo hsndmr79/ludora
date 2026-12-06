@@ -1,3 +1,4 @@
+import { BrandLogo } from '../ui/BrandLogo';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
@@ -99,6 +100,10 @@ export function Home({ deck, onDeckChange, nav }: Props) {
           </svg>
         </button>
       </header>
+
+      <div className="home__hero">
+        <BrandLogo width="min(80vw, 320px)" />
+      </div>
 
       {onlineAvailable && prof?.flags?.piLogin && prof.profile && !prof.profile.verified && (
         <button
