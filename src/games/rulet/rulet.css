@@ -10,7 +10,8 @@
   overflow: hidden;
   color: #f6ebd9;
   background:
-    radial-gradient(120% 70% at 50% 35%, #146c46 0%, #0b4a2f 55%, #05261a 100%);
+    radial-gradient(120% 70% at 50% 35%, rgba(20, 108, 70, 0.15) 0%, rgba(5, 38, 26, 0.55) 100%),
+    url('/rulet/felt.webp') center / cover #0b4a2f;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -29,13 +30,17 @@
 
 /* ---- ust bolum: cark + bilgi */
 .rl-top {
+  position: relative;
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 8px 10px 4px;
+  min-height: 124px;
+  padding: 8px 10px 4px 132px;
 }
 .rl-wheel {
-  position: relative;
+  position: absolute;
+  left: 10px;
+  top: 8px;
   flex: none;
   width: 112px;
   height: 112px;
@@ -62,8 +67,8 @@
 @keyframes rl-pop { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } }
 @keyframes rl-fade { from { opacity: 0; } }
 .rl-wheel__svg { width: 100%; height: 100%; display: block; }
-.rl-wheel__num { font: 800 7.5px system-ui, sans-serif; fill: #fff; }
-.rl-wheel__num.is-lit { fill: #fff6a8; paint-order: stroke; stroke: #2a7cff; stroke-width: 1.6px; }
+.rl-wheel__num { font: 800 5.2px system-ui, sans-serif; fill: #fff; }
+.rl-wheel__num.is-lit { fill: #fff6a8; paint-order: stroke; stroke: #2a7cff; stroke-width: 1.2px; }
 .rl-wheel__ball { opacity: 0; }
 .rl-wheel__res {
   position: absolute;
@@ -209,17 +214,21 @@
   z-index: 2;
   animation: rl-boltin 0.5s ease-out;
 }
-.rl-bolt svg { position: absolute; width: 70%; height: 140%; fill: rgba(143, 216, 255, 0.35); filter: drop-shadow(0 0 6px #8fd8ff); }
+.rl-bolt img { position: absolute; height: 150%; width: auto; opacity: 0.85; mix-blend-mode: screen; }
 .rl-bolt b {
   position: absolute;
   top: -7px;
   right: -4px;
-  padding: 1px 4px;
-  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 4px;
   font: 900 10px system-ui, sans-serif;
-  color: #1a0f3a;
-  background: linear-gradient(180deg, #fff6a8, #ffcf3c);
-  box-shadow: 0 0 8px #ffcf3c;
+  color: #3a2200;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: url('/rulet/badge.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 5px rgba(255, 207, 60, 0.8));
 }
 @keyframes rl-boltin {
   0% { transform: translateY(-60px) scale(1.6); opacity: 0; }
@@ -265,17 +274,17 @@
   border-radius: 50%;
   font: 900 9.5px system-ui, sans-serif;
   color: #fff;
-  border: 2px dashed rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(0, 0, 0, 0.18);
+  background: center / cover no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
   pointer-events: none;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 2px #000, 0 1px 1px #000;
 }
 .rl-cell > .rl-chip { right: 2px; bottom: 2px; }
-.rl-chip--c1 { background: #8c96a3; }
-.rl-chip--c5 { background: #c0392b; }
-.rl-chip--c25 { background: #1e8a4a; }
-.rl-chip--c100 { background: #1f1f1f; }
-.rl-chip--c500 { background: #6d3bbf; }
+.rl-chip--c1 { background-image: url('/chips/1.webp'); color: #222; text-shadow: 0 0 2px #fff; }
+.rl-chip--c5 { background-image: url('/chips/5.webp'); }
+.rl-chip--c25 { background-image: url('/chips/25.webp'); }
+.rl-chip--c100 { background-image: url('/chips/100.webp'); }
+.rl-chip--c500 { background-image: url('/rulet/chip500.webp'); }
 
 /* simsek parlamasi ve bant */
 .rl-flash {
@@ -299,13 +308,12 @@
   top: 40%;
   z-index: 21;
   transform: translate(-50%, -50%);
-  padding: 10px 18px;
-  border-radius: 14px;
+  padding: 22px 42px;
   font: 900 20px system-ui, sans-serif;
   white-space: nowrap;
   color: #fff6a8;
-  background: rgba(20, 10, 50, 0.82);
-  box-shadow: 0 0 0 2px var(--zap), 0 0 30px var(--zap2);
+  text-shadow: 0 0 10px #8fd8ff;
+  background: url('/rulet/banner.webp') center / 100% 100% no-repeat;
   pointer-events: none;
   animation: rl-pop2 0.35s ease-out;
 }
@@ -325,12 +333,12 @@
   width: 44px;
   height: 44px;
   font-size: 13px;
-  border-width: 3px;
+  border: 0;
   pointer-events: auto;
   cursor: pointer;
   transition: transform 0.15s;
 }
-.rl-chip--pick.is-on { transform: translateY(-5px) scale(1.1); box-shadow: 0 0 0 2px var(--gold), 0 0 14px var(--gold); }
+.rl-chip--pick.is-on { transform: translateY(-5px) scale(1.12); filter: drop-shadow(0 0 8px var(--gold)) drop-shadow(0 0 3px var(--gold)); }
 .rl-chip--pick:disabled { opacity: 0.5; }
 .rl-acts { display: flex; gap: 5px; }
 .rl-acts .btn { flex: 1; min-width: 0; padding: 9px 4px; font-size: 12.5px; white-space: nowrap; }

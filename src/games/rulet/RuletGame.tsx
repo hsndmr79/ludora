@@ -62,47 +62,24 @@ function WheelSvg({ wheelRef, ballRef, lit }: { wheelRef: React.Ref<SVGGElement>
   const litSet = new Set(lit.map((l) => l.num));
   return (
     <svg viewBox="-100 -100 200 200" className="rl-wheel__svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="rlwood" cx="50%" cy="40%" r="60%">
-          <stop offset="0.7" stopColor="#7a4a22" />
-          <stop offset="0.9" stopColor="#4a2a10" />
-          <stop offset="1" stopColor="#2a1606" />
-        </radialGradient>
-        <radialGradient id="rlcone" cx="45%" cy="40%" r="60%">
-          <stop offset="0" stopColor="#e9c27a" />
-          <stop offset="0.55" stopColor="#9a6a2c" />
-          <stop offset="1" stopColor="#4a2e10" />
-        </radialGradient>
-        <radialGradient id="rlball" cx="35%" cy="35%" r="65%">
-          <stop offset="0" stopColor="#fff" />
-          <stop offset="0.6" stopColor="#e6e6e6" />
-          <stop offset="1" stopColor="#9a9a9a" />
-        </radialGradient>
-      </defs>
-      <circle r="99" fill="url(#rlwood)" />
-      <circle r="93" fill="none" stroke="#d9ae4f" strokeWidth="1.2" opacity=".8" />
-      <circle r="86" fill="#1b1208" />
+      <image href="/rulet/rim.webp" x="-100" y="-100" width="200" height="200" />
       <g ref={wheelRef}>
         {WHEEL.map((n, i) => (
-          <path key={n} d={wedge(i, 60, 85)} fill={n === 0 ? '#138a4a' : colorOf(n) === 'red' ? '#b3191f' : '#151515'} stroke="#d9ae4f" strokeWidth=".5" />
+          <path key={n} d={wedge(i, 34, 54.5)} fill={n === 0 ? '#138a4a' : colorOf(n) === 'red' ? '#b3191f' : '#151515'} stroke="#d9ae4f" strokeWidth=".45" />
         ))}
         {WHEEL.map((n, i) => (
           <g key={`t${n}`} transform={`rotate(${i * STEP})`}>
-            <text y="-75" textAnchor="middle" dominantBaseline="middle" className={`rl-wheel__num ${litSet.has(n) ? 'is-lit' : ''}`}>
+            <text y="-49.5" textAnchor="middle" dominantBaseline="middle" className={`rl-wheel__num ${litSet.has(n) ? 'is-lit' : ''}`}>
               {n}
             </text>
           </g>
         ))}
-        <circle r="60" fill="none" stroke="#d9ae4f" strokeWidth="1" />
-        <circle r="58" fill="url(#rlcone)" />
-        {[0, 1, 2, 3].map((k) => (
-          <rect key={k} x="-2" y="-46" width="4" height="92" rx="2" fill="#f3d58c" transform={`rotate(${k * 45})`} opacity=".9" />
-        ))}
-        <circle r="10" fill="#f3d58c" stroke="#7a4a1a" strokeWidth="1.5" />
+        <circle r="45" fill="none" stroke="#d9ae4f" strokeWidth=".35" opacity=".7" />
+        <circle r="34.5" fill="#2a1606" stroke="#d9ae4f" strokeWidth="1" />
+        <image href="/rulet/center.webp" x="-34.5" y="-34.5" width="69" height="69" />
       </g>
-      <path d="M0 -100 L-5 -91 L5 -91Z" fill="#f3d58c" />
       <g ref={ballRef} className="rl-wheel__ball">
-        <circle cx="0" cy="-90" r="4.2" fill="url(#rlball)" />
+        <image href="/rulet/ball.webp" x="-3.8" y="-75.8" width="7.6" height="7.6" />
       </g>
     </svg>
   );
@@ -244,7 +221,7 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
   const setBall = (ang: number, r: number, vis: boolean) => {
     const b = ballRef.current;
     if (!b) return;
-    b.setAttribute('transform', `rotate(${ang}) translate(0 ${-(r - 90)})`);
+    b.setAttribute('transform', `rotate(${ang}) translate(0 ${-(r - 72)})`);
     b.style.opacity = vis ? '1' : '0';
   };
   const spinWheel = (num: number, onDone: () => void) => {
@@ -268,7 +245,7 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
       const ang = free + blend * norm180(follow - free);
       const fall = smooth(0.55, 0.82, tt);
       const bounce = tt > 0.6 && tt < 0.9 ? Math.abs(Math.sin(tt * 70)) * 3 * (1 - smooth(0.7, 0.9, tt)) : 0;
-      const r = 90 - fall * 21 + bounce;
+      const r = 72 - fall * 32 + bounce;
       setBall(ang, r, true);
       if (tt > 0.5 && tt < 0.88) {
         const pocket = Math.floor(norm180(ang - w) / STEP);
@@ -285,7 +262,7 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
       else {
         wheelAng.current = target % 360;
         wheelRef.current?.setAttribute('transform', `rotate(${wheelAng.current})`);
-        setBall(i * STEP + wheelAng.current, 69, true);
+        setBall(i * STEP + wheelAng.current, 40, true);
         onDone();
       }
     };
@@ -310,7 +287,7 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
     setLit(L);
     setShown(0);
     setPhase('strike');
-    setBall(0, 90, false);
+    setBall(0, 72, false);
     const gap = settings.reduceMotion ? 250 : 750;
     L.forEach((_, k) =>
       later(400 + k * gap, () => {
@@ -441,7 +418,7 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
             <Emo e="⚡" /> <span>{t('rulet.straightPays', { n: STRAIGHT_PAYS })}</span>
           </div>
           <button className={`rl-cell rl-cell--zero rl-c--green ${winNum === 0 ? 'is-hit' : ''} ${hoverSet.has(0) ? 'is-hover' : ''} ${cls('n:0')}`} style={{ gridColumn: '3 / 6', gridRow: 1 }} onClick={() => place('n:0')} {...hov('n:0')}>
-            0{litOf(0) && <Bolt m={litOf(0)!.mult} />}
+            0{litOf(0) && <Bolt m={litOf(0)!.mult} n={0} />}
             {chipOn('n:0')}
           </button>
           {Array.from({ length: 36 }, (_, k) => k + 1).map((n) => {
@@ -455,7 +432,7 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
                 {...hov(`n:${n}`)}
               >
                 <span className="rl-cell__n">{n}</span>
-                {L && <Bolt m={L.mult} />}
+                {L && <Bolt m={L.mult} n={n} />}
                 {chipOn(`n:${n}`)}
               </button>
             );
@@ -535,12 +512,10 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
   );
 }
 
-function Bolt({ m }: { m: number }) {
+function Bolt({ m, n }: { m: number; n: number }) {
   return (
     <span className="rl-bolt">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M13 2 4 14h7l-2 8 9-12h-7z" />
-      </svg>
+      <img src={`/rulet/bolt${(n % 2) + 1}.webp`} alt="" draggable={false} />
       <b>×{m}</b>
     </span>
   );
