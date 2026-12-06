@@ -1064,7 +1064,10 @@
     "table_gold": "Gold VIP table",
     "back_gold": "Gold card back",
     "tile_pearl": "Pearl tiles",
-    "table_sedef": "Mother-of-pearl table"
+    "table_sedef": "Mother-of-pearl table",
+    "frame_pass": "Iznik frame (Season Pass)",
+    "back_pass": "Iznik card back (Season Pass)",
+    "table_pass": "Iznik table (Season Pass)"
   },
   "help": {
     "title": "Help",
@@ -1684,5 +1687,24 @@
     "ocak": "Tea counter",
     "list": "List",
     "view": "Coffee house"
+  },
+  "pass": {
+    "title": "Season Pass",
+    "sub": "Play to unlock tiers and collect rewards",
+    "free": "Free",
+    "gold": "Gold",
+    "buy": "Unlock Gold · 💎 {{n}}",
+    "owned": "Gold unlocked ✓",
+    "claim": "Claim",
+    "claimed": "Claimed",
+    "locked": "{{n}} pts",
+    "points": "Your season points: {{n}}",
+    "next": "Next tier: {{n}} points to go",
+    "ends": "{{n}} days left in season",
+    "got": "Reward claimed!",
+    "noGems": "Not enough gems.",
+    "legal": "The Season Pass only gives in-game chips, gems and cosmetics. It has no real money, Pi or crypto value and cannot be converted to Pi or transferred. Gold is unlocked with gems, ends with the season, and spent gems are not refunded. Unclaimed rewards expire at season end.",
+    "item": "Item: {{name}}",
+    "open": "Season Pass"
   }
 }

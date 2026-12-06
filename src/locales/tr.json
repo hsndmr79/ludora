@@ -1064,7 +1064,10 @@
     "table_gold": "Altın VIP masa",
     "back_gold": "Altın kart arkası",
     "tile_pearl": "Sedef taşlar",
-    "table_sedef": "Sedef kakmalı masa"
+    "table_sedef": "Sedef kakmalı masa",
+    "frame_pass": "Çini çerçeve (Sezon Kartı)",
+    "back_pass": "Çini kart arkası (Sezon Kartı)",
+    "table_pass": "Çini masa (Sezon Kartı)"
   },
   "help": {
     "title": "Yardım",
@@ -1684,5 +1687,24 @@
     "ocak": "Çay ocağı",
     "list": "Liste",
     "view": "Kahvehane"
+  },
+  "pass": {
+    "title": "Sezon Kartı",
+    "sub": "Oynadıkça kademe aç, ödülleri topla",
+    "free": "Ücretsiz",
+    "gold": "Altın",
+    "buy": "Altın yolu aç · 💎 {{n}}",
+    "owned": "Altın yol açık ✓",
+    "claim": "Al",
+    "claimed": "Alındı",
+    "locked": "{{n}} puan",
+    "points": "Sezon puanın: {{n}}",
+    "next": "Sonraki kademe: {{n}} puan kaldı",
+    "ends": "Sezon bitimine {{n}} gün",
+    "got": "Ödül alındı!",
+    "noGems": "Yeterli elmasın yok.",
+    "legal": "Sezon Kartı yalnızca oyun içi çip, elmas ve kozmetik verir. Gerçek para, Pi veya kripto değeri yoktur; Pi’ye çevrilemez, devredilemez. Altın yol elmasla açılır, sezon bitince sona erer ve harcanan elmas iade edilmez. Alınmayan ödüller sezon sonunda düşer.",
+    "item": "Eşya: {{name}}",
+    "open": "Sezon Kartı"
   }
 }

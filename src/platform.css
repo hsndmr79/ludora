@@ -781,3 +781,30 @@ html[data-night='1'] .hall__window { background: linear-gradient(#1b2850, #3a4a7
 .hall__legend .is-full { color: #ff7a59; }
 .hall__legend .is-playing { color: #f6d36b; }
 .reduce-motion .hall__waiter, .reduce-motion .hseat, .reduce-motion .htable__felt { animation: none !important; }
+.framed--pass { background: conic-gradient(#40e0d0, #1f6f9a, #f6d36b, #1f6f9a, #40e0d0); }
+/* ===== Sezon Karti ===== */
+.spasscard { width: 100%; display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(64, 224, 208, .35); color: var(--cream); font: inherit; text-align: start; cursor: pointer; background: linear-gradient(135deg, #1f6f9a, #0b2f55); }
+.spasscard__icon { font-size: 28px; }
+.spasscard__body { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.spasscard__body small { opacity: .8; }
+.spasscard__side { position: relative; display: flex; flex-direction: column; align-items: center; }
+.spasscard__side b { font-size: 18px; }
+.spasscard__dot { position: absolute; top: -10px; right: -10px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #ff4d4d; color: #fff; font-style: normal; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
+.spass__goldpill { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 99px; background: #f6d36b; color: #4a2a00; font-size: 10px; font-weight: 900; }
+.spass__top { margin: 0 0 8px; font-size: 13px; opacity: .85; text-align: center; }
+.spass__buy { width: 100%; margin-bottom: 8px; }
+.spass__owned { text-align: center; color: #f6d36b; font-weight: 800; margin: 0 0 8px; }
+.spass__grid { display: grid; grid-template-columns: 26px 1fr 1fr; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.spass__row { display: contents; }
+.spass__h { font-size: 12px; font-weight: 900; text-align: center; opacity: .8; position: sticky; top: 0; background: var(--panel, #12302a); z-index: 1; padding: 2px 0; }
+.spass__h--gold { color: #f6d36b; }
+.spass__tier { display: grid; place-items: center; font-weight: 900; border-radius: 50%; background: rgba(255,255,255,.08); }
+.spass__row.is-reached .spass__tier { background: #3ddc84; color: #06301f; }
+.spass__cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 10px; background: rgba(255,255,255,.05); text-align: center; font-size: 12px; }
+.spass__cell--gold { background: rgba(246, 211, 107, .1); }
+.spass__cell.is-locked { opacity: .55; }
+.spass__cell.is-ready { outline: 2px solid #3ddc84; }
+.spass__cell.is-got { opacity: .7; }
+.spass__reward { display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; }
+.spass__reward b { font-size: 11px; color: #40e0d0; }
+.spass__legal { margin: 10px 0 0; font-size: 11px; opacity: .6; line-height: 1.4; }

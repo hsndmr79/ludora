@@ -2,7 +2,7 @@
 // dogum gunu hediyesi, davet kodu. Elmas sadece Pi odemesi TAMAMLANINCA verilir. Cip satilmaz.
 // Pi API: https://api.minepi.com/v2 (resmi dokuman: github.com/pi-apps/pi-platform-docs)
 // @ts-nocheck
-import { cosmeticOf, COSMETICS, giftOf, GIFT_COOLDOWN_MS, GLOBAL_ANY_MIN, GLOBAL_BDAY_MIN, cleanChat, localDate, displayName, DAILY_CALENDAR, daysInMonth } from '../_shared/games.js';
+import { cosmeticOf, COSMETICS, giftOf, GIFT_COOLDOWN_MS, GLOBAL_ANY_MIN, GLOBAL_BDAY_MIN, cleanChat, localDate, displayName, DAILY_CALENDAR, daysInMonth, monthKey, seasonEndsIn, PASS_TIERS, PASS_PRICE_GEMS, passFor, canClaim } from '../_shared/games.js';
 import { admin, getConfig, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
 import { bumpProgress } from './progress.ts';
 
@@ -56,7 +56,71 @@ export async function birthdayCheck(p: any) {
   return { chips, gems };
 }
 
+/** Bu sezonun puani (tum oyunlar): Sezon Karti kademeleri bununla acilir. */
+async function seasonPoints(userId: string) {
+  const { data } = await admin.from('scores').select('points').eq('user_id', userId).eq('period', `m:${monthKey(Date.now())}`);
+  return (data ?? []).reduce((a, r) => a + (r.points ?? 0), 0);
+}
+
+/** Karti iyimser kilitle kaydeder (ayni anda iki odul alma onlemi). */
+async function savePass(userId: string, raw: any, next: any) {
+  let q = admin.from('profiles').update({ pass: { ...next, rev: (next.rev ?? 0) + 1 } }).eq('id', userId);
+  q = raw ? q.eq('pass->>rev', String(raw.rev ?? 0)).eq('pass->>season', raw.season) : q.is('pass', null);
+  const { data } = await q.select('id');
+  if (!data?.length) {
+    // eski sezondan kalan kart: sezon degistiyse kilitsiz uzerine yaz
+    if (raw && raw.season !== next.season) {
+      await admin.from('profiles').update({ pass: { ...next, rev: 1 } }).eq('id', userId).eq('pass->>season', raw.season);
+      return;
+    }
+    throw new HttpError(409, 'retry');
+  }
+}
+
 export const SHOP_OPS: Record<string, (user: any, p: any, body: any) => Promise<unknown>> = {
+  /** Sezon Karti durumu */
+  async pass(user, p) {
+    const season = monthKey(Date.now());
+    return { pass: passFor(p.pass, season), points: await seasonPoints(user.id), tiers: PASS_TIERS, price: PASS_PRICE_GEMS, endsIn: seasonEndsIn(Date.now()) };
+  },
+
+  /** Altin yolu elmasla ac (sezon basina bir kez) */
+  async buyPass(user, p) {
+    const season = monthKey(Date.now());
+    const cur = passFor(p.pass, season);
+    if (cur.gold) throw new HttpError(409, 'owned');
+    await savePass(user.id, p.pass, { ...cur, gold: true });
+    try {
+      await spendGems(user.id, PASS_PRICE_GEMS, 'pass', season);
+    } catch (e) {
+      await admin.from('profiles').update({ pass: { ...cur, gold: false, rev: (cur.rev ?? 0) + 2 } }).eq('id', user.id);
+      throw e;
+    }
+    await track(user.id, 'pass', { season, gems: PASS_PRICE_GEMS });
+    return { profile: await fresh(user.id) };
+  },
+
+  /** Kademe odulunu al: tier (0..9), track 'free' | 'gold' */
+  async claimPass(user, p, body) {
+    const season = monthKey(Date.now());
+    const cur = passFor(p.pass, season);
+    const tier = Number(body.tier);
+    const trackId = body.track === 'gold' ? 'gold' : 'free';
+    const points = await seasonPoints(user.id);
+    const err = canClaim(cur, points, tier, trackId);
+    if (err) throw new HttpError(409, `pass:${err}`);
+    const next = trackId === 'free' ? { ...cur, free: [...cur.free, tier] } : { ...cur, goldClaimed: [...cur.goldClaimed, tier] };
+    await savePass(user.id, p.pass, next);
+    const r = PASS_TIERS[tier][trackId];
+    if (r.chips || r.gems) await admin.rpc('wallet_apply', { p_user: user.id, p_chips: r.chips ?? 0, p_gems: r.gems ?? 0, p_reason: 'pass', p_ref: `${season}:${trackId}:${tier}` });
+    if (r.item) {
+      const { data: pr } = await admin.from('profiles').select('inventory').eq('id', user.id).single();
+      const inv = pr?.inventory ?? [];
+      if (!inv.some((i) => i.id === r.item)) await admin.from('profiles').update({ inventory: [...inv, { id: r.item, at: Date.now() }] }).eq('id', user.id);
+    }
+    return { reward: r, profile: await fresh(user.id) };
+  },
+
   async sendGift(user, p, body) {
     const cfg = await getConfig();
     const g = giftOf(body.gift);
