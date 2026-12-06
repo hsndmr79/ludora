@@ -620,3 +620,71 @@ html[data-table=''] .poker .ptable__felt {
 .poker .felt-emblem {
   opacity: 0.2 !important;
 }
+/* Batak: lacivert cuha (varsayilan masa) */
+html:not([data-table]) .batak .ptable__felt,
+html[data-table=''] .batak .ptable__felt {
+  background:
+    radial-gradient(50% 38% at 50% 42%, rgba(220, 230, 255, 0.14), transparent 72%),
+    radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(0, 4, 20, 0.6) 100%),
+    url('/tex/felt-navy.webp') center / 320px repeat,
+    #15306e !important;
+}
+
+/* ===== Okey ailesi (Okey, Canak, 101): Gemini taslari, ıstaka, turkuaz cuha ===== */
+.okey, .tavla {
+  background:
+    radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.15), rgba(10, 6, 3, 0.7) 100%),
+    url('/tex/lounge.webp') center / cover no-repeat,
+    #120b06 !important;
+}
+/* Masa: ceviz kenar + turkuaz cuha (varsayilan masa) */
+.ofelt {
+  background:
+    var(--noise) padding-box,
+    radial-gradient(60% 50% at 50% 42%, rgba(255, 240, 200, 0.22), transparent 70%) padding-box,
+    radial-gradient(95% 85% at 50% 45%, var(--felt-1) 0%, var(--felt-2) 55%, var(--felt-3) 100%) padding-box,
+    linear-gradient(180deg, rgba(255, 236, 205, 0.25), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.35)) border-box,
+    url('/tex/walnut.webp') center / 260px repeat border-box,
+    #5a3418 border-box !important;
+}
+html:not([data-table]) .ofelt,
+html[data-table=''] .ofelt {
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(255, 240, 210, 0.16), transparent 70%) padding-box,
+    radial-gradient(95% 85% at 50% 45%, transparent 45%, rgba(0, 18, 16, 0.55) 100%) padding-box,
+    url('/tex/felt-teal.webp') center / 320px repeat padding-box,
+    linear-gradient(180deg, rgba(255, 236, 205, 0.25), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.35)) border-box,
+    url('/tex/walnut.webp') center / 260px repeat border-box,
+    #0f5a52 !important;
+}
+/* Istaka: Gemini ceviz ıstaka (iki raf, sedef isleme) */
+.orack {
+  background: url('/tex/rack.webp') center / 100% 100% no-repeat, #4a2a12 !important;
+  border-radius: 8px !important;
+}
+.oslot { background: rgba(0, 0, 0, 0.12) !important; }
+/* Tas yuzu: fildisi mermer (varsayilan tas temasi) */
+html:not([data-tile]) .otile:not(.otile--back):not(.otile--okeyface):not(.otile--fake),
+html[data-tile=''] .otile:not(.otile--back):not(.otile--okeyface):not(.otile--fake),
+html:not([data-tile]) .otile--fake, html[data-tile=''] .otile--fake {
+  background: url('/tex/tile-face.webp') center / 100% 100% no-repeat, #f3e8d2 !important;
+}
+/* Tas arkasi: zumrut yesili, altin sus */
+html:not([data-tile]) .otile--back,
+html[data-tile=''] .otile--back {
+  background: url('/tex/tile-back.webp') center / 100% 100% no-repeat, #0f5a52 !important;
+  box-shadow: 0 1px 0 #0b3e38, 0 2px 0 #082e2a, 0 4px 7px rgba(0, 0, 0, 0.5) !important;
+}
+html:not([data-tile]) .otile--back .otile__backmark,
+html[data-tile=''] .otile--back .otile__backmark { display: none; }
+/* Rakip taslari (kapali): yeni zumrut arka ile ayni renk */
+html:not([data-tile]), html[data-tile=''] { --tback-1: #2a8a7c; --tback-2: #0f5a52; --tback-3: #073a35; }
+/* Canak: Gemini altin canak gorseli (cizim katmanlari gizli; kirilma efekti aynen calisir) */
+.canak__bowl {
+  width: 68px !important;
+  height: 50px !important;
+  background: url('/tex/canak.webp') center bottom / contain no-repeat;
+}
+.canak__rim, .canak__body, .canak__stack { display: none !important; }
+.oseat__rack { background: url('/tex/walnut.webp') center / 120px repeat, #5a3418 !important; }
+.oseat__rack i { background: linear-gradient(180deg, var(--tback-1), var(--tback-2) 60%, var(--tback-3)) !important; box-shadow: inset 0 0 0 0.5px rgba(226, 184, 90, 0.6); }
