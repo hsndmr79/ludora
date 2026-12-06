@@ -24,7 +24,7 @@ import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { GIcon } from '../ui/GIcon';
 
 import { EmojiText } from '../ui/Emoji';
-type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'rulet';
+type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'rulet' | 'satranc';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'pisti', ready: true },
@@ -36,10 +36,11 @@ const GAMES: { id: GameId; ready: boolean }[] = [
   { id: 'poker', ready: true },
   { id: 'bilardo', ready: true },
   { id: 'rulet', ready: true },
+  { id: 'satranc', ready: true },
 ];
 
 /** Gemini ile uretilen kart gorselleri (public/games/<id>.webp). Listede olmayan oyun eski SVG cizimini kullanir. */
-const GAME_PHOTOS: ReadonlySet<GameId> = new Set<GameId>(['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker', 'bilardo', 'rulet']);
+const GAME_PHOTOS: ReadonlySet<GameId> = new Set<GameId>(['pisti', 'tavla', 'okey', 'canak', 'okey101', 'batak', 'poker', 'bilardo', 'rulet', 'satranc']);
 
 interface Props {
   deck: DeckStyle;
@@ -149,14 +150,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             key={g.id}
             className={`gametile gametile--${g.id}${GAME_PHOTOS.has(g.id) ? ' gametile--photo' : ''}`}
             style={GAME_PHOTOS.has(g.id) ? ({ '--art': `url(/games/${g.id}.webp)` } as CSSProperties) : undefined}
-            disabled={!g.ready} onClick={() => (g.id === 'rulet' ? nav({ name: 'rulet' }) : g.id === 'bilardo' ? (onlineAvailable ? setChooser('bilardo') : nav({ name: 'bilardo' })) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
+            disabled={!g.ready} onClick={() => (g.id === 'rulet' ? nav({ name: 'rulet' }) : g.id === 'satranc' ? nav({ name: 'satranc' }) : g.id === 'bilardo' ? (onlineAvailable ? setChooser('bilardo') : nav({ name: 'bilardo' })) : g.id === 'pisti' ? (onlineAvailable ? setChooser('pisti') : setSetup(true)) : g.id === 'tavla' ? (onlineAvailable ? setChooser('tavla') : setTavlaSetup(true)) : g.id === 'okey' || g.id === 'canak' ? (onlineAvailable ? setChooser(g.id) : setOkeySetup(g.id)) : g.id === 'okey101' ? (onlineAvailable ? setChooser('okey101') : setSetup101(true)) : g.id === 'batak' || g.id === 'poker' ? (onlineAvailable ? setChooser(g.id) : setSetupNew(g.id)) : undefined)}>
             {!GAME_PHOTOS.has(g.id) && <span className="gametile__art" aria-hidden="true">
-              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : g.id === 'rulet' ? <RuletArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
+              {g.id === 'pisti' ? <PistiArt /> : g.id === 'tavla' ? <TavlaArt /> : g.id === 'canak' ? <CanakArt /> : g.id === 'batak' ? <BatakArt /> : g.id === 'poker' ? <PokerArt /> : g.id === 'bilardo' ? <BilardoArt /> : g.id === 'rulet' ? <RuletArt /> : g.id === 'satranc' ? <SatrancArt /> : <OkeyArt label={g.id === 'okey' ? '7' : '101'} />}
             </span>}
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
             {!g.ready && <span className="gametile__badge">{t('home.inProgress')}</span>}
-            {online && g.id !== 'rulet' && (
+            {online && g.id !== 'rulet' && g.id !== 'satranc' && (
               <span className="gametile__online">
                 <i aria-hidden="true" /> {t('home.onlineIn', { n: online[g.id] ?? 0 })}
               </span>
@@ -427,6 +428,16 @@ function BatakArt() {
       <path d="M32 11 C36 17 42 20 42 25 C42 28.5 39.5 30.5 36.8 30.5 C35 30.5 33.6 29.6 32.8 28.4 C33 31 34 33 36 34.5 L28 34.5 C30 33 31 31 31.2 28.4 C30.4 29.6 29 30.5 27.2 30.5 C24.5 30.5 22 28.5 22 25 C22 20 28 17 32 11 Z" fill="#1C2A28" />
       <circle cx="49" cy="33" r="9" fill="#d9ae4f" stroke="#fff4c8" strokeWidth="1.5" />
       <text x="49" y="37" textAnchor="middle" fontSize="11" fontWeight="900" fill="#3a2300" fontFamily="system-ui, sans-serif">8</text>
+    </svg>
+  );
+}
+
+function SatrancArt() {
+  return (
+    <svg viewBox="0 0 64 48" width="64" height="48">
+      <ellipse cx="32" cy="44" rx="22" ry="3" fill="rgba(0,0,0,0.35)" />
+      <text x="22" y="42" textAnchor="middle" fontSize="38" fill="#fbf4e6" stroke="#3a2a1a" strokeWidth="1" fontFamily="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',serif">♚︎</text>
+      <text x="44" y="42" textAnchor="middle" fontSize="30" fill="#17110c" stroke="#d8b07a" strokeWidth=".8" fontFamily="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',serif">♞︎</text>
     </svg>
   );
 }

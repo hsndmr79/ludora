@@ -235,3 +235,29 @@ export function playRulet(kind: 'tick' | 'drop' | 'thunder', k = 0.5) {
     /* ses calinamazsa oyun etkilenmez */
   }
 }
+
+/** Satranc sesleri: tas (gercek ahsap kayit), alma, sah, oyun sonu. */
+export function playChess(kind: 'move' | 'capture' | 'check' | 'end' | 'castle') {
+  if (!isSoundOn()) return;
+  try {
+    if (kind === 'move') play('checker');
+    else if (kind === 'castle') {
+      play('checker');
+      window.setTimeout(() => play('checker'), 110);
+    } else if (kind === 'capture') {
+      play('checker');
+      noise(0.08, 900, 0.35, 'lowpass');
+      tone(180, 0.09, 0.08, 'triangle');
+    } else if (kind === 'check') {
+      play('checker');
+      tone(880, 0.12, 0.06, 'sine');
+      tone(1320, 0.16, 0.05, 'sine', 0.08);
+    } else {
+      tone(523, 0.2, 0.07, 'triangle');
+      tone(659, 0.2, 0.07, 'triangle', 0.15);
+      tone(784, 0.35, 0.08, 'triangle', 0.3);
+    }
+  } catch {
+    /* ses calinamazsa oyun etkilenmez */
+  }
+}

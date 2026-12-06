@@ -107,6 +107,10 @@
     "rulet": {
       "name": "Çarpan Rulet",
       "desc": "Avrupa ruleti + yıldırım: şanslı sayılarda 500 kata kadar."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Bilgisayara karşı 3 seviye ya da aynı cihazda iki kişi."
     }
   },
   "pisti": {
@@ -2152,6 +2156,74 @@
       "Altılı|5:1",
       "Düzine / Kolon|2:1",
       "Kırmızı-Siyah · Tek-Çift · 1-18/19-36|1:1"
+    ]
+  },
+  "satranc": {
+    "setupTitle": "Yeni satranç oyunu",
+    "mode": "Oyun türü",
+    "vsBot": "Bilgisayara karşı",
+    "local": "İki kişi",
+    "localHint": "Aynı cihazda sırayla oynarsınız. Tahtayı \"Çevir\" ile döndürebilirsiniz.",
+    "level": "Zorluk",
+    "levels": {
+      "easy": "Kolay",
+      "normal": "Orta",
+      "hard": "Zor"
+    },
+    "color": "Rengin",
+    "white": "Beyaz",
+    "black": "Siyah",
+    "random": "Rastgele",
+    "start": "Başla",
+    "you": "Sen",
+    "bot": "Bilgisayar",
+    "thinking": "Bilgisayar düşünüyor…",
+    "yourTurn": "Sıra sende",
+    "botTurn": "Bilgisayarın sırası",
+    "turnOf": "Sıra: {{side}}",
+    "check": "Şah!",
+    "undo": "Geri al",
+    "flip": "Çevir",
+    "resign": "Teslim ol",
+    "resignConfirm": "Teslim olmak istediğine emin misin? Oyun kaybedilmiş sayılır.",
+    "newGame": "Yeni oyun",
+    "copyPgn": "PGN kopyala",
+    "copied": "Hamleler (PGN) kopyalandı",
+    "viewBoard": "Tahtaya bak",
+    "youWon": "Kazandın!",
+    "youLost": "Kaybettin",
+    "whiteWon": "Beyaz kazandı",
+    "blackWon": "Siyah kazandı",
+    "draw": "Berabere",
+    "reason": {
+      "checkmate": "Şah mat",
+      "stalemate": "Pat: hamle yok ama şah tehdit altında değil",
+      "insufficient": "Mat için yeterli taş kalmadı",
+      "fifty": "50 hamle kuralı: 50 hamledir piyon oynanmadı, taş alınmadı",
+      "threefold": "Aynı pozisyon üç kez tekrarlandı",
+      "resign": "Teslim olundu"
+    },
+    "promote": "Piyon hangi taşa dönüşsün?",
+    "piece": {
+      "Q": "Vezir",
+      "R": "Kale",
+      "B": "Fil",
+      "N": "At",
+      "K": "Şah",
+      "P": "Piyon"
+    },
+    "moves": "Hamleler",
+    "noMoves": "Henüz hamle yok",
+    "rulesTitle": "Satranç nasıl oynanır?",
+    "rules": [
+      "Taşına dokun, gidebileceği kareler noktayla gösterilir (alabileceğin taşlar halkayla). Gideceğin kareye dokun ya da taşı sürükleyip bırak.",
+      "Şah: Bir kare her yöne. Vezir: Düz ve çapraz istediği kadar. Kale: Düz. Fil: Çapraz. At: \"L\" şeklinde, taşların üzerinden atlar. Piyon: İleri bir kare (ilk hamlede iki), çapraz alır.",
+      "Rok: Şah ve kale hiç oynamadıysa, aralarında taş yoksa ve şah tehdit altından geçmiyorsa şahı kaleye doğru iki kare götür; kale yanından atlar.",
+      "Geçerken alma: Rakip piyon iki kare ilerleyip piyonunun yanına geldiyse, hemen bir sonraki hamlede onu çapraz arkasından alabilirsin.",
+      "Terfi: Son sıraya ulaşan piyon vezir, kale, fil ya da ata dönüşür; seçim penceresi açılır.",
+      "Şah tehdit altındaysa (şah) bu tehdidi kaldırmak zorundasın. Kaldıramıyorsan şah mat: oyun biter.",
+      "Beraberlik: Pat (hamle yok, şah tehdit altında değil), mat için yeterli taş kalmaması, 50 hamle kuralı veya aynı pozisyonun üç kez tekrarı.",
+      "Hamle listesinde taşlar simgeyle (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" alma, \"+\" şah, \"#\" mat demektir. PGN düğmesi oyunu kopyalar."
     ]
   }
 }

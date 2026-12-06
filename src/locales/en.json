@@ -107,6 +107,10 @@
     "rulet": {
       "name": "Multiplier Roulette",
       "desc": "European roulette + lightning: up to 500x on lucky numbers."
+    },
+    "satranc": {
+      "name": "Chess",
+      "desc": "Play the computer on 3 levels or two players on one device."
     }
   },
   "pisti": {
@@ -2152,6 +2156,74 @@
       "Six line|5:1",
       "Dozen / Column|2:1",
       "Red-Black · Odd-Even · 1-18/19-36|1:1"
+    ]
+  },
+  "satranc": {
+    "setupTitle": "New chess game",
+    "mode": "Game type",
+    "vsBot": "vs computer",
+    "local": "Two players",
+    "localHint": "Take turns on the same device. Use \"Flip\" to rotate the board.",
+    "level": "Difficulty",
+    "levels": {
+      "easy": "Easy",
+      "normal": "Medium",
+      "hard": "Hard"
+    },
+    "color": "Your colour",
+    "white": "White",
+    "black": "Black",
+    "random": "Random",
+    "start": "Start",
+    "you": "You",
+    "bot": "Computer",
+    "thinking": "Computer is thinking…",
+    "yourTurn": "Your move",
+    "botTurn": "Computer's move",
+    "turnOf": "{{side}} to move",
+    "check": "Check!",
+    "undo": "Undo",
+    "flip": "Flip",
+    "resign": "Resign",
+    "resignConfirm": "Are you sure you want to resign? The game will count as lost.",
+    "newGame": "New game",
+    "copyPgn": "Copy PGN",
+    "copied": "Moves (PGN) copied",
+    "viewBoard": "View board",
+    "youWon": "You won!",
+    "youLost": "You lost",
+    "whiteWon": "White wins",
+    "blackWon": "Black wins",
+    "draw": "Draw",
+    "reason": {
+      "checkmate": "Checkmate",
+      "stalemate": "Stalemate: no legal move and not in check",
+      "insufficient": "Insufficient material to mate",
+      "fifty": "50-move rule: no pawn move or capture in 50 moves",
+      "threefold": "Threefold repetition",
+      "resign": "Resignation"
+    },
+    "promote": "Promote the pawn to…",
+    "piece": {
+      "Q": "Queen",
+      "R": "Rook",
+      "B": "Bishop",
+      "N": "Knight",
+      "K": "King",
+      "P": "Pawn"
+    },
+    "moves": "Moves",
+    "noMoves": "No moves yet",
+    "rulesTitle": "How to play chess",
+    "rules": [
+      "Tap a piece to see its moves (dots; rings for captures). Tap the target square or drag and drop the piece.",
+      "King: one square any direction. Queen: any distance straight or diagonal. Rook: straight. Bishop: diagonal. Knight: an \"L\", jumping over pieces. Pawn: one square forward (two on its first move), captures diagonally.",
+      "Castling: if the king and rook have not moved, the squares between are empty and the king does not pass through check, move the king two squares toward the rook; the rook jumps over.",
+      "En passant: if an enemy pawn advances two squares and lands beside your pawn, you may capture it diagonally behind on the very next move.",
+      "Promotion: a pawn reaching the last rank becomes a queen, rook, bishop or knight; a picker opens.",
+      "If your king is attacked (check) you must stop the threat. If you cannot, it is checkmate and the game ends.",
+      "Draws: stalemate, insufficient material, the 50-move rule, or the same position three times.",
+      "In the move list pieces are shown as symbols (♘ knight, ♗ bishop, ♖ rook, ♕ queen, ♔ king), \"x\" is a capture, \"+\" check, \"#\" mate. The PGN button copies the game."
     ]
   }
 }
