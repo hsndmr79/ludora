@@ -310,7 +310,8 @@ async function runBots(roomId: string, maxMoves = 12) {
         await makeAway(roomId, seat, room.game);
         seat.is_bot = true;
       }
-      const botMove = adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal');
+      // Rulet: suresi dolan (bot olmayan) oyuncu o tur bahis koymamis sayilir
+      const botMove = room.game === 'rulet' && !seat.is_bot && !seat.auto ? { type: 'bet', bets: {} } : adapter.botAction(st, turn, cryptoRng, seat.is_bot && room.salon === 'acemi' ? 'easy' : 'normal');
       next = adapter.act(st, turn, botMove, cryptoRng);
       move = { seat: turn, by: seat.is_bot ? 'bot' : seat.auto ? 'autopilot' : 'timeout', action: botMove };
     }
@@ -322,7 +323,7 @@ async function runBots(roomId: string, maxMoves = 12) {
 
 // ---------------- Hizli oyun, izleyici, foto ----------------
 
-const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 }, bilardo: {} };
+const DEFAULT_CONFIGS = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 }, bilardo: {}, satranc: {}, rulet: { players: 4, rounds: 10 } };
 
 async function areFriends(a: string, b: string) {
   const { data } = await admin.from('friends').select('user_id').eq('user_id', a).eq('friend_id', b).limit(1);

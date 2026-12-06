@@ -30,9 +30,11 @@ const Okey101Online = lazy(() => import('../games/okey101/Okey101Online'));
 const BatakOnline = lazy(() => import('../games/batak/BatakOnline'));
 const PokerOnline = lazy(() => import('../games/poker/PokerOnline'));
 const BilardoOnline = lazy(() => import('../games/bilardo/BilardoOnline'));
+const SatrancOnline = lazy(() => import('../games/satranc/SatrancOnline'));
+const RuletOnline = lazy(() => import('../games/rulet/RuletOnline'));
 
 /** Lobi kimligi: 'canak' sunucuda 'okey' oyunudur (mode: canak), ama kendi lobisi, sohbeti ve masa listesi vardir. */
-export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo';
+export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'satranc' | 'rulet';
 type GameId = Exclude<OnlineGameId, 'canak'>;
 const serverGame = (g: OnlineGameId): GameId => (g === 'canak' ? 'okey' : g);
 
@@ -54,6 +56,8 @@ function describe(t: any, game: GameId, config: any): string {
   if (game === 'batak') return t('home.handsN', { n: config.hands });
   if (game === 'poker') return `${t('home.playersN', { n: config.players })} · ${t('poker.blinds', { sb: 10, bb: 20 })}`;
   if (game === 'bilardo') return t('bilardo.eightBall');
+  if (game === 'satranc') return t('home.satrancDesc');
+  if (game === 'rulet') return `${t('home.playersN', { n: config.players })} · ${t('rulet.roundsN', { n: config.rounds })}`;
   if (game === 'pisti') {
     const p = `${t('home.playersN', { n: config.players })}${config.players === 4 ? ` · ${config.teams ? t('home.teams') : t('home.solo')}` : ''}`;
     return `${p} · ${config.hands ? t('home.handsN', { n: config.hands }) : `${t('pisti.target')} ${config.target}`}`;
@@ -86,6 +90,8 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const [assist101, setAssist101] = useState(true);
   const [teams101, setTeams101] = useState(false);
   const [pokerSeats, setPokerSeats] = useState(DEFAULT_POKER.players);
+  const [ruletSeats, setRuletSeats] = useState(4);
+  const [ruletRounds, setRuletRounds] = useState(10);
   const [ready, setReady] = useState(false);
   const [myId, setMyId] = useState<string | null>(null);
   const [salon, setSalon] = useState<SalonId>('acemi');
@@ -203,7 +209,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
 
   const doCreate = () =>
     run(async () => {
-      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength: rounds } : sg === 'okey' ? { mode: okeyMode, hands: rounds } : game === 'okey101' ? { hands: rounds, teams: teams101, assist: assist101 } : game === 'batak' ? { hands: rounds } : game === 'poker' ? { players: pokerSeats } : game === 'bilardo' ? {} : { players, teams: players === 4 && teams, target: 101, hands: rounds } });
+      const r = await callGame<{ roomId: string }>('create', { game: sg, name, salon, stake, isPrivate: priv, password: priv && password ? password : undefined, spectators: allowSpec, config: game === 'tavla' ? { matchLength: rounds } : sg === 'okey' ? { mode: okeyMode, hands: rounds } : game === 'okey101' ? { hands: rounds, teams: teams101, assist: assist101 } : game === 'batak' ? { hands: rounds } : game === 'poker' ? { players: pokerSeats } : game === 'bilardo' || game === 'satranc' ? {} : game === 'rulet' ? { players: ruletSeats, rounds: ruletRounds } : { players, teams: players === 4 && teams, target: 101, hands: rounds } });
       setCreate(false);
       setRoomId(r.roomId);
     });
@@ -311,9 +317,35 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
       )}
 
       {create && (
-        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : sg === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : game === 'batak' ? 'batakSetup' : game === 'poker' ? 'pokerSetup' : game === 'bilardo' ? 'bilardoSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
+        <Modal title={t(`home.${game === 'okey101' ? 'setup101' : sg === 'okey' ? 'okeySetup' : game === 'tavla' ? 'tavlaSetup' : game === 'batak' ? 'batakSetup' : game === 'poker' ? 'pokerSetup' : game === 'bilardo' ? 'bilardoSetup' : game === 'satranc' ? 'satrancSetup' : game === 'rulet' ? 'ruletSetup' : 'pistiSetup'}`)} onClose={() => setCreate(false)}>
           {game === 'bilardo' ? (
             <p className="field__hint">{t('home.bilardoNote')}</p>
+          ) : game === 'satranc' ? (
+            <p className="field__hint">{t('home.satrancNote')}</p>
+          ) : game === 'rulet' ? (
+            <>
+              <div className="field">
+                <span className="field__label">{t('home.pokerSeats')}</span>
+                <div className="seg">
+                  {[2, 3, 4, 5].map((n) => (
+                    <button key={n} className={ruletSeats === n ? 'is-on' : ''} onClick={() => setRuletSeats(n)}>
+                      {t('home.playersN', { n })}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="field">
+                <span className="field__label">{t('rulet.rounds')}</span>
+                <div className="seg">
+                  {[5, 10, 15].map((n) => (
+                    <button key={n} className={ruletRounds === n ? 'is-on' : ''} onClick={() => setRuletRounds(n)}>
+                      {t('rulet.roundsN', { n })}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="field__hint">{t('home.ruletNote')}</p>
+            </>
           ) : game === 'batak' ? (
             <RoundsField value={rounds} onChange={setRounds} />
           ) : game === 'poker' ? (
@@ -898,6 +930,8 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
         {game === 'batak' && <BatakOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'poker' && <PokerOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'bilardo' && <BilardoOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'satranc' && <SatrancOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {game === 'rulet' && <RuletOnline live={live as any} roomId={roomId} onExit={onLeave} />}
       </Suspense>
     );
   }

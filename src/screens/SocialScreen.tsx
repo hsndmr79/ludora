@@ -59,7 +59,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
   // Cevrimici arkadas nerede: salon, masa (numara + durum) ya da uygulamanin baska bir yeri
   const whereText = (p: PublicCard) => {
     const w = (p.where ?? '').split(':');
-    const gname = (g?: string) => (g && ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'].includes(g) ? t(`games.${g}.name`) : '');
+    const gname = (g?: string) => (g && ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'].includes(g) ? t(`games.${g}.name`) : '');
     if (w[0] === 'lobby' && w[1]) return `🏛️ ${gname(w[1])} · ${t('friends.whereSalon', { salon: w[2] ? t(`salon.${w[2]}`) : '' })}`;
     if (w[0] === 'room') {
       const r = p.room;

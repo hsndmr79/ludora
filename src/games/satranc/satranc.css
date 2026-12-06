@@ -209,3 +209,6 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
   .ch-main { --bs: min(calc(100vw - 16px), calc(100dvh - 280px), 640px); }
 }
 .reduce-motion .ch * { animation-duration: 0.01s !important; }
+.ch-clock { margin-left: auto; min-width: 28px; text-align: center; font: 700 13px/1 var(--font-num, inherit); padding: 4px 7px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); color: var(--gold); }
+.ch-clock.is-hurry { color: #ff6b5b; animation: ch-pulse 0.8s ease-in-out infinite alternate; }
+@keyframes ch-pulse { to { opacity: 0.55; } }

@@ -3,7 +3,7 @@
 import { memo, useId } from 'react';
 import { titleFor, type TitleDef } from '../server/progress';
 
-type Game = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'all';
+type Game = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'satranc' | 'rulet' | 'all';
 
 const PAL: Record<TitleDef['id'], { a: string; b: string; c: string; rim: string; star: string }> = {
   caylak: { a: '#c9ced3', b: '#8e979f', c: '#5f676e', rim: '#e9edf0', star: '#ffffff' },
@@ -38,6 +38,21 @@ function GameIcon({ game, color }: { game: Game; color: string }) {
           {game === 'okey101' ? '1' : '7'}
         </text>
         <circle cx="0" cy="5.6" r="1" fill="#c83a3a" />
+      </g>
+    );
+  if (game === 'satranc')
+    return (
+      <g>
+        <circle cx="0" cy="-4.6" r="2.6" fill="#fffdf6" stroke={color} strokeWidth="1.1" />
+        <path d="M-2.4 -2 L2.4 -2 L3.4 4 L5 4.2 L5 7 L-5 7 L-5 4.2 L-3.4 4 Z" fill="#fffdf6" stroke={color} strokeWidth="1.1" strokeLinejoin="round" />
+      </g>
+    );
+  if (game === 'rulet')
+    return (
+      <g>
+        <circle r="7.2" fill="#fffdf6" stroke={color} strokeWidth="1.2" />
+        <circle r="4.6" fill="none" stroke="#c83a3a" strokeWidth="2.2" strokeDasharray="2.4 2.4" />
+        <circle r="1.6" fill={color} />
       </g>
     );
   if (game === 'all')

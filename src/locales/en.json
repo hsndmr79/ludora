@@ -69,7 +69,12 @@
     "bannerAlt": "Ludora game hall: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker and Pool",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Pool table",
-    "bilardoNote": "2-player 8-ball pool. If nobody joins, a bot sits down after 2 minutes."
+    "bilardoNote": "2-player 8-ball pool. If nobody joins, a bot sits down after 2 minutes.",
+    "satrancSetup": "Chess table",
+    "satrancNote": "2-player chess. Colours are drawn at random; you have 40 seconds per move. If no opponent arrives, a bot sits down after 2 minutes.",
+    "satrancDesc": "2 players · 40 s per move",
+    "ruletSetup": "Multiplier Roulette table",
+    "ruletNote": "Everyone sits down with 1,000 points and bets on the same wheel. Up to 500 points per round. When the rounds are over, the highest score wins the pot. Bots fill empty seats after 2 minutes."
   },
   "games": {
     "pisti": {
@@ -110,7 +115,7 @@
     },
     "satranc": {
       "name": "Chess",
-      "desc": "Play the computer on 3 levels or two players on one device."
+      "desc": "Play online opponents or the computer on 3 levels."
     }
   },
   "pisti": {
@@ -1601,6 +1606,80 @@
         "Fouls: scratching the cue ball, hitting no ball, or hitting the wrong group (or the 8 too early) first. After a foul the opponent gets ball in hand.",
         "Clear your group, then pocket the 8 to win. Sinking the 8 early or with a foul loses. If the 8 drops on the break it is re-spotted."
       ]
+    },
+    "satranc": {
+      "intro": "In chess the goal is to attack the enemy king so it cannot escape (checkmate). Play the bot at 3 levels, two players on one device, or at an online table.",
+      "steps": [
+        "Tap a piece to see its moves (dots; rings for captures). Tap the target square or drag and drop the piece.",
+        "King: one square any direction. Queen: any distance straight or diagonal. Rook: straight. Bishop: diagonal. Knight: an \"L\", jumping over pieces. Pawn: one square forward (two on its first move), captures diagonally.",
+        "Castling: if the king and rook have not moved, the squares between are empty and the king does not pass through check, move the king two squares toward the rook; the rook jumps over.",
+        "En passant: if an enemy pawn advances two squares and lands beside your pawn, you may capture it diagonally behind on the very next move.",
+        "Promotion: a pawn reaching the last rank becomes a queen, rook, bishop or knight; a picker opens.",
+        "If your king is attacked (check) you must stop the threat. If you cannot, it is checkmate and the game ends.",
+        "Draws: stalemate, insufficient material, the 50-move rule, or the same position three times.",
+        "At an online table colours are drawn at random and you have 40 seconds per move; if time runs out a move is made for you. Leaving the table loses the game."
+      ],
+      "scoring": [
+        [
+          "Checkmate or your opponent resigns",
+          "You win (the pot is yours)"
+        ],
+        [
+          "Stalemate, insufficient material, 50 moves, threefold",
+          "Draw"
+        ],
+        [
+          "Resigning or leaving the table",
+          "You lose"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Multiplier Roulette adds 50x–500x lightning multipliers on 1–5 numbers each round to European roulette (0–36). Practice alone, or play the same wheel with others at an online table.",
+      "steps": [
+        "Pick a chip and tap a number or area on the table. Tap the lines and corners between numbers for split, street, corner and six line bets.",
+        "Press \"Spin\" (or turn on the auto countdown with the hourglass button). Bets close.",
+        "Lightning strikes: 1 to 5 numbers are chosen and each gets a 50x, 100x, 200x, 300x, 400x or 500x multiplier.",
+        "The wheel spins and the ball lands on a number. Winning bets glow and the payout goes to your balance.",
+        "A straight bet normally pays 29:1. If the ball lands on a lightning number, your straight bet on it pays the multiplier (e.g. 10 chips × 100x = 1,000 win, 1,010 back with your bet).",
+        "Lightning only affects straight bets. On 0, all outside bets (colour, odd/even, 1-18/19-36, dozens, columns) lose.",
+        "At an online table everyone starts with 1,000 points. Place your bets each round and press \"Ready\" (you may skip without betting); at most 500 points per round.",
+        "When everyone is ready lightning strikes and the wheel spins. After the set number of rounds, the highest score wins the pot."
+      ],
+      "scoring": [
+        [
+          "Straight",
+          "29:1"
+        ],
+        [
+          "Straight + lightning",
+          "50:1 – 500:1"
+        ],
+        [
+          "Split",
+          "17:1"
+        ],
+        [
+          "Street",
+          "11:1"
+        ],
+        [
+          "Corner",
+          "8:1"
+        ],
+        [
+          "Six line",
+          "5:1"
+        ],
+        [
+          "Dozen / Column",
+          "2:1"
+        ],
+        [
+          "Red-Black · Odd-Even · 1-18/19-36",
+          "1:1"
+        ]
+      ]
     }
   },
   "admin": {
@@ -2156,7 +2235,15 @@
       "Six line|5:1",
       "Dozen / Column|2:1",
       "Red-Black · Odd-Even · 1-18/19-36|1:1"
-    ]
+    ],
+    "ready": "Ready",
+    "skip": "Skip this round",
+    "waiting": "Waiting…",
+    "nextSoon": "Next round starts soon…",
+    "roundOf": "Round {{n}}/{{total}}",
+    "rounds": "Rounds",
+    "roundsN": "{{n}} rounds",
+    "maxBet": "At most {{n}} points per round"
   },
   "satranc": {
     "setupTitle": "New chess game",
@@ -2224,6 +2311,7 @@
       "If your king is attacked (check) you must stop the threat. If you cannot, it is checkmate and the game ends.",
       "Draws: stalemate, insufficient material, the 50-move rule, or the same position three times.",
       "In the move list pieces are shown as symbols (♘ knight, ♗ bishop, ♖ rook, ♕ queen, ♔ king), \"x\" is a capture, \"+\" check, \"#\" mate. The PGN button copies the game."
-    ]
+    ],
+    "oppTurn": "{{name}} is thinking"
   }
 }

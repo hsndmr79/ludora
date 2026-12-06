@@ -21,7 +21,7 @@ import { GIcon } from '../ui/GIcon';
 import { GiftIcon } from '../ui/GiftIcon';
 
 import { Emo } from '../ui/Emoji';
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'] as const;
 
 export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
   const { t, i18n } = useTranslation();

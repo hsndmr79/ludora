@@ -8,7 +8,21 @@ import { Modal } from '../../ui/Modal';
 import { play, playRulet } from '../../ui/sfx';
 import { useSettings } from '../../net/settings';
 import { Emo } from '../../ui/Emoji';
+import { useTurnClock } from '../../ui/Celebrate';
+import type { RuletAction, RuletState } from '../../server/ruletAdapter';
 import './rulet.css';
+
+/** Cevrimici masa: herkes ayni carkta; puanlar ve tur sonucu sunucudan gelir. */
+export interface RuletOnlineProps {
+  pub: RuletState;
+  me: number;
+  names: string[];
+  bots: boolean[];
+  deadline: number | null;
+  send: (a: RuletAction) => Promise<boolean>;
+}
+/** Cevrimici bir turda konabilecek en fazla bahis (sunucuyla ayni). */
+const ONLINE_MAX_BET = 500;
 
 const CHIPS = [1, 5, 25, 100, 500] as const;
 const START_BALANCE = 10_000;
@@ -132,7 +146,7 @@ function Chip({ v }: { v: number }) {
 }
 
 // --- Oyun ---------------------------------------------------------------
-export default function RuletGame({ onExit }: { onExit: () => void }) {
+export default function RuletGame({ onExit, online }: { onExit: () => void; online?: RuletOnlineProps }) {
   const { t, i18n } = useTranslation();
   const { settings, set } = useSettings();
   const fmt = useCallback((n: number) => n.toLocaleString(i18n.language), [i18n.language]);
@@ -150,6 +164,18 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
   const [toast, setToast] = useState<string | null>(null);
   const [modal, setModal] = useState<'help' | 'stats' | null>(null);
   const [hover, setHover] = useState<number[]>([]);
+  const [sent, setSent] = useState(false);
+  const [leaveAsk, setLeaveAsk] = useState(false);
+  const [lastLocal, setLastLocal] = useState<Bets | null>(null);
+  const pub = online?.pub;
+  useTurnClock(online?.deadline ?? null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!online?.deadline) return;
+    const id = window.setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(id);
+  }, [online?.deadline]);
+  const secsLeft = online?.deadline ? Math.max(0, Math.ceil((online.deadline - now) / 1000)) : null;
 
   const wheelRef = useRef<SVGGElement>(null);
   const ballRef = useRef<SVGGElement>(null);
@@ -158,8 +184,8 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    localStorage.setItem(STORE, JSON.stringify(saved));
-  }, [saved]);
+    if (!online) localStorage.setItem(STORE, JSON.stringify(saved));
+  }, [saved, online]);
   useEffect(
     () => () => {
       cancelAnimationFrame(raf.current);
@@ -175,9 +201,15 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
 
   const staked = totalOf(bets);
   const pending = phase === 'strike' || phase === 'spin';
+  const balance = pub && online ? (pub.points[online.me] ?? 0) : saved.balance;
+  /** Bu turda konabilecek en fazla (cevrimicide tur basi sinir var). */
+  const cap = online ? Math.min(balance, ONLINE_MAX_BET) : balance;
+  const ready = !!(pub && online && pub.phase === 'bet' && (pub.bets[online.me] !== null || sent));
+  const canBet = phase === 'bet' && (!online || (pub?.phase === 'bet' && !ready));
+  const lastBets = online ? lastLocal : saved.lastBets;
   // Sonuc bakiyeye tur basinda yazilir (cikilsa da kaybolmaz); ekranda top durana kadar eski deger gorunur.
-  const shownBalance = pending && result ? saved.balance - result.net : saved.balance;
-  const available = saved.balance - (phase === 'bet' ? staked : 0);
+  const shownBalance = pending && result ? balance - result.net : balance;
+  const available = balance - (phase === 'bet' ? staked : 0);
 
   const later = (ms: number, f: () => void) => {
     timers.current.push(window.setTimeout(f, ms));
@@ -189,30 +221,30 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
     setBets(next);
   };
   const place = (key: string) => {
-    if (phase !== 'bet') return;
-    if (staked + chip > saved.balance) {
-      setToast(t('rulet.noFunds'));
+    if (!canBet) return;
+    if (staked + chip > cap) {
+      setToast(online && staked + chip <= balance ? t('rulet.maxBet', { n: ONLINE_MAX_BET }) : t('rulet.noFunds'));
       return;
     }
     change({ ...bets, [key]: (bets[key] ?? 0) + chip });
     play('chip');
   };
   const doUndo = () => {
-    if (phase !== 'bet' || !undo.length) return;
+    if (!canBet || !undo.length) return;
     setBets(undo[undo.length - 1]!);
     setUndo((u) => u.slice(0, -1));
   };
-  const clear = () => phase === 'bet' && staked > 0 && change({});
+  const clear = () => canBet && staked > 0 && change({});
   const rebet = () => {
-    const lb = saved.lastBets;
-    if (phase !== 'bet' || !lb) return;
-    if (totalOf(lb) > saved.balance) return setToast(t('rulet.noFunds'));
+    const lb = lastBets;
+    if (!canBet || !lb) return;
+    if (totalOf(lb) > cap) return setToast(t('rulet.noFunds'));
     change({ ...lb });
     play('chip');
   };
   const double = () => {
-    if (phase !== 'bet' || !staked) return;
-    if (staked * 2 > saved.balance) return setToast(t('rulet.noFunds'));
+    if (!canBet || !staked) return;
+    if (staked * 2 > cap) return setToast(t('rulet.noFunds'));
     change(Object.fromEntries(Object.entries(bets).map(([k, v]) => [k, v * 2])));
     play('chip');
   };
@@ -229,8 +261,8 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
     const start = wheelAng.current;
     let target = -i * STEP;
     while (target < start + 360 * 3) target += 360;
-    const dur = settings.reduceMotion ? 1600 : 6000;
-    const turns = settings.reduceMotion ? 2 : 7;
+    const dur = settings.reduceMotion ? 1600 : online ? 3800 : 6000;
+    const turns = settings.reduceMotion ? 2 : online ? 5 : 7;
     const t0 = performance.now();
     let lastPocket = 0;
     let dropped = false;
@@ -283,19 +315,25 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
       history: [...s.history, { n: num, ...(hit ? { m: hit.mult } : {}) }].slice(-200),
       best: Math.max(s.best, res.net),
     }));
+    animate(res, L);
+  };
+
+  /** Simsekleri cakar, carki dondurur, sonucu gosterir (cevrimicide sunucunun sonucuyla). */
+  const animate = (res: RoundResult, L: Lightning[]) => {
+    const num = res.number;
     setResult(res);
     setLit(L);
     setShown(0);
     setPhase('strike');
     setBall(0, 72, false);
-    const gap = settings.reduceMotion ? 250 : 750;
+    const gap = settings.reduceMotion ? 250 : online ? 400 : 750;
     L.forEach((_, k) =>
       later(400 + k * gap, () => {
         setShown(k + 1);
         playRulet('thunder');
       }),
     );
-    later(400 + L.length * gap + 700, () => {
+    later(400 + L.length * gap + (online ? 450 : 700), () => {
       setPhase('spin');
       later(250, () =>
         spinWheel(num, () => {
@@ -306,9 +344,38 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
     });
   };
 
+  // ---- cevrimici: hazir (bahsi sunucuya gonder)
+  const sendReady = async () => {
+    if (!online || !canBet) return;
+    setSent(true);
+    if (staked) setLastLocal(bets);
+    const ok = await online.send({ type: 'bet', bets });
+    if (!ok) setSent(false);
+  };
+  // sunucu turu sonuclandirinca canlandir
+  const animatedRound = useRef(pub?.phase === 'bet' ? 0 : (pub?.last?.round ?? 0));
+  useEffect(() => {
+    if (!online || !pub?.last || pub.phase === 'bet' || pub.last.round <= animatedRound.current) return;
+    animatedRound.current = pub.last.round;
+    const mine = pub.last.seats[online.me];
+    const res = settle(mine?.bets ?? {}, pub.last.number, pub.last.lightning);
+    setBets(mine?.bets ?? {});
+    animate(res, pub.last.lightning);
+  }, [pub]); // eslint-disable-line react-hooks/exhaustive-deps
+  // yeni tur baslayinca (sonuc gosterildiyse) masayi temizle
+  useEffect(() => {
+    if (!online || pub?.phase !== 'bet') return;
+    if (phase === 'result') {
+      const id = window.setTimeout(() => nextRound(), 1200);
+      return () => clearTimeout(id);
+    }
+    if (phase === 'bet') setSent(false);
+  }, [pub?.round, pub?.phase, phase]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const nextRound = useCallback(() => {
     timers.current.forEach((x) => clearTimeout(x));
     timers.current = [];
+    setSent(false);
     setBets({});
     setUndo([]);
     setLit([]);
@@ -356,24 +423,26 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
   const cls = (key: string) => `${winKeys.has(key) ? 'is-win' : ''}`;
   const chipOn = (key: string) => (bets[key] ? <Chip v={bets[key]!} /> : null);
   // tur sonucu kayda hemen yazilir ama top durana kadar gecmiste gosterilmez
-  const hist = pending ? saved.history.slice(0, -1) : saved.history;
+  const allHist: Hist[] = pub ? pub.history.map((n) => ({ n })) : saved.history;
+  const hist = pending ? allHist.slice(0, -1) : allHist;
   const recent = hist.slice(-14).reverse();
-  const canRefill = phase === 'bet' && staked === 0 && saved.balance < 25;
+  const canRefill = !online && phase === 'bet' && staked === 0 && saved.balance < 25;
 
   return (
-    <div className={`rl rl--${phase}`}>
+    <div className={`rl rl--${phase} ${online ? 'rl--online' : ''}`}>
       <header className="rl-bar">
-        <button className="iconbtn" onClick={onExit} aria-label={t('common.back')}>
+        <button className="iconbtn" onClick={online && pub?.phase !== 'over' ? () => setLeaveAsk(true) : onExit} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
         <strong className="rl-bar__title">
           <Emo e="⚡" /> {t('games.rulet.name')}
+          {pub && <small className="rl-round">{t('rulet.roundOf', { n: pub.round, total: pub.config.rounds })}</small>}
         </strong>
-        <button className={`iconbtn rl-auto ${auto ? 'is-on' : ''}`} onClick={() => setAuto((a) => !a)} aria-pressed={auto} title={t('rulet.auto')}>
+        {!online && <button className={`iconbtn rl-auto ${auto ? 'is-on' : ''}`} onClick={() => setAuto((a) => !a)} aria-pressed={auto} title={t('rulet.auto')}>
           <Emo e="⏳" />
-        </button>
+        </button>}
         <button className="iconbtn" onClick={() => set({ sound: !settings.sound })} aria-label={t('rulet.sound')} aria-pressed={settings.sound}>
           <Emo e={settings.sound ? '🔔' : '🔕'} />
         </button>
@@ -408,7 +477,19 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
               </span>
             ))}
           </button>
-          <small className="rl-info__note">{t('rulet.practice')}</small>
+          {online && pub ? (
+            <ul className="rl-players">
+              {pub.points.map((p, i) => (
+                <li key={i} className={`${i === online.me ? 'is-me' : ''} ${pub.phase === 'bet' && pub.bets[i] !== null ? 'is-ready' : ''}`}>
+                  <span>{i === online.me ? t('pisti.you') : online.names[i]}</span>
+                  <b>{fmt(pending && pub.last ? p - (pub.last.seats[i]?.net ?? 0) : p)}</b>
+                  {pub.phase === 'bet' && pub.bets[i] !== null && <i aria-label={t('rulet.ready')}>✓</i>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <small className="rl-info__note">{t('rulet.practice')}</small>
+          )}
         </div>
       </section>
 
@@ -465,32 +546,37 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
         )}
       </section>
 
-      {phase === 'result' && result && <Summary result={result} lit={lit} fmt={fmt} onNext={nextRound} auto={auto} />}
+      {phase === 'result' && result && <Summary result={result} lit={lit} fmt={fmt} onNext={online ? undefined : nextRound} auto={auto} />}
 
       <footer className="rl-foot">
         <div className="rl-chips" role="radiogroup" aria-label={t('rulet.chip')}>
           {CHIPS.map((v) => (
-            <button key={v} role="radio" aria-checked={chip === v} className={`rl-chip rl-chip--${chipTone(v)} rl-chip--pick ${chip === v ? 'is-on' : ''}`} onClick={() => setChip(v)} disabled={phase !== 'bet'}>
+            <button key={v} role="radio" aria-checked={chip === v} className={`rl-chip rl-chip--${chipTone(v)} rl-chip--pick ${chip === v ? 'is-on' : ''}`} onClick={() => setChip(v)} disabled={!canBet}>
               {v}
             </button>
           ))}
         </div>
         <div className="rl-acts">
-          <button className="btn btn--ghost" onClick={doUndo} disabled={phase !== 'bet' || !undo.length}>
+          <button className="btn btn--ghost" onClick={doUndo} disabled={!canBet || !undo.length}>
             ↶ {t('rulet.undo')}
           </button>
-          <button className="btn btn--ghost" onClick={clear} disabled={phase !== 'bet' || !staked}>
+          <button className="btn btn--ghost" onClick={clear} disabled={!canBet || !staked}>
             ✕ {t('rulet.clear')}
           </button>
-          <button className="btn btn--ghost" onClick={rebet} disabled={phase !== 'bet' || !saved.lastBets || staked > 0}>
+          <button className="btn btn--ghost" onClick={rebet} disabled={!canBet || !lastBets || staked > 0}>
             ⟳ {t('rulet.rebet')}
           </button>
-          <button className="btn btn--ghost" onClick={double} disabled={phase !== 'bet' || !staked}>
+          <button className="btn btn--ghost" onClick={double} disabled={!canBet || !staked}>
             ×2
           </button>
           {canRefill ? (
             <button className="btn btn--gold rl-spin" onClick={refill}>
               {t('rulet.refill')}
+            </button>
+          ) : online ? (
+            <button className="btn btn--gold rl-spin" onClick={sendReady} disabled={!canBet}>
+              {pending ? t('rulet.spinning') : phase === 'result' ? t('rulet.result') : ready ? t('rulet.waiting') : staked ? t('rulet.ready') : t('rulet.skip')}
+              {phase === 'bet' && pub?.phase === 'bet' && secsLeft !== null && <small> · {secsLeft}</small>}
             </button>
           ) : (
             <button className="btn btn--gold rl-spin" onClick={spin} disabled={phase !== 'bet' || !staked}>
@@ -507,7 +593,20 @@ export default function RuletGame({ onExit }: { onExit: () => void }) {
         </div>
       )}
       {modal === 'help' && <Help onClose={() => setModal(null)} />}
-      {modal === 'stats' && <Stats hist={hist} best={saved.best} fmt={fmt} onClose={() => setModal(null)} onRefill={phase === 'bet' && staked === 0 && saved.balance < START_BALANCE ? refill : undefined} />}
+      {leaveAsk && (
+        <Modal title={t('games.rulet.name')} onClose={() => setLeaveAsk(false)}>
+          <p>{t('online.leaveText')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setLeaveAsk(false)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn btn--gold" onClick={onExit}>
+              {t('common.back')}
+            </button>
+          </div>
+        </Modal>
+      )}
+      {modal === 'stats' && <Stats hist={hist} best={saved.best} fmt={fmt} onClose={() => setModal(null)} onRefill={!online && phase === 'bet' && staked === 0 && saved.balance < START_BALANCE ? refill : undefined} />}
     </div>
   );
 }
@@ -521,7 +620,7 @@ function Bolt({ m, n }: { m: number; n: number }) {
   );
 }
 
-function Summary({ result, lit, fmt, onNext, auto }: { result: RoundResult; lit: Lightning[]; fmt: (n: number) => string; onNext: () => void; auto: boolean }) {
+function Summary({ result, lit, fmt, onNext, auto }: { result: RoundResult; lit: Lightning[]; fmt: (n: number) => string; onNext?: () => void; auto: boolean }) {
   const { t } = useTranslation();
   const won = result.bets.filter((b) => b.won);
   const strike = lit.find((l) => l.num === result.number);
@@ -562,10 +661,14 @@ function Summary({ result, lit, fmt, onNext, auto }: { result: RoundResult; lit:
       <p className="rl-sum__tot">
         {t('rulet.totals', { staked: fmt(result.staked), returned: fmt(result.returned) })} · <b className={result.net >= 0 ? 'is-pos' : 'is-neg'}>{result.net >= 0 ? '+' : ''}{fmt(result.net)}</b>
       </p>
-      <button className="btn btn--gold" onClick={onNext}>
-        {t('rulet.next')}
-        {auto && <small> · {t('rulet.autoNext')}</small>}
-      </button>
+      {onNext ? (
+        <button className="btn btn--gold" onClick={onNext}>
+          {t('rulet.next')}
+          {auto && <small> · {t('rulet.autoNext')}</small>}
+        </button>
+      ) : (
+        <small className="field__hint">{t('rulet.nextSoon')}</small>
+      )}
     </div>
   );
 }

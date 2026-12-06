@@ -14,7 +14,7 @@ import { GiftMenu } from '../shop/GiftMenu';
 import { GIcon } from '../ui/GIcon';
 
 type Relation = 'none' | 'friends' | 'sent' | 'received' | 'blocked';
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'] as const;
 
 export function PlayerCardHost({ onMessage }: { onMessage?: (userId: string) => void }) {
   const social = useSocial();

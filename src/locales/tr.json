@@ -69,7 +69,12 @@
     "bannerAlt": "Ludora oyun salonu: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker ve Bilardo",
     "deck_osmanli": "Osmanlı",
     "bilardoSetup": "Bilardo masası",
-    "bilardoNote": "2 kişilik 8 top bilardo. Rakip gelmezse 2 dakika sonra bot oturur."
+    "bilardoNote": "2 kişilik 8 top bilardo. Rakip gelmezse 2 dakika sonra bot oturur.",
+    "satrancSetup": "Satranç masası",
+    "satrancNote": "2 kişilik satranç. Renkler oyun başında rastgele belirlenir; her hamle için 40 saniye var. Rakip gelmezse 2 dakika sonra bot oturur.",
+    "satrancDesc": "2 kişilik · hamle başı 40 sn",
+    "ruletSetup": "Çarpan Rulet masası",
+    "ruletNote": "Herkes masaya 1.000 puanla oturur, aynı çarka bahis koyar. Turda en fazla 500 puan konabilir. Turlar bitince en çok puanı olan potu kazanır. Boş koltuklara 2 dakika sonra bot oturur."
   },
   "games": {
     "pisti": {
@@ -110,7 +115,7 @@
     },
     "satranc": {
       "name": "Satranç",
-      "desc": "Bilgisayara karşı 3 seviye ya da aynı cihazda iki kişi."
+      "desc": "Çevrimiçi rakiplere ya da 3 seviyeli bilgisayara karşı."
     }
   },
   "pisti": {
@@ -1601,6 +1606,80 @@
         "Faul: beyazın cebe girmesi, hiçbir topa değmemek ya da önce rakibin topuna (ya da erken 8'e) vurmak. Faulden sonra rakip \"elde top\" alır: beyazı istediği yere koyar.",
         "Grubunu bitirince 8'i sokan kazanır. 8'i grubun bitmeden ya da faulle sokarsan kaybedersin. Açışta 8 düşerse yerine konur."
       ]
+    },
+    "satranc": {
+      "intro": "Satrançta amaç rakibin şahını kaçamayacağı şekilde tehdit etmek (şah mat). Bota karşı 3 seviyede, aynı cihazda iki kişi ya da çevrimiçi masada oynayabilirsin.",
+      "steps": [
+        "Taşına dokun, gidebileceği kareler noktayla gösterilir (alabileceğin taşlar halkayla). Gideceğin kareye dokun ya da taşı sürükleyip bırak.",
+        "Şah: Bir kare her yöne. Vezir: Düz ve çapraz istediği kadar. Kale: Düz. Fil: Çapraz. At: \"L\" şeklinde, taşların üzerinden atlar. Piyon: İleri bir kare (ilk hamlede iki), çapraz alır.",
+        "Rok: Şah ve kale hiç oynamadıysa, aralarında taş yoksa ve şah tehdit altından geçmiyorsa şahı kaleye doğru iki kare götür; kale yanından atlar.",
+        "Geçerken alma: Rakip piyon iki kare ilerleyip piyonunun yanına geldiyse, hemen bir sonraki hamlede onu çapraz arkasından alabilirsin.",
+        "Terfi: Son sıraya ulaşan piyon vezir, kale, fil ya da ata dönüşür; seçim penceresi açılır.",
+        "Şah tehdit altındaysa (şah) bu tehdidi kaldırmak zorundasın. Kaldıramıyorsan şah mat: oyun biter.",
+        "Beraberlik: Pat (hamle yok, şah tehdit altında değil), mat için yeterli taş kalmaması, 50 hamle kuralı veya aynı pozisyonun üç kez tekrarı.",
+        "Çevrimiçi masada renkler rastgele belirlenir ve her hamle için 40 saniyen vardır; süre dolarsa senin yerine otomatik hamle yapılır. Masadan çıkarsan oyunu kaybedersin."
+      ],
+      "scoring": [
+        [
+          "Şah mat ya da rakip pes ederse",
+          "Kazanırsın (pot senin)"
+        ],
+        [
+          "Pat, yetersiz taş, 50 hamle, üç tekrar",
+          "Berabere"
+        ],
+        [
+          "Pes etmek ya da masadan çıkmak",
+          "Kaybedersin"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Çarpan Rulet, Avrupa ruleti (0–36) üzerine her turda 1–5 sayıya düşen 50x–500x yıldırım çarpanı ekler. Antrenmanda tek başına, çevrimiçi masada diğer oyuncularla aynı çarka oynarsın.",
+      "steps": [
+        "Çipini seç, masada sayıya ya da alana dokun. Sayıların arasına (çizgi ve köşelere) dokunarak ikili, üçlü, dörtlü ve altılı bahis koyarsın.",
+        "\"Çarkı çevir\"e bas (ya da kum saati düğmesiyle otomatik geri sayımı aç). Bahisler kapanır.",
+        "Yıldırım düşer: 1 ile 5 arasında sayı seçilir ve her birine 50x, 100x, 200x, 300x, 400x ya da 500x çarpan verilir.",
+        "Çark döner, top bir sayıda durur. Kazanan bahisler parlar ve ödeme bakiyene eklenir.",
+        "Tek sayı bahsi normalde 29:1 öder. Top yıldırımlı sayıya düşerse o sayıdaki tek sayı bahsin çarpan kadar öder (örn. 10 çip × 100x = 1.000 kazanç, bahsinle birlikte 1.010).",
+        "Yıldırım sadece tek sayı bahsini etkiler. 0 gelirse tüm dış bahisler (renk, tek/çift, 1-18/19-36, düzine, kolon) kaybeder.",
+        "Çevrimiçi masada herkes 1.000 puanla başlar. Her turda bahsini koyup \"Hazırım\"a bas (bahis koymadan pas geçebilirsin); turda en fazla 500 puan konabilir.",
+        "Herkes hazır olunca yıldırım düşer ve çark döner. Belirlenen tur sayısı bitince en çok puanı olan masanın potunu kazanır."
+      ],
+      "scoring": [
+        [
+          "Tek sayı",
+          "29:1"
+        ],
+        [
+          "Tek sayı + yıldırım",
+          "50:1 – 500:1"
+        ],
+        [
+          "İkili",
+          "17:1"
+        ],
+        [
+          "Üçlü",
+          "11:1"
+        ],
+        [
+          "Dörtlü",
+          "8:1"
+        ],
+        [
+          "Altılı",
+          "5:1"
+        ],
+        [
+          "Düzine / Kolon",
+          "2:1"
+        ],
+        [
+          "Kırmızı-Siyah · Tek-Çift · 1-18/19-36",
+          "1:1"
+        ]
+      ]
     }
   },
   "admin": {
@@ -2156,7 +2235,15 @@
       "Altılı|5:1",
       "Düzine / Kolon|2:1",
       "Kırmızı-Siyah · Tek-Çift · 1-18/19-36|1:1"
-    ]
+    ],
+    "ready": "Hazırım",
+    "skip": "Bu tur pas",
+    "waiting": "Bekleniyor…",
+    "nextSoon": "Yeni tur birazdan başlıyor…",
+    "roundOf": "Tur {{n}}/{{total}}",
+    "rounds": "Tur sayısı",
+    "roundsN": "{{n}} tur",
+    "maxBet": "Bir turda en fazla {{n}} puan konabilir"
   },
   "satranc": {
     "setupTitle": "Yeni satranç oyunu",
@@ -2224,6 +2311,7 @@
       "Şah tehdit altındaysa (şah) bu tehdidi kaldırmak zorundasın. Kaldıramıyorsan şah mat: oyun biter.",
       "Beraberlik: Pat (hamle yok, şah tehdit altında değil), mat için yeterli taş kalmaması, 50 hamle kuralı veya aynı pozisyonun üç kez tekrarı.",
       "Hamle listesinde taşlar simgeyle (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" alma, \"+\" şah, \"#\" mat demektir. PGN düğmesi oyunu kopyalar."
-    ]
+    ],
+    "oppTurn": "{{name}} düşünüyor"
   }
 }

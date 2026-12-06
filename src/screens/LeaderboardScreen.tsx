@@ -12,7 +12,7 @@ import { formatNumber } from '../ui/format';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
+const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'] as const;
 type Kind = 'season' | 'week' | 'all';
 
 export default function LeaderboardScreen({ onExit, game: g0 }: { onExit: () => void; game?: string; nav: Nav }) {

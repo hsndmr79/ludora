@@ -127,7 +127,8 @@ export interface Think {
 }
 
 /** En iyi hamleyi bulur. rng sadece kolay seviyedeki rastgelelik icin. */
-export function bestMove(fen: string, level: Level, rng: () => number = Math.random): Think | null {
+export function bestMove(fen: string, level: Level, rng: () => number = Math.random, opts: { maxMs?: number } = {}): Think | null {
+  const cap = (ms: number) => performance.now() + Math.min(ms, opts.maxMs ?? Infinity);
   const pos = Position.fromFEN(fen);
   const legal = pos.moves();
   if (!legal.length) return null;
@@ -135,19 +136,25 @@ export function bestMove(fen: string, level: Level, rng: () => number = Math.ran
 
   if (level === 'easy') {
     // 2 kat ara, puana gurultu ekle; bazen ilk akla geleni oyna
-    const s = new Searcher(pos, performance.now() + 5000);
-    const scored = s.root(2, undefined, true).map((x) => ({ ...x, score: x.score + (rng() - 0.5) * 240 }));
+    let raw: { move: Move; score: number }[];
+    try {
+      raw = new Searcher(pos, cap(5000)).root(2, undefined, true);
+    } catch (e) {
+      if (!(e instanceof Timeout)) throw e;
+      raw = new Searcher(pos, performance.now() + 60_000).root(1, undefined, true);
+    }
+    const scored = raw.map((x) => ({ ...x, score: x.score + (rng() - 0.5) * 240 }));
     scored.sort((a, b) => b.score - a.score);
     const pick = rng() < 0.2 ? scored[Math.floor(rng() * Math.min(4, scored.length))]! : scored[0]!;
     return { uci: uciOf(pick.move), depth: 2, score: Math.round(pick.score) };
   }
 
-  const budget = level === 'normal' ? 700 : 2200;
+  const budget = Math.min(level === 'normal' ? 700 : 2200, opts.maxMs ?? Infinity);
   const maxDepth = level === 'normal' ? 3 : 6;
   const deadline = performance.now() + budget;
   let best: Think | null = null;
   for (let d = 1; d <= maxDepth; d++) {
-    const s = new Searcher(pos, level === 'normal' && d <= 3 ? performance.now() + 15000 : deadline);
+    const s = new Searcher(pos, level === 'normal' && d <= 3 && opts.maxMs === undefined ? performance.now() + 15000 : d === 1 ? performance.now() + 60_000 : deadline);
     try {
       const res = s.root(d, best?.uci);
       const top = res[0]!;

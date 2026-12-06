@@ -11,9 +11,35 @@ import { playChess } from '../../ui/sfx';
 import { useSettings } from '../../net/settings';
 import { Emo } from '../../ui/Emoji';
 import { GIcon } from '../../ui/GIcon';
+import { useTurnClock } from '../../ui/Celebrate';
+import type { SatrancAction, SatrancState } from '../../server/satrancAdapter';
 import './satranc.css';
 
-type Mode = 'bot' | 'local';
+type Mode = 'bot' | 'local' | 'online';
+
+/** Cevrimici masa: durum sunucudan gelir, hamleler sunucuya gider. */
+export interface SatrancOnlineProps {
+  pub: SatrancState;
+  /** Benim koltugum */
+  me: 0 | 1;
+  /** Koltuk adlari */
+  names: [string, string];
+  bots: [boolean, boolean];
+  deadline: number | null;
+  send: (a: SatrancAction) => Promise<boolean>;
+}
+
+function fromMoves(moves: string[], resignedSide?: Side): Game {
+  const g = new Game();
+  for (const m of moves) if (!g.play(m)) break;
+  if (resignedSide) g.resign(resignedSide);
+  return g;
+}
+const onlineSide = (pub: SatrancState, seat: number): Side => (seat === pub.white ? 1 : -1);
+function onlineGame(pub: SatrancState): Game {
+  const loser = pub.result?.reason === 'resign' && pub.result.winner !== null ? (-onlineSide(pub, pub.result.winner) as Side) : undefined;
+  return fromMoves(pub.moves, loser);
+}
 interface Setup {
   mode: Mode;
   level: Level;
@@ -57,13 +83,13 @@ function restore(s: Saved): Game {
   return g;
 }
 
-export default function SatrancGame({ onExit }: { onExit: () => void }) {
+export default function SatrancGame({ onExit, online }: { onExit: () => void; online?: SatrancOnlineProps }) {
   const { t } = useTranslation();
   const { settings, set } = useSettings();
-  const initial = useMemo(loadSaved, []);
-  const [setup, setSetup] = useState<Setup | null>(initial ? { mode: initial.mode, level: initial.level, me: initial.me } : null);
-  const [showSetup, setShowSetup] = useState(!initial);
-  const gameRef = useRef<Game>(initial ? restore(initial) : new Game());
+  const initial = useMemo(() => (online ? null : loadSaved()), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [setup, setSetup] = useState<Setup | null>(online ? { mode: 'online', level: 'normal', me: onlineSide(online.pub, online.me) } : initial ? { mode: initial.mode, level: initial.level, me: initial.me } : null);
+  const [showSetup, setShowSetup] = useState(!online && !initial);
+  const gameRef = useRef<Game>(online ? onlineGame(online.pub) : initial ? restore(initial) : new Game());
   const [ver, setVer] = useState(0);
   const g = gameRef.current;
   const bump = () => setVer((v) => v + 1);
@@ -74,7 +100,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
   const [anim, setAnim] = useState<{ to: number; dx: number; dy: number; k: number } | null>(null);
   const [thinking, setThinking] = useState(false);
   const [flipLocal, setFlipLocal] = useState(false);
-  const [modal, setModal] = useState<'result' | 'help' | 'resign' | null>(null);
+  const [modal, setModal] = useState<'result' | 'help' | 'resign' | 'leave' | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -85,13 +111,21 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
   const mode = setup?.mode ?? 'bot';
   const me: Side = setup?.me ?? 1;
   const botSide: Side | 0 = mode === 'bot' ? (-me as Side) : 0;
-  const humanTurn = !status.over && turn !== botSide && !showSetup;
-  const flipped = mode === 'bot' ? me === -1 : flipLocal;
+  const humanTurn = !status.over && turn !== botSide && !showSetup && (mode !== 'online' || turn === me);
+  const flipped = mode === 'local' ? flipLocal : me === -1;
+  useTurnClock(online?.deadline ?? null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!online?.deadline) return;
+    const id = window.setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(id);
+  }, [online?.deadline]);
+  const secsLeft = online?.deadline ? Math.max(0, Math.ceil((online.deadline - now) / 1000)) : null;
   const last = g.played[g.played.length - 1];
 
   // ---- kayit
   useEffect(() => {
-    if (!setup) return;
+    if (!setup || setup.mode === 'online') return;
     const s: Saved = { ...setup, moves: g.played.map((p) => p.uci), ...(g.resigned ? { resigned: g.resigned } : {}) };
     localStorage.setItem(STORE, JSON.stringify(s));
   }, [ver, setup, g]);
@@ -129,7 +163,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
       if (st.over) {
         playChess(st.reason === 'checkmate' ? 'check' : 'move');
         window.setTimeout(() => playChess('end'), 250);
-        window.setTimeout(() => setModal('result'), 700);
+        if (!online) window.setTimeout(() => setModal('result'), 700);
       } else if (st.check) playChess('check');
       else if (p.move.flags & 4) playChess('castle');
       else playChess(p.move.captured ? 'capture' : 'move');
@@ -138,6 +172,29 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
     },
     [g, sqCenter],
   );
+
+  // ---- cevrimici: sunucudan gelen hamleleri uygula (rakibin hamlesi kayarak gelir)
+  useEffect(() => {
+    if (!online) return;
+    const pub = online.pub;
+    const mine = g.played.map((p) => p.uci);
+    // Gonderdigim hamle sunucuya henuz yansimadiysa (sunucu benim gerimde) bekle
+    if (!pub.result && pub.moves.length < mine.length && pub.moves.every((u, i) => mine[i] === u)) return;
+    const prefix = mine.every((u, i) => pub.moves[i] === u);
+    if (prefix && pub.moves.length >= mine.length) {
+      for (let i = mine.length; i < pub.moves.length; i++) apply(pub.moves[i]!, i === pub.moves.length - 1);
+      if (pub.result?.reason === 'resign' && !g.resigned) {
+        gameRef.current.resign(-onlineSide(pub, pub.result.winner ?? 0) as Side);
+        playChess('end');
+        bump();
+      }
+    } else {
+      gameRef.current = onlineGame(pub);
+      setSel(null);
+      setAnim(null);
+      bump();
+    }
+  }, [online?.pub]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- yapay zeka (ayri is parcacigi)
   const workerRef = useRef<Worker | null>(null);
@@ -169,7 +226,18 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
     };
   }, [ver, showSetup, status.over, mode, turn, botSide, g, setup?.level, apply]);
 
-  // ---- oyuncu hamlesi
+  // ---- oyuncu hamlesi (cevrimicide once ekranda oynanir, sonra sunucuya gider; reddedilirse geri sarilir)
+  const play = (uci: string, animate: boolean) => {
+    if (!apply(uci, animate)) return false;
+    if (online)
+      void online.send({ type: 'move', uci }).then((ok) => {
+        if (!ok) {
+          gameRef.current = onlineGame(online.pub);
+          bump();
+        }
+      });
+    return true;
+  };
   const targetsOf = (from: number) => legal.filter((m) => m.from === from);
   const tryMove = (from: number, to: number, animate: boolean) => {
     const ms = legal.filter((m) => m.from === from && m.to === to);
@@ -179,7 +247,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
       setSel(null);
       return true;
     }
-    return apply(uciOf(ms[0]!), animate);
+    return play(uciOf(ms[0]!), animate);
   };
   const ownPiece = (s: number) => {
     const v = g.pos.board[s]!;
@@ -230,7 +298,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
     if (!promo) return;
     const m = legal.find((x) => x.from === promo.from && x.to === promo.to && x.promo === pt);
     setPromo(null);
-    if (m) apply(uciOf(m), true);
+    if (m) play(uciOf(m), true);
   };
 
   // ---- kontroller
@@ -260,6 +328,11 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
     bump();
   };
   const resign = () => {
+    if (online) {
+      setModal(null);
+      void online.send({ type: 'resign' });
+      return;
+    }
     const side: Side = mode === 'bot' ? me : turn;
     g.resign(side);
     setModal(null);
@@ -268,7 +341,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
     window.setTimeout(() => setModal('result'), 300);
   };
   const copyPgn = async () => {
-    const names = mode === 'bot' ? (me === 1 ? [t('satranc.you'), t('satranc.bot')] : [t('satranc.bot'), t('satranc.you')]) : [t('satranc.white'), t('satranc.black')];
+    const names = mode === 'online' ? [sideName(1), sideName(-1)] : mode === 'bot' ? (me === 1 ? [t('satranc.you'), t('satranc.bot')] : [t('satranc.bot'), t('satranc.you')]) : [t('satranc.white'), t('satranc.black')];
     const d = new Date();
     const text = g.pgn({ Date: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`, White: names[0]!, Black: names[1]! });
     try {
@@ -287,7 +360,8 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
   const material = (xs: number[]) => xs.reduce((a, x) => a + VAL[x]!, 0);
   const diff = material(capW) - material(capB); // beyaz lehine
 
-  const sideName = (s: Side) => (mode === 'bot' ? (s === me ? t('satranc.you') : `${t('satranc.bot')} · ${t(`satranc.levels.${setup?.level ?? 'normal'}`)}`) : s === 1 ? t('satranc.white') : t('satranc.black'));
+  const oppSeat = online ? 1 - online.me : 0;
+  const sideName = (s: Side) => (mode === 'online' ? (s === me ? t('satranc.you') : (online?.names[oppSeat] ?? '?')) : mode === 'bot' ? (s === me ? t('satranc.you') : `${t('satranc.bot')} · ${t(`satranc.levels.${setup?.level ?? 'normal'}`)}`) : s === 1 ? t('satranc.white') : t('satranc.black'));
   const bottomSide: Side = flipped ? -1 : 1;
   const Bar = ({ side }: { side: Side }) => {
     const caps = side === 1 ? capW : capB;
@@ -298,7 +372,9 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
         <span className={`ch-player__dot ch-player__dot--${side === 1 ? 'w' : 'b'}`} />
         <strong>
           {mode === 'bot' && side === botSide && <GIcon name="robot" />} {sideName(side)}
+          {mode === 'online' && side !== me && online?.bots[oppSeat] && <em className="botbadge">{t('common.bot')}</em>}
         </strong>
+        {active && secsLeft !== null && <span className={`ch-clock ${secsLeft <= 10 ? 'is-hurry' : ''}`}>{secsLeft}</span>}
         {active && thinking && side === botSide && <span className="ch-dots" aria-label={t('satranc.thinking')}><i /><i /><i /></span>}
         <span className="ch-caps">
           {[...caps].sort((a, b) => VAL[b]! - VAL[a]!).map((pt, i) => (
@@ -316,7 +392,11 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
       ? t('satranc.thinking')
       : status.check
         ? t('satranc.check')
-        : mode === 'bot'
+        : mode === 'online'
+          ? turn === me
+            ? t('satranc.yourTurn')
+            : t('satranc.oppTurn', { name: sideName(turn) })
+          : mode === 'bot'
           ? turn === me
             ? t('satranc.yourTurn')
             : t('satranc.botTurn')
@@ -362,7 +442,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
   return (
     <div className={`ch ${flipped ? 'is-flipped' : ''}`}>
       <header className="ch-bar">
-        <button className="iconbtn" onClick={onExit} aria-label={t('common.back')}>
+        <button className="iconbtn" onClick={online && !status.over ? () => setModal('leave') : onExit} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -418,20 +498,20 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
       </main>
 
       <footer className="ch-foot">
-        <button className="btn btn--ghost" onClick={undo} disabled={!g.played.length || (mode === 'bot' && g.played.length === 1 && botSide === 1)}>
+        {mode !== 'online' && <button className="btn btn--ghost" onClick={undo} disabled={!g.played.length || (mode === 'bot' && g.played.length === 1 && botSide === 1)}>
           ↶ {t('satranc.undo')}
-        </button>
+        </button>}
         {mode === 'local' && (
           <button className="btn btn--ghost" onClick={() => setFlipLocal((f) => !f)}>
             ⇅ {t('satranc.flip')}
           </button>
         )}
-        <button className="btn btn--ghost" onClick={() => setModal('resign')} disabled={status.over || !g.played.length}>
+        <button className="btn btn--ghost" onClick={() => setModal('resign')} disabled={status.over || (!online && !g.played.length)}>
           <Emo e="🏳️" /> {t('satranc.resign')}
         </button>
-        <button className="btn btn--gold" onClick={() => setShowSetup(true)}>
+        {mode !== 'online' && <button className="btn btn--gold" onClick={() => setShowSetup(true)}>
           {t('satranc.newGame')}
-        </button>
+        </button>}
       </footer>
 
       {drag?.on && g.pos.board[drag.from] !== 0 && (
@@ -452,6 +532,19 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
             </button>
             <button className="btn btn--gold" onClick={resign}>
               {t('satranc.resign')}
+            </button>
+          </div>
+        </Modal>
+      )}
+      {modal === 'leave' && (
+        <Modal title={t('satranc.resign')} onClose={() => setModal(null)}>
+          <p>{t('online.leaveText')}</p>
+          <div className="modal__actions">
+            <button className="btn btn--ghost" onClick={() => setModal(null)}>
+              {t('common.cancel')}
+            </button>
+            <button className="btn btn--gold" onClick={onExit}>
+              {t('common.back')}
             </button>
           </div>
         </Modal>
@@ -478,7 +571,7 @@ export default function SatrancGame({ onExit }: { onExit: () => void }) {
 
 function resultTitle(st: Extract<Result, { over: true }>, mode: Mode, me: Side, t: TFunction) {
   if (st.winner === 0) return t('satranc.draw');
-  if (mode === 'bot') return st.winner === me ? t('satranc.youWon') : t('satranc.youLost');
+  if (mode !== 'local') return st.winner === me ? t('satranc.youWon') : t('satranc.youLost');
   return st.winner === 1 ? t('satranc.whiteWon') : t('satranc.blackWon');
 }
 
