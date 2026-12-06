@@ -44,7 +44,7 @@ execSync('npm run build:server', { stdio: 'ignore' });
 console.log('   ✓ supabase/functions/_shared/games.js');
 
 console.log('4/4 "game" fonksiyonu yayinlaniyor...');
-execSync(`npx --yes supabase@latest functions deploy game --remote=${ref} --no-verify-jwt --use-api --yes`, {
+execSync(`npx --yes supabase@latest functions deploy game --project-ref ${ref} --no-verify-jwt --use-api --yes`, {
   stdio: 'inherit',
   env: { ...process.env, SUPABASE_ACCESS_TOKEN: token },
 });

@@ -1,13 +1,37 @@
 import { createClient, type FunctionRegion, type SupabaseClient } from '@supabase/supabase-js';
 import { captureError, crumb } from '../debug/trail';
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
-/** Veritabaninin bolgesi (Supabase projesi). Proje tasinirsa VITE_SUPABASE_REGION ile degistirilir; 'none' = kapali. */
+// Sunucu adresi: LUDORA_* (depodaki .env.production) once gelir; boylece Vercel ayarlarina dokunmadan tasinabilir.
+const url = (import.meta.env.VITE_LUDORA_API_URL ?? import.meta.env.VITE_SUPABASE_URL) as string | undefined;
+const key = (import.meta.env.VITE_LUDORA_API_KEY ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) as string | undefined;
+/** Veritabaninin bolgesi (Supabase projesi). 'none' = kapali. */
 const FN_REGION = ((import.meta.env.VITE_SUPABASE_REGION as string | undefined) ?? 'ap-southeast-2').replace('none', '');
 
 /** Cevrimici mod acik (sunucu kuruldu). Kapatmak icin VITE_ONLINE_ENABLED=0. */
 export const onlineAvailable = !!(url && key) && import.meta.env.VITE_ONLINE_ENABLED !== '0';
+
+/** Onceki sunucular (bolge tasimasi): oradaki misafir oturumu yeni sunucuya aktarilir, oyuncu kendi hesabiyla devam eder. */
+const OLD_REFS = ['iiftflbkqgnwejtmztei'];
+function carrySession() {
+  try {
+    const ref = new URL(url!).hostname.split('.')[0];
+    const target = `sb-${ref}-auth-token`;
+    if (localStorage.getItem(target)) return;
+    for (const old of OLD_REFS) {
+      if (old === ref) continue;
+      const raw = localStorage.getItem(`sb-${old}-auth-token`);
+      if (!raw) continue;
+      const s = JSON.parse(raw);
+      if (!s?.refresh_token) continue;
+      // erisim anahtari eski sunucunun; hemen yenilensin diye suresi dolmus say (yenileme anahtari tasindi)
+      localStorage.setItem(target, JSON.stringify({ ...s, expires_at: 0, expires_in: 0 }));
+      return;
+    }
+  } catch {
+    /* yok say */
+  }
+}
+if (onlineAvailable) carrySession();
 
 export const supabase: SupabaseClient | null = onlineAvailable
   ? createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true } })
