@@ -284,7 +284,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
           <SalonOnline where={`lobby:${game}:${salon}`} rooms={roomList.rooms.filter((r) => (r.salon ?? 'acemi') === salon && (r.status === 'waiting' || isLive(r)))} myId={myId} onAll={() => setLobbyTab('players')} />
           {fresh.banner && (
             <button className="newtable" onClick={() => (setLobbyTab('tables'), fresh.dismiss())}>
-              <span>🆕 {t('online.newTable', { name: fresh.banner })}</span>
+              <span><Emo e="🆕" /> {t('online.newTable', { name: fresh.banner })}</span>
               <strong>{t('online.showTables')}</strong>
             </button>
           )}
@@ -535,7 +535,7 @@ function SalonOnline({ where, rooms, myId, onAll }: { where: string; rooms: Room
               <button onClick={() => social?.openCard(p.id)} title={p.name}>
                 <span className={`salononline__av ${p.atTable ? 'is-playing' : ''}`}>
                   {p.atTable ? <span className="salononline__ini">{p.name.slice(0, 1).toLocaleUpperCase()}</span> : <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={40} />}
-                  {p.atTable && <i aria-hidden="true">🎲</i>}
+                  {p.atTable && <i aria-hidden="true"><Emo e="🎲" /></i>}
                 </span>
                 <small>
                   {p.friend ? <><Emo e="🤝" /> </> : ''}
@@ -971,7 +971,7 @@ function StartCountdown({ room, seats, me, now }: { room: RoomWithSeats | any; s
         <ul className="readycheck__list">
           {seats.map((s) => (
             <li key={s.seat} className="is-ready">
-              <span>{s.is_bot ? <GIcon name="robot2" /> : '✅'}</span>
+              <span>{s.is_bot ? <GIcon name="robot2" /> : <Emo e="✅" />}</span>
               <strong>
                 {s.name ?? '?'}
                 {s.seat === me && ` (${t('pisti.you')})`}

@@ -17,6 +17,7 @@ import { useTurnClock } from '../../ui/Celebrate';
 import type { BilardoAction, BilardoServerState } from '../../server/bilardoAdapter';
 import './bilardo.css';
 import { GIcon } from '../../ui/GIcon';
+import { Emo } from '../../ui/Emoji';
 
 export interface BilardoConfig {
   level: BotLevel;
@@ -716,7 +717,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
         <>
           <WinFx win={won} />
           {!online && <Modal title={won ? t('bilardo.youWon') : t('bilardo.youLost', { name: names[BOT] })} onClose={() => restart()}>
-            <p className="pool-end">{won ? <><GIcon name="trophy" /> </> : '🎱 '}{t(won ? 'bilardo.wonText' : 'bilardo.lostText')}</p>
+            <p className="pool-end">{won ? <><GIcon name="trophy" /> </> : <><Emo e="🎱" /> </>}{t(won ? 'bilardo.wonText' : 'bilardo.lostText')}</p>
             <div className="seg">
               {(['easy', 'normal'] as const).map((lv) => (
                 <button key={lv} className={level === lv ? 'is-on' : ''} onClick={() => setLevel(lv)}>

@@ -80,7 +80,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
             </>
           ) : it.kind === 'invite' ? (
             <>
-              <span>🎲 {t('toast.tableInvite', { name: it.body, game: t(`games.${it.data?.game}.name`) })}</span>
+              <span><Emo e="🎲" /> {t('toast.tableInvite', { name: it.body, game: t(`games.${it.data?.game}.name`) })}</span>
               <button
                 className="btn btn--sm"
                 onClick={() => {

@@ -34,6 +34,8 @@ const MAP: Record<string, string> = {
   // kisiler, yemek, spor
   '👤': E('person'), '👥': E('people'), '🟢': E('greendot'), '🔴': E('reddot'), '⚽': E('soccer'), '🏀': E('basketball'), '🎾': E('tennis'),
   '🍩': E('donut'), '🍓': E('strawberry'), '🍔': E('burger'), '📸': E('cameraflash'), '👀': E('eyes'),
+  '🎲': E('dice'), '🃏': E('joker'), '💯': E('hundred'), '🆕': E('new'), '🥈': E('silver'), '🥉': E('bronze'), '✅': E('check'),
+  '💰': E('moneybag'), '🚨': E('siren'), '⚠': E('warning'), '🎱': E('eightball'), '🀄': I('game-okey'),
   // atilanlar
   '🥚': I('throw-egg'), '💋': I('throw-kiss'), '☕': I('coffee'),
   // hediyeler

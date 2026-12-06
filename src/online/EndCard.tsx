@@ -92,7 +92,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           ✕
         </button>
         <div className="endcard__trophy" aria-hidden="true">
-          {won ? <GIcon name="trophy" className="gicon--lg" /> : '🎲'}
+          {won ? <GIcon name="trophy" className="gicon--lg" /> : <Emo e="🎲" className="gicon--lg" />}
         </div>
         <h2>{won ? t('fx.youWon') : t('fx.nextTime')}</h2>
         {forfeit && won && <p className="endcard__why"><Emo e="🏳️" /> {t('online.oppLeft')}</p>}
