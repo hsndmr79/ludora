@@ -8,6 +8,7 @@ import { useSocial } from '../net/social';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Modal } from '../ui/Modal';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101'] as const;
 const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16] };
@@ -79,12 +80,12 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                 <button className="frow__who" onClick={() => setOpen(x.id)}>
                   <span className="frow__meta">
                     <strong>
-                      🏆 {x.name}
+                      <GIcon name="trophy" /> {x.name}
                       {x.sponsor?.name && <span className="sponsor"> ★ {x.sponsor.name}</span>}
                     </strong>
                     <small>
                       {t(`games.${x.game}.name`)} · {ps.length}/{x.size} · {t(`tour.status.${x.status}`)}
-                      {x.entry_gems ? ` · 💎${x.entry_gems}` : ''}
+                      {x.entry_gems ? <> · <GIcon name="gem" />{x.entry_gems}</> : ''}
                       {x.club_id ? ` · ${t('tour.clubTag')}` : ''}
                       {x.community ? ` · ${x.community}` : ''}
                     </small>
@@ -122,7 +123,7 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                         const nm = (players[tour.id] ?? []).find((p) => p.user_id === u)?.name ?? '?';
                         return (
                           <span key={u} className={m.winner === u ? 'is-win' : m.winner ? 'is-out' : ''}>
-                            {m.winner === u ? '🏆 ' : ''}
+                            {m.winner === u ? <><GIcon name="trophy" /> </> : ''}
                             {nm}
                           </span>
                         );
@@ -200,7 +201,7 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
         <div className="seg">
           {[0, 5, 10, 25].map((n) => (
             <button key={n} className={entry === n ? 'is-on' : ''} onClick={() => setEntry(n)}>
-              {n ? `💎${n}` : t('tour.free')}
+              {n ? <><GIcon name="gem" />{n}</> : t('tour.free')}
             </button>
           ))}
         </div>

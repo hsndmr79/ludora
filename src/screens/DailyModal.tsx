@@ -4,6 +4,7 @@ import { Modal } from '../ui/Modal';
 import { formatNumber } from '../ui/format';
 import { DAILY_CALENDAR, daysInMonth, type Reward } from '../server/economy';
 import { useProfile } from '../net/profile';
+import { GIcon } from '../ui/GIcon';
 
 const SPECIAL = new Set([7, 14, 15, 21, 28]);
 
@@ -44,7 +45,7 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
           return (
             <div key={day} className={`dailycell ${done ? 'is-done' : ''} ${isToday ? 'is-today' : ''} ${SPECIAL.has(day) && (r.badge || r.gems) ? 'is-special' : ''}`}>
               <span className="dailycell__day">{day}</span>
-              {r.badge ? <span className="dailycell__chest" aria-hidden="true">🎁</span> : null}
+              {r.badge ? <span className="dailycell__chest" aria-hidden="true"><GIcon name="gift" /></span> : null}
               <span className="dailycell__val">{label(r)}</span>
               {done && <span className="dailycell__check">✓</span>}
             </div>
@@ -54,9 +55,9 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
       {got ? (
         <div className="dailygot" role="status">
           <strong>{t('daily.got', { n: formatNumber(got.reward.chips + got.bonus, i18n.language) })}</strong>
-          {!!got.reward.gems && <span>💎 +{got.reward.gems}</span>}
+          {!!got.reward.gems && <span><GIcon name="gem" /> +{got.reward.gems}</span>}
           {got.bonus > 0 && <span>{t('daily.welcomeBack', { n: formatNumber(got.bonus, i18n.language) })}</span>}
-          {got.reward.badge && <span>🎁 {t('daily.chest')}</span>}
+          {got.reward.badge && <span><GIcon name="gift" /> {t('daily.chest')}</span>}
         </div>
       ) : null}
       <div className="modal__actions">

@@ -1007,3 +1007,7 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
     min-height: 230px;
   }
 }
+
+/* Alt menu: Gemini altin simgeler; secili olmayan soluk, secili parlak */
+.tabbar__ico { width: 26px; height: 26px; object-fit: contain; opacity: 0.5; filter: grayscale(0.55); transition: opacity 0.15s, transform 0.15s, filter 0.15s; }
+.tabbar__btn.is-on .tabbar__ico { opacity: 1; filter: drop-shadow(0 0 6px rgba(240, 190, 90, 0.55)); transform: translateY(-1px) scale(1.08); }

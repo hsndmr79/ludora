@@ -11,6 +11,7 @@ import { Flag } from '../ui/Flag';
 import { ChatPanel } from '../social/ChatPanel';
 import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS } from '../server/catalog';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 const EMBLEMS: Record<string, string> = { star: '⭐', crown: '👑', diamond: '💎', shield: '🛡️', flame: '🔥', leaf: '🍀', wave: '🌊', bolt: '⚡', moon: '🌙', sun: '☀️', heart: '❤️', anchor: '⚓' };
 
@@ -142,7 +143,7 @@ function CreateClub({ onClose, onDone }: { onClose: () => void; onDone: (id: str
           {t('common.cancel')}
         </button>
         <button className="btn btn--gold" disabled={name.trim().length < 3} onClick={submit}>
-          💎 {CLUB_COST_GEMS}
+          <GIcon name="gem" /> {CLUB_COST_GEMS}
         </button>
       </div>
     </Modal>
@@ -194,7 +195,7 @@ function ClubView({ id, onBack, nav }: { id: string; onBack: () => void; nav: Na
           </div>
           {admin && (
             <button className="btn btn--ghost" onClick={() => nav({ name: 'tournaments' })}>
-              🏆 {t('club.tournament')}
+              <GIcon name="trophy" /> {t('club.tournament')}
             </button>
           )}
         </>

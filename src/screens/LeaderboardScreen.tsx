@@ -10,6 +10,7 @@ import { TitleIcon } from '../progress/TitleBadge';
 import { SEASON_PRIZES } from '../server/progress';
 import { formatNumber } from '../ui/format';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 type Kind = 'season' | 'week' | 'all';
@@ -65,7 +66,7 @@ export default function LeaderboardScreen({ onExit, game: g0 }: { onExit: () => 
         <ol className="lb__list">
           {data.list.map((r) => (
             <li key={r.id} className={`lb__row ${r.id === social?.userId ? 'is-me' : ''} ${r.rank <= 3 ? `lb__row--top${r.rank}` : ''}`}>
-              <span className="lb__rank">{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</span>
+              <span className="lb__rank">{r.rank <= 3 ? <GIcon name={(['league-gold', 'league-silver', 'league-bronze'] as const)[r.rank - 1]} className="gicon--lg" /> : r.rank}</span>
               <button className="frow__who" onClick={() => social?.openCard(r.id)}>
                 <UserAvatar avatar={r.avatar} size={36} />
                 <span className="frow__meta">

@@ -13,6 +13,7 @@ import { play } from '../ui/sfx';
 import { giftOf } from '../server/catalog';
 import { shareMoment } from '../progress/shareCard';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 interface Banner {
   id: number;
@@ -63,7 +64,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
         <div className={`toast ${inGame ? 'toast--game' : ''}`} role="status">
           {it.kind === 'invite' && it.data?.tournament ? (
             <>
-              <span>🏆 {t('toast.tournamentMatch', { name: it.body })}</span>
+              <span><GIcon name="trophy" /> {t('toast.tournamentMatch', { name: it.body })}</span>
               <button className="btn btn--sm" onClick={() => (social?.dismissToast(), nav({ name: 'online', game: it.data.game, roomId: it.data.roomId }))}>
                 {t('toast.go')}
               </button>
@@ -249,7 +250,7 @@ function BirthdayWelcome() {
         </div>
         <h2>{t('bday.happy', { name: prof?.profile?.name ?? '' })}</h2>
         <p className="celebrate__reward">
-          <i className="chipicon" /> +{formatNumber(g.chips, i18n.language)} · 💎 +{g.gems}
+          <i className="chipicon" /> +{formatNumber(g.chips, i18n.language)} · <GIcon name="gem" /> +{g.gems}
         </p>
         <p className="field__hint">{t('bday.frame')}</p>
         <button

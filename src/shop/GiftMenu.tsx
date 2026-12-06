@@ -5,6 +5,7 @@ import { Modal } from '../ui/Modal';
 import { callGame } from '../net/supabase';
 import { useProfile } from '../net/profile';
 import { GIFTS, type GiftKind } from '../server/catalog';
+import { GIcon } from '../ui/GIcon';
 
 const TABS: GiftKind[] = ['treat', 'love', 'show', 'prank', 'birthday'];
 
@@ -37,7 +38,7 @@ export function GiftMenu({ to, roomId, onClose, initialTab }: { to: { id: string
   return (
     <Modal title={t('gift.title', { name: to.name })} onClose={onClose}>
       <p className="field__hint">
-        💎 {gems} · {t('gift.note')}
+        <GIcon name="gem" /> {gems} · {t('gift.note')}
       </p>
       <div className="seg seg--scroll">
         {TABS.map((k) => (
@@ -59,7 +60,7 @@ export function GiftMenu({ to, roomId, onClose, initialTab }: { to: { id: string
               {g.emoji}
             </span>
             <span className="giftbtn__name">{t(`gift.${g.id}`)}</span>
-            <span className="giftbtn__price">💎 {g.gems}</span>
+            <span className="giftbtn__price"><GIcon name="gem" /> {g.gems}</span>
           </button>
         ))}
       </div>

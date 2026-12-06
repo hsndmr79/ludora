@@ -12,6 +12,7 @@ import { COSMETICS, type CosmeticSlot } from '../server/catalog';
 import { Framed } from '../shop/cosmetics';
 import { UserAvatar } from '../ui/UserAvatar';
 import type { Nav } from '../App';
+import { GIcon } from '../ui/GIcon';
 
 type Tab = 'gems' | 'vip' | 'items' | 'earn' | 'history';
 const SLOTS: CosmeticSlot[] = ['frame', 'table', 'back', 'tile', 'emoji'];
@@ -84,7 +85,7 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
                   }, t('shop.gemsAdded', { n: pk.gems }))
                 }
               >
-                <span className="pack__gems">💎 {pk.gems}</span>
+                <span className="pack__gems"><GIcon name="gem" /> {pk.gems}</span>
                 <span className="pack__name">{t(`shop.pack.${pk.id}`)}</span>
                 <strong className="pack__price">{pk.pi} Pi</strong>
               </button>
@@ -108,7 +109,7 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
               <button key={pl.id} className="pack" disabled={busy || p.gems < pl.gems} onClick={() => run(() => callGame('buyVip', { plan: pl.id }), t('shop.vipBought'))}>
                 <span className="pack__gems">VIP</span>
                 <span className="pack__name">{t(`shop.vipPlan.${pl.id}`)}</span>
-                <strong className="pack__price">💎 {pl.gems}</strong>
+                <strong className="pack__price"><GIcon name="gem" /> {pl.gems}</strong>
               </button>
             ))}
           </div>
@@ -139,7 +140,7 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
                     </button>
                   ) : (
                     <button className="btn btn--sm btn--gold" disabled={busy || p.gems < price} onClick={() => run(() => callGame('buyCosmetic', { id: c.id }), t('shop.bought'))}>
-                      💎 {price}
+                      <GIcon name="gem" /> {price}
                     </button>
                   )}
                 </div>
@@ -215,7 +216,7 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
             <li key={i} className="frow">
               <span className="frow__meta">
                 <strong>
-                  💎 {h.gems} · {h.pi_amount} Pi
+                  <GIcon name="gem" /> {h.gems} · {h.pi_amount} Pi
                 </strong>
                 <small>
                   {new Date(h.created_at).toLocaleString(i18n.language)} · {t(`shop.status.${h.status}`)}

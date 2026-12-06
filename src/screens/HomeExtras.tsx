@@ -13,6 +13,7 @@ import { play } from '../ui/sfx';
 import type { Nav } from '../App';
 import { CoffeeFortune } from './Fortune';
 import { SeasonPassCard } from './SeasonPass';
+import { GIcon } from '../ui/GIcon';
 
 interface TasksResp {
   tasks: { date: string; ids: string[]; progress: number[]; claimed: boolean[]; bonus: boolean };
@@ -86,7 +87,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
           <em>{t('lb.daysLeft', { n: days })}</em>
         </button>
         <button className="quick__btn" onClick={() => nav({ name: 'tournaments' })}>
-          <span className="quick__icon">🏆</span>
+          <span className="quick__icon"><GIcon name="trophy" className="gicon--lg" /></span>
           <span>{t('tour.title')}</span>
         </button>
         <button className="quick__btn" onClick={() => nav({ name: 'clubs' })}>
@@ -135,7 +136,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
                   <strong>
                     {t(`games.${r.game}.name`)} · {t(`salon.${r.salon}`)}
                     {r.friend && ' · 🤝'}
-                    {r.tournament && ' · 🏆'}
+                    {r.tournament && <> · <GIcon name="trophy" /></>}
                   </strong>
                   <span>{r.players.map((p: any) => (p.bot ? `${p.name} (${t('common.bot')})` : p.name)).join(', ')}</span>
                   {r.sponsor?.name && <span className="sponsor">★ {r.sponsor.name}</span>}
@@ -314,7 +315,7 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
         })}
       </ul>
       <footer>
-        <small>{allDone ? `🎉 ${t('tasks.allDone')}` : `💎 ${t('tasks.bonus', { n: data.bonusGems })}`}</small>
+        <small>{allDone ? `🎉 ${t('tasks.allDone')}` : <><GIcon name="gem" /> {t('tasks.bonus', { n: data.bonusGems })}</>}</small>
         <button className="linkbtn" onClick={onMore}>
           🏅 {t('ach.title')}
         </button>
@@ -324,7 +325,6 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
 }
 
 /** Aylik lig karti: Bronz > Gumus > Altin > Elmas > Usta. Dokununca siralama. */
-const LEAGUE_ICON: Record<LeagueId, string> = { bronze: '🥉', silver: '🥈', gold: '🥇', diamond: '💎', master: '👑' };
 function LeagueCard({ onOpen }: { onOpen: () => void }) {
   const { t } = useTranslation();
   const prof = useProfile();
@@ -341,7 +341,7 @@ function LeagueCard({ onOpen }: { onOpen: () => void }) {
   return (
     <button className={`leaguecard leaguecard--${league.id}`} onClick={onOpen}>
       <span className="leaguecard__icon" aria-hidden="true">
-        {LEAGUE_ICON[league.id]}
+        <GIcon name={`league-${league.id}`} className="gicon--lg" />
       </span>
       <span className="leaguecard__body">
         <strong>{t(`league.${league.id}`)}</strong>
@@ -379,7 +379,7 @@ function DailyCup({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="dailycup">
       <header>
-        <strong>🏆 {t('tour.daily')}</strong>
+        <strong><GIcon name="trophy" /> {t('tour.daily')}</strong>
         <button className="linkbtn" onClick={onOpen}>
           {t('tour.all')}
         </button>

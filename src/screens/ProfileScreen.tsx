@@ -18,6 +18,7 @@ import { Modal } from '../ui/Modal';
 import { giftOf } from '../server/catalog';
 import type { Nav } from '../App';
 import { ELO_START, skillTier } from '../server/elo';
+import { GIcon } from '../ui/GIcon';
 
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo'] as const;
 
@@ -169,7 +170,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
           <span>{t('profile.chips')}</span>
         </div>
         <button className="wallet__item" onClick={() => nav({ name: 'shop' })}>
-          <span aria-hidden="true">💎</span>
+          <GIcon name="gem" />
           <strong>{formatNumber(profile.gems, i18n.language)}</strong>
           <span>{t('profile.gems')}</span>
         </button>
@@ -239,7 +240,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
             <ul className="linklist">
               {stats.trophies.map((tr: any) => (
                 <li key={tr.id}>
-                  🏆 {tr.name} · {t(`games.${tr.game}.name`)}
+                  <GIcon name="trophy" /> {tr.name} · {t(`games.${tr.game}.name`)}
                 </li>
               ))}
             </ul>

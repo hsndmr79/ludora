@@ -21,6 +21,7 @@ import { DEFAULT_BATAK } from '../games/batak/engine';
 import { DEFAULT_ROUNDS } from '../games/rounds';
 import { AssistField, RoundsField } from '../ui/RoundsField';
 import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
+import { GIcon } from '../ui/GIcon';
 
 type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo';
 
@@ -100,7 +101,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
               <span className="chipicon" aria-hidden="true" />
               {formatCompact(prof.profile.chips, i18n.language)}
             </span>
-            <span className="mepill__gems">💎{formatCompact(prof.profile.gems, i18n.language)}</span>
+            <span className="mepill__gems"><GIcon name="gem" />{formatCompact(prof.profile.gems, i18n.language)}</span>
             {prof.daily?.canClaim && <i className="mepill__dot" aria-label={t('profile.claimDaily')} />}
           </button>
         )}

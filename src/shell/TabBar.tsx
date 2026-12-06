@@ -1,4 +1,4 @@
-// Alt sekme cubugu: Oyunlar, Sosyal, Mesajlar, Magaza, Profil. Okunmamis sayilar rozet olarak.
+// Alt sekme cubugu (Gemini altin simgeler): Oyunlar, Sosyal, Mesajlar, Magaza, Profil. Okunmamis sayilar rozet olarak.
 import { useTranslation } from 'react-i18next';
 import { useSocial } from '../net/social';
 import { useProfile } from '../net/profile';
@@ -27,9 +27,8 @@ export function TabBar({ active, nav }: { active: Tab; nav: Nav }) {
     <nav className="tabbar" aria-label={t('nav.main')}>
       {(Object.keys(ICONS) as Tab[]).map((k) => (
         <button key={k} className={`tabbar__btn ${active === k ? 'is-on' : ''}`} aria-current={active === k ? 'page' : undefined} onClick={() => nav({ name: k } as never)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-            <path d={ICONS[k]} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" />
-          </svg>
+          {/* Gemini altin simgeler (cizgi simgeler yedek) */}
+          <img className="tabbar__ico" src={`/icons/nav-${k}.webp`} width="26" height="26" alt="" aria-hidden="true" draggable={false} />
           <span>{t(`nav.${k}`)}</span>
           {!!badge[k] && <i className="tabbar__badge">{badge[k]! > 9 ? '9+' : badge[k]}</i>}
         </button>

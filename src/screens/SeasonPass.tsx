@@ -8,6 +8,7 @@ import { Modal } from '../ui/Modal';
 import { formatNumber } from '../ui/format';
 import { play } from '../ui/sfx';
 import type { PassReward, PassState, PassTier, PassTrack } from '../server/pass';
+import { GIcon } from '../ui/GIcon';
 
 interface PassResp {
   pass: PassState;
@@ -21,8 +22,8 @@ function Reward({ r }: { r: PassReward }) {
   const { t, i18n } = useTranslation();
   return (
     <span className="spass__reward">
-      {r.item && <b title={t(`cos.${r.item.replace(':', '_')}`)}>🎁 {t(`cos.${r.item.replace(':', '_')}`)}</b>}
-      {!!r.gems && <span>💎 {r.gems}</span>}
+      {r.item && <b title={t(`cos.${r.item.replace(':', '_')}`)}><GIcon name="gift" /> {t(`cos.${r.item.replace(':', '_')}`)}</b>}
+      {!!r.gems && <span><GIcon name="gem" /> {r.gems}</span>}
       {!!r.chips && (
         <span>
           <i className="chipicon" aria-hidden="true" /> {formatNumber(r.chips, i18n.language)}

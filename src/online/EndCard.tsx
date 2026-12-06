@@ -11,6 +11,7 @@ import { formatNumber } from '../ui/format';
 import { CountUp } from '../ui/Celebrate';
 import { skillTier } from '../server/elo';
 import { ShareMoment } from '../ui/ShareMoment';
+import { GIcon } from '../ui/GIcon';
 
 const AUTO_LOBBY_S = 15;
 
@@ -90,7 +91,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           ✕
         </button>
         <div className="endcard__trophy" aria-hidden="true">
-          {won ? '🏆' : '🎲'}
+          {won ? <GIcon name="trophy" className="gicon--lg" /> : '🎲'}
         </div>
         <h2>{won ? t('fx.youWon') : t('fx.nextTime')}</h2>
         {forfeit && won && <p className="endcard__why">🏳️ {t('online.oppLeft')}</p>}

@@ -139,6 +139,8 @@ function HairFront({ s }: { s: Spec }) {
   }
 }
 
+const PHOTO_AVATARS = true;
+
 interface Props {
   id?: string | null;
   size?: number;
@@ -149,6 +151,16 @@ interface Props {
 export const Avatar = memo(function Avatar({ id, size = 40, className, title }: Props) {
   const s = AVATAR_SPECS[id ?? ''] ?? AVATAR_SPECS.m1;
   const female = (id ?? '').startsWith('f');
+  // Gemini ile cizilmis portre (16 hazir yuz); asagidaki vektor cizim yedek olarak duruyor
+  const key = AVATAR_SPECS[id ?? ''] ? (id as string) : 'm1';
+  if (PHOTO_AVATARS) {
+    return (
+      <svg className={`avatarsvg ${className ?? ''}`} width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={title ?? 'avatar'}>
+        <circle cx="50" cy="50" r="50" fill={s.bg} />
+        <image href={`/avatars/${key}.webp`} width="100" height="100" style={{ clipPath: 'circle(50% at 50% 50%)' }} />
+      </svg>
+    );
+  }
   return (
     <svg className={`avatarsvg ${className ?? ''}`} width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={title ?? 'avatar'}>
       <circle cx="50" cy="50" r="50" fill={s.bg} />
