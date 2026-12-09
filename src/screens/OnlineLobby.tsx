@@ -19,6 +19,7 @@ import { Flag } from '../ui/Flag';
 import type { Nav } from '../App';
 import { canEnterSalon, payouts, SALONS, salonOf, type SalonId } from '../server/economy';
 import { formatCompact, formatNumber } from '../ui/format';
+import { GameOrientation } from '../ui/GameOrientation';
 import { play } from '../ui/sfx';
 import { GIcon } from '../ui/GIcon';
 
@@ -919,6 +920,7 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
   if ((live.room.status === 'playing' || live.room.status === 'finished') && live.pub) {
     return (
       <Suspense fallback={null}>
+        <GameOrientation active />
         <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
         {live.room.status === 'finished' && live.room.result && !spectator && (
           <EndCard room={live.room} seats={live.seats} userId={live.userId} onLeave={onLeave} onRematch={(id) => (onRematch ? onRematch(id) : onLeave())} />

@@ -12,6 +12,7 @@ import { useSettings } from '../../net/settings';
 import { Emo } from '../../ui/Emoji';
 import { GIcon } from '../../ui/GIcon';
 import { useTurnClock } from '../../ui/Celebrate';
+import { gamePointFromClient, localGamePoint } from '../../ui/gameCoordinates';
 import type { SatrancAction, SatrancState } from '../../server/satrancAdapter';
 import './satranc.css';
 
@@ -257,9 +258,9 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
   const squareAt = (x: number, y: number): number | null => {
     const el = boardRef.current;
     if (!el) return null;
-    const rc = el.getBoundingClientRect();
-    const col = Math.floor(((x - rc.left) / rc.width) * 8);
-    const row = Math.floor(((y - rc.top) / rc.height) * 8);
+    const point = localGamePoint(el, x, y);
+    const col = Math.floor((point.x / el.clientWidth) * 8);
+    const row = Math.floor((point.y / el.clientHeight) * 8);
     if (col < 0 || col > 7 || row < 0 || row > 7) return null;
     const f = flipped ? 7 - col : col;
     const r = flipped ? row : 7 - row;
@@ -276,14 +277,16 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
     }
     if (ownPiece(s)) {
       setSel(s);
-      setDrag({ from: s, x: e.clientX, y: e.clientY, on: false });
+      const point = gamePointFromClient(e.clientX, e.clientY);
+      setDrag({ from: s, ...point, on: false });
       e.currentTarget.setPointerCapture(e.pointerId);
     } else setSel(null);
   };
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
     if (!drag) return;
-    const moved = drag.on || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6;
-    setDrag({ ...drag, x: e.clientX, y: e.clientY, on: moved });
+    const point = gamePointFromClient(e.clientX, e.clientY);
+    const moved = drag.on || Math.hypot(point.x - drag.x, point.y - drag.y) > 6;
+    setDrag({ ...drag, ...point, on: moved });
   };
   const onUp = (e: RPointerEvent<HTMLDivElement>) => {
     if (!drag) return;

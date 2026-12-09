@@ -91,15 +91,43 @@
 }
 
 /* Yatay telefon */
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
   .o101 .ofelt {
-    inset: 60px 66px 6px;
+    inset: 18px 66px 6px;
   }
   .o101-melds {
     --ttw: clamp(14px, 5.4vh, 22px);
   }
   .o101-top {
     --ttw: clamp(18px, 7vh, 28px);
+  }
+  .o101-rack {
+    --rw: min(calc(100% - 176px), 660px);
+    gap: 4px 2px;
+  }
+  .o101 .ome {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'rack';
+  }
+  .o101 .ome__bar { top: -64px; }
+  .o101 .o101-warn {
+    position: absolute;
+    z-index: 6;
+    top: -30px;
+    left: 50%;
+    max-width: 80%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  .o101 .obtns {
+    top: -10px;
+    bottom: -14px;
+    grid-template-rows: repeat(4, minmax(40px, 1fr));
+  }
+  .o101 .obtns .btn {
+    min-height: 40px;
+    padding: 0 8px;
   }
 }
 

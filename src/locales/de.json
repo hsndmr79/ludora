@@ -4,6 +4,10 @@
     "preparing": "Die Tische werden vorbereitet…",
     "language": "Sprache"
   },
+  "gameAccess": {
+    "title": "Mobil spielen",
+    "message": "Öffne Ludora im Pi Browser oder einem mobilen Browser, um Spiele zu spielen."
+  },
   "common": {
     "back": "Zurück",
     "howToPlay": "Wie spielt man?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Schließen"
   },
-  "nav": {
-    "main": "Hauptmenü",
-    "home": "Spiele",
-    "social": "Sozial",
-    "messages": "Nachrichten",
-    "shop": "Shop",
-    "profile": "Profil"
-  },
   "home": {
+    "previewNote": "Vorschauversion: Du kannst vorerst gegen den Computer üben. Tische mit echten Spielern kommen bald.",
     "games": "Spiele",
     "practice": "Üben",
     "inProgress": "Demnächst",
@@ -57,7 +54,32 @@
     "playOnline": "Online spielen",
     "playOnlineDesc": "Echte Spieler am selben Tisch. Freie Plätze werden nach 120 Sekunden mit Bots besetzt.",
     "learn": "Spielanleitung",
-    "learnDesc": "Lerne die Regeln Schritt für Schritt mit Bildern"
+    "learnDesc": "Lerne die Regeln Schritt für Schritt mit Bildern",
+    "onlineIn": "{{n}} online",
+    "quickPlay": "Jetzt spielen",
+    "enterLobby": "Lobby betreten",
+    "batakNote": "Jeder bietet einmal; der Höchstbietende wählt den Trumpf. (Punkte im Spiel, kein realer Wert.)",
+    "batakSetup": "Batak-Einstellungen",
+    "batakHands": "Rundenzahl",
+    "pokerNote": "Jeder startet mit 2.000 Tisch-Chips; die Blinds steigen alle 6 Runden. (In-Game-Chips, kein realer Wert.)",
+    "pokerSetup": "Poker-Einstellungen",
+    "pokerSeats": "Tisch",
+    "gameCount": "Spielanzahl",
+    "assist": "Tischart",
+    "assistOn": "Mit Hilfe",
+    "assistOff": "Ohne Hilfe",
+    "assistOnHint": "Mögliche Steine leuchten, riskantes Abwerfen fragt nach und du wirst vor Meldesätzen auf der Hand gewarnt.",
+    "assistOffHint": "Keine Warnungen oder Hervorhebungen; Strafen gelten trotzdem. Für erfahrene Spieler.",
+    "bannerAlt": "Ludora-Spielhalle: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker und Bilardo",
+    "deck_osmanli": "Osmanisch",
+    "bilardoSetup": "Bilardo-Tisch",
+    "bilardoNote": "8-Ball-Bilardo für 2 Spieler. Tritt niemand bei, übernimmt nach 2 Minuten ein Bot.",
+    "satrancSetup": "Satranç-Tisch",
+    "satrancNote": "Satranç für 2 Spieler. Farben werden zufällig gelost; 40 Sekunden Bedenkzeit pro Zug. Kommt kein Gegner, springt nach 2 Minuten ein Bot ein.",
+    "satrancDesc": "2 Spieler · 40 Sek. pro Zug",
+    "ruletSetup": "Multiplikator-Rulet-Tisch",
+    "ruletNote": "Jeder startet mit 1.000 Punkten und setzt auf denselben Kessel. Bis zu 500 Punkte pro Runde. Am Ende gewinnt die höchste Punktzahl den Pot. Bots füllen freie Plätze nach 2 Minuten.",
+    "rights": "Alle Rechte vorbehalten."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Mit 101 Punkten auslegen, anlegen, Strafpunkte vermeiden."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Beende mit dem Okey-Stein oder Paaren, um den wachsenden Pot zu knacken."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Hol dir das Gebot, wähle Trumpf und mach die Stiche."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: Bluffe und schnapp dir den Pot."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8-Ball: Ziele, dosiere die Kraft, räume deine Gruppe ab und versenke die 8."
+    },
+    "rulet": {
+      "name": "Multiplikator-Rulet",
+      "desc": "Europäisches Rulet + Blitz: Bis zu 500x auf Glückszahlen."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Spiele online gegen andere oder in 3 Stufen gegen den Computer."
     }
   },
-  "gate": {
-    "welcome": "Willkommen bei Ludora!",
-    "intro": "Spiele Pişti, Tavla (Backgammon), Okey und 101 Okey mit Pioneers aus aller Welt.",
-    "adult": "Ludora ist nur für Nutzer ab 18 Jahren.",
-    "noGambling": "Kein Glücksspiel: In keinem Spiel kann echtes Geld oder Pi gewonnen oder verloren werden.",
-    "chips": "Chips können nicht gekauft, in Pi oder Geld umgetauscht oder übertragen werden.",
-    "acceptTerms": "Ich habe gelesen und akzeptiere die",
-    "acceptPrivacy": "Ich habe gelesen und akzeptiere die",
-    "continue": "Akzeptieren und weiter"
+  "pisti": {
+    "you": "Du",
+    "yourTeam": "Dein Team",
+    "otherTeam": "Gegner",
+    "target": "Ziel",
+    "deck": "Deck",
+    "emptyPile": "Leer",
+    "pisti": "PİŞTİ",
+    "taken": "Erbeutet",
+    "tapAgain": "Erneut tippen zum Spielen",
+    "yourTurn": "Du bist dran",
+    "waiting": "{{name}} spielt…",
+    "gameOver": "Spiel vorbei",
+    "handOver": "Runde {{n}} beendet",
+    "youWon": "Gewonnen! 🎉",
+    "winnerIs": "Sieger: {{name}}",
+    "playAgain": "Nochmal spielen",
+    "nextHand": "Nächste Runde",
+    "rulesTitle": "So wird Pişti gespielt",
+    "rules": [
+      "4 Karten kommen in die Mitte (die oberste offen) und jeder Spieler erhält 4 Karten. Sind alle Karten gespielt, gibt es 4 neue vom Deck.",
+      "Wenn du dran bist, spiele eine Karte. Stimmt ihr Wert mit der obersten Karte in der Mitte überein, nimmst du den ganzen Stapel.",
+      "Ein Bube (J) räumt immer den gesamten Stapel ab.",
+      "Nimmst du eine einzelne Karte mit demselben Wert, ist das ein PİŞTİ: 10 Punkte. Bube auf Bube bringt 20 Punkte.",
+      "Punkte: Jedes Ass und jeder Bube 1, Karo 10 bringt 3, Kreuz 2 bringt 2 Punkte. Das Team mit den meisten Karten erhält 3 Punkte.",
+      "Ist das Deck leer, bekommt der letzte Spieler, der Karten geholt hat, den Rest.",
+      "Nach der gewählten Rundenzahl (1, 3, 5, 9 oder 13) gewinnt die Seite mit den meisten Punkten.",
+      "Tipp: Karten, die stechen können, leuchten leicht. Tippe eine Karte an, um sie anzuheben, und tippe erneut, um sie zu spielen."
+    ],
+    "leaveTitle": "Tisch verlassen?",
+    "leaveText": "Der Fortschritt in diesem Übungsspiel geht verloren.",
+    "leave": "Verlassen",
+    "score": {
+      "cards": "Karten",
+      "aces": "Asse",
+      "jacks": "Buben",
+      "tenOfDiamonds": "Karo 10",
+      "twoOfClubs": "Kreuz 2",
+      "majority": "Meiste Karten",
+      "pistiPoints": "Pişti",
+      "hand": "Diese Runde",
+      "total": "Gesamt"
+    }
   },
-  "blocked": {
-    "ageTitle": "Zugriff verweigert",
-    "age": "Der Zugang zu diesen Spielen wurde verweigert, da Sie unter 18 Jahre alt sind.",
-    "suspendedTitle": "Dein Konto ist vorübergehend gesperrt",
-    "suspended": "Dein Konto wurde wegen Verstößen gegen die Community-Regeln vorübergehend gesperrt.",
-    "reasonHint": "Es wird nach Ablauf der Frist automatisch wieder freigegeben.",
-    "appeal": "Wenn du denkst, dass dies ein Fehler ist, lege Einspruch ein:",
-    "send": "Einspruch senden",
-    "appealSent": "Dein Einspruch ist eingegangen und wird bald geprüft."
+  "tavla": {
+    "you": "Du",
+    "bot": "Bot",
+    "botName": "Tavla-Bot",
+    "pip": "Übrige Schritte",
+    "matchTo": "Match bis {{n}}",
+    "roll": "Würfeln",
+    "undo": "Rückgängig",
+    "pickChecker": "Tippe einen Stein und dann das Ziel an. Doppeltippen zieht mit dem höheren Würfel.",
+    "pickTarget": "Tippe das Zielfeld an",
+    "botThinking": "Bot spielt…",
+    "opening": "Eröffnungswurf: Du {{me}} – Bot {{bot}}. {{who}} beginnt!",
+    "youPass": "Kein gültiger Zug möglich, weiter geht's.",
+    "botPass": "Bot kann nicht ziehen, du bist dran.",
+    "rotateHint": "Für das beste Spielerlebnis drehe dein Smartphone ins Querformat.",
+    "gameOver": "Spiel {{n}} beendet",
+    "matchOver": "Match vorbei",
+    "youWonGame": "Du hast dieses Spiel gewonnen!",
+    "botWonGame": "Der Bot hat dieses Spiel gewonnen.",
+    "mars": "MARS! (2 Punkte)",
+    "youWonMatch": "Du hast das Match gewonnen! 🏆",
+    "botWonMatch": "Der Bot hat das Match gewonnen.",
+    "nextGame": "Nächstes Spiel",
+    "rulesTitle": "So wird Tavla (Backgammon) gespielt",
+    "rules": [
+      "Jeder Spieler hat 15 Steine. Bringe alle in dein Heimfeld und trage sie ab. Dein Heimfeld sind die 6 Felder unten rechts (im Hochformat unten links).",
+      "Würfle in deinem Zug und ziehe Steine entsprechend der Augenzahlen. Pasche (z. B. 4-4) werden viermal gespielt.",
+      "Du darfst nicht auf einem Feld mit 2 oder mehr gegnerischen Steinen landen.",
+      "Landest du auf einem einzelnen gegnerischen Stein, wird er geschlagen; er muss auf der Bar warten und wieder eingesetzt werden, bevor andere Steine ziehen dürfen.",
+      "Du musst so viele Würfel wie möglich nutzen. Kann nur einer gezogen werden, muss der höhere verwendet werden.",
+      "Sobald alle deine Steine im Heimfeld sind, kannst du sie abtragen.",
+      "Räumst du alle Steine ab, bevor der Gegner auch nur einen abgetragen hat, ist das ein MARS (2 Punkte).",
+      "Wer zuerst die gewählte Punktzahl (3, 5 oder 7) erreicht, gewinnt das Match.",
+      "So ziehst du: Tippe erst deinen Stein und dann das leuchtende Zielfeld an. Zug verpatzt? Drücke auf \"Rückgängig\"."
+    ],
+    "openingVs": "Eröffnungswurf: Du {{me}} – {{oppName}} {{opp}}. {{who}} beginnt!",
+    "oppPass": "{{name}} hat keine Züge, du bist dran.",
+    "oppPlaying": "{{name}} spielt…",
+    "wonGameBy": "{{name}} hat dieses Spiel gewonnen.",
+    "wonMatchBy": "{{name}} hat das Match gewonnen."
+  },
+  "okey": {
+    "you": "Du",
+    "modeClassic": "Klassisches Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Runde {{n}}",
+    "chips": "Chips",
+    "pointsN": "{{n}} Pkt.",
+    "tilesN": "{{n}} Steine",
+    "pile": "Nachziehstapel",
+    "indicator": "Anzeigestein",
+    "pot": "Pott",
+    "discardHere": "Hier ablegen",
+    "waiting": "{{name}} ist am Zug…",
+    "drawHint": "Doppeltippe auf den Stapel oder den Stein unten links",
+    "discardHint": "Doppeltippe auf einen Stein zum Ablegen oder ziehe ihn nach unten rechts",
+    "discardHint2": "Tippe auf „Ablegen“ oder auf die Ecke unten rechts",
+    "canFinish": "Deine Hand ist komplett! Ziehe den leuchtenden Stein in die Mitte oder wähle ihn aus und tippe auf „Fertig“",
+    "dropToFinish": "Ziehe einen Stein hierher zum Beenden",
+    "notComplete": "Deine Hand ist noch nicht fertig.",
+    "arrangeRuns": "Reihen sortieren",
+    "arrangePairs": "Paare sortieren",
+    "show": "Anzeigestein zeigen",
+    "discard": "Ablegen",
+    "finish": "Fertig",
+    "shown": "{{name}} hat den Anzeigestein gezeigt!",
+    "handOver": "Runde {{n}} beendet",
+    "gameOver": "Spiel vorbei",
+    "drawHand": "Der Stapel ist leer, die Runde endet unentschieden.",
+    "youFinished": "Du hast die Runde beendet! 🎉",
+    "finishedBy": "{{name}} hat die Runde beendet.",
+    "potWon": "{{name}} hat den Pott gewonnen: {{n}} Chips",
+    "youWonGame": "Du hast das Spiel gewonnen! 🏆",
+    "wonGame": "{{name}} hat das Spiel gewonnen.",
+    "kind": {
+      "normal": "Normal beendet: Andere −2",
+      "okey": "Mit Okey beendet: Andere −4",
+      "pairs": "Mit Paaren beendet: Andere −4",
+      "pairsOkey": "Paare + Okey abgelegt: Andere −8"
+    },
+    "rulesTitle": "So wird Okey gespielt",
+    "rulesTitleCanak": "So wird Çanak Okey gespielt",
+    "rules": [
+      "Es gibt 106 Steine: 4 Farben (Rot, Schwarz, Blau, Gelb) nummeriert von 1–13, jeweils doppelt vorhanden, plus 2 falsche Joker. Jede Farbe hat zudem ein eigenes Symbol für farbenblinde Spieler.",
+      "Der Stein genau eine Zahl über dem Anzeigestein (gleiche Farbe, Zahl +1) ist der OKEY (Joker) und kann jeden beliebigen Stein ersetzen. Der falsche Joker (mit Kleeblatt) vertritt den eigentlichen Okey-Stein.",
+      "Der Startspieler erhält 15 Steine, die anderen 14. Wenn du am Zug bist, ziehe aus der Mitte oder nimm den zuletzt abgelegten Stein deines linken Nachbarn, und lege danach einen Stein ab.",
+      "Ordne deine 14 Steine zu Kombinationen: Reihen (gleiche Farbe, mindestens 3 aufeinanderfolgend; 12-13-1 ist erlaubt) oder Gruppen (gleiche Zahl, unterschiedliche Farben, 3 oder 4 Steine). Du kannst auch mit 7 Paaren beenden.",
+      "Wenn deine Hand komplett ist, lege deinen letzten Stein in die Mitte, um die Runde zu beenden. Das Beenden durch Ablegen des Okey oder mit Paaren bringt Extrapunkte.",
+      "Wenn du eine Kopie des Anzeigesteins auf der Hand hast, tippe in deiner ersten Runde auf „Anzeigestein zeigen“, um einen Bonus zu erhalten.",
+      "Jeder startet mit 20 Punkten. Sobald jemand beendet, verlieren die anderen Punkte. Erreicht ein Spieler 0 Punkte, endet das Spiel und die höchste Punktzahl gewinnt.",
+      "Ablage: Du kannst Steine frei verschieben. „Reihen sortieren“ und „Paare sortieren“ ordnen sie automatisch an."
+    ],
+    "rulesCanak": [
+      "Bei Çanak Okey zahlt jeder zu Beginn jeder Runde einen Anteil in den Pott ein.",
+      "Wer mit Okey oder mit Paaren beendet, knackt den Pott und gewinnt alles. Das Vorzeigen des Anzeigesteins gewinnt die Hälfte.",
+      "Nach einem normalen Spielende (oder wenn der Stapel leer ist) wird der Pott übertragen und der Multiplikator steigt: ×2, ×3… bis zu ×5. Wer den Pott knackt, erhält zusätzlich Anteil × (Multiplikator − 1) von jedem Gegner.",
+      "Paare + Okey bringt einen weiteren Anteil von jedem Gegner. Das Ablegen des Okey kostet einen Strafanteil in den Pott.",
+      "Farben-Okey: Haben alle Steine deiner beendeten Hand dieselbe Farbe wie der Anzeigestein, verdoppelt sich dein Gewinn.",
+      "Das Spiel endet, sobald jemand auf 0 Punkte fällt; wer die meisten Chips hat, gewinnt."
+    ],
+    "dblDraw": "Doppeltippe auf den Stapel zum Ziehen",
+    "dblTake": "Doppeltippe auf den abgelegten Stein, um ihn zu nehmen",
+    "okeyArrived": "★ Du hast einen Okey!",
+    "okeyArrived2": "★★ Du hast beide Okeys!"
+  },
+  "o101": {
+    "handOf": "Runde {{n}} / {{total}}",
+    "score": "{{n}} Pkt.",
+    "noMelds": "Noch hat niemand ausgelegt. Ausgelegte Kombinationen erscheinen hier.",
+    "drawHint": "Doppeltippe auf den Stapel oder auf den Stein unten links (nur wenn du ihn sofort auslegst)",
+    "mustUseHint": "Du musst den genommenen Stein (blau) in dieser Runde auslegen oder wieder zurücklegen",
+    "openHint": "Kombinationen auf deiner Ablage: {{n}} Punkte. Du brauchst 101 zum Auslegen.",
+    "playHint": "Kombinationen auslegen, an Tischkombinationen anlegen, dann einen Stein ablegen",
+    "open": "Auslegen ({{n}})",
+    "openPairs": "Paare auslegen ({{n}})",
+    "lay": "Auslegen",
+    "return": "Zurücklegen",
+    "discardPenalty": "Ablegen (+101 Strafe!)",
+    "opened": "{{name}} hat ausgelegt: {{n}} Punkte",
+    "openedPairs": "{{name}} hat mit Paaren ausgelegt",
+    "penaltyMsg": "{{name}} hat einen anlegbaren Stein oder den Okey abgelegt: +101 Strafe",
+    "swapPenalty": "{{name}} hat den Okey vom Tisch genommen! +101 Strafe für den Spieler, der ihn ausgelegt hatte",
+    "pileOut": "Der Stapel ist leer; niemand hat beendet.",
+    "normalFinish": "Normales Spielende",
+    "okeyFinish": "Mit Okey beendet (×2)",
+    "pairsFinish": "Mit Paaren beendet (×2)",
+    "elden": "Auf einmal beendet (×2)",
+    "thisHand": "Diese Runde",
+    "penalty": "Strafe",
+    "total": "Gesamt",
+    "teamWon": "Dein Team hat gewonnen! 🏆",
+    "teamLost": "Das andere Team hat gewonnen.",
+    "err": {
+      "invalidMeld": "Eine der Kombinationen auf deiner Ablage ist ungültig. Lass eine Lücke zwischen den Kombinationen.",
+      "notEnough": "Du brauchst mindestens 101 Punkte zum Auslegen.",
+      "invalidPair": "Eines der Paare ist ungültig.",
+      "notEnoughPairs": "Du brauchst mindestens 5 Paare, um mit Paaren auszulegen.",
+      "mustUse": "Nutze zuerst den genommenen Stein oder lege ihn zurück.",
+      "cannotAttach": "Dieser Stein kann nicht an diese Kombination angelegt werden."
+    },
+    "rulesTitle": "So wird 101 Okey gespielt",
+    "rules": [
+      "Jeder Spieler erhält 21 Steine, der Startspieler 22. Anzeigestein, Okey und falscher Joker funktionieren genau wie bei Okey.",
+      "Wenn du am Zug bist, ziehe aus der Mitte. Den vom linken Spieler abgelegten Stein darfst du nur nehmen, wenn du ihn sofort in diesem Zug auslegst (sonst „Zurücklegen“).",
+      "Um deine Hand auszulegen, ordne deine Kombinationen mit Abständen auf der Ablage an und tippe auf „Auslegen“. Die Kombinationen müssen zusammen mindestens 101 Punkte ergeben (der Okey zählt so viel wie der ersetzte Stein). Oder lege mit mindestens 5 Paaren aus.",
+      "Reihe: gleiche Farbe, mindestens 3 aufeinanderfolgend (12-13-1 ist bei 101 nicht erlaubt). Gruppe: gleiche Zahl, unterschiedliche Farben, 3 oder 4 Steine.",
+      "Nach dem ersten Auslegen kannst du Steine wählen und mit „Auslegen“ neue Kombinationen legen oder einen einzelnen Stein wählen und antippen, um ihn an eine Tischkombination anzulegen. Wer mit Paaren ausgelegt hat, darf nur weitere Paare auslegen oder anlegen.",
+      "Du kannst einen Okey aus einer Tischkombination an dich nehmen, indem du ihn durch den passenden echten Stein ersetzt; der Spieler, der den Okey ausgelegt hatte, erhält +101.",
+      "Strafen (+101): Ablegen eines Steins, der an den Tisch angelegt werden könnte, oder Ablegen des Okey. Für den letzten Stein zum Beenden der Runde gibt es keine Strafe.",
+      "Der Beender erhält −101. Spieler, die gar nicht ausgelegt haben, erhalten +202. Wer ausgelegt hat, zählt die verbliebenen Handsteine (Okey zählt 101, bei Paar-Eröffnung zählen Steine doppelt). Beenden mit Okey, mit Paaren oder auf einmal verdoppelt die Wertung.",
+      "Nach der gewählten Rundenzahl gewinnt die NIEDRIGSTE Gesamtpunktzahl. Im Teamspiel erhält der Partner des Beenders in dieser Runde 0 Punkte."
+    ],
+    "dblPenalty": "Diesen Stein abzulegen bringt eine Strafe. Nutze den Button unten, wenn du ihn trotzdem ablegen möchtest.",
+    "layRack": "Kombinationen auslegen ({{n}})",
+    "layRackPairs": "Paare auslegen ({{n}})",
+    "warnMelds": "Du hast eine Kombination zum Auslegen",
+    "warnPairs": "Du hast ein Paar zum Auslegen",
+    "warnAttach": "{{n}} deiner Steine passen an Tischkombinationen – wirf sie nicht ab!",
+    "penTitle": "Strafstein!",
+    "penAttach": "Dieser Stein passt an eine Kombination auf dem Tisch. Ihn abzulegen kostet 101 Strafpunkte.",
+    "penOkey": "Dieser Stein ist der Okey. Ihn abzulegen kostet 101 Strafpunkte.",
+    "penConfirm": "Trotzdem ablegen (+101)",
+    "openHintPlain": "Ordne deine Kombinationen und lege ab 101 Punkten oder 5 Paaren aus.",
+    "openPlain": "Hand auslegen"
+  },
+  "online": {
+    "title": "Online-Lobby",
+    "unavailable": "Online-Spiel ist zurzeit nicht verfügbar.",
+    "authFailed": "Anmeldung fehlgeschlagen. Überprüfe deine Internetverbindung.",
+    "failed": "Etwas ist schiefgelaufen, bitte versuche es erneut.",
+    "roomGone": "Dieser Tisch existiert nicht mehr oder ist voll.",
+    "yourName": "Dein Name am Tisch",
+    "namePh": "z. B. Alex",
+    "guestNote": "Du spielst derzeit als Gast. Sobald die Pi-Anmeldung verfügbar ist, nutzt dein Konto deinen Pi-Benutzernamen.",
+    "continue": "Weiter",
+    "hello": "Hallo {{name}}!",
+    "changeName": "Name ändern",
+    "createTable": "Tisch erstellen",
+    "create": "Erstellen",
+    "openTables": "Offene Tische",
+    "loading": "Wird geladen…",
+    "noTables": "Zurzeit keine offenen Tische. Erstelle einen und lass andere beitreten!",
+    "tableOf": "Tisch von {{name}}",
+    "join": "Beitreten",
+    "testTip": "Tipp: Um alleine zu testen, setze dich vom Smartphone und Computer an denselben Tisch.",
+    "botsAfter": "Spieler, die nicht innerhalb von 2 Minuten erscheinen, werden durch Bots ersetzt.",
+    "waitingPlayers": "Warten auf Spieler",
+    "emptySeat": "Freier Platz",
+    "botsIn": "Bots besetzen freie Plätze in {{n}} s",
+    "startingNow": "Geht los…",
+    "leaveTable": "Tisch verlassen",
+    "backToLobby": "Zurück zur Lobby",
+    "leaveText": "Wenn du gehst, übernimmt ein Bot deinen Platz.",
+    "moveFailed": "Zug konnte nicht gesendet werden; der Tisch wurde aktualisiert.",
+    "nextHandSoon": "Nächste Runde beginnt in Kürze… {{n}}",
+    "sec": "s",
+    "quick": "Schnellspiel",
+    "tab": {
+      "tables": "Tische",
+      "players": "Spieler",
+      "chat": "Chat"
+    },
+    "private": "Passwort-Tisch",
+    "privateHint": "Nur wer das Passwort kennt, kann beitreten",
+    "passwordPh": "4–8-stelliges Passwort",
+    "passwordTitle": "Tisch-Passwort",
+    "allowSpec": "Offen für Zuschauer",
+    "sortFriends": "Freunde",
+    "sortLevel": "Level",
+    "noPlayers": "Gerade keine anderen Spieler in diesem Raum.",
+    "playing": "Im Spiel",
+    "idle": "Untätig",
+    "newTable": "{{name}} hat einen neuen Tisch eröffnet!",
+    "showTables": "Tische ansehen",
+    "new": "Neu",
+    "inviteExpired": "Dieser Tisch erfordert ein Passwort oder deine Einladung ist abgelaufen.",
+    "inviteSalon": "Spieler aus der Lobby einladen",
+    "inviteSalonHint": "Der Spieler erhält eine Benachrichtigung. Ein Tippen auf „Beitreten“ setzt ihn an deinen Tisch.",
+    "noPlayersToInvite": "Gerade niemand in der Lobby zum Einladen.",
+    "invite": "Einladen",
+    "invited": "Gesendet",
+    "inviteSlow": "Zu viele Einladungen an diesen Spieler, bitte kurz warten.",
+    "inviteBlocked": "Du kannst diesen Spieler nicht einladen.",
+    "freeSeat": "Frei",
+    "tableFull": "Voll",
+    "playingNow": "Im Spiel",
+    "watch": "Zuschauen",
+    "onlineNow": "{{n}} in der Lobby",
+    "onlineNone": "Gerade niemand sonst in der Lobby",
+    "allPlayers": "Alle",
+    "sumPlaying": "Tische im Spiel",
+    "sumWaiting": "Tische warten auf Spieler",
+    "sitHere": "Hinsetzen",
+    "botsInMin": "Bots besetzen freie Plätze in {{t}}",
+    "spectatorsOn": "Für Zuschauer geöffnet",
+    "spectatorsOff": "Für Zuschauer geschlossen",
+    "turnBadge": "AM ZUG",
+    "readyTitle": "Tisch ist voll! Spiel starten?",
+    "readyStart": "Starten",
+    "readyWaiting": "Du bist bereit, warte auf andere",
+    "readyHint": "Das Spiel startet, sobald alle auf „Starten“ tippen. Sonst startet es automatisch nach Ablauf der Zeit.",
+    "starting": "Startet",
+    "oppLeft": "Dein Gegner hat den Tisch verlassen, du gewinnst kampflos!",
+    "awayBack": "Verbindung getrennt; ein Bot hat für dich gespielt. Du bist wieder am Tisch.",
+    "yourTurn": "Du bist dran",
+    "turnOf": "Am Zug: {{name}}",
+    "filterAll": "Alle",
+    "filterFree": "Offen",
+    "filterFull": "Voll",
+    "noTablesFilter": "Keine Tische in diesem Filter.",
+    "tableNo": "Tisch {{n}}",
+    "table": "Tisch",
+    "stateFull": "VOLL",
+    "stateFree": "OFFEN · {{n}} Plätze",
+    "startWithBots": "Jetzt mit Bots starten",
+    "countdownTitle": "Tisch voll! Spiel startet",
+    "countdownHint": "Wenn jemand geht, stoppt der Countdown und der Tisch wartet wieder.",
+    "inviteDeclined": "{{name}} hat die Einladung abgelehnt",
+    "inviteClosed": "Dieser Spieler hat Tischeinladungen deaktiviert.",
+    "invitedMany": "Einladungen an {{n}} Spieler gesendet",
+    "inviteSelected": "Ausgewählte einladen ({{n}})",
+    "inviteAll": "Alle einladen ({{n}})",
+    "invitesOff": "Einladungen aus"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Gastkonto (Pi-Login bald verfügbar)",
+    "level": "Level {{n}}",
+    "chips": "Chips",
+    "gems": "Edelsteine",
+    "claimDaily": "Tägliche Belohnung abholen",
+    "calendar": "Belohnungskalender",
+    "chipsNote": "Chips dienen nur dem Spielspaß: Sie können weder gekauft, in Geld oder Pi umgetauscht, noch an andere gesendet werden.",
+    "nickname": "Spitzname",
+    "nickPh": "Dein Name am Tisch",
+    "save": "Speichern",
+    "saved": "Gespeichert ✓",
+    "nickRules": "3–20 Zeichen; Buchstaben, Zahlen, Leerzeichen und _ . - erlaubt.",
+    "avatar": "Avatar",
+    "male": "Männlich",
+    "female": "Weiblich",
+    "err": {
+      "taken": "Dieser Spitzname ist bereits vergeben.",
+      "profanity": "Dieser Spitzname ist nicht zulässig.",
+      "chars": "Nur Buchstaben, Zahlen, Leerzeichen und _ . - sind erlaubt.",
+      "length": "Spitzname muss 3–20 Zeichen lang sein.",
+      "failed": "Konnte nicht gespeichert werden, bitte erneut versuchen.",
+      "countryWait": "Das Land kann nur alle 30 Tage geändert werden.",
+      "realName": "Vollständiger Name ist ungültig (3–40 Buchstaben)."
+    },
+    "titles": "Titel",
+    "toNext": "Noch {{n}} Siege bis {{title}}",
+    "maxTitle": "Höchster Titel!",
+    "record": "{{w}} S · {{l}} N · {{p}}%",
+    "titleNote": "Titel sind dauerhaft. Siege an Bot-Tischen zählen nicht für Titel.",
+    "badges": "Abzeichen-Vitrine",
+    "trophies": "Turnierpokale",
+    "bdayMemories": "Geburtstagserinnerungen",
+    "realName": "Vollständiger Name (optional)",
+    "realNamePh": "z. B. Max Mustermann",
+    "country": "Land",
+    "chooseCountry": "Land auswählen",
+    "suggestCountry": "Vorschlag: {{name}} – Bestätigen",
+    "showFlag": "Meine Flagge anzeigen",
+    "showFlagHint": "Wenn deaktiviert, wird stattdessen ein Globus-Symbol angezeigt",
+    "countryNote": "Dein Land wird anhand der Regionseinstellung deines Geräts vorgeschlagen; der Standort wird nie erfasst. Es kann alle 30 Tage geändert werden.",
+    "birthday": "Mein Geburtstag",
+    "day": "Tag",
+    "month": "Monat",
+    "bdayNote": "Es werden nur Tag und Monat abgefragt. Die Angabe erfolgt einmalig; für Änderungen ist eine Support-Anfrage nötig.",
+    "bdayChange": "Änderung anfordern",
+    "uploadPhoto": "Foto hochladen",
+    "removePhoto": "Foto entfernen",
+    "photoNote": "Lade dein eigenes Foto oder ein beliebiges Bild hoch. Es wird auf 256×256 verkleinert. Wenn dein Telefon nach Galerie- oder Kamerazugriff fragt, tippe auf „Erlauben“.",
+    "photoSaved": "Dein Foto wurde gespeichert.",
+    "photoFailed": "Foto-Upload fehlgeschlagen.",
+    "pickGallery": "Aus Galerie wählen",
+    "takePhoto": "Foto aufnehmen",
+    "photoRules": "Ich lade mein eigenes Foto oder ein Bild ohne jugendgefährdende, sexuelle, gewalttätige oder hasserfüllte Inhalte hoch. Regelwidrige Bilder werden entfernt und mein Konto kann eingeschränkt werden.",
+    "photoNotImage": "Diese Datei ist kein Bild. Bitte wähle JPG, PNG oder WEBP.",
+    "photoUnreadable": "Dieses Bild konnte nicht geöffnet werden (z. B. HEIC). Nimm ein JPG-Foto auf oder lade einen Screenshot hoch."
   },
   "daily": {
     "title": "Monatliche Login-Belohnung",
@@ -117,16 +509,44 @@
     "won": "Gewonnen! +{{n}} Chips",
     "lost": "Diesmal nicht · −{{n}} Chips",
     "xp": "+{{n}} EP",
-    "stake": "Tischeinsatz",
     "denied": {
       "level": "Dein Level reicht noch nicht. Mittel: 5, Meister: 15, VIP: Level 30 (VIP-Mitglieder ohne Levelgrenze).",
       "chips": "Nicht genug Chips für diesen Raum. Hol deine Tagesbelohnung, schau eine Werbung oder spiele in einem niedrigeren Raum."
-    }
+    },
+    "stake": "Tischeinsatz"
+  },
+  "nav": {
+    "main": "Hauptmenü",
+    "home": "Spiele",
+    "social": "Sozial",
+    "messages": "Nachrichten",
+    "shop": "Shop",
+    "profile": "Profil"
   },
   "pi": {
     "login": "Mit Pi anmelden",
     "loginWhy": "Verknüpfe deinen Fortschritt mit deinem Pi-Konto und erhalte das Verifiziert-Abzeichen.",
     "loginFailed": "Anmeldung mit Pi fehlgeschlagen. Öffne Ludora im Pi Browser und versuche es erneut."
+  },
+  "gate": {
+    "welcome": "Willkommen bei Ludora!",
+    "intro": "Spiele Pişti, Tavla (Backgammon), Okey und 101 Okey mit Pioneers aus aller Welt.",
+    "adult": "Ludora ist nur für Nutzer ab 18 Jahren.",
+    "noGambling": "Kein Glücksspiel: In keinem Spiel kann echtes Geld oder Pi gewonnen oder verloren werden.",
+    "chips": "Chips können nicht gekauft, in Pi oder Geld umgetauscht oder übertragen werden.",
+    "acceptTerms": "Ich habe gelesen und akzeptiere die",
+    "acceptPrivacy": "Ich habe gelesen und akzeptiere die",
+    "continue": "Akzeptieren und weiter"
+  },
+  "blocked": {
+    "ageTitle": "Zugriff verweigert",
+    "age": "Der Zugang zu diesen Spielen wurde verweigert, da Sie unter 18 Jahre alt sind.",
+    "suspendedTitle": "Dein Konto ist vorübergehend gesperrt",
+    "suspended": "Dein Konto wurde wegen Verstößen gegen die Community-Regeln vorübergehend gesperrt.",
+    "reasonHint": "Es wird nach Ablauf der Frist automatisch wieder freigegeben.",
+    "appeal": "Wenn du denkst, dass dies ein Fehler ist, lege Einspruch ein:",
+    "send": "Einspruch senden",
+    "appealSent": "Dein Einspruch ist eingegangen und wird bald geprüft."
   },
   "legal": {
     "menu": "Rechtliches",
@@ -141,23 +561,348 @@
     "app": "App",
     "account": "Konto",
     "sound": "Soundeffekte",
+    "soundHint": "Karten-, Würfel-, Spielstein- und Tavla-Pul-Töne",
     "reduceMotion": "Animationen reduzieren",
+    "reduceMotionHint": "Läuft flüssiger auf älteren Telefonen",
     "lightTheme": "Helles Design",
+    "lightThemeHint": "Dunkles Design ist die Standardeinstellung",
     "tips": "Tipps",
+    "tipsHint": "Tipp-Schaltfläche und Tutorials an Übungstischen",
     "globalBanners": "Globale Ankündigungen",
+    "globalBannersHint": "Geburtstagsglückwünsche und Banner für große Geschenke",
     "pranks": "Spaß-Reaktionen",
-    "delete": "Mein Konto löschen"
+    "pranksHint": "Wenn deaktiviert, kann dir niemand Streich-Reaktionen schicken",
+    "piLinked": "Verknüpft mit Pi-Konto: {{name}}",
+    "guestNote": "Du spielst als Gast. Die Pi-Anmeldung wird verfügbar, sobald die App auf Pi live geht.",
+    "delete": "Mein Konto löschen",
+    "deleteWarn": "Deine Anfrage wird innerhalb von 30 Tagen bearbeitet; in dieser Zeit kannst du sie abbrechen. Chips, Edelsteine, Abzeichen und Freunde werden dauerhaft gelöscht.",
+    "deleteConfirm": "Ja, löschen",
+    "deletePending": "Dein Löschantrag ist eingegangen und wird innerhalb von 30 Tagen ausgeführt.",
+    "deleteCancel": "Löschantrag abbrechen",
+    "publicLinks": "Öffentlicher Link:"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "friendReq": "Wer kann mir Freundschaftsanfragen senden?",
+    "req_all": "Jeder",
+    "req_fof": "Freunde von Freunden",
+    "req_none": "Niemand",
+    "hideOnline": "Meinen Online-Status verbergen",
+    "hideOnlineHint": "Du wirst nicht in den Spielerlisten der Salons angezeigt",
+    "hideChips": "Meinen Chipstand verbergen",
+    "hideChipsHint": "Dein Guthaben wird auf deiner Spielerkarte ausgeblendet",
+    "handWatch": "Freunde können mein Blatt sehen",
+    "handWatchHint": "Freunde, die lernen möchten, können dein Spiel live mitverfolgen",
+    "nickOnly": "Anderen nur meinen Spitznamen anzeigen",
+    "nickOnlyHint": "Dein vollständiger Name bleibt privat",
+    "birthdayBanner": "Mein Name darf an meinem Geburtstag angezeigt werden",
+    "birthdayBannerHint": "Du wirst im globalen Glückwunsch-Banner angezeigt",
+    "invites": "Tischeinladungen",
+    "inv_all": "Jeder",
+    "inv_friends": "Nur Freunde",
+    "inv_none": "Aus",
+    "invitesHint": "Wenn deaktiviert, kann dich niemand an einen Tisch einladen; in Einladungslisten stehst du als „Einladungen aus“."
   },
   "chat": {
     "title": "Chat",
+    "table": "Tisch-Chat",
+    "lobby": "Lobby-Chat",
+    "salon": "{{salon}}-Salon-Chat",
+    "spectators": "Zuschauer-Chat",
+    "open": "Chat öffnen",
+    "empty": "Noch keine Nachrichten. Sag zuerst Hallo!",
     "placeholder": "Nachricht schreiben…",
     "send": "Senden",
-    "empty": "Noch keine Nachrichten. Sag zuerst Hallo!",
-    "translate": "Übersetzen"
+    "readOnly": "Zuschauer können nicht im Spiel-Chat schreiben.",
+    "translate": "Übersetzen",
+    "noTranslate": "Übersetzung ist momentan nicht verfügbar.",
+    "err": {
+      "muted": "Dein Chat ist vorübergehend stummgeschaltet.",
+      "slow": "Schreibe etwas langsamer.",
+      "length": "Nachricht ist zu lang.",
+      "channel": "In diesem Chat kannst du nicht schreiben.",
+      "failed": "Nachricht konnte nicht gesendet werden."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Geschenk senden",
+    "profile": "Profil"
+  },
+  "card": {
+    "title": "Spielerkarte",
+    "verified": "Verifizierter Pioneer",
+    "hiddenFlag": "Land verborgen",
+    "online": "Online",
+    "offline": "Offline",
+    "fairPlay": "Fairplay {{n}}",
+    "won": "Gewonnen",
+    "lost": "Verloren",
+    "topGifts": "Meistempfangene Geschenke",
+    "addFriend": "Freund hinzufügen",
+    "requestSent": "Anfrage gesendet",
+    "accept": "Annehmen",
+    "friends": "Befreundet",
+    "message": "Nachricht",
+    "msgNeedsFriend": "Ihr müsst befreundet sein, um Nachrichten zu senden.",
+    "gift": "Geschenk / Reaktion",
+    "invite": "An Tisch einladen",
+    "invited": "Einladung gesendet.",
+    "block": "Blockieren",
+    "unblock": "Entblocken",
+    "report": "Melden",
+    "err": {
+      "blocked": "Du kannst mit diesem Spieler nicht interagieren.",
+      "closed": "Dieser Spieler akzeptiert keine Freundschaftsanfragen.",
+      "fof": "Dieser Spieler akzeptiert nur Anfragen von Freunden von Freunden.",
+      "toomany": "Du hast zu viele offene Anfragen.",
+      "norequest": "Anfrage nicht gefunden.",
+      "slow": "Bitte warte einen Moment.",
+      "failed": "Aktion fehlgeschlagen.",
+      "notHost": "Nur der Tischersteller kann Einladungen versenden."
+    }
+  },
+  "report": {
+    "title": "{{name}} melden",
+    "note": "Kurze Beschreibung (optional)",
+    "send": "Meldung senden",
+    "private": "Deine Meldung ist vertraulich; die andere Person erfährt nie, wer sie gemeldet hat. Relevante Nachrichten werden automatisch als Beweis angehängt.",
+    "safety": "Wenn du dich in ernster Gefahr befindest, wähle bitte sofort den örtlichen Notruf.",
+    "thanks": "Vielen Dank. Deine Meldung wird überprüft.",
+    "limited": "Deine Meldefunktion ist vorübergehend eingeschränkt.",
+    "cat": {
+      "sexual_harassment": "Sexuelle Belästigung oder Übergriff",
+      "sexual_abuse": "Sexueller Missbrauch",
+      "minor_inappropriate": "Unangemessenes Verhalten gegenüber Minderjährigen",
+      "underage": "Dieser Nutzer scheint unter 18 zu sein",
+      "threat": "Bedrohung",
+      "blackmail": "Erpressung",
+      "fraud": "Betrug",
+      "hate": "Hassrede",
+      "insult": "Beleidigung / Schimpfwörter",
+      "cheating": "Betrug / Cheaten",
+      "photo": "Unangemessenes Foto",
+      "other": "Sonstiges"
+    }
+  },
+  "gift": {
+    "title": "Geschenk für {{name}}",
+    "note": "Edelsteine werden ausgegeben; der Empfänger erhält weder Edelsteine noch Chips.",
+    "cardNote": "Kurze Nachricht (optional)",
+    "sent": "Dein Geschenk wurde an {{name}} gesendet!",
+    "tab": {
+      "treat": "Leckereien",
+      "love": "Liebe",
+      "show": "Shows",
+      "prank": "Streiche",
+      "birthday": "Geburtstag"
+    },
+    "err": {
+      "noGems": "Nicht genügend Edelsteine.",
+      "slow": "Du kannst demselben Spieler nur alle 10 Sekunden etwas senden.",
+      "noPranks": "Dieser Spieler hat Streich-Reaktionen deaktiviert.",
+      "blocked": "Du kannst diesem Spieler keine Geschenke schicken.",
+      "between": "Als Zuschauer kannst du Geschenke zwischen den Runden schicken.",
+      "failed": "Konnte nicht gesendet werden."
+    },
+    "tea": "Tee",
+    "coffee": "Kaffee",
+    "water": "Wasser",
+    "cocoa": "Heiße Schokolade",
+    "juice": "Fruchtsaft",
+    "lemonade": "Limonade",
+    "cookie": "Keks",
+    "icecream": "Eis",
+    "chocolate": "Schokolade",
+    "cake": "Kuchen",
+    "pizza": "Pizzastück",
+    "fruit": "Obstteller",
+    "caketray": "Kuchenplatte",
+    "rose": "Rose",
+    "heart": "Herz",
+    "applause": "Applaus",
+    "bravo": "Bravo-Abzeichen",
+    "bouquet": "Blumenstrauß",
+    "medal": "Medaille",
+    "trophy": "Pokal",
+    "fireworks": "Feuerwerk",
+    "crown": "Krone",
+    "diamondShow": "Diamantenshow",
+    "punch": "Boxhandschuh",
+    "pillow": "Kissenschlacht",
+    "tomato": "Tomate",
+    "splash": "Wasserspritzer",
+    "zzz": "Schläfriges Zzz",
+    "turtle": "Schildkröte",
+    "clock": "Mach schon, spiel!",
+    "rooster": "Hahn",
+    "bdayCard": "Grußkarte mit Namen",
+    "bdayBalloons": "Ballonstrauß mit Namen",
+    "bdayCake": "Geburtstagstorte mit Namen",
+    "bdayFlowers": "Blumenstrauß",
+    "bdayFireworks": "Feuerwerk mit Namen",
+    "queenCrown": "Königinnenkrone",
+    "kingCrown": "Königskrone",
+    "goldThrone": "Goldener Thron",
+    "starSky": "Sternenhimmel"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Freunde",
+      "requests": "Anfragen",
+      "search": "Suche",
+      "lobby": "Lobby",
+      "invite": "Einladen",
+      "blocked": "Blockiert"
+    },
+    "none": "Noch keine Freunde. Tippe auf Spieler am Tisch, um sie hinzuzufügen.",
+    "inGame": "Im Spiel",
+    "incoming": "Eingehende Anfragen",
+    "outgoing": "Gesendete Anfragen",
+    "noRequests": "Keine offenen Anfragen.",
+    "decline": "Ablehnen",
+    "cancel": "Zurückziehen",
+    "searchPh": "Spitzname oder Pi-Benutzername",
+    "search": "Suchen",
+    "notFound": "Keine Spieler gefunden.",
+    "noBlocked": "Du hast niemanden blockiert.",
+    "birthdayToday": "Heute Geburtstag: {{names}}",
+    "onlineList": "Online",
+    "offlineList": "Offline",
+    "noneOnline": "Gerade keine Freunde online.",
+    "noneOffline": "Alle deine Freunde sind online.",
+    "whereSalon": "{{salon}}-Lounge",
+    "waitingAtTable": "wartet auf Spieler",
+    "playing": "spielt",
+    "whereSocial": "Auf der Social-Seite",
+    "whereHome": "Auf dem Startbildschirm",
+    "seenMin": "vor {{n}} Min. gesehen",
+    "seenHour": "vor {{n}} Std. gesehen",
+    "seenDay": "vor {{n}} T. gesehen"
+  },
+  "dm": {
+    "blocked": "Du kannst dieser Person keine Nachrichten senden."
+  },
+  "inbox": {
+    "title": "Postfach",
+    "dms": "Direktnachrichten",
+    "markAll": "Alle als gelesen markieren",
+    "deleteRead": "Gelesene löschen",
+    "deleteSel": "Ausgewählte löschen ({{n}})",
+    "delete": "Löschen",
+    "select": "Auswählen",
+    "empty": "Dein Postfach ist leer.",
+    "official": "Offizielle Ankündigung",
+    "system": "Benachrichtigung",
+    "supportReply": "Support-Antwort: {{topic}}",
+    "noFriends": "Füge zuerst Freunde hinzu, um Nachrichten zu senden."
+  },
+  "invite": {
+    "how": "Teile deinen Einladungscode. Wenn dein Freund ihn bei der Erstanmeldung eingibt und 5 Spiele abschließt, erhältst du 2.000 Chips + 5 Edelsteine und er 2.000 Chips (bis zu 20 Einladungsbelohnungen pro Monat).",
+    "share": "Teilen",
+    "copied": "Kopiert!",
+    "shareText": "Spiele Okey, Tavla und Pişti mit mir auf Ludora! Mein Einladungscode: {{code}} {{link}}",
+    "enterCode": "Einladungscode deines Freundes",
+    "use": "Code einlösen",
+    "redeemed": "Einladungscode gespeichert. Deine Belohnung kommt nach 5 Spielen!",
+    "mine": "Eingeladene Freunde ({{n}} erfolgreich)",
+    "done": "Belohnt",
+    "progress": "{{n}}/5 Spiele",
+    "reward": "Deine Einladungsbelohnung ist da!",
+    "err": {
+      "code": "Ungültiger Code.",
+      "done": "Du hast bereits einen Einladungscode verwendet.",
+      "late": "Einladungscodes können innerhalb der ersten 7 Tage eingelöst werden.",
+      "self": "Du kannst deinen eigenen Code nicht verwenden."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} lädt dich an einen {{game}}-Tisch ein",
+    "join": "Beitreten",
+    "watchInvite": "{{name}} lädt dich zum Zuschauen ein",
+    "watch": "Zuschauen",
+    "tournamentMatch": "{{name}}: Dein Turnierspiel hat begonnen!",
+    "go": "Los",
+    "gift": "{{name}} hat dir {{gift}} geschickt",
+    "friendBirthday": "Dein Freund {{name}} hat heute Geburtstag!",
+    "newMessage": "Du hast eine neue Nachricht",
+    "decline": "Ablehnen"
+  },
+  "celebrate": {
+    "title": "Glückwunsch! Dein {{game}}-Titel: {{title}}",
+    "level": "Levelaufstieg: {{n}}!",
+    "achievement": "Erfolg freigeschaltet: {{name}}",
+    "season": "Du hast die {{game}}-Saison auf Platz #{{rank}} beendet!",
+    "tournament": "Du bist der Turnier-Champion!"
+  },
+  "banner": {
+    "birthday": "🎉 {{to}} hat heute Geburtstag! {{from}} hat {{gift}} geschickt.",
+    "gift": "{{from}} hat {{gift}} an {{to}} geschickt!",
+    "congrats": "Gratulieren"
+  },
+  "bday": {
+    "happy": "Alles Gute zum Geburtstag, {{name}}!",
+    "frame": "Dein spezieller Geburtstagsrahmen und Partyhut schmücken heute dein Profil.",
+    "today": "Heute Geburtstag!",
+    "todayList": "Geburtstage heute",
+    "gift": "Dein Geburtstagsgeschenk: {{chips}} Chips + {{gems}} Edelsteine"
   },
   "tasks": {
     "title": "Aufgaben",
-    "claim": "Abholen"
+    "daily": "Tägliche Aufgaben",
+    "claim": "Abholen",
+    "anyGame": "in einem beliebigen Spiel",
+    "bonus": "Schließe alle drei ab für +{{n}} Edelstein(e).",
+    "vipExtra": "VIP-Mitglieder erhalten eine vierte Aufgabe.",
+    "resetIn": "in {{h}}h {{m}}m zurückgesetzt",
+    "allDone": "Alle heutigen Aufgaben sind erledigt!"
+  },
+  "task": {
+    "play": "Spiele {{n}} Spiele ({{game}})",
+    "win": "Gewinne {{n}} Spiele ({{game}})",
+    "pisti": "Mache {{n}} Pişti",
+    "okeyFinish": "Beende {{n}}-mal mit dem Okey-Stein",
+    "gift": "Sende ein Geschenk an {{n}} Freund(e)",
+    "mars": "Mache {{n}}-mal Mars (Gammon)",
+    "chat": "Schreibe {{n}} Nachrichten",
+    "friend": "Finde {{n}} neue(n) Freund(e)"
+  },
+  "ach": {
+    "title": "Erfolge",
+    "firstWin": {
+      "name": "Erster Sieg",
+      "desc": "Gewinne dein erstes Spiel"
+    },
+    "firstOkey": {
+      "name": "Okey-Meister",
+      "desc": "Beende zum ersten Mal mit dem Okey-Stein"
+    },
+    "pisti10": {
+      "name": "Pişti-Jäger",
+      "desc": "Mache 10 Pişti"
+    },
+    "mars5": {
+      "name": "Mars-Experte",
+      "desc": "Mache 5-mal Mars in Tavla"
+    },
+    "gifts100": {
+      "name": "Großzügiges Herz",
+      "desc": "Sende 100 Geschenke"
+    },
+    "countries7": {
+      "name": "Weltbürger",
+      "desc": "Spiele mit Spielern aus 7 verschiedenen Ländern"
+    },
+    "games100": {
+      "name": "Stammgast des Salons",
+      "desc": "Spiele 100 Spiele"
+    },
+    "friends10": {
+      "name": "Sozialer Schmetterling",
+      "desc": "Finde 10 Freunde"
+    },
+    "allGames": {
+      "name": "Allrounder",
+      "desc": "Spiele alle vier Spiele online"
+    }
   },
   "title": {
     "caylak": "Neuling",
@@ -169,7 +914,1409 @@
     "ustat": "Virtuose",
     "efsane": "Legende"
   },
+  "badges": {
+    "preview": "Abzeichen-Set-Vorschau",
+    "general": "Gesamttitel",
+    "locked": "Gesperrt",
+    "earned": "Du hast dieses Abzeichen erhalten!",
+    "left": "Noch {{n}} Siege",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Champion",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "{{game}}-Turnierpokal",
+    "invite": "{{n}} erfolgreiche Einladungen",
+    "club": "Club der Woche #{{rank}}",
+    "loyal": "Treuer Spieler des Monats ({{month}})",
+    "bdaystar": "Geburtstagsstar",
+    "vipMonthly": "Monatliches VIP-Geschenk",
+    "cirak": "Lehrling-Abzeichen",
+    "usta": "Meister-Abzeichen",
+    "efsane": "Legende"
+  },
+  "lb": {
+    "title": "Bestenliste",
+    "season": "Saison",
+    "week": "Wöchentlich",
+    "all": "Alle Zeiten",
+    "daysLeft": "{{n}} Tage",
+    "seasonEnds": "Saison endet in {{n}} Tagen",
+    "seasonHow": "Saisonpunkte stammen aus gewonnenen Spielen in diesem Monat: Anfänger 1, Fortgeschritten 2, Meister 3, VIP 4 Punkte. Bot-Tische zählen nicht.",
+    "myRank": "Dein Rang: {{rank}} ({{n}})",
+    "empty": "Noch keine Rangliste vorhanden. Sei der Erste!"
+  },
+  "club": {
+    "title": "Clubs",
+    "search": "Clubs suchen",
+    "create": "Club gründen (💎{{n}})",
+    "createTitle": "Neuer Club",
+    "name": "Clubname",
+    "emblem": "Emblem",
+    "desc": "Beschreibung",
+    "openJoin": "Jeder kann beitreten",
+    "weekly": "Clubs der Woche",
+    "members": "{{n}}/{{max}} Mitglieder",
+    "open": "Offen",
+    "closed": "Auf Anfrage",
+    "how": "Siege von Mitgliedern bringen Clubpunkte. Am Ende der Woche erhalten alle Mitglieder der Top 3 Clubs Chips und ein Club-Abzeichen.",
+    "myClub": "#{{rank}} diese Woche · {{pts}} Punkte",
+    "weekRank": "Wöchentlicher Rang: {{rank}} · {{pts}} Punkte",
+    "join": "Beitreten",
+    "request": "Beitritt anfragen",
+    "joined": "Du bist dem Club beigetreten!",
+    "requested": "Deine Anfrage wurde gesendet.",
+    "already": "Du bist bereits in einem Club.",
+    "full": "Der Club ist voll.",
+    "taken": "Dieser Name ist bereits vergeben.",
+    "badName": "Name nicht erlaubt.",
+    "gone": "Club nicht gefunden.",
+    "membersTab": "Mitglieder",
+    "chat": "Club-Chat",
+    "requests": "Beitrittsanfragen",
+    "promote": "Zum Stellvertreter ernennen",
+    "demote": "Stellvertreter absetzen",
+    "kick": "Entfernen",
+    "leave": "Club verlassen",
+    "tournament": "Club-Turnier erstellen",
+    "weekReward": "Dein Club hat die Woche auf Platz #{{rank}} beendet!",
+    "role": {
+      "owner": "Präsident",
+      "admin": "Stellvertreter",
+      "member": "Mitglied"
+    }
+  },
+  "tour": {
+    "title": "Turniere",
+    "prizes": "Preise sind ausschließlich Pokale, Abzeichen und Titel; es gibt keine Geld- oder Pi-Preise.",
+    "create": "Turnier erstellen",
+    "createBtn": "Erstellen",
+    "none": "Zurzeit keine offenen Turniere.",
+    "join": "Beitreten",
+    "leave": "Verlassen",
+    "full": "Das Turnier ist voll.",
+    "clubOnly": "Dieses Turnier ist nur für Clubmitglieder.",
+    "clubAdminOnly": "Nur der Club-Präsident oder Stellvertreter können Club-Turniere erstellen.",
+    "name": "Turniername",
+    "players": "{{n}} Spieler",
+    "entry": "Eintritt (Edelsteine)",
+    "free": "Kostenlos",
+    "community": "Community (optional)",
+    "communityPh": "z. B. Istanbul Pi Community",
+    "clubOnlyOpt": "Nur für meinen Club",
+    "sponsor": "Sponsoren-Unternehmen (Admin)",
+    "clubTag": "Club",
+    "round": "Runde {{n}}",
+    "goMatch": "Zu meinem Spiel",
+    "status": {
+      "open": "Anmeldung offen",
+      "running": "Läuft gerade",
+      "done": "Beendet",
+      "cancelled": "Abgebrochen"
+    },
+    "daily": "Tages-Turnier",
+    "all": "Alle Turniere",
+    "dailyHint": "Kostenlos teilnehmen. Startet, wenn voll – der Champion gewinnt {{n}} Chips.",
+    "joined": "Angemeldet"
+  },
+  "spec": {
+    "masters": "Den Meistern zuschauen",
+    "none": "Gerade keine Tische zum Zuschauen da.",
+    "watch": "Zuschauen",
+    "watching": "Zuschauermodus",
+    "watchingHand": "Du schaust deinem Freund auf die Hand",
+    "inviteWatch": "Freund zum Hand-Zuschauen einladen",
+    "invite": "Einladen",
+    "noOnlineFriends": "Keine Freunde online.",
+    "err": {
+      "closed": "Dieser Tisch ist für Zuschauer geschlossen.",
+      "seated": "Du spielst bereits an diesem Tisch mit.",
+      "tournament": "Hand-Zuschauen ist bei Turnieren deaktiviert.",
+      "notseated": "Der Spieler sitzt nicht am Tisch.",
+      "noperm": "Erlaubnis des Spielers erforderlich, um auf die Hand zu schauen.",
+      "conflict": "Hand-Zuschauen ist aus, da ein weiterer Freund von dir am Tisch sitzt.",
+      "failed": "Konnte nicht beitreten."
+    }
+  },
+  "room": {
+    "players": "Spieler am Tisch",
+    "giftHint": "Tippe auf einen Spieler für Profilkarte, Geschenke und Reaktionen.",
+    "birthday": "{{name}} hat heute Geburtstag!",
+    "titleUp": "{{name}} ist jetzt {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Edelsteine",
+      "vip": "VIP",
+      "items": "Designs",
+      "earn": "Chips verdienen",
+      "history": "Verlauf"
+    },
+    "gemsNote": "Edelsteine können nur mit Pi gekauft werden und dienen für Geschenke, Designs, VIP und Turnierteilnahmen. Sie können niemals an Tischen gesetzt werden.",
+    "piSoon": "Pi-Zahlungen starten, sobald die App im Pi Network genehmigt ist.",
+    "noChipSale": "Chips werden nie verkauft. Verdiene Chips durch Spielen, Tagesbelohnungen und Werbevideos.",
+    "pack": {
+      "small": "Kleines Paket",
+      "medium": "Mittleres Paket",
+      "large": "Großes Paket"
+    },
+    "memo": "Ludora {{n}} Edelsteine",
+    "gemsAdded": "{{n}} Edelsteine wurden deinem Konto gutgeschrieben!",
+    "noGems": "Nicht genug Edelsteine.",
+    "owned": "Das besitzt du bereits.",
+    "vipPitch": "Mit VIP: Jeden Tag mehr Chips, glänzender Name und ein exklusives Monats-Design!",
+    "vipActive": "Dein VIP ist aktiv · noch {{n}} Tage",
+    "vipPerk": {
+      "daily": "Täglicher Login-Bonus: 3.000 statt 1.000 Chips",
+      "badge": "VIP-Abzeichen und glänzender Name im Profil und an Tischen",
+      "salon": "Zutritt zum VIP-Raum ohne Level-Voraussetzung",
+      "cosmetic": "Jeden Monat ein exklusives VIP-Design",
+      "task": "Eine vierte tägliche Aufgabe"
+    },
+    "vipFair": "VIP bringt keine Spielvorteile: Karten, Würfel und Matchmaking sind für alle gleich.",
+    "vipPlan": {
+      "week": "Wöchentlich",
+      "month": "Monatlich"
+    },
+    "vipBought": "Deine VIP-Mitgliedschaft hat begonnen!",
+    "noAutoRenew": "Keine automatische Verlängerung; du wirst 3 Tage vor Ablauf erinnert.",
+    "vipEnding": "Dein VIP endet in {{n}} Tagen",
+    "vipRenew": "Tippen zum Verlängern",
+    "slot": {
+      "frame": "Rahmen",
+      "table": "Tisch-Design",
+      "back": "Kartenrücken",
+      "tile": "Spielstein-Muster",
+      "emoji": "Emoji"
+    },
+    "equip": "Auswählen",
+    "unequip": "Ablegen",
+    "equipped": "Ausgewählt.",
+    "unequipped": "Abgelegt.",
+    "bought": "Gekauft!",
+    "cosmeticNote": "Designs haben keinen Einfluss auf den Spielausgang.",
+    "earnPitch": "Schau dir freiwillig ein kurzes Werbevideo an, um Chips zu verdienen. Es gibt keine Zwangswerbung.",
+    "adsSoon": "Belohnungsvideos starten, sobald die App im Pi Ad Network freigeschaltet ist.",
+    "adsLeft": "Heute noch {{left}} von {{limit}} Videos verfügbar.",
+    "adsTomorrow": "Heutiges Videolimit erreicht – schau morgen wieder vorbei!",
+    "watchAd": "Video ansehen, {{n}} Chips sichern",
+    "adReward": "+{{n}} Chips erhalten!",
+    "makeup": "Verpassten Kalendertag per Video nachholen (noch {{n}})",
+    "makeupDone": "Kalendertag erfolgreich nachgeholt!",
+    "nothingMissed": "Du hast diesen Monat keinen Tag verpasst.",
+    "ad": {
+      "closed": "Das Video wurde vorzeitig beendet.",
+      "unavailable": "Gerade kein Video verfügbar, versuche es gleich noch einmal.",
+      "unsupported": "Werbevideos können nur im Pi Browser angesehen werden.",
+      "error": "Das Video konnte nicht geladen werden."
+    },
+    "dailyHint": "Du hast außerdem deinen täglichen Login-Bonus und Tagesaufgaben.",
+    "noHistory": "Noch keine Käufe vorhanden.",
+    "status": {
+      "created": "Erstellt",
+      "approved": "Bestätigt",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgebrochen",
+      "failed": "Fehlgeschlagen"
+    }
+  },
+  "cos": {
+    "frame_neon": "Neon-Rahmen",
+    "frame_ocean": "Ozean-Rahmen",
+    "frame_leaf": "Blatt-Rahmen",
+    "frame_royal": "Königs-Rahmen",
+    "frame_bronze": "Bronze-Rahmen",
+    "frame_silver": "Silber-Rahmen",
+    "frame_gold": "Gold-Rahmen",
+    "frame_animated": "Animierter Rahmen",
+    "frame_birthday": "Geburtstags-Rahmen",
+    "back_ocean": "Ozean-Kartenrücken",
+    "back_sunset": "Sonnenuntergang-Kartenrücken",
+    "back_geo": "Geometrischer Kartenrücken",
+    "back_forest": "Wald-Kartenrücken",
+    "tile_marble": "Marmor-Spielsteine",
+    "tile_night": "Nacht-Spielsteine",
+    "table_navy": "Dunkelblauer Tisch",
+    "table_burgundy": "Bordeaux-Tisch",
+    "table_wood": "Holztisch",
+    "table_master": "Meistertisch",
+    "emoji_fun": "Spaß-Emojis",
+    "emoji_food": "Leckere Emojis",
+    "emoji_sport": "Sport-Emojis",
+    "table_night": "Mitternachts-Tisch",
+    "table_gold": "Goldener VIP-Tisch",
+    "back_gold": "Goldener Kartenrücken",
+    "tile_pearl": "Perlmutt-Spielsteine",
+    "table_sedef": "Perlmutt-Tisch",
+    "frame_pass": "Iznik-Rahmen (Saison-Pass)",
+    "back_pass": "Iznik-Kartenrücken (Saison-Pass)",
+    "table_pass": "Iznik-Tisch (Saison-Pass)"
+  },
+  "help": {
+    "title": "Hilfe",
+    "tab": {
+      "rules": "So geht's",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "scoring": "Wertung",
+    "replayTutorial": "Tutorials erneut anzeigen",
+    "tutorialReset": "Tutorials werden in deinem nächsten Spiel wieder angezeigt.",
+    "searchFaq": "Fragen suchen…",
+    "noResults": "Keine Ergebnisse."
+  },
+  "support": {
+    "topic": {
+      "label": "Thema",
+      "payment": "Zahlungsproblem",
+      "bug": "Fehler melden",
+      "account": "Konto",
+      "birthday": "Geburtstag ändern",
+      "appeal": "Einspruch",
+      "other": "Sonstiges"
+    },
+    "placeholder": "Beschreibe kurz das Problem…",
+    "screenshot": "Screenshot (optional)",
+    "send": "Senden",
+    "sent": "Deine Anfrage wurde empfangen. Die Antwort erhältst du in deinem Postfach.",
+    "slow": "Zu viele Anfragen – bitte versuche es später erneut.",
+    "replyNote": "Antworten erhältst du in deinem In-App-Postfach."
+  },
+  "tutorial": {
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "start": "Losspielen",
+    "pisti": [
+      "Willkommen bei Pişti! Das Ziel ist es, Karten aus der Mitte zu sammeln und Punkte zu machen.",
+      "Lege eine Karte mit demselben Wert wie die oberste Karte in der Mitte, um den ganzen Stapel zu nehmen.",
+      "Ein Bube (J) nimmt immer den Stapel.",
+      "Liegt nur eine Karte in der Mitte und du nimmst sie mit dem gleichen Wert, ist das ein PİŞTİ: 10 Punkte! Bube auf Bube bringt 20 Punkte.",
+      "Kommst du nicht weiter? Tippe unten links auf 💡 Tipp."
+    ],
+    "tavla": [
+      "Willkommen bei Tavla (Backgammon)! Bringe alle deine Steine nach Hause und spiele sie heraus.",
+      "Wenn du am Zug bist, tippe auf die Würfel; spielbare Felder leuchten auf.",
+      "Tippe auf einen Stein, dann auf das markierte Zielfeld. Ein Pasch gibt dir vier Züge.",
+      "Ein einzelner Stein kann geschlagen und auf die Bar geschickt werden; du musst ihn zuerst wieder hereinbringen.",
+      "Beende das Spiel, bevor dein Gegner einen Stein herausspielt, für ein MARS (Gammon): zwei Punkte!"
+    ],
+    "okey": [
+      "Willkommen bei Okey! Ordne 14 Steine in Reihen und Gruppen an und beende das Spiel, indem du deinen 15. Stein ablegst.",
+      "Reihe: gleiche Farbe, aufeinanderfolgende Zahlen (5-6-7). Gruppe: gleiche Zahl, verschiedene Farben (9-9-9).",
+      "Der Okey-Stein ist der Joker: eine Zahl höher als der Anzeigestein.",
+      "Wenn du am Zug bist, ziehe aus der Mitte oder nimm den Stein deines linken Mitspielers und wirf dann einen ab.",
+      "Ziehe Steine, um deine Ablage zu sortieren, oder nutze die Buttons „Reihen sortieren“ / „Paare sortieren“."
+    ],
+    "okey101": [
+      "Willkommen bei 101 Okey! Für dein erstes Auslegen brauchst du Kombinationen im Wert von mindestens 101 Punkten oder mindestens 5 Paare.",
+      "Nach dem Auslegen kannst du Steine an Kombinationen auf dem Tisch anlegen.",
+      "Übrige Steine auf deiner Hand zählen als Strafpunkte; die niedrigste Punktzahl gewinnt.",
+      "Wenn du mit dem Okey-Stein beendest, verdoppeln sich die Punkte.",
+      "Kommst du nicht weiter? Tippe auf den 💡 Tipp-Button."
+    ],
+    "batak": [
+      "Willkommen bei Batak! Zuerst kommt das Reizen: Schätze, wie viele Stiche du machen kannst, und biete 5–13 oder passe.",
+      "Der Höchstbietende bestimmt den Trumpf. Trumpf sticht jede andere Farbe.",
+      "Farbzwang und Stichzwang gelten, falls möglich. Spielbare Karten leuchten.",
+      "Erreichst du dein Gebot, erhältst du Punkte für deine Stiche; verfehlst du es, verlierst du die gebotenen Punkte.",
+      "Kommst du nicht weiter? Tippe unten links auf 💡 Tipp."
+    ],
+    "poker": [
+      "Willkommen beim Poker! Bilde die beste 5-Karten-Hand aus deinen 2 Handkarten und den 5 Gemeinschaftskarten.",
+      "Wenn du dran bist, nutze die Buttons unten: Fold, Check/Call, Raise oder All-In.",
+      "Tippe auf Raise, um deinen Einsatz mit dem Schieberegler einzustellen.",
+      "Sieh dir die Hand-Rangfolge mit dem ?-Button an. Nicht sicher? 💡 Tipp verrät dir deine Chancen."
+    ]
+  },
+  "hint": {
+    "button": "Tipp",
+    "wait": "Du bist noch nicht an der Reihe, bitte warten.",
+    "pistiNow": "Mache ein PİŞTİ mit {{card}}!",
+    "pistiTake": "Nimm den Stapel mit {{card}}.",
+    "pistiJack": "Räume den Stapel mit {{card}} (Bube) ab.",
+    "pistiSafe": "{{card}} zu spielen sieht sicher aus.",
+    "tavlaRoll": "Würfeln.",
+    "tavlaNoMove": "Kein möglicher Zug mit diesem Wurf; dein Zug wird übersprungen.",
+    "tavlaMove": "Vorgeschlagene Züge: {{moves}}",
+    "tavlaHit": "Gegnerischen Stein schlagen: {{moves}}",
+    "tavlaOff": "Steine herausspielen: {{moves}}",
+    "okeyPile": "Vom mittleren Stapel ziehen.",
+    "okeyTake": "Nimm den abgelegten Stein deines Mitspielers – er hilft dir.",
+    "okeyDiscard": "Diesen Stein abwerfen: {{tile}}",
+    "okeyFinish": "Deine Hand ist fertig! Beende mit {{tile}}.",
+    "o101Draw": "Vom Stapel ziehen.",
+    "o101Take": "Nimm den abgelegten Stein; er hilft dir beim Auslegen.",
+    "o101Open": "Du kannst deine Hand auslegen (101+).",
+    "o101OpenPairs": "Du kannst mit Paaren auslegen.",
+    "o101Lay": "Lege eine neue Kombination aus.",
+    "o101Attach": "Lege einen Stein an eine Kombination auf dem Tisch an.",
+    "o101Discard": "Diesen Stein abwerfen: {{tile}}",
+    "o101Think": "Werde deine höchsten Einzelsteine los.",
+    "batakBid": "Deine Hand sieht gut aus für ein Gebot von {{n}}.",
+    "batakPass": "Mit dieser Hand zu bieten ist riskant; passe lieber.",
+    "batakTrump": "Deine stärkste Farbe ist {{suit}}; wähle sie als Trumpf.",
+    "batakCard": "Versuche {{card}} zu spielen.",
+    "poker_fold": "Etwa {{p}}% Gewinnchance; Mitgehen ist zu teuer, passe (Fold).",
+    "poker_check": "Etwa {{p}}% Gewinnchance; checken und abwarten.",
+    "poker_call": "Etwa {{p}}% Gewinnchance; Call lohnt sich.",
+    "poker_raise": "Etwa {{p}}% Gewinnchance; erhöhen (Raise), um den Pot aufzubauen.",
+    "poker_allin": "Etwa {{p}}% Gewinnchance; ein guter Moment für All-In."
+  },
+  "faq": {
+    "chips": {
+      "q": "Was sind Chips und wie verdiene ich sie?",
+      "a": "Chips sind eine spielinterne Währung zum Vergnügen. Du erhältst sie über den Willkommensbonus, tägliche Login-Belohnungen, Aufgaben, Werbevideos mit Belohnung, Titel und Saison-Belohnungen. Tisch-Einsätze erfordern Chips."
+    },
+    "gems": {
+      "q": "Was sind Diamanten?",
+      "a": "Diamanten können nur mit Pi gekauft werden und dienen für Geschenke, Kosmetika, VIP und Turnieranmeldungen. Sie können niemals als Einsatz verwendet oder in Chips umgewandelt werden."
+    },
+    "noBuyChips": {
+      "q": "Kann ich Chips kaufen?",
+      "a": "Nein. Chips können niemals gekauft, in Pi oder echtes Geld umgetauscht oder zwischen Spielern übertragen werden. Bei Ludora gibt es kein Glücksspiel."
+    },
+    "vip": {
+      "q": "Was bringt mir VIP?",
+      "a": "Täglich 3.000 Chips als Login-Belohnung, VIP-Abzeichen und glänzender Name, Zugang zum VIP-Raum ohne Level-Voraussetzung, ein exklusives monatliches Extra und eine vierte tägliche Aufgabe. Bietet keinen spielerischen Vorteil."
+    },
+    "calendar": {
+      "q": "Wie funktioniert der monatliche Login-Kalender?",
+      "a": "Jeder Tag, an dem du dich in diesem Monat einloggst, bringt dich einen Tag voran; verpasste Tage setzen den Fortschritt nicht zurück. An den Tagen 7, 14, 21 und 28 warten Truhen auf dich. Bis zu 3-mal im Monat kannst du einen verpassten Tag durch ein Werbevideo nachholen."
+    },
+    "titles": {
+      "q": "Wie funktionieren Titel?",
+      "a": "Du steigst in jedem Spiel anhand gewonnener Partien vom Neuling zur Legende auf. Titel sind dauerhaft; Bot-Tische und übermäßig wiederholte Siege gegen dieselben Spieler zählen nicht."
+    },
+    "friends": {
+      "q": "Wie füge ich Freunde hinzu?",
+      "a": "Tippe am Tisch oder in einem Raum auf einen Spieler und wähle „Freund hinzufügen“, oder suche ihn über seinen Spitznamen unter Community > Suche. Nachrichten können nur zwischen Freunden ausgetauscht werden."
+    },
+    "report": {
+      "q": "Wie melde ich jemanden?",
+      "a": "Tippe auf der Spielerkarte auf „Melden“ und wähle eine Kategorie. Meldungen sind vertraulich; relevante Nachrichten werden automatisch als Beweis angehängt."
+    },
+    "block": {
+      "q": "Was passiert, wenn ich jemanden blockiere?",
+      "a": "Die Person kann dir keine Nachrichten, Freundschaftsanfragen oder Geschenke mehr senden, sich nicht an deinen Tisch setzen und deine Profildetails nicht einsehen."
+    },
+    "delete": {
+      "q": "Wie lösche ich mein Konto?",
+      "a": "Einstellungen > Konto > „Mein Konto löschen“. Die Löschung wird innerhalb von 30 Tagen abgeschlossen und kann in dieser Zeit widerrufen werden."
+    },
+    "bots": {
+      "q": "Was sind Bots?",
+      "a": "Wenn innerhalb von 2 Minuten nicht genügend Spieler an einen Tisch kommen, füllen Computerspieler die freien Plätze. Bots sind immer mit „Bot“ gekennzeichnet."
+    },
+    "disconnect": {
+      "q": "Was passiert bei einem Verbindungsabbruch?",
+      "a": "Du hast 60 Sekunden Zeit, um zurückzukehren; läuft deine Zeit ab, wird dein Zug automatisch ausgeführt, danach übernimmt ein Bot deinen Platz und deine Fairplay-Wertung sinkt."
+    },
+    "age": {
+      "q": "Gibt es eine Altersgrenze?",
+      "a": "Ja, Ludora ist erst ab 18 Jahren freigegeben. Die Anmeldung erfolgt über ein Pi-Konto; wir fragen niemals nach deinem Geburtsdatum."
+    },
+    "pi": {
+      "q": "Wie melde ich mich mit Pi an?",
+      "a": "Öffne die App im Pi Browser und tippe auf „Mit Pi anmelden“. Dein Gast-Fortschritt wird mit deinem Pi-Konto verknüpft."
+    },
+    "ads": {
+      "q": "Muss ich Werbung ansehen?",
+      "a": "Nein. Es gibt nur freiwillige Belohnungsvideos; jedes Ansehen bringt Chips, bis zu 20-mal am Tag."
+    },
+    "season": {
+      "q": "Was ist eine Saison?",
+      "a": "Jeden Monat gibt es pro Spiel eine Saison-Rangliste. Am Monatsende erhalten die Top 100 ein Saison-Abzeichen und Chips; Titel bleiben davon unberührt."
+    },
+    "clubs": {
+      "q": "Wie funktionieren Clubs?",
+      "a": "Erstelle einen Club mit bis zu 30 Mitgliedern oder tritt einem bei. Siege der Mitglieder bringen Club-Punkte; die besten 3 Clubs der Woche erhalten Belohnungen."
+    },
+    "tournaments": {
+      "q": "Wie nehme ich an einem Turnier teil?",
+      "a": "Nimm über den Turnier-Bildschirm an einem offenen Turnier teil. Sobald es voll ist, wird der Turnierbaum automatisch erstellt. Als Belohnungen gibt es Pokale, Abzeichen und Titel."
+    },
+    "spectate": {
+      "q": "Kann ich an Tischen zuschauen?",
+      "a": "Ja, über „Meistern zuschauen“ oder am Tisch eines Freundes. Um die Hand eines Freundes zu sehen, brauchst du seine Erlaubnis."
+    },
+    "birthday": {
+      "q": "Was passiert an meinem Geburtstag?",
+      "a": "Wenn du Tag und Monat in deinem Profil einträgst, erhältst du am Morgen deines Geburtstags Gratis-Chips und Edelsteine sowie für 24 Stunden einen besonderen Rahmen und einen Partyhut."
+    },
+    "invite": {
+      "q": "Was ist die Einladungsbelohnung?",
+      "a": "Wenn ein Freund, der über deinen Code beigetreten ist, 5 Spiele abschließt, erhältst du 2.000 Chips + 5 Edelsteine und er bekommt 2.000 Chips."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti ist ein Kartensammelspiel für 2 oder 4 Spieler (zu viert auch im Team), das mit einem 52-Karten-Deck gespielt wird.",
+      "steps": [
+        "Zu Beginn werden 4 Karten in die Mitte gelegt, die oberste offen; jeder Spieler erhält 4 Karten.",
+        "Reihum wird jeweils eine Karte ausgespielt. Stimmt ihr Wert mit der obersten Karte in der Mitte überein, nimmst du den gesamten Stapel.",
+        "Ein Bube (J) nimmt immer den Stapel.",
+        "Liegt nur eine einzelne Karte und du nimmst sie mit dem gleichen Wert, ist das ein Pişti (10 Punkte); Bube auf Bube bringt 20 Punkte.",
+        "Sind die Handkarten aufgebraucht, werden je 4 neue Karten ausgeteilt; ist das Deck leer, bekommt der letzte Stecher die restlichen Karten.",
+        "Die Anzahl der Runden wird beim Erstellen des Tisches gewählt (1, 3, 5, 9 oder 13 Runden); wer nach der letzten Runde die meisten Punkte hat, gewinnt."
+      ],
+      "scoring": [
+        [
+          "Jedes Ass",
+          "1"
+        ],
+        [
+          "Jeder Bube",
+          "1"
+        ],
+        [
+          "Karo 10",
+          "3"
+        ],
+        [
+          "Kreuz 2",
+          "2"
+        ],
+        [
+          "Meiste Karten",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Bube-auf-Bube-Pişti",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla (Backgammon) ist ein Wettrennspiel für zwei Spieler mit je 15 Steinen und zwei Würfeln.",
+      "steps": [
+        "Die Würfel werden sicher auf dem Server geworfen; ein Pasch bringt vier Züge.",
+        "Steine ziehen um die gewürfelten Augen; du kannst kein Feld betreten, auf dem zwei oder mehr gegnerische Steine stehen.",
+        "Ein einzelner Stein kann geschlagen und auf die Bar geschickt werden; er muss erst wieder ins Spiel, bevor andere Züge möglich sind.",
+        "Sobald alle deine Steine im Heimfeld sind, beginnst du mit dem Hinauswerfen.",
+        "Ist kein Zug möglich, wird deine Runde automatisch übersprungen.",
+        "Die Matchlänge wird beim Erstellen des Tisches gewählt (1, 3, 5, 9 oder 13 Punkte)."
+      ],
+      "scoring": [
+        [
+          "Einfacher Sieg",
+          "1 Punkt"
+        ],
+        [
+          "Mars (Gegner hat keinen Stein hinausgeworfen)",
+          "2 Punkte"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey wird von 4 Spielern mit 106 Steinen gespielt: 4 Farben, jeweils zwei Sätze von 1–13 und 2 falsche Okeys.",
+      "steps": [
+        "Ein Aufdeckstein wird aufgedeckt; der Stein eins darüber ist das Okey und dient als Joker. Falsche Okeys ersetzen das eigentliche Okey.",
+        "Jeder Spieler erhält 14 Steine (der Startspieler 15).",
+        "Reihum ziehst du aus der Mitte oder nimmst den abgelegten Stein deines linken Nachbarn und legst dann einen Stein ab.",
+        "Besteht deine Hand komplett aus Reihen (gleiche Farbe, fortlaufend) und Gruppen (gleiche Zahl, verschiedene Farben), wirf deinen letzten Stein ab, um zu beenden.",
+        "Du kannst auch mit 7 Paaren abschließen.",
+        "Zeigst du den Aufdeckstein in der ersten Runde, erhältst du einen Bonus.",
+        "Jeder startet mit 20 Punkten. Das Spiel endet, wenn die gewählte Rundenzahl (1, 3, 5, 9 oder 13) gespielt ist oder ein Spieler 0 erreicht; die höchste Punktzahl gewinnt."
+      ],
+      "scoring": [
+        [
+          "Normaler Abschluss",
+          "Gegner -2"
+        ],
+        [
+          "Abschluss mit Okey",
+          "Gegner -4"
+        ],
+        [
+          "Abschluss mit Paaren",
+          "Gegner -4"
+        ],
+        [
+          "Paare + Okey-Abschluss",
+          "Gegner -8"
+        ],
+        [
+          "Aufdeckstein zeigen",
+          "Gegner -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey nutzt klassische Okey-Regeln, plus einen gemeinsamen Pot in der Mitte mit Multiplikator, der über die Runden wächst.",
+      "steps": [
+        "Zu Beginn jeder Runde zahlt jeder einen Einsatz in den Pot ein.",
+        "Wer mit dem Okey oder mit Paaren beendet, knackt den Pot und räumt alles ab.",
+        "Nach einem normalen Abschluss oder leerem Stapel bleibt der Pot stehen und der Multiplikator steigt (bis zu ×5).",
+        "Wer den Pot knackt, erhält von jedem Gegner zusätzlich Einsatz × (Multiplikator − 1).",
+        "Ein weggeworfenes Okey kostet einen Straf-Einsatz in den Pot.",
+        "Das Spiel endet, wenn jemand auf 0 Punkte fällt; wer die meisten Chips hat, gewinnt.",
+        "Alles andere entspricht den klassischen Okey-Regeln."
+      ],
+      "scoring": [
+        [
+          "Okey-Abschluss",
+          "Pot + Multiplikator-Bonus"
+        ],
+        [
+          "Paare-Abschluss",
+          "Pot + Multiplikator-Bonus"
+        ],
+        [
+          "Paare + Okey",
+          "Zusätzlich 1 Einsatz von jedem Gegner"
+        ],
+        [
+          "Farb-Okey",
+          "Gewinn ×2"
+        ],
+        [
+          "Aufdeckstein",
+          "Halber Pot"
+        ],
+        [
+          "Okey wegwerfen",
+          "1 Einsatz Strafe in den Pot"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey wird von 4 Spielern (einzeln oder im Team) mit 106 Steinen gespielt; Ziel ist es, mit den wenigsten Strafpunkten zu beenden.",
+      "steps": [
+        "Aufdeckstein und Okey werden bestimmt; das Okey dient als Joker.",
+        "Deine erste Eröffnung muss mindestens 101 Punkte ergeben oder aus mindestens 5 Paaren bestehen.",
+        "Nach dem Eröffnen kannst du Steine an eigene und gegnerische Kombinationen anlegen.",
+        "Ein von der Seite genommener Stein muss noch in derselben Runde ausgespielt werden.",
+        "Wer seine Hand leert, gewinnt die Runde; übrig gebliebene Handsteine zählen als Strafpunkte.",
+        "Nach jeder Runde wird eine Punktetabelle angezeigt; sind alle gewählten Runden (1, 3, 5, 9 oder 13) vorbei, gewinnt die niedrigste Gesamtzahl.",
+        "Wer einen Stein ablegt, der anliegefähig ist (außer dem Schlussstein), oder das Okey wegwirft, kassiert 101 Strafpunkte – egal ob bereits eröffnet oder nicht.",
+        "An Tischen mit Hilfe leuchten anlegbare Steine grün, auslegbare Kombinationen golden und riskante Ablagen verlangen Bestätigung. Ohne Hilfe gibt es keine Hinweise."
+      ],
+      "scoring": [
+        [
+          "Spieler, der beendet",
+          "-101"
+        ],
+        [
+          "Nie eröffnet",
+          "+202"
+        ],
+        [
+          "Eröffnet, Reststeine auf der Hand",
+          "Summe der Steine"
+        ],
+        [
+          "Abschluss mit Okey",
+          "Punkte ×2"
+        ],
+        [
+          "Abschluss mit Paaren oder auf einen Schlag",
+          "Punkte ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Batak mit Ansage wird zu viert gespielt, jeder für sich. Gewinne die Ansage und erfülle sie, oder bring den Ansager zu Fall.",
+      "steps": [
+        "Jeder erhält 13 Karten; die Ansage geht von 5 bis 13.",
+        "Jeder Spieler meldet sich einmal: höheres Gebot oder Passen.",
+        "Der Ansage-Gewinner wählt die Trumpffarbe und spielt die erste Karte.",
+        "Farbzwang gilt, und du musst wenn möglich stechen bzw. überbieten.",
+        "Keine passende Farbe? Spiele Trumpf; Trumpf darf erst angespielt werden, wenn er einmal gefallen ist.",
+        "Die höchste Karte oder der höchste Trumpf holt den Stich."
+      ],
+      "scoring": [
+        [
+          "Ansage erfüllt",
+          "+ gemachte Stiche"
+        ],
+        [
+          "Ansage verfehlt",
+          "− Höhe der Ansage"
+        ],
+        [
+          "Andere Spieler",
+          "+ gemachte Stiche"
+        ],
+        [
+          "Spielende",
+          "Höchste Gesamtzahl gewinnt"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: Bilde das beste Blatt aus 2 verdeckten und 5 Gemeinschaftskarten, oder bring alle anderen zum Aussteigen.",
+      "steps": [
+        "Small und Big Blind werden links vom Dealer gesetzt.",
+        "Je 2 verdeckte Karten; erste Setzrunde.",
+        "Flop: 3 Gemeinschaftskarten, Setzrunde.",
+        "Turn: 4. Karte, Setzrunde.",
+        "River: 5. Karte, letzte Setzrunde.",
+        "Die verbliebenen Spieler decken auf; das beste 5-Karten-Blatt gewinnt."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Beste Hand"
+        ],
+        [
+          "Straight Flush",
+          "Straße in derselben Farbe"
+        ],
+        [
+          "Vierling",
+          "4 Karten desselben Rangs"
+        ],
+        [
+          "Full House",
+          "Drilling + Paar"
+        ],
+        [
+          "Flush",
+          "5 Karten derselben Farbe"
+        ],
+        [
+          "Straight",
+          "5 in einer Reihe"
+        ],
+        [
+          "Drilling",
+          "3 Karten desselben Rangs"
+        ],
+        [
+          "Zwei Paar",
+          "Zwei Paare"
+        ],
+        [
+          "Paar",
+          "2 Karten desselben Rangs"
+        ],
+        [
+          "High Card",
+          "Schwächste"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Beim 8-Ball-Billard gewinnst du, indem du deine Gruppe (ganze Bälle 1–7 oder gestreifte Bälle 9–15) einlochst und schließlich die schwarze 8 versenkst. Sobald die Gruppen feststehen, haben deine Bälle einen grünen und die deines Gegners einen roten Ring.",
+      "steps": [
+        "Auf dem Tisch liegen der weiße Spielball, die ganzen Bälle 1–7, die gestreiften Bälle 9–15 und die schwarze 8.",
+        "Zielen: Tippe oder wische auf dem Tisch; halte ◀ ▶ für feines Zielen gedrückt. Die gestrichelte Linie zeigt den Weg des Spielballs, der Ring den ersten Kontaktpunkt und die goldene Linie, wohin der Zielball rollt.",
+        "Schießen: Drücke auf die Kraftleiste, ziehe nach rechts und lasse los. Je weiter du ziehst, desto härter ist der Stoß.",
+        "Nach dem Anstoß ist der Tisch offen: Die Gruppe des ersten Balls, den du einlochst (ganz oder gestreift), gehört dir.",
+        "Lochst du einen Ball deiner Gruppe ein, bist du noch einmal dran; ansonsten ist dein Gegner an der Reihe.",
+        "Fouls: Wenn der Spielball ins Loch fällt, kein Ball getroffen wird oder zuerst die falsche Gruppe (oder die 8 zu früh) getroffen wird. Nach einem Foul erhält der Gegner Ball in Hand: Er darf den Spielball platzieren, wo er möchte.",
+        " Räume deine Gruppe ab und versenke dann die 8, um zu gewinnen. Wenn du die 8 zu früh oder durch ein Foul versenkst, verlierst du. Fällt die 8 beim Anstoß, wird sie zurückgelegt."
+      ]
+    },
+    "satranc": {
+      "intro": "Beim Satranç ist das Ziel, den gegnerischen König so anzugreifen, dass er nicht entkommen kann (Schachmatt). Spiele gegen den Bot in 3 Stufen, zu zweit an einem Gerät oder an einem Online-Tisch.",
+      "steps": [
+        "Tippe auf eine Figur, um ihre Züge zu sehen (Punkte; Ringe für Schläge). Tippe auf das Zielquadrat oder ziehe die Figur per Drag & Drop.",
+        "König: Ein Feld in jede Richtung. Dame: Beliebig weit gerade oder diagonal. Turm: Gerade. Läufer: Diagonal. Springer: Ein „L“, springt über andere Figuren. Bauer: Ein Feld vor (zwei beim ersten Zug), schlägt diagonal.",
+        "Rochade: Wenn König und Turm sich noch nicht bewegt haben, die Felder dazwischen leer sind und der König nicht durch ein Schach zieht, bewege den König zwei Felder auf den Turm zu; der Turm springt rüber.",
+        "En passant: Wenn ein gegnerischer Bauer zwei Felder vorrückt und neben deinem Bauern landet, kannst du ihn im nächsten Zug diagonal dahinter schlagen.",
+        "Umwandlung: Ein Bauer, der die letzte Reihe erreicht, wird zu Dame, Turm, Läufer oder Springer; ein Auswahlfenster öffnet sich.",
+        "Wenn dein König angegriffen wird (Schach), musst du die Bedrohung abwenden. Kannst du das nicht, ist es Schachmatt und das Spiel ist vorbei.",
+        "Remis: Patt, unzureichendes Material, die 50-Züge-Regel oder wenn dieselbe Stellung dreimal auftritt.",
+        "An einem Online-Tisch werden die Farben zufällig zugewiesen und du hast 40 Sekunden pro Zug; läuft die Zeit ab, wird ein Zug für dich gemacht. Wenn du den Tisch verlässt, verlierst du das Spiel."
+      ],
+      "scoring": [
+        [
+          "Schachmatt oder der Gegner gibt auf",
+          "Du gewinnst (der Pot gehört dir)"
+        ],
+        [
+          "Patt, unzureichendes Material, 50 Züge, dreifache Wiederholung",
+          "Remis"
+        ],
+        [
+          "Aufgeben oder den Tisch verlassen",
+          "Du verlierst"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Multiplikator Rulet fügt dem europäischen Roulette (0–36) in jeder Runde Blitzmultiplikatoren von 50x bis 500x auf 1–5 Zahlen hinzu. Übe allein oder spiele mit anderen an einem Online-Tisch am selben Rad.",
+      "steps": [
+        "Wähle einen Chip und tippe auf eine Zahl oder einen Bereich auf dem Tisch. Tippe auf die Linien und Ecken zwischen Zahlen für Split-, Street-, Corner- und Six-Line-Wetten.",
+        "Drücke auf „Drehen“ (oder aktiviere den automatischen Countdown über den Sanduhr-Button). Die Wetten schließen.",
+        "Der Blitz schlägt ein: 1 bis 5 Zahlen werden ausgewählt und erhalten jeweils einen Multiplikator von 50x, 100x, 200x, 300x, 400x oder 500x.",
+        "Das Rad dreht sich und die Kugel landet auf einer Zahl. Gewinnerwetten leuchten auf und die Auszahlung geht auf dein Guthaben.",
+        "Eine Straight-Wette zahlt normalerweise 29:1. Landet die Kugel auf einer Blitzzahl, zahlt deine Straight-Wette darauf den Multiplikator (z. B. 10 Chips × 100x = 1.000 Gewinn, plus 10 Einsatz).",
+        "Der Blitz betrifft nur Straight-Wetten. Bei der 0 verlieren alle Außenwetten (Farbe, Gerade/Ungerade, 1-18/19-36, Dutzende, Spalten).",
+        "An einem Online-Tisch startet jeder mit 1.000 Punkten. Platziere deine Wetten in jeder Runde und drücke auf „Bereit“ (du kannst Runden ohne Einsatz überspringen); maximal 500 Punkte pro Runde.",
+        "Wenn alle bereit sind, schlägt der Blitz ein und das Rad dreht sich. Nach der festgelegten Rundenanzahl gewinnt die höchste Punktzahl den Pot."
+      ],
+      "scoring": [
+        [
+          "Straight (Einzelzahl)",
+          "29:1"
+        ],
+        [
+          "Straight + Blitz",
+          "50:1 – 500:1"
+        ],
+        [
+          "Split (Zwei Zahlen)",
+          "17:1"
+        ],
+        [
+          "Street (Drei Zahlen)",
+          "11:1"
+        ],
+        [
+          "Corner (Vier Zahlen)",
+          "8:1"
+        ],
+        [
+          "Six Line (Sechs Zahlen)",
+          "5:1"
+        ],
+        [
+          "Dutzend / Spalte",
+          "2:1"
+        ],
+        [
+          "Rot-Schwarz · Gerade-Ungerade · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Admin"
+  },
+  "share": {
+    "button": "Teilen",
+    "iWon": "ICH HABE GEWONNEN!",
+    "text": "{{headline}} am {{game}}-Tisch. Komm und spiel mit mir: {{link}}",
+    "saved": "Bild gespeichert, Nachricht kopiert."
+  },
+  "bug": {
+    "button": "Problem melden",
+    "title": "Problem melden",
+    "captured": "Der aktuelle Bildschirm wurde gespeichert. Wähle aus, was passiert ist, oder füge eine kurze Notiz hinzu.",
+    "cat": {
+      "dondu": "Eingefroren",
+      "kural": "Falsche Regel",
+      "goruntu": "Anzeigefehler",
+      "baglanti": "Verbindung getrennt",
+      "diger": "Sonstiges"
+    },
+    "notePh": "Kurze Notiz (optional)",
+    "send": "Senden",
+    "cancel": "Abbrechen",
+    "thanks": "Danke! Meldung #{{id}} erhalten. Wir sagen dir hier Bescheid, wenn sie behoben ist.",
+    "sendFail": "Senden fehlgeschlagen. Überprüfe deine Verbindung und versuche es erneut.",
+    "mine": "Meine Meldungen ({{n}})",
+    "auto": "Automatisch",
+    "status": {
+      "new": "wartet",
+      "fixing": "wird behoben",
+      "fixed": "behoben",
+      "needs_decision": "wartet auf Entscheidung",
+      "duplicate": "bereits gemeldet",
+      "wontfix": "keine Änderung nötig"
+    },
+    "fixedTitle": "Das von dir gemeldete Problem (#{{id}}) wurde behoben!",
+    "reload": "Neu laden",
+    "close": "Schließen",
+    "crashed": "Etwas ist schiefgelaufen. Das Problem wurde automatisch gemeldet."
+  },
+  "fx": {
+    "youWon": "DU HAST GEWONNEN!",
+    "nextTime": "Beim nächsten Mal klappt's!",
+    "rematch": "Revanche",
+    "playAgain": "Neuer Tisch, gleiche Einstellungen",
+    "toSalon": "Zurück zur Lobby",
+    "seeScores": "Punkte anzeigen",
+    "addFriendHint": "Füge die Spieler, die du getroffen hast, als Freunde hinzu:",
+    "okeyFinish": "OKEY FERTIG!",
+    "pairsFinish": "PAARE FERTIG!",
+    "pairsOkeyFinish": "PAARE + OKEY!",
+    "elden": "AUS DER HAND FERTIG!",
+    "duses": "DOPPEL-SECHS!",
+    "mars": "MARS!",
+    "react": "Schnelle Reaktion",
+    "reactMute": "Reaktionen stummschalten",
+    "reactUnmute": "Reaktionen aktivieren",
+    "yourTurn": "Du bist dran!",
+    "throw": "Wirf:",
+    "throwAt": "auf wen werfen?",
+    "teaFor": "{{name}} hat dir einen Tee ausgegeben!",
+    "autoLobby": "Zurück zur Lobby in {{n}}s",
+    "continue": "Weiter",
+    "toLobby": "Zurück zur Lobby",
+    "continueGone": "Der Tisch ist nicht mehr geöffnet, du wirst zur Lobby zurückgebracht.",
+    "noChipsToContinue": "Du brauchst {{n}} Chips, um fortzufahren"
+  },
+  "league": {
+    "bronze": "Bronze-Liga",
+    "silver": "Silber-Liga",
+    "gold": "Gold-Liga",
+    "diamond": "Diamant-Liga",
+    "master": "Meister-Liga",
+    "toNext": "Noch {{n}} Punkte für {{name}}",
+    "top": "Du bist in der höchsten Liga!",
+    "points": "Punkte",
+    "how": "Jeder Online-Sieg bringt Ligapunkte (Anfänger 1, Mitte 2, Meister 3, VIP 4). Die Ligen werden am 1. jedes Monats zurückgesetzt."
+  },
+  "welcome": {
+    "s1t": "Willkommen bei Ludora!",
+    "s1b": "{{n}} Chips warten auf deinem Konto. Spiele Pişti, Backgammon, Okey und 101 Okey mit echten Leuten.",
+    "s2t": "Starte in der Lobby",
+    "s2b": "Tippe auf „☕ Lobby betreten“, um zu sehen, wer online ist, welche Tische voll oder frei sind, und chatte mit dem Raum. Setze dich an einen Tisch oder tippe auf „Schnelles Spiel“, wenn du bereit bist.",
+    "s3t": "Schließe Aufgaben ab, verdiene Chips",
+    "s3b": "Jeden Tag kommen neue Aufgaben. Gewinne, um in den Ligen aufzusteigen: Bronze, Silber, Gold, Diamant, Meister.",
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "start": "Los geht's!"
+  },
+  "autopilot": {
+    "label": "Spielbot",
+    "playing": "Bot spielt",
+    "handOver": "An Bot übergeben",
+    "takeBack": "Übernehmen",
+    "handOverHint": "Der Bot spielt für dich. Du kannst jederzeit vor Ende des Spiels wieder übernehmen. Siege/Niederlagen zählen für dich.",
+    "takeBackHint": "Übernimm das Spiel wieder und spiele selbst weiter."
+  },
+  "net": {
+    "signal": "Verbindung: {{n}}/4",
+    "offline": "Keine Verbindung"
+  },
+  "say": {
+    "sesbes": "Sechs-Fünf! 🎲",
+    "marsOldun": "Mars! 😅",
+    "kapiKapandi": "Tür zu 🚪",
+    "pulKirildi": "Treffer! 💥",
+    "zarSeni": "Die Würfel lieben dich 😏",
+    "okeyBende": "Ich habe den Okey 😏",
+    "cifteGidiyorum": "Auf Paare spielen ✌️",
+    "gosterge": "Indikator! 👀",
+    "tasVer": "Gib mir einen Stein! 🙏",
+    "bitiyorum": "Ich mache gleich Schluss, mach dich bereit! 🏁",
+    "actim": "Ausgelegt! 💪",
+    "isledim": "Eingebaut ✅",
+    "cezaYedin": "Strafe für dich 😅",
+    "pisti": "PIŞTI! 🎉",
+    "valeBenden": "Bube gehört mir 🃏",
+    "yerdekilerBenim": "Der Stapel ist meiner 😎",
+    "kartSay": "Zähl mal die Karten 🤓",
+    "sansli": "Dein Glückstag 🍀",
+    "ihaleBenim": "Das Gebot ist meins! 💪",
+    "kozCek": "Trumpf ziehen ♠️",
+    "battin": "Sieht aus, als wärst du am Ende 😏",
+    "elBenim": "Dieser Stich ist meiner ✋",
+    "blof": "Ist das ein Bluff? 🤨",
+    "gordum": "Ich gehe mit 👀",
+    "allinGeliyor": "All-in im Anmarsch 🔥",
+    "guzelEl": "Schöne Hand 👏"
+  },
+  "tea": {
+    "sip": "Nimm einen Schluck Tee",
+    "refill": "Tee nachfüllen"
+  },
+  "stk": {
+    "vur": "Auf den Tisch hauen",
+    "biyik": "Schnurrbart zwirbeln",
+    "tespih": "Gebets kette",
+    "cay": "In den Tee blasen",
+    "opucuk": "Stein küssen",
+    "zar": "Würfel schütteln",
+    "dans": "Freudentanz",
+    "terle": "Schwitzen"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Komm schon, zeig mir, was du drauf hast.",
+        "Ich spiele schon seit vierzig Jahren an diesem Tisch, Kleiner.",
+        "Nur mit der Ruhe, die Steine laufen nicht weg.",
+        "Zu meiner Zeit hat man nicht so gespielt."
+      ],
+      "win": [
+        "Ein Meister bleibt ein Meister, Kleiner!",
+        "Siehst du den König des Kahvehanes?",
+        "Das war erst das Aufwärmen."
+      ],
+      "lose": [
+        "Die Steine schmolollen heute wohl mit mir…",
+        "Reines Glück, reines Glück!",
+        "Das nächste Mal wirst du schon sehen."
+      ],
+      "big": [
+        "Nimm das!",
+        "So wird das gemacht!"
+      ],
+      "ouch": [
+        "Nun ja, nicht schlecht.",
+        "Ha, ein Glückstreffer."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Der Tee geht auf mich, das Spiel auch!",
+        "Diese Hand ist meine, ich spüre es!",
+        "Schau mal, wer an den Tisch gekommen ist!",
+        "Zwei Tee hier rüber!"
+      ],
+      "win": [
+        "Hahaha! Der Tee geht auf euch!",
+        "Onkel ist immer noch in Topform!",
+        "Wer hat gesagt, dass ich alt werde?"
+      ],
+      "lose": [
+        "Keine Sorge, die nächste Hand gehört uns!",
+        "Ich habe woanders hingeschaut, ehrlich.",
+        "Schon gut, schon gut, diese Runde geht an dich."
+      ],
+      "big": [
+        "Oho, schau dir das an!",
+        "Ich kicher mir hier einen ab!"
+      ],
+      "ouch": [
+        "Huch, langsam aber!",
+        "Im Ernst jetzt?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Bleib ruhig, denk nach und spiel dann.",
+        "Bei allen läuft es gut.",
+        "Trinken wir noch einen Tee?"
+      ],
+      "win": [
+        "Tut mir leid, ihr Lieben, die geht an mich.",
+        "Geduld gewinnt."
+      ],
+      "lose": [
+        "Glückwunsch, das hast du dir verdient.",
+        "Schönes Spiel, gut gespielt."
+      ],
+      "big": [
+        "Na also!",
+        "Ganz still und leise…"
+      ],
+      "ouch": [
+        "Gut gemacht!",
+        "Wunderschöner Zug."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Das heutige Kaffeesatzlesen",
+    "tap": "Dreh die Tasse um, lass uns dein Horoskop lesen",
+    "brewing": "Die Tasse kühlt ab…",
+    "seen": "In deiner Tasse ist {{s}}",
+    "inCup": "Ich sehe {{s}} in deiner Tasse.",
+    "luckyGame": "Dein Glücksspiel: {{g}}",
+    "luckyNo": "Deine Glückszahl",
+    "note": "Nur zum Spaß, hat keinen Einfluss auf das Spiel.",
+    "sym": {
+      "bird": "ein Vogel",
+      "road": "ein Weg",
+      "fish": "ein Fisch",
+      "ring": "ein Ring",
+      "mountain": "ein Berg",
+      "heart": "ein Herz",
+      "key": "ein Schlüssel",
+      "star": "ein Stern",
+      "tree": "ein Baum",
+      "horse": "ein Pferd",
+      "moon": "eine Mondsichel",
+      "eye": "ein Nazar-Auge"
+    },
+    "mean": {
+      "bird": "Gute Neuigkeiten sind unterwegs, vielleicht eine Tisbeinladung von einem Freund.",
+      "road": "Eine lange Siegesserie liegt vor dir; spiele geduldig.",
+      "fish": "Überfluss an deiner Tür! Deine Chips könnten heute wachsen.",
+      "ring": "Eine starke Partnerschaft kündigt sich an; das Glück ist dir bei Teamspielen hold.",
+      "mountain": "Ein harter Gegner wartet, aber du wirst derjenige sein, der ihn bezwingt.",
+      "heart": "Freundschaft am Tisch; du wirst heute vielleicht einen neuen Freund finden.",
+      "key": "Eine geschlossene Tür öffnet sich; der Joker-Stein, auf den du wartest, kommt endlich.",
+      "star": "Dein Stern strahlt! Heute könnte ein großer Moment kommen.",
+      "tree": "Ein tief verwurzelter Sieg kommt; kein Grund zur Eile.",
+      "horse": "Ein schneller Gewinn zeichnet sich ab; sei in den ersten Runden vorsichtig.",
+      "moon": "Das Glück steht bei Nachtspielen hoch; das Mondlicht ist auf deiner Seite.",
+      "eye": "Auf Holz klopfen! Rivalen beneiden dich, bleib ruhig."
+    }
+  },
+  "skill": {
+    "title": "Fähigkeitsstufe",
+    "cirak": "Lehrling",
+    "kalfa": "Geselle",
+    "usta": "Meister",
+    "ustabasi": "Obermeister",
+    "efsane": "Legende",
+    "hint": "Das schnelle Spiel bringt dich mit Spielern in deiner Nähe zusammen. Es wächst, während du echte Spieler schlägst.",
+    "none": "Noch keine Bewertung, spiele online!",
+    "games": "{{n}} Spiele"
+  },
+  "coachNote": {
+    "title": "Notiz des Coaches",
+    "stat": {
+      "handsWon": "gewonnene Runden",
+      "points": "deine Punkte",
+      "score101": "deine Punktzahl",
+      "score": "Punktzahl",
+      "pisti": "pişti",
+      "hands": "Runden",
+      "hits": "getroffene Checker",
+      "hitTaken": "wurde getroffen",
+      "doubles": "Pasch",
+      "bidsMade": "gemachte Ansagen",
+      "chips": "deine Chips",
+      "biggestPot": "grösster Pot"
+    },
+    "tip": {
+      "okeyWin": "Toll gespielt! Nächstes Ziel: Mit dem Joker-Stein für doppelte Punkte beenden.",
+      "okeyPairs": "Wenn du 5 oder mehr Paare sammelst, ziehe Paare in Betracht; das gibt doppelte Punkte.",
+      "okeyWatch": "Beachte, welche Stein der Spieler zu deiner Rechten aufnimmt; füttere ihn nicht mit dem, was er braucht.",
+      "o101Win": "Sehr gut! Versuche in einem Zug zu beenden: Das gibt den Gegnern doppelte Strafen.",
+      "o101Penalty": "Das Wegwerfen eines spielbaren Steins oder des Joker-Steins kostet eine Strafe. Überprüfe zuerst die Meldungen auf dem Tisch.",
+      "o101Open": "Um 101 zu öffnen, baue zuerst Reihen mit hohen Steinen (10–13); früh zu öffnen erleichtert das Leben.",
+      "pistiWin": "Glückwunsch! Merke dir die ausgespielten Karten; zu erraten, was andere halten, macht dich unschlagbar.",
+      "pistiWatch": "Wenn eine einzelne Karte auf dem Tisch liegt, ist das Passen darauf ein Pişti (10 Punkte). Achte auf diesen Moment!",
+      "pistiJack": "Hebe den Buben für einen grossen Stapel auf; ihn auf einen leeren Tisch zu spielen verschwendet Punkte.",
+      "tavlaBlots": "Lass keine einzelnen Checker zurück; baue Punkte mit zweien, damit sie nicht geschlagen werden können.",
+      "tavlaAggro": "Mutiges Spiel! Das Schlagen und Schliessen von Punkten hat dir das Match gewonnen.",
+      "tavlaPrime": "Baue 6 Punkte in Folge und der Gegner kann nicht passieren. Probier es aus!",
+      "tavlaRace": "Wenn du vorne bist, renne nach Hause statt zu schlagen; wenn du hinten bist, baue Punkte.",
+      "batakWin": "Großartig! Biete bei starken Händen etwas höher, um mehr Punkte zu erzielen.",
+      "batakBidLow": "Biete auf sichere Stiche: Asse, lange Trumpfe und kurze Farben.",
+      "batakTrump": "Nachdem du das Gebot gewonnen hast, ziehe zuerst die Trumpfe; sobald die Gegner keine mehr haben, holen deine hohen Karten Stiche.",
+      "pokerWin": "Glückwunsch! Erhöhe weiterhin bei starken Händen, um den Pot aufzubauen.",
+      "pokerTight": "Spiele nicht jede Hand; das Passen bei schwachen Startkarten spart Chips.",
+      "pokerPosition": "Nahe beim Geber (als Letzter agierend) kannst du mehr Hände spielen."
+    }
+  },
+  "hall": {
+    "sign": "Ludora Kahvehane",
+    "ocak": "Tee-Theke",
+    "list": "Liste",
+    "view": "Kahvehane"
+  },
+  "pass": {
+    "title": "Season Pass",
+    "sub": "Spiele, um Stufen freizuschalten und Belohnungen zu sammeln",
+    "free": "Kostenlos",
+    "gold": "Gold",
+    "buy": "Gold freischalten · 💎 {{n}}",
+    "owned": "Gold freigeschaltet ✓",
+    "claim": "Beanspruchen",
+    "claimed": "Beansprucht",
+    "locked": "{{n}} Pkt",
+    "points": "Deine Saisonpunkte: {{n}}",
+    "next": "Nächste Stufe: Noch {{n}} Punkte",
+    "ends": "{{n}} Tage übrig in dieser Saison",
+    "got": "Belohnung erhalten!",
+    "noGems": "Nicht genug Edelsteine.",
+    "legal": "Der Season Pass gewährt nur In-Game-Chips, Edelsteine und Kosmetika. Er hat keinen echten Geld-, Pi- oder Kryptowert und kann nicht in Pi umgewandelt oder übertragen werden. Gold wird mit Edelsteinen freigeschaltet, endet mit der Saison und ausgegebene Edelsteine werden nicht erstattet. Nicht beanspruchte Belohnungen verfallen am Ende der Saison.",
+    "item": "Gegenstand: {{name}}",
+    "open": "Season Pass"
+  },
   "brand": {
     "tagline": "ONLINE-SPIELE-LOUNGE"
+  },
+  "canak": {
+    "penalty": "{{name}} hat den Joker-Stein abgeworfen: {{n}} Chips in das çanak",
+    "broke": "{{name}} hat das çanak geknackt! +{{n}} Chips (×{{m}})",
+    "carry": "Das çanak wird übertragen, Multiplikator ist jetzt ×{{m}}",
+    "renk": "Farb-Okey! Gewinne verdoppelt",
+    "mult": "Multiplikator"
+  },
+  "batak": {
+    "trump": "Trumpf",
+    "suit": {
+      "S": "Pik",
+      "H": "Herz",
+      "D": "Karo",
+      "C": "Kreuz"
+    },
+    "handOf": "Hand {{n}}/{{total}}",
+    "pts": "{{n}} Pkt",
+    "tricksN": "{{n}} Stiche",
+    "cardsN": "{{n}} Karten",
+    "pass": "Pass",
+    "bidTitle": "Ein Gebot abgeben",
+    "mustBid": "Alle haben gepasst; als Geber musst du mindestens 5 bieten.",
+    "pickTrump": "Wähle den Trumpf",
+    "yourBid": "Du bist dran mit Bieten",
+    "waitBid": "{{name}} bietet…",
+    "waitTrump": "{{name}} wählt den Trumpf…",
+    "waiting": "{{name}} spielt…",
+    "highBid": "Höchstes Gebot: {{n}}",
+    "noBidYet": "Noch keine Gebote",
+    "made": "{{name}} hat das Gebot erfüllt ({{n}})!",
+    "sank": "{{name}} ist untergegangen! (Gebot {{n}})",
+    "colTricks": "Stiche",
+    "colHand": "Handpunkte",
+    "colTotal": "Gesamt",
+    "rulesTitle": "Wie man Batak spielt",
+    "rules": [
+      "Vier Spieler, jeder für sich; jeder erhält 13 Karten.",
+      "Bieten: Beginnend rechts vom Geber spricht jeder Spieler einmal und bietet höher als zuvor (5 bis 13) oder passt. Wenn alle passen, muss der Geber mindestens 5 bieten.",
+      "Der Höchstbietende wählt den Trumpf (Pik, Herz, Karo, Kreuz) und spielt die erste Karte aus.",
+      "Du musst der Farbe folgen, und wenn du die höchste Karte auf dem Tisch schlagen kannst, musst du das tun.",
+      "Wenn du der Farbe nicht folgen kannst, musst du einen Trumpf spielen und diesen übertrumpfen, wenn du kannst. Wenn du keine Trumpfe hast, spiele irgendetwas.",
+      "Trumpfe können nicht ausgespielt werden, bis jemand einen Trumpf gespielt hat (außer du hast nur Trumpfe).",
+      "Die höchste Karte der ausgespielten Farbe gewinnt den Stich, es sei denn, ein Trumpf wurde gespielt. Der Gewinner spielt als Nächstes aus.",
+      "Wertung: Wenn der Bieter das Gebot erfüllt, erhält er die gemachten Stiche, andernfalls minus das Gebot. Die anderen punkten nach ihren Stichen.",
+      "Nach der gewählten Anzahl von Händen gewinnt die höchste Gesamtsumme."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Blinds {{sb}}/{{bb}}",
+    "handN": "Hand {{n}}/{{max}}",
+    "busted": "Du hast keine Chips mehr; du schaust dem Tisch zu.",
+    "out": "Ausgeschieden",
+    "waiting": "{{name}} überlegt…",
+    "wonWith": "{{name}} gewinnt den Pot: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} gewinnt den Pot (+{{n}})",
+    "fold": "Passen",
+    "check": "Schieben",
+    "call": "Mitgehen",
+    "bet": "Setzen",
+    "raise": "Erhöhen",
+    "raiseTo": "Auf {{n}} erhöhen",
+    "act": {
+      "fold": "Pass",
+      "check": "Schieben",
+      "call": "Gegangen",
+      "raise": "Erhöht",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "High Card",
+      "pair": "Paar",
+      "twoPair": "Zwei Paare",
+      "trips": "Drilling",
+      "straight": "Straße",
+      "flush": "Flush",
+      "full": "Full House",
+      "quads": "Vierling",
+      "straightFlush": "Straight Flush",
+      "royal": "Royal Flush"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A in einer Farbe",
+      "straightFlush": "Fünf in Folge, selbe Farbe",
+      "quads": "Vier Karten eines Rangs",
+      "full": "Ein Drilling + ein Paar",
+      "flush": "Fünf Karten einer Farbe",
+      "straight": "Fünf in Folge, beliebige Farben",
+      "trips": "Drei Karten eines Rangs",
+      "twoPair": "Zwei verschiedene Paare",
+      "pair": "Zwei Karten eines Rangs",
+      "high": "Nichts anderes: höchste Karte"
+    },
+    "ranksTitle": "Blatt-Rangliste (beste zuerst)",
+    "rulesTitle": "Wie man Poker (Texas Hold'em) spielt",
+    "rules": [
+      "Jeder startet mit denselben Tisch-Chips (Spielchips, kein echter Wert).",
+      "Der Dealer-Button (D) wandert jede Runde weiter. Der Spieler links davon setzt den Small Blind, der nächste den Big Blind. Die Blinds steigen alle 6 Runden.",
+      "Jeder erhält 2 verdeckte Karten. Danach werden in der Mitte 3 Karten (Flop), 1 Karte (Turn) und 1 Karte (River) offen ausgeteilt.",
+      "Wenn du an der Reihe bist: Passen, Schieben (wenn kein Einsatz vorliegt), Mitgehen (den Einsatz halten), Erhöhen oder All-In.",
+      "Wenn alle anderen passen, gewinnt der letzte Spieler den Pot. Nach dem River zeigen die verbleibenden Spieler ihre Karten: Die beste 5-Karten-Hand aus deinen 2 Karten und den 5 auf dem Tisch gewinnt.",
+      "Ein All-In-Spieler kann nur gewinnen, was er eingesetzt hat; der Rest geht in einen Side Pot. Gleichstand teilt den Pot.",
+      "Das Spiel endet, wenn nur noch ein Spieler Chips hat oder das Rundenlimit erreicht ist; die meisten Chips gewinnen."
+    ]
+  },
+  "bilardo": {
+    "solids": "Volle",
+    "stripes": "Gestreifte",
+    "open": "Offener Tisch",
+    "eightIn": "{{name}} hat die 8 versenkt!",
+    "eightLost": "{{name}} hat die 8 regelwidrig versenkt!",
+    "foul": {
+      "scratch": "Foul: Die weiße Kugel ist im Loch — Ball in Hand für {{opp}}",
+      "noContact": "Foul: Keine Kugel wurde getroffen — Ball in Hand für {{opp}}",
+      "wrongFirst": "Foul: Falsche Kugel zuerst getroffen — Ball in Hand für {{opp}}"
+    },
+    "assigned": "{{name}}: {{group}}",
+    "respot": "Die 8 fiel beim Anstoß und wurde zurückgelegt",
+    "again": "{{name}} schießt erneut",
+    "badSpot": "Die weiße Kugel kann dort nicht platziert werden",
+    "rolling": "Kugeln rollen…",
+    "botThinking": "{{name}} zielt…",
+    "breakHint": "Anstoß: Ziehe die weiße Kugel hinter die Linie. Ziele, ziehe dann den Kraftbalken auf und lass ihn los.",
+    "ballInHand": "Ball in Hand: Ziehe die weiße Kugel an einen beliebigen Ort und schieße dann.",
+    "goEight": "Gruppe abgeräumt! Versenke jetzt die 8.",
+    "yourShot": "Tippe auf den Tisch zum Zielen, ziehe dann den Kraftbalken auf und lass ihn los.",
+    "restart": "Neustart",
+    "restartTitle": "Spiel neu starten?",
+    "restartText": "Dieses Spiel endet und die Kugeln werden neu aufgebaut.",
+    "left": "Ziel nach links drehen",
+    "right": "Ziel nach rechts drehen",
+    "power": "Schusskraft",
+    "pullToShoot": "Ziehen und loslassen",
+    "youWon": "Du hast gewonnen!",
+    "youLost": "{{name}} hat gewonnen",
+    "wonText": "Du hast deine Gruppe abgeräumt und die 8 versenkt. Gut gemacht!",
+    "lostText": "Diesmal nicht. Noch ein Spiel?",
+    "level_easy": "Einfacher Bot",
+    "level_normal": "Experten-Bot",
+    "rulesTitle": "Wie man Billard (8-Ball) spielt",
+    "rules": [
+      "Auf dem Tisch liegen die weiße Spielkugel, die vollen 1–7, die gestreiften 9–15 und die schwarze 8.",
+      "Zielen: Antippen oder auf dem Tisch ziehen; halte ◀ ▶ für Feineinstellung gedrückt. Die gestrichelte Linie zeigt den Weg der weißen Kugel, der Ring den ersten Kontakt, die goldene Linie den Zielpunkt der Objektkugel.",
+      "Schießen: Drücke den Kraftbalken, ziehe nach rechts und lass los. Je weiter du ziehst, desto härter der Schuss.",
+      "Nach dem Anstoß ist der Tisch offen: Die Gruppe der ersten Kugel, die du einlochst (voll oder gestreift), gehört dir.",
+      "Versenke eine Kugel deiner Gruppe und du bist noch einmal dran; ansonsten ist dein Gegner an der Reihe.",
+      "Fouls: Einlochen der weißen Kugel, Treffen keiner Kugel oder zuerst Treffen der falschen Gruppe (oder zu frühes Treffen der 8). Nach einem Foul erhält der Gegner Ball in Hand.",
+      " Räume deine Gruppe ab und versenke dann die 8 zum Sieg. Das frühzeitige Versenken der 8 oder ein Foul führt zur Niederlage. Fällt die 8 beim Anstoß, wird sie zurückgelegt."
+    ],
+    "oppTurn": "{{name}} zielt…",
+    "legendMine": "Deine: {{group}}",
+    "legendOpp": "Gegner: {{group}}",
+    "eightBall": "8-Ball"
+  },
+  "rulet": {
+    "balance": "Guthaben",
+    "bet": "Einsatz",
+    "practice": "Übungs-Chips · deine echten Chips werden nicht verwendet",
+    "noHistory": "Noch keine Runden",
+    "straightPays": "Einzelzahl {{n}}:1",
+    "spin": "Drehen",
+    "spinning": "Dreht sich…",
+    "undo": "Rückgängig",
+    "clear": "Löschen",
+    "rebet": "Wiederholen",
+    "auto": "Modus automatisch (Countdown)",
+    "sound": "Ton",
+    "chip": "Chip wählen",
+    "noFunds": "Nicht genug Guthaben",
+    "refill": "Guthaben aufladen",
+    "refilled": "Guthaben auf 10.000 zurückgesetzt",
+    "striking": "Blitzeinschlag!",
+    "result": "Rundenergebnis",
+    "youWon": "Du hast +{{n}} gewonnen!",
+    "partial": "{{n}} zurückgezahlt",
+    "noWin": "Kein Gewinn in dieser Runde",
+    "strikeHit": "{{n}} war eine Blitzzahl: ×{{m}}",
+    "totals": "Einsatz {{staked}} · Zurückgegeben {{returned}}",
+    "next": "Neue Runde",
+    "autoNext": "automatisch",
+    "odd": "Ungerade",
+    "even": "Gerade",
+    "red": "Rot",
+    "black": "Schwarz",
+    "column": "Spalte {{n}}",
+    "kind": {
+      "split": "Split",
+      "street": "Straße",
+      "corner": "Ecke",
+      "line": "Sechserlinie"
+    },
+    "stats": "Statistik",
+    "statsNote": "Basierend auf den letzten {{n}} Runden",
+    "hot": "Heiß",
+    "cold": "Kalt",
+    "oddEven": "Ungerade / Gerade",
+    "strikesWon": "Getroffene Blitze",
+    "best": "Beste Runde",
+    "rulesTitle": "So wird Multiplier Roulette gespielt",
+    "rules": [
+      "Wähle einen Chip und tippe auf eine Zahl oder einen Bereich auf dem Tisch. Tippe auf die Linien und Ecken zwischen den Zahlen für Split-, Street-, Corner- und Sechserlinien-Wetzen.",
+      "Drücke auf „Drehen“ (oder aktiviere den Auto-Countdown über den Stundenglas-Button). Die Wetten schließen sich.",
+      "Blitzeinschlag: 1 bis 5 Zahlen werden ausgewählt und erhalten jeweils einen 50x-, 100x-, 200x-, 300x-, 400x- oder 500x-Multiplikator.",
+      "Das Rad dreht sich und die Kugel landet auf einer Zahl. Gewinnerwetten leuchten auf und der Gewinn wird deinem Guthaben gutgeschrieben.",
+      "Eine Straight-Wette zahlt normalerweise 29:1. Landet die Kugel auf einer Blitzzahl, zahlt deine Straight-Wette darauf den Multiplikator (z. B. 10 Chips × 100x = 1.000 Gewinn, 1.010 zurück mit deinem Einsatz).",
+      "Blitze wirken sich nur auf Straight-Wetten aus. Bei 0 verlieren alle Außenwetten (Farbe, Gerade/Ungerade, 1-18/19-36, Dutzende, Spalten).",
+      "Dieses Spiel verwendet Übungschips, nicht die Chips aus deinem Konto. Wenn sie ausgehen, kannst du sie kostenlos auffüllen."
+    ],
+    "paysTitle": "Auszahlungen (Nettogewinn : Einsatz)",
+    "paysList": [
+      "Straight|29:1",
+      "Straight + Blitz|50:1 – 500:1",
+      "Split|17:1",
+      "Street|11:1",
+      "Corner|8:1",
+      "Sechserlinie|5:1",
+      "Dutzend / Spalte|2:1",
+      "Rot-Schwarz · Ungerade-Gerade · 1-18/19-36|1:1"
+    ],
+    "ready": "Bereit",
+    "skip": "Diese Runde überspringen",
+    "waiting": "Warten…",
+    "nextSoon": "Nächste Runde beginnt bald…",
+    "roundOf": "Runde {{n}}/{{total}}",
+    "rounds": "Runden",
+    "roundsN": "{{n}} Runden",
+    "maxBet": "Höchstens {{n}} Punkte pro Runde"
+  },
+  "satranc": {
+    "setupTitle": "Neues Satranç-Spiel",
+    "mode": "Spieltyp",
+    "vsBot": "gegen den Computer",
+    "local": "Zwei Spieler",
+    "localHint": "Wechselt euch am selben Gerät ab. Nutzt „Drehen“, um das Brett zu rotieren.",
+    "level": "Schwierigkeit",
+    "levels": {
+      "easy": "Leicht",
+      "normal": "Mittel",
+      "hard": "Schwer"
+    },
+    "color": "Deine Farbe",
+    "white": "Weiß",
+    "black": "Schwarz",
+    "random": "Zufällig",
+    "start": "Starten",
+    "you": "Du",
+    "bot": "Computer",
+    "thinking": "Computer denkt nach…",
+    "yourTurn": "Du bist am Zug",
+    "botTurn": "Zug des Computers",
+    "turnOf": "{{side}} ist am Zug",
+    "check": "Schach!",
+    "undo": "Zurück",
+    "flip": "Drehen",
+    "resign": "Aufgeben",
+    "resignConfirm": "Bist du sicher, dass du aufgeben möchtest? Das Spiel wird als verloren gewertet.",
+    "newGame": "Neues Spiel",
+    "copyPgn": "PGN kopieren",
+    "copied": "Züge (PGN) kopiert",
+    "viewBoard": "Brett ansehen",
+    "youWon": "Du hast gewonnen!",
+    "youLost": "Du hast verloren",
+    "whiteWon": "Weiß gewinnt",
+    "blackWon": "Schwarz gewinnt",
+    "draw": "Remis",
+    "reason": {
+      "checkmate": "Schachmatt",
+      "stalemate": "Patt: kein legaler Zug und kein Schach",
+      "insufficient": "Unzureichendes Material für Matt",
+      "fifty": "50-Züge-Regel: kein Bauer bewegt und kein Schlag in 50 Zügen",
+      "threefold": "Dreifache Stellungswiederholung",
+      "resign": "Aufgabe"
+    },
+    "promote": "Bauer umwandeln in…",
+    "piece": {
+      "Q": "Dame",
+      "R": "Turm",
+      "B": "Läufer",
+      "N": "Springer",
+      "K": "König",
+      "P": "Bauer"
+    },
+    "moves": "Züge",
+    "noMoves": "Noch keine Züge",
+    "rulesTitle": "So wird Satranç gespielt",
+    "rules": [
+      "Tippe auf eine Figur, um ihre Züge zu sehen (Punkte; Ringe zum Schlagen). Tippe auf das Zielquadrat oder ziehe die Figur per Drag & Drop.",
+      "König: ein Feld in jede Richtung. Dame: beliebig weit gerade oder diagonal. Turm: gerade. Läufer: diagonal. Springer: ein „L“, springt über Figuren. Bauer: ein Feld vorwärts (zwei beim ersten Zug), schlägt diagonal.",
+      "Rochade: wenn König und Turm sich noch nicht bewegt haben, die Felder dazwischen leer sind und der König nicht durch ein Schach zieht, bewege den König zwei Felder auf den Turm zu; der Turm springt darüber.",
+      "en passant: Wenn ein gegnerischer Bauer zwei Felder vorrückt und neben deinem Bauern landet, kannst du ihn im nächsten Zug diagonal dahinter schlagen.",
+      "Umwandlung: Ein Bauer, der die letzte Reihe erreicht, wird zu Dame, Turm, Läufer oder Springer; ein Auswahlfenster öffnet sich.",
+      "Wenn dein König angegriffen wird (Schach), musst du die Bedrohung abwehren. Kannst du das nicht, ist es Schachmatt und das Spiel endet.",
+      "Remis: Patt, unzureichendes Material, 50-Züge-Regel oder dieselbe Position dreimal.",
+      "In der Zugliste werden Figuren als Symbole angezeigt (♘ Springer, ♗ Läufer, ♖ Turm, ♕ Dame, ♔ König), „x“ bedeutet Schlagen, „+“ Schach, „#“ Matt. Der PGN-Button kopiert das Spiel."
+    ],
+    "oppTurn": "{{name}} denkt nach"
   }
 }

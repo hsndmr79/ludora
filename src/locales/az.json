@@ -4,6 +4,10 @@
     "preparing": "Masalar hazırlanır…",
     "language": "Dil"
   },
+  "gameAccess": {
+    "title": "Mobil cihazda oyna",
+    "message": "Oyunları oynamaq üçün Ludora-nı Pi Browser və ya mobil səyyahda aç."
+  },
   "common": {
     "back": "Geri",
     "howToPlay": "Necə oynanılır?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Bağla"
   },
-  "nav": {
-    "main": "Əsas menyu",
-    "home": "Oyunlar",
-    "social": "Sosial",
-    "messages": "Mesajlar",
-    "shop": "Mağaza",
-    "profile": "Profil"
-  },
   "home": {
+    "previewNote": "Önizləmə versiyası: İndi kompüterə qarşı məşq edə bilərsən. Real oyunçularla masalar çox tezliklə açılacaq.",
     "games": "Oyunlar",
     "practice": "Məşq",
     "inProgress": "Tezliklə",
@@ -57,7 +54,32 @@
     "playOnline": "Onlayn oyna",
     "playOnlineDesc": "Eyni masada real oyunçular. 120 saniyədən sonra boş yerləri botlar tutur.",
     "learn": "Necə oynanılır",
-    "learnDesc": "Qaydaları şəkillərlə addım-addım öyrən"
+    "learnDesc": "Qaydaları şəkillərlə addım-addım öyrən",
+    "onlineIn": "{{n}} nəfər onlayn",
+    "quickPlay": "İndi oyna",
+    "enterLobby": "Lobiyə daxil ol",
+    "batakNote": "Hər kəs bir dəfə İhale verir, İhaləni alan kozu seçir. (Oyun içi xal, real dəyəri yoxdur.)",
+    "batakSetup": "Batak ayarları",
+    "batakHands": "Əl sayı",
+    "pokerNote": "Hər kəs 2.000 masa çipi ilə başlayır; blindlər hər 6 əldən bir artır. (Oyun içi çiplər, real dəyəri yoxdur.)",
+    "pokerSetup": "Poker ayarları",
+    "pokerSeats": "Masa",
+    "gameCount": "Oyun sayı",
+    "assist": "Masa növü",
+    "assistOn": "Köməkçi ilə",
+    "assistOff": "Köməkçisiz",
+    "assistOnHint": "Atıla bilən daşlar parlayır, riskli atışlarda təsdiq soruşulur və əldəki perlər üçün xəbərdarlıq edilir.",
+    "assistOffHint": "Xəbərdarlıq və parıltı yoxdur; cəzalar yenə də qüvvədədir. Təcrübəli oyunçular üçün.",
+    "bannerAlt": "Ludora oyun zalı: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker və Bilardo",
+    "deck_osmanli": "Osmanlı",
+    "bilardoSetup": "Bilardo masası",
+    "bilardoNote": "2 nəfərlik 8 top bilardo. Heç kim qoşulmasa, 2 dəqiqə sonra bot oturacaq.",
+    "satrancSetup": "Satranç masası",
+    "satrancNote": "2 nəfərlik Satranç. Rənglər təsadüfi seçilir; hər gediş üçün 40 saniyən var. Rəqib gəlməzsə, 2 dəqiqə sonra bot oturacaq.",
+    "satrancDesc": "2 oyunçu · gediş başına 40 san",
+    "ruletSetup": "Çarpan Rulet masası",
+    "ruletNote": "Hər kəs 1.000 xalla masaya əyləşir və eyni təkərə mərc edir. Hər turda maksimum 500 xal qoymaq olar. Turlar bitdikdə ən çox xal yığan potu qazanır. Boş yerləri 2 dəqiqə sonra botlar doldurur.",
+    "rights": "Bütün Hüquqlar Qorunur."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "101 ilə əl aç, perlərə işlə, cərimədən qaç."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Böyüyən çanağı qırmaq üçün okeylə və ya cütlə bitir."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "İhaləni qazan, kozu seç, trikleri topla."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: blöf et və potu qazan."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8 top: nişan al, gücü təyin et, qrupunu təmizlə və 8-i batır."
+    },
+    "rulet": {
+      "name": "Çarpan Rulet",
+      "desc": "Avropa ruleti + ildırım: şanslı rəqəmlərdə 500 qatına qədər."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Onlayn rəqiblərə və ya 3 səviyyəli kompüterə qarşı oyna."
     }
   },
-  "gate": {
-    "welcome": "Ludora-ya xoş gəldin!",
-    "intro": "Dünyanın hər yerindən Pioneer-lərlə Pişti, Nərd, Okey və 101 Okey oyna.",
-    "adult": "Ludora yalnız 18 yaş və yuxarı istifadəçilər üçündür.",
-    "noGambling": "Qumar yoxdur: heç bir oyunda real pul və ya Pi qazanılmır, itirilmir.",
-    "chips": "Fişlər satın alına, Pi-yə və ya pula çevrilə, ötürülə bilməz.",
-    "acceptTerms": "Oxudum və qəbul edirəm:",
-    "acceptPrivacy": "Oxudum və qəbul edirəm:",
-    "continue": "Qəbul et və davam et"
+  "pisti": {
+    "you": "Sən",
+    "yourTeam": "Sənin komandan",
+    "otherTeam": "Rəqib komanda",
+    "target": "Hədəf",
+    "deck": "Dəstə",
+    "emptyPile": "Yer boşdur",
+    "pisti": "PİŞTİ",
+    "taken": "Aldığı",
+    "tapAgain": "Oynamaq üçün yenidən toxun",
+    "yourTurn": "Sıra səndədir",
+    "waiting": "{{name}} oynayır…",
+    "gameOver": "Oyun bitdi",
+    "handOver": "{{n}}-ci əl bitdi",
+    "youWon": "Qazandın! 🎉",
+    "winnerIs": "Qalib: {{name}}",
+    "playAgain": "Yenidən oyna",
+    "nextHand": "Növbəti əl",
+    "rulesTitle": "Pişti necə oynanır?",
+    "rules": [
+      "Ortaya 4 kart açılır (ən üstdəki açıq), hər oyunçuya 4-cü kart paylanır. Əllər bitəndə dəstədən yenidən paylanır.",
+      "Sıran gələndə əlindən bir kart at. Kartın yerdəki ən üst kartla eyni dəyərdədirsə, yerdəki bütün kartları alırsan.",
+      "Vale (J) həmişə yerdəki bütün kartları alır.",
+      "Yerdə tək kart olarkən eyni dəyərdəki kartla alarsan PİŞTİ olar: 10 xal. Vale ilə Vale piştisi 20 xal.",
+      "Xallar: hər As və hər Vale 1, Karonun 10-u 3, Sinek 2-si 2 xal. Ən çox kartı alan tərəf 3 xal qazanır.",
+      "Dəstə bitəndə yerdə qalan kartları ən son alan oyunçu götürür.",
+      "Masada seçilən əl sayı (1, 3, 5, 9 və ya 13) bitəndə ən çox xalı olan tərəf qazanır.",
+      "İpucu: Yerdəkiləri ala biləcəyin kartlar yüngülcə parıldayır. Karta bir dəfə toxun (qalxar), oynamaq üçün yenidən toxun."
+    ],
+    "leaveTitle": "Masadan çıxılsın?",
+    "leaveText": "Bu məşq oyununu tərk etsən, irəliləyiş qeyd olunmayacaq.",
+    "leave": "Çıx",
+    "score": {
+      "cards": "Kart sayı",
+      "aces": "As",
+      "jacks": "Vale",
+      "tenOfDiamonds": "Karo 10",
+      "twoOfClubs": "Sinek 2",
+      "majority": "Ən çox kart",
+      "pistiPoints": "Pişti",
+      "hand": "Bu əl",
+      "total": "Cəmi"
+    }
   },
-  "blocked": {
-    "ageTitle": "Giriş qadağandır",
-    "age": "18 yaşından kiçik olduğunuz üçün bu oyunlara giriş icazəniz rədd edilmişdir.",
-    "suspendedTitle": "Hesabın müvəqqəti dayandırılıb",
-    "suspended": "İcma qaydalarına zidd davranış səbəbindən hesabın bir müddət dayandırılıb.",
-    "reasonHint": "Müddət bitəndə hesab avtomatik açılacaq.",
-    "appeal": "Səhv olduğunu düşünürsənsə, etiraz et:",
-    "send": "Etirazı göndər",
-    "appealSent": "Etirazın qəbul edildi, tezliklə baxılacaq."
+  "tavla": {
+    "you": "Sən",
+    "bot": "Bot",
+    "botName": "Tavla Botu",
+    "pip": "Qalan xal",
+    "matchTo": "{{n}} xallı matç",
+    "roll": "Zər at",
+    "undo": "Geri al",
+    "pickChecker": "Pula toxun, sonra gedəcəyi yerə toxun. İki dəfə toxunsan, böyük zərlə oynayar.",
+    "pickTarget": "Gedəcəyi xanaya toxun",
+    "botThinking": "Bot oynayır…",
+    "opening": "Açılış zəri: Sən {{me}} – Bot {{bot}}. {{who}} başlayır!",
+    "youPass": "Oynayacağın gediş yoxdur, növbə keçdi.",
+    "botPass": "Botun oynayacaq gedişi yoxdur, növbə səndədir.",
+    "rotateHint": "Oyunu rahat oynamaq üçün telefonunu üfüqi vəziyyətə çevir.",
+    "gameOver": "{{n}}-ci oyun bitdi",
+    "matchOver": "Matç bitdi",
+    "youWonGame": "Bu oyunu sən qazandın!",
+    "botWonGame": "Bu oyunu bot qazandı.",
+    "mars": "MARS! (2 xal)",
+    "youWonMatch": "Matçı qazandın! 🏆",
+    "botWonMatch": "Matçı bot qazandı.",
+    "nextGame": "Növbəti oyun",
+    "rulesTitle": "Tavla necə oynanır?",
+    "rules": [
+      "Hər oyunçunun 15 pulu var. Məqsəd bütün pullarını öz evinə gətirib taxtadan təmizləməkdir. Sənin evin sağ altdakı 6 xanadır (şaquli ekranda sol alt).",
+      "Növbən gələndə zər at. Pullarını zərlərdəki rəqəmlər qədər irəlilədirsən. Qoşa atsan (məsələn, 4-4) dörd dəfə oynayırsan.",
+      "Rəqibin 2 və ya daha çox pulu olan xanaya (qapıya) gedə bilməzsən.",
+      "Rəqibin tək pulu olan xanaya gəlsən, həmin pulu qırırsan; qırılan pul ortadakı bara gedir və yenidən oyuna girmədən sahibi başqa pul oynaya bilməz.",
+      "Zərlərin bacardığın qədər hamısını istifadə etməlisən. Yalnız biri oynanıla bilirsə, böyük olan oynanılır.",
+      "Bütün pulların evdəykən onları toplamaya başlaya bilərsən.",
+      "Rəqib heç bir pul toplamadan bütün pullarını toplasan, MARS olar və 2 xal qazanarsan.",
+      "Seçilən xala (3, 5 və ya 7) ilk çatan matçı qazanır.",
+      "Necə oynamalı: əvvəl oynatmaq istədiyin pula, sonra parıldayan hədəf xanaya toxun. Səhv etmisənsə, \"Geri al\" düyməsinə bas."
+    ],
+    "openingVs": "Açılış zəri: Sən {{me}} – {{oppName}} {{opp}}. {{who}} başlayır!",
+    "oppPass": "{{name}} oynayacaq gediş tapmadı, növbə səndədir.",
+    "oppPlaying": "{{name}} oynayır…",
+    "wonGameBy": "Bu oyunu {{name}} qazandı.",
+    "wonMatchBy": "Matçı {{name}} qazandı."
+  },
+  "okey": {
+    "you": "Sən",
+    "modeClassic": "Klasik Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "{{n}}-ci əl",
+    "chips": "çip",
+    "pointsN": "{{n}} xal",
+    "tilesN": "{{n}} daş",
+    "pile": "Çəkmə dəstəsi",
+    "indicator": "Göstərici",
+    "pot": "Çanaq",
+    "discardHere": "Buraya at",
+    "waiting": "{{name}} oynayır…",
+    "drawHint": "Ortadakı dəstəyə və ya sol altdakı daşa iki dəfə toxun",
+    "discardHint": "Atacağın daşa iki dəfə toxun və ya sağ alta sürüşdür",
+    "discardHint2": "\"At\" düyməsinə bas və ya sağ alt küncə toxun",
+    "canFinish": "Əlin bitdi! Parlayan daşı ortaya sürüşdür və ya seçib \"Bitir\"ə bas",
+    "dropToFinish": "Bitirmək üçün daşı buraya sürüşdür",
+    "notComplete": "Əlin hələ bitməyib.",
+    "arrangeRuns": "Seriyə düz",
+    "arrangePairs": "Cütə düz",
+    "show": "Göstəricini göstər",
+    "discard": "At",
+    "finish": "Bitir",
+    "shown": "{{name}} göstəricini göstərdi!",
+    "handOver": "{{n}}. əl bitdi",
+    "gameOver": "Oyun bitdi",
+    "drawHand": "Dəstə bitdi, əl heç-heçədir.",
+    "youFinished": "Əli sən bitirdin! 🎉",
+    "finishedBy": "Əli {{name}} bitirdi.",
+    "potWon": "{{name}} çanağı aldı: {{n}} çip",
+    "youWonGame": "Oyunu qazandın! 🏆",
+    "wonGame": "Oyunu {{name}} qazandı.",
+    "kind": {
+      "normal": "Normal bitiş: digərləri −2",
+      "okey": "Joker ataraq bitiş: digərləri −4",
+      "pairs": "Cütlə bitiş: digərləri −4",
+      "pairsOkey": "Cüt + joker ataraq bitiş: digərləri −8"
+    },
+    "rulesTitle": "Okey necə oynanır?",
+    "rulesTitleCanak": "Çanak Okey necə oynanır?",
+    "rules": [
+      "106 daş var: 4 rəng (qırmızı, qara, mavi, sarı) və 1-dən 13-ə qədər rəqəmlər, hər daşdan iki ədəd, üstəlik 2 sahte joker. Rəngləri ayırd etmək üçün hər rəngin öz kiçik şəkli də var.",
+      "Göstəricinin bir üstündəki daş (eyni rəng, rəqəm+1) OKEY-dir (jokərdir) və istənilən daşi əvəz edə bilər. Saxta joker (yonca daşı) birbaşa okey daşının özünü əvəz edir.",
+      "Oyunu başlayan 15, qalanları 14 daş alır. Növbən gələndə ortadan çək və ya solundakı oyunçunun atdığı son daşı götür, sonra bir daş at.",
+      "14 daşını dəstələrə ayır: seriyalar (eyni rəng, ardıcıl ən az 3 daş; 12-13-1ə icazə verilir) və ya qruplar (eyni rəng, fərqli rənglər, 3 və ya 4 daş). Həmçinin 7 cütlə də bitə bilərsən.",
+      "Əlin bitdikdə son daşını ortaya ataraq bitir. Okeyi ataraq və ya cütlərlə bitmək əlavə xal verir.",
+      "Əlində göstərici daşının eynisi varsa, ilk növbəndə bonus üçün \"Göstəricini göstər\"ə bas.",
+      "Hər kəs 20 xalla başlayır; biri bitirəndə digərləri xal itirir. Kimsə 0 xala çatanda oyun bitir və ən yüksək xal qazanan qalib gəlir.",
+      "İstaka: daşları istədiyin yerə sürüşdürə bilərsən. \"Seriyə düz\" və \"Cütə düz\" onları avtomatik düzür."
+    ],
+    "rulesCanak": [
+      "Çanak Okey-də hər əlin əvvəlində hər kəs çanağa bir pay qoyur.",
+      "Okeyi ataraq və ya cütlərlə bitmək çanaqı qırır və hamısını qazandırır. Göstəricini göstərmək yarıısısını qazandırır.",
+      "Normal bitişdən sonra (və ya dəstə bitəndə) çanaq növbəti ələ keçir və çarpan artır: ×2, ×3… ×5-ə qədər. Çanaqı qıran hər rəqibdən pay × (çarpan − 1) qədər alır.",
+      "Cüt + joker hər rəqibdən bir pay daha alır. Jokeri atmaq çanağa bir pay cəza əlavə edir.",
+      "Rəng okeyi: bitirdiyin əldəki bütün daşlar göstəricinin rəngindədirsə, qazancın ikiqat artır.",
+      "Biri 0 xala düşəndə oyun bitir; ən çox çipi olan oyunçu qazanır."
+    ],
+    "dblDraw": "Çəkmək üçün dəstəyə iki dəfə toxun",
+    "dblTake": "Götürmək üçün atılan daşa iki dəfə toxun",
+    "okeyArrived": "★ Okey gəldi!",
+    "okeyArrived2": "★★ Qoşa okey gəldi!"
+  },
+  "o101": {
+    "handOf": "Əl {{n}} / {{total}}",
+    "score": "{{n}} xal",
+    "noMelds": "Hələ ki açan yoxdur. Açılan perlər burada görünəcək.",
+    "drawHint": "Dəstəyə və ya sol altdakı daşa iki dəfə toxun (yalnız indi istifadə edəcəksənsə)",
+    "mustUseHint": "Götürdüyün daşı (mavi) bu tur bir perdə istifadə etməli və ya geri qoymalısan",
+    "openHint": "İstakandakı perlər: {{n}} xal. Açmaq üçün 101 lazımdır.",
+    "playHint": "Perləri qoy, masadakı perlərə əlavə et, sonra daş at",
+    "open": "Aç ({{n}})",
+    "openPairs": "Cüt aç ({{n}})",
+    "lay": "Per qoy",
+    "return": "Geri qoy",
+    "discardPenalty": "At (+101 cəza!)",
+    "opened": "{{name}} açdı: {{n}} xal",
+    "openedPairs": "{{name}} cütlərlə açdı",
+    "penaltyMsg": "{{name}} işlək daş və ya okey atdı: +101 cəza",
+    "swapPenalty": "{{name}} masadan okeyi götürdü! Onu qoyana +101 cəza",
+    "pileOut": "Dəstə bitdi; heç kim bitirmədi.",
+    "normalFinish": "Normal bitiş",
+    "okeyFinish": "Jokeri ataraq bitiş (×2)",
+    "pairsFinish": "Cütlərlə bitiş (×2)",
+    "elden": "Birdəfəyə bitiş (×2)",
+    "thisHand": "Bu əl",
+    "penalty": "Cəza",
+    "total": "Cəmi",
+    "teamWon": "Komandan qazandı! 🏆",
+    "teamLost": "Digər komanda qazandı.",
+    "err": {
+      "invalidMeld": "İstakandakı perlərdən biri səhvdir. Perlər arasında boşluq burax.",
+      "notEnough": "Açmaq üçün ən azı 101 xal lazımdır.",
+      "invalidPair": "Cütlərdən biri səhvdir.",
+      "notEnoughPairs": "Cütlə açmaq üçün ən azı 5 cüt lazımdır.",
+      "mustUse": "Əvvəlcə götürülmüş daşı istifadə et və ya geri qoy.",
+      "cannotAttach": "Bu daş həmin perə əlavə oluna bilməz."
+    },
+    "rulesTitle": "101 Okey necə oynanır?",
+    "rules": [
+      "Hər oyunçuya 21 daş, başlayana 22 daş verilir. Göstərici, okey və saxta joker Okey-dəki kimi işləyir.",
+      "Növbəndə ortadan çək. Solundakı oyunçunun atdığı daşı yalnız bu tur bir perdə istifadə edəcəksənsə götürə bilərsən (əks halda \"Geri qoy\").",
+      "Açmaq üçün perlərini aralarında boşluq buraxaraq istakada düz və \"Aç\"a bas. Perlər ən azı 101 xal olmalıdır (okey əvəz etdiyi daşın xalını verir). Və ya ən azı 5 cütlə aç.",
+      "Seriya: eyni rəng, ardıcıl ən az 3 daş (101-də 12-13-1ə icazə verilmir). Qrup: eyni rəqəm, fərqli rənglər, 3 və ya 4 daş.",
+      "Açdıqdan sonra daşları seç və \"Per qoy\"a bas, yaxud tək daş seçib masadakı perə toxunaraq əlavə et. Cütlə açanlar yalnız cüt qoya və işləyə bilər.",
+      "Masadakı perdən okeyi yerinə əsl daşı qoyaraq götürə bilərsən; okeyi qoyan oyunçuya +101 xal yazılır.",
+      "Cəzalar (+101): masadakı perə əlavə oluna biləcək daşı atmaq, okeyi atmaq. Bitirən daş üçün cəza yoxdur.",
+      "Bitirən −101 xal alır. Heç açmayanlar +202 xal alır. Açanlar əlində qalan daşları toplayır (okey 101, cütlə açanlar ×2). Okeylə, cütlərlə və ya eldən bitmək xalları ikiqat artırır.",
+      "Seçilmiş əl sayı bitdikdən sonra ƏN AZ xal toplayan qazanır. Cütlü oyunda bitirənin tərəfdaşı həmin əldə 0 xal alır."
+    ],
+    "dblPenalty": "Bu daşı atmaq cəza gətirir. Yenə də istəyirsənsə aşağıdakı düyməni istifadə et.",
+    "layRack": "Perləri Masaya Aç ({{n}})",
+    "layRackPairs": "Cütləri Masaya Aç ({{n}})",
+    "warnMelds": "Masaya qoya biləcəyin per var",
+    "warnPairs": "Masaya qoya biləcəyin cüt var",
+    "warnAttach": "Daşlarından {{n}} ədədi masadakı perlərə işləyir — onları atma!",
+    "penTitle": "Cəza daşı!",
+    "penAttach": "Bu daş masadakı perə işləyir. Onu atmaq 101 cəza xalı qazandırır.",
+    "penOkey": "Bu daş okeydir. Onu atmaq 101 cəza xalı qazandırır.",
+    "penConfirm": "Yenə də at (+101)",
+    "openHintPlain": "Perlərini düz və 101 və ya 5 cütlə aç.",
+    "openPlain": "Əlini Aç"
+  },
+  "online": {
+    "title": "Onlayn salon",
+    "unavailable": "Onlayn oyun hazırda mövcud deyil.",
+    "authFailed": "Daxil olmaq mümkün olmadı. İnternet bağlantını yoxla.",
+    "failed": "Xəta baş verdi, zəhmət olmasa yenidən cəhd et.",
+    "roomGone": "Bu masa artıq mövcud deyil və ya doludur.",
+    "yourName": "Masada görünəcək adın",
+    "namePh": "məs. Elmir",
+    "guestNote": "Hələlik qonaq kimi oynayırsan. Pi girişi əlavə olunduqda hesabın Pi istifadəçi adından istifadə edəcək.",
+    "continue": "Davam et",
+    "hello": "Salam {{name}}!",
+    "changeName": "Adı dəyiş",
+    "createTable": "Masa yarat",
+    "create": "Yarat",
+    "openTables": "Açıq masalar",
+    "loading": "Yüklənir…",
+    "noTables": "Hazırda açıq masa yoxdur. Birini yarat və başqaları qoşulsun!",
+    "tableOf": "{{name}} masası",
+    "join": "Qoşul",
+    "testTip": "İpucu: Tək başına sınamaq üçün telefonundan və kompüterindən eyni masaya əyləş.",
+    "botsAfter": "2 dəqiqə ərzində gəlməyən oyunçuların yerini \"Bot\" tutur.",
+    "waitingPlayers": "Oyunçular gözlənilir",
+    "emptySeat": "Boş oturacaq",
+    "botsIn": "{{n}} saniyə sonra boş oturacaqlara bot əyləşəcək",
+    "startingNow": "Oyun başlayır…",
+    "leaveTable": "Masadan ayrıl",
+    "backToLobby": "Salona qayıt",
+    "leaveText": "Oyundan çıxsan, yerini bot tutacaq.",
+    "moveFailed": "Gediş göndəriləmmədi, masa yeniləndi.",
+    "nextHandSoon": "Növbəti əl az sonra başlayır… {{n}}",
+    "sec": "s",
+    "quick": "Sürətli oyun",
+    "tab": {
+      "tables": "Masalar",
+      "players": "Oyunçular",
+      "chat": "Söhbət"
+    },
+    "private": "Şifrəli masa",
+    "privateHint": "Yalnız şifrəni bilənlər qoşula bilər",
+    "passwordPh": "4–8 rəqəmli şifrə",
+    "passwordTitle": "Masa şifrəsi",
+    "allowSpec": "İzləyicilərə açıq",
+    "sortFriends": "Dostlar",
+    "sortLevel": "Səviyyə",
+    "noPlayers": "Bu salonda hazırda başqa oyunçu yoxdur.",
+    "playing": "Masada oynayır",
+    "idle": "Boşda",
+    "newTable": "{{name}} yeni masa açdı!",
+    "showTables": "Masalara bax",
+    "new": "Yeni",
+    "inviteExpired": "Bu masaya girmək üçün şifrə tələb olunur və ya dəvətin vaxtı bitib.",
+    "inviteSalon": "Salondakıları dəvət et",
+    "inviteSalonHint": "Dəvət etdiyin oyunçuya bildiriş gəlir. “Qoşul”a basanda birbaşa masana əyləşir.",
+    "noPlayersToInvite": "Hazırda salonda dəvət edə biləcəyin heç kim yoxdur.",
+    "invite": "Dəvət et",
+    "invited": "Göndərildi",
+    "inviteSlow": "Bu oyunçuya çox tez-tez dəvət gedib, bir az gözlə.",
+    "inviteBlocked": "Bu oyunçunu dəvət edə bilməzsən.",
+    "freeSeat": "Boş",
+    "tableFull": "Dolu",
+    "playingNow": "Oynanılır",
+    "watch": "İzlə",
+    "onlineNow": "Salonda {{n}} nəfər",
+    "onlineNone": "Hazırda salonda başqa heç kim yoxdur",
+    "allPlayers": "Hamısı",
+    "sumPlaying": "masada oyun oynanılır",
+    "sumWaiting": "masa oyunçu gözləyir",
+    "sitHere": "Əyləş",
+    "botsInMin": "Botlar {{t}} sonra boş oturacaqlara əyləşəcək",
+    "spectatorsOn": "Masa izləməyə açıqdır",
+    "spectatorsOff": "Masa izləməyə bağlıdır",
+    "turnBadge": "NÖVBƏ",
+    "readyTitle": "Masa doldu! Oyun başlasın?",
+    "readyStart": "Başlat",
+    "readyWaiting": "Hazırsan, digərləri gözlənilir",
+    "readyHint": "Hər kəs “Başlat”a basan kimi oyun dərhal başlayır. Basmayan olarsa, vaxt bitəndə öz-özünə başlayır.",
+    "starting": "Başlayır",
+    "oppLeft": "Rəqibin masadan ayrıldı, hükmən qazandın!",
+    "awayBack": "Bağlantın kəsildi, sən yoxkən yerinə bot oynadı. Yenidən masadasan.",
+    "yourTurn": "Sıra səndədir",
+    "turnOf": "Sıra: {{name}}",
+    "filterAll": "Hamısı",
+    "filterFree": "Boş",
+    "filterFull": "Dolu",
+    "noTablesFilter": "Bu filtrdə masa yoxdur.",
+    "tableNo": "Masa {{n}}",
+    "table": "Masa",
+    "stateFull": "DOLU",
+    "stateFree": "BOŞ · {{n}} yer",
+    "startWithBots": "Botlarla dərhal başlat",
+    "countdownTitle": "Masa doldu! Oyun başlayır",
+    "countdownHint": "Biri masadan qalxarsa, sayğac dayanır və masa yenidən oyunçu gözləyir.",
+    "inviteDeclined": "{{name}} dəvəti rədd etdi",
+    "inviteClosed": "Bu oyunçu masa dəvətlərini bağlayıb.",
+    "invitedMany": "{{n}} oyunçuya dəvət göndərildi",
+    "inviteSelected": "Seçilənləri dəvət et ({{n}})",
+    "inviteAll": "Hamısını dəvət et ({{n}})",
+    "invitesOff": "dəvətlər bağlıdır"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Qonaq hesabı (Pi ilə giriş tezliklə gəlir)",
+    "level": "Səviyyə {{n}}",
+    "chips": "çip",
+    "gems": "almaz",
+    "claimDaily": "Günlük mükafatı al",
+    "calendar": "Mükafat təqvimi",
+    "chipsNote": "Çiplər yalnız oyun içi əyləncə üçündür: satın alına bilməz, pula və ya Pi-yə çevrilə bilməz, başqasına göndərilə bilməz.",
+    "nickname": "Ləqəb",
+    "nickPh": "Masada görünəcək adın",
+    "save": "Yadda saxla",
+    "saved": "Yadda saxlanıldı ✓",
+    "nickRules": "3–20 simvol; hərf, rəqəm, boşluq və _ . - istifadə oluna bilər.",
+    "avatar": "Avatar",
+    "male": "Kişi",
+    "female": "Qadın",
+    "err": {
+      "taken": "Bu ləqəb artıq istifadədədir.",
+      "profanity": "Bu ləqəb uyğun deyil.",
+      "chars": "Yalnız hərf, rəqəm, boşluq və _ . - istifadə oluna bilər.",
+      "length": "Ləqəb 3–20 simvol olmalıdır.",
+      "failed": "Yadda saxlanılmadı, yenidən sınayın.",
+      "countryWait": "Ölkə hər 30 gündə bir dəyişdirilə bilər.",
+      "realName": "Ad və soyad uyğun deyil (3–40 hərf)."
+    },
+    "titles": "Titullar",
+    "toNext": "{{title}} üçün {{n}} qələbə",
+    "maxTitle": "Ən yüksək titul!",
+    "record": "{{w}} Q · {{l}} M · %{{p}}",
+    "titleNote": "Titullar daimidir. Bot masalarındakı qələbələr titullara sayılmır.",
+    "badges": "Nişan vitrini",
+    "trophies": "Turnir kubokları",
+    "bdayMemories": "Ad günü xatirələri",
+    "realName": "Ad və soyad (istəyə görə)",
+    "realNamePh": "Məs. Ayşə Məmmədova",
+    "country": "Ölkə",
+    "chooseCountry": "Ölkə seç",
+    "suggestCountry": "Təklif olunan: {{name}} — təsdiq et",
+    "showFlag": "Bayrağımı göstər",
+    "showFlagHint": "Bağlıdırsa, bayraq əvəzinə dünya simgəsi görünür",
+    "countryNote": "Ölkəniz cihazınızın bölgə ayarından təklif olunur; məkanınız heç vaxt istifadə olunmur. Hər 30 gündə bir dəyişdirilə bilər.",
+    "birthday": "Ad günüm",
+    "day": "Gün",
+    "month": "Ay",
+    "bdayNote": "Yalnızca gün və ay soruşulur. Bir dəfə daxil edilir; dəyişdirmək üçün dəstək sorğusu lazımdır.",
+    "bdayChange": "Dəyişiklik istə",
+    "uploadPhoto": "Şəkil yüklə",
+    "removePhoto": "Şəkli sil",
+    "photoNote": "Öz şəklini və ya bəyəndiyin hər hansı bir şəkli yükləyə bilərsən. Şəkil 256×256 ölçüyə kiçldilir. Telefonun qalereya və ya kamera icazəsi istəsə \"İcazə ver\" de.",
+    "photoSaved": "Şəkil yadda saxlanıldı.",
+    "photoFailed": "Şəkil yüklənmədi.",
+    "pickGallery": "Qalereyadan seç",
+    "takePhoto": "Şəkil çək",
+    "photoRules": "Öz şəkilimi və ya +18 / erotik / şiddət / nifrət ehtiva etməyən bir şəkil yükləyəcəyəm. Qaydaya əməl etməyən şəkillər silinir və hesabım məhdudlaşdırıla bilər.",
+    "photoNotImage": "Bu fayl şəkil deyil. JPG, PNG və ya WEBP seç.",
+    "photoUnreadable": "Bu şəkil açılmadı (məs. HEIC). JPG şəkil çək və ya ekran görüntüsü yüklə."
   },
   "daily": {
     "title": "Aylıq giriş mükafatı",
@@ -117,16 +509,44 @@
     "won": "Qazandın! +{{n}} fiş",
     "lost": "Bu dəfə olmadı · −{{n}} fiş",
     "xp": "+{{n}} XP",
-    "stake": "Masa girişi",
     "denied": {
       "level": "Səviyyən hələ kifayət deyil. Orta: 5, Usta: 15, VIP: 30-cu səviyyə (VIP üzvlər səviyyə şərti olmadan girir).",
       "chips": "Bu salon üçün fişin çatmır. Gündəlik mükafatını al, reklama bax və ya aşağı salonda oyna."
-    }
+    },
+    "stake": "Masa girişi"
+  },
+  "nav": {
+    "main": "Əsas menyu",
+    "home": "Oyunlar",
+    "social": "Sosial",
+    "messages": "Mesajlar",
+    "shop": "Mağaza",
+    "profile": "Profil"
   },
   "pi": {
     "login": "Pi ilə daxil ol",
     "loginWhy": "İrəliləyişini Pi hesabına bağla və təsdiqlənmiş Pioneer nişanı al.",
     "loginFailed": "Pi ilə daxil olmaq alınmadı. Ludora-nı Pi Browser-də aç və yenidən cəhd et."
+  },
+  "gate": {
+    "welcome": "Ludora-ya xoş gəldin!",
+    "intro": "Dünyanın hər yerindən Pioneer-lərlə Pişti, Nərd, Okey və 101 Okey oyna.",
+    "adult": "Ludora yalnız 18 yaş və yuxarı istifadəçilər üçündür.",
+    "noGambling": "Qumar yoxdur: heç bir oyunda real pul və ya Pi qazanılmır, itirilmir.",
+    "chips": "Fişlər satın alına, Pi-yə və ya pula çevrilə, ötürülə bilməz.",
+    "acceptTerms": "Oxudum və qəbul edirəm:",
+    "acceptPrivacy": "Oxudum və qəbul edirəm:",
+    "continue": "Qəbul et və davam et"
+  },
+  "blocked": {
+    "ageTitle": "Giriş qadağandır",
+    "age": "18 yaşından kiçik olduğunuz üçün bu oyunlara giriş icazəniz rədd edilmişdir.",
+    "suspendedTitle": "Hesabın müvəqqəti dayandırılıb",
+    "suspended": "İcma qaydalarına zidd davranış səbəbindən hesabın bir müddət dayandırılıb.",
+    "reasonHint": "Müddət bitəndə hesab avtomatik açılacaq.",
+    "appeal": "Səhv olduğunu düşünürsənsə, etiraz et:",
+    "send": "Etirazı göndər",
+    "appealSent": "Etirazın qəbul edildi, tezliklə baxılacaq."
   },
   "legal": {
     "menu": "Hüquqi",
@@ -141,23 +561,348 @@
     "app": "Tətbiq",
     "account": "Hesab",
     "sound": "Səs effektləri",
+    "soundHint": "Kart, zər, pul və daş səsləri",
     "reduceMotion": "Animasiyaları azalt",
+    "reduceMotionHint": "Köhnə telefonlarda daha axıcı",
     "lightTheme": "Açıq tema",
+    "lightThemeHint": "Varsayılan tünd mövzudur",
     "tips": "İpucları",
+    "tipsHint": "Məşq masalarında ipucu düyməsi və təlimat",
     "globalBanners": "Ümumi elanlar",
+    "globalBannersHint": "Ad günü şənlikləri və böyük hədiyyə şeritləri",
     "pranks": "Zarafat reaksiyaları",
-    "delete": "Hesabımı sil"
+    "pranksHint": "Bağlasan, heç kim sənə zarafat reaksiyası göndərə bilməz",
+    "piLinked": "Pi hesabına bağlıdır: {{name}}",
+    "guestNote": "Qonaq kimi oynayırsan. Pi ilə giriş, tətbiq Pi-də yayıma girəndə açılacaq.",
+    "delete": "Hesabımı sil",
+    "deleteWarn": "Silinmə sorğunuz 30 gün ərzində işlənir və bu müddət ərzində ləğv edə bilərsən. Çiplər, almazlar, nişanlar və dostlar həmişəlik silinir.",
+    "deleteConfirm": "Bəli, sil",
+    "deletePending": "Silinmə sorğunuz qəbul edildi və 30 gün ərzində tamamlanacaq.",
+    "deleteCancel": "Silinmə sorğusunu ləğv et",
+    "publicLinks": "Hər kəsə açıq keçid:"
+  },
+  "privacy": {
+    "title": "Məxfilik",
+    "friendReq": "Mənə kimlər dostluq istəyi göndərə bilər?",
+    "req_all": "Hər kəs",
+    "req_fof": "Dostların dostları",
+    "req_none": "Heç kim",
+    "hideOnline": "Onlayn statusumu gizlət",
+    "hideOnlineHint": "Otaq oyunçu siyahılarında görünməyəcəksən",
+    "hideChips": "Çip balansımı gizlət",
+    "hideChipsHint": "Profil kartında balansın görünmür",
+    "handWatch": "Dostlarım əlimi izləyə bilər",
+    "handWatchHint": "Öyrənmək istəyən dostların oyununu canlı izləyə bilər",
+    "nickOnly": "Başqalarına yalnız ləqəbimi göstər",
+    "nickOnlyHint": "Tam adın gizli qalır",
+    "birthdayBanner": "Ad günümdə adım görünə bilər",
+    "birthdayBannerHint": "Qlobal təbrik şeritində görünürsən",
+    "invites": "Masa dəvətləri",
+    "inv_all": "Hər kəs",
+    "inv_friends": "Yalnız dostlar",
+    "inv_none": "Bağlı",
+    "invitesHint": "Bağlı olanda heç kim səni masaya dəvət edə bilməz; dəvət siyahılarında \"dəvətlər bağlı\" görünürsən."
   },
   "chat": {
     "title": "Söhbət",
+    "table": "Masa söhbəti",
+    "lobby": "Lobi söhbəti",
+    "salon": "{{salon}} otağı söhbəti",
+    "spectators": "İzləyici söhbəti",
+    "open": "Söhbəti aç",
+    "empty": "Hələ mesaj yoxdur. İlk salamı sən ver!",
     "placeholder": "Mesaj yaz…",
     "send": "Göndər",
-    "empty": "Hələ mesaj yoxdur. İlk salamı sən ver!",
-    "translate": "Tərcümə et"
+    "readOnly": "İzləyicilər oyun söhbətinə yaza bilməzlər.",
+    "translate": "Tərcümə et",
+    "noTranslate": "Tərcümə hələlik əlçatan deyil.",
+    "err": {
+      "muted": "Söhbətiniz müvəqqəti olaraq susdurulub.",
+      "slow": "Bir az yavaş yaz.",
+      "length": "Mesaj çox uzundur.",
+      "channel": "Bu söhbətə yaza bilməzsən.",
+      "failed": "Mesaj göndərilmədi."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Hədiyyə göndər",
+    "profile": "Profil"
+  },
+  "card": {
+    "title": "Oyunçu kartı",
+    "verified": "Təsdiqlənmiş Pioneer",
+    "hiddenFlag": "Ölkə gizlidir",
+    "online": "Onlayn",
+    "offline": "Oflayn",
+    "fairPlay": "Fair play {{n}}",
+    "won": "Qalib",
+    "lost": "Məğlub",
+    "topGifts": "Ən çox alınan hədiyyələr",
+    "addFriend": "Dost əlavə et",
+    "requestSent": "İstək göndərildi",
+    "accept": "Qəbul et",
+    "friends": "Dostlar",
+    "message": "Mesaj",
+    "msgNeedsFriend": "Mesaj göndərmək üçün dost olmalısınız.",
+    "gift": "Hədiyyə / reaksiya",
+    "invite": "Masaya dəvət et",
+    "invited": "Dəvət göndərildi.",
+    "block": "Blokla",
+    "unblock": "Blokdan çıxar",
+    "report": "Şikayət et",
+    "err": {
+      "blocked": "Bu oyunçu ilə qarşılıqlı əlaqədə ola bilməzsən.",
+      "closed": "Bu oyunçu dostluq istəklərini qəbul etmir.",
+      "fof": "Bu oyunçu yalnız dostlarının dostlarından gələn istəkləri qəbul edir.",
+      "toomany": "Çox sayda gözləyən istəyin var.",
+      "norequest": "İstək tapılmadı.",
+      "slow": "Zəhmət olmasa bir az gözlə.",
+      "failed": "Əməliyyat alınmadı.",
+      "notHost": "Yalnız masa sahibi dəvət göndərə bilər."
+    }
+  },
+  "report": {
+    "title": "{{name}} üçün şikayət",
+    "note": "Qısa təsvir (istəyə bağlı)",
+    "send": "Şikayət göndər",
+    "private": "Şikayətiniz məxfidir; digər oyunçuya heç vaxt kimin şikayət etdiyi deyilmir. Əlaqədar mesajlar avtomatik olaraq sübut kimi əlavə olunur.",
+    "safety": "Ciddi təhlükə hiss edirsinizsə, dərhal yerli təcili yardım nömrəsinə zəng edin.",
+    "thanks": "Təşəkkürlөр. Şikayətiniz nəzərdən keçiriləcək.",
+    "limited": "Şikayət hüququn müvəqqəti məhdudlaşdırılıb.",
+    "cat": {
+      "sexual_harassment": "Cinsi təcavüz və ya hücum",
+      "sexual_abuse": "Cinsi istismar",
+      "minor_inappropriate": "Azyaşlıya qarşı uyğunsuz davranış",
+      "underage": "Bu istifadəçi 18 yaşından kiçik görünür",
+      "threat": "Hədə",
+      "blackmail": "Şantaj",
+      "fraud": "Dələduzluq",
+      "hate": "Nifrət nitqi",
+      "insult": "Söyüş / təhqir",
+      "cheating": "Hilə",
+      "photo": "Uyğunsuz şəkil",
+      "other": "Digər"
+    }
+  },
+  "gift": {
+    "title": "{{name}} üçün hədiyyə",
+    "note": "Almazlar xərclənir; alan şəxsə heç bir almaz və ya çip getmir.",
+    "cardNote": "Qısa qeyd (istəyə bağlı)",
+    "sent": "Hədiyyən {{name}} adlı oyunçuya göndərildi!",
+    "tab": {
+      "treat": "İkramlar",
+      "love": "Sevgi",
+      "show": "Şoular",
+      "prank": "Zarafatlar",
+      "birthday": "Ad günü"
+    },
+    "err": {
+      "noGems": "Yетərli almazın yoxdur.",
+      "slow": "Eyni oyunçuya hər 10 saniyədən bir göndərə bilərsən.",
+      "noPranks": "Bu oyunçu zarafat reaksiyalarını bağlayıb.",
+      "blocked": "Bu oyunçuya hədiyyə göndərə bilməzsən.",
+      "between": "Əli izləyərkən hədiyyəni əl bitdikdən sonra göndərə bilərsən.",
+      "failed": "Göndərilmədi."
+    },
+    "tea": "Çay",
+    "coffee": "Qəhvə",
+    "water": "Su",
+    "cocoa": "İsti şokolad",
+    "juice": "Meyvə şirəsi",
+    "lemonade": "Limonad",
+    "cookie": "Peçenye",
+    "icecream": "Dondurma",
+    "chocolate": "Şokolad",
+    "cake": "Tort",
+    "pizza": "Pizza dilimi",
+    "fruit": "Meyvə boşqabı",
+    "caketray": "Tort məcməyi",
+    "rose": "Gül",
+    "heart": "Ürək",
+    "applause": "Alqış",
+    "bravo": "Əhsən nişanı",
+    "bouquet": "Gül dəstəsi",
+    "medal": "Medal",
+    "trophy": "Kubok",
+    "fireworks": "Atəşfəşanlıq",
+    "crown": "Tac",
+    "diamondShow": "Almaz şousu",
+    "punch": "Boks əlcəyi",
+    "pillow": "Yastıq savaşı",
+    "tomato": "Pomidor",
+    "splash": "Su sıçratma",
+    "zzz": "Yuxulu zzz",
+    "turtle": "Tısbağa",
+    "clock": "Hadi oyna!",
+    "rooster": "Xoruz",
+    "bdayCard": "Adlı təbrik kartı",
+    "bdayBalloons": "Adlı balon dəstəsi",
+    "bdayCake": "Adlı ad günü tortu",
+    "bdayFlowers": "Gül dəstəsi",
+    "bdayFireworks": "Adlı atəşfəşanlıq",
+    "queenCrown": "Kraliça Tacı",
+    "kingCrown": "Kral Tacı",
+    "goldThrone": "Qızıl Taxt",
+    "starSky": "Ulduzlu Göy"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Dostlar",
+      "requests": "İstəklər",
+      "search": "Axtar",
+      "lobby": "Lobi",
+      "invite": "Dəvət",
+      "blocked": "Bloklananlar"
+    },
+    "none": "Hələ dostun yoxdur. Masada tanış olduğun oyunçulara toxunaraq dost əlavə edə bilərsən.",
+    "inGame": "Oyunda",
+    "incoming": "Gələn istəklər",
+    "outgoing": "Göndərilən istəklər",
+    "noRequests": "Gözləyən istək yoxdur.",
+    "decline": "Rədd et",
+    "cancel": "Geri çək",
+    "searchPh": "Ləqəb və ya Pi adı",
+    "search": "Axtar",
+    "notFound": "Oyunçu tapılmadı.",
+    "noBlocked": "Blokladığın heç kim yoxdur.",
+    "birthdayToday": "Bugün ad günüdür: {{names}}",
+    "onlineList": "Çevrim içi",
+    "offlineList": "Çevrim dışı",
+    "noneOnline": "Hazırda çevrim içi dostun yoxdur.",
+    "noneOffline": "Bütün dostların çevrim içidir.",
+    "whereSalon": "{{salon}} salonu",
+    "waitingAtTable": "oyunçu gözləyir",
+    "playing": "oyunda",
+    "whereSocial": "Sosial səhifədə",
+    "whereHome": "Ana ekranda",
+    "seenMin": "{{n}} dəq əvvəl görüldü",
+    "seenHour": "{{n}} saat əvvəl görüldü",
+    "seenDay": "{{n}} gün əvvəl görüldü"
+  },
+  "dm": {
+    "blocked": "Bu şəxsə mesaj göndərə bilməzsən."
+  },
+  "inbox": {
+    "title": "Mesaj qutusu",
+    "dms": "Şəxsi mesajlar",
+    "markAll": "Hamısını oxunmuş kimi qeyd et",
+    "deleteRead": "Oxunanları sil",
+    "deleteSel": "Seçilənləri sil ({{n}})",
+    "delete": "Sil",
+    "select": "Seç",
+    "empty": "Mesaj qutun boşdur.",
+    "official": "Rəsmi elan",
+    "system": "Bildiriş",
+    "supportReply": "Dəstək cavabı: {{topic}}",
+    "noFriends": "Mesajlaşmaq üçün əvvəlcə dost əlavə et."
+  },
+  "invite": {
+    "how": "Dəvət kodunu paylaş. Dostun ilk girişdə kodu istifadə edib 5 oyun tamamlayanda sən 2.000 çip + 5 almaz, o isə 2.000 çip qazanır (ayda maksimum 20 dəvət mükafatı).",
+    "share": "Paylaş",
+    "copied": "Kopyalandı!",
+    "shareText": "Ludora-da mənimlə Okey, Tavla və Pişti oyna! Dəvət kodum: {{code}} {{link}}",
+    "enterCode": "Dostunun dəvət kodu",
+    "use": "Kodu işlət",
+    "redeemed": "Dəvət kodu yadda saxlanıldı. 5 oyun tamamlayanda mükafatın gələcək!",
+    "mine": "Dəvət etdiyim dostlar ({{n}} uğurlu)",
+    "done": "Mükafat verildi",
+    "progress": "{{n}}/5 oyun",
+    "reward": "Dəvət mükafatın gəldi!",
+    "err": {
+      "code": "Kod etibarsızdır.",
+      "done": "Artıq bir dəvət kodu istifadə etmisən.",
+      "late": "Dəvət kodları ilk 7 gün ərzində istifadə oluna bilər.",
+      "self": "Öz kodunu istifadə edə bilməzsən."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} səni {{game}} masasına dəvət edir",
+    "join": "Qatıl",
+    "watchInvite": "{{name}} səni əlini izləməyə dəvət edir",
+    "watch": "İzlə",
+    "tournamentMatch": "{{name}}: turnir matçın başladı!",
+    "go": "Get",
+    "gift": "{{name}} sənə {{gift}} göndərdi",
+    "friendBirthday": "Bugün dostun {{name}}-in ad günüdür!",
+    "newMessage": "Yeni mesajın var",
+    "decline": "Rədd et"
+  },
+  "celebrate": {
+    "title": "Təbriklər! {{game}} ünvanın: {{title}}",
+    "level": "Səviyyə atladın: {{n}}!",
+    "achievement": "Nailiyyət qazandın: {{name}}",
+    "season": "Mövsümü {{game}} sıralamasında {{rank}}-ci bitirdin!",
+    "tournament": "Turnir çempionu oldun!"
+  },
+  "banner": {
+    "birthday": "🎉 Bugün {{to}} adlı oyunçunun ad günüdür! {{from}} ona {{gift}} göndərdi.",
+    "gift": "{{from}}, {{to}} adlı oyunçuya {{gift}} göndərdi!",
+    "congrats": "Təbrik et"
+  },
+  "bday": {
+    "happy": "Ad günün mübarək {{name}}!",
+    "frame": "Bugünkü xüsusi Ad Günü çərçivən və parti papaqın profilindədir.",
+    "today": "Bugün ad günüdür!",
+    "todayList": "Bugün ad günü olanlar",
+    "gift": "Ad günü hədiyyən: {{chips}} çip + {{gems}} almas"
   },
   "tasks": {
     "title": "Tapşırıqlar",
-    "claim": "Al"
+    "daily": "Gündəlik tapşırıqlar",
+    "claim": "Al",
+    "anyGame": "istənilən oyunda",
+    "bonus": "Üçünü də tamamlasan +{{n}} almas.",
+    "vipExtra": "VIP üzvlərə dördüncü tapşırıq verilir.",
+    "resetIn": "{{h}} sa {{m}} dəq sonra yenilənir",
+    "allDone": "Bugünkü tapşırıqların hamısı tamamlandı!"
+  },
+  "task": {
+    "play": "{{game}} üzrə {{n}} oyun oyna",
+    "win": "{{game}} üzrə {{n}} oyun qazan",
+    "pisti": "{{n}} dəfə Pişti et",
+    "okeyFinish": "{{n}} dəfə joker tile ataraq bitir",
+    "gift": "{{n}} dostuna hədiyyə göndər",
+    "mars": "{{n}} dəfə mars et",
+    "chat": "{{n}} mesaj yaz",
+    "friend": "{{n}} yeni dost qazan"
+  },
+  "ach": {
+    "title": "Naliyyətlər",
+    "firstWin": {
+      "name": "İlk qələbə",
+      "desc": "İlk oyununu qazan"
+    },
+    "firstOkey": {
+      "name": "Joker tile ustadı",
+      "desc": "İlk dəfə joker tile ataraq bitir"
+    },
+    "pisti10": {
+      "name": "Pişti ovçusu",
+      "desc": "10 Pişti et"
+    },
+    "mars5": {
+      "name": "Mars eksperti",
+      "desc": "Tavla oyununda 5 dəfə mars et"
+    },
+    "gifts100": {
+      "name": "Səxavətli ürək",
+      "desc": "100 hədiyyə göndər"
+    },
+    "countries7": {
+      "name": "Dünya vətəndaşı",
+      "desc": "7 fərqli ölkədən oyunçu ilə oyna"
+    },
+    "games100": {
+      "name": "Salonun daimi oyunçusu",
+      "desc": "100 oyun oyna"
+    },
+    "friends10": {
+      "name": "Sosial kəpənək",
+      "desc": "10 dost qazan"
+    },
+    "allGames": {
+      "name": "Hərtərəfli",
+      "desc": "Dörd oyunu da onlayn oyna"
+    }
   },
   "title": {
     "caylak": "Təcrübəsiz",
@@ -169,7 +914,1409 @@
     "ustat": "Üstad",
     "efsane": "Əfsanə"
   },
+  "badges": {
+    "preview": "Rozet dəsti önizləməsi",
+    "general": "Ümumi unvan",
+    "locked": "Kilidlidir",
+    "earned": "Bu rozeti qazandın!",
+    "left": "{{n}} qələbə qaldı",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Çempion",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "{{game}} turnir kuboku",
+    "invite": "{{n}} uğurlu dəvət",
+    "club": "Həftənin klubu #{{rank}}",
+    "loyal": "Ayın Sadiq Oyunçusu ({{month}})",
+    "bdaystar": "Ad Günü Ulduzu",
+    "vipMonthly": "VIP aylıq hədiyyəsi",
+    "cirak": "Şagird rozeti",
+    "usta": "Usta rozeti",
+    "efsane": "Əfsanə"
+  },
+  "lb": {
+    "title": "Liderlər cədvəli",
+    "season": "Mövsüm",
+    "week": "Həftəlik",
+    "all": "Bütün zamanlar",
+    "daysLeft": "{{n}} gün",
+    "seasonEnds": "Mövsümün bitməsinə {{n}} gün qaldı",
+    "seasonHow": "Mövsüm xalları bu ay qazanılan oyunlardan gəlir: Acemi 1, Daimi 2, Usta 3, VIP 4 xal. Bot masaları sayılmır.",
+    "myRank": "Sənin yerin: {{rank}} ({{n}})",
+    "empty": "Hələ ki sıralama yoxdur. İlk sən ol!"
+  },
+  "club": {
+    "title": "Klublar",
+    "search": "Klubları axtar",
+    "create": "Klub yarat (💎{{n}})",
+    "createTitle": "Yeni klub",
+    "name": "Klubun adı",
+    "emblem": "Simvol",
+    "desc": "Təsvir",
+    "openJoin": "Hər kəs qoşula bilər",
+    "weekly": "Həftənin klubları",
+    "members": "{{n}}/{{max}} üzv",
+    "open": "Açıq",
+    "closed": "Sorğu ilə",
+    "how": "Üvlərin qələbələri kluba xal qazandırır. Həftənin sonunda ilk 3 klubun bütün üzvlərinə çip və klub rozeti verilir.",
+    "myClub": "Bu həftə #{{rank}} · {{pts}} xal",
+    "weekRank": "Həftəlik yer: {{rank}} · {{pts}} xal",
+    "join": "Qoşul",
+    "request": "Qoşulmaq üçün sorğu göndər",
+    "joined": "Kluba qoşuldun!",
+    "requested": "Sorğün göndərildi.",
+    "already": "Onsuz da klubdasan.",
+    "full": "Klub doludur.",
+    "taken": "Bu ad artıq istifadə olunur.",
+    "badName": "Bu ada icazə verilmir.",
+    "gone": "Klub tapılmadı.",
+    "membersTab": "Üzvlər",
+    "chat": "Klub söhbəti",
+    "requests": "Qoşulma sorğuları",
+    "promote": "Müavin təyin et",
+    "demote": "Müavinliyi al",
+    "kick": "Çıxar",
+    "leave": "Klubdan çıx",
+    "tournament": "Klub turniri yarat",
+    "weekReward": "Klubun həftəni #{{rank}} yerdə bitirdi!",
+    "role": {
+      "owner": "Sədr",
+      "admin": "Müavin",
+      "member": "Üzv"
+    }
+  },
+  "tour": {
+    "title": "Turnirlər",
+    "prizes": "Mükafatlar yalnız kubok, rozet və unvanlardan ibarətdir; pul və ya Pi mükafatı yoxdur.",
+    "create": "Turnir yarat",
+    "createBtn": "Yarat",
+    "none": "Hazırda açıq turnir yoxdur.",
+    "join": "Qoşul",
+    "leave": "Ayrıl",
+    "full": "Turnir doludur.",
+    "clubOnly": "Bu turnir yalnız klub üzvləri üçündür.",
+    "clubAdminOnly": "Klub turnirlərini yalnız klub sədri və ya müavinləri yarada bilər.",
+    "name": "Turnirin adı",
+    "players": "{{n}} oyunçu",
+    "entry": "Giriş (almas)",
+    "free": "Pulsuz",
+    "community": "İcma (istəyə bağlı)",
+    "communityPh": "məs. İstanbul Pi İcması",
+    "clubOnlyOpt": "Yalnız mənim klubuma",
+    "sponsor": "Sponsor biznes (admin)",
+    "clubTag": "Klub",
+    "round": "Tur {{n}}",
+    "goMatch": "Maçına get",
+    "status": {
+      "open": "Qeydiyyat açıqdır",
+      "running": "Davam edir",
+      "done": "Bitdi",
+      "cancelled": "Ləğv edildi"
+    },
+    "daily": "Günün turniri",
+    "all": "Bütün turnirlər",
+    "dailyHint": "Pulsuz qoşul. Masa dolanda başlayır, çempion {{n}} çip qazanır.",
+    "joined": "Qeydiyyatdasan"
+  },
+  "spec": {
+    "masters": "Ustaları izlə",
+    "none": "Hazırda izlənə bilən masa yoxdur.",
+    "watch": "İzlə",
+    "watching": "İzləyici rejimi",
+    "watchingHand": "Dostunun əlini izləyirsən",
+    "inviteWatch": "Dostunu əlimi izləməyə dəvət et",
+    "invite": "Dəvət et",
+    "noOnlineFriends": "Onlayn dostun yoxdur.",
+    "err": {
+      "closed": "Bu masa izləyicilərə bağlıdır.",
+      "seated": "Bu masada oyunçusan.",
+      "tournament": "Turnir masalarında əl izləmək qadağandır.",
+      "notseated": "Oyunçu masada deyil.",
+      "noperm": "Əli izləmək üçün oyunçunun icazəsi lazımdır.",
+      "conflict": "Masada başqa bir dostun da olduğu üçün əl izləmə qapalıdır.",
+      "failed": "İzləmək mümkün olmadı."
+    }
+  },
+  "room": {
+    "players": "Masadakı oyunçular",
+    "giftHint": "Bir oyunçuya toxun: profil kartı, hədiyyə və reaksiya.",
+    "birthday": "Bu gün {{name}} adlı oyunçunun ad günüdür!",
+    "titleUp": "{{name}} artıq {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Almaz",
+      "vip": "VIP",
+      "items": "Kosmetika",
+      "earn": "Çip qazan",
+      "history": "Keçmiş"
+    },
+    "gemsNote": "Almaz yalnız Pi ilə alınır; hədiyyə, kosmetika, VIP və turnir girişində istifadə olunur. Masalarda mərc kimi istifadə edilə bilməz.",
+    "piSoon": "Pi ilə ödəniş, tətbiq Pi Network-də təsdiqlənəndə açılacaq.",
+    "noChipSale": "Çip satılmır. Çip; oynayaraq, gündəlik mükafatla və reklam izləyərək qazanılır.",
+    "pack": {
+      "small": "Kiçik paket",
+      "medium": "Orta paket",
+      "large": "Böyük paket"
+    },
+    "memo": "Ludora {{n}} almaz",
+    "gemsAdded": "{{n}} almaz hesabına əlavə olundu!",
+    "noGems": "Yeterli almazın yoxdur.",
+    "owned": "Bu məhsul artıq səndədir.",
+    "vipPitch": "VIP ilə hər gün daha çox çip, parıldayan ad və aylıq xüsusi kosmetika!",
+    "vipActive": "VIP üzvlüyün aktivdir · {{n}} gün qaldı",
+    "vipPerk": {
+      "daily": "Gündəlik giriş mükafatı 1.000 yerinə 3.000 çip",
+      "badge": "Profil və masada VIP nişanı, parıldayan ad",
+      "salon": "VIP salonuna səviyyə şərti olmadan giriş",
+      "cosmetic": "Hər ay xüsusi VIP kosmetikası",
+      "task": "Gündəlik dördüncü tapşırıq"
+    },
+    "vipFair": "VIP oyunda üstünlük vermir: kartlar, zarlar və eşləşmə hər kəs üçün eynidir.",
+    "vipPlan": {
+      "week": "Həftəlik",
+      "month": "Aylıq"
+    },
+    "vipBought": "VIP üzvlüyün başladı!",
+    "noAutoRenew": "Avtomatik yenilənmə yoxdur; bitməzdən 3 gün əvvəl xatırladılacaqsan.",
+    "vipEnding": "VIP üzvlüyün {{n}} gün içində bitir",
+    "vipRenew": "Yeniləmək üçün toxun",
+    "slot": {
+      "frame": "Çərçivə",
+      "table": "Masa teması",
+      "back": "Kart arxası",
+      "tile": "Daş naxışı",
+      "emoji": "Emociya"
+    },
+    "equip": "İstifadə et",
+    "unequip": "Çıxar",
+    "equipped": "İstifadə olunur.",
+    "unequipped": "Çıxarıldı.",
+    "bought": "Satın alındı!",
+    "cosmeticNote": "Kosmetika oyun nəticəsinə təsir etmir.",
+    "earnPitch": "Öz istəyinlə qısa bir mükafatlı reklam izlə, çip qazan. Məcburi reklam yoxdur.",
+    "adsSoon": "Mükafatlı reklamlar, tətbiq Pi Reklam Şəbəkəsinə qəbul olunanda açılacaq.",
+    "adsLeft": "Bu gün {{limit}} reklamdan {{left}} haqqın qaldı.",
+    "adsTomorrow": "Bugünkü reklam haqqın bitdi, sabah təkrar gəl!",
+    "watchAd": "Reklam izlə, {{n}} çip qazan",
+    "adReward": "+{{n}} çip qazandın!",
+    "makeup": "Buraxdığın təqvim gününü reklamla doldur ({{n}} haqq)",
+    "makeupDone": "Təqvimdə bir gün dolduruldu!",
+    "nothingMissed": "Bu ay buraxdığın gün yoxdur.",
+    "ad": {
+      "closed": "Reklam bitmədən bağlandı.",
+      "unavailable": "Hazırda reklam yoxdur, bir az sonra təkrar yoxla.",
+      "unsupported": "Reklamlar yalnız Pi Browser-də izlənilə bilər.",
+      "error": "Reklam göstərilə bilmədi."
+    },
+    "dailyHint": "Həmçinin gündəlik giriş mükafatın və gündəlik tapşırıqların var.",
+    "noHistory": "Hələ ki satın alma yoxdur.",
+    "status": {
+      "created": "Başladı",
+      "approved": "Təsdiqləndi",
+      "completed": "Tamamlandı",
+      "cancelled": "Ləğv edildi",
+      "failed": "Xəta"
+    }
+  },
+  "cos": {
+    "frame_neon": "Neon çərçivə",
+    "frame_ocean": "Okean çərçivə",
+    "frame_leaf": "Yarpaq çərçivə",
+    "frame_royal": "Kral çərçivəsi",
+    "frame_bronze": "Bürünc çərçivə",
+    "frame_silver": "Gümüş çərçivə",
+    "frame_gold": "Qızıl çərçivə",
+    "frame_animated": "Animasiyalı çərçivə",
+    "frame_birthday": "Ad günü çərçivəsi",
+    "back_ocean": "Okean kart arxası",
+    "back_sunset": "Qürub kart arxası",
+    "back_geo": "Geometrik kart arxası",
+    "back_forest": "Meşə kart arxası",
+    "tile_marble": "Mərmər daşlar",
+    "tile_night": "Gecə daşları",
+    "table_navy": "Tünd göy masa",
+    "table_burgundy": "Bordo masa",
+    "table_wood": "Taxta masa",
+    "table_master": "Usta masası",
+    "emoji_fun": "Əyləncəli emojilər",
+    "emoji_food": "Ləzzətli emojilər",
+    "emoji_sport": "İdman emojiləri",
+    "table_night": "Gecə mavisi masa",
+    "table_gold": "Qızıl VIP masa",
+    "back_gold": "Qızıl kart arxası",
+    "tile_pearl": "Sədəf daşlar",
+    "table_sedef": "Sədəf işləməli masa",
+    "frame_pass": "Çini çərçivə (Mövsüm Kartı)",
+    "back_pass": "Çini kart arxası (Mövsüm Kartı)",
+    "table_pass": "Çini masa (Mövsüm Kartı)"
+  },
+  "help": {
+    "title": "Kömək",
+    "tab": {
+      "rules": "Necə oynamalı?",
+      "faq": "FAQ",
+      "support": "Dəstək"
+    },
+    "scoring": "Xallama",
+    "replayTutorial": "Təlimatları yenidən göstər",
+    "tutorialReset": "Təlimatlar növbəti oyunda yenidən göstəriləcək.",
+    "searchFaq": "Sual axtar…",
+    "noResults": "Nəticə tapılmadı."
+  },
+  "support": {
+    "topic": {
+      "label": "Mövzu",
+      "payment": "Ödəniş problemi",
+      "bug": "Xəta",
+      "account": "Hesab",
+      "birthday": "Ad günü dəyişikliyi",
+      "appeal": "Etiraz",
+      "other": "Digər"
+    },
+    "placeholder": "Problemi qısaca təsvir et…",
+    "screenshot": "Ekran görüntüsü (istəyə görə)",
+    "send": "Göndər",
+    "sent": "Tələbin qəbul olundu. Cavab mesaj qutuna gələcək.",
+    "slow": "Çoxlu sorğu göndərdin, bir az sonra yenidən cəhd et.",
+    "replyNote": "Cavablar tətbiqdaxili mesaj qutuna gəlir."
+  },
+  "tutorial": {
+    "next": "İrəli",
+    "skip": "Keç",
+    "start": "Oynamaya başla",
+    "pisti": [
+      "Pişti oyununa xoş gəldin! Məqsəd ortadakı kartları toplamaq və xal qazanmaqdır.",
+      "Ortadakı ən üst kartla eyni dəyərdə kart atsan, yığını götürərsən.",
+      "Vale (J) həmişə yığını götürür.",
+      "Ortada tək kart olarkən eyni kartla götürsən, bu PİŞTİ-dir: 10 xal! Vale ilə Vale 20 xaldır.",
+      "Çətinlik çəkirsən? Sol aşağıdakı 💡 İpucu düyməsinə toxun."
+    ],
+    "tavla": [
+      "Tavla oyununa xoş gəldin! Bütün pullarını evinə gətir və yığ.",
+      "Sıran gələndə zarlara toxunub at; oynana bilən xanalar parıldayacaq.",
+      "Pula toxun, sonra işıqlanan hədəfə toxun. Qoşa atsan, dörd gediş edərsən.",
+      "Tək qalan pul qırıla və bara gedə bilər; əvvəlcə onu oyuna qaytarmalısan.",
+      "Rəqib heç bir pul yığmamışdan əvvəl qurtarsan, MARS olar: iki xal!"
+    ],
+    "okey": [
+      "Okey oyununa xoş gəldin! 14 daşı seri və dəstələrə düz, 15-ci daşı ataraq oyunu bitir.",
+      "Seri: eyni rəng ardıcıl rəqəmlər (5-6-7). Dəstə: eyni rəng, fərqli rəqəmlər (9-9-9).",
+      "Okey daşı jokەrdir: göstərici daşından bir rəqəm böyükdür.",
+      "Sıran gələndə ortadan çək və ya sol qonşunun atdığı daşı götür, sonra bir daş at.",
+      "Daşları sürükləyərək ıstakanda düz və ya “Seriyə düz” / “Cütə düz” düymələrindən istifadə et."
+    ],
+    "okey101": [
+      "101 Okey oyununa xoş gəldin! İlk açılışda perlərin cəmi ən az 101 olmalı və ya ən az 5 cüt olmalıdır.",
+      "Açdıqdan sonra masadakı perlərə daş işləyə bilərsən.",
+      "Əlində qalan daşlar cəza xalı yazılır; ən az xalı olan qazanır.",
+      "Okey daşı ilə bitirmək xalları ikiqat artırır.",
+      "Çətinlik çəkirsən? 💡 İpucu düyməsinə toxun."
+    ],
+    "batak": [
+      "Batak oyununa xoş gəldin! Əvvəlcə təklif verilir: neçə əl ala biləcəyini təxmin edib 5–13 arası de və ya Pas de.",
+      "Ən yüksək təklifi verən kozu seçir. Koz bütün digər rəngləri üstələyir.",
+      "Atılan rəngə uymalı və bacarırsansa böyük kart atmalısan. Oynana bilən kartlar parıldayır.",
+      "Təklifini tutdursan, aldığın əllər qədər xal alarsan; tutdura bilməsən, təklif qədər xal uduzarsan.",
+      "Çətinlik çəkirsən? Sol aşağıdakı 💡 İpucu düyməsinə toxun."
+    ],
+    "poker": [
+      "Poker oyununa xoş gəldin! Əlindəki 2 kart və ortadakı 5 ortaq kartla ən yaxşı 5-lik əli düzəlt.",
+      "Sənin sıran olanda aşağıdakı düymələrdən istifadə et: Pas, Yoxla/Gör, Artır və ya All-In.",
+      "Sürgü ilə mərcini seçmək üçün Artır düyməsinə toxun.",
+      "? düyməsi ilə əl sıralamasına baxa bilərsən. Çətinlik çəkirsən? 💡 İpucu sənə şansını deyəcək."
+    ]
+  },
+  "hint": {
+    "button": "İpucu",
+    "wait": "Hələ sənin sıran deyil, zəhmət olmasa gözlə.",
+    "pistiNow": "{{card}} ilə PİŞTİ et!",
+    "pistiTake": "{{card}} ilə yığını götür.",
+    "pistiJack": "{{card}} (Vale) ilə yığını təmizlə.",
+    "pistiSafe": "{{card}} atmaq təhlükəsiz görünür.",
+    "tavlaRoll": "Zarları at.",
+    "tavlaNoMove": "Bu zarla icazə verilən gediş yoxdur; sıran ötəcək.",
+    "tavlaMove": "Təklif olunan gedişlər: {{moves}}",
+    "tavlaHit": "Rəqibi qır: {{moves}}",
+    "tavlaOff": "Pul yığ: {{moves}}",
+    "okeyPile": "Orta yığından çək.",
+    "okeyTake": "Qonşunun atdığı daşı göt — sənə kömək edir.",
+    "okeyDiscard": "Bu daşı at: {{tile}}",
+    "okeyFinish": "Əlin hazırdır! {{tile}} daşını ataraq bitir.",
+    "o101Draw": "Destedən çək.",
+    "o101Take": "Kənar daşı götür; açmağa kömək edir.",
+    "o101Open": "Əlini aça bilərsən (101+).",
+    "o101OpenPairs": "Cütlərlə aça bilərsən.",
+    "o101Lay": "Yeni per qoy.",
+    "o101Attach": "Masadakı perə daş əlavə et.",
+    "o101Discard": "Bu daşı at: {{tile}}",
+    "o101Think": "Ən yüksək tək daşlarından qurtul.",
+    "batakBid": "Əlin {{n}} təklifi üçün yaxşı görünür.",
+    "batakPass": "Bu əllə təklif vermək risklidir; pas de.",
+    "batakTrump": "Ən güclü rəngin {{suit}}-dir; onu koz et.",
+    "batakCard": "{{card}} oynamağa cəhd et.",
+    "poker_fold": "Qazanmaq şansın təxminən %{{p}}; görmək çox bahadır, pas de.",
+    "poker_check": "Qazanmaq şansın təxminən %{{p}}; yoxla və gözlə.",
+    "poker_call": "Qazanmaq şansın təxminən %{{p}}; görməyə dəyər.",
+    "poker_raise": "Qazanmaq şansın təxminən %{{p}}; potu böyütmək üçün artır.",
+    "poker_allin": "Qazanmaq şansın təxminən %{{p}}; all-in etmək üçün yaxşı an."
+  },
+  "faq": {
+    "chips": {
+      "q": "Çiplər nədir və onları necə qazanıram?",
+      "a": "Çiplər oyun daxilində əyləncə vahididir. Onları xoş gəldin bonusu, gündəlik giriş mükafatı, tapşırıqlar, reklam izləmə, titullar və mövsüm mükafatları vasitəsilə qazanırsan. Masa girişləri çiplə edilir."
+    },
+    "gems": {
+      "q": "Elmaslar nədir?",
+      "a": "Elmaslar yalnız Pi ilə alınır və hədiyyələr, kosmetika, VIP və turnir girişləri üçün istifadə olunur. Onlar heç vaxt mərc kimi istifadə edilə və ya çiplərə dəyişdirilə bilməz."
+    },
+    "noBuyChips": {
+      "q": "Çip ala bilərəmmi?",
+      "a": "Xeyr. Çiplər heç vaxt satın alına, Pi-yə və ya pula dəyişdirilə, yaxud oyunçular arasında köçürülə bilməz. Ludora-da qumar yoxdur."
+    },
+    "vip": {
+      "q": "VIP mənə nə verir?",
+      "a": "Gündəlik 3000 çip giriş mükafatı, VIP nişanı və parıldayan ad, səviyyə tələbi olmadan VIP otağa giriş, aylıq xüsusi kosmetika və dördüncü gündəlik tapşırıq. Oyun daxilində üstünlük vermir."
+    },
+    "calendar": {
+      "q": "Aylıq giriş təqvimi necə işləyir?",
+      "a": "Hər gün daxil olduğun zaman bir gün irəliləyirsən; bir günü qaçırmaq onu heç vaxt sıfırlamır. 7, 14, 21 və 28-ci günlərdə sandıqlar gözləyir. Ayda 3 dəfə buraxılmış günü reklamla doldura bilərsən."
+    },
+    "titles": {
+      "q": "Titullar necə işləyir?",
+      "a": "Qazandığın oyunlara əsasən hər oyunda Çaylaqdan Əfsanəyə qədər yüksəlirsən. Titullar daimidir; bot masaları və eyni oyunçulara qarşı həddindən artıq təkrar qələbələr sayılmır."
+    },
+    "friends": {
+      "q": "Necə dost əlavə edə bilərəm?",
+      "a": "Masada və ya otaqda bir oyunçuya toxun və “Dost əlavə et” seç, yaxud Sosial > Axtar bölməsindən ləqəbi ilə tap. Mesajlaşma yalnız dostlar arasındadır."
+    },
+    "report": {
+      "q": "Birini necə şikayət edə bilərəm?",
+      "a": "Oyunçunun kartında “Şikayət et” düyməsinə toxun və kateqoriya seç. Şikayətlər məxfidir; əlaqəli mesajlar sübut kimi avtomatik əlavə olunur."
+    },
+    "block": {
+      "q": "Birini bloklayanda nə olur?",
+      "a": "Sənə mesaj göndərə, dostluq istəyi və ya hədiyyə yollaya, masanda otura və ya profil məlumatlarını görə bilməzlər."
+    },
+    "delete": {
+      "q": "Hesabımı necə silə bilərəm?",
+      "a": "Ayarlar > Hesab > “Hesabımı sil”. 30 gün ərzində tamamlanır və bu müddət ərzində ləğv edə bilərsən."
+    },
+    "bots": {
+      "q": "Botlar nədir?",
+      "a": "Bir masaya 2 dəqiqə ərzində kifayət qədər oyunçu qoşulmazsa, kompüter oyunçuları boş yerləri doldurur. Botlar həmişə “Bot” olaraq etiketlənir."
+    },
+    "disconnect": {
+      "q": "Bağlantım kəsilsə nə olar?",
+      "a": "Geri qayıtmaq üçün 60 saniyən var; vaxtın bitdikdə gedişin avtomatik edilir, sonra bot yerini tutur və fair-play xalın aşağı düşür."
+    },
+    "age": {
+      "q": "Yaş həddi varmı?",
+      "a": "Bəli, Ludora yalnız 18 yaş və yuxarı üçündür. Giriş Pi hesabı ilə edilir; doğum tarixini heç vaxt soruşmuruq."
+    },
+    "pi": {
+      "q": "Pi ilə necə daxil ola bilərəm?",
+      "a": "Tətbiqi Pi Browser-də aç və “Pi ilə daxil ol” düyməsinə toxun. Qonaq irəliləyişin Pi hesabına bağlanır."
+    },
+    "ads": {
+      "q": "Reklam izləmək məcburidirmi?",
+      "a": "Xeyr. Yalnız izləməyi seçdiyin mükafatlı reklamlar var; hbiri çip qazandırır, gündə 20-yə qədər."
+    },
+    "season": {
+      "q": "Mövsüm nədir?",
+      "a": "Hər ay hər oyun üçün mövsüm liderlər lövhəsi mövcuddur. Ayın sonunda ilk 100 nəfər mövsüm nişanı və çip qazanır; titullar təsirlənmir."
+    },
+    "clubs": {
+      "q": "Klublar necə işləyir?",
+      "a": "30 nəfərə qədər olan klub yarad və ya qoşul. Üyələrin qələbələri kluba xal qazandırır; həftənin ilk 3 klubu mükafat alır."
+    },
+    "tournaments": {
+      "q": "Turnirə necə qoşulmaq olar?",
+      "a": "Turnuvalar ekranından açıq bir turnirə qoşul. Dolduqda cütləşmə avtomatik yaranır. Mükafatlar kubok, nişan və tituldur."
+    },
+    "spectate": {
+      "q": "Masaları izləyə bilərəmmi?",
+      "a": "Bəli, “Ustadları izlə” və ya dostunun masasından izləyə bilərsən. Dostunun əlini görmək üçün onun icazəsi lazımdır."
+    },
+    "birthday": {
+      "q": "Ad günümdə nə olur?",
+      "a": "Profilinə gün və ayı daxil etsən, ad günü səhəri hədiyyə çip və almaz, həmçinin 24 saatlıq xüsusi çərçivə və party papaq qazanarsan."
+    },
+    "invite": {
+      "q": "Dost dəvət mükafatı nədir?",
+      "a": "Dəvət kodunla qoşulan dostun 5 oyun tamamlayanda sən 2.000 çip + 5 almaz, o isə 2.000 çip qazanır."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti, 52-lik dəstə ilə 2 və ya 4 nəfərlə (4 nəfər komanda şəklində də oynaya bilər) oynanan kart toplama oyunudur.",
+      "steps": [
+        "Əvvəlcə ortaya 4 kart qoyulur, ən üstteki açıq olur; hər oyunçuya 4 kart paylanır.",
+        "Oyunçular növbə ilə bir kart atırlar. Atılan kart ortadakı ən üst kartla eyni dəyərdədirsə, yığının hamısı götürülür.",
+        "Vale (J) həmişə yığını alır.",
+        "Ortada tək kartı eyni kartla götürmək Pişti-dir (10 xal); Vale ilə Vale pişti olarsa 20 xaldır.",
+        "Əllər bitdikdə yenidən 4 kart paylanır; dəstə bitdikdə qalan kartları ən son kartı alan oyunçu götürür.",
+        "Masa yaradılarkən oyun sayı seçilir (1, 3, 5, 9 və ya 13 əl); son əldən sonra ən çox xal toplayan qalib gəlir."
+      ],
+      "scoring": [
+        [
+          "Hər As",
+          "1"
+        ],
+        [
+          "Hər Vale",
+          "1"
+        ],
+        [
+          "Karo 10-luğu",
+          "3"
+        ],
+        [
+          "Şana 2-si",
+          "2"
+        ],
+        [
+          "Ən çox kartı alan",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Vale ilə Vale pişti",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla iki nəfərlik, 15-ər pul və iki zər ilə oynanan bir yarış oyunudur.",
+      "steps": [
+        "Zərlər serverdə təhlükəsiz şəkildə atılır; cüt atsan dörd gediş edərsən.",
+        "Pullar zarlardaki rəqəmlər qədər irəliləyir; rəqibin iki və ya daha çox pulu olan xanaya getmək olmaz.",
+        "Tək qalan pul qırıla bilər və bara gedir; bardakı pul əvvəlcə oyuna girməlidir.",
+        "Bütün pulların evindədirsə, onları yığmağa başlayırsan.",
+        "Etdiyin heç bir gediş yoxdursa, növbə avtomatik olaraq keçir.",
+        "Oyunun uzunluğu masa yaradılarkən seçilir (1, 3, 5, 9 və ya 13 xal)."
+      ],
+      "scoring": [
+        [
+          "Normal qələbə",
+          "1 xal"
+        ],
+        [
+          "Mars (rakib heç bir pul yığmadan)",
+          "2 xal"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey 4 nəfərlə 106 daşla oynanır: 4 rəng, 1–13 arası iki dəst və 2 sahte okey.",
+      "steps": [
+        "İndikator daşı açılır; onun bir üstündəki daş okey olur və joker rolunu oynayır. Sahte okey isə okey daşının yerini tutur.",
+        "Hər oyunçuya 14 daş (başlayan oyunçuya 15) paylanır.",
+        "Növbə ilə ortadan daş çəkir və ya sol qonşunun atdığı daşı götürüb, sonra bir daş atırsan.",
+        "Əlin tamamilə seriyalardan (eyni rəng, ardıcıl) və qruplardan (eyni rəngdə olmayan eyni nömrələr) ibarət olanda, son daşını ataraq bitirirsən.",
+        "Həmçinin 7 cüt ilə də bitə bilərsən.",
+        "Gösterge daşını ilk turda göstərmək bonus qazandırır.",
+        "Hər kəs 20 xalla başlayır. Oyun seçilmiş əl sayı (1, 3, 5, 9 və ya 13) oynandıqda və ya bir oyunçu 0 xala çatdıqda bitir; ən yüksək xal qazanan olur."
+      ],
+      "scoring": [
+        [
+          "Normal bitiş",
+          "Rəqiblər -2"
+        ],
+        [
+          "Okeylə bitirmək",
+          "Rəqiblər -4"
+        ],
+        [
+          "Cütlə bitiş",
+          "Rəqiblər -4"
+        ],
+        [
+          "Cüt + okey ilə bitiş",
+          "Rəqiblər -8"
+        ],
+        [
+          "Göstəricini göstərmə",
+          "Rəqiblər -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey klassik okey qaydaları ilə oynanılır; masanın mərkəzində əllər boyu böyüyən bir çanak və onun vuruğu var.",
+      "steps": [
+        "Hər əlin əvvəlində hər kəs çanağa bir pay qoyur.",
+        "Okey ataraq və ya cütlə bitən oyunçu çanağı sındırır və hamısını qazanır.",
+        "Normal bitişdə və ya dəstə bitdikdə çanak növbəti ələ keçir, vurğun bir vahid artır (maksimum ×5).",
+        "Çanağı yıran hər rəqibdən pay × (vurğun − 1) qədər əlavə çip alır.",
+        "Okeyi yerə atan çanağa bir pay cəza qoyur.",
+        "Biri 0 xala düşəndə oyun bitər; ən çox çipi olan qazanır.",
+        "Digər qaydalar klassik Okey ilə eynidir."
+      ],
+      "scoring": [
+        [
+          "Okey ilə bitiş",
+          "Çanak + vurğun bonusu"
+        ],
+        [
+          "Cütlə bitiş",
+          "Çanak + vurğun bonusu"
+        ],
+        [
+          "Cüt + okey",
+          "Hər rəqibdən əlavə 1 pay"
+        ],
+        [
+          "Rəng okey",
+          "Qazanc ×2"
+        ],
+        [
+          "Göstərici",
+          "Çanağın yarısı"
+        ],
+        [
+          "Okeyi yerə atmaq",
+          "Çanağa 1 pay cəza"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey 4 nəfərlə (tək və ya cütlü) 106 daşla oynanır; məqsəd ən az cəza xalı ilə bitirməkdir.",
+      "steps": [
+        "Göstərici və okey daşı təyin olunur; okey joker rolunu oynayır.",
+        "İlk açılışın üçün dəstlərin cəmi ən az 101 olmalı və ya ən az 5 cütlə açmalısan.",
+        "Açdıqdan sonra özünün və rəqiblərin açdığı perlərə işləmə edə bilərsən.",
+        "Yandan aldığın daşı həmin turda istifadə etməlisən.",
+        "Əlini bitirən qazanır; əlində qalan daşlar cəza xalı yazır.",
+        "Hər əlin sonunda xal cədvəli göstərilir; masada seçilən əl sayı (1, 3, 5, 9 və ya 13) bitdikdə ən az xalı olan qazanır.",
+        "Masadakı perə işlənə bilən daşı (bitiş daşı xaric) və ya okeyi yerə atan, əlini açıb-açmamasından asılı olmayaraq 101 cəza xalı alır.",
+        "Yardımlı masada işlənən daşlar yaşıl, açılabilən perlər qızılı çərçivə ilə parıldayır və cəzalı atışda təsdiq soruşulur. Yardımsız masada bu xəbərdarlıqlar yoxdur."
+      ],
+      "scoring": [
+        [
+          "Əlini bitirən",
+          "-101"
+        ],
+        [
+          "Heç aça bilməyən",
+          "+202"
+        ],
+        [
+          "Açan, əlində qalan daşlar",
+          "Daşların cəmi"
+        ],
+        [
+          "Okey ataraq bitiş",
+          "Xallar ×2"
+        ],
+        [
+          "Cütlə və ya əldən bitiş",
+          "Xallar ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "İhaleli Batak dörd nəfərlə, hər kəs öz adına oynanır. Məqsəd ihaləni alıb tutdurmaq və ya ihaləni alanı batırmaqdır.",
+      "steps": [
+        "Rəngin yoxdursa koz atmalısan; koz qırılmadan koz açıla bilməz.",
+        "Hər kəs bir dəfə söz alır: daha yüksək bir ihale və ya Pas.",
+        "İhaləni alan kozu seçir və ilk kartı atır.",
+        "Rəngə uyğun gəlmək və keçə bilirsənsə böyük kart atmaq məcburidir.",
+        "Əlində o rəngdən yoxdur? Koz atmalısən; koz qırılmayana qədər koza çıxmaq olmaz.",
+        "Əli ən böyük kart və ya ən böyük koz alır."
+      ],
+      "scoring": [
+        [
+          "İhaləni tutdurmaq",
+          "Aldığın əl qədər +"
+        ],
+        [
+          "İhaləni tutduramamaq",
+          "İhalə qədər − (batar)"
+        ],
+        [
+          "Digər oyunçular",
+          "Aldıqları əl qədər +"
+        ],
+        [
+          "Oyun sonu",
+          "Ən yüksək cəm qazanır"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em, 2 bağlı kart və ortadakı 5 açıq kartla ən yaxşı əli qurmağa və ya rəqibləri pas keçirməyə əsaslanır.",
+      "steps": [
+        "Dealer-in solundakı kiçik kör, onun solundakı böyük kör qoyur.",
+        "Hər kəsə 2 bağlı kart; ilk mərc turu.",
+        "Flop: ortaya 3 kart, mərc turu.",
+        "Turn: 4-cü kart, mərc turu.",
+        "River: 5-ci kart, son mərc turu.",
+        "Qalanlar kartlarını açır, ən yaxşı 5-li əl potu qazanır."
+      ],
+      "scoring": [
+        [
+          "Royal Floş",
+          "Ən yaxşı əl"
+        ],
+        [
+          "Streyt-Floş",
+          "Eyni xətdə ardıcıl rəngli kartlar"
+        ],
+        [
+          "Kare",
+          "4 eyni dəyər"
+        ],
+        [
+          "Ful",
+          "Üçlü + cüt"
+        ],
+        [
+          "Rəng",
+          "5 eyni rəng"
+        ],
+        [
+          "Streyt",
+          "5 ardıcıl"
+        ],
+        [
+          "Üçlü",
+          "3 eyni dəyər"
+        ],
+        [
+          "İki cüt",
+          "İki cüt"
+        ],
+        [
+          "Cüt",
+          "2 eyni dəyər"
+        ],
+        [
+          "Yüksək Kart",
+          "Ən zəif"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "8 top bilardoda düz (1–7) və ya zolaqlı (9–15) toplarını səbətə salıb, sonda qara 8-i salan qazanır. Qruplar bəlli olduqda sənin topların yaşıl, rəqibin topları isə qırmızı halqa ilə göstərilir.",
+      "steps": [
+        "Masada ağ zərb topu, 1–7 düz, 9–15 zolaqlı toplar və qara 8 var.",
+        "Nişan: masaya toxun və ya sürüşdür; dəqiq nişan üçün ◀ ▶ düymələrini basılı saxla. Kəsik xətt ağ topun yolunu, halqa ilk təmas nöqtəsini, qızılı xətt isə hədəf topun gedəcəyi istiqaməti göstərir.",
+        "Vuruş: güc çubuğuna bas, sağa doğru çək və burax. Nə qədər çox çəksən, bir o qədər sərt vurarsan.",
+        "Açılış zərbəsindən sonra masa açıqdır: səbətə saldığın ilk topun qrupu (düz və ya zolaqlı) sənin olur.",
+        "Öz qrupundan top salsan, yenidən vurursan; əks halda növbə rəqibə keçir.",
+        "Faullar: ağ topun səbətə girməsi, heç bir topa dəyməmək və ya səhv qrupa (və ya 8-ə erkən) toxunmaq. Fauldan sonra rəqib \"əldə top\" hüququ qazanır: ağ topu istədiyi yerə qoyur.",
+        "Qrupunu təmizlə, sonra qazanmaq üçün 8-i sal. 8-i qrupun bitməmiş və ya faulla salsan, uduzursan. Açılışda 8 düşərsə, yerinə qaytarılır."
+      ]
+    },
+    "satranc": {
+      "intro": "Şahmatda məqsəd rəqibin şahını qaçamayacağı şəkildə təhdid etməkdir (şah mat). Botla 3 səviyyədə, eyni cihazda iki nəfər və ya onlayn masada oynaya bilərsən.",
+      "steps": [
+        "Daşına toxun, gedə biləcəyi xanalar nöqtələrlə göstərilir (alacağın daşlar halqa ilə). Hədəf xanaya toxun və ya daşı sürüyüb burax.",
+        "Şah: istənilən istiqamətdə bir xana. Vezir: düz və ya diaqonal istənilən məsafəyə. Kale: düz. Fil: diaqonal. At: \"L\" şəklində, daşların üstündən tullanır. Piyon: irəli bir xana (ilk gedişdə iki), diaqonal alır.",
+        "Rok: şah və kale hələ hərəkət etməyibsə, aralarındakı xanalar boşdursa və şah təhlükədən keçmirsə, şahı kaleyə tərəf iki xana hərəkət etdir; kale yanından tullanır.",
+        "Keçid: rəqib piyon iki xana irəliləyib piyonunun yanında dayanarsa, dərhal növbəti gedişdə onu arxa diaqonal üzrə ala bilərsən.",
+        "Təzələnmə: son xəttə çatan piyon vezir, kale, fil və ya ata çevrilir; seçim pəncərəsi açılır.",
+        "Şahın təhdid altındadırsa (şah), bu təhlükəni aradan qaldırmalısan. Əgər edə bilmirsənsə, bu matdır və oyun bitir.",
+        "Heç-heçə: pat, kifayət qədər daşın olmaması, 50 gediş qaydası və ya eyni mövqeyin üç dəfə təkrarlanması.",
+        "Onlayn masada rənglər təsadüfi seçilir və hər gediş üçün 40 saniyen var; vaxt bitərsə, sizin əvəzinizə avtomatik gediş edilir. Masadan çıxmaq oyunu uduzmaq deməkdir."
+      ],
+      "scoring": [
+        [
+          "Şah mat və ya rəqib təslim olur",
+          "Qazanırsan (pot sənindir)"
+        ],
+        [
+          "Pat, kifayət qədər daş yoxdur, 50 gediş, üçqat təkrar",
+          "Heç-heçə"
+        ],
+        [
+          "Təslim olmaq və ya masadan çıxmaq",
+          "Uduzursan"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Çarpan Rulet Avropa ruletinə (0–36) hər turda 1–5 ədəd üzərində 50x–500x ildırım çarpanları əlavə edir. Təkbaşına məşq et və ya onlayn masada digərləri ilə eyni çarxda oyna.",
+      "steps": [
+        "Çipi seç və masada bir rəqəmə və ya sahəyə toxun. İkili, üçlü, dördlü və altılı mərclər üçün rəqəmlər arasındakı xətlərə və künclərə toxun.",
+        "\"Çevir\" düyməsinə bas (və ya qum saatı düyməsi ilə avtomatik geri sayımı yandır). Mərclər bağlandı.",
+        "İldırım çaxır: 1-dən 5-ə qədər rəqəm seçilir və hər birinə 50x, 100x, 200x, 300x, 400x və ya 500x çarpan verilir.",
+        "Çarx fırlanır və top bir rəqəm üzərində dayanır. Qazanan mərclər parıldayır və uduş balansına köçürülür.",
+        "Tək mərc adətən 29:1 ödəyir. Top ildırım rəqəminə düşərsə, üzərindəki tək mərcin çarpan qədər ödəniş edər (məs. 10 çip × 100x = 1000 qazanc, mərcinlə birlikdə 1010).",
+        "İldırım yalnız tək mərclərə təsir edir. 0 düşərsə, bütün xarici mərclər (rəng, tək/cüt, 1-18/19-36, doqquzluqlar, sütunlar) uduzur.",
+        "Onlayn masada hər kəs 1000 xalla başlayır. Hər turda mərcini qoy və \"Hazırım\"a bas (mərtsiz də keçə bilərsən); hər turda maksimum 500 xal qoymaq olar.",
+        "Hər kəs hazır olduqda ildırım çaxır və çarx fırlanır. Təyin olunmuş tur sayından sonra ən yüksək xal toplayan potu qazanır."
+      ],
+      "scoring": [
+        [
+          "Tək mərc",
+          "29:1"
+        ],
+        [
+          "Tək mərc + ildırım",
+          "50:1 – 500:1"
+        ],
+        [
+          "İkili",
+          "17:1"
+        ],
+        [
+          "Üçlü",
+          "11:1"
+        ],
+        [
+          "Künc",
+          "8:1"
+        ],
+        [
+          "Altılı",
+          "5:1"
+        ],
+        [
+          "Düzine / Sütun",
+          "2:1"
+        ],
+        [
+          "Qırmızı-Qara · Tək-Cüt · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "İdarəetmə"
+  },
+  "share": {
+    "button": "Paylaş",
+    "iWon": "MƏN QAZANDIM!",
+    "text": "{{game}} masasında {{headline}} Sən də gəl, mənimlə oyna: {{link}}",
+    "saved": "Şəkil yadda saxlanıldı, mesaj kopyalandı."
+  },
+  "bug": {
+    "button": "Problem bildirişi",
+    "title": "Problem bildirişi",
+    "captured": "Cari ekran yadda saxlanıldı. İstəsən nə baş verdiyini seç və ya qısa bir qeyd əlavə et.",
+    "cat": {
+      "dondu": "Dondu",
+      "kural": "Səhv qayda",
+      "goruntu": "Görünüş xətası",
+      "baglanti": "Bağlantı kəsildi",
+      "diger": "Digər"
+    },
+    "notePh": "Qısa qeyd (istəyə görə)",
+    "send": "Göndər",
+    "cancel": "Ləğv et",
+    "thanks": "Təşəkkürlər! #{{id}} nömrəli bildiriş qəbul olundu. Düzəldildikdə burada xəbər edəcəyik.",
+    "sendFail": "Göndərilmədi. İnternet bağlantını yoxlayıb yenidən cəhd et.",
+    "mine": "Bildirişlərim ({{n}})",
+    "auto": "Avtomatik",
+    "status": {
+      "new": "gözləyir",
+      "fixing": "düzəldilir",
+      "fixed": "düzəldildi",
+      "needs_decision": "qərar gözləyir",
+      "duplicate": "artıq bildirilib",
+      "wontfix": "dəyişikliyə ehtiyac yoxdur"
+    },
+    "fixedTitle": "Bildirdiyin problem (#{{id}}) düzəldildi!",
+    "reload": "Yenilə",
+    "close": "Bağla",
+    "crashed": "Nəsə səhv getdi. Problem avtomatik olaraq bildirildi."
+  },
+  "fx": {
+    "youWon": "QAZANDIN!",
+    "nextTime": "Gələn dəfə bəxtin gətirər!",
+    "rematch": "Rövanş",
+    "playAgain": "Eyni ayarlar yeni masa",
+    "toSalon": "Salona qayıt",
+    "seeScores": "Xallara bax",
+    "addFriendHint": "Tanış olduğun oyunçuları dost olaraq əlavə et:",
+    "okeyFinish": "OKEY BİTİŞİ!",
+    "pairsFinish": "CÜFT BİTİŞ!",
+    "pairsOkeyFinish": "CÜFT + OKEY!",
+    "elden": "ƏLDƏN BİTDİ!",
+    "duses": "DÜŞEŞ!",
+    "mars": "MARS!",
+    "react": "Sürətli reaksiya",
+    "reactMute": "Reaksiyaları səssizləşdir",
+    "reactUnmute": "Reaksiyaların səsini aç",
+    "yourTurn": "Sıra səndədir!",
+    "throw": "At:",
+    "throwAt": "kimə atılsın?",
+    "teaFor": "{{name}} sənə çay ısmarladı!",
+    "autoLobby": "{{n}} saniyə sonra lobiyə qayıdılacaq",
+    "continue": "Davam et",
+    "toLobby": "Lobiyə Qayıt",
+    "continueGone": "Masa artıq açıq deyil, lobiyə qayıdılır.",
+    "noChipsToContinue": "Davam etmək üçün {{n}} çip lazımdır"
+  },
+  "league": {
+    "bronze": "Bürünc Liqa",
+    "silver": "Gümüş Liqa",
+    "gold": "Qızıl Liqa",
+    "diamond": "Almaz Liqa",
+    "master": "Usta Liqa",
+    "toNext": "{{name}} üçün {{n}} xal daha",
+    "top": "Ən üst liqadəsən!",
+    "points": "xal",
+    "how": "Onlayn qazandığın hər oyun liqa xalı verir (Acemi 1, Orta 2, Usta 3, VIP 4). Liqalar hər ayın 1-də sıfırlanır."
+  },
+  "welcome": {
+    "s1t": "Ludora'ya xoş gəldin!",
+    "s1b": "Hesabında {{n}} çip səni gözləyir. Pişti, Tavla, Okey və 101 Okey oyunlarını real oyunçularla oyna.",
+    "s2t": "Əvvəlcə lobiyə daxil ol",
+    "s2b": "\"☕ Lobiyə daxil ol\" düyməsinə toxun: kimin onlayn olduğunu, hansı masaların dolduğunu və ya boş olduğunu gör, otaqdakıların söhbətinə qoşul. Hazır olanda bir masaya əyləs və ya \"Cəld oyun\"a bas.",
+    "s3t": "Tapşırıqları bitir, çip qazan",
+    "s3b": "Hər gün yeni tapşırıqlar gəlir. Qazandıqca liqalarda irəlilə: Bürünc, Gümüş, Qızıl, Almaz, Usta.",
+    "skip": "Keç",
+    "next": "İrəli",
+    "start": "Başlayaq!"
+  },
+  "autopilot": {
+    "label": "Oyun botu",
+    "playing": "Bot oynayır",
+    "handOver": "Oyunu bota həvalə et",
+    "takeBack": "Geri götür",
+    "handOverHint": "Bot sənin əvəzinə oynayır. Oyun bitməmiş istənilən vaxt geri ala bilərsən. Qazanc/itki sənə yazılır.",
+    "takeBackHint": "Oyunu geri al və özün oynamaya davam et."
+  },
+  "net": {
+    "signal": "Bağlantı: {{n}}/4",
+    "offline": "Bağlantı yoxdur"
+  },
+  "say": {
+    "sesbes": "Şeş beş! 🎲",
+    "marsOldun": "Mars oldun! 😅",
+    "kapiKapandi": "Qapı bağlandı 🚪",
+    "pulKirildi": "Pul qırıldı 💥",
+    "zarSeni": "Zərlər səni sevir 😏",
+    "okeyBende": "Okey məndə 😏",
+    "cifteGidiyorum": "Cütə gedirəm ✌️",
+    "gosterge": "Göstərici! 👀",
+    "tasVer": "Bir daş ver gəlsin! 🙏",
+    "bitiyorum": "Bitirəm, hazır ol! 🏁",
+    "actim": "Açdım! 💪",
+    "isledim": "İşlədim ✅",
+    "cezaYedin": "Cəza aldın 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Vale məndən 🃏",
+    "yerdekilerBenim": "Yerdəkilər mənimdir 😎",
+    "kartSay": "Kartları say bakalım 🤓",
+    "sansli": "Şanslı günündəsən 🍀",
+    "ihaleBenim": "İhale mənimdir! 💪",
+    "kozCek": "Kozları çəkirəm ♠️",
+    "battin": "Görünür batısan 😏",
+    "elBenim": "Bu əl mənimdir ✋",
+    "blof": "Blöfdür bu? 🤨",
+    "gordum": "Gördüm 👀",
+    "allinGeliyor": "All-in gəlir 🔥",
+    "guzelEl": "Gözəl əl 👏"
+  },
+  "tea": {
+    "sip": "Çayından bir qurtum al",
+    "refill": "Çayı təzələ"
+  },
+  "stk": {
+    "vur": "Masaya vör",
+    "biyik": "Bığ bur",
+    "tespih": "Təsbeh",
+    "cay": "Çaya üfür",
+    "opucuk": "Daşı öp",
+    "zar": "Zər salla",
+    "dans": "Şən rəqs",
+    "terle": "Tər tök"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Hə, göstər ustalığını.",
+        "Bu masada qırx ildir oynayıram, bala.",
+        "Tələsmə, daş qaçan deyil.",
+        "Bizim vaxtımızda belə oynamazdılar."
+      ],
+      "win": [
+        "Usta ustadır, bala!",
+        "Gördünmü qəhvəxananın kralını?",
+        "Bu hələ başlanğıcdır."
+      ],
+      "lose": [
+        "Daşlar bu gün məndən küçüklər…",
+        "Saf şans, sadəcə şans!",
+        "Gələn dəfə görərsən."
+      ],
+      "big": [
+        "Al sənə!",
+        "Bax belə oynayarlar!"
+      ],
+      "ouch": [
+        "Vay be, pis deyil.",
+        "Hıh, təsadüf."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Çaylar məndən, oyun da məndən!",
+        "Bu əl mənimdir, hiss edirəm!",
+        "Bax kimlər gəlib masaya!",
+        "Ocaqçı, bura iki çay!"
+      ],
+      "win": [
+        "Hahaha! Çaylar sizdən!",
+        "Dayın hələ də formada!",
+        "Kim deyib qocalmışam?"
+      ],
+      "lose": [
+        "Olsun, növbəti əl bizimdir!",
+        "Gözüm başqa yerdə idi, vallah.",
+        "Yaxşı, yaxşı, bu səfər sən."
+      ],
+      "big": [
+        "Oho, bunu da gördük!",
+        "Gizli-gizli gülümsəyirəm!"
+      ],
+      "ouch": [
+        "Aman aman, yavaş!",
+        "Ciddi deyirsən?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Sakit ol, düşün, sonra oyna.",
+        "Hər kəs çox yaxşı gedir.",
+        "Bir çay da içərikmi?"
+      ],
+      "win": [
+        "Üzr istəyirəm, əzizlər, bu dəfə mənimdir.",
+        "Səbir qazandırır."
+      ],
+      "lose": [
+        "Təbriklər, haqq etdin.",
+        "Gözəl oyun idi, əlinə sağlıq."
+      ],
+      "big": [
+        "Hə, budur!",
+        "Səssiz və dərindən…"
+      ],
+      "ouch": [
+        "Afərin sənə!",
+        "Çox gözəl gediş."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Günün qəhvə falı",
+    "tap": "Fincanı çevir, falına baxaq",
+    "brewing": "Fincan soyuyur…",
+    "seen": "Fincanında {{s}} var",
+    "inCup": "Fincanında {{s}} gördüm.",
+    "luckyGame": "Şanslı oyunun: {{g}}",
+    "luckyNo": "Şanslı rəqəmin",
+    "note": "Fal əyləncə üçündür, oyunun nəticəsinə təsir etmir.",
+    "sym": {
+      "bird": "bir quş",
+      "road": "bir yol",
+      "fish": "bir balıq",
+      "ring": "bir üzük",
+      "mountain": "bir dağ",
+      "heart": "bir ürək",
+      "key": "bir açar",
+      "star": "bir ulduz",
+      "tree": "bir ağac",
+      "horse": "bir at",
+      "moon": "bir hilal",
+      "eye": "bir nazar boncuğu"
+    },
+    "mean": {
+      "bird": "Tezliklə gözəl bir xəbər gələcək, bəlkə də bir dostundan masa dəvəti.",
+      "road": "Qarşında uzun bir qələbə seriyası var; səbirlə oyna, yol səni zəfərə aparacaq.",
+      "fish": "Bərəkət qapındadır! Bu gün çiplərin arta bilər.",
+      "ring": "Möhkəm tərəfdaşlıq görünür; cütlü oyunlarda bəxtin gətirəcək.",
+      "mountain": "Çətin rəqib gözləyir, amma dağı aşan sən olacaqsan.",
+      "heart": "Masada dostluq var; bu gün yeni bir dost qazana bilərsən.",
+      "key": "Bağlı qapı açılır; gözlədiyin joker tile sonda gələcək.",
+      "star": "Ulduzun parıldayır! Bu gün böyük bir an yaşaya bilərsən.",
+      "tree": "Kökü dərin bir qələbə gəlir; tələsməyə ehtiyac yoxdur.",
+      "horse": "Sürətli qələbə görünür; ilk əllərdə diqqətli ol.",
+      "moon": "Gecə oyunlarında şansın yüksəkdir; ay işığı səninlədir.",
+      "eye": "Nəzər dəyməsin! Rəqiblər səni qısqanır, təmkinli ol."
+    }
+  },
+  "skill": {
+    "title": "Bacarıq xalı",
+    "cirak": "Şagird",
+    "kalfa": "Kalfa",
+    "usta": "Usta",
+    "ustabasi": "Baş usta",
+    "efsane": "Əfsanə",
+    "hint": "Sürətli oyunda səviyyəniyə yaxın rəqiblərlə qarşılaşırsan. Real oyunçulara qarşı qazandıqca artır.",
+    "none": "Hələ ki xalın yoxdur, onlayn oyna!",
+    "games": "{{n}} oyun"
+  },
+  "coachNote": {
+    "title": "Məşqçi qeydi",
+    "stat": {
+      "handsWon": "qazandığın əl",
+      "points": "xalın",
+      "score101": "cərimən/xalın",
+      "score": "skor",
+      "pisti": "pişti",
+      "hands": "əl",
+      "hits": "vurduğun pul",
+      "hitTaken": "vurulan pulun",
+      "doubles": "qoşa zər",
+      "bidsMade": "tutduğun İhale",
+      "chips": "çipin",
+      "biggestPot": "ən böyük pot"
+    },
+    "tip": {
+      "okeyWin": "Əla oyundur! Növbəti hədəf: joker tile ilə bitirib ikiqat xal qazanmaq.",
+      "okeyPairs": "Əlində 5 və ya daha çox cüt yığılırsa, qoşaya getməyi düşün; qoşa ilə bitirmək ikiqat sayılır.",
+      "okeyWatch": "Sağındakı oyunçunun yerdən götürdüyü daşları izlə; ehtiyacı olan daşı ona atma.",
+      "o101Win": "Çox yaxşı! Əldən bitməyə çalış: tək səfərdə açıb bitirmək rəqiblərə ikiqat cərimə yazır.",
+      "o101Penalty": "İşlənə bilən daşı və ya joker tile-ı atmaq cərimə yazır. Atmazdan əvvəl masadakı per кадрlarına bax.",
+      "o101Open": "101 açmaq üçün əvvəlcə yüksək daşlarla (10–13) ardıcıllıq qurmağa fokuslan; erkən açan rahat edər.",
+      "pistiWin": "Təbriklər! Çıxan kartları yadda saxla; kimin əlində nə qaldığını təxmin etmək səni yenilməz edər.",
+      "pistiWatch": "Yerdə tək kart qalanda eyni kartı atsan Pişti edərsən (10 xal). O anı gözlə!",
+      "pistiJack": "Valeni yerdə çox kart yığılanda oyna; boş masaya vale atmaq xal qaçırar.",
+      "tavlaBlots": "Pullarını tək buraxma; ikiləyərək qapı düzəlt ki, rəqib vura bilməsin.",
+      "tavlaAggro": "Cəsur oyun! Rəqibi vurub qapıları bağlamağın matçı qazandırdı.",
+      "tavlaPrime": "Ardıcıl 6 qapı qursan, rəqibinin pulu heç cür keçə bilməz. Bunu sına!",
+      "tavlaRace": "Öndəysənsə vurmağa deyil, pullarını evə qaçırmağa bax; geridə qaldıqda isə qapı qur.",
+      "batakWin": "Əla! Güclü əllərdə ihale-ni bir az daha yüksək tutaraq daha çox xal yığa bilərsən.",
+      "batakBidLow": "İhale-ni əlindəki dəqiq əllərə əsasən ver: Aslar, uzun koz və qısa rənglər.",
+      "batakTrump": "İhale-ni götürəndən sonra əvvəlcə kozları çək; rəqiblərin kozu bitdikdə böyük kartların əl götürəcək.",
+      "pokerWin": "Təbriklər! Güclü əllərdə artıraraq potu böyütməyə davam et.",
+      "pokerTight": "Hər əli oynama; zəif başlanğıc əllərində pas keçmək çiplərini qoruyar.",
+      "pokerPosition": "Dilerə yaxın oturduğunda (sonda danışanda) daha çox əl oynaya bilərsən."
+    }
+  },
+  "hall": {
+    "sign": "Ludora Qəhvəxanası",
+    "ocak": "Çay ocağı",
+    "list": "Siyahı",
+    "view": "Qəhvəxana"
+  },
+  "pass": {
+    "title": "Mövsüm Bileti",
+    "sub": "Oynadıqca mərhələləri aç və mükafatları topla",
+    "free": "Pulsuz",
+    "gold": "Qızıl",
+    "buy": "Qızıl yolu aç · 💎 {{n}}",
+    "owned": "Qızıl yol açılıb ✓",
+    "claim": "Götür",
+    "claimed": "Götürüldü",
+    "locked": "{{n}} xal",
+    "points": "Mövsüm xalın: {{n}}",
+    "next": "Növbəti mərhələ: {{n}} xal qaldı",
+    "ends": "Mövsümün bitməsinə {{n}} gün qaldı",
+    "got": "Mükafat alındı!",
+    "noGems": "Yeterli elmasın yoxdur.",
+    "legal": "Mövsüm Bileti yalnız oyun içi çiplər, elmaslar və kosmetik əşyalar verir. Real pul, Pi və ya kripto dəyəri yoxdur, Pi-yə çevrilə və ya köçürülə bilməz. Qızıl yol elmasla açılır, mövsümlə birlikdə bitir və xərclənən elmaslar geri qaytarılmır. Alınmamış mükafatlar mövsümün sonunda etibarsız olur.",
+    "item": "Əşya: {{name}}",
+    "open": "Mövsüm Bileti"
+  },
   "brand": {
     "tagline": "ONLAYN OYUN SALONU"
+  },
+  "canak": {
+    "penalty": "{{name}} joker tile-ı yerə atdı: çanağa {{n}} çip cərimə",
+    "broke": "{{name}} çanağı qırdı! +{{n}} çip (×{{m}})",
+    "carry": "Çanak növbəti tura keçdi, əmsal indi ×{{m}} olub",
+    "renk": "Rəng okey! Qazanc ikiqat artdı",
+    "mult": "Əmsal"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Maça",
+      "H": "Kupa",
+      "D": "Karo",
+      "C": "Sinek"
+    },
+    "handOf": "Əl {{n}}/{{total}}",
+    "pts": "{{n}} xal",
+    "tricksN": "{{n}} əl",
+    "cardsN": "{{n}} kart",
+    "pass": "Pas",
+    "bidTitle": "İhale ver",
+    "mustBid": "Hər kəs pas keçdi; diler olaraq ən azı 5 ihale verməlisən.",
+    "pickTrump": "Kozu seç",
+    "yourBid": "İhale növbəsi səndədir",
+    "waitBid": "{{name}} ihale verir…",
+    "waitTrump": "{{name}} kozu seçir…",
+    "waiting": "{{name}} oynayır…",
+    "highBid": "Ən yüksək ihale: {{n}}",
+    "noBidYet": "Hələ ki ihale yoxdur",
+    "made": "{{name}} ihale-ni tutdu ({{n}})!",
+    "sank": "{{name}} batdı! (ihale {{n}})",
+    "colTricks": "Əllər",
+    "colHand": "Əl xalı",
+    "colTotal": "Cəmi",
+    "rulesTitle": "Batak necə oynanır?",
+    "rules": [
+      "Dörd nəfər, hərə öz başına oynayır; hər kəsə 13 kart paylanır.",
+      "İhale: dilerin sağından başlayaraq hər kəs bir dəfə danışır, əvvəlkidən daha yüksək ihale (5-dən 13-ə qədər) deyir və ya pas keçir. Hər kəs pas keçərsə, diler ən azı 5 ihale verməlidir.",
+      "Ən yüksək ihale verən oyunçu kozu (Maça, Kupa, Karo, Sinek) seçir və ilk kartı atır.",
+      "Atılan rəngə uyğun kart atmalısan, masadakı ən böyük kartı keçə bilirsənsə, mütləq keçməlisən.",
+      "Əlində həmin rəng yoxdursa, koz atmalısan, əgər bacarırsansa daha böyük kozla üstələməlisən. Koz da yoxdursa, istənilən kartı ata bilərsən.",
+      "Kozlar kimsə tərəfindən açılana qədər yerdən atıla bilməz (əgər əlində yalnız koz qalmayıbsa).",
+      "Atılan rəngin ən böyük kartı əli qazanır, əgər koz atılıbsa ən böyük koz qazanır. Qalib növbəti kartı özü atır.",
+      "Xallama: ihale verən oyunçu ihale-ni yerinə yetirərsə götürdüyü əllər qədər xal qazanır, əks halda ihale qədər çıxılır. Digərləri götürdükləri əllər qədər xal qazanır.",
+      "Seçilmiş əl sayı bitdikdən sonra ən yüksək ümumi xala malik oyunçu qalib gəlir."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Blayndlar {{sb}}/{{bb}}",
+    "handN": "Əl {{n}}/{{max}}",
+    "busted": "Çiplərin qurtardı; masanı izləyirsən.",
+    "out": "Eləndi",
+    "waiting": "{{name}} düşünür…",
+    "wonWith": "{{name}} potu qazandı: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} potu qazandı (+{{n}})",
+    "fold": "Pas",
+    "check": "Check",
+    "call": "Gör",
+    "bet": "Mərc",
+    "raise": "Artır",
+    "raiseTo": "{{n}} et",
+    "act": {
+      "fold": "Pas",
+      "check": "Check",
+      "call": "Gördü",
+      "raise": "Artırdı",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "Yüksək Kart",
+      "pair": "Cüt",
+      "twoPair": "İki Cüt",
+      "trips": "Üçlü",
+      "straight": "Strit",
+      "flush": "Fleş",
+      "full": "Full Haus",
+      "quads": " Kare",
+      "straightFlush": "Strit Fleş",
+      "royal": "Royal Fleş"
+    },
+    "handDesc": {
+      "royal": "Eyni görüldən 10-J-Q-K-A",
+      "straightFlush": "Eyni görüldən ardıcıl 5 kart",
+      "quads": "Eyni dəyərdən 4 kart",
+      "full": "Üçlü + cüt",
+      "flush": "Eyni görüldən 5 kart",
+      "straight": "Ardıcıl 5 kart (görüş önəmli deyil)",
+      "trips": "Eyni dəyərdən 3 kart",
+      "twoPair": "İki ayrı cüt",
+      "pair": "Eyni dəyərdən 2 kart",
+      "high": "Heç biri yoxdursa ən böyük kart"
+    },
+    "ranksTitle": "Əl sıralaması (böyükdən kiçiyə)",
+    "rulesTitle": "Poker (Texas Hold'em) necə oynanır?",
+    "rules": [
+      "Hər kəs eyni miqdarda masa çipi ilə başlayır (oyun içi çipdir, real dəyəri yoxdur).",
+      "Hər əldə Dealer (D) düyməsi növbəti oyunçuya keçir. Onun solundakı kiçik kor, növbəti isə böyük kor qoyur. Korlar hər 6 əldən bir artır.",
+      "Hər kəsə 2 bağlı kart verilir. Sonra ortaya sırayla 3 kart (Flop), 1 kart (Turn) və 1 kart (River) açıq şəkildə qoyulur.",
+      "Növbən çatanda: Pas, Check (mərc yoxdursa), Gör (mərci qarşıla), Artır və ya All-In et.",
+      "Hər kəs pas keçərsə, son qalan oyunçu potu qazanır. River-dən sonra qalanlar kartlarını açır: sənin 2 kartın və ortadakı 5 kartdan yaranan ən yaxşı 5-lik əl qazanır.",
+      "All-In edən oyunçu yalnız qoyduğu qədərini qazana bilər; artığı yan pota gedir. Bərabər əllər potu bölüşdürür.",
+      "Bir oyunçudan başqa hər kəsin çipi bitdikdə və ya əl limiti bitdikdə oyun başa çatır; ən çox çipi olan qazanır."
+    ]
+  },
+  "bilardo": {
+    "solids": "Düz",
+    "stripes": "Zolaqlı",
+    "open": "Açıq masa",
+    "eightIn": "{{name}} 8-i saldı!",
+    "eightLost": "{{name}} 8-i səhv qaydada saldı!",
+    "foul": {
+      "scratch": "Faul: ağ top cibə girdi — {{opp}} üçün əldə top",
+      "noContact": "Faul: heç bir topa toxunulmadı — {{opp}} üçün əldə top",
+      "wrongFirst": "Faul: əvvəl yanlış topa vuruldu — {{opp}} üçün əldə top"
+    },
+    "assigned": "{{name}}: {{group}} toplar",
+    "respot": "8 açılışda düşdü və yerinə qaytarıldı",
+    "again": "{{name}} yenidən vurur",
+    "badSpot": "Ağ top ora qoyula bilməz",
+    "rolling": "Toplar yuvarlanır…",
+    "botThinking": "{{name}} nişan alır…",
+    "breakHint": "Açılış: ağ topu xəttin arxasına sürükleyin. Nişan al, gücü çək və burax.",
+    "ballInHand": "Əldə top: ağ topu istənilən yerə sürükleyin, sonra vurun.",
+    "goEight": "Qrupun bitdi! İndi 8-i sal.",
+    "yourShot": "Nişan almaq üçün masaya toxun, sonra güc çubuğunu çəkib burax.",
+    "restart": "Yenidən başla",
+    "restartTitle": "Oyun yenidən başlasın?",
+    "restartText": "Bu oyun bitəcək və toplar yenidən düzüləcək.",
+    "left": "Nişanı sola çevir",
+    "right": "Nişanı sağa çevir",
+    "power": "Vuruş gücü",
+    "pullToShoot": "Çək və burax",
+    "youWon": "Qazandın!",
+    "youLost": "{{name}} qazandı",
+    "wonText": "Qrupunu bitirdin və 8-i saldın. Afərin!",
+    "lostText": "Bu dəfə alınmadı. Başqa oyun?",
+    "level_easy": "Asan bot",
+    "level_normal": "Peşəkar bot",
+    "rulesTitle": "Bilardo (8 top) necə oynanır?",
+    "rules": [
+      "Masada ağ top, 1-7 düz, 9-15 zolaqlı toplar və qara 8 top olur.",
+      "Nişan: masaya toxun və ya sürükleyin; incə nişan üçün ◀ ▶ saxla. Kesik xətt ağ topun yolunu, dairə ilk təməsi, qızıl xətt isə hədəf topun gedəcəyi yeri göstərir.",
+      "Vuruş: güc çubuğuna bas, sağa çək və burax. Nə qədər çox çəksənsə, bir o qədər sərt vurarsan.",
+      "Açılışdan sonra masa açıqdır: cibə saldığın ilk topun qrupu (düz və ya zolaqlı) sənin olur.",
+      "Öz qrupunuzdan bir topu cibə salsanız yenidən vursunuz; əks halda növbə rəqibə keçir.",
+      "Faullar: ağ topun cibə düşməsi, heç bir topa dəyməməsi və ya yanlış qrupa (və ya 8-ə çox tez) vurulması. Fauldan sonra rəqib əldə top qazanır.",
+      "Qrupunu təmizlə, sonra qazanmaq üçün 8-i sal. 8-i erkən və ya faulla salsan uduzarsan. 8 açılışda düşərsə yerinə qoyulur."
+    ],
+    "oppTurn": "{{name}} nişan alır…",
+    "legendMine": "Sənin: {{group}}",
+    "legendOpp": "Rəqib: {{group}}",
+    "eightBall": "8 top"
+  },
+  "rulet": {
+    "balance": "Balans",
+    "bet": "Mərc",
+    "practice": "Məşq çipləri · real çipləriniz istifadə olunmur",
+    "noHistory": "Hələ tur yoxdur",
+    "straightPays": "Tək say {{n}}:1",
+    "spin": "Fırlat",
+    "spinning": "Fırlanır…",
+    "undo": "Geri al",
+    "clear": "Təmizlə",
+    "rebet": "Təkrar mərc",
+    "auto": "Avtomatik rejim (geri sayım)",
+    "sound": "Səs",
+    "chip": "Çip seç",
+    "noFunds": "Balans kifayət deyil",
+    "refill": "Balansı doldur",
+    "refilled": "Balans 10,000 olaraq yeniləndi",
+    "striking": "İldırım çaxır!",
+    "result": "Turun nəticəsi",
+    "youWon": "+{{n}} qazandın!",
+    "partial": "{{n}} geri qaytarıldı",
+    "noWin": "Bu tur qazanc yoxdur",
+    "strikeHit": "{{n}} ildırım nömrəsi idi: ×{{m}}",
+    "totals": "Mərc {{staked}} · Geri qayıtdı {{returned}}",
+    "next": "Yeni tur",
+    "autoNext": "avto",
+    "odd": "Tək",
+    "even": "Cüt",
+    "red": "Qırmızı",
+    "black": "Qara",
+    "column": "{{n}}-ci sütun",
+    "kind": {
+      "split": "Split",
+      "street": "Strit",
+      "corner": "Künc",
+      "line": "Altılı xətt"
+    },
+    "stats": "Statistika",
+    "statsNote": "Son {{n}} tura əsasən",
+    "hot": "İsti",
+    "cold": "Soyuq",
+    "oddEven": "Tək / Cüt",
+    "strikesWon": "Tutulan ildırımlar",
+    "best": "Ən yaxşı tur",
+    "rulesTitle": "Çarpan Rulet necə oynanır?",
+    "rules": [
+      "Çipini seç, masada rəqəmə və ya sahəyə toxun. Rəqəmlərin arasına (xətt və künclərə) toxunaraq ikili, üçlü, dördlü və altılı mərc edə bilərsən.",
+      "\"Çərxi fırlat\" düyməsinə bas (və ya qum saatı düyməsi ilə avtomatik geri sayımı aç). Mərclər bağlanır.",
+      "İldırım çaxır: 1 ilə 5 arası rəqəm seçilir və hər birinə 50x, 100x, 200x, 300x, 400x və ya 500x çarpan verilir.",
+      "Çərx fırlanır, top bir rəqəmin üzərində dayanır. Qazanan mərclər parıldayır və uduş balansına əlavə olunur.",
+      "Tək rəqəm mərci adətən 29:1 ödəyir. Top ildırımlı rəqəmə düşərsə, həmin rəqətdəki tək rəqəm mərci çarpan qədər ödəyir (məs. 10 çip × 100x = 1.000 qazanc, mərclə birlikdə 1.010).",
+      "İldırım yalnız tək rəqəm mərclərinə təsir edir. 0 düşərsə, bütün xarici mərclər (rəng, tək/cüt, 1-18/19-36, düzin, sütun) uduzur.",
+      "Bu oyun məşq çipləri ilə oynanır, hesabındakı çiplərə aidiyyəti yoxdur. Qurtararsa, pulsuz yeniləyə bilərsən."
+    ],
+    "paysTitle": "Ödənişlər (xalis qazanc : mərc)",
+    "paysList": [
+      "Tək rəqəm|29:1",
+      "Tək rəqəm + ildırım|50:1 – 500:1",
+      "İkili|17:1",
+      "Üçlü|11:1",
+      "Dördlü|8:1",
+      "Altılı|5:1",
+      "Düzin / Sütun|2:1",
+      "Qırmızı-Qara · Tək-Cüt · 1-18/19-36|1:1"
+    ],
+    "ready": " Hazıram",
+    "skip": "Bu tur pas",
+    "waiting": "Gözlənilir…",
+    "nextSoon": "Yeni tur bir azdan başlayır…",
+    "roundOf": "Tur {{n}}/{{total}}",
+    "rounds": "Turlar",
+    "roundsN": "{{n}} tur",
+    "maxBet": "Bir turda maksimum {{n}} xal qoymaq olar"
+  },
+  "satranc": {
+    "setupTitle": "Yeni Satranç oyunu",
+    "mode": "Oyun növü",
+    "vsBot": "Kompüterə qarşı",
+    "local": "İki nəfər",
+    "localHint": "Eyni cihazda növbə ilə oynayın. Taxtanı döndərmək üçün \"Çevir\" düyməsini istifadə edin.",
+    "level": "Çətinlik",
+    "levels": {
+      "easy": "Asan",
+      "normal": "Orta",
+      "hard": "Çətin"
+    },
+    "color": "Rəngin",
+    "white": "Ağ",
+    "black": "Qara",
+    "random": "Təsadüfi",
+    "start": "Başla",
+    "you": "Sən",
+    "bot": "Kompüter",
+    "thinking": "Kompüter düşünür…",
+    "yourTurn": "Sıra səndə",
+    "botTurn": "Kompüterin növbəsi",
+    "turnOf": "Sıra: {{side}}",
+    "check": "Şah!",
+    "undo": "Geri al",
+    "flip": "Çevir",
+    "resign": "Təslim ol",
+    "resignConfirm": "Təslim olmaq istədiyinə əminsən? Oyun uduzulmuş sayılacaq.",
+    "newGame": "Yeni oyun",
+    "copyPgn": "PGN-i kopyala",
+    "copied": "Gedişlər (PGN) kopyalandı",
+    "viewBoard": "Taxtaya bax",
+    "youWon": "Qazandın!",
+    "youLost": "Uduzdun",
+    "whiteWon": "Ağlar qazandı",
+    "blackWon": "Qaralar qazandı",
+    "draw": "Heç-heçə",
+    "reason": {
+      "checkmate": "Şah mat",
+      "stalemate": "Pat: qanuni gediş yoxdur və şah təhlükədə deyil",
+      "insufficient": "Mat üçün kifayət qədər daş qalmadı",
+      "fifty": "50 gediş qaydası: 50 gedişdir piyona toxunulmayıb və daş alınmayıb",
+      "threefold": "Üçqat təkrar",
+      "resign": "Təslim olma"
+    },
+    "promote": "Piyonu dəyişdir…",
+    "piece": {
+      "Q": "Vəzir",
+      "R": "Qala",
+      "B": "Fil",
+      "N": "At",
+      "K": "Şah",
+      "P": "Piyon"
+    },
+    "moves": "Gedişlər",
+    "noMoves": "Hələ ki gediş yoxdur",
+    "rulesTitle": "Satranç necə oynanır?",
+    "rules": [
+      "Gedişlərini görmək üçün daşa toxun (nöqtələr; daş almaq üçün halqalar). Hədəf xanaya toxun və ya daşı sürüşdürüb burax.",
+      "Şah: istənilən istiqamətdə bir xana. Vəzir: düz və ya diaqonal istənilən məsafəyə. Qala: düz. Fil: diaqonal. At: \"L\" şəklində, daşların üzərindən tullanır. Piyon: irəli bir xana (ilk gedişində iki), diaqonal istiqamətdə alır.",
+      "Rok: şah və qala hərəkət etməyibsə, aralarındakı xanalar boşdursa və şah təhlükədən keçmirsə, şahı qalaya tərəf iki xana hərəkət etdir; qala üzərindən tullanır.",
+      "Keçərkən alma: rəqib piyon iki xana irəliləyib piyonunun yanında dayanarsa, dərhal növbəti gedişdə onu diaqonal olaraq arxasından ala bilərsən.",
+      "Təşviq (çevrilmə): son xəttə çatan piyon vəzir, qala, fil və ya ata çevrilir; seçim pəncərəsi açılır.",
+      "Şahın hücuma məruz qalıbsa (şah), təhlükəni aradan qaldırmalısan. Əgər bacarmırsansa, bu şah matdır və oyun bitir.",
+      "Heç-heçələr: pat, kifayət qədər daşın olmaması, 50 gediş qaydası və ya eyni vəziyyətin üç dəfə təkrarlanması.",
+      "Gediş siyahısında daşlar simvollarla göstərilir (♘ at, ♗ fil, ♖ qala, ♕ vəzir, ♔ şah), \"x\" daş almaq, \"+\" şah, \"#\" isə mat deməkdir. PGN düyməsi oyunu kopyalayır."
+    ],
+    "oppTurn": "{{name}} düşünür"
   }
 }

@@ -93,12 +93,22 @@ function reconcile(prev: Assign | null, s: TavlaState): Assign {
 }
 
 function useLandscape() {
-  const get = () => typeof window !== 'undefined' && window.innerWidth > window.innerHeight;
+  const get = () => typeof window !== 'undefined'
+    && (document.documentElement.classList.contains('game-landscape-fallback') || window.innerWidth > window.innerHeight);
   const [land, setLand] = useState(get);
   useEffect(() => {
     const on = () => setLand(get());
     window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
+    window.addEventListener('orientationchange', on);
+    window.addEventListener('ludora:gameorientationchange', on);
+    window.screen.orientation?.addEventListener('change', on);
+    on();
+    return () => {
+      window.removeEventListener('resize', on);
+      window.removeEventListener('orientationchange', on);
+      window.removeEventListener('ludora:gameorientationchange', on);
+      window.screen.orientation?.removeEventListener('change', on);
+    };
   }, []);
   return land;
 }

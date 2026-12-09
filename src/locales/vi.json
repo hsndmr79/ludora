@@ -4,6 +4,10 @@
     "preparing": "Đang chuẩn bị bàn…",
     "language": "Ngôn ngữ"
   },
+  "gameAccess": {
+    "title": "Chơi trên điện thoại",
+    "message": "Mở Ludora trong Pi Browser hoặc trình duyệt di động để chơi game."
+  },
   "common": {
     "back": "Quay lại",
     "howToPlay": "Cách chơi?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Đóng"
   },
-  "nav": {
-    "main": "Menu chính",
-    "home": "Trò chơi",
-    "social": "Bạn bè",
-    "messages": "Tin nhắn",
-    "shop": "Cửa hàng",
-    "profile": "Hồ sơ"
-  },
   "home": {
+    "previewNote": "Phiên bản xem trước: Hiện tại bạn có thể đấu tập với máy. Các bàn chơi với người chơi thật sẽ sớm ra mắt.",
     "games": "Trò chơi",
     "practice": "Luyện tập",
     "inProgress": "Sắp có",
@@ -57,7 +54,32 @@
     "playOnline": "Chơi trực tuyến",
     "playOnlineDesc": "Người chơi thật cùng bàn. Sau 120 giây ghế trống sẽ có bot.",
     "learn": "Cách chơi",
-    "learnDesc": "Học luật từng bước bằng hình ảnh"
+    "learnDesc": "Học luật từng bước bằng hình ảnh",
+    "onlineIn": "{{n}} người đang online",
+    "quickPlay": "Chơi ngay",
+    "enterLobby": "Vào sảnh",
+    "batakNote": "Mọi người đấu giá một lần; người thắng đấu giá sẽ chọn chất chủ. (Điểm trong game, không có giá trị thật.)",
+    "batakSetup": "Cài đặt Batak",
+    "batakHands": "Số ván",
+    "pokerNote": "Mọi người bắt đầu với 2.000 chip trên bàn; tiền mù tăng sau mỗi 6 ván. (Chip trong game, không có giá trị thật.)",
+    "pokerSetup": "Cài đặt Poker",
+    "pokerSeats": "Bàn",
+    "gameCount": "Số ván chơi",
+    "assist": "Loại bàn",
+    "assistOn": "Có trợ giúp",
+    "assistOff": "Không trợ giúp",
+    "assistOnHint": "Các quân cờ có thể đánh sẽ phát sáng, nước đi rủi ro sẽ được hỏi lại, và bạn sẽ được cảnh báo về các phỏm trên tay.",
+    "assistOffHint": "Không có cảnh báo hay làm nổi bật; hình phạt vẫn được áp dụng. Dành cho người chơi có kinh nghiệm.",
+    "bannerAlt": "Phòng game Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker và Bilardo",
+    "deck_osmanli": "Ottoman",
+    "bilardoSetup": "Bàn Bilardo",
+    "bilardoNote": "Bida 8 bóng 2 người chơi. Nếu không ai vào, bot sẽ tự động ngồi vào sau 2 phút.",
+    "satrancSetup": "Bàn Satranç",
+    "satrancNote": "Cờ vua 2 người. Màu quân được bốc thăm ngẫu nhiên; bạn có 40 giây mỗi nước đi. Nếu không có đối thủ vào, bot sẽ tự động ngồi vào sau 2 phút.",
+    "satrancDesc": "2 người · 40 giây mỗi nước",
+    "ruletSetup": "Bàn Rulet nhân hệ số",
+    "ruletNote": "Mọi người ngồi vào bàn với 1.000 điểm và đặt cược vào cùng một vòng quay. Tối đa 500 điểm mỗi vòng. Khi hết vòng, điểm cao nhất sẽ thắng çanak. Bot sẽ lấp đầy ghế trống sau 2 phút.",
+    "rights": "Bảo lưu mọi quyền."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Mở bài với 101 điểm, gắn thêm quân, tránh điểm phạt."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Kết thúc bằng okey hoặc ù đôi để đập vỡ çanak đang lớn dần."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Thắng đấu giá, chọn chất chủ và ăn các ván."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: bluff và hốt çanak."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8 bóng: ngắm bắn, chỉnh lực, thu gom nhóm của bạn và đưa bóng số 8 xuống lỗ."
+    },
+    "rulet": {
+      "name": "Rulet",
+      "desc": "Rulet châu Âu + sét đánh: nhân tới 500x cho các con số may mắn."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Đấu với đối thủ trực tuyến hoặc máy tính với 3 cấp độ."
     }
   },
-  "gate": {
-    "welcome": "Chào mừng đến Ludora!",
-    "intro": "Chơi Pişti, Tavla (backgammon), Okey và 101 Okey cùng các Pioneer khắp thế giới.",
-    "adult": "Ludora chỉ dành cho người từ 18 tuổi trở lên.",
-    "noGambling": "Không cờ bạc: không trò chơi nào thắng hay thua tiền thật hoặc Pi.",
-    "chips": "Chip không thể mua, đổi sang Pi hay tiền, hoặc chuyển cho người khác.",
-    "acceptTerms": "Tôi đã đọc và chấp nhận",
-    "acceptPrivacy": "Tôi đã đọc và chấp nhận",
-    "continue": "Chấp nhận và tiếp tục"
+  "pisti": {
+    "you": "Bạn",
+    "yourTeam": "Đội của bạn",
+    "otherTeam": "Đội đối thủ",
+    "target": "Mục tiêu",
+    "deck": "Bộ bài",
+    "emptyPile": "Bàn trống",
+    "pisti": "PİŞTİ",
+    "taken": "Đã ăn",
+    "tapAgain": "Chạm lần nữa để đánh",
+    "yourTurn": "Lượt của bạn",
+    "waiting": "{{name}} đang đánh…",
+    "gameOver": "Kết thúc ván",
+    "handOver": "Ván {{n}} đã kết thúc",
+    "youWon": "Bạn thắng! 🎉",
+    "winnerIs": "Người thắng: {{name}}",
+    "playAgain": "Chơi lại",
+    "nextHand": "Ván tiếp theo",
+    "rulesTitle": "Cách chơi Pişti",
+    "rules": [
+      "4 lá bài được đặt ở giữa (lá trên cùng lật ngửa) và mỗi người chơi nhận 4 lá bài. Khi hết bài trên tay, chia thêm 4 lá từ bộ bài.",
+      "Đến lượt, đánh một lá bài. Nếu nó trùng số với lá trên cùng ở giữa, bạn ăn toàn bộ chồng bài.",
+      "Lá J (Bồi) luôn ăn toàn bộ chồng bài.",
+      "Ăn một lá đơn bằng lá cùng số là PİŞTİ: 10 điểm. Lá J ăn J đơn: 20 điểm.",
+      "Điểm: mỗi lá A và J tính 1 điểm, 10 rô tính 3 điểm, 2 nhép tính 2 điểm. Bên nào có nhiều bài nhất nhận 3 điểm.",
+      "Khi hết bộ bài, người ăn cuối cùng sẽ nhận các lá còn lại trên bàn.",
+      "Sau số ván đã chọn (1, 3, 5, 9 hoặc 13), bên nào nhiều điểm nhất sẽ thắng.",
+      "Mẹo: các lá bài có thể ăn sẽ phát sáng nhẹ. Chạm một lần để nhấc lên, chạm lần nữa để đánh."
+    ],
+    "leaveTitle": "Rời bàn chơi?",
+    "leaveText": "Tiến trình trong trò chơi luyện tập này sẽ không được lưu.",
+    "leave": "Rời khỏi",
+    "score": {
+      "cards": "Bài",
+      "aces": "Lá A",
+      "jacks": "Lá J",
+      "tenOfDiamonds": "10 rô",
+      "twoOfClubs": "2 nhép",
+      "majority": "Nhiều bài nhất",
+      "pistiPoints": "Pişti",
+      "hand": "Ván này",
+      "total": "Tổng"
+    }
   },
-  "blocked": {
-    "ageTitle": "Truy cập bị từ chối",
-    "age": "Bạn bị từ chối truy cập các trò chơi này vì bạn chưa đủ 18 tuổi.",
-    "suspendedTitle": "Tài khoản tạm thời bị khóa",
-    "suspended": "Tài khoản của bạn bị khóa một thời gian do vi phạm quy tắc cộng đồng.",
-    "reasonHint": "Tài khoản sẽ tự mở lại khi hết thời hạn.",
-    "appeal": "Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại:",
-    "send": "Gửi khiếu nại",
-    "appealSent": "Đã nhận khiếu nại, chúng tôi sẽ xem xét sớm."
+  "tavla": {
+    "you": "Bạn",
+    "bot": "Bot",
+    "botName": "Tavla Bot",
+    "pip": "Số bước còn lại",
+    "matchTo": "Đấu đến {{n}} điểm",
+    "roll": "Đổ xí ngầu",
+    "undo": "Hoàn tác",
+    "pickChecker": "Chạm vào một quân cờ, rồi chạm vào ô đích. Chạm hai lần để đi bằng viên xí ngầu lớn hơn.",
+    "pickTarget": "Chạm vào điểm đến",
+    "botThinking": "Bot đang đi…",
+    "opening": "Xí ngầu mở màn: Bạn {{me}} – Bot {{bot}}. {{who}} đi trước!",
+    "youPass": "Không còn nước đi hợp lệ, mất lượt.",
+    "botPass": "Bot không có nước đi hợp lệ, đến lượt bạn.",
+    "rotateHint": "Để chơi game thoải mái hơn, hãy xoay điện thoại sang chiều ngang.",
+    "gameOver": "Ván {{n}} kết thúc",
+    "matchOver": "Trận đấu kết thúc",
+    "youWonGame": "Bạn đã thắng ván này!",
+    "botWonGame": "Bot đã thắng ván này.",
+    "mars": "MARS! (2 điểm)",
+    "youWonMatch": "Bạn đã thắng trận đấu! 🏆",
+    "botWonMatch": "Bot đã thắng trận đấu.",
+    "nextGame": "Ván tiếp theo",
+    "rulesTitle": "Cách chơi Tavla (cờ thỏ cáo)",
+    "rules": [
+      "Mỗi người chơi có 15 quân cờ. Hãy đưa tất cả về bàn nhà của bạn và nhấc chúng ra khỏi bàn cờ. Nhà của bạn là 6 điểm ở góc dưới bên phải (góc dưới bên trái ở màn hình dọc).",
+      "Đổ xí ngầu đến lượt bạn và di chuyển quân cờ theo các số hiện ra. Xí ngầu đôi (VD: 4-4) được đi bốn lần.",
+      "Bạn không thể đặt cờ vào điểm có từ 2 quân cờ của đối thủ trở lên.",
+      "Đi vào một quân cờ đơn của đối thủ sẽ đá văng nó; quân cờ đó ra thanh chắn giữa và phải đi vào lại trước khi chủ nhân của nó có thể di chuyển quân khác.",
+      "Bạn phải sử dụng càng nhiều xí ngầu càng tốt. Nếu chỉ đi được một viên, bạn phải dùng viên lớn hơn.",
+      "Khi tất cả quân cờ đã về nhà, bạn có thể bắt đầu nhấc chúng ra.",
+      "Nhấc tất cả quân cờ ra trước khi đối thủ kịp nhấc quân nào là thắng Mars (MARS) trị giá 2 điểm.",
+      "Ai đạt số điểm đã chọn (3, 5 hoặc 7) trước sẽ thắng trận đấu.",
+      "Cách đi: chạm vào quân cờ, rồi chạm vào ô đích đang phát sáng. Đi nhầm ư? Nhấn \"Hoàn tác\"."
+    ],
+    "openingVs": "Xí ngầu mở màn: Bạn {{me}} – {{oppName}} {{opp}}. {{who}} đi trước!",
+    "oppPass": "{{name}} không có nước đi hợp lệ, đến lượt bạn.",
+    "oppPlaying": "{{name}} đang đi…",
+    "wonGameBy": "{{name}} đã thắng ván này.",
+    "wonMatchBy": "{{name}} đã thắng trận đấu."
+  },
+  "okey": {
+    "you": "Bạn",
+    "modeClassic": "Okey Cổ Điển",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Ván {{n}}",
+    "chips": "chip",
+    "pointsN": "{{n}} điểm",
+    "tilesN": "{{n}} quân",
+    "pile": "Chồng bài rút",
+    "indicator": "Quân chỉ thị",
+    "pot": "Hũ thưởng",
+    "discardHere": "Bỏ bài vào đây",
+    "waiting": "{{name}} đang đi…",
+    "drawHint": "Nhấn đúp vào chồng bài hoặc quân bài ở góc dưới bên trái",
+    "discardHint": "Nhấn đúp vào quân bài để bỏ đi, hoặc kéo nó xuống góc dưới bên phải",
+    "discardHint2": "Nhấn \"Bỏ\" hoặc chạm vào góc dưới bên phải",
+    "canFinish": "Bài của bạn đã hoàn thành! Kéo quân bài phát sáng vào giữa hoặc chọn nó và nhấn \"Ù\"",
+    "dropToFinish": "Kéo quân bài vào đây để ù",
+    "notComplete": "Bài của bạn chưa hoàn thành.",
+    "arrangeRuns": "Xếp dây",
+    "arrangePairs": "Xếp đôi",
+    "show": "Hiện quân chỉ thị",
+    "discard": "Bỏ",
+    "finish": "Ù",
+    "shown": "{{name}} đã lật quân chỉ thị!",
+    "handOver": "Ván {{n}} đã kết thúc",
+    "gameOver": "Trò chơi kết thúc",
+    "drawHand": "Hết bài, ván đấu hòa.",
+    "youFinished": "Bạn đã ù ván bài! 🎉",
+    "finishedBy": "{{name}} đã ù ván bài.",
+    "potWon": "{{name}} đã thắng hũ thưởng: {{n}} chip",
+    "youWonGame": "Bạn đã thắng trò chơi! 🏆",
+    "wonGame": "{{name}} đã thắng trò chơi.",
+    "kind": {
+      "normal": "Ván thắng thường: người khác −2",
+      "okey": "Ù bằng cách bỏ joker: người khác −4",
+      "pairs": "Ù bằng đôi: người khác −4",
+      "pairsOkey": "Đôi + bỏ joker: người khác −8"
+    },
+    "rulesTitle": "Cách chơi Okey",
+    "rulesTitleCanak": "Cách chơi Çanak Okey",
+    "rules": [
+      "Có 106 quân bài: 4 màu (đỏ, đen, xanh dương, vàng) được đánh số từ 1–13, mỗi loại có hai quân, cộng thêm 2 joker giả. Mỗi màu cũng có một hình nhỏ riêng dành cho người mù màu.",
+      "Quân bài ngay trên quân chỉ thị (cùng màu, số+1) là JOKER (okey) và có thể thay thế cho bất kỳ quân bài nào. Joker giả (quân cỏ 4 lá) thay thế chính cho quân okey.",
+      "Người chơi đầu tiên nhận 15 quân, những người khác 14 quân. Đến lượt bạn, hãy rút từ giữa hoặc lấy quân bài cuối cùng do người bên trái bạn bỏ ra, sau đó bỏ đi một quân.",
+      "Xếp 14 quân bài của bạn thành các bộ: dây (cùng màu, ít nhất 3 quân liên tiếp; cho phép 12-13-1) hoặc nhóm (cùng số, khác màu, 3 hoặc 4 quân). Bạn cũng có thể ù với 7 đôi.",
+      "Khi bài của bạn hoàn thành, hãy bỏ quân bài cuối cùng vào giữa để ù. Ù bằng cách bỏ joker hoặc ù đôi sẽ được tính điểm thưởng.",
+      "Nếu bạn cầm một bản sao của quân chỉ thị, hãy nhấn \"Hiện quân chỉ thị\" ở lượt đầu tiên để nhận thưởng.",
+      "Mọi người bắt đầu với 20 điểm; khi có người ù, những người khác sẽ bị trừ điểm. Khi ai đó đạt 0 điểm, trò chơi kết thúc và người có điểm cao nhất sẽ thắng.",
+      "Khay: kéo các quân bài đến bất kỳ vị trí nào bạn thích. \"Xếp dây\" và \"Xếp đôi\" sẽ sắp xếp chúng tự động."
+    ],
+    "rulesCanak": [
+      "Trong Çanak Okey, mỗi người đóng góp một phần vào hũ thưởng ở đầu mỗi ván.",
+      "Ù bằng cách bỏ joker hoặc ù đôi sẽ phá hũ và giành toàn bộ hũ thưởng. Hiển thị quân chỉ thị sẽ thắng một nửa.",
+      "Sau khi ù thông thường (hoặc khi hết bài rút), hũ thưởng được chuyển sang ván sau và hệ số nhân tăng lên: ×2, ×3… tối đa ×5. Người phá hũ cũng nhận phần đóng góp × (hệ số nhân − 1) từ mỗi đối thủ.",
+      "Ù đôi + joker lấy thêm một phần từ mỗi đối thủ. Bỏ joker sẽ bị phạt một phần vào hũ thưởng.",
+      "Joker màu: nếu mọi quân bài trong ván bài hoàn thành của bạn đều có màu của quân chỉ thị, tiền thưởng của bạn sẽ được nhân đôi.",
+      "Trò chơi kết thúc khi ai đó giảm xuống 0 điểm; người chơi có nhiều chip nhất sẽ thắng."
+    ],
+    "dblDraw": "Nhấn đúp vào chồng bài để rút",
+    "dblTake": "Nhấn đúp vào quân bài bị bỏ để lấy nó",
+    "okeyArrived": "★ Bạn đã nhận được một joker!",
+    "okeyArrived2": "★★ Bạn đã nhận được cả hai joker!"
+  },
+  "o101": {
+    "handOf": "Ván {{n}} / {{total}}",
+    "score": "{{n}} điểm",
+    "noMelds": "Chưa có ai mở bài. Các bộ bài đã mở sẽ xuất hiện ở đây.",
+    "drawHint": "Nhấn đúp vào chồng bài, hoặc quân bài ở góc dưới bên trái (chỉ khi bạn sẽ dùng nó ngay bây giờ)",
+    "mustUseHint": "Bạn phải sử dụng quân bài đã lấy (màu xanh dương) trong một bộ bài ở lượt này hoặc đặt nó lại",
+    "openHint": "Các bộ trên khay của bạn: {{n}} điểm. Bạn cần 101 điểm để mở.",
+    "playHint": "Đặt bộ, thêm vào các bộ trên bàn, sau đó bỏ bài",
+    "open": "Mở ({{n}})",
+    "openPairs": "Mở đôi ({{n}})",
+    "lay": "Đặt bộ bài",
+    "return": "Đặt lại",
+    "discardPenalty": "Bỏ (+101 điểm phạt!)",
+    "opened": "{{name}} đã mở: {{n}} điểm",
+    "openedPairs": "{{name}} đã mở bằng đôi",
+    "penaltyMsg": "{{name}} đã bỏ một quân bài có thể đánh hoặc joker: +101 điểm phạt",
+    "swapPenalty": "{{name}} đã lấy joker từ trên bàn! +101 điểm cho người đã đặt nó",
+    "pileOut": "Hết bài rút; không ai ù.",
+    "normalFinish": "Ù thường",
+    "okeyFinish": "Ù bằng cách bỏ joker (×2)",
+    "pairsFinish": "Ù bằng đôi (×2)",
+    "elden": "Ù một lượt (×2)",
+    "thisHand": "Ván này",
+    "penalty": "Phạt",
+    "total": "Tổng cộng",
+    "teamWon": "Đội của bạn đã thắng! 🏆",
+    "teamLost": "Đội đối thủ đã thắng.",
+    "err": {
+      "invalidMeld": "Một trong các bộ trên khay của bạn không hợp lệ. Hãy để khoảng trống giữa các bộ.",
+      "notEnough": "Bạn cần ít nhất 101 điểm để mở.",
+      "invalidPair": "Một trong các đôi không hợp lệ.",
+      "notEnoughPairs": "Bạn cần ít nhất 5 đôi để mở bằng đôi.",
+      "mustUse": "Hãy sử dụng quân bài vừa lấy trước hoặc đặt lại.",
+      "cannotAttach": "Không thể thêm quân bài này vào bộ đó."
+    },
+    "rulesTitle": "Cách chơi 101 Okey",
+    "rules": [
+      "Mỗi người chơi nhận 21 quân bài, người đi đầu nhận 22 quân. Quân chỉ thị, joker và joker giả hoạt động như trong Okey.",
+      "Đến lượt bạn, hãy rút từ giữa. Bạn chỉ có thể lấy quân bài do người chơi bên trái bỏ ra nếu bạn sử dụng nó trong một bộ bài ở lượt này (nếu không hãy chọn \"Đặt lại\").",
+      "Để mở bài, hãy sắp xếp các bộ bài của bạn trên khay có khoảng cách giữa chúng và nhấn \"Mở\". Tổng điểm các bộ phải đạt ít nhất 101 (joker tính bằng điểm của quân bài mà nó thay thế). Hoặc mở với ít nhất 5 đôi.",
+      "Dây: cùng màu, ít nhất 3 quân liên tiếp (không cho phép 12-13-1 trong 101 Okey). Nhóm: cùng số, khác màu, 3 hoặc 4 quân.",
+      "Sau khi mở bài, chọn các quân bài và nhấn \"Đặt bộ bài\", hoặc chọn một quân bài và chạm vào một bộ trên bàn để thêm vào. Người chơi mở bằng đôi chỉ có thể đặt đôi và thêm quân.",
+      "Bạn có thể lấy joker từ một bộ trên bàn bằng cách thay thế nó bằng quân bài thật; người chơi đã đặt joker đó sẽ nhận +101 điểm phạt.",
+      "Điểm phạt (+101): bỏ một quân bài có thể thêm vào bộ trên bàn, bỏ joker. Không phạt cho quân bài ù.",
+      "Người ù được −101 điểm. Những người chưa từng mở bài nhận +202 điểm. Những người đã mở bài tính các quân bài còn lại trên tay (joker 101 điểm, mở đôi ×2). Ù bằng joker, đôi, hoặc ù một lượt sẽ nhân đôi điểm số.",
+      "Sau số ván đã chọn, tổng điểm THẤP NHẤT sẽ thắng. Ở chế độ đồng đội, đồng đội của người ù sẽ được 0 điểm cho ván đó."
+    ],
+    "dblPenalty": "Bỏ quân bài này sẽ bị phạt. Sử dụng nút bên dưới nếu bạn vẫn muốn bỏ.",
+    "layRack": "Mở bộ bài ({{n}})",
+    "layRackPairs": "Mở đôi ({{n}})",
+    "warnMelds": "Bạn có một bộ bài có thể đặt xuống",
+    "warnPairs": "Bạn có một đôi có thể đặt xuống",
+    "warnAttach": "{{n}} quân bài của bạn khớp với các bộ trên bàn — đừng bỏ chúng đi!",
+    "penTitle": "Quân bài phạt!",
+    "penAttach": "Quân bài này khớp với một bộ trên bàn. Bỏ nó đi sẽ bị phạt 101 điểm.",
+    "penOkey": "Quân bài này là joker. Bỏ nó đi sẽ bị phạt 101 điểm.",
+    "penConfirm": "Vẫn bỏ bài (+101)",
+    "openHintPlain": "Xắp xếp các bộ bài của bạn và mở ở mốc 101 điểm hoặc 5 đôi.",
+    "openPlain": "Mở bài"
+  },
+  "online": {
+    "title": "Sảnh trực tuyến",
+    "unavailable": "Trò chơi trực tuyến hiện không khả dụng.",
+    "authFailed": "Không thể đăng nhập. Vui lòng kiểm tra kết nối internet của bạn.",
+    "failed": "Đã có lỗi xảy ra, vui lòng thử lại.",
+    "roomGone": "Bàn này không còn tồn tại hoặc đã đầy.",
+    "yourName": "Tên của bạn tại bàn",
+    "namePh": "ví dụ: Alex",
+    "guestNote": "Bạn đang chơi dưới tư cách khách. Khi tính năng đăng nhập Pi được thêm vào, tài khoản của bạn sẽ sử dụng tên người dùng Pi của bạn.",
+    "continue": "Tiếp tục",
+    "hello": "Xin chào {{name}}!",
+    "changeName": "Đổi tên",
+    "createTable": "Tạo bàn",
+    "create": "Tạo",
+    "openTables": "Bàn đang mở",
+    "loading": "Đang tải…",
+    "noTables": "Hiện không có bàn nào mở. Hãy tạo một bàn và để những người khác tham gia!",
+    "tableOf": "Bàn của {{name}}",
+    "join": "Tham gia",
+    "testTip": "Mẹo: Để thử nghiệm một mình, hãy ngồi vào cùng một bàn từ điện thoại và máy tính của bạn.",
+    "botsAfter": "Những người chơi không vào trong vòng 2 phút sẽ được thay thế bằng bot.",
+    "waitingPlayers": "Đang chờ người chơi",
+    "emptySeat": "Ghế trống",
+    "botsIn": "Bot sẽ lấp đầy ghế trống sau {{n}} giây",
+    "startingNow": "Đang bắt đầu…",
+    "leaveTable": "Rời bàn",
+    "backToLobby": "Quay lại sảnh",
+    "leaveText": "Nếu bạn rời đi, bot sẽ ngồi vào chỗ của bạn.",
+    "moveFailed": "Không thể gửi nước đi; bàn đã được làm mới.",
+    "nextHandSoon": "Ván tiếp theo sẽ sớm bắt đầu… {{n}}",
+    "sec": "giây",
+    "quick": "Trận nhanh",
+    "tab": {
+      "tables": "Bàn",
+      "players": "Người chơi",
+      "chat": "Trò chuyện"
+    },
+    "private": "Bàn có mật khẩu",
+    "privateHint": "Chỉ những người biết mật khẩu mới có thể tham gia",
+    "passwordPh": "Mật khẩu 4–8 chữ số",
+    "passwordTitle": "Mật khẩu bàn",
+    "allowSpec": "Cho phép khán giả xem",
+    "sortFriends": "Bạn bè",
+    "sortLevel": "Cấp độ",
+    "noPlayers": "Hiện không có người chơi nào khác trong phòng này.",
+    "playing": "Đang chơi",
+    "idle": "Đang rảnh",
+    "newTable": "{{name}} đã mở một bàn mới!",
+    "showTables": "Xem các bàn",
+    "new": "Mới",
+    "inviteExpired": "Bàn này cần mật khẩu hoặc lời mời của bạn đã hết hạn.",
+    "inviteSalon": "Mời người chơi từ sảnh",
+    "inviteSalonHint": "Người chơi sẽ nhận được thông báo. Nhấn vào “Tham gia” để ngồi vào bàn của bạn.",
+    "noPlayersToInvite": "Hiện không có ai trong sảnh để mời.",
+    "invite": "Mời",
+    "invited": "Đã gửi",
+    "inviteSlow": "Đã gửi quá nhiều lời mời cho người chơi này, hãy đợi một chút.",
+    "inviteBlocked": "Bạn không thể mời người chơi này.",
+    "freeSeat": "Trống",
+    "tableFull": "Đầy",
+    "playingNow": "Đang chơi",
+    "watch": "Xem",
+    "onlineNow": "{{n}} người trong sảnh",
+    "onlineNone": "Hiện không có ai khác trong sảnh",
+    "allPlayers": "Tất cả",
+    "sumPlaying": "bàn đang chơi",
+    "sumWaiting": "bàn đang chờ người chơi",
+    "sitHere": "Ngồi",
+    "botsInMin": "Bot sẽ ngồi vào ghế trống trong {{t}}",
+    "spectatorsOn": "Bàn cho phép khán giả xem",
+    "spectatorsOff": "Bàn không cho phép khán giả xem",
+    "turnBadge": "LƯỢT",
+    "readyTitle": "Bàn đã đầy! Bắt đầu trò chơi chứ?",
+    "readyStart": "Bắt đầu",
+    "readyWaiting": "Bạn đã sẵn sàng, đang chờ những người khác",
+    "readyHint": "Trò chơi sẽ bắt đầu ngay khi mọi người nhấn “Bắt đầu”. Nếu không, trò chơi sẽ tự động bắt đầu khi hết giờ.",
+    "starting": "Đang bắt đầu",
+    "oppLeft": "Đối thủ của bạn đã rời bàn, bạn thắng do đối thủ bỏ cuộc!",
+    "awayBack": "Kết nối của bạn đã bị ngắt; bot đã chơi thay bạn. Bạn đã quay lại bàn.",
+    "yourTurn": "Lượt của bạn",
+    "turnOf": "Lượt của: {{name}}",
+    "filterAll": "Tất cả",
+    "filterFree": "Trống",
+    "filterFull": "Đầy",
+    "noTablesFilter": "Không có bàn nào phù hợp với bộ lọc này.",
+    "tableNo": "Bàn {{n}}",
+    "table": "Bàn",
+    "stateFull": "ĐẦY",
+    "stateFree": "TRỐNG · {{n}} chỗ",
+    "startWithBots": "Bắt đầu ngay với Bot",
+    "countdownTitle": "Bàn đã đầy! Trò chơi sắp bắt đầu",
+    "countdownHint": "Nếu có ai đó rời đi, đếm ngược sẽ dừng lại và bàn sẽ chờ người chơi mới.",
+    "inviteDeclined": "{{name}} đã từ chối lời mời",
+    "inviteClosed": "Người chơi này đã tắt tính năng nhận lời mời vào bàn.",
+    "invitedMany": "Đã gửi lời mời cho {{n}} người chơi",
+    "inviteSelected": "Mời người đã chọn ({{n}})",
+    "inviteAll": "Mời tất cả ({{n}})",
+    "invitesOff": "đã tắt lời mời"
+  },
+  "profile": {
+    "title": "Hồ sơ",
+    "guest": "Tài khoản khách (Sớm hỗ trợ đăng nhập Pi)",
+    "level": "Cấp độ {{n}}",
+    "chips": "chip",
+    "gems": "kim cương",
+    "claimDaily": "Nhận thưởng hàng ngày",
+    "calendar": "Lịch thưởng",
+    "chipsNote": "Chip chỉ dùng để giải trí trong trò chơi: không thể mua, quy đổi thành tiền hoặc Pi, hay gửi cho người khác.",
+    "nickname": "Biệt hiệu",
+    "nickPh": "Tên của bạn tại bàn",
+    "save": "Lưu",
+    "saved": "Đã lưu ✓",
+    "nickRules": "3–20 ký tự; cho phép chữ cái, số, khoảng trắng và _ . -.",
+    "avatar": "Ảnh đại diện",
+    "male": "Nam",
+    "female": "Nữ",
+    "err": {
+      "taken": "Biệt hiệu này đã được sử dụng.",
+      "profanity": "Biệt hiệu này không được phép sử dụng.",
+      "chars": "Chỉ cho phép chữ cái, số, khoảng trắng và _ . -.",
+      "length": "Biệt hiệu phải có từ 3–20 ký tự.",
+      "failed": "Không thể lưu, vui lòng thử lại.",
+      "countryWait": "Quốc gia có thể được thay đổi một lần sau mỗi 30 ngày.",
+      "realName": "Họ tên không hợp lệ (3–40 chữ cái)."
+    },
+    "titles": "Danh hiệu",
+    "toNext": "Thắng thêm {{n}} trận để nhận danh hiệu {{title}}",
+    "maxTitle": "Danh hiệu cao nhất!",
+    "record": "{{w}} Thắng · {{l}} Thua · {{p}}%",
+    "titleNote": "Danh hiệu là vĩnh viễn. Các trận thắng ở bàn bot không được tính vào danh hiệu.",
+    "badges": "Bộ sưu tập huy hiệu",
+    "trophies": "Cúp giải đấu",
+    "bdayMemories": "Kỷ niệm sinh nhật",
+    "realName": "Họ tên (tùy chọn)",
+    "realNamePh": "Ví dụ: Nguyễn Văn A",
+    "country": "Quốc gia",
+    "chooseCountry": "Chọn quốc gia",
+    "suggestCountry": "Gợi ý: {{name}} — xác nhận",
+    "showFlag": "Hiển thị cờ của tôi",
+    "showFlagHint": "Nếu tắt, biểu tượng quả địa cầu sẽ hiển thị thay thế",
+    "countryNote": "Quốc gia của bạn được gợi ý từ vùng thiết bị; vị trí của bạn không bao giờ bị thu thập. Có thể đổi một lần sau mỗi 30 ngày.",
+    "birthday": "Sinh nhật của tôi",
+    "day": "Ngày",
+    "month": "Tháng",
+    "bdayNote": "Chỉ hỏi ngày và tháng. Thông tin này được nhập một lần; việc thay đổi cần có yêu cầu hỗ trợ.",
+    "bdayChange": "Yêu cầu thay đổi",
+    "uploadPhoto": "Tải ảnh lên",
+    "removePhoto": "Xóa ảnh",
+    "photoNote": "Bạn có thể tải lên ảnh của riêng mình hoặc bất kỳ hình ảnh nào bạn thích. Ảnh sẽ được thu nhỏ về kích thước 256×256. Nếu điện thoại của bạn yêu cầu quyền truy cập thư viện hoặc máy ảnh, hãy nhấn \"Cho phép\".",
+    "photoSaved": "Ảnh của bạn đã được lưu.",
+    "photoFailed": "Tải ảnh lên thất bại.",
+    "pickGallery": "Chọn từ thư viện",
+    "takePhoto": "Chụp ảnh",
+    "photoRules": "Tôi sẽ tải lên ảnh của chính mình hoặc một hình ảnh không chứa nội dung 18+ / khiêu dâm / bạo lực / thù hận. Hình ảnh vi phạm quy định sẽ bị xóa và tài khoản của tôi có thể bị hạn chế.",
+    "photoNotImage": "Tệp này không phải là hình ảnh. Hãy chọn JPG, PNG hoặc WEBP.",
+    "photoUnreadable": "Không thể mở hình ảnh này (ví dụ: HEIC). Hãy chụp ảnh JPG hoặc tải lên ảnh chụp màn hình."
   },
   "daily": {
     "title": "Thưởng đăng nhập hằng tháng",
@@ -117,16 +509,44 @@
     "won": "Bạn thắng! +{{n}} chip",
     "lost": "Lần này chưa được · −{{n}} chip",
     "xp": "+{{n}} XP",
-    "stake": "Phí vào bàn",
     "denied": {
       "level": "Cấp độ của bạn chưa đủ. Trung cấp: 5, Cao thủ: 15, VIP: cấp 30 (thành viên VIP vào không cần cấp).",
       "chips": "Không đủ chip cho phòng này. Nhận thưởng hằng ngày, xem quảng cáo hoặc chơi phòng thấp hơn."
-    }
+    },
+    "stake": "Phí vào bàn"
+  },
+  "nav": {
+    "main": "Menu chính",
+    "home": "Trò chơi",
+    "social": "Bạn bè",
+    "messages": "Tin nhắn",
+    "shop": "Cửa hàng",
+    "profile": "Hồ sơ"
   },
   "pi": {
     "login": "Đăng nhập bằng Pi",
     "loginWhy": "Liên kết tiến độ với tài khoản Pi và nhận dấu Pioneer đã xác minh.",
     "loginFailed": "Không đăng nhập được bằng Pi. Hãy mở Ludora trong Pi Browser và thử lại."
+  },
+  "gate": {
+    "welcome": "Chào mừng đến Ludora!",
+    "intro": "Chơi Pişti, Tavla (backgammon), Okey và 101 Okey cùng các Pioneer khắp thế giới.",
+    "adult": "Ludora chỉ dành cho người từ 18 tuổi trở lên.",
+    "noGambling": "Không cờ bạc: không trò chơi nào thắng hay thua tiền thật hoặc Pi.",
+    "chips": "Chip không thể mua, đổi sang Pi hay tiền, hoặc chuyển cho người khác.",
+    "acceptTerms": "Tôi đã đọc và chấp nhận",
+    "acceptPrivacy": "Tôi đã đọc và chấp nhận",
+    "continue": "Chấp nhận và tiếp tục"
+  },
+  "blocked": {
+    "ageTitle": "Truy cập bị từ chối",
+    "age": "Bạn bị từ chối truy cập các trò chơi này vì bạn chưa đủ 18 tuổi.",
+    "suspendedTitle": "Tài khoản tạm thời bị khóa",
+    "suspended": "Tài khoản của bạn bị khóa một thời gian do vi phạm quy tắc cộng đồng.",
+    "reasonHint": "Tài khoản sẽ tự mở lại khi hết thời hạn.",
+    "appeal": "Nếu bạn cho rằng đây là nhầm lẫn, hãy gửi khiếu nại:",
+    "send": "Gửi khiếu nại",
+    "appealSent": "Đã nhận khiếu nại, chúng tôi sẽ xem xét sớm."
   },
   "legal": {
     "menu": "Pháp lý",
@@ -141,23 +561,348 @@
     "app": "Ứng dụng",
     "account": "Tài khoản",
     "sound": "Hiệu ứng âm thanh",
+    "soundHint": "Âm thanh bài, xúc xắc, quân cờ và ô gạch",
     "reduceMotion": "Giảm hoạt ảnh",
+    "reduceMotionHint": "Mượt mà hơn trên các điện thoại cũ",
     "lightTheme": "Giao diện sáng",
+    "lightThemeHint": "Chủ đề tối là mặc định",
     "tips": "Mẹo",
+    "tipsHint": "Nút gợi ý và hướng dẫn tại các bàn luyện tập",
     "globalBanners": "Thông báo chung",
+    "globalBannersHint": "Lễ kỷ niệm sinh nhật và biểu ngữ quà tặng lớn",
     "pranks": "Phản ứng trêu đùa",
-    "delete": "Xóa tài khoản"
+    "pranksHint": "Nếu tắt, sẽ không ai có thể gửi cho bạn phản ứng chơi khăm",
+    "piLinked": "Đã liên kết với tài khoản Pi: {{name}}",
+    "guestNote": "Bạn đang chơi với tư cách khách. Đăng nhập Pi sẽ mở khi ứng dụng chính thức hoạt động trên Pi.",
+    "delete": "Xóa tài khoản",
+    "deleteWarn": "Yêu cầu của bạn được xử lý trong vòng 30 ngày và bạn có thể hủy trong thời gian đó. Chip, ngọc, huy hiệu và bạn bè sẽ bị xóa vĩnh viễn.",
+    "deleteConfirm": "Có, xóa",
+    "deletePending": "Yêu cầu xóa của bạn đã được tiếp nhận và sẽ hoàn tất trong vòng 30 ngày.",
+    "deleteCancel": "Hủy yêu cầu xóa",
+    "publicLinks": "Liên kết công khai:"
+  },
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "friendReq": "Ai có thể gửi yêu cầu kết bạn cho tôi?",
+    "req_all": "Mọi người",
+    "req_fof": "Bạn của bạn bè",
+    "req_none": "Không ai",
+    "hideOnline": "Ẩn trạng thái trực tuyến của tôi",
+    "hideOnlineHint": "Bạn sẽ không xuất hiện trong danh sách người chơi trong phòng",
+    "hideChips": "Ẩn số dư chip của tôi",
+    "hideChipsHint": "Số dư của bạn được ẩn trên thẻ người chơi của bạn",
+    "handWatch": "Bạn bè có thể xem bài của tôi",
+    "handWatchHint": "Những người bạn muốn học hỏi có thể xem trực tiếp ván đấu của bạn",
+    "nickOnly": "Chỉ hiển thị biệt hiệu của tôi cho người khác",
+    "nickOnlyHint": "Tên đầy đủ của bạn vẫn được giữ riêng tư",
+    "birthdayBanner": "Tên của tôi có thể xuất hiện vào ngày sinh nhật của tôi",
+    "birthdayBannerHint": "Bạn xuất hiện trong biểu ngữ kỷ niệm toàn cầu",
+    "invites": "Lời mời vào bàn",
+    "inv_all": "Mọi người",
+    "inv_friends": "Chỉ bạn bè",
+    "inv_none": "Tắt",
+    "invitesHint": "Khi tắt, không ai có thể mời bạn vào bàn; bạn hiển thị là \"tắt mời\" trong danh sách mời."
   },
   "chat": {
     "title": "Trò chuyện",
+    "table": "Trò chuyện tại bàn",
+    "lobby": "Trò chuyện sảnh",
+    "salon": "Trò chuyện phòng {{salon}}",
+    "spectators": "Trò chuyện khán giả",
+    "open": "Mở trò chuyện",
+    "empty": "Chưa có tin nhắn. Hãy chào trước nhé!",
     "placeholder": "Nhập tin nhắn…",
     "send": "Gửi",
-    "empty": "Chưa có tin nhắn. Hãy chào trước nhé!",
-    "translate": "Dịch"
+    "readOnly": "Khán giả không thể viết trong khung trò chuyện của ván đấu.",
+    "translate": "Dịch",
+    "noTranslate": "Tính năng dịch hiện không khả dụng.",
+    "err": {
+      "muted": "Trò chuyện của bạn tạm thời bị tắt.",
+      "slow": "Chậm lại một chút nhé.",
+      "length": "Tin nhắn quá dài.",
+      "channel": "Bạn không thể viết trong đoạn chat này.",
+      "failed": "Không thể gửi tin nhắn."
+    },
+    "emoji": "Biểu tượng cảm xúc",
+    "sendGift": "Gửi quà",
+    "profile": "Hồ sơ"
+  },
+  "card": {
+    "title": "Thẻ người chơi",
+    "verified": "Pioneer đã xác minh",
+    "hiddenFlag": "Đã ẩn quốc gia",
+    "online": "Trực tuyến",
+    "offline": "Ngoại tuyến",
+    "fairPlay": "Chơi đẹp {{n}}",
+    "won": "Đã thắng",
+    "lost": "Đã thua",
+    "topGifts": "Quà nhận nhiều nhất",
+    "addFriend": "Thêm bạn bè",
+    "requestSent": "Đã gửi yêu cầu",
+    "accept": "Chấp nhận",
+    "friends": "Bạn bè",
+    "message": "Nhắn tin",
+    "msgNeedsFriend": "Bạn cần kết bạn để gửi tin nhắn.",
+    "gift": "Quà tặng / phản ứng",
+    "invite": "Mời vào bàn",
+    "invited": "Đã gửi lời mời.",
+    "block": "Chặn",
+    "unblock": "Bỏ chặn",
+    "report": "Báo cáo",
+    "err": {
+      "blocked": "Bạn không thể tương tác với người chơi này.",
+      "closed": "Người chơi này không nhận yêu cầu kết bạn.",
+      "fof": "Người chơi này chỉ nhận yêu cầu từ bạn của bạn bè.",
+      "toomany": "Bạn có quá nhiều yêu cầu đang chờ xử lý.",
+      "norequest": "Không tìm thấy yêu cầu.",
+      "slow": "Vui lòng đợi một lát.",
+      "failed": "Thao tác thất bại.",
+      "notHost": "Chỉ chủ bàn mới có thể gửi lời mời."
+    }
+  },
+  "report": {
+    "title": "Báo cáo {{name}}",
+    "note": "Mô tả ngắn (tùy chọn)",
+    "send": "Gửi báo cáo",
+    "private": "Báo cáo của bạn được giữ bí mật; người chơi kia không bao giờ biết ai đã báo cáo họ. Các tin nhắn liên quan được đính kèm tự động làm bằng chứng.",
+    "safety": "Nếu bạn cảm thấy đang gặp nguy hiểm nghiêm trọng, vui lòng gọi ngay số khẩn cấp địa phương của bạn.",
+    "thanks": "Cảm ơn bạn. Báo cáo của bạn sẽ được xem xét.",
+    "limited": "Quyền báo cáo của bạn tạm thời bị hạn chế.",
+    "cat": {
+      "sexual_harassment": "Quấy rối tình dục hoặc tấn công",
+      "sexual_abuse": "Lạm dụng tình dục",
+      "minor_inappropriate": "Hành vi không phù hợp đối với trẻ vị thành niên",
+      "underage": "Người dùng này có vẻ dưới 18 tuổi",
+      "threat": "Đe dọa",
+      "blackmail": "Tống tiền",
+      "fraud": "Gian lận",
+      "hate": "Lời lẽ thù hận",
+      "insult": "Chửi thề / xúc phạm",
+      "cheating": "Gian lận",
+      "photo": "Ảnh không phù hợp",
+      "other": "Khác"
+    }
+  },
+  "gift": {
+    "title": "Quà tặng cho {{name}}",
+    "note": "Ngọc sẽ bị trừ; người nhận sẽ không nhận được ngọc hay chip.",
+    "cardNote": "Ghi chú ngắn (tùy chọn)",
+    "sent": "Quà của bạn đã được gửi đến {{name}}!",
+    "tab": {
+      "treat": "Đãi ngộ",
+      "love": "Tình yêu",
+      "show": "Trình diễn",
+      "prank": "Trò đùa",
+      "birthday": "Sinh nhật"
+    },
+    "err": {
+      "noGems": "Không đủ ngọc.",
+      "slow": "Bạn có thể gửi cho cùng một người chơi sau mỗi 10 giây.",
+      "noPranks": "Người chơi này đã tắt các phản ứng trò đùa.",
+      "blocked": "Bạn không thể gửi quà cho người chơi này.",
+      "between": "Bạn có thể gửi quà giữa các ván khi đang xem ván đấu.",
+      "failed": "Không thể gửi."
+    },
+    "tea": "Trà",
+    "coffee": "Cà phê",
+    "water": "Nước",
+    "cocoa": "Sô-cô-la nóng",
+    "juice": "Nước ép trái cây",
+    "lemonade": "Nước chanh",
+    "cookie": "Bánh quy",
+    "icecream": "Kem",
+    "chocolate": "Sô-cô-la",
+    "cake": "Bánh ngọt",
+    "pizza": "Miếng pizza",
+    "fruit": "Đĩa trái cây",
+    "caketray": "Khay bánh",
+    "rose": "Hoa hồng",
+    "heart": "Trái tim",
+    "applause": "Tiếng vỗ tay",
+    "bravo": "Huy hiệu làm tốt lắm",
+    "bouquet": "Bó hoa",
+    "medal": "Huy chương",
+    "trophy": "Cúp",
+    "fireworks": "Pháo hoa",
+    "crown": "Vương miện",
+    "diamondShow": "Màn kim cương",
+    "punch": "Găng tay đấm bốc",
+    "pillow": "Đánh gối",
+    "tomato": "Cà chua",
+    "splash": "Tạt nước",
+    "zzz": "Buồn ngủ zzz",
+    "turtle": "Con rùa",
+    "clock": "Nhanh lên, chơi đi!",
+    "rooster": "Gà trống",
+    "bdayCard": "Thiệp chúc mừng có tên",
+    "bdayBalloons": "Chùm bóng bay có tên",
+    "bdayCake": "Bánh sinh nhật có tên",
+    "bdayFlowers": "Bó hoa",
+    "bdayFireworks": "Pháo hoa có tên",
+    "queenCrown": "Vương miện Nữ hoàng",
+    "kingCrown": "Vương miện Vua",
+    "goldThrone": "Ngai vàng",
+    "starSky": "Bầu trời đầy sao"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Bạn bè",
+      "requests": "Lời mời",
+      "search": "Tìm kiếm",
+      "lobby": "Sảnh",
+      "invite": "Mời",
+      "blocked": "Đã chặn"
+    },
+    "none": "Chưa có bạn bè nào. Chạm vào người chơi bạn gặp tại bàn để kết bạn.",
+    "inGame": "Đang chơi",
+    "incoming": "Lời mời nhận được",
+    "outgoing": "Lời mời đã gửi",
+    "noRequests": "Không có lời mời nào đang chờ.",
+    "decline": "Từ chối",
+    "cancel": "Thu hồi",
+    "searchPh": "Biệt hiệu hoặc tên Pi",
+    "search": "Tìm kiếm",
+    "notFound": "Không tìm thấy người chơi.",
+    "noBlocked": "Bạn chưa chặn ai cả.",
+    "birthdayToday": "Sinh nhật hôm nay: {{names}}",
+    "onlineList": "Trực tuyến",
+    "offlineList": "Ngoại tuyến",
+    "noneOnline": "Không có bạn bè nào trực tuyến lúc này.",
+    "noneOffline": "Tất cả bạn bè của bạn đều trực tuyến.",
+    "whereSalon": "Phòng {{salon}}",
+    "waitingAtTable": "đang đợi người chơi",
+    "playing": "đang chơi",
+    "whereSocial": "Trên trang cộng đồng",
+    "whereHome": "Trên màn hình chính",
+    "seenMin": "đã xem {{n}} phút trước",
+    "seenHour": "đã xem {{n}} giờ trước",
+    "seenDay": "đã xem {{n}} ngày trước"
+  },
+  "dm": {
+    "blocked": "Bạn không thể nhắn tin cho người này."
+  },
+  "inbox": {
+    "title": "Hộp thư",
+    "dms": "Tin nhắn riêng",
+    "markAll": "Đánh dấu tất cả là đã đọc",
+    "deleteRead": "Xóa tin đã đọc",
+    "deleteSel": "Xóa mục đã chọn ({{n}})",
+    "delete": "Xóa",
+    "select": "Chọn",
+    "empty": "Hộp thư của bạn trống.",
+    "official": "Thông báo chính thức",
+    "system": "Thông báo",
+    "supportReply": "Phản hồi hỗ trợ: {{topic}}",
+    "noFriends": "Hãy kết bạn trước để gửi tin nhắn."
+  },
+  "invite": {
+    "how": "Chia sẻ mã mời của bạn. Khi bạn bè của bạn sử dụng mã này trong lần đăng nhập đầu tiên và hoàn thành 5 ván, bạn nhận được 2.000 chip + 5 kim cương và họ nhận được 2.000 chip (tối đa 20 phần thưởng mời mỗi tháng).",
+    "share": "Chia sẻ",
+    "copied": "Đã sao chép!",
+    "shareText": "Chơi Okey, Tavla và Pişti với tôi trên Ludora nhé! Mã mời của tôi: {{code}} {{link}}",
+    "enterCode": "Mã mời của bạn bè",
+    "use": "Dùng mã",
+    "redeemed": "Đã lưu mã mời. Phần thưởng của bạn sẽ đến sau 5 ván đấu!",
+    "mine": "Bạn bè tôi mời ({{n}} thành công)",
+    "done": "Đã thưởng",
+    "progress": "{{n}}/5 ván",
+    "reward": "Phần thưởng mời của bạn đã đến!",
+    "err": {
+      "code": "Mã không hợp lệ.",
+      "done": "Bạn đã sử dụng mã mời rồi.",
+      "late": "Mã mời có thể được sử dụng trong vòng 7 ngày đầu tiên.",
+      "self": "Bạn không thể tự dùng mã của chính mình."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} mời bạn vào bàn {{game}}",
+    "join": "Tham gia",
+    "watchInvite": "{{name}} mời bạn xem ván đấu của họ",
+    "watch": "Xem",
+    "tournamentMatch": "{{name}}: trận đấu giải đấu của bạn đã bắt đầu!",
+    "go": "Đi",
+    "gift": "{{name}} đã gửi cho bạn {{gift}}",
+    "friendBirthday": "Hôm nay là sinh nhật của bạn {{name}}!",
+    "newMessage": "Bạn có tin nhắn mới",
+    "decline": "Từ chối"
+  },
+  "celebrate": {
+    "title": "Chúc mừng! Danh hiệu {{game}} của bạn: {{title}}",
+    "level": "Lên cấp: {{n}}!",
+    "achievement": "Đã mở khóa thành tựu: {{name}}",
+    "season": "Bạn đã kết thúc mùa giải {{game}} ở hạng #{{rank}}!",
+    "tournament": "Bạn là nhà vô địch giải đấu!"
+  },
+  "banner": {
+    "birthday": "🎉 Hôm nay là sinh nhật của {{to}}! {{from}} đã gửi {{gift}}.",
+    "gift": "{{from}} đã gửi {{gift}} cho {{to}}!",
+    "congrats": "Chúc mừng"
+  },
+  "bday": {
+    "happy": "Chúc mừng sinh nhật {{name}}!",
+    "frame": "Khung sinh nhật đặc biệt và mũ tiệc của bạn đã có trên hồ sơ hôm nay.",
+    "today": "Hôm nay là sinh nhật!",
+    "todayList": "Sinh nhật hôm nay",
+    "gift": "Quà sinh nhật của bạn: {{chips}} chip + {{gems}} kim cương"
   },
   "tasks": {
     "title": "Nhiệm vụ",
-    "claim": "Nhận"
+    "daily": "Nhiệm vụ hàng ngày",
+    "claim": "Nhận",
+    "anyGame": "trong bất kỳ trò chơi nào",
+    "bonus": "Hoàn thành cả ba để nhận +{{n}} kim cương.",
+    "vipExtra": "Thành viên VIP nhận được nhiệm vụ thứ tư.",
+    "resetIn": "làm mới sau {{h}}h {{m}}m",
+    "allDone": "Đã hoàn thành tất cả nhiệm vụ hôm nay!"
+  },
+  "task": {
+    "play": "Chơi {{n}} ván ({{game}})",
+    "win": "Thắng {{n}} ván ({{game}})",
+    "pisti": "Thực hiện {{n}} lần Pişti",
+    "okeyFinish": "Kết thúc {{n}} lần bằng ô okey",
+    "gift": "Gửi quà cho {{n}} bạn bè",
+    "mars": "Thực hiện {{n}} lần mars",
+    "chat": "Viết {{n}} tin nhắn",
+    "friend": "Kết thêm {{n}} bạn mới"
+  },
+  "ach": {
+    "title": "Thành tựu",
+    "firstWin": {
+      "name": "Chiến thắng đầu tiên",
+      "desc": "Thắng ván đầu tiên của bạn"
+    },
+    "firstOkey": {
+      "name": "Bậc thầy Okey",
+      "desc": "Kết thúc bằng ô okey lần đầu tiên"
+    },
+    "pisti10": {
+      "name": "Thợ săn Pişti",
+      "desc": "Thực hiện 10 lần Pişti"
+    },
+    "mars5": {
+      "name": "Chuyên gia gammon",
+      "desc": "Thực hiện 5 lần mars trong Tavla"
+    },
+    "gifts100": {
+      "name": "Trái tim hào phóng",
+      "desc": "Gửi 100 món quà"
+    },
+    "countries7": {
+      "name": "Công dân toàn cầu",
+      "desc": "Chơi với người chơi từ 7 quốc gia khác nhau"
+    },
+    "games100": {
+      "name": "Khách quen của sảnh",
+      "desc": "Chơi 100 ván"
+    },
+    "friends10": {
+      "name": "Giao lưu rộng rãi",
+      "desc": "Kết bạn với 10 người"
+    },
+    "allGames": {
+      "name": "Toàn diện",
+      "desc": "Chơi cả bốn trò chơi trực tuyến"
+    }
   },
   "title": {
     "caylak": "Lính mới",
@@ -169,7 +914,1409 @@
     "ustat": "Bậc thầy",
     "efsane": "Huyền thoại"
   },
+  "badges": {
+    "preview": "Xem trước bộ huy hiệu",
+    "general": "Danh hiệu chung",
+    "locked": "Đã khóa",
+    "earned": "Bạn đã giành được huy hiệu này!",
+    "left": "Còn {{n}} chiến thắng nữa",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Vô địch",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "Cúp giải đấu {{game}}",
+    "invite": "{{n}} lượt mời thành công",
+    "club": "Câu lạc bộ của tuần #{{rank}}",
+    "loyal": "Người chơi trung thành của tháng ({{month}})",
+    "bdaystar": "Ngôi sao sinh nhật",
+    "vipMonthly": "Quà VIP hàng tháng",
+    "cirak": "Huy hiệu Tập sự",
+    "usta": "Huy hiệu Bậc thầy",
+    "efsane": "Huyền thoại"
+  },
+  "lb": {
+    "title": "Bảng xếp hạng",
+    "season": "Mùa giải",
+    "week": "Hàng tuần",
+    "all": "Mọi thời đại",
+    "daysLeft": "{{n}} ngày",
+    "seasonEnds": "Mùa giải kết thúc sau {{n}} ngày",
+    "seasonHow": "Điểm mùa giải được tính từ các ván thắng trong tháng này: Tân binh 1, Thường xuyên 2, Bậc thầy 3, VIP 4 điểm. Bàn có bot không được tính.",
+    "myRank": "Thứ hạng của bạn: {{rank}} ({{n}})",
+    "empty": "Chưa có bảng xếp hạng. Hãy là người đầu tiên!"
+  },
+  "club": {
+    "title": "Câu lạc bộ",
+    "search": "Tìm kiếm câu lạc bộ",
+    "create": "Tạo câu lạc bộ (💎{{n}})",
+    "createTitle": "Câu lạc bộ mới",
+    "name": "Tên câu lạc bộ",
+    "emblem": "Biểu tượng",
+    "desc": "Mô tả",
+    "openJoin": "Ai cũng có thể tham gia",
+    "weekly": "Câu lạc bộ của tuần",
+    "members": "{{n}}/{{max}} thành viên",
+    "open": "Mở",
+    "closed": "Theo yêu cầu",
+    "how": "Số trận thắng của thành viên mang lại điểm cho câu lạc bộ. Cuối tuần, tất cả thành viên của top 3 câu lạc bộ sẽ nhận được chip và huy hiệu câu lạc bộ.",
+    "myClub": "Hạng #{{rank}} tuần này · {{pts}} điểm",
+    "weekRank": "Hạng tuần: {{rank}} · {{pts}} điểm",
+    "join": "Tham gia",
+    "request": "Gửi yêu cầu tham gia",
+    "joined": "Bạn đã tham gia câu lạc bộ!",
+    "requested": "Yêu cầu của bạn đã được gửi.",
+    "already": "Bạn đã ở trong một câu lạc bộ.",
+    "full": "Câu lạc bộ đã đầy.",
+    "taken": "Tên này đã được sử dụng.",
+    "badName": "Tên không được phép.",
+    "gone": "Không tìm thấy câu lạc bộ.",
+    "membersTab": "Thành viên",
+    "chat": "Trò chuyện câu lạc bộ",
+    "requests": "Yêu cầu tham gia",
+    "promote": "Bổ nhiệm phó",
+    "demote": "Hủy chức phó",
+    "kick": "Xóa",
+    "leave": "Rời câu lạc bộ",
+    "tournament": "Tạo giải đấu câu lạc bộ",
+    "weekReward": "Câu lạc bộ của bạn đã kết thúc tuần ở vị trí #{{rank}}!",
+    "role": {
+      "owner": "Chủ tịch",
+      "admin": "Phó",
+      "member": "Thành viên"
+    }
+  },
+  "tour": {
+    "title": "Giải đấu",
+    "prizes": "Giải thưởng chỉ là cúp, huy hiệu và danh hiệu; không có giải thưởng bằng tiền hoặc Pi.",
+    "create": "Tạo giải đấu",
+    "createBtn": "Tạo",
+    "none": "Hiện không có giải đấu nào mở.",
+    "join": "Tham gia",
+    "leave": "Rời đi",
+    "full": "Giải đấu đã đầy.",
+    "clubOnly": "Giải đấu này chỉ dành cho thành viên câu lạc bộ.",
+    "clubAdminOnly": "Chỉ chủ tịch hoặc phó câu lạc bộ mới có thể tạo giải đấu câu lạc bộ.",
+    "name": "Tên giải đấu",
+    "players": "{{n}} người chơi",
+    "entry": "Phí tham gia (kim cương)",
+    "free": "Miễn phí",
+    "community": "Cộng đồng (tùy chọn)",
+    "communityPh": "VD: Cộng đồng Pi Istanbul",
+    "clubOnlyOpt": "Chỉ câu lạc bộ của tôi",
+    "sponsor": "Doanh nghiệp tài trợ (quản trị viên)",
+    "clubTag": "Câu lạc bộ",
+    "round": "Vòng {{n}}",
+    "goMatch": "Đến trận của tôi",
+    "status": {
+      "open": "Đang mở đăng ký",
+      "running": "Đang diễn ra",
+      "done": "Đã kết thúc",
+      "cancelled": "Đã hủy"
+    },
+    "daily": "Cúp hàng ngày",
+    "all": "Tất cả giải đấu",
+    "dailyHint": "Tham gia miễn phí. Bắt đầu khi đủ bàn, nhà vô địch nhận {{n}} chip.",
+    "joined": "Đã tham gia"
+  },
+  "spec": {
+    "masters": "Xem các cao thủ",
+    "none": "Hiện không có bàn nào để xem.",
+    "watch": "Xem",
+    "watching": "Chế độ khán giả",
+    "watchingHand": "Bạn đang xem bài của bạn bè",
+    "inviteWatch": "Mời bạn bè xem bài của tôi",
+    "invite": "Mời",
+    "noOnlineFriends": "Không có bạn bè nào trực tuyến.",
+    "err": {
+      "closed": "Bàn này không cho phép khán giả.",
+      "seated": "Bạn là người chơi tại bàn này.",
+      "tournament": "Tính năng xem bài bị tắt trong các giải đấu.",
+      "notseated": "Người chơi không có mặt ở bàn.",
+      "noperm": "Cần sự cho phép của người chơi để xem bài của họ.",
+      "conflict": "Tính năng xem bài bị tắt vì một người bạn khác của bạn đang ở bàn này.",
+      "failed": "Không thể xem."
+    }
+  },
+  "room": {
+    "players": "Người chơi tại bàn",
+    "giftHint": "Chạm vào người chơi để xem thẻ hồ sơ, quà tặng và cảm xúc.",
+    "birthday": "Hôm nay là sinh nhật của {{name}}!",
+    "titleUp": "{{name}} giờ đã là {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Kim cương",
+      "vip": "VIP",
+      "items": "Trang trí",
+      "earn": "Kiếm chip",
+      "history": "Lịch sử"
+    },
+    "gemsNote": "Kim cương chỉ có thể mua bằng Pi và dùng cho quà tặng, đồ trang trí, VIP và vé vào giải đấu. Không bao giờ được dùng làm tiền cược tại bàn.",
+    "piSoon": "Thanh toán bằng Pi sẽ mở khi ứng dụng được duyệt trên Pi Network.",
+    "noChipSale": "Chip không bao giờ được bán. Kiếm chip bằng cách chơi, nhận thưởng hàng ngày và xem quảng cáo.",
+    "pack": {
+      "small": "Gói nhỏ",
+      "medium": "Gói vừa",
+      "large": "Gói lớn"
+    },
+    "memo": "Ludora {{n}} kim cương",
+    "gemsAdded": "Đã thêm {{n}} kim cương vào tài khoản của bạn!",
+    "noGems": "Không đủ kim cương.",
+    "owned": "Bạn đã sở hữu vật phẩm này.",
+    "vipPitch": "Với VIP: nhận thêm chip mỗi ngày, tên lấp lánh và đồ trang trí đặc biệt hàng tháng!",
+    "vipActive": "VIP của bạn đang hoạt động · còn {{n}} ngày",
+    "vipPerk": {
+      "daily": "Thưởng đăng nhập hàng ngày 3.000 thay vì 1.000 chip",
+      "badge": "Huy hiệu VIP và tên lấp lánh trên hồ sơ và bàn chơi",
+      "salon": "Vào phòng VIP không cần yêu cầu cấp độ",
+      "cosmetic": "Một món đồ trang trí VIP đặc biệt mỗi tháng",
+      "task": "Nhiệm vụ hàng ngày thứ tư"
+    },
+    "vipFair": "VIP không mang lại lợi thế trong game: bài, xúc sắc và ghép trận đều công bằng cho tất cả mọi người.",
+    "vipPlan": {
+      "week": "Hàng tuần",
+      "month": "Hàng tháng"
+    },
+    "vipBought": "Đăng ký VIP của bạn đã bắt đầu!",
+    "noAutoRenew": "Không tự động gia hạn; bạn sẽ được nhắc nhở 3 ngày trước khi hết hạn.",
+    "vipEnding": "VIP của bạn sẽ kết thúc sau {{n}} ngày",
+    "vipRenew": "Chạm để gia hạn",
+    "slot": {
+      "frame": "Khung",
+      "table": "Giao diện bàn",
+      "back": "Mặt sau bài",
+      "tile": "Kiểu thẻ",
+      "emoji": "Biểu cảm"
+    },
+    "equip": "Sử dụng",
+    "unequip": "Gỡ bỏ",
+    "equipped": "Đang được sử dụng.",
+    "unequipped": "Đã gỡ bỏ.",
+    "bought": "Đã mua!",
+    "cosmeticNote": "Đồ trang trí không bao giờ ảnh hưởng đến kết quả trò chơi.",
+    "earnPitch": "Xem một quảng cáo ngắn có thưởng tùy ý bạn để kiếm chip. Không có quảng cáo bắt buộc.",
+    "adsSoon": "Quảng cáo thưởng sẽ mở khi ứng dụng được chấp nhận vào Mạng lưới Quảng cáo Pi.",
+    "adsLeft": "Còn lại {{left}}/{{limit}} quảng cáo hôm nay.",
+    "adsTomorrow": "Bạn đã dùng hết quảng cáo hôm nay — hãy quay lại vào ngày mai!",
+    "watchAd": "Xem quảng cáo, nhận {{n}} chip",
+    "adReward": "Đã nhận +{{n}} chip!",
+    "makeup": "Bù ngày điểm danh bị lỡ bằng quảng cáo (còn {{n}} lần)",
+    "makeupDone": "Đã bù thành công một ngày trong lịch!",
+    "nothingMissed": "Bạn không bỏ lỡ ngày nào trong tháng này.",
+    "ad": {
+      "closed": "Quảng cáo đã bị đóng trước khi hoàn tất.",
+      "unavailable": "Hiện không có quảng cáo, vui lòng thử lại sau.",
+      "unsupported": "Quảng cáo chỉ có thể xem được trong Pi Browser.",
+      "error": "Không thể hiển thị quảng cáo."
+    },
+    "dailyHint": "Bạn cũng có phần thưởng đăng nhập hàng ngày và nhiệm vụ hàng ngày.",
+    "noHistory": "Chưa có giao dịch mua nào.",
+    "status": {
+      "created": "Đã bắt đầu",
+      "approved": "Đã duyệt",
+      "completed": "Đã hoàn thành",
+      "cancelled": "Đã hủy",
+      "failed": "Thất bại"
+    }
+  },
+  "cos": {
+    "frame_neon": "Khung neon",
+    "frame_ocean": "Khung đại dương",
+    "frame_leaf": "Khung lá cây",
+    "frame_royal": "Khung hoàng gia",
+    "frame_bronze": "Khung đồng",
+    "frame_silver": "Khung bạc",
+    "frame_gold": "Khung vàng",
+    "frame_animated": "Khung động",
+    "frame_birthday": "Khung sinh nhật",
+    "back_ocean": "Mặt sau bài đại dương",
+    "back_sunset": "Mặt sau bài hoàng hôn",
+    "back_geo": "Mặt sau bài hình học",
+    "back_forest": "Mặt sau bài rừng xanh",
+    "tile_marble": "Thẻ cẩm thạch",
+    "tile_night": "Thẻ ban đêm",
+    "table_navy": "Bàn xanh hải quân",
+    "table_burgundy": "Bàn đỏ sẫm",
+    "table_wood": "Bàn gỗ",
+    "table_master": "Bàn cao thủ",
+    "emoji_fun": "Biểu cảm vui nhộn",
+    "emoji_food": "Biểu cảm món ăn",
+    "emoji_sport": "Biểu cảm thể thao",
+    "table_night": "Bàn xanh đêm",
+    "table_gold": "Bàn VIP vàng",
+    "back_gold": "Mặt sau bài vàng",
+    "tile_pearl": "Thẻ ngọc trai",
+    "table_sedef": "Bàn khảm xà cừ",
+    "frame_pass": "Khung Iznik (Thẻ mùa giải)",
+    "back_pass": "Mặt sau bài Iznik (Thẻ mùa giải)",
+    "table_pass": "Bàn Iznik (Thẻ mùa giải)"
+  },
+  "help": {
+    "title": "Trợ giúp",
+    "tab": {
+      "rules": "Cách chơi",
+      "faq": "Câu hỏi thường gặp",
+      "support": "Hỗ trợ"
+    },
+    "scoring": "Tính điểm",
+    "replayTutorial": "Xem lại hướng dẫn",
+    "tutorialReset": "Hướng dẫn sẽ được hiển thị lại trong ván chơi tiếp theo của bạn.",
+    "searchFaq": "Tìm kiếm câu hỏi…",
+    "noResults": "Không có kết quả."
+  },
+  "support": {
+    "topic": {
+      "label": "Chủ đề",
+      "payment": "Vấn đề thanh toán",
+      "bug": "Lỗi",
+      "account": "Tài khoản",
+      "birthday": "Thay đổi ngày sinh",
+      "appeal": "Khiếu nại",
+      "other": "Khác"
+    },
+    "placeholder": "Mô tả ngắn gọn vấn đề…",
+    "screenshot": "Ảnh chụp màn hình (tùy chọn)",
+    "send": "Gửi",
+    "sent": "Yêu cầu của bạn đã được tiếp nhận. Câu trả lời sẽ đến hộp thư đến của bạn.",
+    "slow": "Quá nhiều yêu cầu — vui lòng thử lại sau.",
+    "replyNote": "Câu trả lời sẽ đến hộp thư trong ứng dụng của bạn."
+  },
+  "tutorial": {
+    "next": "Tiếp",
+    "skip": "Bỏ qua",
+    "start": "Bắt đầu chơi",
+    "pisti": [
+      "Chào mừng bạn đến với Pişti! Mục tiêu là bắt các lá bài từ giữa và ghi điểm.",
+      "Đánh một lá bài có cùng giá trị với lá bài trên cùng ở giữa để gom toàn bộ chồng bài.",
+      "Lá Bồi (J) luôn gom được cả chồng bài.",
+      "Nếu chỉ có một lá bài ở giữa và bạn lấy nó bằng lá bài cùng giá trị, đó là PİŞTİ: 10 điểm! Bồi bắt Bồi là 20.",
+      "Bế tắc? Nhấn vào nút 💡 Gợi ý ở góc dưới bên trái."
+    ],
+    "tavla": [
+      "Chào mừng bạn đến với Tavla (cờ thỏ cáo)! Đưa tất cả các quân cờ về nhà của bạn và mang chúng ra ngoài.",
+      "Đến lượt bạn, hãy nhấn vào xúc sắc để đổ; các điểm có thể đi sẽ sáng lên.",
+      "Nhấn vào một quân cờ, sau đó nhấn vào mục tiêu được làm nổi bật. Đổ được đôi cho bạn bốn nước đi.",
+      "Một quân cờ đơn có thể bị ăn và đưa vào thanh chắn; bạn phải đưa nó trở lại trước tiên.",
+      "Kết thúc trước khi đối thủ mang được bất kỳ quân cờ nào ra ngoài để đạt MARS (thắng đôi): hai điểm!"
+    ],
+    "okey": [
+      "Chào mừng bạn đến với Okey! Sắp xếp 14 viên gạch thành chuỗi và bộ, sau đó kết thúc bằng cách bỏ viên gạch thứ 15 của bạn.",
+      "Chuỗi: các số liên tiếp cùng màu (5-6-7). Bộ: cùng số, khác màu (9-9-9).",
+      "Viên gạch okey là viên joker: lớn hơn viên gạch chỉ thị một đơn vị.",
+      "Đến lượt bạn, hãy rút từ giữa hoặc lấy viên gạch mà người hàng xóm bên trái của bạn vừa bỏ ra, sau đó bỏ đi một viên.",
+      "Kéo các viên gạch để sắp xếp giá đỡ của bạn, hoặc sử dụng các nút “Sắp xếp chuỗi” / “Sắp xếp đôi”."
+    ],
+    "okey101": [
+      "Chào mừng bạn đến với 101 Okey! Lần mở bài đầu tiên của bạn cần các bộ tổng cộng ít nhất 101 điểm, hoặc ít nhất 5 đôi.",
+      "Sau khi mở bài, bạn có thể thêm các viên gạch vào các bộ trên bàn.",
+      "Các viên gạch còn lại trong tay bạn được tính là điểm phạt; điểm thấp nhất sẽ thắng.",
+      "Kết thúc bằng viên gạch okey sẽ nhân đôi số điểm.",
+      "Bế tắc? Nhấn vào nút 💡 Gợi ý."
+    ],
+    "batak": [
+      "Chào mừng bạn đến với Batak! Đầu tiên là phần đặt giá: đoán xem bạn có thể ăn bao nhiêu nước bài và đặt 5–13, hoặc bỏ qua.",
+      "Người đặt giá cao nhất sẽ chọn chất chủ. Chất chủ đánh bại mọi chất khác.",
+      "Bạn phải đánh theo chất và lớn hơn bàn nếu có thể. Các lá bài có thể đánh sẽ phát sáng.",
+      "Đạt được mức đặt của bạn và bạn ghi được số nước đã ăn; không đạt được, bạn sẽ mất điểm bằng mức đặt.",
+      "Bế tắc? Nhấn vào nút 💡 Gợi ý ở góc dưới bên trái."
+    ],
+    "poker": [
+      "Chào mừng bạn đến với Poker! Tạo tay bài 5 lá tốt nhất từ 2 lá bài của bạn và 5 lá bài chung.",
+      "Đến lượt bạn, hãy sử dụng các nút bên dưới: Úp bài, Theo/Xem, Tố hoặc Tất tay.",
+      "Nhấn Tố để chọn mức cược của bạn bằng thanh trượt.",
+      "Xem thứ hạng tay bài bằng nút ?. Bế tắc? 💡 Gợi ý cho bạn biết tỷ lệ thắng."
+    ]
+  },
+  "hint": {
+    "button": "Gợi ý",
+    "wait": "Chưa đến lượt bạn, vui lòng đợi.",
+    "pistiNow": "Tạo PİŞTİ với {{card}}!",
+    "pistiTake": "Lấy chồng bài bằng {{card}}.",
+    "pistiJack": "Quét sạch chồng bài bằng {{card}} (Bồi).",
+    "pistiSafe": "Đánh {{card}} có vẻ an toàn.",
+    "tavlaRoll": "Đổ xúc sắc.",
+    "tavlaNoMove": "Không có nước đi hợp lệ với lượt đổ này; lượt của bạn sẽ bị bỏ qua.",
+    "tavlaMove": "Các nước đi gợi ý: {{moves}}",
+    "tavlaHit": "Ăn quân của đối thủ: {{moves}}",
+    "tavlaOff": "Mang quân ra ngoài: {{moves}}",
+    "okeyPile": "Rút từ chồng bài ở giữa.",
+    "okeyTake": "Lấy viên gạch mà hàng xóm của bạn vừa bỏ — nó giúp ích cho bạn.",
+    "okeyDiscard": "Bỏ viên gạch này: {{tile}}",
+    "okeyFinish": "Tay bài của bạn đã sẵn sàng! Kết thúc bằng cách bỏ {{tile}}.",
+    "o101Draw": "Rút từ chồng bài.",
+    "o101Take": "Lấy viên gạch bên cạnh; nó giúp bạn mở bài.",
+    "o101Open": "Bạn có thể mở bài của mình (101+).",
+    "o101OpenPairs": "Bạn có thể mở bài bằng các đôi.",
+    "o101Lay": "Hạ một bộ mới xuống.",
+    "o101Attach": "Thêm một viên gạch vào bộ trên bàn.",
+    "o101Discard": "Bỏ viên gạch này: {{tile}}",
+    "o101Think": "Loại bỏ các viên gạch đơn lẻ cao điểm nhất của bạn.",
+    "batakBid": "Tay bài của bạn rất tốt để đặt mức {{n}}.",
+    "batakPass": "Đặt giá với tay bài này rất rủi ro; hãy bỏ qua.",
+    "batakTrump": "Chất mạnh nhất của bạn là {{suit}}; hãy chọn nó làm chất chủ.",
+    "batakCard": "Thử đánh {{card}}.",
+    "poker_fold": "Khoảng {{p}}% cơ hội thắng; theo bài quá tốn kém, hãy úp bài.",
+    "poker_check": "Khoảng {{p}}% cơ hội thắng; kiểm tra và chờ đợi.",
+    "poker_call": "Khoảng {{p}}% cơ hội thắng; đáng để theo bài.",
+    "poker_raise": "Khoảng {{p}}% cơ hội thắng; tố lên để làm lớn pot.",
+    "poker_allin": "Khoảng {{p}}% cơ hội thắng; thời điểm tốt để tất tay."
+  },
+  "faq": {
+    "chips": {
+      "q": "Chip là gì và làm thế nào để kiếm chúng?",
+      "a": "Chip là đơn vị giải trí trong trò chơi. Bạn kiếm được chúng thông qua phần thưởng chào mừng, phần thưởng đăng nhập hàng ngày, nhiệm vụ, quảng cáo có thưởng, danh hiệu và phần thưởng theo mùa. Vào bàn chơi cần có chip."
+    },
+    "gems": {
+      "q": "Đồng ngọc (gems) là gì?",
+      "a": "Đồng ngọc chỉ có thể được mua bằng Pi và được dùng cho quà tặng, vật phẩm trang trí, VIP và tham gia giải đấu. Chúng không bao giờ được dùng làm tiền cược hoặc đổi thành chip."
+    },
+    "noBuyChips": {
+      "q": "Tôi có thể mua chip không?",
+      "a": "Không. Chip không bao giờ có thể được mua, chuyển đổi thành Pi hoặc tiền mặt, hoặc chuyển nhượng giữa người chơi. Không có cờ bạc trong Ludora."
+    },
+    "vip": {
+      "q": "VIP mang lại cho tôi những gì?",
+      "a": "Phần thưởng đăng nhập hàng ngày 3.000 chip, huy hiệu VIP và tên lấp lánh, quyền vào phòng VIP không cần điều kiện cấp độ, vật phẩm trang trí đặc biệt hàng tháng và nhiệm vụ hàng ngày thứ tư. Không mang lại lợi thế trong game."
+    },
+    "calendar": {
+      "q": "Lịch đăng nhập hàng tháng hoạt động như thế nào?",
+      "a": "Mỗi ngày bạn đăng nhập trong tháng đó sẽ giúp bạn tiến thêm một ngày; bỏ lỡ một ngày không bao giờ làm thiết lập lại từ đầu. Các rương quà chờ ở các ngày 7, 14, 21 và 28. Tối đa 3 lần một tháng, bạn có thể bù đắp ngày bị lỡ bằng cách xem quảng cáo."
+    },
+    "titles": {
+      "q": "Danh hiệu hoạt động như thế nào?",
+      "a": "Bạn thăng hạng từ Tân binh lên Huyền thoại trong mỗi trò chơi dựa trên số ván thắng. Danh hiệu là vĩnh viễn; bàn bot và số trận thắng lặp lại quá nhiều trước cùng một người chơi sẽ không được tính."
+    },
+    "friends": {
+      "q": "Làm thế nào để thêm bạn bè?",
+      "a": "Nhấn vào người chơi tại bàn hoặc trong phòng và chọn “Thêm bạn”, hoặc tìm họ bằng biệt hiệu trong Xã hội > Tìm kiếm. Nhắn tin chỉ dành riêng cho bạn bè."
+    },
+    "report": {
+      "q": "Làm thế nào để báo cáo ai đó?",
+      "a": "Nhấn “Báo cáo” trên thẻ của người chơi và chọn một danh mục. Các báo cáo được giữ bí mật; tin nhắn liên quan sẽ được đính kèm tự động làm bằng chứng."
+    },
+    "block": {
+      "q": "Điều gì xảy ra khi tôi chặn ai đó?",
+      "a": "Họ không thể nhắn tin, gửi yêu cầu kết bạn hoặc quà tặng cho bạn, ngồi vào bàn của bạn hoặc xem chi tiết hồ sơ của bạn."
+    },
+    "delete": {
+      "q": "Làm thế nào để xóa tài khoản của tôi?",
+      "a": "Cài đặt > Tài khoản > “Xóa tài khoản của tôi”. Yêu cầu được hoàn tất trong vòng 30 ngày và bạn có thể hủy trong khoảng thời gian đó."
+    },
+    "bots": {
+      "q": "Bot là gì?",
+      "a": "Nếu không có đủ người chơi tham gia bàn trong vòng 2 phút, người chơi máy tính sẽ lấp đầy các chỗ trống. Bot luôn được dán nhãn “Bot”."
+    },
+    "disconnect": {
+      "q": "Điều gì xảy ra nếu tôi bị ngắt kết nối?",
+      "a": "Bạn có 60 giây để quay lại; khi hết thời gian, nước đi của bạn sẽ được thực hiện tự động, sau đó bot sẽ thay thế chỗ ngồi của bạn và điểm chơi đẹp của bạn sẽ giảm xuống."
+    },
+    "age": {
+      "q": "Có giới hạn độ tuổi không?",
+      "a": "Có, Ludora chỉ dành cho người từ 18 tuổi trở lên. Đăng nhập bằng tài khoản Pi; chúng tôi không bao giờ hỏi ngày sinh của bạn."
+    },
+    "pi": {
+      "q": "Làm thế nào để đăng nhập bằng Pi?",
+      "a": "Mở ứng dụng trong Pi Browser và nhấn “Đăng nhập bằng Pi”. Tiến trình khách của bạn được liên kết với tài khoản Pi của bạn."
+    },
+    "ads": {
+      "q": "Tôi có bắt buộc phải xem quảng cáo không?",
+      "a": "Không. Chỉ có các quảng cáo có thưởng mà bạn chọn xem; mỗi quảng cáo mang lại chip, tối đa 20 lần mỗi ngày."
+    },
+    "season": {
+      "q": "Mùa giải là gì?",
+      "a": "Mỗi tháng có một bảng xếp hạng theo mùa cho mỗi trò chơi. Vào cuối tháng, top 100 nhận được huy hiệu mùa giải và chip; danh hiệu không bị ảnh hưởng."
+    },
+    "clubs": {
+      "q": "Câu lạc bộ hoạt động như thế nào?",
+      "a": "Tạo hoặc tham gia một câu lạc bộ tối đa 30 người. Các trận thắng của thành viên kiếm điểm cho câu lạc bộ; top 3 câu lạc bộ trong tuần sẽ nhận được phần thưởng."
+    },
+    "tournaments": {
+      "q": "Làm sao để tham gia giải đấu?",
+      "a": "Tham gia một giải đấu đang mở từ màn hình Giải Đấu. Khi đủ người, hệ thống sẽ tự động xếp cặp. Phần thưởng là cúp, huy hiệu và danh hiệu."
+    },
+    "spectate": {
+      "q": "Tôi có thể xem các bàn chơi không?",
+      "a": "Có, qua mục “Xem cao thủ” hoặc từ bàn của bạn bè. Để xem bài của bạn bè, bạn cần sự cho phép của họ."
+    },
+    "birthday": {
+      "q": "Có gì đặc biệt vào ngày sinh nhật của tôi?",
+      "a": "Nếu bạn thêm ngày và tháng sinh vào hồ sơ, vào buổi sáng sinh nhật, bạn sẽ nhận được chip và kim cương thưởng cùng khung hình và mũ tiệc đặc biệt trong 24 giờ."
+    },
+    "invite": {
+      "q": "Phần thưởng mời bạn bè là gì?",
+      "a": "Khi một người bạn tham gia bằng mã của bạn hoàn thành 5 ván, bạn sẽ nhận 2.000 chip + 5 kim cương và họ nhận được 2.000 chip."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti là một trò chơi thu thập bài được chơi với bộ bài 52 lá bởi 2 hoặc 4 người chơi (4 người có thể chơi theo cặp).",
+      "steps": [
+        "Lúc đầu, 4 lá bài được đặt ở giữa với lá trên cùng lật ngửa; mỗi người chơi nhận 4 lá bài.",
+        "Người chơi lần lượt đánh một lá bài. Nếu nó khớp với giá trị của lá bài trên cùng ở giữa, toàn bộ chồng bài sẽ được ăn.",
+        "Quân J (Vali) luôn ăn được toàn bộ chồng bài.",
+        "Ăn một lá bài đơn bằng lá cùng giá trị là một Pişti (10 điểm); dùng J ăn J là 20 điểm.",
+        "Khi hết bài trên tay, 4 lá mới lại được chia; khi hết bài trong nọc, người ăn cuối cùng sẽ lấy các lá còn lại.",
+        "Số ván được chọn khi tạo bàn (1, 3, 5, 9 hoặc 13 ván/el); điểm cao nhất sau ván cuối cùng sẽ thắng."
+      ],
+      "scoring": [
+        [
+          "Mỗi quân Át (As)",
+          "1"
+        ],
+        [
+          "Mỗi quân J",
+          "1"
+        ],
+        [
+          "10 Rô",
+          "3"
+        ],
+        [
+          "2 Nhép (Clubs)",
+          "2"
+        ],
+        [
+          "Nhiều bài nhất",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Pişti J ăn J",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla (cờ backgammon) là trò chơi đua cờ dành cho hai người với mỗi bên có 15 quân cờ và hai con xúc xắc (zar).",
+      "steps": [
+        "Xúc xắc được tung an toàn trên máy chủ; tung được đôi sẽ được đi bốn nước.",
+        "Các quân cờ di chuyển theo số điểm trên xúc xắc; bạn không thể đi vào ô có từ hai quân cờ của đối thủ trở lên.",
+        "Một quân cờ đơn có thể bị bắt và đưa về vạch xuất phát (bar); nó phải đi vào lại bàn chơi trước các nước đi khác.",
+        "Khi tất cả quân cờ của bạn đã về nhà, bạn bắt đầu thu quân ra ngoài.",
+        "Nếu không có nước đi nào khả thi, lượt của bạn sẽ tự động bỏ qua.",
+        "Độ dài trận đấu được chọn khi tạo bàn (1, 3, 5, 9 hoặc 13 điểm)."
+      ],
+      "scoring": [
+        [
+          "Thắng thường",
+          "1 điểm"
+        ],
+        [
+          "Mars (đối thủ chưa thu quân nào)",
+          "2 điểm"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey được chơi bởi 4 người với 106 viên gạch: 4 màu, hai bộ từ 1–13 và 2 okey giả.",
+      "steps": [
+        "Một viên gạch chỉ thị được lật lên; viên gạch ngay trên nó là okey và đóng vai trò là joker. Okey giả thay thế cho viên gạch okey.",
+        "Mỗi người chơi nhận 14 viên gạch (người bắt đầu nhận 15).",
+        "Lần lượt bạn rút từ giữa hoặc lấy viên gạch bị bỏ ra của người chơi bên trái, sau đó bỏ đi một viên gạch.",
+        "Khi tay của bạn toàn là chuỗi (cùng màu, liên tiếp) và bộ (cùng số, khác màu), hãy bỏ viên gạch cuối cùng của bạn để hoàn thành.",
+        "Bạn cũng có thể về đích với 7 đôi.",
+        "Lật chỉ thị trong vòng đầu tiên sẽ nhận được phần thưởng.",
+        "Mọi người bắt đầu với 20 điểm. Trò chơi kết thúc khi số ván đã chọn (1, 3, 5, 9 hoặc 13) được chơi hoặc một người chơi đạt 0 điểm; điểm cao nhất sẽ thắng."
+      ],
+      "scoring": [
+        [
+          "Về bình thường",
+          "Đối thủ -2"
+        ],
+        [
+          "Về bằng okey",
+          "Đối thủ -4"
+        ],
+        [
+          "Về bằng đôi",
+          "Đối thủ -4"
+        ],
+        [
+          "Về bằng đôi + okey",
+          "Đối thủ -8"
+        ],
+        [
+          "Lật chỉ thị",
+          "Đối thủ -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey sử dụng các quy tắc okey cổ điển, cộng thêm một cái çanak với hệ số nhân ở giữa sẽ tăng lên qua các ván.",
+      "steps": [
+        "Vào đầu mỗi ván, mọi người đóng một phần góp vào çanak.",
+        "Về đích bằng cách bỏ okey hoặc đi đôi sẽ phá çanak và giành toàn bộ nó.",
+        "Sau khi về đích bình thường hoặc hết chồng gạch, çanak sẽ được chuyển sang ván sau và hệ số nhân tăng lên (lên đến ×5).",
+        "Ai phá çanak sẽ nhận phần góp × (hệ số nhân − 1) từ mỗi đối thủ.",
+        "Bỏ okey sẽ tốn một phần góp vào çanak.",
+        "Trò chơi kết thúc khi ai đó giảm xuống 0 điểm; người chơi có nhiều chip nhất sẽ thắng.",
+        "Mọi thứ khác giống như okey cổ điển."
+      ],
+      "scoring": [
+        [
+          "Về Okey",
+          "Çanak + phần thưởng hệ số nhân"
+        ],
+        [
+          "Về đôi",
+          "Çanak + phần thưởng hệ số nhân"
+        ],
+        [
+          "Đôi + okey",
+          "Thêm 1 phần từ mỗi đối thủ"
+        ],
+        [
+          "Okey màu",
+          "Tiền thắng ×2"
+        ],
+        [
+          "Chỉ thị",
+          "Một nửa çanak"
+        ],
+        [
+          "Bỏ okey",
+          "1 phần phạt vào çanak"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey được chơi bởi 4 người chơi (đơn hoặc đồng đội) với 106 viên gạch; mục tiêu là về đích với ít điểm phạt nhất.",
+      "steps": [
+        "Viên gạch chỉ thị và okey được thiết lập; okey đóng vai trò là joker.",
+        "Lần mở bài đầu tiên của bạn phải có tổng điểm ít nhất là 101, hoặc có ít nhất 5 đôi.",
+        "Sau khi mở bài, bạn có thể thêm các quân taş vào dãy của mình và của đối thủ.",
+        "Quân taş rút từ bên cạnh phải được dùng ngay trong lượt đó.",
+        "Người đánh hết bài trên tay sẽ thắng ván đó; các quân taş còn lại trên tay sẽ tính thành điểm phạt.",
+        "Bảng điểm hiện ra sau mỗi ván; khi hoàn thành số ván đã chọn (1, 3, 5, 9 hoặc 13), ai có tổng điểm thấp nhất sẽ thắng.",
+        "Đánh ra một quân taş khớp với một dãy trên bàn (trừ quân taş kết thúc) hoặc đánh ra quân okey sẽ bị phạt 101 điểm, dù bạn đã mở bài hay chưa.",
+        "Ở bàn có hỗ trợ, các quân taş chơi được sẽ phát sáng màu xanh, các dãy mở được phát sáng màu vàng và các nước đi rủi ro sẽ được hỏi lại trước. Bàn không hỗ trợ sẽ không có cảnh báo."
+      ],
+      "scoring": [
+        [
+          "Người chơi kết thúc ván",
+          "-101"
+        ],
+        [
+          "Chưa từng mở bài",
+          "+202"
+        ],
+        [
+          "Đã mở bài, số tile còn lại trên tay",
+          "Tổng số tile"
+        ],
+        [
+          "Kết thúc bằng joker tile",
+          "Điểm ×2"
+        ],
+        [
+          "Kết thúc bằng đôi hoặc đi hết trong một lượt",
+          "Điểm ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Batak đấu thầu chơi với 4 người, ai loấy nấy. Thắng thầu và đạt mục tiêu, hoặc đánh chìm người đấu thầu.",
+      "steps": [
+        "Mỗi người nhận 13 lá bài; mức thầu từ 5 đến 13.",
+        "Mỗi người phát biểu một lần: đặt thầu cao hơn hoặc Bỏ qua.",
+        "Người đấu giá chọn chất chủ và ra bài trước.",
+        "Phải theo chất và đánh bài cao hơn bàn chơi nếu có thể.",
+        "Không có bài cùng chất? Hãy đánh bài chủ; không được đánh bài chủ ra trước cho đến khi đã lộ chất chủ.",
+        "Lá bài cao nhất hoặc bài chủ cao nhất sẽ thắng ván bài đó."
+      ],
+      "scoring": [
+        [
+          "Đạt mức đấu giá",
+          "+ số ván ăn được"
+        ],
+        [
+          "Không đạt mức đấu giá",
+          "− giá trị đấu giá"
+        ],
+        [
+          "Người chơi khác",
+          "+ số ván ăn được"
+        ],
+        [
+          "Kết thúc trò chơi",
+          "Tổng điểm cao nhất giành chiến thắng"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: tạo ra bộ bài tốt nhất từ 2 lá bài ẩn và 5 lá bài chung, hoặc khiến tất cả những người chơi khác úp bài.",
+      "steps": [
+        "Blind nhỏ và lớn được đặt bên trái người chia bài.",
+        "Mỗi người 2 lá bài ẩn; vòng cược đầu tiên.",
+        "Flop: 3 lá bài chung, vòng cược.",
+        "Turn: lá bài thứ 4, vòng cược.",
+        "River: lá bài thứ 5, vòng cược cuối cùng.",
+        "Những người chơi còn lại lật bài; bộ 5 lá bài tốt nhất sẽ chiến thắng."
+      ],
+      "scoring": [
+        [
+          "Sảnh Rồng",
+          "Bài mạnh nhất"
+        ],
+        [
+          "Thùng phá sảnh",
+          "Dây đồng chất"
+        ],
+        [
+          "Tứ quý",
+          "4 lá cùng giá trị"
+        ],
+        [
+          "Cù lũ",
+          "Bộ ba + một đôi"
+        ],
+        [
+          "Thùng",
+          "5 lá đồng chất"
+        ],
+        [
+          "Sảnh",
+          "5 lá liên tiếp"
+        ],
+        [
+          "Bộ ba",
+          "3 lá cùng giá trị"
+        ],
+        [
+          "Hai đôi",
+          "Hai cặp"
+        ],
+        [
+          "Đôi",
+          "2 lá cùng giá trị"
+        ],
+        [
+          "Mậu thầu",
+          "Yếu nhất"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Trong Bi-da 8 bóng, hãy đưa nhóm bóng của bạn vào lỗ — bi trơn (1–7) hoặc bi sọc (9–15) — sau đó đánh bi số 8 màu đen vào lỗ để giành chiến thắng. Khi nhóm bóng đã được xác định, bi của bạn sẽ có viền xanh lá và bi của đối thủ có viền đỏ.",
+      "steps": [
+        "Trên bàn có bi cái màu trắng, các bi trơn 1–7, bi sọc 9–15 và bi số 8 màu đen.",
+        "Ngắm bắn: chạm hoặc kéo trên bàn; giữ nút ◀ ▶ để chỉnh tinh. Đường đứt nét là đường đi của bi cái, vòng tròn là điểm chạm đầu tiên, đường màu vàng là hướng bi mục tiêu sẽ bay tới.",
+        "Đánh: nhấn thanh lực, kéo sang phải và thả ra. Kéo càng xa, cú đánh càng mạnh.",
+        "Sau cú khai bàn, bàn đang mở: nhóm bóng của con bi đầu tiên bạn đưa vào lỗ (bi trơn hay bi sọc) sẽ thuộc về bạn.",
+        "Đưa được bi thuộc nhóm của mình vào lỗ thì bạn được đánh tiếp; nếu không, đến lượt đối thủ.",
+        "Lỗi: bi cái rơi xuống lỗ, không chạm bi nào, hoặc đánh nhầm sang nhóm của đối thủ (hoặc đánh bi 8 quá sớm) trước. Sau khi phạm lỗi, đối thủ được đặt bi tùy ý trong tay.",
+        "Ăn hết nhóm của bạn, sau đó đưa bi số 8 vào lỗ để chiến thắng. Đưa bi 8 vào sớm hoặc phạm lỗi khi đánh bi 8 sẽ thua cuộc. Nếu bi 8 rơi xuống khi khai bàn, nó sẽ được đặt lại vị trí."
+      ]
+    },
+    "satranc": {
+      "intro": "Trong Satranç, mục tiêu là tấn công vua của đối phương sao cho không thể trốn thoát (chiếu hết). Chơi với bot ở 3 cấp độ, hai người chơi trên một thiết bị, hoặc tại một bàn trực tuyến.",
+      "steps": [
+        "Chạm vào một quân cờ để xem các nước đi của nó (các dấu chấm; vòng tròn để ăn quân). Chạm vào ô mục tiêu hoặc kéo và thả quân cờ.",
+        "Vua: đi một ô theo mọi hướng. Hậu: đi thẳng hoặc chéo bất kỳ khoảng cách nào. Xe: đi thẳng. Tượng: đi chéo. Mã: hình chữ \"L\", nhảy qua các quân khác. Piot: đi tiến một ô (hai ô trong nước đi đầu tiên), ăn quân theo đường chéo.",
+        "Nhập thành: nếu vua và xe chưa di chuyển lần nào, các ô ở giữa trống và vua không đi qua ô bị chiếu, hãy di chuyển vua hai ô về phía xe; xe sẽ nhảy qua.",
+        "Bắt tốt qua đường: nếu tốt của đối phương tiến hai ô và dừng lại bên cạnh tốt của bạn, bạn có thể bắt nó theo đường chéo phía sau ngay ở nước đi tiếp theo.",
+        "Phong cấp: tốt đến hàng cuối cùng sẽ biến thành hậu, xe, tượng hoặc mã; bảng chọn sẽ hiện lên.",
+        "Nếu vua của bạn bị tấn công (chiếu) bạn phải hóa giải mối đe dọa đó. Nếu không thể, đó là chiếu hết và trò chơi kết thúc.",
+        "Hòa: hết nước đi (pat), không đủ quân chiếu hết, quy định 50 nước đi, hoặc lặp lại cùng một vị thế ba lần.",
+        "Ở bàn trực tuyến, màu quân được bốc thăm ngẫu nhiên và bạn có 40 giây cho mỗi nước đi; nếu hết thời gian, một nước đi sẽ tự động được thực hiện thay bạn. Rời khỏi bàn chơi sẽ bị tính là thua."
+      ],
+      "scoring": [
+        [
+          "Chiếu hết hoặc đối thủ đầu hàng",
+          "Bạn thắng (pot thuộc về bạn)"
+        ],
+        [
+          "Hết nước đi, không đủ quân, 50 nước, lặp ba lần",
+          "Hòa"
+        ],
+        [
+          "Đầu hàng hoặc rời khỏi bàn",
+          "Bạn thua"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Rulet Nhân hệ số bổ sung thêm hệ số sét nhân 50x–500x cho 1–5 con số mỗi vòng vào trò rulet châu Âu (0–36). Luyện tập một mình, hoặc chơi cùng những người khác trên cùng một vòng quay tại bàn trực tuyến.",
+      "steps": [
+        "Chọn một chip và chạm vào một số hoặc khu vực trên bàn. Chạm vào các đường và góc giữa các số để đặt cược đôi, cược ba, cược góc và cược sáu số.",
+        "Nhấn \"Quay\" (hoặc bật chế độ đếm ngược tự động bằng nút đồng hồ cát). Đặt cược đóng lại.",
+        "Sét đánh: từ 1 đến 5 số được chọn và mỗi số nhận được hệ số nhân 50x, 100x, 200x, 300x, 400x hoặc 500x.",
+        "Vòng quay quay và bi dừng lại ở một con số. Các cược chiến thắng phát sáng và tiền thưởng được cộng vào số dư của bạn.",
+        "Cược một số thông thường trả thưởng 29:1. Nếu bi rơi vào số trúng sét, cược một số của bạn vào đó sẽ trả theo hệ số nhân (ví dụ: 10 chip × 100x = 1.000 tiền thắng, cộng lại 1.010 với tiền cược của bạn).",
+        "Sét chỉ ảnh hưởng đến cược một số. Ở số 0, tất cả các cửa cược ngoài (màu, chẵn/lẻ, 1-18/19-36, tá, cột) đều thua.",
+        "Tại bàn trực tuyến, mọi người bắt đầu với 1.000 điểm. Đặt cược mỗi vòng và nhấn \"Sẵn sàng\" (bạn có thể bỏ qua mà không cược); tối đa 500 điểm mỗi vòng.",
+        "Khi mọi người đã sẵn sàng, sét đánh và vòng quay bắt đầu. Sau số vòng được định trước, điểm cao nhất sẽ thắng pot của bàn."
+      ],
+      "scoring": [
+        [
+          "Cược một số",
+          "29:1"
+        ],
+        [
+          "Cược một số + sét",
+          "50:1 – 500:1"
+        ],
+        [
+          "Cược đôi",
+          "17:1"
+        ],
+        [
+          "Cược ba",
+          "11:1"
+        ],
+        [
+          "Cược góc",
+          "8:1"
+        ],
+        [
+          "Cược sáu số",
+          "5:1"
+        ],
+        [
+          "Cược tá / Cột",
+          "2:1"
+        ],
+        [
+          "Đỏ-Đen · Chẵn-Lẻ · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Quản trị"
+  },
+  "share": {
+    "button": "Chia sẻ",
+    "iWon": "TÔI THẮNG RỒI!",
+    "text": "{{headline}} tại bàn {{game}}. Cùng vào chơi với tôi nào: {{link}}",
+    "saved": "Đã lưu ảnh, đã sao chép tin nhắn."
+  },
+  "bug": {
+    "button": "Báo cáo sự cố",
+    "title": "Báo cáo sự cố",
+    "captured": "Màn hình hiện tại đã được lưu. Chọn sự cố đã xảy ra hoặc viết một ghi chú ngắn nếu bạn muốn.",
+    "cat": {
+      "dondu": "Bị đơ",
+      "kural": "Sai luật",
+      "goruntu": "Lỗi hiển thị",
+      "baglanti": "Mất kết nối",
+      "diger": "Khác"
+    },
+    "notePh": "Ghi chú ngắn (tùy chọn)",
+    "send": "Gửi",
+    "cancel": "Hủy",
+    "thanks": "Cảm ơn bạn! Đã nhận báo cáo #{{id}}. Chúng tôi sẽ thông báo cho bạn tại đây khi sự cố được khắc phục.",
+    "sendFail": "Không gửi được. Vui lòng kiểm tra kết nối mạng và thử lại.",
+    "mine": "Báo cáo của tôi ({{n}})",
+    "auto": "Tự động",
+    "status": {
+      "new": "đang chờ",
+      "fixing": "đang sửa",
+      "fixed": "đã sửa",
+      "needs_decision": "đang chờ quyết định",
+      "duplicate": "đã được báo cáo",
+      "wontfix": "không cần thay đổi"
+    },
+    "fixedTitle": "Sự cố bạn báo cáo (#{{id}}) đã được khắc phục!",
+    "reload": "Tải lại",
+    "close": "Đóng",
+    "crashed": "Đã có lỗi xảy ra. Sự cố đã được tự động báo cáo."
+  },
+  "fx": {
+    "youWon": "BẠN THẮNG!",
+    "nextTime": "Chúc bạn may mắn lần sau!",
+    "rematch": "Đấu lại",
+    "playAgain": "Bàn mới, cài đặt cũ",
+    "toSalon": "Về sảnh chờ",
+    "seeScores": "Xem điểm số",
+    "addFriendHint": "Thêm những người chơi bạn vừa gặp làm bạn bè:",
+    "okeyFinish": "Ù OKEY!",
+    "pairsFinish": "Ù ĐÔI!",
+    "pairsOkeyFinish": "Ù ĐÔI + OKEY!",
+    "elden": "Ù TỪ TRÊN TAY!",
+    "duses": "LỤC XÌ!",
+    "mars": "THẮNG TRẮNG!",
+    "react": "Phản ứng nhanh",
+    "reactMute": "Tắt tiếng phản ứng",
+    "reactUnmute": "Bật tiếng phản ứng",
+    "yourTurn": "Đến lượt bạn!",
+    "throw": "Ném:",
+    "throwAt": "ném vào ai?",
+    "teaFor": "{{name}} vừa mời bạn một ly trà!",
+    "autoLobby": "Quay lại sảnh sau {{n}}s",
+    "continue": "Tiếp tục",
+    "toLobby": "Về Sảnh",
+    "continueGone": "Bàn chơi không còn mở nữa, đang quay lại sảnh.",
+    "noChipsToContinue": "Bạn cần {{n}} chip để tiếp tục"
+  },
+  "league": {
+    "bronze": "Giải Đồng",
+    "silver": "Giải Bạc",
+    "gold": "Giải Vàng",
+    "diamond": "Giải Kim Cương",
+    "master": "Giải Cao Thủ",
+    "toNext": "Còn {{n}} điểm nữa cho {{name}}",
+    "top": "Bạn đang ở giải đấu cao nhất!",
+    "points": "điểm",
+    "how": "Mỗi chiến thắng trực tuyến sẽ cộng điểm giải đấu (Người mới 1, Trung bình 2, Cao Thủ 3, VIP 4). Giải đấu được đặt lại vào ngày 1 hàng tháng."
+  },
+  "welcome": {
+    "s1t": "Chào mừng đến với Ludora!",
+    "s1b": "{{n}} chip đang chờ trong tài khoản của bạn. Chơi Pişti, Tavla, Okey và 101 Okey với những người chơi thực.",
+    "s2t": "Bắt đầu ở sảnh đợi",
+    "s2b": "Nhấn vào \"☕ Vào sảnh\" để xem ai đang trực tuyến, bàn nào đầy hay trống, và trò chuyện với phòng. Khi bạn sẵn sàng, hãy ngồi vào bàn hoặc nhấn \"Trò chơi nhanh\".",
+    "s3t": "Hoàn thành nhiệm vụ, kiếm chip",
+    "s3b": "Nhiệm vụ mới đến mỗi ngày. Thắng để leo hạng: Đồng, Bạc, Vàng, Kim Cương, Cao Thủ.",
+    "skip": "Bỏ qua",
+    "next": "Tiếp theo",
+    "start": "Bắt đầu thôi!"
+  },
+  "autopilot": {
+    "label": "Bot chơi game",
+    "playing": "Bot đang chơi",
+    "handOver": "Giao cho bot chơi",
+    "takeBack": "Lấy lại quyền chơi",
+    "handOverHint": "Bot sẽ chơi thay bạn. Lấy lại bất cứ lúc nào trước khi ván đấu kết thúc. Thắng/thua vẫn tính cho bạn.",
+    "takeBackHint": "Lấy lại ván đấu và tiếp tục tự chơi."
+  },
+  "net": {
+    "signal": "Kết nối: {{n}}/4",
+    "offline": "Mất kết nối"
+  },
+  "say": {
+    "sesbes": "Sáu năm! 🎲",
+    "marsOldun": "Thua trắng! 😅",
+    "kapiKapandi": "Đóng cửa 🚪",
+    "pulKirildi": "Bắt rồi! 💥",
+    "zarSeni": "Xúc xắc cưng chiều bạn ghê 😏",
+    "okeyBende": "Tôi có okey rồi 😏",
+    "cifteGidiyorum": "Đang săn đôi ✌️",
+    "gosterge": "Quân chỉ thị! 👀",
+    "tasVer": "Cho xin một quân đi! 🙏",
+    "bitiyorum": "Sắp ù rồi, sẵn sàng đi! 🏁",
+    "actim": "Đã mở! 💪",
+    "isledim": "Đã ghép ✅",
+    "cezaYedin": "Bị phạt rồi nhé 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Quân J của tôi 🃏",
+    "yerdekilerBenim": "Đống trên bàn là của tôi 😎",
+    "kartSay": "Đếm bài đi cưng 🤓",
+    "sansli": "Hôm nay may mắn thế 🍀",
+    "ihaleBenim": "Đấu giá thuộc về tôi! 💪",
+    "kozCek": "Rút bài chủ ♠️",
+    "battin": "Có vẻ bạn sắp chìm rồi 😏",
+    "elBenim": "Ván này của tôi ✋",
+    "blof": "Bluff đấy à? 🤨",
+    "gordum": "Tôi theo 👀",
+    "allinGeliyor": "Tất tay tới đây 🔥",
+    "guzelEl": "Ván hay lắm 👏"
+  },
+  "tea": {
+    "sip": "Nhấp ngụm trà",
+    "refill": "Châm thêm trà"
+  },
+  "stk": {
+    "vur": "Đập bàn",
+    "biyik": "Vuốt râu mép",
+    "tespih": "Chuỗi hạt",
+    "cay": "Thổi trà",
+    "opucuk": "Hôn quân cờ",
+    "zar": "Lắc xúc xắc",
+    "dans": "Nhảy múa ăn mừng",
+    "terle": "Đổ mồ hôi"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Nào, cho tôi thấy bản lĩnh của bạn đi.",
+        "Tôi chơi ở cái bàn này bốn mươi năm rồi đấy, nhóc.",
+        "Từ từ thôi, quân cờ có chạy mất đâu.",
+        "Thời của tôi người ta không chơi kiểu đó đâu."
+      ],
+      "win": [
+        "Cao thủ vẫn là cao thủ nhé nhóc!",
+        "Thấy vua của quán cà phê chưa?",
+        "Đó mới chỉ là khởi động thôi."
+      ],
+      "lose": [
+        "Hôm nay đám quân cờ giận tôi rồi…",
+        "Toàn là may mắn thôi!",
+        "Cứ đợi đấy lần sau nhé."
+      ],
+      "big": [
+        "Nhận lấy này!",
+        "Phải chơi thế này chứ!"
+      ],
+      "ouch": [
+        "Chà, không tồi đâu.",
+        "Hừ, ăn may thôi."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Trà tôi mời, ván này cũng tôi chấp luôn!",
+        "Ván này chắc chắn thuộc về tôi, linh cảm thế!",
+        "Xem ai vừa vào bàn kìa!",
+        "Chủ quán, cho hai ly trà!"
+      ],
+      "win": [
+        "Hahaha! Tiền trà các cậu trả nhé!",
+        "Ông chú vẫn rất phong độ!",
+        "Ai bảo tôi già cơ chứ?"
+      ],
+      "lose": [
+        "Không sao, ván sau là của mình!",
+        "Tại lúc nãy tôi nhìn đi chỗ khác thề đấy.",
+        "Thôi được rồi, ván này nhường cậu."
+      ],
+      "big": [
+        "Oho, xem cái này đi!",
+        "Cười tủm tỉm đây này!"
+      ],
+      "ouch": [
+        "Ôi trời, từ từ thôi!",
+        "Thật luôn á?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Bình tĩnh, suy nghĩ rồi hẵng đánh.",
+        "Mọi người chơi tốt lắm.",
+        "Chúng ta làm ly trà nữa không?"
+      ],
+      "win": [
+        "Xin lỗi mấy cưng nhé, ván này chị hốt.",
+        "Kiên nhẫn ắt sẽ thắng."
+      ],
+      "lose": [
+        "Chúc mừng, bạn xứng đáng mà.",
+        "Ván đấu hay lắm, chơi tốt lắm."
+      ],
+      "big": [
+        "Được rồi đấy!",
+        "Đánh lặng lẽ mà thấm…"
+      ],
+      "ouch": [
+        "Làm tốt lắm!",
+        "Nước đi tuyệt vời."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Bói cà phê hôm nay",
+    "tap": "Úp tách xuống, để xem vận mệnh của bạn",
+    "brewing": "Tách trà đang nguội dần…",
+    "seen": "Trong tách có hình {{s}}",
+    "inCup": "Tôi thấy {{s}} trong tách của bạn.",
+    "luckyGame": "Trò chơi may mắn: {{g}}",
+    "luckyNo": "Con số may mắn",
+    "note": "Chỉ để giải trí thôi, không ảnh hưởng đến kết quả game đâu.",
+    "sym": {
+      "bird": "một chú chim",
+      "road": "một con đường",
+      "fish": "một con cá",
+      "ring": "một chiếc nhẫn",
+      "mountain": "một ngọn núi",
+      "heart": "một trái tim",
+      "key": "một chiếc chìa khóa",
+      "star": "một ngôi sao",
+      "tree": "một cái cây",
+      "horse": "một chú ngựa",
+      "moon": "một vầng trăng khuyết",
+      "eye": "một hạt mắt quỷ"
+    },
+    "mean": {
+      "bird": "Tin vui đang tới, có thể là lời mời vào bàn từ một người bạn.",
+      "road": "Một chuỗi thắng dài đang chờ phía trước; hãy kiên nhẫn chơi nhé.",
+      "fish": "Sung túc gõ cửa! Hôm nay chip của bạn có thể sẽ tăng đấy.",
+      "ring": "Thấy rõ một sự hợp tác vững chắc; vận may mỉm cười với bạn trong các trò chơi đồng đội.",
+      "mountain": "Một đối thủ khó nhằn đang chờ, nhưng bạn sẽ là người chinh phục được đỉnh cao.",
+      "heart": "Tình bạn bên bàn chơi; hôm nay bạn có thể kết thêm bạn mới đấy.",
+      "key": "Cánh cửa khép hờ đã mở; quân bài bạn mong chờ cuối cùng cũng tới.",
+      "star": "Ngôi sao của bạn đang tỏa sáng! Hôm nay có thể có một khoảnh khắc lớn đấy.",
+      "tree": "Một chiến thắng bền vững đang đến; không cần phải vội vã.",
+      "horse": "Thấy trước một chiến thắng nhanh chóng; hãy cẩn thận trong những ván bài đầu tiên.",
+      "moon": "Vận may rất cao trong các ván chơi đêm; ánh trăng luôn sát cánh cùng bạn.",
+      "eye": "Trộm vía! Đối thủ đang ghen tị với bạn đấy, hãy giữ bình tĩnh nhé."
+    }
+  },
+  "skill": {
+    "title": "Điểm kỹ năng",
+    "cirak": "Học việc",
+    "kalfa": "Thợ lành nghề",
+    "usta": "Bậc thầy",
+    "ustabasi": "Đại sư",
+    "efsane": "Huyền thoại",
+    "hint": "Chơi nhanh sẽ ghép cặp bạn với những người chơi có trình độ gần giống. Điểm này sẽ tăng khi bạn đánh bại người chơi thật.",
+    "none": "Chưa có điểm, hãy chơi trực tuyến nhé!",
+    "games": "{{n}} ván"
+  },
+  "coachNote": {
+    "title": "Ghi chú của huấn luyện viên",
+    "stat": {
+      "handsWon": "ván thắng",
+      "points": "điểm của bạn",
+      "score101": "điểm/phạt của bạn",
+      "score": "điểm",
+      "pisti": "pişti",
+      "hands": "ván",
+      "hits": "quân bị đập",
+      "hitTaken": "quân bị đập của bạn",
+      "doubles": "xúc xắc đôi",
+      "bidsMade": "lần thầu thành công",
+      "chips": "chip của bạn",
+      "biggestPot": "pot lớn nhất"
+    },
+    "tip": {
+      "okeyWin": "Trò chơi tuyệt vời! Mục tiêu tiếp theo: kết thúc bằng quân joker để nhân đôi điểm.",
+      "okeyPairs": "Nếu bạn gom được từ 5 đôi trở lên, hãy cân nhắc đi theo đường đánh đôi; tính điểm gấp đôi đấy.",
+      "okeyWatch": "Hãy xem người chơi bên phải bạn nhặt những quân nào lên; đừng ném cho họ thứ họ cần.",
+      "o101Win": "Quá tuyệt! Hãy thử kết thúc trong một lượt: việc này sẽ phạt đối thủ gấp đôi.",
+      "o101Penalty": "Ném đi một quân có thể đánh hoặc quân joker sẽ bị phạt. Hãy kiểm tra các phỏm trên bàn trước nhé.",
+      "o101Open": "Để mở bài 101, hãy tập trung xếp dây với các quân lớn (10–13) trước; mở sớm sẽ nhẹ đầu hơn.",
+      "pistiWin": "Chúc mừng! Hãy ghi nhớ các lá bài đã ra; đoán xem người khác đang giữ gì sẽ khiến bạn trở nên bất bại.",
+      "pistiWatch": "Khi chỉ còn một lá bài trên bàn, đánh trùng lá đó sẽ thành Pişti (10 điểm). Hãy canh chừng khoảnh khắc đó!",
+      "pistiJack": "Hãy để dành quân J (bồi) cho lúc có nhiều bài gom lại; đánh nó ra bàn trống sẽ phí điểm lắm.",
+      "tavlaBlots": "Đừng để quân cờ lẻ loi; hãy tạo điểm với hai quân để đối thủ không đập được.",
+      "tavlaAggro": "Cách chơi táo bạo! Đập quân và khóa ô đã giúp bạn giành chiến thắng trận đấu.",
+      "tavlaPrime": "Xây liền một mạch 6 ô thì đối thủ đố mà qua được. Hãy thử xem nào!",
+      "tavlaRace": "Khi đang dẫn trước, hãy phi nước đại về nhà thay vì đi đập quân; còn khi bị dẫn thì hãy lập ô phòng thủ.",
+      "batakWin": "Tuyệt vời! Với bài mạnh, hãy hô thầu cao hơn một chút để ghi nhiều điểm hơn.",
+      "batakBidLow": "Hãy đặt thầu dựa trên những ván chắc ăn: các quân Át, koz dài và chất ngắn.",
+      "batakTrump": "Sau khi thắng thầu, hãy đi koz trước; khi đối thủ hết koz thì các quân bài lớn của bạn sẽ ăn điểm.",
+      "pokerWin": "Chúc mừng! Tiếp tục tố với những bài mạnh để làm cho pot lớn hơn.",
+      "pokerTight": "Đừng chơi mọi ván; úp bài những ván đầu yếu sẽ giúp giữ lại chip.",
+      "pokerPosition": "Ngồi gần vị trí chia bài (đánh cuối cùng) sẽ giúp bạn chơi được nhiều ván hơn."
+    }
+  },
+  "hall": {
+    "sign": "Quán Cà Phê Ludora",
+    "ocak": "Quầy trà",
+    "list": "Danh sách",
+    "view": "Quán cà phê"
+  },
+  "pass": {
+    "title": "Vé Mùa Giải",
+    "sub": "Chơi để mở khóa các mốc và thu thập phần thưởng",
+    "free": "Miễn phí",
+    "gold": "Vàng",
+    "buy": "Mở khóa đường Vàng · 💎 {{n}}",
+    "owned": "Đã mở khóa đường Vàng ✓",
+    "claim": "Nhận",
+    "claimed": "Đã nhận",
+    "locked": "{{n}} điểm",
+    "points": "Điểm mùa giải của bạn: {{n}}",
+    "next": "Mốc tiếp theo: còn {{n}} điểm nữa",
+    "ends": "Còn {{n}} ngày nữa là hết mùa",
+    "got": "Đã nhận phần thưởng!",
+    "noGems": "Không đủ kim cương.",
+    "legal": "Vé Mùa Giải chỉ cung cấp chip, kim cương và vật phẩm trang trí trong game. Gói này không có giá trị bằng tiền thật, Pi hoặc tiền điện tử, không thể quy đổi sang Pi hay chuyển nhượng. Đường Vàng được mở bằng kim cương, kết thúc theo mùa giải và kim cương đã dùng sẽ không được hoàn lại. Phần thưởng chưa nhận sẽ hết hạn khi mùa giải kết thúc.",
+    "item": "Vật phẩm: {{name}}",
+    "open": "Vé Mùa Giải"
+  },
   "brand": {
     "tagline": "PHÒNG CHƠI GAME TRỰC TUYẾN"
+  },
+  "canak": {
+    "penalty": "{{name}} đã ném quân joker xuống bàn: phạt çanak {{n}} chip",
+    "broke": "{{name}} đã đập vỡ çanak! +{{n}} chip (×{{m}})",
+    "carry": "Çanak được chuyển sang ván sau, hệ số nhân giờ là ×{{m}}",
+    "renk": "Joker màu! Tiền thắng được nhân đôi",
+    "mult": "Hệ số nhân"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Bích",
+      "H": "Cơ",
+      "D": "Rô",
+      "C": "Nhép"
+    },
+    "handOf": "Ván {{n}}/{{total}}",
+    "pts": "{{n}} điểm",
+    "tricksN": "{{n}} ván",
+    "cardsN": "{{n}} lá bài",
+    "pass": "Úp",
+    "bidTitle": "Đặt thầu",
+    "mustBid": "Mọi người đều úp; với tư cách là người chia bài, bạn phải thầu ít nhất 5.",
+    "pickTrump": "Chọn chất koz",
+    "yourBid": "Đến lượt bạn đặt thầu",
+    "waitBid": "{{name}} đang đặt thầu…",
+    "waitTrump": "{{name}} đang chọn koz…",
+    "waiting": "{{name}} đang đánh…",
+    "highBid": "Mức thầu cao nhất: {{n}}",
+    "noBidYet": "Chưa có lượt thầu nào",
+    "made": "{{name}} đã giữ vững thầu ({{n}})!",
+    "sank": "{{name}} đã thua thầu! (thầu {{n}})",
+    "colTricks": "Số ván ăn",
+    "colHand": "Điểm ván",
+    "colTotal": "Tổng cộng",
+    "rulesTitle": "Cách chơi Batak",
+    "rules": [
+      "Bốn người chơi, đánh đơn; mỗi người nhận 13 lá bài.",
+      "Đặt thầu: bắt đầu từ bên phải người chia bài, mỗi người nói một lần, hô thầu cao hơn người trước (từ 5 đến 13) hoặc úp. Nếu tất cả đều úp, người chia bài bắt buộc phải thầu ít nhất 5.",
+      "Người thắng thầu chọn chất koz (Bích, Cơ, Rô, Nhép) và đánh lá bài đầu tiên.",
+      "Bạn bắt buộc phải theo chất của lá bài được đánh ra, và nếu có thể đè được lá bài lớn nhất trên bàn thì bạn phải đè.",
+      "Nếu không có chất đó, bạn bắt buộc phải đánh koz, và nếu có koz lớn hơn thì phải đè bằng koz lớn hơn. Nếu cũng không có koz, bạn được đánh lá tùy ý.",
+      "Koz không được phép đánh ra từ đầu cho đến khi có ai đó đánh koz xuống (trừ khi trên tay bạn chỉ còn toàn koz).",
+      "Lá bài lớn nhất theo chất được đánh ra sẽ thắng ván đó, trừ khi có koz được tung ra. Người thắng sẽ được đánh lá đầu tiên ở ván tiếp theo.",
+      "Tính điểm: nếu người thầu đạt số ván đã hô thì cộng điểm bằng số ván ăn được, bằng không sẽ bị trừ đúng bằng số thầu (thua thầu). Những người khác cộng điểm theo số ván họ ăn được.",
+      "Sau số ván đã chọn, ai có tổng điểm cao nhất sẽ chiến thắng."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Mù {{sb}}/{{bb}}",
+    "handN": "Ván {{n}}/{{max}}",
+    "busted": "Bạn đã hết chip; đang xem bàn đấu.",
+    "out": "Đã loại",
+    "waiting": "{{name}} đang suy nghĩ…",
+    "wonWith": "{{name}} thắng pot: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} thắng pot (+{{n}})",
+    "fold": "Úp bài",
+    "check": "Theo",
+    "call": "Theo cược",
+    "bet": "Cược",
+    "raise": "Tố",
+    "raiseTo": "Tố thành {{n}}",
+    "act": {
+      "fold": "Úp",
+      "check": "Theo",
+      "call": "Đã theo",
+      "raise": "Đã tố",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "Mậu thầu",
+      "pair": "Đôi",
+      "twoPair": "Hai đôi",
+      "trips": "Sám cô",
+      "straight": "Sảnh",
+      "flush": "Thùng",
+      "full": "Cù lũ",
+      "quads": "Tứ quý",
+      "straightFlush": "Thùng phá sảnh",
+      "royal": "Sảnh rồng"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A đồng chất",
+      "straightFlush": "5 lá liên tiếp, đồng chất",
+      "quads": "4 lá cùng giá trị",
+      "full": "3 lá cùng giá trị + 1 đôi",
+      "flush": "5 lá đồng chất",
+      "straight": "5 lá liên tiếp, khác chất",
+      "trips": "3 lá cùng giá trị",
+      "twoPair": "Hai đôi khác nhau",
+      "pair": "2 lá cùng giá trị",
+      "high": "Không có gì: lá bài cao nhất"
+    },
+    "ranksTitle": "Thứ hạng bài (từ cao đến thấp)",
+    "rulesTitle": "Cách chơi Poker (Texas Hold'em)",
+    "rules": [
+      "Mọi người bắt đầu với số chip bàn giống nhau (chip trong game, không có giá trị thực).",
+      "Nút Dealer (D) chuyển qua mỗi ván. Người bên trái đặt mù nhỏ, người tiếp theo đặt mù lớn. Mức mù tăng sau mỗi 6 ván.",
+      "Mọi người nhận 2 lá bài úp. Sau đó 3 lá (Flop), 1 lá (Turn) và 1 lá (River) được lật ngửa ở giữa.",
+      "Đến lượt bạn: Úp bài, Kiểm tra (nếu không có cược), Theo (bằng tiền cược), Tố, hoặc All-In.",
+      "Nếu tất cả úp bài, người cuối cùng thắng pot. Sau vòng River, những người còn lại lật bài: tổ hợp 5 lá tốt nhất từ 2 lá của bạn và 5 lá trên bàn sẽ thắng.",
+      "Người chơi all-in chỉ có thể thắng số tiền họ đã cược; phần dư chuyển vào pot phụ. Bài hòa sẽ chia pot.",
+      "Trò chơi kết thúc khi chỉ còn một người có chip hoặc đạt giới hạn ván; ai có nhiều chip nhất sẽ thắng."
+    ]
+  },
+  "bilardo": {
+    "solids": "Bi màu",
+    "stripes": "Bi sọc",
+    "open": "Bàn mở",
+    "eightIn": "{{name}} đã đánh bi 8 xuống lỗ!",
+    "eightLost": "{{name}} đã đánh bi 8 phạm luật!",
+    "foul": {
+      "scratch": "Lỗi: bi cái rơi xuống lỗ — {{opp}} được đặt bi trong tay",
+      "noContact": "Lỗi: không trúng bi nào — {{opp}} được đặt bi trong tay",
+      "wrongFirst": "Lỗi: đánh trúng sai bi trước — {{opp}} được đặt bi trong tay"
+    },
+    "assigned": "{{name}}: bi {{group}}",
+    "respot": "Bi 8 rơi lúc phá bàn và đã được đặt lại",
+    "again": "{{name}} đánh tiếp",
+    "badSpot": "Không thể đặt bi cái ở đó",
+    "rolling": "Bi đang chạy…",
+    "botThinking": "{{name}} đang ngắm bắn…",
+    "breakHint": "Phá bàn: kéo bi cái sau vạch. Ngắm, sau đó kéo và thả thanh lực.",
+    "ballInHand": "Bi trong tay: kéo bi cái đến bất kỳ đâu, sau đó đánh.",
+    "goEight": "Đã hết nhóm bi! Giờ hãy đánh bi 8 xuống lỗ.",
+    "yourShot": "Chạm vào bàn để ngắm, sau đó kéo và thả thanh lực.",
+    "restart": "Chơi lại",
+    "restartTitle": "Chơi lại ván mới?",
+    "restartText": "Trò chơi này sẽ kết thúc và xếp lại bi.",
+    "left": "Xoay ngắm sang trái",
+    "right": "Xoay ngắm sang phải",
+    "power": "Lực đánh",
+    "pullToShoot": "Kéo và thả",
+    "youWon": "Bạn đã thắng!",
+    "youLost": "{{name}} đã thắng",
+    "wonText": "Bạn đã dọn sạch nhóm bi và đánh bi 8 xuống lỗ. Làm tốt lắm!",
+    "lostText": "Không phải lần này. Làm ván nữa chứ?",
+    "level_easy": "Bot dễ",
+    "level_normal": "Bot cao thủ",
+    "rulesTitle": "Cách chơi Bida (8 bi)",
+    "rules": [
+      "Bàn có bi cái màu trắng, bi màu 1–7, bi sọc 9–15 và bi đen số 8.",
+      "Ngắm: chạm hoặc kéo trên bàn; giữ ◀ ▶ để ngắm tinh chỉnh. Đường đứt nét là đường đi của bi cái, vòng tròn là điểm chạm đầu tiên, đường vàng là hướng bi mục tiêu sẽ đến.",
+      "Đánh: nhấn thanh lực, kéo sang phải và thả. Kéo càng xa, lực đánh càng mạnh.",
+      "Sau khi phá bàn, bàn đang mở: nhóm của bi đầu tiên bạn đưa xuống lỗ (màu hoặc sọc) sẽ là nhóm của bạn.",
+      "Đưa được bi trong nhóm xuống lỗ thì bạn được đánh tiếp; nếu không thì đến lượt đối thủ.",
+      "Lỗi: bi cái rơi xuống lỗ, không chạm bi nào, hoặc chạm nhầm nhóm bi (hoặc đánh bi 8 quá sớm). Sau khi phạm lỗi, đối thủ được đặt bi trong tay.",
+      "Dọn sạch nhóm bi của bạn, sau đó đánh bi 8 xuống lỗ để thắng. Đánh bi 8 sớm hoặc phạm luật sẽ thua. Nếu bi 8 rơi lúc phá bàn, nó sẽ được đặt lại vị trí."
+    ],
+    "oppTurn": "{{name}} đang ngắm…",
+    "legendMine": "Của bạn: bi {{group}}",
+    "legendOpp": "Đối thủ: bi {{group}}",
+    "eightBall": "8 bi"
+  },
+  "rulet": {
+    "balance": "Số dư",
+    "bet": "Cược",
+    "practice": "Chip luyện tập · không dùng chip thật của bạn",
+    "noHistory": "Chưa có ván nào",
+    "straightPays": "Đơn {{n}}:1",
+    "spin": "Quay",
+    "spinning": "Đang quay…",
+    "undo": "Hoàn tác",
+    "clear": "Xóa",
+    "rebet": "Cược lại",
+    "auto": "Chế độ tự động (đếm ngược)",
+    "sound": "Âm thanh",
+    "chip": "Chọn chip",
+    "noFunds": "Không đủ số dư",
+    "refill": "Nạp lại số dư",
+    "refilled": "Số dư đã đặt lại thành 10.000",
+    "striking": "Sét đánh!",
+    "result": "Kết quả ván",
+    "youWon": "Bạn đã thắng +{{n}}!",
+    "partial": "Đã nhận lại {{n}}",
+    "noWin": "Không thắng ván này",
+    "strikeHit": "{{n}} là số trúng sét: ×{{m}}",
+    "totals": "Cược {{staked}} · Nhận lại {{returned}}",
+    "next": "Ván mới",
+    "autoNext": "tự động",
+    "odd": "Lẻ",
+    "even": "Chẵn",
+    "red": "Đỏ",
+    "black": "Đen",
+    "column": "Cột {{n}}",
+    "kind": {
+      "split": "Cược đôi",
+      "street": "Cược hàng",
+      "corner": "Cược góc",
+      "line": "Cược sáu số"
+    },
+    "stats": "Thống kê",
+    "statsNote": "Dựa trên {{n}} vòng gần nhất",
+    "hot": "Nóng",
+    "cold": "Lạnh",
+    "oddEven": "Lẻ / Chẵn",
+    "strikesWon": "Tia chớp trúng",
+    "best": "Vòng hay nhất",
+    "rulesTitle": "Cách chơi Multiplier Roulette?",
+    "rules": [
+      "Chọn chip và chạm vào số hoặc vùng trên bàn. Chạm vào các đường kẻ và góc giữa các số để đặt cược chia, hàng, góc và sáu số.",
+      "Nhấn \"Quay\" (hoặc bật đếm ngược tự động bằng nút đồng hồ cát). Đã đóng cược.",
+      "Tia chớp giáng xuống: 1 đến 5 số được chọn và mỗi số nhận hệ số nhân 50x, 100x, 200x, 300x, 400x hoặc 500x.",
+      "Bánh xe quay và bóng dừng ở một số. Cược thắng phát sáng và tiền thưởng cộng vào số dư của bạn.",
+      "Cược một số bình thường trả thưởng 29:1. Nếu bóng rơi vào số có tia chớp, cược một số vào đó sẽ trả theo hệ số nhân (VD: 10 chip × 100x = thắng 1.000, nhận lại 1.010 cùng tiền cược).",
+      "Tia chớp chỉ ảnh hưởng đến cược một số. Khi ra 0, tất cả cược ngoài (màu, lẻ/chẵn, 1-18/19-36, tá, cột) đều thua.",
+      "Trò chơi này dùng chip luyện tập, không liên quan đến chip tài khoản của bạn. Hết chip bạn có thể nạp lại miễn phí."
+    ],
+    "paysTitle": "Thưởng (thắng ròng : cược)",
+    "paysList": [
+      "Một số|29:1",
+      "Một số + tia chớp|50:1 – 500:1",
+      "Cược đôi|17:1",
+      "Cược hàng|11:1",
+      "Cược góc|8:1",
+      "Cược sáu số|5:1",
+      "Tá / Cột|2:1",
+      "Đỏ-Đen · Lẻ-Chẵn · 1-18/19-36|1:1"
+    ],
+    "ready": "Sẵn sàng",
+    "skip": "Bỏ qua vòng này",
+    "waiting": "Đang đợi…",
+    "nextSoon": "Vòng tiếp theo sắp bắt đầu…",
+    "roundOf": "Vòng {{n}}/{{total}}",
+    "rounds": "Số vòng",
+    "roundsN": "{{n}} vòng",
+    "maxBet": "Tối đa {{n}} điểm mỗi vòng"
+  },
+  "satranc": {
+    "setupTitle": "Ván Satranc mới",
+    "mode": "Loại trò chơi",
+    "vsBot": "đấu máy",
+    "local": "Hai người chơi",
+    "localHint": "Luân phiên chơi trên cùng một thiết bị. Dùng \"Lật\" để xoay bàn cờ.",
+    "level": "Độ khó",
+    "levels": {
+      "easy": "Dễ",
+      "normal": "Trung bình",
+      "hard": "Khó"
+    },
+    "color": "Quân của bạn",
+    "white": "Trắng",
+    "black": "Đen",
+    "random": "Ngẫu nhiên",
+    "start": "Bắt đầu",
+    "you": "Bạn",
+    "bot": "Máy",
+    "thinking": "Máy đang suy nghĩ…",
+    "yourTurn": "Lượt của bạn",
+    "botTurn": "Lượt của máy",
+    "turnOf": "Lượt: {{side}}",
+    "check": "Chiếu!",
+    "undo": "Đi lại",
+    "flip": "Lật",
+    "resign": "Đầu hàng",
+    "resignConfirm": "Bạn có chắc muốn đầu hàng? Trò chơi sẽ tính là thua.",
+    "newGame": "Ván mới",
+    "copyPgn": "Sao chép PGN",
+    "copied": "Đã sao chép nước đi (PGN)",
+    "viewBoard": "Xem bàn cờ",
+    "youWon": "Bạn đã thắng!",
+    "youLost": "Bạn đã thua",
+    "whiteWon": "Trắng thắng",
+    "blackWon": "Đen thắng",
+    "draw": "Hòa",
+    "reason": {
+      "checkmate": "Chiếu bí",
+      "stalemate": "Hết nước đi: không còn nước hợp lệ và không bị chiếu",
+      "insufficient": "Không đủ quân để chiếu hết",
+      "fifty": "Quy tắc 50 nước: không đi tốt hoặc ăn quân trong 50 nước",
+      "threefold": "Lặp lại ba lần",
+      "resign": "Đầu hàng"
+    },
+    "promote": "Phong cấp tốt thành…",
+    "piece": {
+      "Q": "Hậu",
+      "R": "Xe",
+      "B": "Tượng",
+      "N": "Mã",
+      "K": "Vua",
+      "P": "Tốt"
+    },
+    "moves": "Nước đi",
+    "noMoves": "Chưa có nước đi nào",
+    "rulesTitle": "Cách chơi Satranc",
+    "rules": [
+      "Chạm vào một quân để xem các nước đi (dấu chấm; vòng tròn để ăn quân). Chạm vào ô đích hoặc kéo và thả quân cờ.",
+      "Vua: một ô bất kỳ hướng nào. Hậu: mọi khoảng cách thẳng hoặc chéo. Xe: thẳng. Tượng: chéo. Mã: hình chữ \"L\", nhảy qua các quân khác. Tốt: tiến một ô (hai ô ở nước đi đầu), ăn chéo.",
+      "Nhập thành: nếu vua và xe chưa di chuyển, các ô ở giữa trống và vua không đi qua ô bị chiếu, hãy di chuyển vua hai ô về phía xe; xe sẽ nhảy qua.",
+      "Bắt tốt qua đường: nếu tốt địch tiến hai ô và dừng cạnh tốt của bạn, bạn có thể ăn nó theo đường chéo phía sau ngay ở nước đi tiếp theo.",
+      "Phong cấp: tốt đến hàng cuối cùng sẽ biến thành hậu, xe, tượng hoặc mã; bảng chọn sẽ hiện ra.",
+      "Nếu vua của bạn bị tấn công (chiếu) bạn phải hóa giải mối đe dọa đó. Nếu không thể, đó là chiếu bí và trò chơi kết thúc.",
+      "Hòa: hết nước đi, không đủ quân, quy tắc 50 nước, hoặc lặp lại cùng một vị trí ba lần.",
+      "Trong danh sách nước đi, các quân được ký hiệu bằng biểu tượng (♘ mã, ♗ tượng, ♖ xe, ♕ hậu, ♔ vua), \"x\" là ăn quân, \"+\" là chiếu, \"#\" là chiếu bí. Nút PGN dùng để sao chép ván đấu."
+    ],
+    "oppTurn": "{{name}} đang suy nghĩ"
   }
 }

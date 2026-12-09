@@ -4,6 +4,10 @@
     "preparing": "À ń tò àwọn tábìlì…",
     "language": "Èdè"
   },
+  "gameAccess": {
+    "title": "Ṣeré lórí ẹ̀rọ alágbèéká",
+    "message": "Ṣí Ludora nínú Pi Browser tàbí ẹ̀rọ aṣàwákiri alágbèéká kan láti ṣe eré náà."
+  },
   "common": {
     "back": "Padà",
     "howToPlay": "Báwo ni a ṣe ń ṣeré?",
@@ -13,15 +17,8 @@
     "bot": "Bọ́ọ̀tì",
     "close": "Pa á dé"
   },
-  "nav": {
-    "main": "Àkójọ àkọ́kọ́",
-    "home": "Àwọn eré",
-    "social": "Ọ̀rẹ́",
-    "messages": "Ìfiránṣẹ́",
-    "shop": "Ṣọ́ọ̀bù",
-    "profile": "Profaili"
-  },
   "home": {
+    "previewNote": "Ẹ̀dà àkọ́kọ́: o le ṣe eré ìṣeṣe síi lòdì sí kọ̀pútà fún báyìí. Àwọn tábìlì pẹ̀lú àwọn agbábọ́ọ̀lù tòótọ́ ń bọ̀ lọ́wọ́.",
     "games": "Àwọn eré",
     "practice": "Ìdánrawò",
     "inProgress": "Ó ń bọ̀",
@@ -57,7 +54,32 @@
     "playOnline": "Ṣeré lórí ayélujára",
     "playOnlineDesc": "Àwọn òṣèré gidi lórí tábìlì kan náà. Lẹ́yìn ìṣẹ́jú-àáyá 120, bọ́ọ̀tì máa jókòó sí ìjókòó òfo.",
     "learn": "Bí a ṣe ń ṣeré",
-    "learnDesc": "Kọ́ àwọn òfin ní ìgbésẹ̀-ìgbésẹ̀ pẹ̀lú àwòrán"
+    "learnDesc": "Kọ́ àwọn òfin ní ìgbésẹ̀-ìgbésẹ̀ pẹ̀lú àwòrán",
+    "onlineIn": "{{n}} lórí ayélujára",
+    "quickPlay": "Ṣeré báyìí",
+    "enterLobby": "Wọlé sí yàrá ìdúró",
+    "batakNote": "Gbogbo ènìyàn máa ń pè lẹ́ẹ̀kan ṣoṣo; ẹni tí ó pè ni yóò yan koz. (Àwọn àmì inú eré, kò sí iye gidi.)",
+    "batakSetup": "Àwọn ètò Batak",
+    "batakHands": "Iye àwọn ọwọ́",
+    "pokerNote": "Gbogbo ènìyàn bẹ̀rẹ̀ pẹ̀lú àwọn ṣìpù tábìlì 2,000; àwọn afọ̀fín ń ga síi ní gbogbo ọwọ́ 6. (Àwọn ṣìpù inú eré, kò sí iye gidi.)",
+    "pokerSetup": "Àwọn ètò Poker",
+    "pokerSeats": "Tábìlì",
+    "gameCount": "Iye àwọn eré",
+    "assist": "Oríṣi tábìlì",
+    "assistOn": "Pẹ̀lú ìrànlọ́wọ́",
+    "assistOff": "Láìsí ìrànlọ́wọ́",
+    "assistOnHint": "Àwọn tile tó ṣeé ṣe láti ṣe máa ń tàn, àwọn ìdánù tó léwu máa ń bi ọ́ léèrè ní àkọ́kọ́, a sì kìlọ̀ fún ọ nípa àwọn melds tó wà lọ́wọ́ rẹ.",
+    "assistOffHint": "Kò sí ìkìlọ̀ tàbí ìtànkalẹ̀; àwọn ìjìyà sì wà fún un. Fún àwọn agbábọ́ọ̀lù tó ní ìírí.",
+    "bannerAlt": "Gbọ̀ngàn eré Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker àti Pool",
+    "deck_osmanli": "Ti Ottoman",
+    "bilardoSetup": "Tábìlì Pool",
+    "bilardoNote": "Pool 8-bọ́ọ̀lù fún èèyàn méjì. Bí kò bá sí ẹni tó darapọ̀ mọ́ ọn, bọ́tì kan yóò jókòó lẹ́yìn ìṣẹ́jú 2.",
+    "satrancSetup": "Tábìlì Satranç",
+    "satrancNote": "Satranç fún èèyàn méjì. A máa ń pín àwọn àwọ̀ ní àìròtẹ́lẹ̀; o ní ìṣẹ́jú 40 fún ìgbésẹ̀ kọ̀ọ̀kan. Bí kò bá sí alátakọ tó dé, bọ́tì kan yóò jókòó lẹ́yìn ìṣẹ́jú 2.",
+    "satrancDesc": "Àwọn agbábọ́ọ̀lù 2 · 40 s fún ìgbésẹ̀ kọ̀ọ̀kan",
+    "ruletSetup": "Tábìlì Rulet oni-ìpòpọ̀",
+    "ruletNote": "Gbogbo ènìyàn jókòó sí tábìlì pẹ̀lú àwọn àmì 1,000 wọ́n sì ń ta bẹ́ẹ̀tì lórí kẹ̀kẹ́ kan náà. Tó ń tó àwọn àmì 500 fúnyìí gẹ̀dẹ̀gẹ̀dẹ̀ kọ̀ọ̀kan. Nígbà tí àwọn ìyipo bá parí, ẹni tó ní àmì tó ga jù lọ ni yóò gba pot náà. Àwọn bọ́tì máa ń kún àwọn ààyè tí ó ṣófo lẹ́yìn ìṣẹ́jú 2.",
+    "rights": "Gbogbo Ẹ̀tọ́ ni a ní í pa mọ́."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Ṣí pẹ̀lú àmì 101, fi kún un, yẹra fún ìjìyà."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Parí pẹ̀lú joker tile tàbí àwọn tọkọtaya láti fọ pot tó ń dàgbà síi."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Gba ìpè náà, yan koz, gba àwọn ẹ̀tàn náà."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: ṣe ìtanjẹ kí o sì gba pot náà."
+    },
+    "bilardo": {
+      "name": "Pool",
+      "desc": "8-bọ́ọ̀lù: nípa, ṣètò agbára, sọ ẹgbẹ́ rẹ di mímọ́ kí o sì tẹ bọ́ọ̀lù 8 bọ inú rẹ̀."
+    },
+    "rulet": {
+      "name": "Multiplier Roulette",
+      "desc": "Rulet ti Europe + mànàmáná: tó 500x lórí àwọn nọ́mbà oríire."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Ṣeré pẹ̀lú àwọn alátakọ lórí ayélujára tàbí kọ̀pútà lórí ìpele 3."
     }
   },
-  "gate": {
-    "welcome": "Káàbọ̀ sí Ludora!",
-    "intro": "Ṣe Pişti, Tavla, Okey àti 101 Okey pẹ̀lú àwọn Pioneer láti gbogbo àgbáyé.",
-    "adult": "Ludora wà fún àwọn tí ọjọ́-orí wọn tó ọdún 18 tàbí jù bẹ́ẹ̀ lọ nìkan.",
-    "noGambling": "Kò sí tẹ́tẹ́: kò sí eré kankan tí a ti ń jèrè tàbí pàdánù owó gidi tàbí Pi.",
-    "chips": "A kò lè ra ṣíìpù, pààrọ̀ rẹ̀ sí Pi tàbí owó, tàbí fi ránṣẹ́ sí ẹlòmíràn.",
-    "acceptTerms": "Mo ti kà á mo sì gbà",
-    "acceptPrivacy": "Mo ti kà á mo sì gbà",
-    "continue": "Gbà kí o tẹ̀síwájú"
+  "pisti": {
+    "you": "Ìwọ",
+    "yourTeam": "Ẹgbẹ́ rẹ",
+    "otherTeam": "Àwọn alátakọ",
+    "target": "Ìfojúsùn",
+    "deck": "Òkìtì káàdì",
+    "emptyPile": "Ó ṣófo",
+    "pisti": "PİŞTİ",
+    "taken": "Wọ́n gba",
+    "tapAgain": "Tẹ lẹ́ẹ̀kan síi láti ṣe eré",
+    "yourTurn": "Ìpín rẹ ni",
+    "waiting": "{{name}} ń ṣe eré...",
+    "gameOver": "Eré ti parí",
+    "handOver": "Ọwọ́ {{n}} ti parí",
+    "youWon": "O thẹ́! 🎉",
+    "winnerIs": "Ẹni tó thẹ́: {{name}}",
+    "playAgain": "Ṣeré lẹ́ẹ̀kan síi",
+    "nextHand": "Ọwọ́ tó kàn",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe Pişti",
+    "rules": [
+      "Àwọn káàdì 4 lọ sí àárín (èyí tó wà lókè sí ojú sókè) kọ̀ọ̀kan sì gba káàdì 4. Nígbà tí ọwọ́ bá tán, a tún pín 4 mìíràn láti inú òkìtì káàdì náà.",
+      "Nígbà tí ìpín rẹ bá dé, ṣe eré káàdì kan. Bí ó bá bá ipò káàdì tó ga jù lọ ní àárín mu, o gba gbogbo òkìtì náà.",
+      "Jack (J) máa ń gba gbogbo òkìtì náà nígbà gbogbo.",
+      "Gbígba káàdì kan ṣoṣo pẹ̀lú ipò kan náà jẹ́ PİŞTİ: àmì 10. Jack lórí Jack kan ṣoṣo: àmì 20.",
+      "Àwọn àmì: káàdì Ace kọ̀ọ̀kan àti Jack kọ̀ọ̀kan 1, Ten of Diamonds 3, Two of Clubs 2. Ẹgbẹ́ tí ó ní káàdì tó pọ̀ jù lọ gba 3.",
+      "Nígbà tí òkìtì káàdì bá tán, agbábọ́ọ̀lù tó gbẹ̀yìn láti gba n gba àwọn káàdì tó kù.",
+      "Lẹ́yìn iye àwọn ọwọ́ tí a yàn (1, 3, 5, 9 tàbí 13), ẹgbẹ́ tí ó ní àmì tó pọ̀ jù lọ ni ó thẹ́.",
+      "Ìmọ̀ràn: àwọn káàdì tí ó lè gba ni a máa ń tanlọ́lọ́. Tẹ káàdì kan lẹ́ẹ̀kan láti gbé e sókè, tẹ lẹ́ẹ̀kan síi láti ṣe."
+    ],
+    "leaveTitle": "Ṣé kí a fi tábìlì sílẹ̀?",
+    "leaveText": "A kò ní fi ìgbésẹ̀ eré ìṣeṣe yìí pamọ́.",
+    "leave": "Fi sílẹ̀",
+    "score": {
+      "cards": "Àwọn káàdì",
+      "aces": "Àwọn Ace",
+      "jacks": "Àwọn Jack",
+      "tenOfDiamonds": "10 ti Diamonds",
+      "twoOfClubs": "2 ti Clubs",
+      "majority": "Ọ̀pọ̀ jù lọ àwọn káàdì",
+      "pistiPoints": "Pişti",
+      "hand": "Ọwọ́ yìí",
+      "total": "Àpapọ̀"
+    }
   },
-  "blocked": {
-    "ageTitle": "A kọ ìwọlé",
-    "age": "A ti kọ̀ ìyọ̀ǹda fún ọ láti wọ àwọn eré yìí nítorí pé ọjọ́-orí rẹ kò tíì tó ọdún 18.",
-    "suspendedTitle": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀",
-    "suspended": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀ nítorí ìwà tí ó lòdì sí òfin àwùjọ.",
-    "reasonHint": "Yóò ṣí fúnra rẹ̀ nígbà tí àkókò bá parí.",
-    "appeal": "Tí o bá rò pé àṣìṣe ni, fi ẹ̀bẹ̀ ránṣẹ́:",
-    "send": "Fi ẹ̀bẹ̀ ránṣẹ́",
-    "appealSent": "A ti gba ẹ̀bẹ̀ rẹ, a ó yẹ̀ ẹ́ wò láìpẹ́."
+  "tavla": {
+    "you": "Ìwọ",
+    "bot": "Bọ́tì",
+    "botName": "Tavla Bot",
+    "pip": "Àwọn ìgbésẹ̀ tó kù",
+    "matchTo": "Baramu sí {{n}}",
+    "roll": "Ju zaru",
+    "undo": "Fagile",
+    "pickChecker": "Tẹ checker kan, lẹ́yìn náà ibi tí ó ń lọ. Tẹ lẹ́ẹ̀mejì láti gbé e lọ pẹ̀lú zaru tó tóbi jù.",
+    "pickTarget": "Tẹ ojú kókó náà láti lọ sí",
+    "botThinking": "Bọ́tì ń ṣe eré...",
+    "opening": "Zaru ìbẹ̀rẹ̀: Ìwọ {{me}} – Bọ́tì {{bot}}. {{who}} bẹ̀rẹ̀!",
+    "youPass": "Kò sí ìgbésẹ̀ tó bófin mu, ìpín kọja.",
+    "botPass": "Bọ́tì kò ní ìgbésẹ̀ tó bófin mu, ìpín rẹ ni.",
+    "rotateHint": "Fún ìírí eré tó dára jù lọ, yí fóònù rẹ sí ibi tí ó tẹ́.",
+    "gameOver": "Eré {{n}} ti parí",
+    "matchOver": "Eré ìdije ti parí",
+    "youWonGame": "O thẹ́ eré yìí!",
+    "botWonGame": "Bọ́tì thẹ́ eré yìí.",
+    "mars": "GAMMON! (Àmì 2)",
+    "youWonMatch": "O thẹ́ eré ìdije náà! 🏆",
+    "botWonMatch": "Bọ́tì thẹ́ eré ìdije náà.",
+    "nextGame": "Eré tó kàn",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe Tavla (backgammon)",
+    "rules": [
+      "Olùkúlùkù agbábọ́ọ̀lù ní checker 15. Gba gbogbo wọn wọ inú ilé rẹ kí o sì mú wọn jáde. Ilé rẹ ni àwọn ojú kókó 6 ní ìsàlẹ̀ ọ̀tún (ìsàlẹ̀ òsì ní ìrísí dídúró).",
+      "Ju zaru lórí ìpín rẹ kí o sì gbe àwọn checker lọ gẹ́gẹ́ bí nọ́mbà tí ó hàn. Àwọn ẹ̀dàméjì (f.p. 4-4) ni a ń ṣe lẹ́ẹ̀mérìn.",
+      "O kò lè balẹ̀ sórí ojú kókó kan pẹ̀lú checker alátakọ 2 tàbí jù bẹ́ẹ̀ lọ.",
+      "Gbíbalẹ̀ sórí checker alátakọ kan ṣoṣo lù ú; ó lọ sí ibi mmọ̀ àti pé ó gbọ́dọ̀ tún wọlé kí olówè rẹ̀ tó lè gbe ohunkóhun míì.",
+      "O gbọ́dọ̀ lo àwọn zaru bí ó ti ṣe pọ̀ tó bí ó bá ṣe é ṣe. Bí a bá le lo èyí kan péré, a gbọ́dọ̀ lo èyí tó ga jù.",
+      "Nígbà tí gbogbo àwọn checker rẹ bá wà nílé o lè kó wọn jáde.",
+      "Kíkó gbogbo àwọn checker jáde kí alátakọ tó kó èyíkéyìí jáde jẹ́ gammon (MARS) tó tọ́ sí àmì 2.",
+      "Ẹni àkọ́kọ́ tó dé iye tí a yàn (3, 5 tàbí 7) ni ó thẹ́ eré ìdije náà.",
+      "Báwo ni a ṣe ń gbe: tẹ checker kan, lẹ́yìn náà tẹ ojú kókó ìfojúsùn tí ó ń tàn. Ṣé o ṣe àṣìṣe? Tẹ \"Fagile\"."
+    ],
+    "openingVs": "Zaru ìbẹ̀rẹ̀: Ìwọ {{me}} – {{oppName}} {{opp}}. {{who}} bẹ̀rẹ̀!",
+    "oppPass": "{{name}} kò ní ìgbésẹ̀ tó bófin mu, ìpín rẹ ni.",
+    "oppPlaying": "{{name}} ń ṣe eré...",
+    "wonGameBy": "{{name}} thẹ́ eré yìí.",
+    "wonMatchBy": "{{name}} thẹ́ eré ìdije náà."
+  },
+  "okey": {
+    "you": "Ìwọ",
+    "modeClassic": "Classic Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Ọwọ́ {{n}}",
+    "chips": "àwọn ṣìpù",
+    "pointsN": "Poandi {{n}}",
+    "tilesN": "Awọn tile {{n}}",
+    "pile": "Òkè ti a fa tile",
+    "indicator": "Olufihan",
+    "pot": "Ikoko",
+    "discardHere": "Sọ síhìn-ín",
+    "waiting": "{{name}} ń ṣe eré…",
+    "drawHint": "Tẹ ẹ̀meji sori òkè tabi tile ti o wa ni apa osi isalẹ",
+    "discardHint": "Tẹ ẹ̀meji sori tile lati sọ o nu, tabi fa a lọ si apa ọtun isalẹ",
+    "discardHint2": "Tẹ \"Discard\" tabi tẹ igun isalẹ apa ọtun",
+    "canFinish": "Ọwọ rẹ ti pari! Fa tile ti n dan si aarin tabi yan ki o tẹ \"Finish\"",
+    "dropToFinish": "Fa tile kan síhìn-ín lati pari",
+    "notComplete": "Ọwọ rẹ ko tii pari.",
+    "arrangeRuns": "Ṣeto awọn tẹẹrẹ",
+    "arrangePairs": "Ṣeto awọn tọkọtaya",
+    "show": "Fihan olufihan",
+    "discard": "Sọ nu",
+    "finish": "Pari",
+    "shown": "{{name}} fihan olufihan naa!",
+    "handOver": "Ọwọ {{n}} ti pari",
+    "gameOver": "Eré ti pari",
+    "drawHand": "Òkè ti tan, eré jẹfa. ara aṣeyọri.",
+    "youFinished": "O pari ọwọ naa! 🎉",
+    "finishedBy": "{{name}} pari ọwọ naa.",
+    "potWon": "{{name}} gba ikoko: awọn ṣipi {{n}}",
+    "youWonGame": "O bori ninu eré naa! 🏆",
+    "wonGame": "{{name}} bori ninu eré naa.",
+    "kind": {
+      "normal": "Ipari deede: awọn miiran −2",
+      "okey": "Pari nipa sisọ joker tilenu: awọn miiran −4",
+      "pairs": "Pari pẹlu awọn tọkọtaya: awọn miiran −4",
+      "pairsOkey": "Tọkọtaya + sísọ joker tile nu: awọn miiran −8"
+    },
+    "rulesTitle": "Bii o ṣe le ṣere Okey",
+    "rulesTitleCanak": "Bii o ṣe le ṣere Çanak Okey",
+    "rules": [
+      "Awọn tile 106 lo wa: awọn awọ 4 (pupa, dudu, buluu, aniyan) ti a ka 1-13, meji ninu ọkọọkan, pẹlu awọn joker eke 2. Awọ kọọkan tun ni apẹrẹ kekere tirẹ fun awọn oṣere ti o ni oju rirẹ.",
+      "Tile kan loke olufihan (awọ kanna, nọmba+1) ni joker tile ati pe o le duro fun eyikeyi tile. Joker eke (tile clover) duro fun joker tile funrararẹ.",
+      "Oṣere ti o bẹrẹ gba tile 15, awọn miiran 14. Ni akoko rẹ fa lati aarin tabi gba tile ti o kẹhin ti o sọ nu nipasẹ oṣere ni apa osi rẹ, lẹhinna sọ ọkan nu.",
+      "Ṣeto awọn tile 14 rẹ sinu awọn eto: awọn tẹẹrẹ (awọ kanna, o kere 3 ni ọna anjọ; 12-13-1 gba laaye) tabi awọn ẹgbẹ (nọmba kanna, awọn awọ yatọ, tile 3 tabi 4). O tun le pari pẹlu tọkọtaya 7.",
+      "Nigbati ọwọ rẹ ba pe, sọ tile rẹ ti o kẹhin nu si aarin lati pari. Ipari nipasẹ sísọ joker tile nu tabi pẹlu awọn tọkọtaya gba Dimegilio afikun.",
+      "Ti o ba di ẹda ti tile olufihan mu, tẹ \"Show indicator\" ni akoko akọkọ rẹ fun ajeseku.",
+      "Gbogbo eniyan bẹrẹ pẹlu awọn poandi 20; nigbati ẹnikan ba pari, awọn miiran padanu awọn poandi. Nigbati ẹnikẹni ba de 0 ere naa pari ati pe Dimegilio ti o ga julọ bori.",
+      "Ibi tile: fa awọn tile nibikie ti o fẹ. \"Sort runs\" ati \"Sort pairs\" ṣeto wọn laifọwọyi."
+    ],
+    "rulesCanak": [
+      "Ninu Çanak Okey gbogbo eniyan fi ipin kan sinu ikoko ni ibẹrẹ ọwọ kọọkan.",
+      "Ipari nipa sísọ joker tile nu tabi pẹlu awọn tọkọtaya fọ ikoko naa ti o si bori gbogbo rẹ. Nfihan olufihan bori idaji.",
+      "Lẹhin ipari deede (tabi nigbati òkè ba tan) ikoko naa tẹsiwaju ati pe apakọ tobi si: ×2, ×3… de ×5. Enikeni ti o fọ ikoko naa tun gba ipin × (apakọ − 1) lati ọdọ alabaṣepọ kọọkan.",
+      "Tọkọtaya + joker gba ipin kan diẹ sii lati ọdọ alabaṣepọ kọọkan. Sisọ joker tile nu jẹ ipin kan sinu ikoko.",
+      "Awọ joker: ti gbogbo tile ninu ọwọ rẹ ti o pari ba jẹ awọ olufihan, awọn ere rẹ ni ilopo.",
+      "Ere naa pari nigbati ẹnikan ba lọ si awọn poandi 0; oṣere pẹlu awọn ṣipi julọ bori."
+    ],
+    "dblDraw": "Tẹ ẹ̀meji sori òkè lati fa",
+    "dblTake": "Tẹ ẹ̀meji sori tile ti a sọ nu lati gba",
+    "okeyArrived": "★ O gba joker tile kan!",
+    "okeyArrived2": "★★ O gba awọn joker mejeeji!"
+  },
+  "o101": {
+    "handOf": "Ọwọ {{n}} / {{total}}",
+    "score": "{{n}} pts",
+    "noMelds": "Ko si eniyan ti o ti ṣii sibẹsibẹ. Awọn melds ti a ṣii han nibi.",
+    "drawHint": "Tẹ ẹ̀meji sori òkè, tabi tile ni isalẹ osi (nikan ti o ba yoo lo ni bayi)",
+    "mustUseHint": "O gbọdọ lo tile ti o gba (buluu) ni meld ni akoko yii tabi gbe e pada",
+    "openHint": "Awọn melds lori rack rẹ: {{n}} poandi. O nilo 101 lati ṣii.",
+    "playHint": "Gbe awọn melds, ṣafikun si awọn melds lori tabili, lẹhinna sọ nu",
+    "open": "Ṣii ({{n}})",
+    "openPairs": "Ṣii awọn tọkọtaya ({{n}})",
+    "lay": "Gbe meld",
+    "return": "Gbe pada",
+    "discardPenalty": "Sọ nu (+101 ijiya!)",
+    "opened": "{{name}} ṣii: {{n}} poandi",
+    "openedPairs": "{{name}} ṣii pẹlu awọn tọkọtaya",
+    "penaltyMsg": "{{name}} sọ tile ti o le ṣe tabi joker tile nu: +101 ijiya",
+    "swapPenalty": "{{name}} gba joker tile lati tabili! +101 si oṣere ti o gbe e",
+    "pileOut": "Òkè naa ti tan; ko si eniyan ti o pari.",
+    "normalFinish": "Ipari deede",
+    "okeyFinish": "Pari nipa sísọ joker tile nu (×2)",
+    "pairsFinish": "Pari pẹlu awọn tọkọtaya (×2)",
+    "elden": "Pari ni ẹẹkan soso (×2)",
+    "thisHand": "Ọwọ yii",
+    "penalty": "Ijiya",
+    "total": "Lapapọ",
+    "teamWon": "Ẹgbẹ rẹ bori! 🏆",
+    "teamLost": "Ẹgbẹ keji bori.",
+    "err": {
+      "invalidMeld": "Ọkan ninu awọn melds lori rack rẹ ko wulo. Fi aye silẹ laarin awọn melds.",
+      "notEnough": "O nilo o kere ju awọn poandi 101 lati ṣii.",
+      "invalidPair": "Ọkan ninu awọn tọkọtaya ko wulo.",
+      "notEnoughPairs": "O nilo o kere ju awọn tọkọtaya 5 lati ṣii pẹlu awọn tọkọtaya.",
+      "mustUse": "Lo tile ti o gba ni akọkọ tabi gbe e pada.",
+      "cannotAttach": "A ko le fi tile yii kun meld yẹn."
+    },
+    "rulesTitle": "Bii o ṣe le ṣere 101 Okey",
+    "rules": [
+      "Oṣere kọọkan gba awọn tile 21, olubẹrẹ 22. Olufihan, joker ati joker eke n ṣiṣẹ bi ninu Okey.",
+      "Ni akoko rẹ fa lati aarin. O le gba tile ti o sọ nu nipasẹ oṣere ni apa osi rẹ nikan ti o ba lo ni meld ni akoko yii (bibẹẹkọ \"Put back\").",
+      "Lati ṣii, ṣeto awọn melds rẹ sori rack pẹlu awọn alafo laarin wọn ki o tẹ \"Open\". Awọn melds gbọdọ jẹ lapapọ o kere ju 101 (joker ka bi tile ti o rọpo). Tabi ṣii pẹlu o kere ju awọn tọkọtaya 5.",
+      "Tẹẹrẹ: awọ kanna, o kere ju 3 ni ọna anjọ (12-13-1 ko gba laaye ni 101). Ẹgbẹ: nọmba kanna, awọn awọ yatọ, tile 3 tabi 4.",
+      "Lẹhin ṣiṣii, yan awọn tile ki o tẹ \"Lay meld\", tabi yan tile kan ki o tẹ meld lori tabili lati ṣafikun rẹ. Awọn oṣere ti o ṣii pẹlu awọn tọkọtaya le gbe awọn tọkọtaya nikan ki o ṣafikun awọn tile.",
+      "O le gba joker tile lati tabili meld nipa rirọpo pẹlu gidi tile; oṣere ti o gbe joker tile gba +101.",
+      "Awọn ijiya (+101): sisọ tile ti o le ṣafikun si tabili meld, sísọ joker tile nu. Ko si ijiya fun ipari tile.",
+      "Olupari gba −101. Awọn oṣere ti ko tii ṣii gba +202. Awọn oṣere ti o ṣii gba awọn tile ti o ku ni ọwọ (joker 101, tọkọtaya-ṣii ×2). Ipari pẹlu joker, pẹlu awọn tọkọtaya, tabi ni ẹẹkan soso sọ awọn poandi di ilopo.",
+      "Lẹhin nọmba awọn ọwọ ti a yan, EN DÜŞÜK lapapọ bori. Ni ipo awọn alabaṣepọ, alabaṣepọ olupari gba 0 ni ọwọ yẹn."
+    ],
+    "dblPenalty": "Sisọ tile yii fun ijiya. Lo bọtini ni isalẹ ti o ba tun fẹ.",
+    "layRack": "Gbe Awọn Meld ({{n}})",
+    "layRackPairs": "Gbe Awọn Tọkọtaya ({{n}})",
+    "warnMelds": "O ni meld ti o le gbe",
+    "warnPairs": "O ni tọkọtaya ti o le gbe",
+    "warnAttach": "{{n}} ti awọn tile rẹ baamu awọn melds lori tabili — maṣe sọ wọn nu!",
+    "penTitle": "Tile ijiya!",
+    "penAttach": "Tile yii baamu meld lori tabili. Sisọ a nu jẹ awọn poandi ijiya 101.",
+    "penOkey": "Tile yii jẹ joker. Sisọ a nu jẹ awọn poandi ijiya 101.",
+    "penConfirm": "Sọ nu sibẹsibẹ (+101)",
+    "openHintPlain": "Ṣeto awọn melds rẹ ki o ṣii ni 101 tabi awọn tọkọtaya 5.",
+    "openPlain": "Ṣii Ọwọ"
+  },
+  "online": {
+    "title": "Yara lori ayelujara",
+    "unavailable": "Eré lori ayelujara ko si ni bayi.",
+    "authFailed": "Ko le wọle. Ṣayẹwo asopọ intanẹẹti rẹ.",
+    "failed": "Nkankan ko tọ, jọwọ gbiyanju lẹẹkansi.",
+    "roomGone": "Tabili yii ko si mọ tabi o kun.",
+    "yourName": "Orukọ rẹ ni tabili",
+    "namePh": "apẹrẹ Alex",
+    "guestNote": "O n ṣere gẹgẹbi alejo fun akoko yii. Nigbati a ba ṣafikun wọle Pi, akọọlẹ rẹ yoo lo orukọ olumulo Pi rẹ.",
+    "continue": "Tẹsiwaju",
+    "hello": "Bawo {{name}}!",
+    "changeName": "Yi orukọ pada",
+    "createTable": "Ṣẹda tabili",
+    "create": "Ṣẹda",
+    "openTables": "Ṣii awọn tabili",
+    "loading": "N ṣojuuṣe…",
+    "noTables": "Kó ò sí tàbilì tí ò sí sí sísìnyí. Dá ọ̀kan sílẹ̀ kí àwọn olótùn lè dàpọ̀ mọ́ ọn!",
+    "tableOf": "Tàbilì {{name}}",
+    "join": "Dàpọ̀ mọ́ ọn",
+    "testTip": "Ìtọ́ni: Láti dàǹwò nìkan, jókòó sí orí tàbilì kan náà láti orí foonù rẹ àti kọmputà rẹ.",
+    "botsAfter": "Àwọn olòrè tí kò dé láàrin ìsẹ́jú mejì ni a ropò wọn pèlú bɔtù.",
+    "waitingPlayers": "Nreti àwọn olòrè",
+    "emptySeat": "Ìjókòó tí kò ní ènìyàn",
+    "botsIn": "Àwọn bɔtù yóò kún àwọn ìjókòó tí kò ní ènìyàn ní {{n}} ìsẹ́jú àbáyà",
+    "startingNow": "Ó ǹ bẹ̀rẹ̀…",
+    "leaveTable": "Fi tàbilì sílẹ̀",
+    "backToLobby": "Padà sí nú ùgà",
+    "leaveText": "Tí o bá fi sílẹ̀, bɔtù kan yóò gba ìjókòó rẹ.",
+    "moveFailed": "A kò lè fi ìgbésẹ̀ ránṣẹ́; a tún tàbilì se.",
+    "nextHandSoon": "Ìgbà kejì yóò bẹ̀rẹ̀ láìpẹ́… {{n}}",
+    "sec": "ìsẹ́jú àbáyà",
+    "quick": "Ìjà kiakia",
+    "tab": {
+      "tables": "Àwọn tàbilì",
+      "players": "Àwọn olòrè",
+      "chat": "Ìj̀ìròrò"
+    },
+    "private": "Tàbilì ọ̀rọ̀ ìkọ̀kọ̀",
+    "privateHint": "Àwọn nìkan tí ó mọ ọ̀rọ̀ ìkọ̀kọ̀ ni ó lè dàpọ̀ mọ́ ọn",
+    "passwordPh": "Ọ̀rọ̀ ìkọ̀kọ̀ oní nọ́mbà 4–8",
+    "passwordTitle": "Ọ̀rọ̀ ìkọ̀kọ̀ tàbilì",
+    "allowSpec": "Sísí sí sílú fún àwọn olùwò",
+    "sortFriends": "Àwọn ọ̀rẹ́",
+    "sortLevel": "Ìpele",
+    "noPlayers": "Kò sí olòrè miiran nínú yàrà yìí sísìnyí.",
+    "playing": "Ǹṣe ere",
+    "idle": "Kò ní iṣẹ́ lọ́wọ́",
+    "newTable": "{{name}} sẹ́ tàbilì túnṣe ní títún!",
+    "showTables": "Wo àwọn tàbilì",
+    "new": "Títún",
+    "inviteExpired": "Tàbilì yìí ní ìlò ọ̀rọ̀ ìkọ̀kọ̀, tàbí ìpè rẹ ti gbà àkókò.",
+    "inviteSalon": "Pe àwọn olòrè láti yàrà",
+    "inviteSalonHint": "Olòrè náà gba ìfìtìlì. Fífi fọwọ́kan “Dàpọ̀” gbé wọn jókòó sí orí tàbilì rẹ.",
+    "noPlayersToInvite": "Kò sí ẹni tí a lè pe ní yàrà nísìíyì.",
+    "invite": "Pe",
+    "invited": "Ránṣẹ́",
+    "inviteSlow": "Àwọn ìpè pọ̀ jù láti fún olòrè yìí, dúró diẹ.",
+    "inviteBlocked": "O kò lè pe olòrè yìí.",
+    "freeSeat": "Ọ̀fẹ́",
+    "tableFull": "Kún",
+    "playingNow": "Ǹṣe ere báyìí",
+    "watch": "Wo",
+    "onlineNow": "{{n}} nínú yàrà",
+    "onlineNone": "Kò sí ẹni miiran nínú yàrà nísìíyì",
+    "allPlayers": "Gbogbo",
+    "sumPlaying": "àwọn tàbilì tí ǹṣe ere",
+    "sumWaiting": "àwọn tàbilì tí nreti àwọn olòrè",
+    "sitHere": "Jókòó",
+    "botsInMin": "Àwọn bɔtù gba ìjókòó àtìlẹ́yìn ní {{t}}",
+    "spectatorsOn": "Sísí fún àwọn olùwò",
+    "spectatorsOff": "Pa dé dé fún àwọn olùwò",
+    "turnBadge": "ÌGBÀ",
+    "readyTitle": "Tàbilì kún! Bẹ̀rẹ̀ ere náà?",
+    "readyStart": "Bẹ̀rẹ̀",
+    "readyWaiting": "O ti sẹ tàtán, nreti àwọn yoku",
+    "readyHint": "Ere náà bẹ̀rẹ̀ ní kiakia níkíbàtì tí gbogbo ènìyàn bá tẹ “Bẹ̀rẹ̀”. Bí kò ṣe rí bẹ̀ẹ́, ó bẹ̀rẹ̀ fúnra rẹ níkíbàtì tí àkókò bá tán.",
+    "starting": "Ǹ bẹ̀rẹ̀",
+    "oppLeft": "Olòrè rẹ ti fi tàbilì sílẹ̀, o jàwé òlúborí nípasẹ́ òfin!",
+    "awayBack": "Ìsòrò ìsopọ̀ dé; bɔtù kan sẹ ere fún ọ. O ti padà sí orí tàbilì.",
+    "yourTurn": "Ìgbà rẹ",
+    "turnOf": "Ìgbà: {{name}}",
+    "filterAll": "Gbogbo",
+    "filterFree": "Ṣísí",
+    "filterFull": "Kún",
+    "noTablesFilter": "Kò sí tàbilì nínú ìwáǹsà yìí.",
+    "tableNo": "Tàbilì {{n}}",
+    "table": "Tàbilì",
+    "stateFull": "KÚN",
+    "stateFree": "ṢÍSÍ · {{n}} ìjókòó",
+    "startWithBots": "Bẹ̀rẹ̀ ní Kiakia pèlú Àwọn Bɔtù",
+    "countdownTitle": "Tàbilì kún! Ere ǹ bẹ̀rẹ̀",
+    "countdownHint": "Tí ènìyàn bá kúrò, ìkà ìsìlẹ̀ dúró sílẹ̀ àti tàbilì tún nreti lẹ́yìn náà.",
+    "inviteDeclined": "{{name}} kò gba ìpè náà",
+    "inviteClosed": "Olòrè yìí ti pa àwọn ìpè tàbilì.",
+    "invitedMany": "A fi àwọn ìpè ránṣẹ́ sí {{n}} àwọn olòrè",
+    "inviteSelected": "Pe Àwọn Tí A Yà Àṣ yà ({{n}})",
+    "inviteAll": "Pe Gbogbo ({{n}})",
+    "invitesOff": "àwọn ìpè ti pa"
+  },
+  "profile": {
+    "title": "Àkósilẹ̀",
+    "guest": "Àkósilẹ̀ alejo (Wíwọlé Pi ǹ bẹ̀rẹ̀ láìpẹ́)",
+    "level": "Ìpele {{n}}",
+    "chips": "ọ̀kọ́",
+    "gems": "òkúta iyebiye",
+    "claimDaily": "Gba ẹ̀bun oṣù",
+    "calendar": "Kàlẹ́ndà ẹ̀bun",
+    "chipsNote": "Àwọn ọ̀kọ́ wà fún ìtura ere níkàn: a kò lè ra wọn, yìí sí owó tàbí Pi, tàbí fi ránṣẹ́ sí àwọn miiran.",
+    "nickname": "Orúkọ ìpè",
+    "nickPh": "Orúkọ rẹ ní orí tàbilì",
+    "save": "Fi sí pamọ́",
+    "saved": "A ti fi sí pamọ́ ✓",
+    "nickRules": "3–20 léta; léta, nọ́mbà, àyè àti _ . - ni a gbàlàyè.",
+    "avatar": "Àfatà",
+    "male": "Okònrin",
+    "female": "Obinrin",
+    "err": {
+      "taken": "A ti gba orúkọ ìpè yìí tẹ́lẹ̀.",
+      "profanity": "A kò gba orúkọ ìpè yìí làyè.",
+      "chars": "Léta, nọ́mbà, àyè àti _ . - nìkan ni a gbàlàyè.",
+      "length": "Orúkọ ìpè gbọ́dọ̀ jẹ́ 3–20 léta.",
+      "failed": "Kò lè fi sí pamọ́, jọ̀wọ́ tún gbiyanjù.",
+      "countryWait": "A lè yipadà orilẹ̀-èdè lẹ́ẹ̀kan ní gbogbo ọjọ́ 30.",
+      "realName": "Orúkọ ènìyàn kò tọ́ (3–40 léta)."
+    },
+    "titles": "Àwọn àkọlé",
+    "toNext": "{{n}} ìhàjà fún {{title}}",
+    "maxTitle": "Àkọlé tó ga jùlọ!",
+    "record": "{{w}} B · {{l}} K · {{p}}%",
+    "titleNote": "Àwọn àkọlé jẹ́ ti aiye pèlé. Àwọn ìhàjà ní àwọn tàbilì bɔtù kò ní ìkà sí àwọn àkọlé.",
+    "badges": "Ifihan àmì ìdàǹmò",
+    "trophies": "Àwọn kópì ìdíje",
+    "bdayMemories": "Ìrántí ọjọ́ ìbí",
+    "realName": "Orúkọ gidi (àṣyàn)",
+    "realNamePh": "fun apẹẹrẹ Jane Smith",
+    "country": "Orilẹ̀-èdè",
+    "chooseCountry": "Yà òrìlẹ̀-èdè",
+    "suggestCountry": "Àbà: {{name}} — fidi rẹ̀ mulẹ̀",
+    "showFlag": "Fi òjà mi hàn",
+    "showFlagHint": "Tí o bá pa, àmì agbaye ni a fi hàn dípò rẹ̀",
+    "countryNote": "A ní àbà oriilẹ̀-èdè rẹ láti agbègbẹ̀ ẹ̀rọ rẹ; a kò ní lo ìdúró sílè lailai. A lè yi iipadà lẹ́ẹ̀kan ní gbogbo ọjọ́ 30.",
+    "birthday": "Ọjọ́ ìbí mi",
+    "day": "Ọjọ́",
+    "month": "Oṣù",
+    "bdayNote": "Ọjọ́ àti oṣù nìkan ni a ń béèrè. A ń fi í sílẹ̀ lẹ́ẹ̀kan ṣoṣo; yíyípadà rẹ̀ nílò ìbéèrè ìrànlọ́wọ́.",
+    "bdayChange": "Béèrè fún àtúnṣe",
+    "uploadPhoto": "Gbé fọ́tò sókè",
+    "removePhoto": "Yọ fọ́tò kúrò",
+    "photoNote": "Gbé fọ́tò tirẹ̀ sọ́kè tàbí àwòrán èyíkéyìí tí o fẹ́ràn. Wọ́n máa ń mú kí ó kéré sí 256×256. Bí fóònù rẹ bá béèrè fún ìyọ̀ǹda galẹ́rìì tàbí kámẹ́rà, tẹ \"Gbaàyè lọ́wọ́\".",
+    "photoSaved": "A ti pamọ́ fọ́tò rẹ.",
+    "photoFailed": "Gbigbe fọ́tò sókè kò yọrí sí rere.",
+    "pickGallery": "Yan láti inú galẹ́rìì",
+    "takePhoto": "Yà fọ́tò",
+    "photoRules": "Màá gbé fọ́tò tirẹ̀ sọ́kè tàbí àwòrán tí kò ní òmùgọ̀ +18 / ìwà ìbàjẹ́ / ìwà ipá / àwọn ohun ìkórìíra nínú. Àwọn àwòrán tí wọ́n rú òfin yìí ni a óò yọ kúrò, a sì lè dí ìkéde àkọọ̀tì mi lọ́wọ́.",
+    "photoNotImage": "Fáìlì yìí kìí ṣe àwòrán. Yan JPG, PNG tàbí WEBP.",
+    "photoUnreadable": "A kò lè ṣí àwòrán yìí (f.apẹrẹ HEIC). Yà fọ́tò JPG tàbí gbé àwòrán ojú ìbòjú sókè."
   },
   "daily": {
     "title": "Ẹ̀bùn ìwọlé oṣooṣù",
@@ -117,16 +509,44 @@
     "won": "O borí! Ṣíìpù +{{n}}",
     "lost": "Kì í ṣe ìgbà yìí · ṣíìpù −{{n}}",
     "xp": "XP +{{n}}",
-    "stake": "Owó ìwọlé tábìlì",
     "denied": {
       "level": "Ìpele rẹ kò tíì tó. Àárín: 5, Ọ̀gá: 15, VIP: ìpele 30 (àwọn ọmọ VIP ń wọlé láìsí àdéhùn ìpele).",
       "chips": "Ṣíìpù rẹ kò tó fún gbọ̀ngàn yìí. Gba ẹ̀bùn ojoojúmọ́, wo ìpolówó tàbí ṣeré ní gbọ̀ngàn tó rẹlẹ̀."
-    }
+    },
+    "stake": "Owó ìwọlé tábìlì"
+  },
+  "nav": {
+    "main": "Àkójọ àkọ́kọ́",
+    "home": "Àwọn eré",
+    "social": "Ọ̀rẹ́",
+    "messages": "Ìfiránṣẹ́",
+    "shop": "Ṣọ́ọ̀bù",
+    "profile": "Profaili"
   },
   "pi": {
     "login": "Wọlé pẹ̀lú Pi",
     "loginWhy": "So ìlọsíwájú rẹ mọ́ àkọọ́lẹ̀ Pi kí o sì gba àmì Pioneer tí a fìdí rẹ̀ múlẹ̀.",
     "loginFailed": "A kò lè wọlé pẹ̀lú Pi. Ṣí Ludora nínú Pi Browser kí o tún gbìyànjú."
+  },
+  "gate": {
+    "welcome": "Káàbọ̀ sí Ludora!",
+    "intro": "Ṣe Pişti, Tavla, Okey àti 101 Okey pẹ̀lú àwọn Pioneer láti gbogbo àgbáyé.",
+    "adult": "Ludora wà fún àwọn tí ọjọ́-orí wọn tó ọdún 18 tàbí jù bẹ́ẹ̀ lọ nìkan.",
+    "noGambling": "Kò sí tẹ́tẹ́: kò sí eré kankan tí a ti ń jèrè tàbí pàdánù owó gidi tàbí Pi.",
+    "chips": "A kò lè ra ṣíìpù, pààrọ̀ rẹ̀ sí Pi tàbí owó, tàbí fi ránṣẹ́ sí ẹlòmíràn.",
+    "acceptTerms": "Mo ti kà á mo sì gbà",
+    "acceptPrivacy": "Mo ti kà á mo sì gbà",
+    "continue": "Gbà kí o tẹ̀síwájú"
+  },
+  "blocked": {
+    "ageTitle": "A kọ ìwọlé",
+    "age": "A ti kọ̀ ìyọ̀ǹda fún ọ láti wọ àwọn eré yìí nítorí pé ọjọ́-orí rẹ kò tíì tó ọdún 18.",
+    "suspendedTitle": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀",
+    "suspended": "A ti dá àkọọ́lẹ̀ rẹ dúró fún ìgbà díẹ̀ nítorí ìwà tí ó lòdì sí òfin àwùjọ.",
+    "reasonHint": "Yóò ṣí fúnra rẹ̀ nígbà tí àkókò bá parí.",
+    "appeal": "Tí o bá rò pé àṣìṣe ni, fi ẹ̀bẹ̀ ránṣẹ́:",
+    "send": "Fi ẹ̀bẹ̀ ránṣẹ́",
+    "appealSent": "A ti gba ẹ̀bẹ̀ rẹ, a ó yẹ̀ ẹ́ wò láìpẹ́."
   },
   "legal": {
     "menu": "Òfin",
@@ -141,23 +561,348 @@
     "app": "Áàpù",
     "account": "Àkọọ́lẹ̀",
     "sound": "Ìró",
+    "soundHint": "Àwọn ohùn káàdì, sáàsì, púùlù àti tile",
     "reduceMotion": "Dín ìṣípòpadà kù",
+    "reduceMotionHint": "Ó rọrùn lórí àwọn fóònù àtijọ́",
     "lightTheme": "Àwọ̀ mímọ́lẹ̀",
+    "lightThemeHint": "Àkòrí dúdú ni a ti pèsè tẹ́lẹ̀",
     "tips": "Ìmọ̀ràn",
+    "tipsHint": "Bọ́tìnnì ìtọ́nisọ́pọ̀ àti àwọn ẹ̀kọ́ ní àwọn tábìlì ìṣe",
     "globalBanners": "Ìkéde gbogbogbò",
+    "globalBannersHint": "Ayẹyẹ ọjọ́ ìbí àti àwọn bàǹnà ẹ̀bùn ńlá",
     "pranks": "Ìdáhùn àwàdà",
-    "delete": "Pa àkọọ́lẹ̀ mi rẹ́"
+    "pranksHint": "Tí ó bá pa, kò sí ẹni tí ó lè rán ọ ní ìṣe ẹ̀gàn",
+    "piLinked": "Ó sopọ̀ mọ́ àkọọ̀tì Pi: {{name}}",
+    "guestNote": "O ń ṣe eré gẹ́gẹ́ bí àlejò. Wíwọlé Pi yóò ṣí nígbà tí ìṣe náà bá wọ inú afẹ́fẹ́ lórí Pi.",
+    "delete": "Pa àkọọ́lẹ̀ mi rẹ́",
+    "deleteWarn": "A óò ṣe ìbéèrè ìparun rẹ láàárín ọjọ́ 30 o sì lè fagile rẹ̀ ní àkókò yẹn. Àwọn ṣíìpù, ẹ̀mísì, àwọn báàjì àti àwọn ọ̀rẹ́ ni a óò parẹ́ títí lailai.",
+    "deleteConfirm": "Bẹ́ẹ̀ ni, pa rẹ́",
+    "deletePending": "A gba ìbéèrè ìparun rẹ a ó sì parí rẹ̀ láàárín ọjọ́ 30.",
+    "deleteCancel": "Fagile ìbéèrè ìparun",
+    "publicLinks": "Ọ̀nà ìsopọ̀ gbogbo eniyan:"
+  },
+  "privacy": {
+    "title": "Ìpamọ́",
+    "friendReq": "Ta ni ó lè rán ìbéèrè ọ̀rẹ́ sí mi?",
+    "req_all": "Gbogbo eniyan",
+    "req_fof": "Àwọn ọ̀rẹ́ àwọn ọ̀rẹ́",
+    "req_none": "Kò sí ẹni",
+    "hideOnline": "Fi ipò mi lórí ẹ̀rọ ayélujára pamọ́",
+    "hideOnlineHint": "O kò ní hàn nínú àwọn àkójọ aṣeré yàrá",
+    "hideChips": "Fi ìwọ̀n ṣíìpù mi pamọ́",
+    "hideChipsHint": "Ìwọ̀n rẹ ti fipamọ́ sori káàdì aṣeré rẹ",
+    "handWatch": "Àwọn ọ̀rẹ́ lè wo ọwọ́ mi",
+    "handWatchHint": "Àwọn ọ̀rẹ́ tí wọ́n fẹ́ kọ́ lè wo eré rẹ ní tààrà",
+    "nickOnly": "Fi orúkọ àpèlé mi nìkan hàn àwọn míràn",
+    "nickOnlyHint": "Orúkọ kíkún rẹ wà ní ìpamọ́",
+    "birthdayBanner": "Orúkọ mi lè hàn ní ọjọ́ ìbí mi",
+    "birthdayBannerHint": "O hàn nínú bàǹnà ayẹyẹ gbogbo agbaye",
+    "invites": "Àwọn ìpè tábìlì",
+    "inv_all": "Gbogbo eniyan",
+    "inv_friends": "Àwọn ọ̀rẹ́ nìkan",
+    "inv_none": "Pa",
+    "invitesHint": "Nígbà tí ó bá pa, kò sí ẹni tí ó lè pè ọ́ sí tábìlì; o hàn gẹ́gẹ́ bí \"àwọn ìpè ti pa\" nínú àwọn àkójọ ìpè."
   },
   "chat": {
     "title": "Ìfọ̀rọ̀wérọ̀",
+    "table": "Ọ̀rọ̀ tábìlì",
+    "lobby": "Ọ̀rọ̀ lóbìí",
+    "salon": "Ọ̀rọ̀ yàrá {{salon}}",
+    "spectators": "Ọ̀rọ̀ olùwò",
+    "open": "Ṣí ọ̀rọ̀",
+    "empty": "Kò sí ìfiránṣẹ́ síbẹ̀. Kí ẹni àkọ́kọ́!",
     "placeholder": "Kọ ìfiránṣẹ́…",
     "send": "Firánṣẹ́",
-    "empty": "Kò sí ìfiránṣẹ́ síbẹ̀. Kí ẹni àkọ́kọ́!",
-    "translate": "Túmọ̀"
+    "readOnly": "Àwọn olùwò kò lè kọ̀ sí inú ọ̀rọ̀ eré náà.",
+    "translate": "Túmọ̀",
+    "noTranslate": "Ìtumọ̀ kò sí ní báyìí.",
+    "err": {
+      "muted": "A ti pa ọ̀rọ̀ rẹ mọ́ fún ìgbà díẹ̀.",
+      "slow": "Rọra díẹ̀.",
+      "length": "Ifiranṣẹ́ ti gùn jù.",
+      "channel": "O kò lè kọ̀ sí inú ọ̀rọ̀ yìí.",
+      "failed": "A kò lè fi ifiranṣẹ́ ránṣẹ́."
+    },
+    "emoji": "Ojú-ìṣeré",
+    "sendGift": "Fi ẹ̀bùn ránṣẹ́",
+    "profile": "Àkọọ̀tì"
+  },
+  "card": {
+    "title": "Káàdì aṣeré",
+    "verified": "Pioneer tí a fìdí rẹ̀ mulẹ̀",
+    "hiddenFlag": "Orílẹ̀-èdè ti fipamọ́",
+    "online": "Lórí ẹ̀rọ ayélujára",
+    "offline": "Kò sí lórí ẹ̀rọ ayélujára",
+    "fairPlay": "Eré òdodo {{n}}",
+    "won": "Gbà",
+    "lost": "Sọ̀",
+    "topGifts": "Àwọn ẹ̀bùn tí a gbà jùlọ",
+    "addFriend": "Fi ọ̀rẹ́ kún",
+    "requestSent": "A ti rán ìbéèrè náàṣẹ́",
+    "accept": "Gbà",
+    "friends": "Àwọn ọ̀rẹ́",
+    "message": "Ifiranṣẹ́",
+    "msgNeedsFriend": "O nílò láti jẹ́ ọ̀rẹ́ láti fi ifiranṣẹ́ ránṣẹ́.",
+    "gift": "Ẹ̀bùn / ìṣe",
+    "invite": "Pè sí tábìlì",
+    "invited": "A ti rán ìpè náàṣẹ́.",
+    "block": "Dènà",
+    "unblock": "Yọ ìdènà",
+    "report": "Ròhin",
+    "err": {
+      "blocked": "O kò lè bá aṣeré yìí ṣiṣẹ́ pọ̀.",
+      "closed": "Aṣeré yìí kò gba àwọn ìbéèrè ọ̀rẹ́.",
+      "fof": "Aṣeré yìí nìkan gba àwọn ìbéèrè láti ọ̀dọ̀ àwọn ọ̀rẹ́ àwọn ọ̀rẹ́.",
+      "toomany": "O ní àwọn ìbéèrè tí ń dúró púpọ̀ jù.",
+      "norequest": "A kò rí ìbéèrè náà.",
+      "slow": "Jọ̀wọ́ dúró fún ìṣẹ́jú ààyè díẹ̀.",
+      "failed": "Ìgbésẹ̀ kò yọrí sí rere.",
+      "notHost": "Olóòótọ́ tábìlì nìkan ni ó lè rán ìpè."
+    }
+  },
+  "report": {
+    "title": "Ròhin {{name}}",
+    "note": "Àpọju kúkúrú (ti ìfẹ́)",
+    "send": "Fi ìròhin ránṣẹ́",
+    "private": "Ìròhin rẹ jẹ́ àsiri; a kò sọ fún aṣerékejì rẹ̀ rí ẹni tí ó ròhin wọn. A fi àwọn ifiranṣẹ́ tó jọ mọ́ ọn kún gẹ́gẹ́ bí ẹ̀rí.",
+    "safety": "Tí o bá lérú nínú ewu ńlá, jọ̀wọ́ pè nọ́mbà ìrànlọ́wọ́ pàjáwìrì agbegbe rẹ lẹ́sẹ̀kẹsẹ̀.",
+    "thanks": "Ẹ ṣe é. A óò yẹ̀ ìròhin rẹ wò.",
+    "limited": "A ti dí ẹ̀tọ́ ìròhin rẹ fún ìgbà díẹ̀.",
+    "cat": {
+      "sexual_harassment": "Ìnilára tàbí ìkọlù ìbalòpọ̀",
+      "sexual_abuse": "Ìlòkulò ìbalòpọ̀",
+      "minor_inappropriate": "Ìwà tí kò yẹ sí ọmọ kékeré",
+      "underage": "Olùlò yìí jọ ẹni tí kò tíì pé ọmọ ọdún 18",
+      "threat": "Ìbẹ̀rù",
+      "blackmail": "Ìfipágbà",
+      "fraud": "Ẹ̀tàn",
+      "hate": "Ọ̀rọ̀ ìkórìíra",
+      "insult": "Òwe / ẹ̀gàn",
+      "cheating": "Àgàbàgebè",
+      "photo": "Fọ́tò tí kò yẹ",
+      "other": "Elòmíràn"
+    }
+  },
+  "gift": {
+    "title": "Ẹ̀bùn fún {{name}}",
+    "note": "A ti ná àwọn ẹ̀mísì; olùgba náà kò gba ẹ̀mísì tàbí ṣíìpù kankan.",
+    "cardNote": "Àpọju kúkúrú (ti ìfẹ́)",
+    "sent": "A ti fi ẹ̀bùn rẹ ránṣẹ́ sí {{name}}!",
+    "tab": {
+      "treat": "Àwọn ohun àjẹ́",
+      "love": "Ìfẹ́",
+      "show": "Àwọn ìfihàn",
+      "prank": "Àwọn ẹ̀gàn",
+      "birthday": "Ọjọ́ ìbí"
+    },
+    "err": {
+      "noGems": "Kò sí ẹ̀mísì tó pọ̀ yàtọ̀ sí.",
+      "slow": "O le fi ránṣẹ́ sí aṣeré kan náà ní gbogbo ìṣeju 10.",
+      "noPranks": "Aṣeré yìí ti pa àwọn ìṣe ẹ̀gàn rẹ̀ mọ́.",
+      "blocked": "O ko le fi ebun ranṣẹ si oṣere yii.",
+      "between": "Lakọọti ti o n wo ọwọ kan, o le fi ebun ranṣẹ laarin awọn ọwọ.",
+      "failed": "Ko le fi ranṣẹ."
+    },
+    "tea": "Tii",
+    "coffee": "Kọfi",
+    "water": "Omi",
+    "cocoa": "Chocolate gbona",
+    "juice": "Oje eso",
+    "lemonade": "Limoneti",
+    "cookie": "Kuki",
+    "icecream": "Iisi kirimu",
+    "chocolate": "Chocolate",
+    "cake": "Akara oyinbo",
+    "pizza": "Ege pizza",
+    "fruit": "Awo eso",
+    "caketray": "Atẹ akara oyinbo",
+    "rose": "Ododo Rosa",
+    "heart": "Ọkan",
+    "applause": "Ìyìn",
+    "bravo": "Badji iṣẹ daradara",
+    "bouquet": "Bọọki ododo",
+    "medal": "Medali",
+    "trophy": "Ifeeye",
+    "fireworks": "Ina ayeye",
+    "crown": "Ade",
+    "diamondShow": "Ifihan Daimọndì",
+    "punch": "Ibori ẹ̀ṣẹ́ bọọsi",
+    "pillow": "Ijakadi irọ",
+    "tomato": "Tòmátì",
+    "splash": "Fifọ omi",
+    "zzz": "Sun oorun zzz",
+    "turtle": "Igbin omi",
+    "clock": "Wa, ṣe ere!",
+    "rooster": "Akukọ",
+    "bdayCard": "Kaadi ikini ti a fun ni orukọ",
+    "bdayBalloons": "Ìdìpọ̀ bọọlu ti a fun ni orukọ",
+    "bdayCake": "Akara oyinbo ojo ibi ti a fun ni orukọ",
+    "bdayFlowers": "Bọọki ododo",
+    "bdayFireworks": "Ina ayeye ti a fun ni orukọ",
+    "queenCrown": "Ade Ayaba",
+    "kingCrown": "Ade Ọba",
+    "goldThrone": "Ite Goolu",
+    "starSky": "Ọrun ti o kun fun irawọ"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Awọn ọrẹ",
+      "requests": "Awọn ibeere",
+      "search": "Wa",
+      "lobby": "Lọbi",
+      "invite": "Pe",
+      "blocked": "Awọn ti a di lọna"
+    },
+    "none": "Ko si ọrẹ kankan yet. Tẹ awọn oṣere ti o pade ni awọn tabili lati ṣafikun wọn.",
+    "inGame": "Ninu ere",
+    "incoming": "Awọn ibeere ti o n bọ",
+    "outgoing": "Awọn ibeere ti a fi ranṣẹ",
+    "noRequests": "Ko si ibeere ti n duro de.",
+    "decline": "Kọ",
+    "cancel": "Fa sẹhin",
+    "searchPh": "Orukọ apeso tabi orukọ Pi",
+    "search": "Wa",
+    "notFound": "Ko ri oṣerekankan.",
+    "noBlocked": "O ko ti di ẹnikẹni lọna.",
+    "birthdayToday": "Ojo ibi loni: {{names}}",
+    "onlineList": "Wọn wa lori ayelujara",
+    "offlineList": "Wọn ko si lori ayelujara",
+    "noneOnline": "Ko si ọrẹ ti o wa lori ayelujara ni bayi.",
+    "noneOffline": "Gbogbo awọn ọrẹ rẹ wa lori ayelujara.",
+    "whereSalon": "{{salon}} yara isinmi",
+    "waitingAtTable": "n duro de awọn oṣere",
+    "playing": "nṣe ere",
+    "whereSocial": "Lori oju opo wẹẹbu awujọ",
+    "whereHome": "Lori oju iwe akọkọ",
+    "seenMin": "a rii bii {{n}} iṣẹju sẹhin",
+    "seenHour": "a rii bii {{n}} wakati sẹhin",
+    "seenDay": "a rii bii {{n}} ọjọ sẹhin"
+  },
+  "dm": {
+    "blocked": "O ko le firanṣẹ si eniyan yii."
+  },
+  "inbox": {
+    "title": "Apoti ifiranṣẹ",
+    "dms": "Awọn ifiranṣẹ ikọkọ",
+    "markAll": "Samisi gbogbo bi eyiti a ka",
+    "deleteRead": "Pa awọn ti a ka rẹ",
+    "deleteSel": "Pa awọn ti a yan rẹ ({{n}})",
+    "delete": "Pa rẹ",
+    "select": "Yan",
+    "empty": "Apoti ifiranṣẹ rẹ ṣofo.",
+    "official": "Ikede osise",
+    "system": "Ifitonileti",
+    "supportReply": "Idahun atilẹyin: {{topic}}",
+    "noFriends": "Ṣafikun awọn ọrẹ ni akọkọ lati fi awọn ifiranṣẹ ranṣẹ."
+  },
+  "invite": {
+    "how": "Pin koodu ifiwepe rẹ. Nigbati ọrẹ rẹ ba lo ni iwọle akọkọ ti o si pari awọn ere 5, o gba 2,000 cips + 5 daimọndì ati pe wọn gba 2,000 cips (to awọn ere ifiwepe 20 fun oṣu kan).",
+    "share": "Pin",
+    "copied": "A ti daakọ!",
+    "shareText": "Ṣere Okey, Tavla ati Pişti pẹlu mi lori Ludora! Koodu ifiwepe mi: {{code}} {{link}}",
+    "enterCode": "Koodu ifiwepe ọrẹ rẹ",
+    "use": "Lo koodu",
+    "redeemed": "A ti fi koodu ifiwepe pamọ. Ẹbun rẹ yoo de lẹhin awọn ere 5!",
+    "mine": "Awọn ọrẹ ti mo pe ({{n}} ti o yọrisi daradara)",
+    "done": "A ti fun ni ẹbun",
+    "progress": "{{n}}/5 awọn ere",
+    "reward": "Ẹbun ifiwepe rẹ ti de!",
+    "err": {
+      "code": "Koodu ko wulo.",
+      "done": "O ti lo koodu ifiwepe tẹlẹ.",
+      "late": "Awọn koodu ifiwepe ni a le lo laarin awọn ọjọ 7 akọkọ.",
+      "self": "O ko le lo koodu tirẹ."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} pe o si tabili {{game}}",
+    "join": "Darapọ mọ",
+    "watchInvite": "{{name}} pe o lati wo ọwọ wọn",
+    "watch": "Wo",
+    "tournamentMatch": "{{name}}: ere idije rẹ ti bẹrẹ!",
+    "go": "Lọ",
+    "gift": "{{name}} fi {{gift}} ranṣẹ si ọ",
+    "friendBirthday": "Loni ni ọjọ ibi ọrẹ rẹ {{name}}!",
+    "newMessage": "O ni ifiranṣẹ tuntun",
+    "decline": "Kọ"
+  },
+  "celebrate": {
+    "title": "E ku oriire! Akọle {{game}} rẹ: {{title}}",
+    "level": "O ti goke si ipele: {{n}}!",
+    "achievement": "Aṣeyọri ti ṣii: {{name}}",
+    "season": "O pari akoko {{game}} ni ipo #{{rank}}!",
+    "tournament": "O ni aṣaju idije naa!"
+  },
+  "banner": {
+    "birthday": "🎉 Ojo ibi {{to}} ni loni! {{from}} fi {{gift}} ranṣẹ.",
+    "gift": "{{from}} fi {{gift}} ranṣẹ si {{to}}!",
+    "congrats": "Ku oriire"
+  },
+  "bday": {
+    "happy": "E ku ojo ibi {{name}}!",
+    "frame": "Àpà Ìbí pàtàkì rẹ àti fìlà ayẹyẹ wà lórí profaili rẹ lónìí.",
+    "today": "Ọjọ́ ìbí lónìí!",
+    "todayList": "Àwọn tó ní ọjọ́ ìbí lónìí",
+    "gift": "Ẹ̀bùn ọjọ́ ìbí rẹ: {{chips}} shipu + {{gems}} ẹ̀kùn"
   },
   "tasks": {
     "title": "Iṣẹ́",
-    "claim": "Gbà"
+    "daily": "Àwọn iṣẹ́ ojoojúmọ́",
+    "claim": "Gbà",
+    "anyGame": "nínú èyíkéyìí eré",
+    "bonus": "Parí gbogbo àwọn mẹ́ta fún +{{n}} ẹ̀kùn.",
+    "vipExtra": "Àwọn ọmọ ẹgbẹ́ VIP rí iṣẹ́ kẹrin.",
+    "resetIn": "yóò tún bẹ̀rẹ̀ ní {{h}}h {{m}}m",
+    "allDone": "Gbogbo iṣẹ́ òní ti parí!"
+  },
+  "task": {
+    "play": "Ṣeré {{n}} eré ({{game}})",
+    "win": "Ṣẹgun {{n}} eré ({{game}})",
+    "pisti": "Ṣe {{n}} Pisti",
+    "okeyFinish": "Parí nígbà {{n}} pẹ̀lú okey tile",
+    "gift": "Firanṣẹ́ ẹ̀bùn sí ọ̀rẹ́ {{n}}",
+    "mars": "Ṣe {{n}} mars (gammon)",
+    "chat": "Kọ ifiranṣẹ́ {{n}}",
+    "friend": "Ṣẹ́dá ọ̀rẹ́ tuntun {{n}}"
+  },
+  "ach": {
+    "title": "Àwọn Àṣeyọrí",
+    "firstWin": {
+      "name": "Ìṣẹ́gun àkọ́kọ́",
+      "desc": "Ṣẹgun eré àkọ́kọ́ rẹ"
+    },
+    "firstOkey": {
+      "name": "Oga okey",
+      "desc": "Parí pẹ̀lú okey tile fún ìgbà àkọ́kọ́"
+    },
+    "pisti10": {
+      "name": "Ọdẹ Pisti",
+      "desc": "Ṣe Pisti 10"
+    },
+    "mars5": {
+      "name": "Amoye gammon",
+      "desc": "Ṣe mars 5 nínú Tavla"
+    },
+    "gifts100": {
+      "name": "Ọkàn inú rere",
+      "desc": "Firanṣẹ́ ẹ̀bùn 100"
+    },
+    "countries7": {
+      "name": "Ọmọ ilẹ̀ ayé",
+      "desc": "Ṣeré pẹ̀lú àwọn agbábọ́ọ̀lù láti orílẹ̀-èdè 7 tó yàtọ̀"
+    },
+    "games100": {
+      "name": "Ẹni ìgbà gbogbo ti gbọ̀ngàn",
+      "desc": "Ṣeré eré 100"
+    },
+    "friends10": {
+      "name": "Adarasọ alábàákẹgbẹ́",
+      "desc": "Ṣẹ́dá ọ̀rẹ́ 10"
+    },
+    "allGames": {
+      "name": "Alábàákẹgbẹ́ ohun gbogbo",
+      "desc": "Ṣeré gbogbo eré mẹ́rin lórí ayélujára"
+    }
   },
   "title": {
     "caylak": "Ọmọ tuntun",
@@ -169,7 +914,1409 @@
     "ustat": "Olùkọ́",
     "efsane": "Àròsọ"
   },
+  "badges": {
+    "preview": "Àkọ́kọ́ wo ṣètì àmì",
+    "general": "Àkọlé gbogbogbò",
+    "locked": "Tí a ti tì",
+    "earned": "O ti gba àmì yìí!",
+    "left": "Ìṣẹ́gun {{n}} tó kù",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Aṣaju",
+    "top3": "Àwọn 3 tó ga jùlọ",
+    "top10": "Àwọn 10 tó ga jùlọ",
+    "top100": "Àwọn 100 tó ga jùlọ",
+    "trophy": "{{game}} ife ẹ̀yẹ ìdíje",
+    "invite": "Ìpè {{n}} tó yọrí sí rere",
+    "club": "Ẹgbẹ́ ọ̀sẹ̀ #{{rank}}",
+    "loyal": "Eléré Olódodo ti Oṣù ({{month}})",
+    "bdaystar": "Ìràwo Ọjọ́ Ìbí",
+    "vipMonthly": "Ẹ̀bùn oṣù VIP",
+    "cirak": "Àmì ọmọ ilé-iṣẹ́",
+    "usta": "Àmì olùkọ",
+    "efsane": "Àlàyé"
+  },
+  "lb": {
+    "title": "Àtòjọ ipò",
+    "season": "Àkókò",
+    "week": "Ti ọ̀sẹ̀",
+    "all": "Gbogbo àkókò",
+    "daysLeft": "Ọjọ́ {{n}}",
+    "seasonEnds": "Àkókò parí ní ọjọ́ {{n}}",
+    "seasonHow": "Àwọn àmì àkókò wá láti inú eré tí a ṣẹgun oṣù yii: Ọmọ tuntun 1, Olùbẹ̀rẹ̀ 2, Olùkọ 3, VIP 4 àmì. Àwọn tábìlì bot kò ka.",
+    "myRank": "Ipò rẹ: {{rank}} ({{n}})",
+    "empty": "Kò sí àtòjọ ipò ṣì. Jẹ́ ẹni àkọ́kọ́!"
+  },
+  "club": {
+    "title": "Àwọn Ẹgbẹ́",
+    "search": "Wá àwọn ẹgbẹ́",
+    "create": "Ṣẹ́dá ẹ̀ka (💎{{n}})",
+    "createTitle": "Ẹgbẹ́ tuntun",
+    "name": "Orúkọ ẹgbẹ́",
+    "emblem": "Àmì ìdámọ̀",
+    "desc": "Àpọju",
+    "openJoin": "Ẹnikẹni le darapọ̀",
+    "weekly": "Àwọn ẹgbẹ́ ti ọ̀sẹ̀",
+    "members": "{{n}}/{{max}} àwọn ọmọ ẹgbẹ́",
+    "open": "Ṣíṣílẹ̀",
+    "closed": "Nípa ìbéèrè",
+    "how": "Àwọn ìṣẹ́gun àwọn ọmọ ẹgbẹ́ ń fún ẹ̀ka ní àmì. Ní òpin ọ̀sẹ̀, gbogbo àwọn ọmọ ẹgbẹ́ ti ẹgbẹ́ 3 tó ga jùlọ gba shipu àti àmì ẹgbẹ́.",
+    "myClub": "#{{rank}} ọ̀sẹ̀ yii · {{pts}} àmì",
+    "weekRank": "Ipò ọ̀sẹ̀: {{rank}} · {{pts}} àmì",
+    "join": "Darapọ̀",
+    "request": "Bi ìbéèrè láti darapọ̀",
+    "joined": "O ti darapọ̀ mọ́ ẹgbẹ́ náà!",
+    "requested": "A ti fi ìbéèrè rẹ ranṣẹ́.",
+    "already": "O ti wà nínú ẹgbẹ́ tẹ́lẹ̀.",
+    "full": "Ẹgbẹ́ náà kún.",
+    "taken": "Orúkọ yìí ti jẹ.",
+    "badName": "A kò gba orúkọ yìí láàyè.",
+    "gone": "A kò rí ẹgbẹ́ náà.",
+    "membersTab": "Àwọn ọmọ ẹgbẹ́",
+    "chat": "Ìwífún ẹgbẹ́",
+    "requests": "Àwọn ìbéèrè ìdarapọ̀",
+    "promote": "Ṣe olùrànlọ́wọ́",
+    "demote": "Yọ olùrànlọ́wọ́",
+    "kick": "Yọ",
+    "leave": "Kúrò ní ẹgbẹ́",
+    "tournament": "Ṣẹ́dá ìdíje ẹgbẹ́",
+    "weekReward": "Ẹgbẹ́ rẹ parí ọ̀sẹ̀ #{{rank}}!",
+    "role": {
+      "owner": "Ààrẹ",
+      "admin": "Olùrànlọ́wọ́",
+      "member": "Ọmọ ẹgbẹ́"
+    }
+  },
+  "tour": {
+    "title": "Àwọn Ìdíje",
+    "prizes": "Àwọn ẹ̀bùn jẹ́ ife ẹ̀yẹ, àmì àti àklé nìkan; kò sí owó tàbí ẹ̀bùn Pi.",
+    "create": "Ṣẹ́dá ìdíje",
+    "createBtn": "Ṣẹ́dá",
+    "none": "Kò sí ìdíje tó ṣí bayìí.",
+    "join": "Darapọ̀",
+    "leave": "Kúrò",
+    "full": "Ìdíje náà kún.",
+    "clubOnly": "Ìdíje yìí jẹ́ fún àwọn ọmọ ẹgbẹ́ nìkan.",
+    "clubAdminOnly": "Ààrẹ ẹgbẹ́ tàbí àwọn olùrànlọ́wọ́ nìkan ni ó le ṣẹ́dá ìdíje ẹgbẹ́.",
+    "name": "Orúkọ ìdíje",
+    "players": "{{n}} àwọn agbábọ́ọ̀lù",
+    "entry": "Ìwọlé (ẹ̀kùn)",
+    "free": "Ọ̀fẹ́",
+    "community": "Agbègbè (àṣàyàn)",
+    "communityPh": "àpeẹrẹ Agbègbè Pi ti Istanbul",
+    "clubOnlyOpt": "Ẹgbẹ́ mi nìkan",
+    "sponsor": "Onigbowo iṣowo (olùṣàkóso)",
+    "clubTag": "Ẹgbẹ́",
+    "round": "Yí {{n}}",
+    "goMatch": "Lọ sí eré mi",
+    "status": {
+      "open": "Ìforúkọsilẹ sí ìmọ́lẹ̀",
+      "running": "Ó ń lọ lọwọ",
+      "done": "Ó parí",
+      "cancelled": "Wọn fagile re"
+    },
+    "daily": "Ife ojoojumọ",
+    "all": "Gbogbo idije",
+    "dailyHint": "Kò ní owó kankan lati darapọ̀. Ó bẹrẹ nigbati tabilikun, aṣaju yoo gba chip {{n}}.",
+    "joined": "O ti darapọ̀"
+  },
+  "spec": {
+    "masters": "Wo awọn aṣaju",
+    "none": "Ko si tabili lati wo ni bayi.",
+    "watch": "Wo",
+    "watching": "Ipò oluwo",
+    "watchingHand": "O n wo ọwọ ọrẹ rẹ",
+    "inviteWatch": "Pe ọrẹ kan lati wo ọwọ mi",
+    "invite": "Pe",
+    "noOnlineFriends": "Ko si ọrẹ lori ayelujara.",
+    "err": {
+      "closed": "Tabili yii ti de fun awọn oluwo.",
+      "seated": "O jẹ oṣere ni tabili yii.",
+      "tournament": "Wiwo ọwọ ti wa ni pipa ninu awọn idije.",
+      "notseated": "Oṣere naa ko si ni tabili.",
+      "noperm": "A nilo igbanilaaye oṣere lati wo ọwọ wọn.",
+      "conflict": "Wiwo ọwọ ti wa ni pipa nitori ọrẹ miiran rẹ wa ni tabili yii.",
+      "failed": "Ko le wo."
+    }
+  },
+  "room": {
+    "players": "Awọn oṣere ni tabili",
+    "giftHint": "Fọwọkan oṣere kan fun kaadi wọn, awọn ẹbun ati awọn ihuwasi.",
+    "birthday": "O jẹ ojo ibi {{name}} loni!",
+    "titleUp": "{{name}} jẹ {{game}} {{title}} bayii!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Awọniyebiye",
+      "vip": "VIP",
+      "items": "Ohun ikunra",
+      "earn": "Gba awọn chip",
+      "history": "Itan"
+    },
+    "gemsNote": "Awọniyebiye ni a le ra nikan pẹlu Pi ati pe a nlo wọn fun awọn ẹbun, awọn ohun ikunra, VIP ati titẹ sii idije. Wọn ko le lo gẹgẹbi tẹtẹ ni awọn tabili.",
+    "piSoon": "Awọn sisanwo Pi yoo ṣii ni kete ti ohun elo naa ba fọwọsi lori Pi Network.",
+    "noChipSale": "Awọn chip ko ni ta rara. Gba awọn chip nipa ṣiṣere, awọn ere ojoojumọ ati wiwo awọn ipolowo.",
+    "pack": {
+      "small": "Apo kekere",
+      "medium": "Apo aarin",
+      "large": "Apo nla"
+    },
+    "memo": "Ludora {{n}} awọniyebiye",
+    "gemsAdded": "{{n}} awọniyebiye ti kun si akanti rẹ!",
+    "noGems": "Awọniyebiye ko to.",
+    "owned": "O ti ni eyi tẹlẹ.",
+    "vipPitch": "Pẹlu VIP: awọn chip diẹ sii lojoojumọ, orukọ didan ati ohun ikunra osù pataki kan!",
+    "vipActive": "VIP rẹ ṣiṣẹ · Awọn ọjọ {{n}} ti ku",
+    "vipPerk": {
+      "daily": "Ere iwọle ojoojumọ 3,000 dipo 300 chip",
+      "badge": "Apamọwọ VIP ati orukọ didan lori profaili ati awọn tabili",
+      "salon": "Tẹ yara VIP laisi ibeere ipele",
+      "cosmetic": "Ohun ikunra VIP pataki kan ni oṣu kọọkan",
+      "task": "Iṣẹ ojoojumọ kẹrin"
+    },
+    "vipFair": "VIP ko fun ni anfani ninu eré: awọn kaadi, awọn zar ati iṣedepọ jẹ kanna fun gbogbo eniyan.",
+    "vipPlan": {
+      "week": "Ti ọsẹ",
+      "month": "Ti oṣu"
+    },
+    "vipBought": "Ẹgbẹ VIP rẹ ti bẹrẹ!",
+    "noAutoRenew": "Ko si imudọtẹlẹ laifọwọyi; ao ran ọ léti ọjọ 3 ṣaaju ki o to pari.",
+    "vipEnding": "VIP rẹ yoo pari ni awọn ọjọ {{n}}",
+    "vipRenew": "Fọwọkan lati tunṣe",
+    "slot": {
+      "frame": "Ìtẹ́",
+      "table": "Akori tabili",
+      "back": "Ẹhin kaadi",
+      "tile": "Aṣa tile",
+      "emoji": "Emoji"
+    },
+    "equip": "Lo",
+    "unequip": "Yọ kuro",
+    "equipped": "O nlo bayi.",
+    "unequipped": "Ti yọ kuro.",
+    "bought": "Ti ra!",
+    "cosmeticNote": "Awọn ohun ikunra ko ni kan awọn abajade ere rara.",
+    "earnPitch": "Wo ipolowo kukuru ti o san owo fun ti ara rẹ lati gba awọn chip. Ko si awọn ipolowo agbara.",
+    "adsSoon": "Awọn ipolowo ti a san owo fun yoo ṣii ni kete ti ohun elo naa ba gba si Pi Ad Network.",
+    "adsLeft": "{{left}} ninu {{limit}} awọn ipolowo ti ku loni.",
+    "adsTomorrow": "O ti lo awọn ipolowo oni — pada wa ni ọla!",
+    "watchAd": "Wo ipolowo kan, gba awọn chip {{n}}",
+    "adReward": "+{{n}} awọn chip ti gba!",
+    "makeup": "Fọwọ ba ọjọ kalẹnda ti o padanu pẹlu ipolowo ({{n}} ti ku)",
+    "makeupDone": "Ọjọ kalẹnda kan ti kun!",
+    "nothingMissed": "O ko ti padanu ọjọ kankan ni oṣu yii.",
+    "ad": {
+      "closed": "A ti pa ipolowo naa ṣaaju ki o to pari.",
+      "unavailable": "Ko si awọn ipolowo ni bayi, gbiyanju lẹẹkan si nigbamii.",
+      "unsupported": "Awọn ipolowo le ṣee wo nikan ni Pi Browser.",
+      "error": "A ko le fi ipolowo naa han."
+    },
+    "dailyHint": "O tun ni ere iwọle ojoojumọ ati awọn iṣẹ ojoojumọ rẹ.",
+    "noHistory": "Ko tii ra ohunkohun.",
+    "status": {
+      "created": "Bẹrẹ",
+      "approved": "Ti fọwọsi",
+      "completed": "Ti pari",
+      "cancelled": "Wọn fagile re",
+      "failed": "Kuna"
+    }
+  },
+  "cos": {
+    "frame_neon": "Ìtẹ́ neon",
+    "frame_ocean": "Ìtẹ́ okun",
+    "frame_leaf": "Ìtẹ́ ewe",
+    "frame_royal": "Ìtẹ́ ọba",
+    "frame_bronze": "Ìtẹ́ idẹ",
+    "frame_silver": "Ìtẹ́ fadaka",
+    "frame_gold": "Ìtẹ́ wura",
+    "frame_animated": "Ìtẹ́ alaye",
+    "frame_birthday": "Ìtẹ́ ojo ibi",
+    "back_ocean": "Ẹhin kaadi okun",
+    "back_sunset": "Ẹhin kaadi ìwọ̀ oòrùn",
+    "back_geo": "Ẹhin kaadi geometri",
+    "back_forest": "Ẹhin kaadi igbo",
+    "tile_marble": "Awọn tile rọọbu",
+    "tile_night": "Awọn tile alẹ",
+    "table_navy": "Tabili buluu",
+    "table_burgundy": "Tabili pupa",
+    "table_wood": "Tabili igi",
+    "table_master": "Tabili oluwa",
+    "emoji_fun": "Awọn emoji igbadun",
+    "emoji_food": "Awọn emoji dun",
+    "emoji_sport": "Awọn emoji ere idaraya",
+    "table_night": "Tabili alẹ",
+    "table_gold": "Tabili VIP wura",
+    "back_gold": "Ẹhin kaadi wura",
+    "tile_pearl": "Awọn tile fadaka",
+    "table_sedef": "Tabili lofinda",
+    "frame_pass": "Ìtẹ́ Iznik (Season Pass)",
+    "back_pass": "Ẹhin kaadi Iznik (Season Pass)",
+    "table_pass": "Tabili Iznik (Season Pass)"
+  },
+  "help": {
+    "title": "Iranlọwọ",
+    "tab": {
+      "rules": "Bà o ṣe ń ṣe",
+      "faq": "Àwọn Ìbéèrè Tí A Ma Ń Béèrè Jù lọ (FAQ)",
+      "support": "Ìrànlọ́wọ́"
+    },
+    "scoring": "Bí a ṣe ń pín àmì",
+    "replayTutorial": "Fi àwọn ẹ̀kọ́ ìbẹ̀rẹ̀ hàn lẹ́ẹ̀kan si",
+    "tutorialReset": "A óò tún àwọn ẹ̀kọ́ ìbẹ̀rẹ̀ hàn fún ọ ní eré rẹ tẹ́lẹ̀ kan.",
+    "searchFaq": "Wá àwọn ìbéèrè...",
+    "noResults": "Kò sí èsì kankan."
+  },
+  "support": {
+    "topic": {
+      "label": "Orí ọ̀rọ̀",
+      "payment": "Ìṣòro ìsanwó",
+      "bug": "Àṣìṣe nínú eré (Bug)",
+      "account": "Àkọọ́lẹ̀ (Account)",
+      "birthday": "Yíyí ọjọ́ ìbí padà",
+      "appeal": "Ẹ̀bẹ̀ àtúnṣe",
+      "other": "Míràn"
+    },
+    "placeholder": "Ṣàpjuwe ìṣòro náà ní súcúsúcú...",
+    "screenshot": "Àwòrán ojú-ìwé (kò panilára)",
+    "send": "Fi ránṣẹ́",
+    "sent": "A ti gba ìbéèrè rẹ. Ìdáhùn yóò dé sí àpótí ìfiránṣẹ́ rẹ.",
+    "slow": "Ìbéèrè pọ̀ jù — jọ̀wọ́ gbiyanju lẹ́ẹ̀kan si nígbà díẹ̀.",
+    "replyNote": "Àwọn ìdáhùn ma ń dé sí àpótí ìfiránṣẹ́ inú-ùgbà (in-app inbox) rẹ."
+  },
+  "tutorial": {
+    "next": "Èyí tó kàn",
+    "skip": "Fò kí o kọjá",
+    "start": "Bẹ̀rẹ̀ sí í ṣe eré náà",
+    "pisti": [
+      "Ẹ káàbọ̀ sí Pişti! Eré náà ní í ṣe pẹ̀lú gbígba káàdì láti àárín kí o sì gba àmì.",
+      "Jù káàdì kan tí ó jọ ìwọ̀n káàdì tó wà lókè gangan ní àárín sílẹ̀ láti gba gbogbo àpótí náà.",
+      "Jack (J) ma ń gba àpótí náà nígbà gbogbo.",
+      "Tó bá jẹ́ pé káàdì kan péré ló wà ní àárín tí o sì fi èyí tó ní ìwọ̀n kan náà gba a,yẹn ni PİŞTİ: àmì 10! Jack lórí Jack jẹ́ 20.",
+      "Ṣe o di mọ́ra? Tẹ bọ́tìnnì 💡 Ìrànlọ́wọ́ (Hint) tó wà ní ìsàlẹ̀ apa osì."
+    ],
+    "tavla": [
+      "Ẹ káàbọ̀ sí Tavla (backgammon)! Mú gbogbo pul rẹ wá sí ilé kí o sì kó wọn kúrò.",
+      "Nígbà tí ó bá jẹ́ àkókò rẹ, tẹ zar láti jù ú; àwọn ààyè tí o lè ṣe eré sí yóò tàn mànàmàná.",
+      "Tẹ pul kan, lẹ́yìn náà tẹ ibi tí o fẹ́ gbé e sí. Gbigbe ẹ̀jì (Doubles) fún ọ ní ààyè mẹ́rin láti ṣe.",
+      "Pul kan ṣoṣo lè jẹ́ kí a lù ú kí a sì rán an lọ sí ibi bar; o gbọ́dọ̀ kọ́kọ́ mú un padà wá sínú eré.",
+      "Parí kí alátakọ rẹ tó kó pulkankan kúrò láti gba MARS (gammon): àmì méjì!"
+    ],
+    "okey": [
+      "Ẹ káàbọ̀ sí Okey! Ṣètò àwọn tile 14 sínú àwọn ìlà àti àwọn ẹ̀ka, lẹ́yìn náà parí eré nípa sísọ tile rẹ 15 silẹ̀.",
+      "Ìlà: àwọn nọ́mbà tí ó tẹ̀le ara wọn ní àwọ̀ kan náà (5-6-7). Ẹ̀ka: nọ́mbà kan náà, àwọ̀ yàtọ̀ sí ara wọn (9-9-9).",
+      "Tile okey jẹ́ joker: o wà ní òkè ju tile afihàn lọ.",
+      "Ní àkókò rẹ, fà tile kan láti àárín tàbí gba tile tí alátakọ rẹ ní apá òsì sọ nù, lẹ́yìn náà sọ ọ̀kan nù.",
+      "Fa àwọn tile láti ṣètò istaka rẹ, tàbí lo bọ́tìnnì “Tò àwọn ìlà” / “Tò àwọn tọkọtaya”."
+    ],
+    "okey101": [
+      "Ẹ káàbọ̀ sí 101 Okey! Ìgbìyànjú àkókò kọ́kọ́ rẹ nílò melds tí ó jẹ́ o kere ju 101 àmì, tàbí o kere ju tọkọtaya 5.",
+      "Lẹ́yìn tí o bá ti ṣí, o lè fi àwọn tile kún melds lórí tábìlì náà.",
+      "Àwọn tile tí ó kù sínú ọwọ́ rẹ dúró fún àmì ìjìyà; ẹni tí ó bá ní àmì tó kéré jù lọ ni ó borí.",
+      "Pípari eré pẹ̀lú tile okey mú àwọn àmì pọ̀ sí i ní ìlọ́po méjì.",
+      "Ṣe o di mọ́ra? Tẹ bọ́tìnnì 💡 Ìrànlọ́wọ́ (Hint)."
+    ],
+    "batak": [
+      "Ẹ káàbọ̀ sí Batak! Àkọ́kọ́ ni ìpolówó (bidding): fojú bu iye ọwọ́ tí o lè gba kí o sì polówó 5–13, tàbí kọ́.",
+      "Ẹni tí ó bá polówó giga jù lọ ni yóò yan koz. Koz ma ń bori gbogbo aṣọ yòókù.",
+      "O gbọ́dọ̀ tẹ̀le aṣọ náà kí o sì bori tábìlì náà bí o bá le e se. Àwọn káàdì tí o lè fi ṣeré ma ń tàn mànàmàná.",
+      "Ṣe ìpolówó rẹ kí o sì gba àmì fún àwọn ọwọ́ tí o gba; tí o bá kù sílẹ̀, o óò pàdánù ìpolówó náà.",
+      "Ṣe o di mọ́ra? Tẹ bọ́tìnnì 💡 Ìrànlọ́wọ́ (Hint) ní ìsàlẹ̀ apa osì."
+    ],
+    "poker": [
+      "Ẹ káàbọ̀ sí Poker! Ṣe ọwọ́ káàdì 5 tí o dára jù lọ láti ara àwọn káàdì rẹ 2 àti káàdì 5 tí a pín pọ̀.",
+      "Ní àkókò rẹ, lo àwọn bọ́tìnnì tí ó wà ní ìsàlẹ̀: Pas (Fold), Ṣàyẹ̀wò/Pe (Check/Call), Gbérèé (Raise) tàbí All-In.",
+      "Tẹ Gbérèé (Raise) láti yan owó ìṣẹ́ rẹ pẹ̀lú slider.",
+      "Wo ipò àwọn ọwọ́ pẹ̀lú bọ́tìnnì ?. Ṣe o di mọ́ra? 💡 Ìrànlọ́wọ́ (Hint) sọ àǹfààní ìborí rẹ fún ọ."
+    ]
+  },
+  "hint": {
+    "button": "Ìrànlọ́wọ́ (Hint)",
+    "wait": "Kò tíì di àkókò rẹ, jọ̀wọ́ dúró.",
+    "pistiNow": "Ṣe PİŞTİ pẹ̀lú {{card}}!",
+    "pistiTake": "Gba àpótí náà pẹ̀lú {{card}}.",
+    "pistiJack": "Kó àpótí náà jọ pẹ̀lú {{card}} (Jack).",
+    "pistiSafe": "Gbígbé {{card}} jọ èyí tó ní ààbò.",
+    "tavlaRoll": "Jù zar náà.",
+    "tavlaNoMove": "Kò sí ìgbésẹ̀ kankan pẹ̀lú zar yìí; àkókò rẹ yóò kọjá.",
+    "tavlaMove": "Àwọn ìgbésẹ̀ tí a gbani nímọ̀ràn: {{moves}}",
+    "tavlaHit": "Lù alátakọ rẹ: {{moves}}",
+    "tavlaOff": "Kó pul kúrò: {{moves}}",
+    "okeyPile": "Fà láti inú àpótí àárín.",
+    "okeyTake": "Gba tile tí alátakọ rẹ sọ nù — ó ń ran ọ lọ́wọ́.",
+    "okeyDiscard": "Sọ tile yìí nù: {{tile}}",
+    "okeyFinish": "Orí rẹ ti setan! Parí nípa sísọ {{tile}} nù.",
+    "o101Draw": "Fà láti inú àpótí.",
+    "o101Take": "Gba tile tó wà ní ẹ̀gbẹ́; ó ń ran ọ lọ́wọ́ láti ṣí.",
+    "o101Open": "O lè ṣí ọwọ́ rẹ (101+).",
+    "o101OpenPairs": "O lè ṣí pẹ̀lú àwọn tọkọtaya.",
+    "o101Lay": "Gbé meld tuntun kalẹ̀.",
+    "o101Attach": "Fi tile kún meld kan lórí tábìlì.",
+    "o101Discard": "Sọ tile yìí nù: {{tile}}",
+    "o101Think": "Yọ àwọn tile àdáṣe tí ó ga jù lọ kúrò.",
+    "batakBid": "Orí rẹ dára fún ìpolówó ti {{n}}.",
+    "batakPass": "Gbígba ìpolówó pẹ̀lú orí yìí léwu; pas.",
+    "batakTrump": "Aṣọ tí ó lágbára jù lọ ni {{suit}}; sọ ọ́ di koz.",
+    "batakCard": "Gbiyanju ṣíṣe eré {{card}}.",
+    "poker_fold": "Nǹkan bí {{p}}% àǹfààní láti borí; pípe owó yìí pọ̀ jù, pas.",
+    "poker_check": "Nǹkan bí {{p}}% àǹfààní láti borí; ṣàyẹ̀wò kí o sì dúró.",
+    "poker_call": "Nǹkan bí {{p}}% àǹfààní láti borí; ó tọ́ sí pípe.",
+    "poker_raise": "Nǹkan bí {{p}}% àǹfààní láti borí; gbérèé láti mú kí pot náà tóbi sí i.",
+    "poker_allin": "Nǹkan bí {{p}}% àǹfààní láti borí; àkókò tó dára láti lọ all-in."
+  },
+  "faq": {
+    "chips": {
+      "q": "Kini çip àti báwo ni mo ṣe lè gba wọn?",
+      "a": "Çip jẹ́ ohun ìtura inú eré. O ma ń gba wọn nípasẹ̀ ẹ̀bùn ìkẹ́gbẹ́, ẹ̀bùn wíwọlé ojojúmọ́, àwọn iṣẹ́, àwọn ìpolówó tí a fún ní ẹ̀bùn, àwọn àkọlé àti ẹ̀bùn àkókò. Ìwọlé sí tábìlì ma ń lo çip."
+    },
+    "gems": {
+      "q": "Kini elmas?",
+      "a": "Elmas ni a lè rà pẹ̀lú Pi nìkan a sì ma ń lo fún àwọn ẹ̀bùn, ohun ọ̀ṣọ́, VIP àti ìwọlé sí ìdíje. A kò lè lo wọn gẹ́gẹ́ bí owó ìdánwò tàbí sọ wọn di çip."
+    },
+    "noBuyChips": {
+      "q": "Ṣe mo lè ra çip?",
+      "a": "Rárá. A kò lè ra çip rí, sọ wọn di Pi tàbí owó, tàbí gbigbe wọn láàárọ̀ àwọn òṣèré. Kò sí tẹ́tì (gambling) ní Ludora."
+    },
+    "vip": {
+      "q": "Kini VIP ma ń fún mi?",
+      "a": "Ẹ̀bùn wíwọlé ojojúmọ́ ti çip 3,000, àmì VIP àti orúkọ tí ó ń tàn, ìwọlé sí yàrá VIP láìní ìbéèrè ìpele, ohun ọ̀ṣọ́ àrà ọ̀tọ̀ ti oṣù kọ̀ọ̀kan àti iṣẹ́ ojojúmọ́ kẹrin. Kò sí àǹfààní eré kankan."
+    },
+    "calendar": {
+      "q": "Báwo ni kalẹnda wíwọlé oṣù ṣe ń ṣiṣẹ́?",
+      "a": "Ọjọ́ kọ̀ọ̀kan tí o bá wọlé ní oṣù yẹn ma ń gbé ọ lọ síwájú ní ọjọ́ kan; a kò ní pa ọjọ́ tí o bá fò rú. Àwọn àpótí dúró ní ọjọ́ 7, 14, 21 àti 28. O lè kún ọjọ́ tí o fò rú pẹ̀lú ìpolówó ní ìgbà mẹ́ta ní oṣù kan."
+    },
+    "titles": {
+      "q": "Báwo ni àwọn àkọlé ṣe ń ṣiṣẹ́?",
+      "a": "O ma ń dide láti Ọmọ Tuntun (Rookie) dé Àlàyé (Legend) ní eré kọ̀ọ̀kan dá lórí àwọn eré tí o borí. Àwọn àkọlé wà títí lailai; tábìlì bot àti àwọn ìborí tí ó pọ̀ jù lórí àwọn òṣèré kan náà kò ka."
+    },
+    "friends": {
+      "q": "Báwo ni mo ṣe fi àwọn ọ̀rẹ́ kún?",
+      "a": "Tẹ òṣèré kan ní tábìlì tàbí ní yàrá kí o sì yan “Fi ọ̀rẹ́ kún”, tàbí wá wọn nípa orúkọ wọn ní Social > Search. Ìfiránṣẹ́ wà láàárọ̀ àwọn ọ̀rẹ́ nìkan."
+    },
+    "report": {
+      "q": "Báwo ni mo ṣe jábọ̀ ẹni kan?",
+      "a": "Tẹ “Jábọ̀” lórí káàdì òṣèré náà kí o sì yan ẹ̀ka kan. Àwọn ìjábọ̀ jẹ́ aṣírí; àwọn ìfiránṣẹ́ tí o ní í ṣe pẹ̀lú rẹ̀ ma ń so pọ̀ gẹ́gẹ́ bí ẹ̀rí."
+    },
+    "block": {
+      "q": "Kini ó ma ń ṣlẹ̀ nígbà tí mo dènà (block) ẹnì kan?",
+      "a": "Wọn kò lè fi ìfiránṣẹ́ ránṣẹ́ sí ọ, béèrè fún ọ̀rẹ́ tàbí ẹ̀bùn, jókòó sí tábìlì rẹ tàbí rí àwọn kúlẹ̀kúlẹ̀ profaili rẹ."
+    },
+    "delete": {
+      "q": "Báwo ni mo ṣe pa àkọọ́lẹ̀ mi rẹ?",
+      "a": "Ètò > Àkọọ́lẹ̀ > “Pa àkọọ́lẹ̀ mi rẹ”. A ma ń parí rẹ̀ láàárọ̀ ọjọ́ 30 o sì lè fagile ní àkókò yẹn."
+    },
+    "bots": {
+      "q": "Kini àwọn bot?",
+      "a": "Tó bá jẹ́ pé àwọn òṣèré tí ó tó kò wọlé sí tábìlì láàárọ̀ ìṣẹ́jú 2, àwọn òṣèré kọmputa ma ń kún àwọn ààyè tí ó ṣofo. A ma ń pè àwọn bot ní “Bot” nígbà gbogbo."
+    },
+    "disconnect": {
+      "q": "Kini tó bá jẹ́ pé asopọ̀ mi gé?",
+      "a": "O ní ìṣẹ́jú 60 láti padà wá; nígbà tí àkókò rẹ bá parí, a ma ń ṣe eré rẹ fún ọ, lẹ́yìn náà bot kan ma ń gba ààyè rẹ àti àmì eré òdodo (fair-play) rẹ ma ń ṣubú."
+    },
+    "age": {
+      "q": "Ṣe àlà sò sí ọjọ́ ori?",
+      "a": "Bẹ́ẹ̀ ni, Ludora jẹ́ fún àwọn ọmọ ọdún 18 àti jù bẹ́ẹ̀ lọ nìkan. Wíwọlé jẹ́ pẹ̀lú àkọọ́lẹ̀ Pi; a kò ma ń béèrè ọjọ́ ìbí rẹ rí."
+    },
+    "pi": {
+      "q": "Báwo ni mo ṣe wọlé pẹ̀lú Pi?",
+      "a": "Ṣí ìfilọ́lẹ̀ náà ní Pi Browser kí o sì tẹ “Wọlé pẹ̀lú Pi”. Ilọsiwaju àlejò rẹ ni a ti so pọ̀ mọ́ àkọọ́lẹ̀ Pi rẹ."
+    },
+    "ads": {
+      "q": "Ṣe o panilára láti wo àwọn ìpolówó?",
+      "a": "Rárá. Àwọn ìpolówó tí a fún ní ẹ̀bùn wà tí o yan láti wo nìkan; olúkúlùkù ma ń fúnni ní çip, ó tó 20 ní ọjọ́ kan."
+    },
+    "season": {
+      "q": "Kini àsìkò (season)?",
+      "a": "Oṣù kọ̀ọ̀kan ni ìlànà aṣáájú fún eré kọ̀ọ̀kan wà. Ní òpin oṣù, àwọn 100 àkọ́kọ́ ma ń gba àmì àsìkò àti çip; àwọn àkọlé kò ní í ṣe pẹ̀lú rẹ̀."
+    },
+    "clubs": {
+      "q": "Báwo ni àwọn ẹgbẹ́ (clubs) ṣe ń ṣiṣẹ́?",
+      "a": "Dá ẹgbẹ́ tó tó èèyàn 30 kalẹ̀ tàbí darapọ̀ mọ́ ọn. Àwọn ìborí àwọn ọmọ ẹgbẹ́ ma ń gba àmì ẹgbẹ́; àwọn ẹgbẹ́ 3 àkọ́kọ́ ti ọ̀sẹ̀ náà ma ń gba ẹ̀bùn."
+    },
+    "tournaments": {
+      "q": "Báwo ni mo ṣe darapọ̀ mọ́ ìdíje (tournament)?",
+      "a": "Darapọ̀ mọ́ ìdije tó wà ní ojú ìwé Ìdije. Nígbà tó bá kún, àwọn eré ìbaramu yóò wáyé fúnra wọn. Ẹ̀bùN jẹ́ agbada, àmì ẹ̀yẹ àti àkọlé."
+    },
+    "spectate": {
+      "q": "Ṣé o le wo àwọn tábìlì?",
+      "a": "Bẹ́ẹ̀ ni, nípasẹ̀ “Wo àwọn olùkọ́” tàbí láti ojú tábìlì ọ̀rẹ́ rẹ. Láti rí ọwọ́ ọ̀rẹ́ rẹ, o nílò ìyọnda rẹ̀."
+    },
+    "birthday": {
+      "q": "Kí ló ń ṣẹlẹ̀ ní ọjọ́ ìbí mi?",
+      "a": "Tí o bá fi ọjọ́ àti oṣù rẹ kún profaili rẹ, ní òwúrọ̀ ọjọ́ ìbí rẹ o ó gba ẹ̀bùN ẹ̀ṣẹ́ àti ẹ̀gbà pẹ̀lú foonu pàtàkì àti fìlà àjọ̀dún fún wákàtí 24."
+    },
+    "invite": {
+      "q": "Kí ni ẹ̀bùN ìpè ọ̀rẹ́?",
+      "a": "Nígbà tí ọ̀rẹ́ kan tí ó wọlé pẹ̀lú kódù ìpè rẹ bá parí eré 5, o ó gba ẹ̀ṣẹ́ 2,000 + 5 ẹ̀gbà, bẹ́ẹ̀ náà ni yóò gba ẹ̀ṣẹ́ 2,000."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti jẹ́ eré ìkójọ káàdì tí a fi ìtẹ́ káàdì 52 ṣe tí àwọn eré 2 tàbí 4 ń ṣe (4 le ṣe pẹ̀lú ẹgbẹ́).",
+      "steps": [
+        "Ní ìbẹ̀rẹ̀, káàdì 4 ni a tẹ́ sí àárín, èyí tó wà lókè jẹ́ ṣíṣí; a pín káàdì 4-4 fún olúkúlùkù.",
+        "A máa ń ju káàdì kan sọ̀kan ní tẹ̀lẹ́wẹ̀. Tí káàdì tí a jù bá fara jọ èyí tó wà lókè ní àárín, a ó kó gbogbo rẹ̀.",
+        "Jeki (J) a máa kó gbogbo rẹ̀ nígbà gbogbo.",
+        "Gbígbà káàdì kan ṣoṣo pẹ̀lú ránkì kan náà jẹ́ Pişti (pọ́ọ̀lù 10); Jeki lórí Jeki jẹ́ pọ́ọ̀lù 20.",
+        "Nígbà tí ọwọ́ bá tán, a tún pín káàdì 4-4 tún; nígbà tí ìtẹ́ bá tán, ẹni tó kẹ́yìn gbogbo ní yóò kó àwọn káàdì tó kù.",
+        "A máa ń yan iye eré nígbà tí a bá ẹ̀dá tábìlì (1, 3, 5, 9 tàbí 13 ọwọ́); ẹni tó bá ní pọ́ọ̀lù tó ga jùlọ lẹ́yìn ọwọ́ ìkẹyìn ló bori."
+      ],
+      "scoring": [
+        [
+          "As kọọkan",
+          "1"
+        ],
+        [
+          "Jeki kọọkan",
+          "1"
+        ],
+        [
+          "10 ti Kàró",
+          "3"
+        ],
+        [
+          "2 ti Síníkì",
+          "2"
+        ],
+        [
+          "Ọ̀pọ̀lọpọ̀ káàdì",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Pişti pẹ̀lú Jeki",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla jẹ́ eré ìje ènìyàn méjì pẹ̀lú ceki 15 fún olúkúlùkù àti zàà 2.",
+      "steps": [
+        "A máa ń ju zàà nípa àìléwu lórí sẹ̀fà; tí o bá ní ìlọ́po méjì, o le ṣe ìgbésẹ̀ mẹ́rin.",
+        "Ceki ń lọ ní iye nọ́mbà zàà; o kò le dúró lórí ààyè tí ceki méjì tàbí jù bẹ́ẹ̀ lọ ti ọ̀tá wà.",
+        "Ceki kan le fọ́ kí a rán an sí bàrì; ó gbọ́dọ̀ kọ́kọ́ wọ inú eré kí o tó ṣe àwọn ìgbésẹ̀ míràn.",
+        "Nígbà tí gbogbo ceki rẹ bá wà ní ilé, o bẹ̀rẹ̀ sí í kó wọn jọ.",
+        "Tí kò bá sí ìgbésẹ̀ tó ṣe é ṣe, ààyè rẹ yóò kọjá fúnra rẹ̀.",
+        "A máa ́n yan gígùn eré nígbà tí a ẹ̀dá tábìlì (1, 3, 5, 9 tàbí 13 nọ́mbà)."
+      ],
+      "scoring": [
+        [
+          "Ìṣẹ́gun déédéé",
+          "1 nọ́mbà"
+        ],
+        [
+          "Màsì (ọ̀tá kò kó ceki kankan)",
+          "2 nọ́mbà"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "A ń ṣe Okey pẹ̀lú ènìyàn 4 àti taabu 106: àwọ̀ 4, ẹ̀ka méjì ti 1–13 àti okey èké 2.",
+      "steps": [
+        "A máa ń ṣí taabu àpẹẹrẹ; èyí tó wà lókè rẹ̀ ni okey, ó sì ń ṣiṣẹ́ gẹ́gẹ́ bí jọka. Okey èké ń rọ́pò taabu okey.",
+        "A pín taabu 14 fún olúkúlùkù (15 fún ẹni tó bẹ̀rẹ̀).",
+        "Ní tẹ̀lẹ́wẹ̀, o fà láti àárín tàbí o gba taabu aládugbo òsì rẹ, lẹ́yìn náà o ju taabu kan silẹ̀.",
+        "Nígbà tí ọwọ́ rẹ bá kún fún sẹ́rí (àwọ̀ kan náà tẹ̀lẹ́ra) àti àwọn ẹ̀ka (nọ́mbà kan náà, àwọ̀ yàtọ̀), ju taabu rẹ ìkẹyìn sílẹ̀ láti parí.",
+        "O tún le parí pẹ̀lú tọkọtaya 7.",
+        "Fífihan àpẹẹrẹ ní iyipo àkọ́kọ́ ń gba bọ́nù.",
+        "Gbogbo ènìyàn bẹ̀rẹ̀ pẹ̀lú pọ́ọ̀lù 20. Eré náà parí nígbà tí iye ọwọ́ tí a yàn (1, 3, 5, 9 tàbí 13) bá parí tàbí pọ́ọ̀lù olùkó bá sunkún dé 0; ẹni tó bá ní pọ́ọ̀lù tó ga jùlọ ló bori."
+      ],
+      "scoring": [
+        [
+          "Ìparí déédéé",
+          "Àwọn ọ̀tá -2"
+        ],
+        [
+          "Parí pẹ̀lú okey",
+          "Àwọn ọ̀tá -4"
+        ],
+        [
+          "Parí pẹ̀lú tọkọtaya",
+          "Àwọn ọ̀tá -4"
+        ],
+        [
+          "Tọkọtaya + ìparí okey",
+          "Àwọn ọ̀tá -8"
+        ],
+        [
+          "Fífi àpẹẹrẹ hàn",
+          "Àwọn ọ̀tá -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey ń lò àwọn òfin classic okey, pẹ̀lú ikoko kan tó ní ẹ̀kúnrẹ́rẹ́ ní àárín tó ń dàgbà nípasẹ̀ àwọn ọwọ́.",
+      "steps": [
+        "Ní ìbẹ̀rẹ̀ ọwọ́ kọọkan, gbogbo ènìyàn ń fi ìpín kan sínú ikoko.",
+        "Ìparí nípa jijù okey tàbí pẹ̀lú tọkọtaya ń fọ́ ikoko náà, ó sì gba gbogbo rẹ̀.",
+        "Lẹ́yìn ìparí déédéé tàbí ìtẹ́ tó ṣofo, ikoko ń tẹ̀síwájú, ẹ̀kúnrẹ́rẹ́ sì ń ga síi (dé ×5).",
+        "Ẹni tó bá fọ́ ikoko yóò gba ìpín × (ẹ̀kúnrẹ́rẹ́ − 1) láti ọwọ́ olùkúlùkù ọ̀tá.",
+        "Jùjù okey silẹ̀ ń jẹ fọ́nmù ìpín kan sí ikoko.",
+        "Eré náà parí nígbà tí ẹnì kan bá sọ̀ kalẹ̀ sí pọ́ọ̀lù 0; ẹni tó ní pọ́ọ̀lù àti ẹ̀ṣẹ́ jùlọ ló bori.",
+        "Gbogbo ohun míràn jẹ́ ọ̀kan náà pẹ̀lú classic okey."
+      ],
+      "scoring": [
+        [
+          "Ìparí okey",
+          "Ikoko + bọ́nù ẹ̀kúnrẹ́rẹ́"
+        ],
+        [
+          "Ìparí tọkọtaya",
+          "Ikoko + bọ́nù ẹ̀kúnrẹ́rẹ́"
+        ],
+        [
+          "Tọkọtaya + okey",
+          "Pẹ̀lú ìpín 1 láti ọwọ́ ọ̀tá kọọkan"
+        ],
+        [
+          "Okey àwọ̀",
+          "Ìrè sí ×2"
+        ],
+        [
+          "Àpẹẹrẹ",
+          "Ìkejì ikoko"
+        ],
+        [
+          "Jùjù okey silẹ̀",
+          "Ìpín 1 sí ikoko"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "A ń ṣe 101 Okey pẹ̀lú ènìyàn 4 (nìkan tàbí ẹgbẹ́) pẹ̀lú taabu 106; èrò ní láti parí pẹ̀lú pọ́ọ̀lù ẹ̀ṣẹ́ tó kéré jùlọ.",
+      "steps": [
+        "A gbé àpẹẹrẹ àti okey kalẹ̀; okey ń ṣiṣẹ́ gẹ́gẹ́ bí jọka.",
+        "Ìbẹ̀rẹ̀ àkọ́kọ́ rẹ gbọ́dọ̀ jẹ́ kí àpapọ̀ pọ́ọ̀lù tó o ṣí jẹ́ o kere ju 101, tàbí kí o ṣí tọkọtaya 5 o kere ju.",
+        "Lẹ́yìn ṣíṣí, o le fi taabu kún sẹ́rí ti rẹ àti ti àwọn ọ̀tá.",
+        "Taabu tí a gbà láti apá gbọ́dọ̀ jẹ́ lílò ní ìyipo kan náà.",
+        "Ẹni tó bá sọ àwọn taabu rẹ̀ di asán ni yóò bori; taabu tó kù lọ́wọ́ yóò di pọ́ọ̀lù ẹ̀ṣẹ́.",
+        "A máa ń fi tábìlì pọ́ọ̀lù hàn lẹ́yìn ọwọ́ kọọkan; nígbà tí iye ọwọ́ tí a yàn (1, 3, 5, 9 tàbí 13) bá parí, àpapọ̀ tó kéré jùlọ ló bori.",
+        "Jùjù taabu tí ó bá sẹ́rí lórí tábìlì (àfi taabu ìparí rẹ) tàbí okey silẹ̀ ń jẹ pọ́ọ̀lù ẹ̀ṣẹ́ 101, bóyá o ti ṣí tàbí o kò tíì ṣí.",
+        "Ní tábìlì ìrànlọ́wọ́, taabu tó le ṣiṣẹ́ ń tàn lẹ́ ní àwọ̀ ewé, sẹ́rí tó le ṣí ń tàn lẹ́ ní àwọ̀ wúrà, jùjù tó léwu ń béèrè àṣẹ kọ́kọ́. Tábìlì àìnírànlọ́wọ́ kò ní ì kìlọ̀ kankan."
+      ],
+      "scoring": [
+        [
+          "Ẹni tó parí ọwọ́",
+          "-101"
+        ],
+        [
+          "Kò tíì ṣí rí",
+          "+202"
+        ],
+        [
+          "Ti ṣí, taabu tó kù lọ́wọ́",
+          "Àpapọ̀ taabu"
+        ],
+        [
+          "Parí pẹ̀lú okey",
+          "Pọ́ọ̀lù ×2"
+        ],
+        [
+          "Parí pẹ̀lú tọkọtaya tàbí ní ìgbésẹ̀ kan",
+          "Pọ́ọ̀lù ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Bidding Batak ń jẹ́ eré ti ènìyàn mẹ́rin, ọ̀kọ̀ọ̀kan fún ara wọn. Gba ìpè náà kí o sì mú un ṣẹ, tàbí kí o rì ẹni tó pè.",
+      "steps": [
+        "A pín káàdì 13 fún olúkúlùkù; ìpè ń bẹ̀rẹ̀ láti 5 dé 13.",
+        "Olúkúlùkù ń sọ̀rọ̀ lẹ́ẹ̀kan: ìpè tó ga jù tàbí Kọjá.",
+        "Ẹni tó gba ìpè ń yan kòsì, ó sì ń bẹ̀rẹ̀.",
+        "Tẹ̀lé àwọ̀ náà kí o sì kọjá tábìlì tí o bá le.",
+        "Kò sí káàdì àwọ̀ náà? Fi kòsì sílẹ̀; kòsì kò le bẹ̀rẹ̀ titi di ìgbà tí a bá fọ́ ẹ.",
+        "Káàdì tó ga jù tàbí kòsì tó ga jù ló ń gba ọwọ́ náà."
+      ],
+      "scoring": [
+        [
+          "Mú ìpè ṣẹ",
+          "+ ọwọ́ tó gba"
+        ],
+        [
+          "Àìfi ìpè ṣe",
+          "− ìpè"
+        ],
+        [
+          "Àwọn olùkó míràn",
+          "+ ọwọ́ tó gba"
+        ],
+        [
+          "Ìparí eré",
+          "Àpapọ̀ tó ga jùlọ ló bori"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: kọ́ ọwọ́ tó dára jùlọ láti ara káàdì 2 tì Kòfẹ́ àti káàdì 5 tí a pín, tàbí kí gbogbo àwọn yòókù kọjá.",
+      "steps": [
+        "Àwọn bọlì kéré àti ńlá wà ní apá òsì alátàwù.",
+        "Káàdì 2 tì kòfẹ́ fún olúkúlùkù; ìyipo ìbẹ̀rẹ̀ àkọ́kọ́.",
+        "Flop: káàdì 3 tí a pín, ìyipo ìbẹ̀rẹ̀.",
+        "Turn: káàdì kẹrin, ìyipo ìbẹ̀rẹ̀.",
+        "River: káàdì kàrún, ìyipo ìbẹ̀rẹ̀ ìkẹyìn.",
+        "Àwọn tí ó kù ń ṣí káàdì wọn; ọwọ́ káàdì 5 tó dára jùlọ ló gba ikoko."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Ọwọ tó dára jù lọ"
+        ],
+        [
+          "Straight Flush",
+          "Àwọn nǹkan tó tẹ̀lé ara wọn ní àwọ̀ kan náà"
+        ],
+        [
+          "Four of a Kind",
+          "Mẹ́rin tó jọ ara wọn"
+        ],
+        [
+          "Full House",
+          "Mẹ́ta + méjì"
+        ],
+        [
+          "Flush",
+          "Mẹ́rin àti márùn-ún tó ní àwọ̀ kan náà"
+        ],
+        [
+          "Straight",
+          "Márùn-ún tó tẹ̀lé ara wọn"
+        ],
+        [
+          "Three of a Kind",
+          "Mẹ́ta tó jọ ara wọn"
+        ],
+        [
+          "Two Pair",
+          "Tọkọtaya méjì"
+        ],
+        [
+          "Pair",
+          "Méjì tó jọ ara wọn"
+        ],
+        [
+          "High Card",
+          "Èyí tó kéré jù lọ"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Nínú bọ̀lì 8, kó àwọn ẹgbẹ́ rẹ — pẹlẹbé (1–7) tàbí ìlà (9–15) — sínú ihò, lẹ́yìn náà fi bọ̀lì dúdú 8 sínú láti sẹ́gun. Nígbà tí ẹgbẹ́ bá ti yàn, àwọn bọ̀lì rẹ yóò ní òrúkọ alawọ ewe, ti alakoroso rẹ yóò ní òrúkọ pupa.",
+      "steps": [
+        "Tábìlì náà ní bọ̀lì funfun cue, pẹlẹbé 1–7, ìlà 9–15 àti bọ̀lì dúdú 8.",
+        "Ìfojúsùn: fọwọ́ kan tàbí fa lórí tábìlì; di ◀ ▶ mú fún ìwọn pípé. Ìlà gígé fi ojú ọ̀nà bọ̀lì cue hàn, òrúkọ fi ìkanṣoṣo àkọ́kọ́ hàn, ìlà wúrà fi ibi tí bọ̀lì náà yóò lọ hàn.",
+        "Ìgbá: tẹ bọ́ọ̀dù agbára, fa sí ọ̀tún kí o sì tu silẹ. Bí o ṣe fa síwájú, bẹ́ẹ̀ ni ìgbá náà ṣe le tó.",
+        "Lẹ́yìn ìgbá àkọ́kọ́ tábìlì náà wà ní sínsín: ẹgbẹ́ bọ̀lì àkọ́kọ́ tí o kó sínú ihò (pẹlẹbé tàbí ìlà) ni tirẹ.",
+        "Kó ọ̀kan nínú ẹgbẹ́ rẹ sínú ihò kí o sì tun gbá lẹ́lẹ́; bí kírí bẹ́ẹ̀ ni ti alakoroso rẹ.",
+        "Àṣìṣe: fífi bọ̀lì cue bọ inú ihò, àìlura bọ̀lì kankan, tàbí lilu ẹgbẹ́ ti kò tọ́ (tàbí bọ̀lì 8 ní kíákíá jù). Lẹ́yìn àṣìṣe alakoroso gba bọ̀lì ní ọwọ́.",
+        "Pa ẹgbẹ́ rẹ rẹ́, lẹ́yìn náà fi bọ̀lì 8 sínú ihò láti sẹ́gun. Fífọ bọ̀lì 8 ní kíákíá tàbí pẹ̀lú àṣìṣe túmọ̀ sí ìpàdánù. Bí bọ̀lì 8 bá bọ́ ní ìgbá àkọ́kọ́, a tún gbé e sí ipò rẹ̀."
+      ]
+    },
+    "satranc": {
+      "intro": "Nínú ṣatàǹṣì èrò ni láti kọlù ọba alakoroso kí o má le sá àsálà (ṣa mat). Ba bọtì díje ní ìpele 3, àwọn olùṣeré méjì lórí ẹ̀rọ kan, tàbí lórí tábìlì lórí ayelujara.",
+      "steps": [
+        "Tẹ ẹ̀yà kan láti rí àwọn ìgbésẹ̀ rẹ̀ (àwọn ààmì àti òrúkọ fún ìgbékùn). Tẹ ibi tí o fẹ́ lọ tàbí fa ẹ̀yà náà síbẹ̀.",
+        "Ọba: igbese kan ní gbogbo ọ̀nà. Vezir: ìjinnà èyíkéyìí tàbí tààrà. Kale: tààrà. Fil: tààrà. At: ní ìrísí \"L\", fò lórí àwọn ẹ̀yà. Piyon: ìgbésẹ̀ kan síwájú (méjì ní ìgbésẹ̀ àkọ́kọ́), gba ní tààrà.",
+        "Rok: bí ọba àti kale kò tíì rìn, àwọn ààyè láàárọ̀ wọn sánmọ̀ tí ọba kò sì kọjá nípasẹ̀ ewu, gbe ọba ní ìgbésẹ̀ méjì sí ibi kale; kale fò lórí rẹ̀.",
+        "Geçerken alma: bí piyon alakoroso bá lọ síwájú ní ìgbésẹ̀ méjì tí ó sì dé lẹ́gbẹ̀ẹ́ piyon rẹ, o le gba a ní ẹ̀yìn tààrà ní ìgbésẹ̀ tó kàn.",
+        "Terfi: piyon tó dé ìpele ìkẹyìn di vezir, kale, fil tàbí at; àwọn ìpinnu yóò sí sílẹ̀.",
+        "Bí ewu bá wà fún ọba rẹ (ṣa) o gbọdọ̀ dá ewu náà dúró. Bí o kò bá le ṣe é, o jẹ́ ṣa mat, eré náà sì parí.",
+        "Beraberlik: pat, àìtọ́ àwọn ẹ̀yà, òfin ìgbésẹ̀ 50, tàbí ipò kan náà ní ìgbà mẹ́ta.",
+        "Lórí tábìlì lórí ayelujara, wọ́n pín àwọn àwọ̀ ní àdánidá o sì ní ìṣẹ́jú ààyè 40 fún ìgbésẹ̀ kọ̀ọ̀kan; bí àkókò bá tán, ìgbésẹ̀ kan yóò sẹlẹ̀ fún ọ. Fífẹ́ kúrò ní tábìlì túmọ̀ sí ìpàdánù."
+      ],
+      "scoring": [
+        [
+          "Ṣa mat tàbí alakoroso rẹ yọ̀ǹda",
+          "O sẹ́gun (pọ̀tì náà jẹ́ tirẹ)"
+        ],
+        [
+          "Pat, àìtọ́ ẹ̀yà, ìgbésẹ̀ 50, ìgbà mẹ́ta",
+          "Bẹ́rẹ́"
+        ],
+        [
+          "Yyọ̀ǹda tàbí fífi tábìlì sílẹ̀",
+          "O pàdánù"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Multiplier Roulette fi àwọn ìlọ́po 50x–500x mọ̀nàmọ́ná kún nínú àwọn nọ́mbà 1–5 ní ìyipo kọ̀ọ̀kan sí rúleto Europe (0–36). Ṣe àṣe ní ìdánìkanwà, tàbí ṣeré lórí tàbìlì lórí ayelujara pẹ̀lú àwọn míì.",
+      "steps": [
+        "Yan ṣìpì kan kí o sì tẹ nọ́mbà tàbí ààyè lórí tábìlì. Tẹ àwọn ìlà àti igun láàárọ̀ àwọn nọ́mbà fún ìgbésẹ̀ méjì, mẹ́ta, mẹ́rin àti mẹ́fà.",
+        "Tẹ \"Spin\" (tàbí tan ìka ìka àkókò pẹ̀lú bọ́tìnnì ìwò). Àwọn ìpèsè dé.",
+        "Mọ̀nàmọ́ná kọlu: 1 sí 5 nọ́mbà ni a yan kọ̀ọ̀kan sì gba ìlọ́po 50x, 100x, 200x, 300x, 400x tàbí 500x.",
+        "Àwọn kẹ̀kẹ́ yìí yí bọ̀lì náà sì dé nọ́mbà kan. Àwọn ìpèsè tó sẹ́gun yóò tànlẹ́, owó náà sì wọ inú àkọọ̀lẹ̀ rẹ.",
+        "Ìpèsè nọ́mbà kan máa ń san 29:1 nígbà gbogbo. Bí bọ̀lì bá bọ́ sórí nọ́mbà mọ̀nàmọ́ná, ìpèsè nọ́mbà kan rẹ yóò san ìlọ́po náà (f.apẹrẹ 10 ṣìpì × 100x = 1,000 ìṣẹ́gun, 1,010 pẹ̀lú ìpèsè rẹ).",
+        "Mọ̀nàmọ́ná kàn kan nọ́mbà kan. Ní 0, gbogbo ìpèsè òde (àwọ̀, àjèjì/méjì, 1-18/19-36, mẹ́wàá, kọlọmù) pàdánù.",
+        "Lórí tábìlì lórí ayelujara gbogbo ènìyàn bẹ̀rẹ̀ pẹ̀lú àmì 1,000. Fi ìpèsè rẹ sílẹ̀ ní ìyipo kọ̀ọ̀kan kí o sì tẹ \"Ready\" (o le fò kọjá láìṣe ìpèsè); ó pọ̀ jùlọ àmì 500 ní ìyipo kọ̀ọ̀kan.",
+        "Nígbà tí gbogbo ènìyàn bá ti ṣetan, mọ̀nàmọ́ná kọlu àti kẹ̀kẹ́ yìí yí. Lẹ́yìn nọ́mbà ìyipo tí a fún, àmì tó ga jùlọ gba pọ̀tì tábìlì."
+      ],
+      "scoring": [
+        [
+          "Straight",
+          "29:1"
+        ],
+        [
+          "Straight + mọ̀nàmọ́ná",
+          "50:1 – 500:1"
+        ],
+        [
+          "Split",
+          "17:1"
+        ],
+        [
+          "Street",
+          "11:1"
+        ],
+        [
+          "Corner",
+          "8:1"
+        ],
+        [
+          "Six line",
+          "5:1"
+        ],
+        [
+          "Dozen / Column",
+          "2:1"
+        ],
+        [
+          "Red-Black · Odd-Even · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Olùṣàkóso"
+  },
+  "share": {
+    "button": "Pín",
+    "iWon": "MO SẸ́GUN!",
+    "text": "{{headline}} lórí tábìlì {{game}}. Wá bá mi ṣeré: {{link}}",
+    "saved": "Àwòrán ti fipamọ́, ìránṣẹ́ ti daakọ."
+  },
+  "bug": {
+    "button": "Ròyìn ìṣòro kan",
+    "title": "Ròyìn ìṣòro kan",
+    "captured": "Ipò iboju lọ́wọ́lọ́wọ́ ti fipamọ́. Yan ohun tó ṣẹlẹ̀ tàbí kọ àkọsílẹ̀ kúkúrú tí o bá fẹ́.",
+    "cat": {
+      "dondu": "Dì mọ́",
+      "kural": "Òfin tí kò tọ́",
+      "goruntu": "Àṣìṣe ìfihàn",
+      "baglanti": "Ìsopọ̀ dáwọ́",
+      "diger": "Míràn"
+    },
+    "notePh": "Àkọsílẹ̀ kúkúrú (aṣàyàn)",
+    "send": "Ránṣẹ́",
+    "cancel": "Fagile",
+    "thanks": "Ẹ ṣe é! Ìròyìn #{{id}} ti gba. A ó sọ fún ọ níbí nígbà tí a bá tun ṣe é.",
+    "sendFail": "Kò le ránṣẹ́. Ṣàyìnsi ìsopọ̀ rẹ kí o sì tún gbiyanju.",
+    "mine": "Àwọn ìròyìn mi ({{n}})",
+    "auto": "Àdánidá",
+    "status": {
+      "new": "ń dúró",
+      "fixing": "ń tún ṣe",
+      "fixed": "ti tunṣe",
+      "needs_decision": "ń dúró fún ìpinnu",
+      "duplicate": "ti ròyìn tẹ́lẹ̀",
+      "wontfix": "kò nílò àtúnṣe"
+    },
+    "fixedTitle": "Ìṣòro tí o ròyìn (#{{id}}) ti tunṣe!",
+    "reload": "Tún gbe",
+    "close": "Pa",
+    "crashed": "Ǹkan kan ṣe àṣìṣe. A ti ròyìn ìṣòro náà ní àdánidá."
+  },
+  "fx": {
+    "youWon": "O SẸ́GUN!",
+    "nextTime": "Oríire ní ìgbà mìíràn!",
+    "rematch": "Eré àtúntẹ̀",
+    "playAgain": "Tábìlì tuntun, àwọn ètò kan náà",
+    "toSalon": "Padà sí agbègbè ìsinmi",
+    "seeScores": "Wo àwọn àmì",
+    "addFriendHint": "Fi àwọn olùṣeré tí o pàdé kún gẹ́gẹ́ bí ọ̀rẹ́:",
+    "okeyFinish": "OKEY PÁRÌ!",
+    "pairsFinish": "ÇIFTE PÁRÌ!",
+    "pairsOkeyFinish": "ÇIFTE + OKEY!",
+    "elden": "PÁRÌ LÁTI ỌWỌ́!",
+    "duses": "DOUBLE SIX!",
+    "mars": "GAMMON!",
+    "react": "Ìfèsì kíákíá",
+    "reactMute": "Pa ìfèsì mẹ́lẹ́",
+    "reactUnmute": "Ṣí ìfèsì mẹ́lẹ́",
+    "yourTurn": "Ìpín rẹ ni!",
+    "throw": "Ju:",
+    "throwAt": "ju sí ta ni?",
+    "teaFor": "{{name}} ra tiì fún ọ!",
+    "autoLobby": "Padà sí lobi ní {{n}}s",
+    "continue": "Tẹ̀siwájú",
+    "toLobby": "Padà sí Lobi",
+    "continueGone": "Tábìlì náà kò sí mọ́, ń padà sí lobi.",
+    "noChipsToContinue": "O nílò cíìpù {{n}} láti tẹ̀ síwájú"
+  },
+  "league": {
+    "bronze": "Líìgì Bàbà",
+    "silver": "Líìgì Fadaka",
+    "gold": "Líìgì Wúrà",
+    "diamond": "Líìgì Dámọ́ǹdì",
+    "master": "Líìgì Àgbà",
+    "toNext": "Póìntù {{n}} mọ́ fún {{name}}",
+    "top": "O wà ní líìgì tó ga jù lọ!",
+    "points": "póìntù",
+    "how": "Gbogbo ìgbà tí o bá bẹ̀rù lórí Íńtánẹ̀tì yóò fún ọ ní póìntù líìgì (Olẹ̀bẹ̀rẹ̀ 1, Àárín 2, Àgbà 3, VIP 4). Àwọn líìgì ń túnṣe ní ọjọ́ kìíní oṣù kọ̀ọ̀kan."
+  },
+  "welcome": {
+    "s1t": "Ẹ káàbọ̀ sí Ludora!",
+    "s1b": "Cíìpù {{n}} ń dúró de ọ ní àkántì rẹ. Kọ Pişti, Tàbìlì (Tavla), Okey, àti 101 Okey pẹ̀lú àwọn ènìyàn gidi.",
+    "s2t": "Bẹ̀rẹ̀ ní gbọ̀ngàn",
+    "s2b": "Tẹ \"☕ Wọlé sí gbọ̀ngàn\" láti rí àwọn tó wà lórí Íńtánẹ̀tì, àwọn tábìlì tó kún tàbí tó ṣí sílẹ̀, kí o sì bá yàrá sọ̀rọ̀. Nígbà tí o bá ti ṣètán, jókòó sí tábìlì tàbí tẹ \"Eré kíákíá\".",
+    "s3t": "Parí àwọn iṣẹ́, jèrè cíìpù",
+    "s3b": "Àwọn iṣẹ́ tuntun ń dé lójoojúmọ́. Bori láti gòkè lórí líìgì: Bàbà, Fadaka, Wúrà, Dámọ́ǹdì, Àgbà.",
+    "skip": "Fò",
+    "next": "Tẹ̀ síwájú",
+    "start": "Jẹ́ kí a lọ!"
+  },
+  "autopilot": {
+    "label": "Bọ́tì eré",
+    "playing": "Bọ́tì ń ṣeré",
+    "handOver": "Fún bọ́tì ní àkóso",
+    "takeBack": "Gbà á padà",
+    "handOverHint": "Bọ́tì ń ṣeré fún ọ. Gbà á padà ní ìgbà kankan kí eré tó parí. Àwọn ìṣẹ́gun/àwọn ìfojúsùn jẹ́ tirẹ.",
+    "takeBackHint": "Gbà eré náà padà kí o sì máa ṣeré fúnra rẹ."
+  },
+  "net": {
+    "signal": "Àsopọ̀: {{n}}/4",
+    "offline": "Kò sí àsopọ̀"
+  },
+  "say": {
+    "sesbes": "Ẹ̀ka-márùn-ún! 🎲",
+    "marsOldun": "O jẹ àdánù! 😅",
+    "kapiKapandi": "Ilẹ̀kùn ti dìmọ́ 🚪",
+    "pulKirildi": "O kọlù! 💥",
+    "zarSeni": "Zar fẹ́ràn rẹ 😏",
+    "okeyBende": "Mo ní okey lọ́wọ́ 😏",
+    "cifteGidiyorum": "Ń lọ fún tọkọtaya ✌️",
+    "gosterge": "Atọ́ka! 👀",
+    "tasVer": "Fún mi ní tiílu kan! 🙏",
+    "bitiyorum": "Mo ń parí, múra sílẹ̀! 🏁",
+    "actim": "Mo ṣíi! 💪",
+    "isledim": "Mo ti lò ó ✅",
+    "cezaYedin": "Ìjìyà fún ọ 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Jack jẹ́ temi 🃏",
+    "yerdekilerBenim": "Òkìtì náà jẹ́ temi 😎",
+    "kartSay": "Ka àwọn káàtì náà 🤓",
+    "sansli": "Ọjọ́ ayọ̀ fún ọ 🍀",
+    "ihaleBenim": "Ìdíje náà jẹ́ temi! 💪",
+    "kozCek": "Ń fa àwọn koz ♠️",
+    "battin": "Ó jọ pé o ń rì 😏",
+    "elBenim": "Ọwọ́ yìí jẹ́ temi ✋",
+    "blof": "Njẹ blọfu ni yẹn? 🤨",
+    "gordum": "Mo rí i 👀",
+    "allinGeliyor": "All-in ń bọ̀ 🔥",
+    "guzelEl": "Ọwọ́ tó dára 👏"
+  },
+  "tea": {
+    "sip": "Mu tíì rẹ",
+    "refill": "Tún tíì kún"
+  },
+  "stk": {
+    "vur": "Lù tábìlì náà",
+    "biyik": "Jọ bọ́ ìrungbọ̀n",
+    "tespih": "Tẹ̀sìbì",
+    "cay": "Fẹ sí tíì",
+    "opucuk": "Fi ẹnu kò tiílu náà",
+    "zar": "Gbìyànjú zàrà",
+    "dans": "Ijó ayọ̀",
+    "terle": "Lagidi"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Wá, fi ohun tí o ní hàn mí.",
+        "Mo ti ṣeré ní tábìlì yìí fún ogójì ọdún, ọmọdé.",
+        "Rọra, àwọn tiílu náà kò ní sá lọ.",
+        "Ní àkókò mi, a kò ṣeré bẹ́ẹ̀."
+      ],
+      "win": [
+        "Olùkọ́ ni olùkọ́, ọmọdé!",
+        "Wò ọba ilé kọfì?",
+        "Ìbẹ̀rẹ̀ ni ìyẹn."
+      ],
+      "lose": [
+        "Àwọn tiílu bínú sí mi lónìí...",
+        "O dabọ, orí ni!",
+        "O má a rí i nígbà míì."
+      ],
+      "big": [
+        "Gbà yẹn!",
+        "Bẹ́ẹ̀ ni a ṣe ń ṣe é!"
+      ],
+      "ouch": [
+        "O dára, kò burú.",
+        "Hmm, àìròtẹ́lẹ̀."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Tíì jẹ́ temi, eré náà jẹ́ temi pẹ̀lú!",
+        "Ọwọ́ yìí jẹ́ temi, mo lè ní ìmọ̀ ẹ̀dá rẹ̀!",
+        "Wò ta ni ó wá sí tábìlì!",
+        "Tíì méjì níhìn-ín!"
+      ],
+      "win": [
+        "Hahaha! Tíì jẹ́ tirẹ!",
+        "Ọmọ-ìyá rẹ ṣì wà níbẹ̀!",
+        "Ta ni ó sọ pé mo ti darúgbó?"
+      ],
+      "lose": [
+        "Kò sí ìṣòro, ọwọ́ tó kàn jẹ́ tiwa!",
+        "Mo ń wò ibòmíràn, lóòótọ́.",
+        "Ó dára, ó dára, o gba èyí."
+      ],
+      "big": [
+        "Oho, wò yẹn!",
+        "Mo ń rẹ́rìn-ín níhìn-ín!"
+      ],
+      "ouch": [
+        "Wò, rọra!",
+        "Ṣeé ṣe bẹ́ẹ̀?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Dúró ní tútù, ronú, kí o tó ṣeré.",
+        "Gbogbo ènìyàn ń ṣe dára púpọ̀.",
+        "Njẹ a lè mu tíì míràn?"
+      ],
+      "win": [
+        "Má bínú, èyí jẹ́ temi.",
+        "Sùúrù ń borí."
+      ],
+      "lose": [
+        "Ẹ kú oriire, o tọ́ sí ọ.",
+        "Eré tó lẹ́wà, o ṣeré dára."
+      ],
+      "big": [
+        "Ó di pé a ti dé!",
+        "Ní ìdákẹ́jẹ́ẹ́..."
+      ],
+      "ouch": [
+        "O se!",
+        "Gbigbe to dara gan-an."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Àfọ̀ṣẹ kọfí ti òní",
+    "tap": "Yí ago náà sílẹ̀, jẹ́ kí a kà àfọ̀ṣẹ rẹ",
+    "brewing": "Ago náà ń tútù...",
+    "seen": "{{s}} wà nínú ago rẹ",
+    "inCup": "Mo rí {{s}} nínú ago rẹ.",
+    "luckyGame": "Eré oríire rẹ: {{g}}",
+    "luckyNo": "Nọ́mbà oríire rẹ",
+    "note": "Fún ìgbádùn nìkan ni, kò ní ipa lórí èrè èyíkéyìí.",
+    "sym": {
+      "bird": "ẹyẹ kan",
+      "road": "ọ̀nà kan",
+      "fish": "ẹja kan",
+      "ring": "orùka kan",
+      "mountain": "òkè ńlá kan",
+      "heart": "ọkàn kan",
+      "key": "bọ́tìnnì kan",
+      "star": "ìràwọ̀ kan",
+      "tree": "igi kan",
+      "horse": "ẹṣin kan",
+      "moon": "òṣùpá títọ́",
+      "eye": "ojú ẹranko"
+    },
+    "mean": {
+      "bird": "Ìròyìn ayọ̀ ń bọ̀ lọ́nà, bóyá ìpè tábììlì láti ọ̀dọ̀ ọ̀rẹ́ kan.",
+      "road": "Àtòjọ ìṣẹ́gun gígùn kan wà níwájú; fi sùúrù ṣeré.",
+      "fish": "Ọ̀pọ̀lọpọ̀ ní ẹnu-ọ̀nà rẹ! Àwọn ṣípù rẹ le pọ̀ sí i lónìí.",
+      "ring": "Ìbjọpọ̀ tó lágbára hàn; oríire wà fún ọ nínú àwọn eré ẹ̀gbẹ́.",
+      "mountain": "Alábàdánidìí tó le koko ń dúró de ọ, ṣùgbọ́n ìwọ ni yóò gun orí rẹ̀.",
+      "heart": "Ọ̀rẹ́ ní ojú tábììlì; o le ní ọ̀rẹ́ tuntun lónìí.",
+      "key": "Ilẹ̀kùn tí ó tì ń ṣí; tile tí o ń retí yóò dé ní kété.",
+      "star": "Ìràwọ̀ rẹ ń tàn! Àkókò ńlá kan le dé lónìí.",
+      "tree": "Ìṣẹ́gun tójinlẹ̀  ويكيپيديا ń bọ̀; kò nílò kí a yára.",
+      "horse": "Ìṣẹ́gun kánkán hàn; ṣọ́ra nínú àwọn ọwọ́ àkọ́kọ́.",
+      "moon": "Oríire ga nínú àwọn eré alẹ́; ìmọ́lẹ̀ òṣùpá wà pẹ̀lú rẹ.",
+      "eye": "Bó ṣe yẹ! Àwọn alábàdánidìí ń ṣe ìlara rẹ, dúró ní ìrọ̀rùn."
+    }
+  },
+  "skill": {
+    "title": "Ipele ogbon",
+    "cirak": "Akeko",
+    "kalfa": "Omo-ose",
+    "usta": "Oga",
+    "ustabasi": "Oga agba",
+    "efsane": "Arosodun",
+    "hint": "Ere kiakia so o po pelu awon asoju to sunmo ipele re. O n dagba bi o se n segun awon gidi player.",
+    "none": "Ko ti si ipele kankan, se ere lori ayelujara!",
+    "games": "{{n}} ere"
+  },
+  "coachNote": {
+    "title": "Akiyesi Agba",
+    "stat": {
+      "handsWon": "owo to segun",
+      "points": "awon oju re",
+      "score101": "oju re",
+      "score": "oju",
+      "pisti": "pişti",
+      "hands": "owo",
+      "hits": "pul to fo",
+      "hitTaken": "pul to fobo",
+      "doubles": "meji meji",
+      "bidsMade": "iwe adehun",
+      "chips": "chip re",
+      "biggestPot": "ikoko to tobi julo"
+    },
+    "tip": {
+      "okeyWin": "Ere to dara! Ibi afikun: pari pelu joker tile fun oju meji.",
+      "okeyPairs": "Bi o ba ko 5 tabi ju be e lo jo, ronu lati lo fun awon titi; o fun ni oju meji.",
+      "okeyWatch": "Wo awon tile ti player to wa ni otun re gbe soke; mase fun won ni ohun ti won nilo.",
+      "o101Win": "Dara pupo! Gbiyanju lati pari ni ekan soso: o fun awon idije ni iya meji.",
+      "o101Penalty": "Didasilẹ tile to le gba tabi joker tile na owo iya. Ye awon melds lori tabili wo lakoko.",
+      "o101Open": "Lati so 101 di sise, ko awon sere pelu awon tile giga (10–13) ni akoko; sise ni tete n se aye rorun.",
+      "pistiWin": "A ku oriire! Ranti awon kaadi ti a ti se; dida mọ ohun ti awon miran mu je ki o se pataki.",
+      "pistiWatch": "Nigbati kaadi kan ba wa lori tabili, mimu mọ jẹ Pişti (oju 10). Sora fun akoko yen!",
+      "pistiJack": "Fi Jack pamọ fun ikoko nla kan; sise lori tabili ti o sofo n sofo oju.",
+      "tavlaBlots": "Mase fi awon pul kan sile; se oju pelu meji ki won le ma se fo.",
+      "tavlaAggro": "Ere igboya! Fifo ati pipade awon oju ni o je ki o segun ere naa.",
+      "tavlaPrime": "Ko oju 6 ni itele ki oludije ma le kọja. Gbiyanju re!",
+      "tavlaRace": "Nigbati o ba wa ni iwaju, sare lo sile dipo fifo; nigbati o ba wa leyin, ko awon oju.",
+      "batakWin": "Dara! Pelu owo to lagbara, se bidding die ga lati gba oju pupo.",
+      "batakBidLow": "Se bidding lori awon ere dandan: awon As, trump giga ati awon aso kukuru.",
+      "batakTrump": "Leyin ti o gba bidding na, fa awon trump ni akoko; ni kete ti awon oludije ba pari, awon kaadi giga re yoo gba ere.",
+      "pokerWin": "A ku oriire! Ma se gbe soke pelu awon owo to lagbara lati mu ikoko na tobi si i.",
+      "pokerTight": "Mase se gbogbo owo; fifun awon owo ibẹrẹ to rọrun n gba chip.",
+      "pokerPosition": "Toju si olutọta (ti o ba sọ̀rọ̀ gbẹ̀yìn), o le ṣe ọ̀pọ̀ ọwọ́ ere."
+    }
+  },
+  "hall": {
+    "sign": "Ludora Kahvehane",
+    "ocak": "Ibi ti tii",
+    "list": "Àkójọ",
+    "view": "Kahvehane"
+  },
+  "pass": {
+    "title": "Iwe-iwọle Akoko",
+    "sub": "Ṣeré láti ṣí àwọn ipò kalẹ̀ kí o sì kó àwọn ẹ̀bun jọ",
+    "free": "Ọfẹ́",
+    "gold": "Goolu",
+    "buy": "Ṣí Goolu silẹ · 💎 {{n}}",
+    "owned": "A ti ṣí Goolu silẹ ✓",
+    "claim": "Gbà",
+    "claimed": "A ti gba",
+    "locked": "ojuami {{n}}",
+    "points": "Àwọn ojuami akoko rẹ: {{n}}",
+    "next": "Ipò to tẹ̀lé e: ojuami {{n}} lo ku",
+    "ends": "Ọjọ́ {{n}} lo ku ki akoko to pari",
+    "got": "A ti gba ẹ̀bun náà!",
+    "noGems": "Kò tó ẹ̀ka iyebiye rẹ.",
+    "legal": "Iwe-iwọle Akoko n pese awọn owó ere, awọn okuta iyebiye ati awọn ohun ọṣọ ninu ere nikan. Ko ni owo gidi, Pi tabi iye crypto, ko si le yipada si Pi tabi gbigbe. A fi awọn okuta iyebiye ṣii Goolu, o pari pẹlu akoko naa, ati pe a ko le da awọn okuta iyebiye ti a lo pada. Awọn ẹ̀bun ti ko ni gbigba yoo pari ni opin akoko.",
+    "item": "Ohun kan: {{name}}",
+    "open": "Iwe-iwọle Akoko"
+  },
   "brand": {
     "tagline": "GBỌ̀NGÀN ERÉ ORÍ ÌNTÁNẸ́Ẹ̀TÌ"
+  },
+  "canak": {
+    "penalty": "{{name}} ju okey silẹ: awọn owó {{n}} sinu çanak",
+    "broke": "{{name}} ti fọ çanak naa! +{{n}} owó (×{{m}})",
+    "carry": "çanak naa tẹ̀ síwájú, olùpọ̀ rẹ̀ ti di ×{{m}}",
+    "renk": "Okey awọ! Ẹ̀bun di ìlọ́po méji",
+    "mult": "Olùpọ̀"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Spades",
+      "H": "Hearts",
+      "D": "Diamonds",
+      "C": "Clubs"
+    },
+    "handOf": "Ọwọ́ {{n}}/{{total}}",
+    "pts": "ojuami {{n}}",
+    "tricksN": "awọn ẹtan {{n}}",
+    "cardsN": "kaadi {{n}}",
+    "pass": "Kọja",
+    "bidTitle": "Sọ idogba",
+    "mustBid": "Gbogbo eniyan kọja; gẹgẹbi olutọta o gbọdọ ṣe idogba o kere ju 5.",
+    "pickTrump": "Yan koz",
+    "yourBid": "Asiko ti o re lati ni iwon",
+    "waitBid": "{{name}} n iwon...",
+    "waitTrump": "{{name}} n yan koz...",
+    "waiting": "{{name}} n sere...",
+    "highBid": "Iwon to ga julo: {{n}}",
+    "noBidYet": "Ko si iwon kankan to wa sibẹ",
+    "made": "{{name}} gba ìdíje náà ({{n}})!",
+    "sank": "{{name}} ti lù! ({{n}} ìdíje)",
+    "colTricks": "Àwọn ẹ̀tàn",
+    "colHand": "Àmì ọwọ́",
+    "colTotal": "Àpapọ̀",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe Batak",
+    "rules": [
+      "Àwọn olùṣeré mẹ́rin, olúkúlùkù fún ara rẹ̀; gbogbo èèyàn gba káàdì mẹ́tàlá.",
+      "Ìdíjẹ: bẹ̀rẹ̀ láti apá ọ̀tún olùpínkáàdì, olùkúlùkù sọ̀rọ̀ lẹ́ẹ̀kan, títẹ́lẹ̀ giga jù tẹ́lẹ̀ (5 sí 13) tàbí kíkọjá. Bí gbogbo èèyàn bá kọjá, olùpínkáàdì gbọ́dọ̀ dín jùlọ 5.",
+      "Ẹni tó ga jù lọ yàn àwọn koz (Spades, Hearts, Diamonds, Clubs) ó sì darí káàdì àkọ́kọ́.",
+      "O gbọ́dọ̀ tẹ̀lé àwọ̀ náà, bẹ́ẹ̀ sì ni bí o bá lè lù káàdì tó ga jù lọ lórí tábìlì o gbọ́dọ̀ ṣe bẹ́ẹ̀.",
+      "Bí o kò bá lè tẹ̀lé àwọ̀ náà o gbọ́dọ̀ ṣe koz, kí o sì ga jù lọ bí o bá lè ṣe é. Láìsí koz, ṣe ohunkohun.",
+      "A kò lè darí koz títí di ìgbà tí ẹnì kan bá ti ṣe koz (àfi bí o bá ní koz nìkan).",
+      "Káàdì tó ga jù lọ ti àwọ̀ tí a darí gbà ẹ̀tàn náà, àfi bí a bá ṣe koz. Ẹni tó borí máa ń darí tẹ̀lé.",
+      "Àmì mímọ̀: bí olùdíje náà bá ṣe ìdíje náà ó gba àwọn ẹ̀tàn tí a mú, bí kẹ́ sì a yọ ìdíje náà kúrò. Àwọn ìyókù gba àwọn ẹ̀tàn wọn.",
+      "Lẹ́yìn nọ́mbà àwọn ọwọ́ tí a yàn, àpapọ̀ tó ga jù lọ ló borí."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Blinds {{sb}}/{{bb}}",
+    "handN": "Ọwọ́ {{n}}/{{max}}",
+    "busted": "Àwọn cíìpì rẹ̀ ti tán; o ń wo tábìlì náà.",
+    "out": "Jáde",
+    "waiting": "{{name}} ń ronú...",
+    "wonWith": "{{name}} gba pot: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} gba pot (+{{n}})",
+    "fold": "Káàdì mọ́lẹ̀",
+    "check": "Ṣàyẹ̀wò",
+    "call": "Pe",
+    "bet": "Bẹ̀tì",
+    "raise": "Gbé ga",
+    "raiseTo": "Ṣe é ní {{n}}",
+    "act": {
+      "fold": "Káàdì",
+      "check": "Ṣàyẹ̀wò",
+      "call": "Pe",
+      "raise": "Gbé ga",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "Káàdì Giga",
+      "pair": "Pẹ́à",
+      "twoPair": "Pẹ́à Méjì",
+      "trips": "Mẹ́ta ní Ìwọ̀",
+      "straight": "Straight",
+      "flush": "Flush",
+      "full": "Full House",
+      "quads": "Mẹ́rin ní Ìwọ̀",
+      "straightFlush": "Straight Flush",
+      "royal": "Royal Flush"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A ti àwọ̀ kan",
+      "straightFlush": "Mẹ́rin ní tẹ̀léwò, àwọ̀ kan náà",
+      "quads": "Káàdì mẹ́rin ti ipò kan",
+      "full": "Mẹ́ta ní ìwọ̀ + pẹ́à kan",
+      "flush": "Káàdì márùn-ún ti àwọ̀ kan",
+      "straight": "Márùn-ún ní tẹ̀léwò, àwọ̀ èyíkéyìí",
+      "trips": "Káàdì mẹ́ta ti ipò kan",
+      "twoPair": "Pẹ́à méjì ọ̀tọ̀ọ̀tọ̀",
+      "pair": "Káàdì méjì ti ipò kan",
+      "high": "Kò sí ohun míì: káàdì tó ga jù lọ"
+    },
+    "ranksTitle": "Ìpò ọwọ́ (tó dára jù lọ ní àkọ́kọ́)",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe Poker (Texas Hold'em)",
+    "rules": [
+      "Gbogbo èèyàn bẹ̀rẹ̀ pẹ̀lú cíìpì tábìlì kan náà (cíìpì inú eré, kò sí iye gidi).",
+      "Bọ́tìnnì Dealer (D) ń lọ ní ọwọ́ kọ̀ọ̀kọ̀. Olùṣeré tó wà ní apá òsì rẹ̀ gbé blind kékeré, èkejì sì gbé blind ńlá. Blind ń ga ní gbogbo ọwọ́ 6.",
+      "Gbogbo èèyàn gba káàdì 2 tí a dojú dé ilẹ̀. Lẹ́yìn náà káàdì 3 (Flop), káàdì 1 (Turn) àti káàdì 1 (River) ni a pín ní ojú tí ó dojú kọ sókè ní àárín.",
+      "Nígbà rẹ: Fold, Check (bí kò bá sí bẹ̀tì), Call (bá bẹ̀tì mu), Raise, tàbí All-In.",
+      "Bí gbogbo èèyàn bá fold, olùṣeré ìkẹyìn gba pot náà. Lẹ́yìn River àwọn olùṣeré tó kù fi hàn: ọwọ́ 5 káàdì tó dára jù lọ láti inú káàdì 2 rẹ̀ àti 5 lórí tábìlì ló borí.",
+      "Olùṣeré all-in le gba ohun tí ó fi sílẹ̀ nìkan; ìyókù ń lọ sí pot apá kan. Ọwọ́ tó dọ́gba pín pot náà.",
+      "Eré náà parí nígbà tí olùṣeré kan péré bá ní cíìpì tàbí nígbà tí ààlà ọwọ́ bá pé; ẹni tó ní cíìpì púpọ̀ jù lọ borí."
+    ]
+  },
+  "bilardo": {
+    "solids": "Àwọn Dúdú",
+    "stripes": "Àwọn Lílà",
+    "open": "Tábìlì sí sílẹ̀",
+    "eightIn": "{{name}} lu 8 náà wọlé!",
+    "eightLost": "{{name}} lu 8 náà lọ́nà tí kò tọ́!",
+    "foul": {
+      "scratch": "Àṣìṣe: bọ́ọ̀lù funfun lọ sínú apamọ́wọ́ — {{opp}} ní bọ́ọ̀lù ní ọwọ́",
+      "noContact": "Àṣìṣe: kò sí bọ́ọ̀lù tí a kàn — {{opp}} ní bọ́ọ̀lù ní ọwọ́",
+      "wrongFirst": "Àṣìṣe: bọ́ọ̀lù tí kò tọ́ ni a kàn ní àkọ́kọ́ — {{opp}} ní bọ́ọ̀lù ní ọwọ́"
+    },
+    "assigned": "{{name}}: {{group}}",
+    "respot": "Bọ́ọ̀lù 8 ṣubú nígbà ìfọ́ abẹ́ àti pé a tún gbé e sí ipò rẹ̀",
+    "again": "{{name}} lù lẹ́ẹ̀kan sí i",
+    "badSpot": "Bọ́ọ̀lù funfun kò le lọ síbẹ̀",
+    "rolling": "Àwọn bọ́ọ̀lù ń yí...",
+    "botThinking": "{{name}} ń fojú sí i...",
+    "breakHint": "Ìfọ́: fa bọ́ọ̀lù funfun sẹ́yìn ìlà náà. Fojú sí i, lẹ́yìn náà fa kí o sì tu ọ̀pá agbára náà sílẹ̀.",
+    "ballInHand": "Bọ́ọ̀lù ní ọwọ́: fa bọ́ọ̀lù funfun sí ibikíbi, lẹ́yìn náà lù ú.",
+    "goEight": "Gbajúmọ̀ ti parí! Nísinsìnyí lu 8 wọlé.",
+    "yourShot": "Fọwọ́ kan tábìlì láti fojú sí i, lẹ́yìn náà fa kí o sì tu ọ̀pá agbára náà sílẹ̀.",
+    "restart": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "restartTitle": "Bẹ̀rẹ̀ eré náà lẹ́ẹ̀kan sí i?",
+    "restartText": "Eré yìí yóò parí, a sì tún gbé àwọn bọ́ọ̀lù kalẹ̀.",
+    "left": "Yí ojú sí òsì",
+    "right": "Yí ojú sí ọ̀tún",
+    "power": "Agbára ìlù",
+    "pullToShoot": "Fa kí o sì tú sílẹ̀",
+    "youWon": "O borí!",
+    "youLost": "{{name}} borí",
+    "wonText": "O parí ẹgbẹ́ rẹ̀ o sì lu 8 wọlé. Ó ṣe é gan-an!",
+    "lostText": "Kò rí bẹ́ẹ̀ ní àsìkò yìí. Ṣe é lẹ́ẹ̀kan sí i?",
+    "level_easy": "Bọ́tì rọrùn",
+    "level_normal": "Bọ́tì tó gbajúmọ̀",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe Bilardo (8-ball)",
+    "rules": [
+      "Tábìlì náà ní bọ́ọ̀lù funfun, 1–7 gidi, 9–15 lílà, àti 8 dúdú.",
+      "Fojú sí i: fọwọ́ kan tàbí fa lórí tábìlì; mú ◀ ▶ mu fún àtúnṣe déede. Ìlà gígé fi ojú ọ̀nà bọ́ọ̀lù funfun hàn, òrùka àkọ́kọ́ ìbánisọ̀rọ̀, ìlà wúrà níbi tí bọ́ọ̀lù náà yóò lọ.",
+      "Lù ú: tẹ ọ̀pá agbára náà, fa sí ọ̀tún kí o sì tú sílẹ̀. Bí o ṣe fa tó, bẹ́ẹ̀ ni yóò le tó.",
+      "Lẹ́yìn ìfọ́ abẹ́, tábìlì náà sí sílẹ̀: ẹgbẹ́ bọ́ọ̀lù àkọ́kọ́ tí o fi sínú apamọ́wọ́ (gidi tàbí lílà) ni tirẹ̀.",
+      "Fi ọ̀kan nínú ẹgbẹ́ rẹ̀ sínú apamọ́wọ́ kí o sì tún lù ú; bí bẹ́ẹ̀ kọ́ ó jẹ́ àkókò alátakọ rẹ̀.",
+      "Àṣìṣe: gbígbé bọ́ọ̀lù funfun sínú apamọ́wọ́, àìkan bọ́ọ̀lù kankan, tàbí kíkàn ẹgbẹ́ tí kò tọ́ (tàbí 8 ní kánkán púpọ̀) ní àkọ́kọ́. Lẹ́yìn àṣìṣe alátakọ gba bọ́ọ̀lù ní ọwọ́.",
+      "Parí ẹgbẹ́ rẹ̀, lẹ́yìn náà lu 8 wọlé láti borí. Kíkàn 8 ní kánkán tàbí pẹ̀lú àṣìṣe jẹ́ ìṣẹ́gun. Bí 8 bá ṣubú nígbà ìfọ́ abẹ́ a tún gbé e sí ipò rẹ̀."
+    ],
+    "oppTurn": "{{name}} ń fojú sí i...",
+    "legendMine": "Tirẹ: {{group}}",
+    "legendOpp": "Alátakọ: {{group}}",
+    "eightBall": "8 bọ́ọ̀lù"
+  },
+  "rulet": {
+    "balance": "Ìwọ̀ntúnwọ̀nsì",
+    "bet": "Bẹ̀tì",
+    "practice": "Cíìpì ìṣe · a kò lo cíìpì gidi rẹ̀",
+    "noHistory": "Kò tíì sí ìyípokà",
+    "straightPays": "Tààrà {{n}}:1",
+    "spin": "Yí kẹkẹ náà",
+    "spinning": "Ó ń yí...",
+    "undo": "Fagilee",
+    "clear": "Pa rẹ́",
+    "rebet": "Tún bẹ̀tì",
+    "auto": "Ọ̀nà àìfọwọ́ṣe (ìkàntẹlẹ)",
+    "sound": "Ohùn",
+    "chip": "Yan cíìpì kan",
+    "noFunds": "Ìwọ̀ntúnwọ̀nsì kò tó",
+    "refill": "Tun bálansi",
+    "refilled": "Bálansi ti 10,000",
+    "striking": "Àrá ń sàn!",
+    "result": "Èsè ìyipo",
+    "youWon": "O jáwé olubori +{{n}}!",
+    "partial": "{{n}} padà",
+    "noWin": "Kò sí ìbori níyipo yìí",
+    "strikeHit": "{{n}} jẹ́ nọ́mbà àrá: ×{{m}}",
+    "totals": "Ìtẹ́ {{staked}} · Padà {{returned}}",
+    "next": "Ìyipo tuntun",
+    "autoNext": "fúnrarẹ̀",
+    "odd": "Àìjìkejì",
+    "even": "Jìkejì",
+    "red": "Pupa",
+    "black": "Dúdú",
+    "column": "Kòlómù {{n}}",
+    "kind": {
+      "split": "Pín",
+      "street": "Òpópónà",
+      "corner": "Ígun",
+      "line": "Ìlà mẹ́fà"
+    },
+    "stats": "Àwọn ìṣirò",
+    "statsNote": "Dá lórí ìyipo {{n}} tó kẹ́yìn",
+    "hot": "Gbígbona",
+    "cold": "Tútù",
+    "oddEven": "Àìjìkejì / Jìkejì",
+    "strikesWon": "Àwọn àrá tó lùú",
+    "best": "Ìyipo tó dára jùlọ",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe Multiplier Roulette",
+    "rules": [
+      "Yan ṣípù kan kí o sì tẹ̀ nọ́mbà tàbí agbègbè lórí tábìlì náà. Tẹ̀ àwọn ìlà àti ìgun tó wà láàárín àwọn nọ́mbà fún ìpín, òpópónà, ígun àti ìlà mẹ́fà.",
+      "Tẹ̀ \"Spin\" (tàbí tan ìka sílẹ̀ fúnrarẹ̀ pẹ̀lú bọtìnì agogo yanrin). Àwọn ìtẹ́ ti dé.",
+      "Àrá ń sàn: A yan nọ́mbà 1 sí 5, olúkúlùkù sì rí ìpín 50x, 100x, 200x, 300x, 400x tàbí 500x.",
+      "Kẹkẹ náà yí, bọ́ọ̀lù náà sì balẹ̀ sórí nọ́mbà kan. Àwọn ìtẹ́ tó bori yóò tàn, owó ìsanwó sì ń lọ sí bálansi rẹ.",
+      "Ìtẹ́ tààrà máa ń san 29:1 déédéé. Bí bọ́ọ̀lù bá balẹ̀ sórí nọ́mbà àrá, ìtẹ́ tààrà rẹ lórí rẹ̀ yóò san ìpín náà (àpeẹrẹ. ṣípù 10 × 100x = 1,000 ìbori, 1,010 padà pẹ̀lú ìtẹ́ rẹ).",
+      "Àrá ń kan ìtẹ́ tààrà nìkan. Lórí 0, gbogbo ìtẹ́ ìta (àwọ̀, àìjìkejì/jìkejì, 1-18/19-36, mẹ́wàá, kòlómù) yóò sọdá.",
+      "Ere yìí nlo ṣípù ìṣe, kì í ṣe ṣípù àkántì rẹ. Bí o bá ti tán, o lè tún un ṣe fún ọ̀fẹ́."
+    ],
+    "paysTitle": "Àwọn ìsanwó (net win : bet)",
+    "paysList": [
+      "Tààrà|29:1",
+      "Tààrà + àrá|50:1 – 500:1",
+      "Pín|17:1",
+      "Òpópónà|11:1",
+      "Ígun|8:1",
+      "Ìlà mẹ́fà|5:1",
+      "Mẹ́wàá / Kòlómù|2:1",
+      "Pupa-Dúdú · Àìjìkejì-Jìkejì · 1-18/19-36|1:1"
+    ],
+    "ready": "Mo ti ṣetan",
+    "skip": "Fò ìyipo yìí",
+    "waiting": "Ó ń dúró…",
+    "nextSoon": "Ìyipo tuntun bẹ̀rẹ̀ láìpẹ́…",
+    "roundOf": "Ìyipo {{n}}/{{total}}",
+    "rounds": "Àwọn ìyipo",
+    "roundsN": "{{n}} ìyipo",
+    "maxBet": "O pọ̀ jùlọ àmì {{n}} fún ìyipo kọ̀ọ̀kan"
+  },
+  "satranc": {
+    "setupTitle": "Ere Satranç tuntun",
+    "mode": "Irú eré",
+    "vsBot": "lòdì sí kọ̀mpútà",
+    "local": "Àwọn olùṣeré méjì",
+    "localHint": "Ṣe àwọn ìpín lórí ẹ̀rọ kan náà. Lo \"Flip\" láti yí gọ̀ọ̀bù náà.",
+    "level": "Ìṣòro",
+    "levels": {
+      "easy": "Rọrùn",
+      "normal": "Àárín",
+      "hard": "Le"
+    },
+    "color": "Àwọ̀ rẹ",
+    "white": "Funfun",
+    "black": "Dúdú",
+    "random": "Ràndọ̀mù",
+    "start": "Bẹ̀rẹ̀",
+    "you": "Ìwọ",
+    "bot": "Kọ̀mpútà",
+    "thinking": "Kọ̀mpútà ń rò ó lórí…",
+    "yourTurn": "Ìpín rẹ",
+    "botTurn": "Ìpín kọ̀mpútà",
+    "turnOf": "Ìpín: {{side}}",
+    "check": "Ṣáà!",
+    "undo": "Fagilee",
+    "flip": "Yí padà",
+    "resign": "Jọ̀wọ́",
+    "resignConfirm": "Ṣé o dá a lójú pé o fẹ́ jọ̀wọ́? A ó ka eré náà sí èyí tí ó sọdá.",
+    "newGame": "Ere tuntun",
+    "copyPgn": "Dakọ PGN",
+    "copied": "Àwọn ìgbésẹ̀ (PGN) ti di dákọ",
+    "viewBoard": "Wo gọ̀ọ̀bù",
+    "youWon": "O bori!",
+    "youLost": "O sọdá",
+    "whiteWon": "Funfun bori",
+    "blackWon": "Dúdú bori",
+    "draw": "Bàrà",
+    "reason": {
+      "checkmate": "Ṣáà mọ̀tì",
+      "stalemate": "Dúró sọdá: kò sí ìgbésẹ̀ tó bófin mu, kò sì sí lọ́wọ́ ṣáà",
+      "insufficient": "Ohun èlò kò tó láti mọ̀tì",
+      "fifty": "Òfin ìgbésẹ̀ 50: kò sí ìgbésẹ̀ pọ́ọ̀nù tàbí mú ní ìgbésẹ̀ 50",
+      "threefold": "Ìtun-ún-ṣe ní ẹ̀ẹ̀mẹta",
+      "resign": "Ìjọ̀wọ́"
+    },
+    "promote": "Mú pọ́ọ̀nù náà lọ sí…",
+    "piece": {
+      "Q": "Vezir",
+      "R": "Kálè",
+      "B": "Fil",
+      "N": "Ẹṣin",
+      "K": "Ọba",
+      "P": "Pọ́ọ̀nù"
+    },
+    "moves": "Àwọn ìgbésẹ̀",
+    "noMoves": "Kò tíì sí ìgbésẹ̀ kankan",
+    "rulesTitle": "Báwo ni a ṣe ń ṣe satranc",
+    "rules": [
+      "Tẹ̀ nǹkan kan láti rí àwọn ìgbésẹ̀ rẹ̀ (àwọn àmì; àwọn òrùka fún mímú). Tẹ̀ kẹ́kẹ́ ìfojúsùn tàbí fa kí o sì ju nǹkan náà silẹ̀.",
+      "Ọba: kẹ́kẹ́ kan ní ọ̀nà kankan. Vezir: ìjinjin èyikeji taara tàbí lágbelebu. Kálè: taara. Fil: lágbelebu. Ẹṣin: \"L\", ti o nfo lori awọn ohun elo. Pọ́ọ̀nù: kẹ́kẹ́ kan sí iwaju (méjì ní ìgbésẹ̀ àkọ́kọ́ rẹ̀), mú lágbelebu.",
+      "Rok: bí ọba àti kálè kò tíì rìn, àwọn kẹ́kẹ́ tí o wà láàárín jẹ́ òfo, ọba kò sì kọjá nípasẹ̀ ṣáà, gbe ọba kẹ́kẹ́ méjì sí ọ̀nà kálè; kálè fò lórí rẹ̀.",
+      "Geçerken alma: bí pọ́ọ̀nù ọ̀tá bá tẹ̀síwájú kẹ́kẹ́ méjì tí o sì balẹ̀ lẹ́gbẹ̀ẹ́ pọ́ọ̀nù rẹ, o le mú lágbelebu lẹ́yìn ní ìgbésẹ̀ tí o tẹ̀le.",
+      "Terfi: pọ́ọ̀nù tó dé ìpele kẹ́yìn di vezir, kálè, fil tàbí ẹṣin; fèrèsè ìṣe a sílẹ̀.",
+      "Bí ọba rẹ bá kọlu (ṣáà) o gbọdọ̀ da ìhalẹ̀ náà dúró. Bí o kò bá lè ṣe é, ó jẹ́ ṣáà mọ̀tì, eré náà sì parí.",
+      "Bàrà: dúró sọdá, ohun èlò tí kò tó, òfin ìgbésẹ̀ 50, tàbí ipò kan náà ní ẹ̀ẹ̀mẹta.",
+      "Nínú àkọsílẹ̀ ìgbésẹ̀, àwọn nǹkan hàn gẹ́gẹ́ bí àmì (♘ ẹṣin, ♗ fil, ♖ kálè, ♕ vezir, ♔ ọba), \"x\" jẹ́ mímú, \"+\" jẹ́ ṣáà, \"#\" jẹ́ mọ̀tì. Bọtìnì PGN daakọ ere naa."
+    ],
+    "oppTurn": "{{name}} ń rò ó lórí"
   }
 }

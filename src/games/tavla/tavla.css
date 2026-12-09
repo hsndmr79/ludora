@@ -7,6 +7,7 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   color: var(--cream);
   user-select: none;
   -webkit-user-select: none;
@@ -20,7 +21,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top)) 10px 4px;
+  padding: calc(8px + var(--game-safe-top)) 10px 4px;
 }
 .tavla .gbar__scores {
   flex: 1;
@@ -219,7 +220,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
+  padding: 6px 12px calc(10px + var(--game-safe-bottom));
   min-height: 72px;
 }
 .tdice {
@@ -344,31 +345,29 @@
   grid-template-areas: 'header' 'opp' 'board' 'me' 'controls';
 }
 
-/* Yatay ekran: tahta solda tum yuksekligi kaplar, bilgiler sagdaki panelde */
+/* Yatay ekran: tahta merkezde, oyuncu bilgileri ve zarlar alt kenarda */
 .tavla--land {
-  grid-template-columns: minmax(0, 1fr) minmax(210px, 30%);
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-areas:
-    'board header'
-    'board opp'
-    'board me'
-    'board controls';
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: 'header' 'opp' 'board' 'me' 'controls';
 }
 .tavla--land .tboard-wrap {
-  padding: calc(6px + env(safe-area-inset-top)) 4px calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+  min-width: 0;
+  padding: 2px calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
 }
 .tavla--land .gbar {
-  padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 2px 4px;
+  padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
 }
 .tavla--land .gbar .iconbtn {
   width: 38px;
   height: 38px;
 }
 .tavla--land .tplate {
-  justify-self: stretch;
+  justify-self: center;
+  width: min(100% - 16px, 520px);
   min-width: 0;
-  margin: 3px calc(8px + env(safe-area-inset-right)) 3px 4px;
-  padding: 3px 10px 3px 3px;
+  margin: 2px 8px;
+  padding: 2px 8px 2px 3px;
 }
 .tavla--land .tplate__name {
   font-size: 13px;
@@ -377,26 +376,28 @@
   font-size: 11px;
 }
 .tavla--land .tcontrols {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-end;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 0;
-  padding: 4px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) 4px;
+  padding: 3px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
 }
 .tavla--land .tdice {
   justify-content: center;
 }
 .tavla--land .tdie {
-  width: 40px;
-  height: 40px;
-  padding: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 5px;
 }
 .tavla--land .tcontrols__btns {
   justify-content: stretch;
+  flex: 0 1 540px;
 }
 .tavla--land .tcontrols__btns .btn {
   flex: 1;
+  min-height: 40px;
 }
 .tavla--land .tstatus {
   text-align: center;

@@ -19,6 +19,7 @@ import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 import { DealFx } from '../../ui/DealFx';
+import { gamePointFromClient } from '../../ui/gameCoordinates';
 
 import { EmojiText } from '../../ui/Emoji';
 const COLS = 15;
@@ -282,12 +283,12 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   // Surukle-birak (istaka ici + atma)
   const onTileDown = (e: RPointerEvent, id: string, fromSlot: number) => {
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    setDrag({ id, fromSlot, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false });
+    setDrag({ id, fromSlot, ...gamePointFromClient(e.clientX, e.clientY), sx: e.clientX, sy: e.clientY, moved: false });
   };
   const onMove = (e: RPointerEvent) => {
     if (!drag) return;
     const moved = drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8;
-    setDrag({ ...drag, x: e.clientX, y: e.clientY, moved });
+    setDrag({ ...drag, ...gamePointFromClient(e.clientX, e.clientY), moved });
   };
   const onUp = (e: RPointerEvent) => {
     if (!drag) return;
@@ -354,12 +355,12 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
 
   const startPull = (e: RPointerEvent, from: 'pile' | 'discard') => {
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    setPull({ from, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false });
+    setPull({ from, ...gamePointFromClient(e.clientX, e.clientY), sx: e.clientX, sy: e.clientY, moved: false });
   };
   const movePull = (e: RPointerEvent) => {
     if (!pull) return;
     const moved = pull.moved || Math.hypot(e.clientX - pull.sx, e.clientY - pull.sy) > 8;
-    setPull({ ...pull, x: e.clientX, y: e.clientY, moved });
+    setPull({ ...pull, ...gamePointFromClient(e.clientX, e.clientY), moved });
   };
   const endPull = (e: RPointerEvent) => {
     const p = pull;
@@ -507,24 +508,6 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             {warn}
           </div>
         )}
-        <div className="orack o101-rack">
-          {rack.map((id, i) => {
-            const tile = id ? tileById.get(id) : null;
-            const hidden = drag?.moved && drag.id === id;
-            return (
-              <div key={i} className="oslot" data-drop={`slot:${i}`} onClick={() => !tile && onSlotTap(i)}>
-                {tile && !hidden && (
-                  <span
-                    className={`oslot__tile ${selected.includes(tile.id) ? 'is-selected' : ''} ${state.mustUse === tile.id ? 'is-must' : ''} ${attachable.has(tile.id) ? 'is-attach' : meldable.has(tile.id) ? 'is-meldable' : ''}`}
-                    onPointerDown={(e) => onTileDown(e, tile.id, i)}
-                  >
-                    <TileView tile={tile} okey={state.okey} />
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
         <div className="obtns">
           <button className="btn btn--ghost" onClick={() => setRack(arrange101(myHand, state))}>
             {t('okey.arrangeRuns')}
@@ -562,6 +545,24 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               {myHand.length === 1 ? t('okey.finish') : assist && penaltyIfDiscard ? t('o101.discardPenalty') : t('okey.discard')}
             </button>
           )}
+        </div>
+        <div className="orack o101-rack">
+          {rack.map((id, i) => {
+            const tile = id ? tileById.get(id) : null;
+            const hidden = drag?.moved && drag.id === id;
+            return (
+              <div key={i} className="oslot" data-drop={`slot:${i}`} onClick={() => !tile && onSlotTap(i)}>
+                {tile && !hidden && (
+                  <span
+                    className={`oslot__tile ${selected.includes(tile.id) ? 'is-selected' : ''} ${state.mustUse === tile.id ? 'is-must' : ''} ${attachable.has(tile.id) ? 'is-attach' : meldable.has(tile.id) ? 'is-meldable' : ''}`}
+                    onPointerDown={(e) => onTileDown(e, tile.id, i)}
+                  >
+                    <TileView tile={tile} okey={state.okey} />
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 

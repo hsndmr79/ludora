@@ -6,8 +6,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   color: #f6ebd9;
   background:
     radial-gradient(120% 70% at 50% 35%, rgba(20, 108, 70, 0.15) 0%, rgba(5, 38, 26, 0.55) 100%),
@@ -20,7 +22,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  padding: calc(6px + var(--game-safe-top)) 8px 6px;
   background: linear-gradient(180deg, rgba(6, 22, 14, 0.95), rgba(6, 22, 14, 0.6));
   box-shadow: inset 0 -1px 0 rgba(232, 194, 106, 0.35);
 }
@@ -320,7 +322,7 @@
 
 /* alt bolum */
 .rl-foot {
-  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  padding: 6px 10px calc(8px + var(--game-safe-bottom));
   background: linear-gradient(0deg, rgba(4, 18, 11, 0.96), rgba(4, 18, 11, 0.7));
   box-shadow: inset 0 1px 0 rgba(232, 194, 106, 0.35);
   display: flex;
@@ -362,7 +364,7 @@
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: calc(112px + env(safe-area-inset-bottom));
+  bottom: calc(112px + var(--game-safe-bottom));
   z-index: 30;
   max-width: 500px;
   margin: 0 auto;
@@ -428,3 +430,126 @@
 .rl-players li.is-ready { background: rgba(40, 120, 70, 0.35); }
 /* sagdaki masa dugmeleri (sohbet, ifade) bilgi alanini kapatmasin */
 .rl--online .rl-top { padding-right: 54px; }
+
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .rl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'header' 'info' 'board' 'controls';
+  }
+  .rl-bar {
+    grid-area: header;
+    padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
+  }
+  .rl-top,
+  .rl--online .rl-top {
+    grid-area: info;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+    max-height: 70px;
+    padding: 3px 8px;
+    overflow: hidden;
+  }
+  .rl-wheel {
+    position: relative;
+    inset: auto;
+    width: clamp(42px, 11vh, 64px);
+    height: clamp(42px, 11vh, 64px);
+    margin: 0;
+    flex: none;
+  }
+  .rl-wheel.is-big {
+    position: fixed;
+    left: 50%;
+    top: 46%;
+    width: min(80vh, 380px);
+    height: min(80vh, 380px);
+    transform: translate(-50%, -50%);
+  }
+  .rl-info {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 4px;
+  }
+  .rl-info__row { grid-column: 1; grid-row: 1; }
+  .rl-info__row {
+    gap: 4px;
+  }
+  .rl-info__row > span {
+    padding: 4px 6px;
+  }
+  .rl-info__row b {
+    font-size: 14px;
+  }
+  .rl-players {
+    grid-column: 1;
+    grid-row: 2;
+    max-height: 30px;
+    overflow: auto;
+  }
+  .rl-hist {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: 30vw;
+  }
+  .rl-info__note { display: none; }
+  .rl-boardwrap {
+    grid-area: board;
+    min-width: 0;
+    min-height: 0;
+    padding: 3px 8px;
+  }
+  .rl-board {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .rl-foot {
+    grid-area: controls;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
+  }
+  .rl-chips {
+    display: flex;
+    justify-content: flex-start;
+    gap: 3px;
+  }
+  .rl-chip--pick {
+    width: clamp(30px, 8vh, 38px);
+    height: clamp(30px, 8vh, 38px);
+  }
+  .rl-acts {
+    display: flex;
+    gap: 4px;
+  }
+  .rl-acts .btn {
+    min-height: 36px;
+    padding: 5px 3px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .rl-sum {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + var(--game-safe-bottom));
+    max-height: min(70dvh, 300px);
+    overflow: auto;
+  }
+  .rl-toast {
+    bottom: calc(8px + var(--game-safe-bottom));
+    max-width: min(60vw, 480px);
+  }
+}

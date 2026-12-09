@@ -4,6 +4,10 @@
     "preparing": "Menyediakan meja…",
     "language": "Bahasa"
   },
+  "gameAccess": {
+    "title": "Main di mudah alih",
+    "message": "Buka Ludora dalam Pi Browser atau pelayar mudah alih untuk bermain."
+  },
   "common": {
     "back": "Kembali",
     "howToPlay": "Cara bermain?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Tutup"
   },
-  "nav": {
-    "main": "Menu utama",
-    "home": "Permainan",
-    "social": "Sosial",
-    "messages": "Mesej",
-    "shop": "Kedai",
-    "profile": "Profil"
-  },
   "home": {
+    "previewNote": "Versi pratonton: Anda boleh berlatih melawan komputer buat masa ini. Meja dengan pemain sebenar akan dibuka tidak lama lagi.",
     "games": "Permainan",
     "practice": "Latihan",
     "inProgress": "Akan datang",
@@ -57,7 +54,32 @@
     "playOnline": "Main dalam talian",
     "playOnlineDesc": "Pemain sebenar di meja yang sama. Tempat kosong diisi bot selepas 120 saat.",
     "learn": "Cara bermain",
-    "learnDesc": "Belajar peraturan langkah demi langkah dengan gambar"
+    "learnDesc": "Belajar peraturan langkah demi langkah dengan gambar",
+    "onlineIn": "{{n}} sedang online",
+    "quickPlay": "Main sekarang",
+    "enterLobby": "Masuk lobi",
+    "batakNote": "Setiap orang membida sekali; pembida memilih trump. (Mata dalam permainan, tiada nilai sebenar.)",
+    "batakSetup": "Tetapan Batak",
+    "batakHands": "Bilangan pusingan",
+    "pokerNote": "Setiap orang bermula dengan 2,000 cip meja; buta naik setiap 6 pusingan. (Cip dalam permainan, tiada nilai sebenar.)",
+    "pokerSetup": "Tetapan Poker",
+    "pokerSeats": "Meja",
+    "gameCount": "Bilangan permainan",
+    "assist": "Jenis meja",
+    "assistOn": "Dibantu",
+    "assistOff": "Tidak dibantu",
+    "assistOnHint": "Jubin yang boleh dimainkan bersinar, buangan berisiko akan meminta pengesahan, dan anda diberi amaran tentang gabungan di tangan.",
+    "assistOffHint": "Tiada amaran atau sorotan; penalti tetap dikenakan. Untuk pemain berpengalaman.",
+    "bannerAlt": "Dewan permainan Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker dan Bilardo",
+    "deck_osmanli": "Uthmaniyah",
+    "bilardoSetup": "Meja Bilardo",
+    "bilardoNote": "Bilardo 8-bola 2 pemain. Jika tiada sesiapa menyertai, bot akan duduk selepas 2 minit.",
+    "satrancSetup": "Meja Satranç",
+    "satrancNote": "Satranç 2 pemain. Warna ditentukan secara rawak; anda mempunyai 40 saat setiap langkah. Jika tiada lawan tiba, bot akan duduk selepas 2 minit.",
+    "satrancDesc": "2 pemain · 40 s setiap langkah",
+    "ruletSetup": "Meja Rulet Pengganda",
+    "ruletNote": "Semua orang duduk dengan 1,000 mata dan bertaruh pada roda yang sama. Sehingga 500 mata setiap pusingan. Apabila pusingan tamat, skor tertinggi memenangi periuk. Bot mengisi tempat kosong selepas 2 minit.",
+    "rights": "Hak Cipta Terpelihara."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Buka dengan 101 mata, tambah pada set, elak penalti."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Habiskan dengan okey atau pasangan untuk memecahkan çanak yang semakin besar."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Menang bidaan, pilih trump, ambil trik."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: gertak dan ambil pot."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8-bola: sasarkan, tetapkan kuasa, selesaikan kumpulan anda dan masukkan bola 8."
+    },
+    "rulet": {
+      "name": "Multiplier Roulette",
+      "desc": "Rulet Eropah + kilat: sehingga 500x pada nombor bertuah."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Main menentang lawan dalam talian atau komputer pada 3 tahap."
     }
   },
-  "gate": {
-    "welcome": "Selamat datang ke Ludora!",
-    "intro": "Main Pişti, Tavla (backgammon), Okey dan 101 Okey bersama Pioneer dari seluruh dunia.",
-    "adult": "Ludora hanya untuk pengguna berumur 18 tahun ke atas.",
-    "noGambling": "Tiada perjudian: tiada permainan yang memenangi atau kehilangan wang sebenar atau Pi.",
-    "chips": "Cip tidak boleh dibeli, ditukar kepada Pi atau wang, atau dipindahkan.",
-    "acceptTerms": "Saya telah membaca dan menerima",
-    "acceptPrivacy": "Saya telah membaca dan menerima",
-    "continue": "Terima dan teruskan"
+  "pisti": {
+    "you": "Anda",
+    "yourTeam": "Pasukan anda",
+    "otherTeam": "Pasukan lawan",
+    "target": "Sasaran",
+    "deck": "Dek",
+    "emptyPile": "Kosong",
+    "pisti": "PİŞTİ",
+    "taken": "Diambil",
+    "tapAgain": "Ketik sekali lagi untuk main",
+    "yourTurn": "Giliran awak",
+    "waiting": "{{name}} sedang main…",
+    "gameOver": "Permainan tamat",
+    "handOver": "Pusingan {{n}} tamat",
+    "youWon": "Awak menang! 🎉",
+    "winnerIs": "Pemenang: {{name}}",
+    "playAgain": "Main lagi",
+    "nextHand": "Pusingan seterusnya",
+    "rulesTitle": "Cara main Pişti",
+    "rules": [
+      "4 kad diletakkan di tengah (kad teratas terbuka) dan setiap pemain mendapat 4 kad. Apabila kad habis, 4 lagi diagihkan dari dek.",
+      "Semasa giliran awak, keluarkan satu kad. Jika nilainya sama dengan kad teratas di tengah, awak ambil seluruh bertih kad tersebut.",
+      "Kad Jack (J) sentiasa mengambil seluruh bertih kad.",
+      "Mengambil satu kad tunggal dengan nilai yang sama ialah PİŞTİ: 10 markah. Jack atas Jack tunggal: 20 markah.",
+      "Markah: setiap Ace dan setiap Jack 1, Ten of Diamonds 3, Two of Clubs 2. Pihak yang mempunyai kad terbanyak mendapat 3.",
+      "Apabila dek habis, pemain terakhir yang mengutip akan mengambil baki kad.",
+      "Selepas bilangan pusingan yang dipilih (1, 3, 5, 9 atau 13), pihak yang mempunyai markah terbanyak menang.",
+      "Petua: kad yang boleh mengutip akan bersinar perlahan. Ketik kad sekali untuk mengangkatnya, ketik lagi untuk main."
+    ],
+    "leaveTitle": "Tinggalkan meja?",
+    "leaveText": "Kemajuan dalam permainan latihan ini tidak akan disimpan.",
+    "leave": "Keluar",
+    "score": {
+      "cards": "Kad",
+      "aces": "Ace",
+      "jacks": "Jack",
+      "tenOfDiamonds": "Karo 10",
+      "twoOfClubs": "Sinek 2",
+      "majority": "Kad terbanyak",
+      "pistiPoints": "Pişti",
+      "hand": "Pusingan ini",
+      "total": "Jumlah"
+    }
   },
-  "blocked": {
-    "ageTitle": "Akses ditolak",
-    "age": "Akses anda ke permainan ini telah ditolak kerana anda berumur bawah 18 tahun.",
-    "suspendedTitle": "Akaun anda digantung sementara",
-    "suspended": "Akaun anda digantung buat sementara kerana tingkah laku yang melanggar garis panduan komuniti.",
-    "reasonHint": "Ia akan dibuka semula secara automatik apabila tempoh tamat.",
-    "appeal": "Jika anda rasa ini satu kesilapan, hantar rayuan:",
-    "send": "Hantar rayuan",
-    "appealSent": "Rayuan anda telah diterima dan akan disemak tidak lama lagi."
+  "tavla": {
+    "you": "Awak",
+    "bot": "Bot",
+    "botName": "Bot Tavla",
+    "pip": "Baki langkah",
+    "matchTo": "Perlawanan hingga {{n}}",
+    "roll": "Baling dadu",
+    "undo": "Buat asal",
+    "pickChecker": "Ketik satu pul, kemudian sasarannya. Ketik dua kali untuk gerakkan dengan dadu yang lebih besar.",
+    "pickTarget": "Ketik petak untuk dituju",
+    "botThinking": "Bot sedang berfikir…",
+    "opening": "Dadu pembukaan: Anda {{me}} – Bot {{bot}}. {{who}} mula!",
+    "youPass": "Tiada langkah sah, giliran berlalu.",
+    "botPass": "Bot tiada langkah sah, giliran anda.",
+    "rotateHint": "Untuk pengalaman permainan yang lebih baik, putar telefon anda ke mod melintang.",
+    "gameOver": "Permainan {{n}} tamat",
+    "matchOver": "Perlawanan tamat",
+    "youWonGame": "Anda memenangi permainan ini!",
+    "botWonGame": "Bot memenangi permainan ini.",
+    "mars": "GAMMON! (2 mata)",
+    "youWonMatch": "Anda memenangi perlawanan ini! 🏆",
+    "botWonMatch": "Bot memenangi perlawanan ini.",
+    "nextGame": "Permainan seterusnya",
+    "rulesTitle": "Cara bermain Tavla (backgammon)",
+    "rules": [
+      "Setiap pemain mempunyai 15 pul. Bawa kesemuanya ke papan rumah anda dan keluarkannya. Rumah anda ialah 6 petak di bahagian bawah kanan (bawah kiri dalam mod menegak).",
+      "Baling dadu pada giliran anda dan gerakkan pul mengikut nombor yang dipaparkan. Dadu kembar (cth. 4-4) dimainkan sebanyak empat kali.",
+      "Anda tidak boleh mendarat di petak dengan 2 atau lebih pul pihak lawan.",
+      "Mendarat pada satu pul lawan akan memakannya; ia pergi ke bar dan mesti masuk semula sebelum pemiliknya boleh menggerakkan benda lain.",
+      "Anda mesti menggunakan sebanyak mungkin dadu. Jika hanya satu yang boleh dimainkan, dadu yang lebih tinggi mesti digunakan.",
+      "Sebaik sahaja semua pul anda berada di rumah, anda boleh mula mengeluarkannya.",
+      "Mengeluarkan semua pul sebelum pihak lawan mengeluarkan sebarang pul ialah gammon (MARS) bernilai 2 mata.",
+      "Yang pertama mencapai skor pilihan (3, 5 atau 7) memenangi perlawanan.",
+      "Cara menggerakkan: ketik pul, kemudian ketik petak sasaran yang bernyala. Tersilap langkah? Tekan \"Buat asal\"."
+    ],
+    "openingVs": "Dadu pembukaan: Anda {{me}} – {{oppName}} {{opp}}. {{who}} mula!",
+    "oppPass": "{{name}} tiada langkah sah, giliran anda.",
+    "oppPlaying": "{{name}} sedang bermain…",
+    "wonGameBy": "{{name}} memenangi permainan ini.",
+    "wonMatchBy": "{{name}} memenangi perlawanan."
+  },
+  "okey": {
+    "you": "Anda",
+    "modeClassic": "Classic Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Pusingan {{n}}",
+    "chips": "chip",
+    "pointsN": "{{n}} mata",
+    "tilesN": "{{n}} jubin",
+    "pile": "Timbunan ambil",
+    "indicator": "Penunjuk",
+    "pot": "Pot",
+    "discardHere": "Buang di sini",
+    "waiting": "{{name}} sedang bermain…",
+    "drawHint": "Ketik dua kali pada timbunan atau jubin di sebelah kiri bawah",
+    "discardHint": "Ketik dua kali pada jubin untuk membuangnya, atau seret ke kanan bawah",
+    "discardHint2": "Tekan \"Buang\" atau ketik sudut kanan bawah",
+    "canFinish": "Tangan anda sudah lengkap! Seret jubin yang berkelip ke tengah atau pilih dan tekan \"Tamat\"",
+    "dropToFinish": "Seret jubin ke sini untuk tamat",
+    "notComplete": "Tangan anda belum lengkap lagi.",
+    "arrangeRuns": "Susun siri",
+    "arrangePairs": "Susun pasang",
+    "show": "Tunjuk penunjuk",
+    "discard": "Buang",
+    "finish": "Tamat",
+    "shown": "{{name}} telah menunjukkan penunjuk!",
+    "handOver": "Pusingan {{n}} tamat",
+    "gameOver": "Permainan tamat",
+    "drawHand": "Timbunan habis, pusingan seri.",
+    "youFinished": "Anda telah menamatkan pusingan! 🎉",
+    "finishedBy": "{{name}} telah menamatkan pusingan.",
+    "potWon": "{{name}} memenangi pot: {{n}} cip",
+    "youWonGame": "Anda memenangi permainan! 🏆",
+    "wonGame": "{{name}} memenangi permainan.",
+    "kind": {
+      "normal": "Tamat biasa: yang lain −2",
+      "okey": "Tamat dengan membuang okey: yang lain −4",
+      "pairs": "Tamat dengan pasang: yang lain −4",
+      "pairsOkey": "Pasang + buang okey: yang lain −8"
+    },
+    "rulesTitle": "Cara bermain Okey",
+    "rulesTitleCanak": "Cara bermain Çanak Okey",
+    "rules": [
+      "Terdapat 106 jubin: 4 warna (merah, hitam, biru, kuning) bernombor 1–13, dua untuk setiap nombor, ditambah 2 joker palsu. Setiap warna juga mempunyai bentuk kecil tersendiri untuk pemain rabun warna.",
+      "Jubin satu nombor di atas penunjuk (warna sama, nombor+1) ialah OKEY (joker) dan boleh menggantikan mana-mana jubin. Joker palsu (jubin semanggi) menggantikan jubin okey itu sendiri.",
+      "Pemain permulaan mendapat 15 jubin, yang lain 14. Pada giliran anda, ambil dari tengah atau ambil jubin terakhir yang dibuang oleh pemain di sebelah kiri anda, kemudian buang satu.",
+      "Susun 14 jubin anda kepada set: siri (warna sama, sekurang-kurangnya 3 berturut-turut; 12-13-1 dibenarkan) atau kumpulan (nombor sama, warna berbeza, 3 atau 4 jubin). Anda juga boleh tamat dengan 7 pasang.",
+      "Apabila tangan anda lengkap, buang jubin terakhir anda ke tengah untuk tamat. Menamatkan dengan membuang okey atau dengan pasang memberi markah tambahan.",
+      "Jika anda memegang salinan jubin penunjuk, tekan \"Tunjuk penunjuk\" pada giliran pertama anda untuk bonus.",
+      "Semua orang bermula dengan 20 mata; apabila seseorang tamat, yang lain kehilangan mata. Apabila sesiapa mencapai 0, permainan tamat dan skor tertinggi menang.",
+      "Rak: seret jubin ke mana sahaja anda suka. \"Susun siri\" dan \"Susun pasang\" menyusunnya secara automatik."
+    ],
+    "rulesCanak": [
+      "Dalam Çanak Okey, setiap orang memasukkan satu bahagian ke dalam pot pada permulaan setiap pusingan.",
+      "Menamatkan dengan membuang okey atau dengan pasang akan memecahkan pot dan memenangi kesemuanya. Menunjukkan penunjuk memenangi separuh.",
+      "Selepas tamat biasa (atau apabila timbunan habis), pot dibawa ke depan dan pengganda meningkat: ×2, ×3… sehingga ×5. Sesiapa yang memecahkan pot juga mengambil bahagian × (pengganda − 1) daripada setiap lawan.",
+      "Pasang + okey mengambil satu lagi bahagian daripada setiap lawan. Membuang okey mengenakan kos satu bahagian ke dalam pot.",
+      "Okey warna: jika setiap jubin dalam tangan tamat anda adalah warna penunjuk, kemenangan anda digandakan.",
+      "Permainan tamat apabila seseorang jatuh ke 0 mata; pemain dengan cip terbanyak menang."
+    ],
+    "dblDraw": "Ketik dua kali pada timbunan untuk mengambil",
+    "dblTake": "Ketik dua kali pada jubin yang dibuang untuk mengambilnya",
+    "okeyArrived": "★ Anda mendapat okey!",
+    "okeyArrived2": "★★ Anda mendapat kedua-dua okey!"
+  },
+  "o101": {
+    "handOf": "Pusingan {{n}} / {{total}}",
+    "score": "{{n}} mata",
+    "noMelds": "Tiada siapa yang membuka lagi. Gabungan yang dibuka akan muncul di sini.",
+    "drawHint": "Ketik dua kali pada timbunan, atau jubin di kiri bawah (hanya jika anda akan menggunakannya sekarang)",
+    "mustUseHint": "Anda mesti menggunakan jubin yang diambil (biru) dalam gabungan pada giliran ini atau letakkan kembali",
+    "openHint": "Gabungan pada rak anda: {{n}} mata. Anda memerlukan 101 untuk membuka.",
+    "playHint": "Letakkan gabungan, tambah pada gabungan di atas meja, kemudian buang",
+    "open": "Buka ({{n}})",
+    "openPairs": "Buka pasang ({{n}})",
+    "lay": "Letak gabungan",
+    "return": "Letak kembali",
+    "discardPenalty": "Buang (penalti +101!)",
+    "opened": "{{name}} membuka: {{n}} mata",
+    "openedPairs": "{{name}} membuka dengan pasang",
+    "penaltyMsg": "{{name}} membuang jubin yang boleh dimainkan atau okey: penalti +101",
+    "swapPenalty": "{{name}} mengambil okey dari meja! +101 kepada pemain yang meletakkannya",
+    "pileOut": "Timbunan habis; tiada siapa yang tamat.",
+    "normalFinish": "Tamat biasa",
+    "okeyFinish": "Tamat dengan membuang okey (×2)",
+    "pairsFinish": "Tamat dengan pasang (×2)",
+    "elden": "Tamat sekali jalan (×2)",
+    "thisHand": "Pusingan ini",
+    "penalty": "Penalti",
+    "total": "Jumlah",
+    "teamWon": "Pasukan anda menang! 🏆",
+    "teamLost": "Pasukan lain menang.",
+    "err": {
+      "invalidMeld": "Salah satu gabungan pada rak anda tidak sah. Tinggalkan jurang antara gabungan.",
+      "notEnough": "Anda memerlukan sekurang-kurangnya 101 mata untuk membuka.",
+      "invalidPair": "Salah satu pasang tidak sah.",
+      "notEnoughPairs": "Anda memerlukan sekurang-kurangnya 5 pasang untuk membuka dengan pasang.",
+      "mustUse": "Gunakan jubin yang diambil dahulu atau letak kembali.",
+      "cannotAttach": "Jubin ini tidak boleh ditambahkan pada gabungan itu."
+    },
+    "rulesTitle": "Cara bermain 101 Okey",
+    "rules": [
+      "Setiap pemain mendapat 21 jubin, permulaan 22. Penunjuk, okey dan joker palsu berfungsi seperti dalam Okey.",
+      "Pada giliran anda, ambil dari tengah. Anda boleh mengambil jubin yang dibuang oleh pemain di sebelah kiri anda hanya jika anda menggunakannya dalam gabungan pada giliran ini (jika tidak \"Letak kembali\").",
+      "Untuk membuka, susun gabungan anda pada rak dengan jurang di antaranya dan tekan \"Buka\". Jumlah gabungan mesti sekurang-kurangnya 101 (okey dikira sebagai jubin yang digantikannya). Atau buka dengan sekurang-kurangnya 5 pasang.",
+      "Siri: warna sama, sekurang-kurangnya 3 berturut-turut (12-13-1 tidak dibenarkan dalam 101). Kumpulan: nombor sama, warna berbeza, 3 atau 4 jubin.",
+      "Selepas membuka, pilih jubin dan tekan \"Letak gabungan\", atau pilih satu jubin dan ketik gabungan di atas meja untuk menambahkannya. Pemain yang membuka dengan pasang hanya boleh meletakkan pasang dan menambah jubin.",
+      "Anda boleh mengambil okey daripada gabungan meja dengan menggantikannya dengan jubin sebenar; pemain yang meletakkan okey mendapat +101.",
+      "Penalti (+101): membuang jubin yang boleh ditambahkan pada gabungan meja, membuang okey. Tiada penalti untuk jubin penamat.",
+      "Pemain penamat mendapat −101. Pemain yang tidak pernah membuka mendapat +202. Pemain yang membuka mendapat baki jubin di tangan (okey 101, pembuka pasang ×2). Menamatkan dengan okey, dengan pasang, atau sekali jalan menggandakan markah.",
+      "Selepas bilangan pusingan yang dipilih, jumlah TERENDAH menang. Dalam mod rakan kongsi, rakan kongsi pemain penamat mendapat skor 0 untuk pusingan itu."
+    ],
+    "dblPenalty": "Membuang jubin ini mengenakan penalti. Gunakan butang di bawah jika anda masih mahu melakukannya.",
+    "layRack": "Letak Gabungan ({{n}})",
+    "layRackPairs": "Letak Pasang ({{n}})",
+    "warnMelds": "Anda mempunyai gabungan yang boleh anda letakkan",
+    "warnPairs": "Anda mempunyai pasang yang boleh anda letakkan",
+    "warnAttach": "{{n}} jubin anda sesuai dengan gabungan di atas meja — jangan buangkannya!",
+    "penTitle": "Jubin penalti!",
+    "penAttach": "Jubin ini sepadan dengan gabungan di atas meja. Membuangnya mengenakan 101 mata penalti.",
+    "penOkey": "Jubin ini adalah okey. Membuangnya mengenakan 101 mata penalti.",
+    "penConfirm": "Buang juga (+101)",
+    "openHintPlain": "Susun gabungan anda dan buka pada 101 atau 5 pasang.",
+    "openPlain": "Buka Tangan"
+  },
+  "online": {
+    "title": "Lobi dalam talian",
+    "unavailable": "Permainan dalam talian tidak tersedia sekarang.",
+    "authFailed": "Tidak dapat log masuk. Periksa sambungan internet anda.",
+    "failed": "Sesuatu telah berlaku, sila cuba lagi.",
+    "roomGone": "Meja ini tidak wujud lagi atau sudah penuh.",
+    "yourName": "Nama anda di meja",
+    "namePh": "cth. Alex",
+    "guestNote": "Anda bermain sebagai tetamu buat masa ini. Apabila log masuk Pi ditambah, akaun anda akan menggunakan nama pengguna Pi anda.",
+    "continue": "Teruskan",
+    "hello": "Helo {{name}}!",
+    "changeName": "Tukar nama",
+    "createTable": "Cipta meja",
+    "create": "Cipta",
+    "openTables": "Meja terbuka",
+    "loading": "Memuatkan…",
+    "noTables": "Tiada meja terbuka sekarang. Cipta satu dan biarkan orang lain menyertai!",
+    "tableOf": "Meja {{name}}",
+    "join": "Sertai",
+    "testTip": "Petua: Untuk menguji secara sendirian, duduk di meja yang sama dari telefon dan komputer anda.",
+    "botsAfter": "Pemain yang tidak tiba dalam masa 2 minit akan digantikan oleh bot.",
+    "waitingPlayers": "Menunggu pemain",
+    "emptySeat": "Tempat duduk kosong",
+    "botsIn": "Bot akan mengisi tempat duduk kosong dalam masa {{n}} s",
+    "startingNow": "Bermula…",
+    "leaveTable": "Tinggalkan meja",
+    "backToLobby": "Kembali ke lobi",
+    "leaveText": "Jika anda keluar, bot akan mengambil tempat duduk anda.",
+    "moveFailed": "Gerakan tidak dapat dihantar; meja telah segar semula.",
+    "nextHandSoon": "Pusingan seterusnya akan bermula sebentar lagi… {{n}}",
+    "sec": "s",
+    "quick": "Perlawanan pantas",
+    "tab": {
+      "tables": "Meja",
+      "players": "Pemain",
+      "chat": "Sembang"
+    },
+    "private": "Meja kata laluan",
+    "privateHint": "Hanya orang yang tahu kata laluan boleh menyertai",
+    "passwordPh": "Kata laluan 4–8 digit",
+    "passwordTitle": "Kata laluan meja",
+    "allowSpec": "Dibuka kepada penonton",
+    "sortFriends": "Rakan",
+    "sortLevel": "Tahap",
+    "noPlayers": "Tiada pemain lain di bilik ini sekarang.",
+    "playing": "Bermain",
+    "idle": "Terbiar",
+    "newTable": "{{name}} membuka meja baharu!",
+    "showTables": "Lihat meja",
+    "new": "Baharu",
+    "inviteExpired": "Meja ini memerlukan kata laluan, atau jemputan anda telah tamat tempoh.",
+    "inviteSalon": "Jemput pemain dari salon",
+    "inviteSalonHint": "Pemain akan menerima pemberitahuan. Mengetik \"Sertai\" akan menempatkan mereka di meja anda.",
+    "noPlayersToInvite": "Tiada sesiapa di salon untuk dijemput sekarang.",
+    "invite": "Jemput",
+    "invited": "Dihantar",
+    "inviteSlow": "Terlalu banyak jemputan kepada pemain ini, tunggu sebentar.",
+    "inviteBlocked": "Anda tidak boleh menjemput pemain ini.",
+    "freeSeat": "Kosong",
+    "tableFull": "Penuh",
+    "playingNow": "Sedang bermain",
+    "watch": "Tonton",
+    "onlineNow": "{{n}} dalam salon",
+    "onlineNone": "Tiada orang lain dalam salon sekarang",
+    "allPlayers": "Semua",
+    "sumPlaying": "meja sedang bermain",
+    "sumWaiting": "meja menunggu pemain",
+    "sitHere": "Duduk",
+    "botsInMin": "Bot mengambil tempat duduk kosong dalam {{t}}",
+    "spectatorsOn": "Meja dibuka kepada penonton",
+    "spectatorsOff": "Meja ditutup kepada penonton",
+    "turnBadge": "GILIRAN",
+    "readyTitle": "Meja sudah penuh! Mulakan permainan?",
+    "readyStart": "Mula",
+    "readyWaiting": "Anda sudah bersedia, menunggu yang lain",
+    "readyHint": "Permainan bermula sebaik sahaja semua orang mengetik \"Mula\". Jika tidak, ia bermula sendiri apabila masa tamat.",
+    "starting": "Memulakan",
+    "oppLeft": "Lawan anda meninggalkan meja, anda menang tanpa bertanding!",
+    "awayBack": "Sambungan anda terputus; bot bermain untuk anda. Anda kembali ke meja.",
+    "yourTurn": "Giliran anda",
+    "turnOf": "Giliran: {{name}}",
+    "filterAll": "Semua",
+    "filterFree": "Buka",
+    "filterFull": "Penuh",
+    "noTablesFilter": "Tiada meja dalam penapis ini.",
+    "tableNo": "Meja {{n}}",
+    "table": "Meja",
+    "stateFull": "PENUH",
+    "stateFree": "BUKA · {{n}} tempat duduk",
+    "startWithBots": "Mula Sekarang dengan Bot",
+    "countdownTitle": "Meja penuh! Permainan bermula",
+    "countdownHint": "Jika seseorang pergi, kira detik berhenti dan meja menunggu lagi.",
+    "inviteDeclined": "{{name}} menolak jemputan",
+    "inviteClosed": "Pemain ini telah menutup jemputan meja.",
+    "invitedMany": "Jemputan dihantar kepada {{n}} pemain",
+    "inviteSelected": "Jemput Dipilih ({{n}})",
+    "inviteAll": "Jemput Semua ({{n}})",
+    "invitesOff": "jemputan ditutup"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Akaun tetamu (Log masuk Pi akan datang)",
+    "level": "Tahap {{n}}",
+    "chips": "cip",
+    "gems": "permata",
+    "claimDaily": "Tuntut ganjaran harian",
+    "calendar": "Kalendar ganjaran",
+    "chipsNote": "Cip adalah untuk keseronokan dalam permainan sahaja: ia tidak boleh dibeli, ditukar kepada wang atau Pi, atau dihantar kepada orang lain.",
+    "nickname": "Nama samaran",
+    "nickPh": "Nama anda di meja",
+    "save": "Simpan",
+    "saved": "Disimpan ✓",
+    "nickRules": "3–20 aksara; huruf, nombor, jarak dan _ . - dibenarkan.",
+    "avatar": "Avatar",
+    "male": "Lelaki",
+    "female": "Perempuan",
+    "err": {
+      "taken": "Nama samaran ini telah diambil.",
+      "profanity": "Nama samaran ini tidak dibenarkan.",
+      "chars": "Hanya huruf, nombor, jarak dan _ . - dibenarkan.",
+      "length": "Nama samaran mestilah 3–20 aksara.",
+      "failed": "Tidak dapat disimpan, sila cuba lagi.",
+      "countryWait": "Negara boleh ditukar sekali setiap 30 hari.",
+      "realName": "Nama penuh tidak sah (3–40 huruf)."
+    },
+    "titles": "Gelaran",
+    "toNext": "{{n}} kemenangan untuk {{title}}",
+    "maxTitle": "Gelaran tertinggi!",
+    "record": "{{w}} M · {{l}} K · %{{p}}",
+    "titleNote": "Gelaran adalah kekal. Kemenangan di meja bot tidak dikira untuk gelaran.",
+    "badges": "Pameran lencana",
+    "trophies": "Trofi kejohanan",
+    "bdayMemories": "Kenangan hari jadi",
+    "realName": "Nama penuh (pilihan)",
+    "realNamePh": "cth. Siti Aminah",
+    "country": "Negara",
+    "chooseCountry": "Pilih negara",
+    "suggestCountry": "Dicadangkan: {{name}} — sahkan",
+    "showFlag": "Tunjukkan bendera saya",
+    "showFlagHint": "Jika ditutup, ikon glob dipaparkan sebagai gantinya",
+    "countryNote": "Negara anda dicadangkan dari wilayah peranti anda; lokasi tidak pernah digunakan. Ia boleh ditukar sekali setiap 30 hari.",
+    "birthday": "Hari lahir saya",
+    "day": "Hari",
+    "month": "Bulan",
+    "bdayNote": "Hanya hari dan bulan sahaja yang ditanya. Ia dimasukkan sekali sahaja; menukarnya memerlukan permintaan sokongan.",
+    "bdayChange": "Minta pertukaran",
+    "uploadPhoto": "Muat naik foto",
+    "removePhoto": "Buang foto",
+    "photoNote": "Muat naik foto anda sendiri atau sebarang imej yang anda suka. Saiznya diubah kepada 256×256. Jika telefon anda meminta kebenaran galeri atau kamera, ketik \"Benarkan\".",
+    "photoSaved": "Foto anda telah disimpan.",
+    "photoFailed": "Muat naik foto gagal.",
+    "pickGallery": "Pilih dari galeri",
+    "takePhoto": "Ambil foto",
+    "photoRules": "Saya akan memuat naik foto saya sendiri atau imej tanpa kandungan 18+/seksual/ganas/kebencian. Imej yang melanggar peraturan akan dibuang dan akaun saya mungkin disekat.",
+    "photoNotImage": "Fail ini bukan imej. Pilih JPG, PNG atau WEBP.",
+    "photoUnreadable": "Imej ini tidak dapat dibuka (cth. HEIC). Ambil foto JPG atau muat naik tangkapan skrin."
   },
   "daily": {
     "title": "Ganjaran log masuk bulanan",
@@ -117,16 +509,44 @@
     "won": "Anda menang! +{{n}} cip",
     "lost": "Bukan kali ini · −{{n}} cip",
     "xp": "+{{n}} XP",
-    "stake": "Bayaran masuk meja",
     "denied": {
       "level": "Tahap anda belum mencukupi. Sederhana: 5, Pakar: 15, VIP: tahap 30 (ahli VIP masuk tanpa syarat tahap).",
       "chips": "Cip tidak mencukupi untuk bilik ini. Tuntut ganjaran harian, tonton iklan atau main di bilik lebih rendah."
-    }
+    },
+    "stake": "Bayaran masuk meja"
+  },
+  "nav": {
+    "main": "Menu utama",
+    "home": "Permainan",
+    "social": "Sosial",
+    "messages": "Mesej",
+    "shop": "Kedai",
+    "profile": "Profil"
   },
   "pi": {
     "login": "Log masuk dengan Pi",
     "loginWhy": "Pautkan kemajuan anda ke akaun Pi dan dapatkan tanda Pioneer disahkan.",
     "loginFailed": "Gagal log masuk dengan Pi. Buka Ludora dalam Pi Browser dan cuba lagi."
+  },
+  "gate": {
+    "welcome": "Selamat datang ke Ludora!",
+    "intro": "Main Pişti, Tavla (backgammon), Okey dan 101 Okey bersama Pioneer dari seluruh dunia.",
+    "adult": "Ludora hanya untuk pengguna berumur 18 tahun ke atas.",
+    "noGambling": "Tiada perjudian: tiada permainan yang memenangi atau kehilangan wang sebenar atau Pi.",
+    "chips": "Cip tidak boleh dibeli, ditukar kepada Pi atau wang, atau dipindahkan.",
+    "acceptTerms": "Saya telah membaca dan menerima",
+    "acceptPrivacy": "Saya telah membaca dan menerima",
+    "continue": "Terima dan teruskan"
+  },
+  "blocked": {
+    "ageTitle": "Akses ditolak",
+    "age": "Akses anda ke permainan ini telah ditolak kerana anda berumur bawah 18 tahun.",
+    "suspendedTitle": "Akaun anda digantung sementara",
+    "suspended": "Akaun anda digantung buat sementara kerana tingkah laku yang melanggar garis panduan komuniti.",
+    "reasonHint": "Ia akan dibuka semula secara automatik apabila tempoh tamat.",
+    "appeal": "Jika anda rasa ini satu kesilapan, hantar rayuan:",
+    "send": "Hantar rayuan",
+    "appealSent": "Rayuan anda telah diterima dan akan disemak tidak lama lagi."
   },
   "legal": {
     "menu": "Undang-undang",
@@ -141,23 +561,348 @@
     "app": "Aplikasi",
     "account": "Akaun",
     "sound": "Kesan bunyi",
+    "soundHint": "Bunyi kad, dadu, cip dan jubin joker",
     "reduceMotion": "Kurangkan animasi",
+    "reduceMotionHint": "Lebih lancar pada telefon lama",
     "lightTheme": "Tema cerah",
+    "lightThemeHint": "Tema gelap adalah lalai",
     "tips": "Petua",
+    "tipsHint": "Butang petunjuk dan tutorial di meja latihan",
     "globalBanners": "Pengumuman global",
+    "globalBannersHint": "Sambutan hari lahir dan sepanduk hadiah besar",
     "pranks": "Reaksi gurauan",
-    "delete": "Padam akaun saya"
+    "pranksHint": "Jika dimatikan, tiada siapa boleh menghantar reaksi usikan kepada anda",
+    "piLinked": "Dipautkan ke akaun Pi: {{name}}",
+    "guestNote": "Anda bermain sebagai tetamu. Log masuk Pi akan dibuka sebaik sahaja apl disiarkan secara langsung di Pi.",
+    "delete": "Padam akaun saya",
+    "deleteWarn": "Permintaan anda diproses dalam masa 30 hari dan anda boleh membatalkannya semasa tempoh tersebut. Cip, permata, lencana dan rakan dipadamkan selama-lamanya.",
+    "deleteConfirm": "Ya, padam",
+    "deletePending": "Permintaan pemadaman anda telah diterima dan akan disiapkan dalam masa 30 hari.",
+    "deleteCancel": "Batalkan permintaan pemadaman",
+    "publicLinks": "Pautan awam:"
+  },
+  "privacy": {
+    "title": "Privasi",
+    "friendReq": "Siapa yang boleh menghantar permintaan rakan kepada saya?",
+    "req_all": "Semua orang",
+    "req_fof": "Rakan kepada rakan",
+    "req_none": "Tiada siapa",
+    "hideOnline": "Sembunyikan status dalam talian saya",
+    "hideOnlineHint": "Anda tidak akan muncul dalam senarai pemain bilik",
+    "hideChips": "Sembunyikan baki cip saya",
+    "hideChipsHint": "Baki anda disembunyikan pada kad pemain anda",
+    "handWatch": "Rakan boleh menonton tangan saya",
+    "handWatchHint": "Rakan yang ingin belajar boleh menonton permainan anda secara langsung",
+    "nickOnly": "Tunjukkan nama samaran saya sahaja kepada orang lain",
+    "nickOnlyHint": "Nama penuh anda kekal peribadi",
+    "birthdayBanner": "Nama saya mungkin muncul pada hari lahir saya",
+    "birthdayBannerHint": "Anda muncul dalam sepanduk sambutan global",
+    "invites": "Jemputan meja",
+    "inv_all": "Semua orang",
+    "inv_friends": "Rakan sahaja",
+    "inv_none": "Mati",
+    "invitesHint": "Apabila dimatikan, tiada siapa boleh menjemput anda ke meja; anda dipaparkan sebagai \"jemputan mati\" dalam senarai jemputan."
   },
   "chat": {
     "title": "Sembang",
+    "table": "Sembang meja",
+    "lobby": "Sembang lobi",
+    "salon": "Sembang bilik {{salon}}",
+    "spectators": "Sembang penonton",
+    "open": "Buka sembang",
+    "empty": "Belum ada mesej. Tegur dahulu!",
     "placeholder": "Tulis mesej…",
     "send": "Hantar",
-    "empty": "Belum ada mesej. Tegur dahulu!",
-    "translate": "Terjemah"
+    "readOnly": "Penonton tidak boleh menulis dalam sembang permainan.",
+    "translate": "Terjemah",
+    "noTranslate": "Terjemahan tidak tersedia sekarang.",
+    "err": {
+      "muted": "Sembang anda disenyapkan buat sementara waktu.",
+      "slow": "Perlahankan sedikit.",
+      "length": "Mesej terlalu panjang.",
+      "channel": "Anda tidak boleh menulis dalam sembang ini.",
+      "failed": "Mesej tidak dapat dihantar."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Hantar hadiah",
+    "profile": "Profil"
+  },
+  "card": {
+    "title": "Kad pemain",
+    "verified": "Pioneer Disahkan",
+    "hiddenFlag": "Negara disembunyikan",
+    "online": "Dalam talian",
+    "offline": "Luar talian",
+    "fairPlay": "Permainan adil {{n}}",
+    "won": "Menang",
+    "lost": "Kalah",
+    "topGifts": "Hadiah paling banyak diterima",
+    "addFriend": "Tambah rakan",
+    "requestSent": "Permintaan dihantar",
+    "accept": "Terima",
+    "friends": "Rakan",
+    "message": "Mesej",
+    "msgNeedsFriend": "Anda perlu berkawan untuk menghantar mesej.",
+    "gift": "Hadiah / reaksi",
+    "invite": "Jemput ke meja",
+    "invited": "Jemputan dihantar.",
+    "block": "Sekat",
+    "unblock": "Nyahsekat",
+    "report": "Lapor",
+    "err": {
+      "blocked": "Anda tidak boleh berinteraksi dengan pemain ini.",
+      "closed": "Pemain ini tidak menerima permintaan rakan.",
+      "fof": "Pemain ini hanya menerima permintaan daripada rakan kepada rakan.",
+      "toomany": "Anda mempunyai terlalu banyak permintaan yang belum selesai.",
+      "norequest": "Permintaan tidak dijumpai.",
+      "slow": "Sila tunggu sebentar.",
+      "failed": "Tindakan gagal.",
+      "notHost": "Hanya pemilik meja boleh menghantar jemputan."
+    }
+  },
+  "report": {
+    "title": "Lapor {{name}}",
+    "note": "Penerangan ringkas (pilihan)",
+    "send": "Hantar laporan",
+    "private": "Laporan anda adalah sulit; pemain lain tidak akan diberitahu siapa yang melaporkan mereka. Mesej berkaitan dilampirkan secara automatik sebagai bahan bukti.",
+    "safety": "Jika anda merasakan diri anda dalam bahaya serius, sila hubungi nombor kecemasan tempatan anda dengan segera.",
+    "thanks": "Terima kasih. Laporan anda akan semak.",
+    "limited": "Pelaporan anda disekat buat sementara waktu.",
+    "cat": {
+      "sexual_harassment": "Gangguan atau serangan seksual",
+      "sexual_abuse": "Penderaan seksual",
+      "minor_inappropriate": "Kelakuan tidak wajar terhadap golongan bawah umur",
+      "underage": "Pengguna ini nampaknya berumur di bawah 18 tahun",
+      "threat": "Ancaman",
+      "blackmail": "Peras ugut",
+      "fraud": "Penipuan",
+      "hate": "Ujaran kebencian",
+      "insult": "Carutan / penghinaan",
+      "cheating": "Menipu",
+      "photo": "Foto tidak wajar",
+      "other": "Lain-lain"
+    }
+  },
+  "gift": {
+    "title": "Hadiah untuk {{name}}",
+    "note": "Permata dibelanjakan; penerima tidak menerima permata atau cip.",
+    "cardNote": "Nota ringkas (pilihan)",
+    "sent": "Hadiah anda telah dihantar kepada {{name}}!",
+    "tab": {
+      "treat": "Layanan",
+      "love": "Cinta",
+      "show": "Pertunjukan",
+      "prank": "Usikan",
+      "birthday": "Hari Lahir"
+    },
+    "err": {
+      "noGems": "Permata tidak mencukupi.",
+      "slow": "Anda boleh menghantar kepada pemain yang sama setiap 10 saat.",
+      "noPranks": "Pemain ini telah mematikan reaksi usikan.",
+      "blocked": "Awak tidak boleh menghantar hadiah kepada pemain ini.",
+      "between": "Semasa menonton satu pusingan, anda boleh menghantar hadiah selepas pusingan tamat.",
+      "failed": "Gagal menghantar."
+    },
+    "tea": "Teh",
+    "coffee": "Kopi",
+    "water": "Air",
+    "cocoa": "Coklat panas",
+    "juice": "Jus buah",
+    "lemonade": "Air limau",
+    "cookie": "Biskut",
+    "icecream": "Aiskrim",
+    "chocolate": "Coklat",
+    "cake": "Kek",
+    "pizza": "Hiris pizza",
+    "fruit": "Pinggan buah",
+    "caketray": "Dulang kek",
+    "rose": "Bunga ros",
+    "heart": "Hati",
+    "applause": "Tepukan",
+    "bravo": "Lencana tahniah",
+    "bouquet": "Bunga jambak",
+    "medal": "Pingat",
+    "trophy": "Trofi",
+    "fireworks": "Bunga api",
+    "crown": "Mahkota",
+    "diamondShow": "Pertunjukan berlian",
+    "punch": "Sarung tangan tinju",
+    "pillow": "Perang bantal",
+    "tomato": "Tomato",
+    "splash": "Percikan air",
+    "zzz": "Tidur zzz",
+    "turtle": "Kura-kura",
+    "clock": "Jom, main!",
+    "rooster": "Ayam jantan",
+    "bdayCard": "Kad ucapan bernama",
+    "bdayBalloons": "Gugusan belon bernama",
+    "bdayCake": "Kek hari jadi bernama",
+    "bdayFlowers": "Jambangan bunga",
+    "bdayFireworks": "Bunga api bernama",
+    "queenCrown": "Mahkota Permaisuri",
+    "kingCrown": "Mahkota Raja",
+    "goldThrone": "Takhta Emas",
+    "starSky": "Langit Berbintang"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Rakan",
+      "requests": "Permintaan",
+      "search": "Cari",
+      "lobby": "Lobi",
+      "invite": "Jemput",
+      "blocked": "Disekat"
+    },
+    "none": "Belum ada rakan. Ketik pemain yang anda temui di meja untuk menambah mereka.",
+    "inGame": "Dalam permainan",
+    "incoming": "Permintaan masuk",
+    "outgoing": "Permintaan dihantar",
+    "noRequests": "Tiada permintaan yang belum selesai.",
+    "decline": "Tolak",
+    "cancel": "Tarik balik",
+    "searchPh": "Nama samaran atau nama Pi",
+    "search": "Cari",
+    "notFound": "Tiada pemain ditemui.",
+    "noBlocked": "Anda tidak menyekat sesiapa pun.",
+    "birthdayToday": "Hari jadi hari ini: {{names}}",
+    "onlineList": "Dalam talian",
+    "offlineList": "Luar talian",
+    "noneOnline": "Tiada rakan dalam talian buat masa ini.",
+    "noneOffline": "Semua rakan anda berada dalam talian.",
+    "whereSalon": "Salon {{salon}}",
+    "waitingAtTable": "menunggu pemain",
+    "playing": "sedang bermain",
+    "whereSocial": "Di halaman sosial",
+    "whereHome": "Di skrin utama",
+    "seenMin": "dilihat {{n}} min lalu",
+    "seenHour": "dilihat {{n}} jam lalu",
+    "seenDay": "dilihat {{n}} hari lalu"
+  },
+  "dm": {
+    "blocked": "Anda tidak boleh menghantar mesej kepada orang ini."
+  },
+  "inbox": {
+    "title": "Peti masuk",
+    "dms": "Mesej peribadi",
+    "markAll": "Tanda semua sebagai dibaca",
+    "deleteRead": "Padam yang dibaca",
+    "deleteSel": "Padam yang dipilih ({{n}})",
+    "delete": "Padam",
+    "select": "Pilih",
+    "empty": "Peti masuk anda kosong.",
+    "official": "Pengumuman rasmi",
+    "system": "Pemberitahuan",
+    "supportReply": "Balasan sokongan: {{topic}}",
+    "noFriends": "Tambah rakan dahulu untuk menghantar mesej."
+  },
+  "invite": {
+    "how": "Kongsi kod jemputan anda. Apabila rakan anda menggunakannya pada log masuk pertama dan melengkapkan 5 permainan, anda mendapat 2,000 cip + 5 permata dan mereka mendapat 2,000 cip (sehingga 20 ganjaran jemputan sebulan).",
+    "share": "Kongsi",
+    "copied": "Disalin!",
+    "shareText": "Main Okey, Tavla dan Pişti dengan saya di Ludora! Kod jemputan saya: {{code}} {{link}}",
+    "enterCode": "Kod jemputan rakan anda",
+    "use": "Guna kod",
+    "redeemed": "Kod jemputan disimpan. Ganjaran anda tiba selepas 5 permainan!",
+    "mine": "Rakan yang saya jemput ({{n}} berjaya)",
+    "done": "Diberi ganjaran",
+    "progress": "{{n}}/5 permainan",
+    "reward": "Ganjaran jemputan anda telah tiba!",
+    "err": {
+      "code": "Kod tidak sah.",
+      "done": "Anda sudah menggunakan kod jemputan.",
+      "late": "Kod jemputan boleh digunakan dalam masa 7 hari pertama.",
+      "self": "Anda tidak boleh menggunakan kod anda sendiri."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} menjemput anda ke meja {{game}}",
+    "join": "Sertai",
+    "watchInvite": "{{name}} menjemput anda menonton tangan mereka",
+    "watch": "Tonton",
+    "tournamentMatch": "{{name}}: perlawanan kejohanan anda telah bermula!",
+    "go": "Pergi",
+    "gift": "{{name}} menghantar {{gift}} kepada anda",
+    "friendBirthday": "Hari ini adalah hari jadi rakan anda {{name}}!",
+    "newMessage": "Anda mempunyai mesej baharu",
+    "decline": "Tolak"
+  },
+  "celebrate": {
+    "title": "Tahniah! Gelaran {{game}} anda: {{title}}",
+    "level": "Naik tahap: {{n}}!",
+    "achievement": "Pencapaian dibuka: {{name}}",
+    "season": "Anda menamatkan musim {{game}} di tangga ke-#{{rank}}!",
+    "tournament": "Anda juara kejohanan!"
+  },
+  "banner": {
+    "birthday": "🎉 Hari ini hari jadi {{to}}! {{from}} menghantar {{gift}}.",
+    "gift": "{{from}} menghantar {{gift}} kepada {{to}}!",
+    "congrats": "Ucap tahniah"
+  },
+  "bday": {
+    "happy": "Selamat hari jadi {{name}}!",
+    "frame": "Bingkai hari jadi khas dan topi parti anda ada pada profil anda hari ini.",
+    "today": "Hari jadi hari ini!",
+    "todayList": "Hari jadi hari ini",
+    "gift": "Hadiah hari jadi anda: {{chips}} cip + {{gems}} permata"
   },
   "tasks": {
     "title": "Tugasan",
-    "claim": "Tuntut"
+    "daily": "Tugasan harian",
+    "claim": "Tuntut",
+    "anyGame": "dalam mana-mana permainan",
+    "bonus": "Selesaikan kesemuanya untuk +{{n}} permata.",
+    "vipExtra": "Ahli VIP mendapat tugasan keempat.",
+    "resetIn": "set semula dalam {{h}}j {{m}}m",
+    "allDone": "Semua tugasan hari ini telah selesai!"
+  },
+  "task": {
+    "play": "Main {{n}} permainan ({{game}})",
+    "win": "Menang {{n}} permainan ({{game}})",
+    "pisti": "Buat {{n}} Pişti",
+    "okeyFinish": "Tamatkan {{n}} kali dengan jubin joker",
+    "gift": "Hantar hadiah kepada {{n}} rakan",
+    "mars": "Buat {{n}} mars",
+    "chat": "Tulis {{n}} mesej",
+    "friend": "Dapatkan {{n}} rakan baharu"
+  },
+  "ach": {
+    "title": "Pencapaian",
+    "firstWin": {
+      "name": "Kemenangan pertama",
+      "desc": "Menang permainan pertama anda"
+    },
+    "firstOkey": {
+      "name": "Master Okey",
+      "desc": "Tamatkan dengan jubin joker buat pertama kali"
+    },
+    "pisti10": {
+      "name": "Pemburu Pişti",
+      "desc": "Buat 10 Pişti"
+    },
+    "mars5": {
+      "name": "Pakar mars",
+      "desc": "Buat 5 mars dalam Tavla"
+    },
+    "gifts100": {
+      "name": "Hati dermawan",
+      "desc": "Hantar 100 hadiah"
+    },
+    "countries7": {
+      "name": "Warga dunia",
+      "desc": "Main dengan pemain dari 7 negara berbeza"
+    },
+    "games100": {
+      "name": "Tetap dewan",
+      "desc": "Main 100 permainan"
+    },
+    "friends10": {
+      "name": "Rama-rama sosial",
+      "desc": "Dapatkan 10 rakan"
+    },
+    "allGames": {
+      "name": "Serba boleh",
+      "desc": "Main kesemua empat permainan dalam talian"
+    }
   },
   "title": {
     "caylak": "Budak baru",
@@ -169,7 +914,1409 @@
     "ustat": "Virtuoso",
     "efsane": "Lagenda"
   },
+  "badges": {
+    "preview": "Pratonton set lencana",
+    "general": "Gelaran keseluruhan",
+    "locked": "Berkunci",
+    "earned": "Anda memenangi lencana ini!",
+    "left": "{{n}} lagi kemenangan",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Juara",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "Piala kejohanan {{game}}",
+    "invite": "{{n}} jemputan berjaya",
+    "club": "Kelab minggu ini #{{rank}}",
+    "loyal": "Pemain Setia Bulan Ini ({{month}})",
+    "bdaystar": "Bintang Hari Jadi",
+    "vipMonthly": "Hadiah bulanan VIP",
+    "cirak": "Lencana perantis",
+    "usta": "Lencana master",
+    "efsane": "Legenda"
+  },
+  "lb": {
+    "title": "Papan pendahulu",
+    "season": "Musim",
+    "week": "Mingguan",
+    "all": "Sepanjang masa",
+    "daysLeft": "{{n}} hari",
+    "seasonEnds": "Musim berakhir dalam {{n}} hari",
+    "seasonHow": "Mata musim datang daripada permainan yang dimenangi bulan ini: Novis 1, Biasa 2, Master 3, VIP 4 mata. Meja bot tidak dikira.",
+    "myRank": "Kedudukan anda: {{rank}} ({{n}})",
+    "empty": "Tiada kedudukan lagi. Jadilah yang pertama!"
+  },
+  "club": {
+    "title": "Kelab",
+    "search": "Cari kelab",
+    "create": "Bina kelab (💎{{n}})",
+    "createTitle": "Kelab baharu",
+    "name": "Nama kelab",
+    "emblem": "Emblem",
+    "desc": "Penerangan",
+    "openJoin": "Sesiapa pun boleh menyertai",
+    "weekly": "Kelab minggu ini",
+    "members": "{{n}}/{{max}} ahli",
+    "open": "Buka",
+    "closed": "Melalui permintaan",
+    "how": "Kemenangan ahli memberi mata untuk kelab. Pada akhir minggu, semua ahli dari 3 kelab teratas mendapat cip dan lencana kelab.",
+    "myClub": "#{{rank}} minggu ini · {{pts}} mata",
+    "weekRank": "Kedudukan mingguan: {{rank}} · {{pts}} mata",
+    "join": "Sertai",
+    "request": "Mohon untuk menyertai",
+    "joined": "Anda telah menyertai kelab!",
+    "requested": "Permintaan anda telah dihantar.",
+    "already": "Anda sudah berada dalam kelab.",
+    "full": "Kelab sudah penuh.",
+    "taken": "Nama ini telah digunakan.",
+    "badName": "Nama tidak dibenarkan.",
+    "gone": "Kelab tidak dijumpai.",
+    "membersTab": "Ahli",
+    "chat": "Sembang kelab",
+    "requests": "Permintaan sertai",
+    "promote": "Jadikan timbalan",
+    "demote": "Buang timbalan",
+    "kick": "Singkirkan",
+    "leave": "Tinggalkan kelab",
+    "tournament": "Bina kejohanan kelab",
+    "weekReward": "Kelab anda menduduki tempat #{{rank}} minggu ini!",
+    "role": {
+      "owner": "Presiden",
+      "admin": "Timbalan",
+      "member": "Ahli"
+    }
+  },
+  "tour": {
+    "title": "Kejohanan",
+    "prizes": "Hadiah hanya berupa trofi, lencana dan gelaran sahaja; tiada wang atau hadiah Pi.",
+    "create": "Bina kejohanan",
+    "createBtn": "Bina",
+    "none": "Tiada kejohanan terbuka buat masa ini.",
+    "join": "Sertai",
+    "leave": "Tinggalkan",
+    "full": "Kejohanan sudah penuh.",
+    "clubOnly": "Kejohanan ini khas untuk ahli kelab sahaja.",
+    "clubAdminOnly": "Hanya presiden kelab atau timbalan boleh membina kejohanan kelab.",
+    "name": "Nama kejohanan",
+    "players": "{{n}} pemain",
+    "entry": "Masuk (permata)",
+    "free": "Percuma",
+    "community": "Komuniti (pilihan)",
+    "communityPh": "cth. Komuniti Pi Istanbul",
+    "clubOnlyOpt": "Hanya untuk kelab saya",
+    "sponsor": "Perniagaan penaja (admin)",
+    "clubTag": "Kelab",
+    "round": "Pusingan {{n}}",
+    "goMatch": "Pergi ke perlawanan saya",
+    "status": {
+      "open": "Pendaftaran dibuka",
+      "running": "Sedang berlangsung",
+      "done": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "daily": "Piala harian",
+    "all": "Semua kejohanan",
+    "dailyHint": "Sertai secara percuma. Bermula apabila penuh, juara memenangi {{n}} cip.",
+    "joined": "Sudah menyertai"
+  },
+  "spec": {
+    "masters": "Tonton pihak master",
+    "none": "Tiada meja untuk ditonton buat masa ini.",
+    "watch": "Tonton",
+    "watching": "Mod penonton",
+    "watchingHand": "Anda sedang menonton tangan rakan anda",
+    "inviteWatch": "Jemput rakan untuk menonton tangan saya",
+    "invite": "Jemput",
+    "noOnlineFriends": "Tiada rakan dalam talian.",
+    "err": {
+      "closed": "Meja ini ditutup kepada penonton.",
+      "seated": "Anda adalah pemain di meja ini.",
+      "tournament": "Tontonan tangan dimatikan dalam kejohanan.",
+      "notseated": "Pemain tiada di meja.",
+      "noperm": "Kebenaran pemain diperlukan untuk menonton tangan mereka.",
+      "conflict": "Tontonan tangan dimatikan kerana rakan anda yang lain berada di meja ini.",
+      "failed": "Tidak dapat menonton."
+    }
+  },
+  "room": {
+    "players": "Pemain di meja",
+    "giftHint": "Ketuk pemain untuk kad, hadiah dan reaksi mereka.",
+    "birthday": "Hari ini hari lahir {{name}}!",
+    "titleUp": "{{name}} kini adalah {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Permata",
+      "vip": "VIP",
+      "items": "Kosmetik",
+      "earn": "Dapatkan cip",
+      "history": "Sejarah"
+    },
+    "gemsNote": "Permata hanya boleh dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, VIP serta penyertaan kejohanan. Ia tidak boleh digunakan sebagai pertaruhan di meja.",
+    "piSoon": "Pembayaran Pi akan dibuka setelah aplikasi diluluskan di Pi Network.",
+    "noChipSale": "Cip tidak pernah dijual. Dapatkan cip dengan bermain, ganjaran harian dan menonton iklan.",
+    "pack": {
+      "small": "Pakej kecil",
+      "medium": "Pakej sederhana",
+      "large": "Pakej besar"
+    },
+    "memo": "Ludora {{n}} permata",
+    "gemsAdded": "{{n}} permata ditambah ke akaun anda!",
+    "noGems": "Permata tidak mencukupi.",
+    "owned": "Anda sudah memiliki ini.",
+    "vipPitch": "Dengan VIP: lebih banyak cip setiap hari, nama berkilat dan kosmetik bulanan khas!",
+    "vipActive": "VIP anda aktif · {{n}} hari lagi",
+    "vipPerk": {
+      "daily": "Ganjaran log masuk harian 3,000 dan bukannya 1,000 cip",
+      "badge": "Lencana VIP dan nama berkilat pada profil serta meja",
+      "salon": "Masuk bilik VIP tanpa syarat tahap",
+      "cosmetic": "Kosmetik VIP khas setiap bulan",
+      "task": "Tugasan harian keempat"
+    },
+    "vipFair": "VIP tidak memberi kelebihan dalam permainan: kad, dadu dan padanan adalah sama untuk semua orang.",
+    "vipPlan": {
+      "week": "Mingguan",
+      "month": "Bulanan"
+    },
+    "vipBought": "Keahlian VIP anda telah bermula!",
+    "noAutoRenew": "Tiada pembaharuan auto; anda akan diingatkan 3 hari sebelum ia tamat.",
+    "vipEnding": "VIP anda tamat dalam {{n}} hari",
+    "vipRenew": "Ketuk untuk memperbaharui",
+    "slot": {
+      "frame": "Bingkai",
+      "table": "Tema meja",
+      "back": "Belakang kad",
+      "tile": "Gaya jubin",
+      "emoji": "Emoji"
+    },
+    "equip": "Guna",
+    "unequip": "Buang",
+    "equipped": "Sedang digunakan.",
+    "unequipped": "Dialih keluar.",
+    "bought": "Dibeli!",
+    "cosmeticNote": "Kosmetik tidak pernah menjejaskan keputusan permainan.",
+    "earnPitch": "Tonton iklan ganjaran pendek pilihan anda sendiri untuk mendapatkan cip. Tiada iklan paksa.",
+    "adsSoon": "Iklan ganjaran akan dibuka sebaik sahaja aplikasi diterima ke Rangkaian Iklan Pi.",
+    "adsLeft": "{{left}} daripada {{limit}} iklan tinggal hari ini.",
+    "adsTomorrow": "Anda telah menggunakan iklan hari ini — datang kembali esok!",
+    "watchAd": "Tonton iklan, dapatkan {{n}} cip",
+    "adReward": "+{{n}} cip diperoleh!",
+    "makeup": "Isi hari kalendar yang terlepas dengan iklan ({{n}} tinggal)",
+    "makeupDone": "Hari kalendar telah diisi!",
+    "nothingMissed": "Anda tidak terlepas sebarang hari bulan ini.",
+    "ad": {
+      "closed": "Iklan ditutup sebelum selesai.",
+      "unavailable": "Tiada iklan sekarang, cuba lagi nanti.",
+      "unsupported": "Iklan hanya boleh ditonton dalam Pi Browser.",
+      "error": "Iklan tidak dapat dipaparkan."
+    },
+    "dailyHint": "Anda juga mempunyai ganjaran log masuk harian dan tugasan harian.",
+    "noHistory": "Tiada pembelian lagi.",
+    "status": {
+      "created": "Dimulakan",
+      "approved": "Diluluskan",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "failed": "Gagal"
+    }
+  },
+  "cos": {
+    "frame_neon": "Bingkai neon",
+    "frame_ocean": "Bingkai lautan",
+    "frame_leaf": "Bingkai daun",
+    "frame_royal": "Bingkai diraja",
+    "frame_bronze": "Bingkai gangsa",
+    "frame_silver": "Bingkai perak",
+    "frame_gold": "Bingkai emas",
+    "frame_animated": "Bingkai beranimasi",
+    "frame_birthday": "Bingkai hari lahir",
+    "back_ocean": "Belakang kad lautan",
+    "back_sunset": "Belakang kad matahari terbenam",
+    "back_geo": "Belakang kad geometri",
+    "back_forest": "Belakang kad hutan",
+    "tile_marble": "Jubin marmar",
+    "tile_night": "Jubin malam",
+    "table_navy": "Meja biru gelap",
+    "table_burgundy": "Meja merah burgundy",
+    "table_wood": "Meja kayu",
+    "table_master": "Meja master",
+    "emoji_fun": "Emoji menyeronokkan",
+    "emoji_food": "Emoji lazat",
+    "emoji_sport": "Emoji sukan",
+    "table_night": "Meja tengah malam",
+    "table_gold": "Meja VIP emas",
+    "back_gold": "Belakang kad emas",
+    "tile_pearl": "Jubin mutiara",
+    "table_sedef": "Meja ibu mutiara",
+    "frame_pass": "Bingkai Iznik (Pas Musim)",
+    "back_pass": "Belakang kad Iznik (Pas Musim)",
+    "table_pass": "Meja Iznik (Pas Musim)"
+  },
+  "help": {
+    "title": "Bantuan",
+    "tab": {
+      "rules": "Cara bermain",
+      "faq": "Soalan Lazim",
+      "support": "Sokongan"
+    },
+    "scoring": "Pemarkahan",
+    "replayTutorial": "Tunjuk tutorial semula",
+    "tutorialReset": "Tutorial akan ditunjukkan semula dalam permainan seterusnya.",
+    "searchFaq": "Cari soalan…",
+    "noResults": "Tiada keputusan."
+  },
+  "support": {
+    "topic": {
+      "label": "Topik",
+      "payment": "Masalah pembayaran",
+      "bug": "Pepijat",
+      "account": "Akaun",
+      "birthday": "Perubahan hari lahir",
+      "appeal": "Rayuan",
+      "other": "Lain-lain"
+    },
+    "placeholder": "Jelaskan masalah secara ringkas…",
+    "screenshot": "Cekupan skrin (pilihan)",
+    "send": "Hantar",
+    "sent": "Permintaan anda telah diterima. Balasan akan tiba dalam peti masuk anda.",
+    "slow": "Terlalu banyak permintaan — sila cuba lagi nanti.",
+    "replyNote": "Balasan tiba dalam peti masuk dalam apl anda."
+  },
+  "tutorial": {
+    "next": "Seterusnya",
+    "skip": "Langkau",
+    "start": "Mula bermain",
+    "pisti": [
+      "Selamat datang ke Pişti! Matlamatnya adalah untuk menangkap kad dari tengah dan mengumpul mata.",
+      "Mainkan kad dengan nilai yang sama seperti kad teratas di tengah untuk mengambil keseluruhan bertompok.",
+      "Jack sentiasa mengambil bertompok itu.",
+      "Jika hanya ada satu kad di tengah dan anda mengambilnya dengan nilai yang sama, itu adalah PİŞTİ: 10 mata! Jack atas Jack ialah 20.",
+      "Buntu? Ketik butang Pembayang 💡 di bahagian bawah sebelah kiri."
+    ],
+    "tavla": [
+      "Selamat datang ke Tavla! Bawa semua checker anda ke rumah dan keluarkannya.",
+      "Pada giliran anda, ketik dice untuk melontar; mata yang boleh dimainkan akan menyala.",
+      "Ketik checker, kemudian ketik sasaran yang diserlahkan. Angka berkembar memberi anda empat langkah.",
+      "Checker tunggal boleh dipukul dan dihantar ke bar; anda mesti membawanya kembali dahulu.",
+      "Selesai sebelum lawan anda mengeluarkan sebarang checker untuk MARS (gammon): dua mata!"
+    ],
+    "okey": [
+      "Selamat datang ke Okey! Susun 14 tile kepada siri dan set, kemudian habiskan dengan membuang tile ke-15 anda.",
+      "Siri: nombor berturut-turut warna yang sama (5-6-7). Set: nombor yang sama, warna berbeza (9-9-9).",
+      "Joker tile ialah joker: satu di atas tile penunjuk.",
+      "Pada giliran anda, cabut dari tengah atau ambil tile yang dibuang oleh jiran kiri anda, kemudian buang satu.",
+      "Seret tile untuk menyusun istaka anda, atau gunakan butang \"Susun siri\" / \"Susun pasangan\"."
+    ],
+    "okey101": [
+      "Selamat datang ke 101 Okey! Pembukaan pertama anda memerlukan gabungan bernilai sekurang-kurangnya 101 mata, atau sekurang-kurangnya 5 pasangan.",
+      "Selepas membuka, anda boleh menambah tile pada gabungan di atas meja.",
+      "Tile yang tinggal di tangan anda dikira sebagai mata penalti; skor terendah menang.",
+      "Menamatkan permainan dengan joker tile menggandakan mata.",
+      "Buntu? Ketik butang Pembayang 💡."
+    ],
+    "batak": [
+      "Selamat datang ke Batak! Mula-mula pembidaan: teka berapa banyak trik yang boleh anda ambil dan bida 5–13, atau lulus.",
+      "Pembida tertinggi memilih trump. Trump mengalahkan setiap sut lain.",
+      "Anda mesti mengikut sut dan mengalahkan meja jika boleh. Kad yang boleh dimainkan akan menyala.",
+      "Buat bidaan anda dan anda mendapat mata daripada trik yang anda ambil; jika gagal, anda kehilangan bidaan tersebut.",
+      "Buntu? Ketik butang Pembayang 💡 di bahagian bawah sebelah kiri."
+    ],
+    "poker": [
+      "Selamat datang ke Poker! Buat tangan 5 kad terbaik daripada 2 kad anda dan 5 kad berkongsi.",
+      "Pada giliran anda, gunakan butang di bawah: Lipat, Semak/Panggil, Naikkan atau All-In.",
+      "Ketik Naikkan untuk memilih pertaruhan anda dengan peluncur.",
+      "Lihat kedudukan tangan dengan butang ?. Buntu? Pembayang 💡 memberitahu peluang anda."
+    ]
+  },
+  "hint": {
+    "button": "Pembayang",
+    "wait": "Belum giliran anda lagi, sila tunggu.",
+    "pistiNow": "Buat PİŞTİ dengan {{card}}!",
+    "pistiTake": "Ambil bertompok dengan {{card}}.",
+    "pistiJack": "Sapu bertompok dengan {{card}} (Jack).",
+    "pistiSafe": "Bermain {{card}} kelihatan selamat.",
+    "tavlaRoll": "Lontar dice.",
+    "tavlaNoMove": "Tiada langkah sah dengan lontaran ini; giliran anda akan tamat.",
+    "tavlaMove": "Langkah dicadangkan: {{moves}}",
+    "tavlaHit": "Pukul lawan: {{moves}}",
+    "tavlaOff": "Keluarkan pul: {{moves}}",
+    "okeyPile": "Cabut dari bertompok tengah.",
+    "okeyTake": "Ambil tile yang dibuang oleh jiran anda — ia membantu anda.",
+    "okeyDiscard": "Buang tile ini: {{tile}}",
+    "okeyFinish": "Tangan anda sudah bersedia! Habiskan dengan membuang {{tile}}.",
+    "o101Draw": "Cabut dari bertompok.",
+    "o101Take": "Ambil tile sisi; ia membantu anda membuka.",
+    "o101Open": "Anda boleh membuka tangan anda (101+).",
+    "o101OpenPairs": "Anda boleh membuka dengan pasangan.",
+    "o101Lay": "Letakkan gabungan baharu.",
+    "o101Attach": "Tambah tile pada gabungan di atas meja.",
+    "o101Discard": "Buang tile ini: {{tile}}",
+    "o101Think": "Singkirkan tile tunggal tertinggi anda.",
+    "batakBid": "Tangan anda kelihatan bagus untuk bidaan sebanyak {{n}}.",
+    "batakPass": "Membida dengan tangan ini adalah berisiko; lulus.",
+    "batakTrump": "Sut terkuat anda ialah {{suit}}; jadikannya trump.",
+    "batakCard": "Cuba mainkan {{card}}.",
+    "poker_fold": "Kira-kira {{p}}% untuk menang; panggilan terlalu mahal, lipat.",
+    "poker_check": "Kira-kira {{p}}% untuk menang; semak dan tunggu.",
+    "poker_call": "Kira-kira {{p}}% untuk menang; berbaloi untuk dipanggil.",
+    "poker_raise": "Kira-kira {{p}}% untuk menang; naikkan untuk membina pot.",
+    "poker_allin": "Kira-kira {{p}}% untuk menang; masa yang baik untuk all-in."
+  },
+  "faq": {
+    "chips": {
+      "q": "Apakah cip dan bagaimana saya mendapatkannya?",
+      "a": "Cip ialah unit hiburan dalam permainan. Anda mendapatkannya melalui bonus dialu-alukan, ganjaran daftar masuk harian, tugasan, iklan berganjaran, gelaran dan ganjaran musim. Kemasukan meja menggunakan cip."
+    },
+    "gems": {
+      "q": "Apakah permata?",
+      "a": "Permata hanya boleh dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, VIP dan kemasukan kejohanan. Ia tidak boleh digunakan sebagai taruhan atau ditukar kepada cip."
+    },
+    "noBuyChips": {
+      "q": "Bolehkah saya membeli cip?",
+      "a": "Tidak. Cip tidak boleh dibeli, ditukar kepada Pi atau wang, atau dipindahkan antara pemain. Tiada perjudian dalam Ludora."
+    },
+    "vip": {
+      "q": "Apakah kelebihan VIP?",
+      "a": "Ganjaran daftar masuk harian 3,000 cip, lencana VIP dan nama berkilat, kemasukan ke bilik VIP tanpa syarat tahap, kosmetik khas bulanan dan tugasan harian keempat. Tiada kelebihan dalam permainan."
+    },
+    "calendar": {
+      "q": "Bagaimanakah kalendar daftar masuk bulanan berfungsi?",
+      "a": "Setiap hari anda log masuk pada bulan itu memajukan anda satu hari; terlepas satu hari tidak akan menetapkannya semula. Peti menanti pada hari ke-7, 14, 21 dan 28. Sehingga 3 kali sebulan anda boleh mengisi hari yang terlepas dengan iklan."
+    },
+    "titles": {
+      "q": "Bagaimanakah gelaran berfungsi?",
+      "a": "Anda meningkat daripada Newbie kepada Legenda dalam setiap permainan berdasarkan permainan yang dimenangi. Gelaran adalah kekal; meja bot dan terlalu banyak kemenangan berulang menentang pemain yang sama tidak dikira."
+    },
+    "friends": {
+      "q": "Bagaimana saya menambah rakan?",
+      "a": "Ketik pemain di meja atau di bilik dan pilih “Tambah rakan”, atau cari mereka mengikut nama samaran dalam Sosial > Cari. Mesej hanya antara rakan."
+    },
+    "report": {
+      "q": "Bagaimana saya melaporkan seseorang?",
+      "a": "Ketik “Laporkan” pada kad pemain dan pilih kategori. Laporan adalah sulit; mesej berkaitan dilampirkan secara automatik sebagai bukti."
+    },
+    "block": {
+      "q": "Apa yang berlaku apabila saya menyekat seseorang?",
+      "a": "Mereka tidak boleh menghantar mesej kepada anda, menghantar permintaan rakan atau hadiah, duduk di meja anda atau melihat butiran profil anda."
+    },
+    "delete": {
+      "q": "Bagaimana saya memadamkan akaun saya?",
+      "a": "Tetapan > Akaun > “Padamkan akaun saya”. Ia disiapkan dalam masa 30 hari dan anda boleh membatalkannya pada masa itu."
+    },
+    "bots": {
+      "q": "Apakah bot?",
+      "a": "Jika tidak cukup pemain menyertai meja dalam masa 2 minit, pemain komputer mengisi tempat duduk kosong. Bot sentiasa dilabelkan “Bot”."
+    },
+    "disconnect": {
+      "q": "Bagaimana jika sambungan saya terputus?",
+      "a": "Anda mempunyai 60 saat untuk kembali; apabila masa anda habis, langkah anda dibuat secara automatik, kemudian bot mengambil tempat duduk anda dan skor permainan adil anda menurun."
+    },
+    "age": {
+      "q": "Adakah terdapat had umur?",
+      "a": "Ya, Ludora adalah untuk umur 18 tahun ke atas sahaja. Log masuk adalah dengan akaun Pi; kami tidak pernah meminta tarikh lahir anda."
+    },
+    "pi": {
+      "q": "Bagaimana saya log masuk dengan Pi?",
+      "a": "Buka apl dalam Pi Browser dan ketik “Log masuk dengan Pi”. Kemajuan tetamu anda dipautkan ke akaun Pi anda."
+    },
+    "ads": {
+      "q": "Adakah saya perlu menonton iklan?",
+      "a": "Tidak. Hanya terdapat iklan berganjaran yang anda pilih untuk ditonton; setiap satu memberikan cip, sehingga 20 sehari."
+    },
+    "season": {
+      "q": "Apakah itu musim?",
+      "a": "Setiap bulan terdapat papan pendahulu musim setiap permainan. Pada akhir bulan 100 teratas mendapat lencana musim dan cip; gelaran tidak terjejas."
+    },
+    "clubs": {
+      "q": "Bagaimanakah kelab berfungsi?",
+      "a": "Cipta atau sertai kelab sehingga 30 orang. Kemenangan ahli memperoleh mata kelab; 3 kelab teratas minggu ini mendapat ganjaran."
+    },
+    "tournaments": {
+      "q": "Bagaimanakah cara saya menyertai kejohanan?",
+      "a": "Sertai kejohanan terbuka dari skrin Kejohanan. Apabila ia penuh, kurungan dibuat secara automatik. Hadiahnya ialah trofi, lencana dan gelaran."
+    },
+    "spectate": {
+      "q": "Bolehkah saya menonton meja?",
+      "a": "Ya, melalui \"Tonton master\" atau dari meja rakan. Untuk melihat tangan rakan, anda perlukan kebenaran mereka."
+    },
+    "birthday": {
+      "q": "Apa yang berlaku pada hari lahir saya?",
+      "a": "Jika anda menambah hari dan bulan anda pada profil anda, pada pagi hari lahir anda, anda akan mendapat cip dan permata hadiah berserta bingkai khas dan topi parti selama 24 jam."
+    },
+    "invite": {
+      "q": "Apakah ganjaran jemputan?",
+      "a": "Apabila rakan yang menyertai dengan kod anda melengkapkan 5 permainan, anda mendapat 2,000 cip + 5 permata dan mereka mendapat 2,000 cip."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti ialah permainan menangkap kad yang dimainkan dengan dek 52 kad oleh 2 atau 4 pemain (4 pemain boleh bermain dalam pasukan).",
+      "steps": [
+        "Pada mulanya 4 kad diletakkan di tengah dengan kad teratas menghadap ke atas; setiap pemain mendapat 4 kad.",
+        "Pemain bermain satu kad mengikut giliran. Jika ia sepadan dengan pangkat kad teratas di tengah, keseluruhan bertindih diambil.",
+        "Jack (J) sentiasa mengambil timbunan.",
+        "Mengambil satu kad dengan pangkat yang sama ialah Pişti (10 mata); Jack atas Jack ialah 20 mata.",
+        "Apabila tangan habis, 4 kad baharu diagihkan; apabila dek tamat, pemain terakhir yang menangkap mengambil baki kad.",
+        "Bilangan permainan dipilih apabila meja dibuat (1, 3, 5, 9 atau 13 tangan); skor tertinggi selepas tangan terakhir menang."
+      ],
+      "scoring": [
+        [
+          "Setiap As",
+          "1"
+        ],
+        [
+          "Setiap Jack",
+          "1"
+        ],
+        [
+          "10 Wajik",
+          "3"
+        ],
+        [
+          "2 Kelab",
+          "2"
+        ],
+        [
+          "Kebanyakan kad",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Pişti Jack atas Jack",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla (backgammon) ialah permainan perlumbaan dua pemain dengan 15 buah dam setiap satu dan dua dadu.",
+      "steps": [
+        "Dadu dilancarkan dengan selamat pada pelayan; ganda memberi empat gerakan.",
+        "Buah dam bergerak mengikut nombor yang dilancarkan; anda tidak boleh mendarat di petak dengan dua atau lebih buah dam pihak lawan.",
+        "Buah dam tunggal boleh dipukul dan dihantar ke bar; ia mesti masuk semula sebelum gerakan lain.",
+        "Sebaik sahaja semua buah dam anda berada di rumah, anda mula menanggalkan buah dam keluar.",
+        "Jika tiada pergerakan yang mungkin, giliran anda berlalu secara automatik.",
+        "Panjang perlawanan dipilih apabila meja dibuat (1, 3, 5, 9 atau 13 mata)."
+      ],
+      "scoring": [
+        [
+          "Kemenangan biasa",
+          "1 mata"
+        ],
+        [
+          "Mars (pihak lawan tidak menanggalkan buah dam)",
+          "2 mata"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey dimainkan oleh 4 pemain dengan 106 jubin: 4 warna, dua set 1–13 dan 2 joker palsu.",
+      "steps": [
+        "Jubin penunjuk dinaikkan; jubin satu di atasnya ialah okey dan bertindak sebagai joker. Joker palsu menggantikan jubin okey.",
+        "Setiap pemain mendapat 14 jubin (pemula 15).",
+        "Mengikut giliran, anda cabut dari tengah atau ambil buangan jiran kiri anda, kemudian buang satu jubin.",
+        "Apabila tangan anda adalah siri (warna sama, berturut-turut) dan set (nombor sama, warna berbeza), buang jubin terakhir anda untuk habis.",
+        "Anda juga boleh menghabiskannya dengan 7 pasangan.",
+        "Menunjukkan penunjuk pada pusingan pertama mendapat bonus.",
+        "Semua orang bermula dengan 20 mata. Permainan tamat apabila bilangan tangan yang dipilih (1, 3, 5, 9 atau 13) dimainkan atau pemain mencapai 0; skor tertinggi menang."
+      ],
+      "scoring": [
+        [
+          "Penyelesaian biasa",
+          "Pihak lawan -2"
+        ],
+        [
+          "Selesaikan dengan okey",
+          "Pihak lawan -4"
+        ],
+        [
+          "Selesaikan dengan pasangan",
+          "Pihak lawan -4"
+        ],
+        [
+          "Pasangan + penamat okey",
+          "Pihak lawan -8"
+        ],
+        [
+          "Menunjukkan penunjuk",
+          "Pihak lawan -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey menggunakan peraturan okey klasik, ditambah dengan periuk dengan pengganda di tengah yang membesar sepanjang tangan.",
+      "steps": [
+        "Pada permulaan setiap tangan, semua orang memasukkan satu bahagian ke dalam periuk.",
+        "Menyelesaikan dengan membuang okey atau dengan pasangan memecahkan periuk dan memenangi kesemuanya.",
+        "Selepas penamat biasa atau longgokan kosong, periuk terbawa-bawa dan pengganda meningkat (sehingga ×5).",
+        "Sesiapa sahaja yang memecahkan periuk mengambil bahagian × (pengganda − 1) daripada setiap lawan.",
+        "Membuang okey kos satu bahagian ke dalam periuk.",
+        "Permainan tamat apabila seseorang jatuh kepada 0 mata; pemain dengan cip terbanyak menang.",
+        "Semua yang lain adalah sama seperti okey klasik."
+      ],
+      "scoring": [
+        [
+          "Penamat okey",
+          "Periuk + bonus pengganda"
+        ],
+        [
+          "Penamat pasangan",
+          "Periuk + bonus pengganda"
+        ],
+        [
+          "Pasangan + okey",
+          "Tambahan 1 bahagian daripada setiap pihak lawan"
+        ],
+        [
+          "Warna okey",
+          "Kemenangan ×2"
+        ],
+        [
+          "Penunjuk",
+          "Separuh periuk"
+        ],
+        [
+          "Membuang okey",
+          "1 bahagian ke dalam periuk"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey dimainkan oleh 4 pemain (solo atau pasukan) dengan 106 jubin; matlamatnya adalah untuk menamatkan dengan mata penalti paling sedikit.",
+      "steps": [
+        "Penunjuk dan okey ditetapkan; okey bertindak sebagai joker.",
+        "Pembukaan pertama anda mesti berjumlah sekurang-kurangnya 101 mata, atau sekurang-kurangnya 5 pasangan.",
+        "Selepas membuka, anda boleh menambah jubin pada cantuman anda sendiri dan pihak lawan.",
+        "Jubin yang diambil dari tepi mesti digunakan dalam giliran yang sama.",
+        "Pemain yang mengosongkan tangan mereka memenangi tangan; jubin yang tertinggal di tangan menjadi mata penalti.",
+        "Jadual skor ditunjukkan selepas setiap tangan; apabila bilangan tangan yang dipilih (1, 3, 5, 9 atau 13) selesai, jumlah terendah menang.",
+        "Membuang jubin yang muat dengan cantuman di atas meja (kecuali jubin penamat anda) atau okey kos 101 mata penalti, sama ada anda telah buka atau tidak.",
+        "Pada meja terbantu, jubin boleh main bercahaya hijau, cantuman boleh letak bercahaya emas dan buangan berisiko bertanya dahulu. Meja tidak terbantu tiada amaran."
+      ],
+      "scoring": [
+        [
+          "Pemain yang habis",
+          "-101"
+        ],
+        [
+          "Tidak pernah dibuka",
+          "+202"
+        ],
+        [
+          "Dibuka, jubin tertinggal di tangan",
+          "Jumlah jubin"
+        ],
+        [
+          "Selesaikan dengan okey",
+          "Mata ×2"
+        ],
+        [
+          "Selesaikan dengan pasangan atau sekaligus",
+          "Mata ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Bidding Batak dimainkan oleh empat pemain, setiap seorang untuk diri sendiri. Menang bidaan dan lakukannya, atau tenggelamkan pembida.",
+      "steps": [
+        "Semua orang mendapat 13 kad; bidaan pergi dari 5 hingga 13.",
+        "Setiap pemain bercakap sekali: bidaan lebih tinggi atau Lulus.",
+        "Pembida memilih trump dan memimpin.",
+        "Ikuti saman dan kalahkan meja jika anda boleh.",
+        "Tiada kad saman? Mainkan trump; trump tidak boleh dipimpin sehingga pecah.",
+        "Kad tertinggi atau trump tertinggi mengambil trik."
+      ],
+      "scoring": [
+        [
+          "Membuat bidaan",
+          "+ trik diambil"
+        ],
+        [
+          "Terlepas bidaan",
+          "− bidaan"
+        ],
+        [
+          "Pemain lain",
+          "+ trik diambil"
+        ],
+        [
+          "Akhir permainan",
+          "Jumlah tertinggi menang"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: buat tangan terbaik daripada 2 kad tersembunyi dan 5 kad berkongsi, atau jadikan orang lain lipat.",
+      "steps": [
+        "Blinds kecil dan besar disiarkan di sebelah kiri peniaga.",
+        "2 kad tersembunyi setiap satu; pusingan pertaruhan pertama.",
+        "Flop: 3 kad berkongsi, pusingan pertaruhan.",
+        "Turn: kad ke-4, pusingan pertaruhan.",
+        "River: kad ke-5, pusingan pertaruhan terakhir.",
+        "Pemain yang tinggal tunjukkan; tangan 5 kad terbaik menang."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Tangan terbaik"
+        ],
+        [
+          "Straight Flush",
+          "Siri dalam satu sut"
+        ],
+        [
+          "Four of a Kind",
+          "4 kadaran yang sama"
+        ],
+        [
+          "Full House",
+          "Tiga + pasangan"
+        ],
+        [
+          "Flush",
+          "5 dalam satu sut"
+        ],
+        [
+          "Straight",
+          "5 berturut-turut"
+        ],
+        [
+          "Three of a Kind",
+          "3 kadaran yang sama"
+        ],
+        [
+          "Two Pair",
+          "Dua pasangan"
+        ],
+        [
+          "Pair",
+          "2 kadaran yang sama"
+        ],
+        [
+          "High Card",
+          "Paling lemah"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Dalam 8-ball, masukkan kumpulan bola anda — pepejal (1–7) atau jalur (9–15) — kemudian masukkan bola 8 hitam untuk menang. Apabila kumpulan ditetapkan, bola anda mempunyai gelincir hijau dan pihak lawan merah.",
+      "steps": [
+        "Meja mempunyai bola putih cue, pepejal 1–7, jalur 9–15 dan bola 8 hitam.",
+        "Sasaran: sentuh atau seret pada meja; tahan ◀ ▶ untuk sasaran tepat. Garis putus-putus menunjukkan laluan bola cue, gelung sentuhan pertama, garis emas tempat bola sasaran akan pergi.",
+        "Tembak: tekan bar kuasa, tarik ke kanan dan lepaskan. Lebih jauh anda tarik, lebih kuat tembakan.",
+        "Selepas break, meja terbuka: kumpulan bola pertama yang anda masukkan (pepejal atau jalur) adalah milik anda.",
+        "Masukkan satu daripada kumpulan anda dan anda tembak lagi; jika tidak, giliran pihak lawan.",
+        "Foul: bola cue masuk lubang, tidak kena bola, atau kena kumpulan salah (atau bola 8 terlalu awal) dulu. Selepas foul, lawan mendapat bola di tangan.",
+        "Habiskan kumpulan anda, kemudian masukkan bola 8 untuk menang. Memasukkan bola 8 awal atau dengan foul dikira kalah. Jika bola 8 jatuh masa break, ia diletakkan semula."
+      ]
+    },
+    "satranc": {
+      "intro": "Dalam Satranç matlamatnya adalah menyerang raja musuh supaya ia tidak boleh melarikan diri (syah mat). Lawan bot pada 3 tahap, dua pemain pada satu peranti, atau di meja atas talian.",
+      "steps": [
+        "Ketik buah untuk melihat gerakannya (titik; gelung untuk tangkapan). Ketik petak sasaran atau seret dan lepas buah.",
+        "Raja: satu petak ke mana-mana arah. Ratu: sebarang jarak lurus atau silang. Benteng: lurus. Gajah: silang. Kuda: bentuk \"L\", melompat melepasi buah. Pawn: satu petak ke depan (dua pada langkah pertama), tangkap secara silang.",
+        "Rok: jika raja dan benteng belum bergerak, petak di antara kosong dan raja tidak melalui syah, gerakkan raja dua petak ke arah benteng; benteng melompat.",
+        "En passant: jika pawn musuh maju dua petak dan mendarat di sebelah pawn anda, anda boleh menangkapnya secara silang di belakang pada langkah seterusnya.",
+        "Promosi: pawn yang sampai ke barisan terakhir menjadi ratu, benteng, gajah atau kuda; pemilih dibuka.",
+        "Jika raja anda diserang (syah) anda mesti hentikan ancaman. Jika tidak boleh, ia adalah syah mat dan permainan tamat.",
+        "Seri: stalemate, bahan tidak mencukupi, peraturan 50 langkah, atau kedudukan yang sama tiga kali.",
+        "Di meja atas talian warna ditarik secara rawak dan anda mempunyai 40 saat setiap langkah; jika masa habis, langkah dibuat untuk anda. Meninggalkan meja akan mengkibatkan kekalahan."
+      ],
+      "scoring": [
+        [
+          "Syah mat atau pihak lawan menyerah kalah",
+          "Anda menang (pot adalah milik anda)"
+        ],
+        [
+          "Stalemate, bahan tidak mencukupi, 50 langkah, tiga kali ganda",
+          "Seri"
+        ],
+        [
+          "Menyerah kalah atau meninggalkan meja",
+          "Anda kalah"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Multiplier Roulette menambah pengganda kilat 50x–500x pada 1–5 nombor setiap pusingan pada rulet Eropah (0–36). Berlatih sendirian, atau main roda yang sama dengan orang lain di meja atas talian.",
+      "steps": [
+        "Pilih cip dan ketik nombor atau kawasan pada meja. Ketik garis dan sudut antara nombor untuk pertaruhan split, street, corner dan six line.",
+        "Tekan \"Spin\" (atau hidupkan undur automatik dengan butang jam pasir). Pertaruhan ditutup.",
+        "Kilat menyambar: 1 hingga 5 nombor dipilih dan masing-masing mendapat pengganda 50x, 100x, 200x, 300x, 400x atau 500x.",
+        "Roda berpusing dan bola mendarat pada nombor. Pertaruhan menang bernyala dan pembayaran masuk ke baki anda.",
+        "Pertaruhan straight biasanya membayar 29:1. Jika bola mendarat pada nombor kilat, pertaruhan straight anda padanya membayar mengikut pengganda (cth. 10 cip × 100x = 1,000 menang, 1,010 kembali dengan pertaruhan anda).",
+        "Kilat hanya menjejaskan pertaruhan straight. Pada 0, semua pertaruhan luar (warna, ganjil/genap, 1-18/19-36, dozen, kolum) kalah.",
+        "Di meja atas talian semua orang bermula dengan 1,000 mata. Letakkan pertaruhan anda setiap pusingan dan tekan \"Ready\" (anda boleh langkau tanpa bertaruh); maksimum 500 mata setiap pusingan.",
+        "Apabila semua orang bersedia kilat menyambar dan roda berpusing. Selepas bilangan pusingan ditetapkan, skor tertinggi memenangi pot."
+      ],
+      "scoring": [
+        [
+          "Straight",
+          "29:1"
+        ],
+        [
+          "Straight + kilat",
+          "50:1 – 500:1"
+        ],
+        [
+          "Split",
+          "17:1"
+        ],
+        [
+          "Street",
+          "11:1"
+        ],
+        [
+          "Corner",
+          "8:1"
+        ],
+        [
+          "Six line",
+          "5:1"
+        ],
+        [
+          "Dozen / Column",
+          "2:1"
+        ],
+        [
+          "Merah-Hitam · Ganjil-Genap · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Admin"
+  },
+  "share": {
+    "button": "Kongsi",
+    "iWon": "SAYA MENANG!",
+    "text": "{{headline}} di meja {{game}}. Jom main dengan saya: {{link}}",
+    "saved": "Imej disimpan, mesej disalin."
+  },
+  "bug": {
+    "button": "Laporkan masalah",
+    "title": "Laporkan masalah",
+    "captured": "Skrin semasa telah disimpan. Pilih apa yang berlaku atau tambah nota ringkas jika mahu.",
+    "cat": {
+      "dondu": "Terkunci",
+      "kural": "Peraturan salah",
+      "goruntu": "Glitch paparan",
+      "baglanti": "Terputus sambungan",
+      "diger": "Lain-lain"
+    },
+    "notePh": "Nota ringkas (pilihan)",
+    "send": "Hantar",
+    "cancel": "Batal",
+    "thanks": "Terima kasih! Laporan #{{id}} diterima. Kami akan maklumkan di sini apabila ia selesai dibaiki.",
+    "sendFail": "Gagal menghantar. Semak sambungan anda dan cuba lagi.",
+    "mine": "Laporan saya ({{n}})",
+    "auto": "Automatik",
+    "status": {
+      "new": "menunggu",
+      "fixing": "sedang dibaiki",
+      "fixed": "selesai dibaiki",
+      "needs_decision": "menunggu keputusan",
+      "duplicate": "sudah dilaporkan",
+      "wontfix": "tiada perubahan diperlukan"
+    },
+    "fixedTitle": "Masalah yang anda laporkan (#{{id}}) telah dibaiki!",
+    "reload": "Muat semula",
+    "close": "Tutup",
+    "crashed": "Ada yang tidak kena. Masalah telah dilaporkan secara automatik."
+  },
+  "fx": {
+    "youWon": "ANDA MENANG!",
+    "nextTime": "Cuba lagi nasib lain kali!",
+    "rematch": "Tanding semula",
+    "playAgain": "Meja baru, tetapan sama",
+    "toSalon": "Kembali ke ruang istirehat",
+    "seeScores": "Lihat skor",
+    "addFriendHint": "Tambah pemain yang anda temui sebagai rakan:",
+    "okeyFinish": "HABIS OKEY!",
+    "pairsFinish": "HABIS BERPASANGAN!",
+    "pairsOkeyFinish": "BERPASANGAN + OKEY!",
+    "elden": "HABIS DARI TANGAN!",
+    "duses": "DOUBLE SIX!",
+    "mars": "GAMMON!",
+    "react": "Reaksi pantas",
+    "reactMute": "Senyapkan reaksi",
+    "reactUnmute": "Nyahsenyap reaksi",
+    "yourTurn": "Giliran anda!",
+    "throw": "Baling:",
+    "throwAt": "baling kepada siapa?",
+    "teaFor": "{{name}} belikan anda teh!",
+    "autoLobby": "Kembali ke lobi dalam {{n}}s",
+    "continue": "Teruskan",
+    "toLobby": "Kembali ke Lobi",
+    "continueGone": "Meja tidak lagi dibuka, kembali ke lobi.",
+    "noChipsToContinue": "Anda perlukan {{n}} cip untuk meneruskan"
+  },
+  "league": {
+    "bronze": "Liga Gangsa",
+    "silver": "Liga Perak",
+    "gold": "Liga Emas",
+    "diamond": "Liga Berlian",
+    "master": "Liga Master",
+    "toNext": "{{n}} lagi mata untuk {{name}}",
+    "top": "Anda berada di liga teratas!",
+    "points": "mata",
+    "how": "Setiap kemenangan dalam talian memberikan mata liga (Pemula 1, Pertengahan 2, Master 3, VIP 4. Liga ditetapkan semula pada 1 haribulan setiap bulan."
+  },
+  "welcome": {
+    "s1t": "Selamat datang ke Ludora!",
+    "s1b": "{{n}} cip sedang menunggu dalam akaun anda. Main Pişti, Tavla, Okey dan 101 Okey dengan pemain sebenar.",
+    "s2t": "Mula di lobi",
+    "s2b": "Ketik \"☕ Masuk lobi\" untuk melihat siapa yang dalam talian, meja mana yang penuh atau kosong, dan bersembang dengan bilik. Apabila anda sudah bersedia, duduk di meja atau ketik \"Permainan pantas\".",
+    "s3t": "Selesaikan tugasan, raih cip",
+    "s3b": "Tugasan baharu tiba setiap hari. Menang untuk mendaki liga: Gangsa, Perak, Emas, Berlian, Master.",
+    "skip": "Langkau",
+    "next": "Seterusnya",
+    "start": "Jom!"
+  },
+  "autopilot": {
+    "label": "Bot permainan",
+    "playing": "Bot sedang bermain",
+    "handOver": "Serahkan kepada bot",
+    "takeBack": "Ambil semula",
+    "handOverHint": "Bot bermain untuk anda. Ambil semula pada bila-bila masa sebelum permainan tamat. Kemenangan/kekalahan adalah milik anda.",
+    "takeBackHint": "Ambil semula permainan dan teruskan bermain sendiri."
+  },
+  "net": {
+    "signal": "Sambungan: {{n}}/4",
+    "offline": "Tiada sambungan"
+  },
+  "say": {
+    "sesbes": "Enam-lima! 🎲",
+    "marsOldun": "Mars! 😅",
+    "kapiKapandi": "Pintu ditutup 🚪",
+    "pulKirildi": "Kena! 💥",
+    "zarSeni": "Dadu menyayangi anda 😏",
+    "okeyBende": "Okey ada pada saya 😏",
+    "cifteGidiyorum": "Mengejar pasangan ✌️",
+    "gosterge": "Petunjuk! 👀",
+    "tasVer": "Beri saya satu jubin! 🙏",
+    "bitiyorum": "Nak habis, bersedia! 🏁",
+    "actim": "Sudah buka! 💪",
+    "isledim": "Sudah jaringkan ✅",
+    "cezaYedin": "Penalti untuk anda 😅",
+    "pisti": "PIŞTİ! 🎉",
+    "valeBenden": "Jacks milik saya 🃏",
+    "yerdekilerBenim": "Bertompok itu milik saya 😎",
+    "kartSay": "Kira kad tu 🤓",
+    "sansli": "Hari bertuah untuk anda 🍀",
+    "ihaleBenim": "Bidaan milik saya! 💪",
+    "kozCek": "Menarik trump ♠️",
+    "battin": "Nampaknya anda tewas 😏",
+    "elBenim": "Giliran ini milik saya ✋",
+    "blof": "Adakah itu bluf? 🤨",
+    "gordum": "Saya nampak 👀",
+    "allinGeliyor": "All-in bakal tiba 🔥",
+    "guzelEl": "Tangan yang bagus 👏"
+  },
+  "tea": {
+    "sip": "Hirup teh anda",
+    "refill": "Tambah teh"
+  },
+  "stk": {
+    "vur": "Ketuk meja",
+    "biyik": "Pusing misai",
+    "tespih": "Tasbih",
+    "cay": "Tiup teh",
+    "opucuk": "Cium jubin",
+    "zar": "Goncang dadu",
+    "dans": "Tarian gembira",
+    "terle": "Berpeluh"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Mari, tunjukkan apa yang anda ada.",
+        "Saya sudah bermain di meja ini selama empat puluh tahun, anak muda.",
+        "Tenang, jubin tidak akan lari.",
+        "Zaman saya dulu kita tidak main macam itu."
+      ],
+      "win": [
+        "Master tetap master, anak muda!",
+        "Nampak raja Kahvehane ini?",
+        "Itu baru pemanas badan."
+      ],
+      "lose": [
+        "Jubin merajuk dengan saya hari ini...",
+        "Semata-mata nasib, semata-mata nasib!",
+        "Anda akan lihat nanti."
+      ],
+      "big": [
+        "Ambil itu!",
+        "Begitulah caranya!"
+      ],
+      "ouch": [
+        "Wah, not bad.",
+        "Hmph, kebetulan."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Teh saya belanja, permainan pun saya belanja!",
+        "Tangan ini milik saya, saya dapat rasakannya!",
+        "Tengok siapa yang join meja!",
+        "Dua teh di sini!"
+      ],
+      "win": [
+        "Hahaha! Teh atas belanja anda!",
+        "Pak Cik masih mantap!",
+        "Siapa kata saya sudah tua?"
+      ],
+      "lose": [
+        "Jangan risau, tangan seterusnya milik kita!",
+        "Saya tengok arah lain tadi, sumpah.",
+        "Baiklah, baiklah, awak dapat yang ni."
+      ],
+      "big": [
+        "Oho, tengok tu!",
+        "Saya tergelak ni!"
+      ],
+      "ouch": [
+        "Wah, perlahan sikit!",
+        "Seriuslah?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Bertenang, fikir dulu, baru main.",
+        "Semua orang buat dengan sangat baik.",
+        "Nak minum teh lagi?"
+      ],
+      "win": [
+        "Maaf semua, yang ini milik saya.",
+        "Kesabaran membawa kemenangan."
+      ],
+      "lose": [
+        "Tahniah, anda layak mendapatnya.",
+        "Permainan yang cantik, well played."
+      ],
+      "big": [
+        "Haaa begitu!",
+        "Buat secara senyap..."
+      ],
+      "ouch": [
+        "Syabas!",
+        "Langkah yang cantik."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Ramalan kopi hari ini",
+    "tap": "Tangkupkan cawan, jom baca nasib anda",
+    "brewing": "Cawan sedang sejuk...",
+    "seen": "Terdapat {{s}} dalam cawan anda",
+    "inCup": "Saya nampak {{s}} dalam cawan anda.",
+    "luckyGame": "Permainan bertuah: {{g}}",
+    "luckyNo": "Nombor bertuah",
+    "note": "Hanya untuk suka-suka, ia tidak menjejaskan sebarang permainan.",
+    "sym": {
+      "bird": "seekor burung",
+      "road": "sebuah jalan",
+      "fish": "seekor ikan",
+      "ring": "sebentuk cincin",
+      "mountain": "sebuah gunung",
+      "heart": "sebuah hati",
+      "key": "seutas kunci",
+      "star": "sebiji bintang",
+      "tree": "sebatang pokok",
+      "horse": "seekor kuda",
+      "moon": "bulan sabit",
+      "eye": "manik mata jahat"
+    },
+    "mean": {
+      "bird": "Berita baik sedang dalam perjalanan, mungkin jemputan meja daripada rakan.",
+      "road": "Siri kemenangan yang panjang menanti; main dengan sabar.",
+      "fish": "Rezeki di pintu! Cip anda mungkin bertambah hari ini.",
+      "ring": "Perkongsian kukuh kelihatan; nasib menyebelahi anda dalam permainan berpasukan.",
+      "mountain": "Lawan yang sukar menanti, tetapi anda yang akan mendakinya.",
+      "heart": "Persahabatan di meja; anda mungkin mendapat kawan baharu hari ini.",
+      "key": "Pintu tertutup terbuka; jubin yang anda tunggu akhirnya akan tiba.",
+      "star": "Bintang anda bersinar! Detik hebat mungkin tiba hari ini.",
+      "tree": "Kemenangan berakar umbi akan tiba; tidak perlu tergesa-gesa.",
+      "horse": "Kemenangan pantas kelihatan; berhati-hati pada tangan pertama.",
+      "moon": "Keberuntungan tinggi dalam permainan malam; cahaya bulan menyertai anda.",
+      "eye": "Jauhkan malang! Pesaing cemburu dengan anda, kekal tenang."
+    }
+  },
+  "skill": {
+    "title": "Penilaian kemahiran",
+    "cirak": "Perantis",
+    "kalfa": "Journeyman",
+    "usta": "Master",
+    "ustabasi": "Ketua master",
+    "efsane": "Legenda",
+    "hint": "Perlawanan pantas memadankan anda dengan pemain yang hampir dengan tahap anda. Ia bertambah apabila anda menewaskan pemain sebenar.",
+    "none": "Tiada penilaian lagi, main dalam talian!",
+    "games": "{{n}} permainan"
+  },
+  "coachNote": {
+    "title": "Nota jurulatih",
+    "stat": {
+      "handsWon": "pusingan dimenangi",
+      "points": "mata anda",
+      "score101": "skor anda",
+      "score": "skor",
+      "pisti": "pişti",
+      "hands": "pusingan",
+      "hits": "pembatas dipukul",
+      "hitTaken": "terkena pukalan",
+      "doubles": "ganda dua",
+      "bidsMade": "bidaan dibuat",
+      "chips": "cip anda",
+      "biggestPot": "pot terbesar"
+    },
+    "tip": {
+      "okeyWin": "Permainan hebat! Matlamat seterusnya: habiskan dengan jubin joker untuk mata berganda.",
+      "okeyPairs": "Jika anda mengumpul 5 pasang atau lebih, pertimbangkan untuk pergi untuk pasangan; ia mendapat dua kali ganda.",
+      "okeyWatch": "Perhatikan jubin yang diambil oleh pemain di sebelah kanan anda; jangan beri mereka apa yang mereka perlukan.",
+      "o101Win": "Sangat bagus! Cuba habiskan dalam satu masa: ia memberi penalti berganda kepada lawan.",
+      "o101Penalty": "Membuang jubin yang boleh dimainkan atau joker memerlukan penalti. Semak susunan pada meja dahulu.",
+      "o101Open": "Untuk membuka 101, bina larian dengan jubin tinggi (10–13) dahulu; membuka awal memudahkan kehidupan.",
+      "pistiWin": "Tahniah! Ingat kad yang dimainkan; meneka apa yang dipegang oleh orang lain menjadikan anda tidak terkalahkan.",
+      "pistiWatch": "Apabila kad tunggal berada di atas meja, sepadannya ialah Pişti (10 mata). Perhatikan detik itu!",
+      "pistiJack": "Simpan Jack untuk timbunan besar; memainkannya di atas meja kosong membazirkan mata.",
+      "tavlaBlots": "Jangan tinggalkan pembatas tunggal; buat mata dengan dua supaya mereka tidak boleh dipukul.",
+      "tavlaAggro": "Permainan berani! Memukul dan menutup mata memenangi perlawanan anda.",
+      "tavlaPrime": "Bina 6 mata berturut-turut dan pihak lawan tidak boleh lalu. Cubalah!",
+      "tavlaRace": "Apabila berada di hadapan, perlumbaan pulang dan bukannya memukul; apabila ketinggalan, bina mata.",
+      "batakWin": "Hebat! Dengan tangan yang kuat, bida sedikit lebih tinggi untuk menjaringkan lebih banyak.",
+      "batakBidLow": "Bida pada helah pasti: As, trump panjang dan sut pendek.",
+      "batakTrump": "Selepas memenangi bidaan, tarik trump dahulu; apabila lawan habis, kad tinggi anda mengambil helah.",
+      "pokerWin": "Tahniah! Terus menaikkan tangan yang kuat untuk membina periuk.",
+      "pokerTight": "Jangan main setiap tangan; melipat tangan permulaan yang lemah menjimatkan cip.",
+      "pokerPosition": "Dekat dengan peniaga (bertindak terakhir) anda boleh bermain lebih banyak tangan."
+    }
+  },
+  "hall": {
+    "sign": "Kedai Kopi Ludora",
+    "ocak": "Kaunter teh",
+    "list": "Senarai",
+    "view": "Kedai kopi"
+  },
+  "pass": {
+    "title": "Pas Musim",
+    "sub": "Main untuk membuka kunci peringkat dan kumpul ganjaran",
+    "free": "Percuma",
+    "gold": "Emas",
+    "buy": "Buka Kunci Emas · 💎 {{n}}",
+    "owned": "Emas dibuka kunci ✓",
+    "claim": "Tuntut",
+    "claimed": "Dituntut",
+    "locked": "{{n}} mata",
+    "points": "Mata musim anda: {{n}}",
+    "next": "Peringkat seterusnya: {{n}} mata lagi",
+    "ends": "{{n}} hari lagi dalam musim",
+    "got": "Ganjaran dituntut!",
+    "noGems": "Tiada permata yang cukup.",
+    "legal": "Pas Musim hanya memberikan cip dalam permainan, permata dan kosmetik. Ia tidak mempunyai wang sebenar, Pi atau nilai kripto dan tidak boleh ditukar kepada Pi atau dipindahkan. Emas dibuka kunci dengan permata, tamat dengan musim, dan permata yang dibelanjakan tidak dikembalikan. Ganjaran yang tidak dituntut tamat tempoh pada akhir musim.",
+    "item": "Barangan: {{name}}",
+    "open": "Pas Musim"
+  },
   "brand": {
     "tagline": "RUANG PERMAINAN DALAM TALIAN"
+  },
+  "canak": {
+    "penalty": "{{name}} membuang joker: {{n}} cip ke dalam periuk",
+    "broke": "{{name}} memecahkan periuk! +{{n}} cip (×{{m}})",
+    "carry": "Pot dibawa ke hadapan, pengganda sekarang ×{{m}}",
+    "renk": "Joker warna! Kemenangan berganda",
+    "mult": "Pengganda"
+  },
+  "batak": {
+    "trump": "Trump",
+    "suit": {
+      "S": "Sekop",
+      "H": "Hati",
+      "D": "Diam",
+      "C": "Kelab"
+    },
+    "handOf": "Tangan {{n}}/{{total}}",
+    "pts": "{{n}} mata",
+    "tricksN": "{{n}} trik",
+    "cardsN": "{{n}} kad",
+    "pass": "Lulus",
+    "bidTitle": "Membuat bidaan",
+    "mustBid": "Semua orang lulus; sebagai peniaga anda mesti membida sekurang-kurangnya 5.",
+    "pickTrump": "Pilih trump",
+    "yourBid": "Giliran anda untuk membida",
+    "waitBid": "{{name}} sedang membida…",
+    "waitTrump": "{{name}} sedang memilih trump…",
+    "waiting": "{{name}} sedang bermain…",
+    "highBid": "Bidaan tertinggi: {{n}}",
+    "noBidYet": "Tiada bidaan lagi",
+    "made": "{{name}} membuat bidaan ({{n}})!",
+    "sank": "{{name}} turun! (bida {{n}})",
+    "colTricks": "Trik",
+    "colHand": "Tangan",
+    "colTotal": "Jumlah",
+    "rulesTitle": "Cara bermain Batak",
+    "rules": [
+      "Empat pemain, masing-masing untuk diri sendiri; semua orang mendapat 13 kad.",
+      "Pembidaan: bermula di sebelah kanan peniaga, setiap pemain bercakap sekali, membida lebih tinggi daripada sebelumnya (5 hingga 13) atau lulus. Jika semua orang lulus, peniaga mesti membida sekurang-kurangnya 5.",
+      "Pembida tertinggi memilih trump (Sekop, Hati, Diamond, Kelab) dan mengetuai kad pertama.",
+      "Anda mesti mengikut sut, dan jika anda boleh mengalahkan kad tertinggi di atas meja, anda mesti.",
+      "Jika anda tidak boleh mengikut sut, anda mesti bermain trump, mengatasi trump jika anda boleh. Tanpa trump, mainkan apa sahaja.",
+      "Trump tidak boleh dipimpin sehingga seseorang telah bermain trump (melainkan anda hanya memegang trump).",
+      "Kad tertinggi sut yang dipimpin memenangi trik, melainkan trump dimainkan. Pemenang mendahului seterusnya.",
+      "Pemarkahan: jika pembida membuat bidaan, mereka menjaringkan trik yang diambil, jika tidak tolak bidaan itu. Yang lain menjaringkan trik mereka.",
+      "Selepas bilangan tangan yang dipilih, jumlah tertinggi menang."
+    ]
+  },
+  "poker": {
+    "pot": "Periuk",
+    "blinds": "Tirai {{sb}}/{{bb}}",
+    "handN": "Tangan {{n}}/{{max}}",
+    "busted": "Cip anda habis; menonton meja.",
+    "out": "Keluar",
+    "waiting": "{{name}} sedang berfikir…",
+    "wonWith": "{{name}} memenangi pot: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} memenangi pot (+{{n}})",
+    "fold": "Lipat",
+    "check": "Semak",
+    "call": "Ikut",
+    "bet": "Taruhan",
+    "raise": "Naikkan",
+    "raiseTo": "Jadikan {{n}}",
+    "act": {
+      "fold": "Lipat",
+      "check": "Semak",
+      "call": "Mengikut",
+      "raise": "Menaikkan",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "Kad Tinggi",
+      "pair": "Pair",
+      "twoPair": "Dua Pair",
+      "trips": "Tiga Sekawan",
+      "straight": "Straight",
+      "flush": "Flush",
+      "full": "Full House",
+      "quads": "Empat Sekawan",
+      "straightFlush": "Straight Flush",
+      "royal": "Royal Flush"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A daripada sut yang sama",
+      "straightFlush": "Lima kad berturut-turut, sut yang sama",
+      "quads": "Empat kad dengan nilai yang sama",
+      "full": "Tiga sekawan + satu pair",
+      "flush": "Lima kad daripada sut yang sama",
+      "straight": "Lima kad berturut-turut, sebarang sut",
+      "trips": "Tiga kad dengan nilai yang sama",
+      "twoPair": "Dua pair yang berbeza",
+      "pair": "Dua kad dengan nilai yang sama",
+      "high": "Tiada apa-apa: kad tertinggi"
+    },
+    "ranksTitle": "Kedudukan tangan (terbaik di atas)",
+    "rulesTitle": "Cara bermain Poker (Texas Hold'em)",
+    "rules": [
+      "Semua orang bermula dengan cip meja yang sama (cip dalam permainan, tiada nilai sebenar).",
+      "Butang Dealer (D) bergerak setiap pusingan. Pemain di sebelah kirinya meletakkan blind kecil, pemain seterusnya blind besar. Blind meningkat setiap 6 pusingan.",
+      "Setiap orang mendapat 2 kad tertutup. Kemudian 3 kad (Flop), 1 kad (Turn) dan 1 kad (River) diletakkan terbuka di tengah.",
+      "Semasa giliran anda: Lipat, Semak (jika tiada taruhan), Ikut (samakan taruhan), Naikkan, atau All-In.",
+      "Jika pemain lain melipat, pemain terakhir memenangi pot. Selepas River, pemain yang tinggal menunjukkan kad: 5 kad terbaik daripada 2 kad anda dan 5 kad di meja menang.",
+      "Pemain all-in hanya boleh memenangi apa yang dia pertaruhkan; selebihnya masuk ke pot sisi. Tangan yang seri membahagikan pot.",
+      "Permainan tamat apabila hanya seorang pemain mempunyai cip atau had pusingan tercapai; paling banyak cip menang."
+    ]
+  },
+  "bilardo": {
+    "solids": "Pejal",
+    "stripes": "Berjalur",
+    "open": "Meja terbuka",
+    "eightIn": "{{name}} memasukkan bola 8!",
+    "eightLost": "{{name}} memasukkan bola 8 secara salah!",
+    "foul": {
+      "scratch": "Foul: bola putih masuk lubang — bola di tangan untuk {{opp}}",
+      "noContact": "Foul: tiada bola kena — bola di tangan untuk {{opp}}",
+      "wrongFirst": "Foul: bola salah kena dulu — bola di tangan untuk {{opp}}"
+    },
+    "assigned": "{{name}}: kumpulan {{group}}",
+    "respot": "Bola 8 jatuh semasa break dan diletakkan semula",
+    "again": "{{name}} menembak semula",
+    "badSpot": "Bola putih tidak boleh diletakkan di situ",
+    "rolling": "Bola sedang bergerak…",
+    "botThinking": "{{name}} sedang menyasar…",
+    "breakHint": "Break: seret bola putih di belakang garisan. Sasarkan, kemudian tarik dan lepaskan bar kuasa.",
+    "ballInHand": "Bola di tangan: seret bola putih ke mana-mana sahaja, kemudian tembak.",
+    "goEight": "Kumpulan selesai! Sekarang masukkan bola 8.",
+    "yourShot": "Sentuh meja untuk menyasar, kemudian tarik dan lepaskan bar kuasa.",
+    "restart": "Mula semula",
+    "restartTitle": "Mula semula permainan?",
+    "restartText": "Permainan ini akan tamat dan bola disusun semula.",
+    "left": "Pusing sasaran ke kiri",
+    "right": "Pusing sasaran ke kanan",
+    "power": "Kuasa tembakan",
+    "pullToShoot": "Tarik dan lepaskan",
+    "youWon": "Anda menang!",
+    "youLost": "{{name}} menang",
+    "wonText": "Anda menghabiskan kumpulan anda dan memasukkan bola 8. Syabas!",
+    "lostText": "Bukan kali ini. Cuba lagi?",
+    "level_easy": "Bot mudah",
+    "level_normal": "Bot pakar",
+    "rulesTitle": "Cara bermain Bilardo (8-ball)",
+    "rules": [
+      "Meja mempunyai bola putih, pejal 1–7, berjalur 9–15 dan bola hitam 8.",
+      "Sasaran: sentuh atau seret pada meja; tahan ◀ ▶ untuk sasaran teliti. Garisan putus-putus menunjukkan laluan bola putih, gelung sentuhan pertama, garisan emas tempat bola sasaran akan pergi.",
+      "Tembak: tekan bar kuasa, tarik ke kanan dan lepaskan. Lebih jauh anda tarik, lebih kuat tembakan.",
+      "Selepas break, meja adalah terbuka: kumpulan bola pertama yang anda masukkan (pejal atau berjalur) adalah milik anda.",
+      "Masukkan salah satu bola kumpulan anda dan anda boleh tembak lagi; jika tidak, giliran pihak lawan.",
+      "Foul: bola putih masuk lubang, tiada bola kena, atau kena kumpulan salah (atau bola 8 terlalu awal) dahulu. Selepas foul, lawan mendapat bola di tangan.",
+      "Habiskan kumpulan anda, kemudian masukkan bola 8 untuk menang. Memasukkan bola 8 terlalu awal atau dengan foul bermakna kalah. Jika bola 8 jatuh semasa break, ia diletakkan semula."
+    ],
+    "oppTurn": "{{name}} sedang menyasar…",
+    "legendMine": "Anda: {{group}}",
+    "legendOpp": "Lawan: {{group}}",
+    "eightBall": "8-ball"
+  },
+  "rulet": {
+    "balance": "Baki",
+    "bet": "Taruhan",
+    "practice": "Cip latihan · cip sebenar anda tidak digunakan",
+    "noHistory": "Tiada pusingan lagi",
+    "straightPays": "Nombor tunggal {{n}}:1",
+    "spin": "Putar",
+    "spinning": "Sedang berputar…",
+    "undo": "Buat asal",
+    "clear": "Kosongkan",
+    "rebet": "Ulang taruhan",
+    "auto": "Mod automatik (undur masa)",
+    "sound": "Bunyi",
+    "chip": "Pilih cip",
+    "noFunds": "Baki tidak mencukupi",
+    "refill": "Isi semula baki",
+    "refilled": "Baki ditetapkan semula kepada 10,000",
+    "striking": "Kilat menyambar!",
+    "result": "Keputusan pusingan",
+    "youWon": "Anda menang +{{n}}!",
+    "partial": "{{n}} dikembalikan",
+    "noWin": "Tiada kemenangan pusingan ini",
+    "strikeHit": "{{n}} adalah nombor kilat: ×{{m}}",
+    "totals": "Taruhan {{staked}} · Dikembalikan {{returned}}",
+    "next": "Pusingan baharu",
+    "autoNext": "automatik",
+    "odd": "Ganjil",
+    "even": "Genap",
+    "red": "Merah",
+    "black": "Hitam",
+    "column": "Lajur {{n}}",
+    "kind": {
+      "split": "Split",
+      "street": "Street",
+      "corner": "Corner",
+      "line": "Six line"
+    },
+    "stats": "Statistik",
+    "statsNote": "Berdasarkan {{n}} pusingan terakhir",
+    "hot": "Panas",
+    "cold": "Sejuk",
+    "oddEven": "Ganjil / Genap",
+    "strikesWon": "Sambaran petir",
+    "best": "Pusingan terbaik",
+    "rulesTitle": "Cara bermain Multiplier Roulette",
+    "rules": [
+      "Pilih cip dan ketik nombor atau kawasan di atas meja. Ketik garisan dan penjuru antara nombor untuk pertaruhan split, street, corner dan six line.",
+      "Tekan \"Putar\" (atau hidupkan undur automatik dengan butang jam pasir). Pertaruhan ditutup.",
+      "Petir menyambar: 1 hingga 5 nombor dipilih dan masing-masing mendapat pengganda 50x, 100x, 200x, 300x, 400x atau 500x.",
+      "Roda berputar dan bola berhenti pada nombor. Pertaruhan menang akan bernyala dan pembayaran masuk ke baki anda.",
+      "Pertaruhan straight biasanya membayar 29:1. Jika bola mendarat pada nombor petir, pertaruhan straight anda padanya membayar mengikut pengganda (cth. 10 cip × 100x = 1,000 menang, 1,010 kembali dengan pertaruhan anda).",
+      "Petir hanya menjejaskan pertaruhan straight. Pada 0, semua pertaruhan luar (warna, ganjil/genap, 1-18/19-36, dozen, kolum) kalah.",
+      "Permainan ini menggunakan cip latihan, bukan cip akaun anda. Jika habis, anda boleh isi semula secara percuma."
+    ],
+    "paysTitle": "Pembayaran (kemenangan bersih : pertaruhan)",
+    "paysList": [
+      "Straight|29:1",
+      "Straight + petir|50:1 – 500:1",
+      "Split|17:1",
+      "Street|11:1",
+      "Corner|8:1",
+      "Six line|5:1",
+      "Dozen / Kolum|2:1",
+      "Merah-Hitam · Ganjil-Genap · 1-18/19-36|1:1"
+    ],
+    "ready": "Bersedia",
+    "skip": "Langkau pusingan ini",
+    "waiting": "Menunggu…",
+    "nextSoon": "Pusingan seterusnya bermula tidak lama lagi…",
+    "roundOf": "Pusingan {{n}}/{{total}}",
+    "rounds": "Pusingan",
+    "roundsN": "{{n}} pusingan",
+    "maxBet": "Sehingga {{n}} mata setiap pusingan"
+  },
+  "satranc": {
+    "setupTitle": "Permainan Satranç baharu",
+    "mode": "Jenis permainan",
+    "vsBot": "vs komputer",
+    "local": "Dua pemain",
+    "localHint": "Bergilir-gilir pada peranti yang sama. Gunakan \"Pusing\" untuk memusingkan papan.",
+    "level": "Kesukaran",
+    "levels": {
+      "easy": "Mudah",
+      "normal": "Sederhana",
+      "hard": "Susah"
+    },
+    "color": "Warna anda",
+    "white": "Putih",
+    "black": "Hitam",
+    "random": "Rawak",
+    "start": "Mula",
+    "you": "Anda",
+    "bot": "Komputer",
+    "thinking": "Komputer sedang berfikir…",
+    "yourTurn": "Giliran anda",
+    "botTurn": "Giliran komputer",
+    "turnOf": "Giliran {{side}}",
+    "check": "Syah!",
+    "undo": "Buat asal",
+    "flip": "Pusing",
+    "resign": "Beralah",
+    "resignConfirm": "Adakah anda pasti mahu beralah? Permainan akan dikira sebagai kalah.",
+    "newGame": "Permainan baharu",
+    "copyPgn": "Salin PGN",
+    "copied": "Langkah (PGN) disalin",
+    "viewBoard": "Lihat papan",
+    "youWon": "Anda menang!",
+    "youLost": "Anda kalah",
+    "whiteWon": "Putih menang",
+    "blackWon": "Hitam menang",
+    "draw": "Seri",
+    "reason": {
+      "checkmate": "Syah mat",
+      "stalemate": "Pat: tiada langkah sah dan syah tidak diancam",
+      "insufficient": "Bahan tidak mencukupi untuk mat",
+      "fifty": "Peraturan 50 langkah: tiada langkah piyon atau tangkapan dalam 50 langkah",
+      "threefold": "Pengulangan tiga kali",
+      "resign": "Beralah"
+    },
+    "promote": "Naik taraf piyon kepada…",
+    "piece": {
+      "Q": "Vezir",
+      "R": "Kale",
+      "B": "Fil",
+      "N": "At",
+      "K": "Şah",
+      "P": "Piyon"
+    },
+    "moves": "Langkah",
+    "noMoves": "Tiada langkah lagi",
+    "rulesTitle": "Cara bermain Satranç",
+    "rules": [
+      "Ketik buah untuk melihat langkahnya (titik; gelang untuk tangkapan). Ketik petak sasaran atau seret dan lepas buah tersebut.",
+      "Şah: satu petak ke mana-mana arah. Vezir: sebarang jarak lurus atau silang. Kale: lurus. Fil: silang. At: huruf \"L\", melompat ke atas buah. Piyon: satu petak ke depan (dua pada langkah pertama), menangkap secara silang.",
+      "Rok: jika şah dan kale belum bergerak, petak di antaranya kosong dan şah tidak melalui ancaman syah, gerakkan şah dua petak ke arah kale; kale melompat melangkauinya.",
+      "En passant: jika piyon musuh maju dua petak dan mendarat di sebelah piyon anda, anda boleh menangkapnya secara silang di belakang pada langkah seterusnya.",
+      "Promosi: piyon yang sampai ke baris akhir menjadi vezir, kale, fil atau at; pilihan akan dibuka.",
+      "Jika şah anda diserang (syah) anda mesti hentikan ancaman itu. Jika tidak boleh, ia adalah syah mat dan permainan tamat.",
+      "Seri: pat, bahan tidak mencukupi, peraturan 50 langkah, atau kedudukan yang sama tiga kali.",
+      "Dalam senarai langkah, buah ditunjukkan sebagai simbol (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" adalah tangkapan, \"+\" syah, \"#\" mat. Butang PGN menyalin permainan."
+    ],
+    "oppTurn": "{{name}} sedang berfikir"
   }
 }

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSocial, type InboxItem } from '../net/social';
 import { useProfile } from '../net/profile';
 import { useSettings } from '../net/settings';
+import { createPiAppUrl } from '../net/piAppLink';
 import { callGame, supabase } from '../net/supabase';
 import { PlayerCardHost } from '../social/PlayerCard';
 import { TitleIcon } from '../progress/TitleBadge';
@@ -157,7 +158,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
                     name: prof?.profile?.name ?? '',
                     emoji: celebrate.data.type === 'title' ? '🏅' : celebrate.data.type === 'tournamentWon' ? '🏆' : celebrate.data.type === 'season' ? '🥇' : '⭐',
                     footer: t('share.footer'),
-                    inviteText: t('invite.shareText', { code, link: `${location.origin}/?invite=${code}` }),
+                    inviteText: t('invite.shareText', { code, link: createPiAppUrl(code) }),
                   });
                 }}
               >

@@ -16,6 +16,7 @@ import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 import { DealFx } from '../../ui/DealFx';
+import { gamePointFromClient } from '../../ui/gameCoordinates';
 
 import { Emo, EmojiText } from '../../ui/Emoji';
 type Pos = 'bottom' | 'right' | 'top' | 'left';
@@ -162,12 +163,12 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   // ---------- Surukle-birak (pointer) ----------
   const onTileDown = (e: RPointerEvent, id: string, fromSlot: number) => {
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    setDrag({ id, fromSlot, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false });
+    setDrag({ id, fromSlot, ...gamePointFromClient(e.clientX, e.clientY), startX: e.clientX, startY: e.clientY, moved: false });
   };
   const onMove = (e: RPointerEvent) => {
     if (!drag) return;
     const moved = drag.moved || Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 8;
-    setDrag({ ...drag, x: e.clientX, y: e.clientY, moved });
+    setDrag({ ...drag, ...gamePointFromClient(e.clientX, e.clientY), moved });
   };
   const onUp = (e: RPointerEvent) => {
     if (!drag) return;
@@ -229,12 +230,12 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
 
   const startPull = (e: RPointerEvent, from: 'pile' | 'discard') => {
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    setPull({ from, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false });
+    setPull({ from, ...gamePointFromClient(e.clientX, e.clientY), sx: e.clientX, sy: e.clientY, moved: false });
   };
   const movePull = (e: RPointerEvent) => {
     if (!pull) return;
     const moved = pull.moved || Math.hypot(e.clientX - pull.sx, e.clientY - pull.sy) > 8;
-    setPull({ ...pull, x: e.clientX, y: e.clientY, moved });
+    setPull({ ...pull, ...gamePointFromClient(e.clientX, e.clientY), moved });
   };
   const endPull = (e: RPointerEvent) => {
     const p = pull;

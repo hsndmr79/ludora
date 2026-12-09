@@ -3,8 +3,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   color: #f6ebd9;
   background:
     radial-gradient(90% 60% at 50% 40%, rgba(255, 196, 120, 0.12), transparent 70%),
@@ -19,7 +21,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  padding: calc(6px + var(--game-safe-top)) 8px 6px;
   background: linear-gradient(180deg, rgba(40, 24, 12, 0.95), rgba(20, 12, 6, 0.7));
   box-shadow: inset 0 -1px 0 rgba(217, 174, 79, 0.35);
   z-index: 3;
@@ -169,7 +171,7 @@
 .pool-foot {
   display: grid;
   gap: 6px;
-  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  padding: 6px 10px calc(8px + var(--game-safe-bottom));
   z-index: 3;
 }
 .pool-status {
@@ -267,7 +269,7 @@
 /* Yatay telefon: bar ve alt kisim daha ince */
 @media (max-height: 460px) {
   .pool-bar {
-    padding-top: calc(3px + env(safe-area-inset-top));
+    padding-top: calc(3px + var(--game-safe-top));
     padding-bottom: 3px;
   }
   .pool-plate .avatar {
@@ -329,4 +331,18 @@
   .pool-plate__balls { gap: 1px; }
   .mini { width: 8px; height: 8px; }
   .pool-bar .iconbtn { width: 34px; height: 34px; }
+}
+
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pool-bar {
+    padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
+  }
+  .pool-stage {
+    margin: 3px calc(8px + var(--game-safe-right)) 0 calc(8px + var(--game-safe-left));
+  }
+  .pool-foot {
+    padding-right: calc(8px + var(--game-safe-right));
+    padding-left: calc(8px + var(--game-safe-left));
+  }
 }

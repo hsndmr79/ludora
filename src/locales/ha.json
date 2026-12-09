@@ -4,6 +4,10 @@
     "preparing": "Ana shirya teburori…",
     "language": "Harshe"
   },
+  "gameAccess": {
+    "title": "Yi wasa a wayar hannu",
+    "message": "Buɗe Ludora a cikin Pi Browser ko burauzar wayar hannu don yin wasanni."
+  },
   "common": {
     "back": "Koma baya",
     "howToPlay": "Yaya ake wasa?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Rufe"
   },
-  "nav": {
-    "main": "Babban menu",
-    "home": "Wasanni",
-    "social": "Abokai",
-    "messages": "Saƙonni",
-    "shop": "Shago",
-    "profile": "Bayanan kai"
-  },
   "home": {
+    "previewNote": "Sigarar gwaji: Yanzu zaka iya horo da kwamfuta. Tebutoci tare da 'yan wasa na gaske na zuwa nan ba da dadewa ba.",
     "games": "Wasanni",
     "practice": "Atisaye",
     "inProgress": "Yana zuwa",
@@ -57,7 +54,32 @@
     "playOnline": "Yi wasa a intanet",
     "playOnlineDesc": "’Yan wasa na gaske a teburi ɗaya. Bayan daƙiƙa 120 bot suna cike kujerun da babu kowa.",
     "learn": "Yadda ake wasa",
-    "learnDesc": "Koyi dokoki mataki-mataki da hotuna"
+    "learnDesc": "Koyi dokoki mataki-mataki da hotuna",
+    "onlineIn": "{{n}} online",
+    "quickPlay": "Yi wasa yanzu",
+    "enterLobby": "Shiga zauren",
+    "batakNote": "Kowa yana yin tayi sau ɗaya; wanda ya yi tayi ne ke zaɓar koz. (Maki na cikin wasa, ba su da wani amfani na gaske.)",
+    "batakSetup": "Saitunan Batak",
+    "batakHands": "Adadin hannaye",
+    "pokerNote": "Kowa yana farawa da cire 2,000 na tebur; makafi suna tashi kowane hannaye 6. (Cire na cikin wasa, ba su da wani amfani na gaske.)",
+    "pokerSetup": "Saitunan Poker",
+    "pokerSeats": "Tebur",
+    "gameCount": "Adadin wasanni",
+    "assist": "Nau'in tebur",
+    "assistOn": "Mai taimako",
+    "assistOff": "Ba a taimaka ba",
+    "assistOnHint": "Tiles masu aiki suna haskakawa, wuraren da za a yi asara suna neman izini da farko, kuma ana gargadinka game da melds a hannunka.",
+    "assistOffHint": "Babu gargaɗi ko haske; har yanzu ana amfani da hukunci. Ga ƙwararrun 'yan wasa.",
+    "bannerAlt": "Dakin wasan Ludora: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker da Pool",
+    "deck_osmanli": "Ottoman",
+    "bilardoSetup": "Teburin Bilardo",
+    "bilardoNote": "Bilardo na mutum 2 mai ƙwallo 8. Idan babu wanda ya shiga, bot zai zauna bayan minti 2.",
+    "satrancSetup": "Teburin Satranç",
+    "satrancNote": "Satranç na mutum 2. An zabi launuka ba tare da an shirya ba; kana da daƙiƙa 40 a kowane motsi. Idan babu abokin hamayya da ya zo, bot zai zauna bayan minti 2.",
+    "satrancDesc": "Mutane 2 · daƙiƙa 40 kowane motsi",
+    "ruletSetup": "Teburin Rulet mai ninka",
+    "ruletNote": "Kowa yana zaune da maki 1,000 kuma yana yin fare akan wannan ƙafafun. Har zuwa maki 500 a kowane zagaye. Lokacin da zagayen suka ƙare, mafi girman maki zai lashe kofi. Bot suna cika wuraren da ba kowa bayan minti 2.",
+    "rights": "Dukkan Hakƙoƙi An Kiyaye su."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Buɗe da maki 101, ƙara, guji hukunci."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Gama da okey ko ma'aurata don fasa kofi mai girma."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Lashe tayin, zaɓi koz, ɗauki dabarun."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: yi yaudara kuma ka ɗauki kofi."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "Ƙwallo 8: yi nufin, saita ƙarfin, share ƙungiyar ku kuma nutsar da 8."
+    },
+    "rulet": {
+      "name": "Rulet mai ninka",
+      "desc": "Rulet na Turai + walƙiya: har zuwa 500x akan lambobin sa'a."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Yi wasa da abokan hamayya na kan layi ko kwamfuta a mataki 3."
     }
   },
-  "gate": {
-    "welcome": "Barka da zuwa Ludora!",
-    "intro": "Yi wasan Pişti, Tavla, Okey da 101 Okey tare da Pioneers daga ko’ina a duniya.",
-    "adult": "Ludora na masu shekaru 18 zuwa sama ne kaɗai.",
-    "noGambling": "Babu caca: babu wasan da ake ci ko rasa kuɗi na gaske ko Pi.",
-    "chips": "Ba za a iya sayan chip ba, ko canza shi zuwa Pi ko kuɗi, ko tura shi ga wani.",
-    "acceptTerms": "Na karanta kuma na yarda da",
-    "acceptPrivacy": "Na karanta kuma na yarda da",
-    "continue": "Yarda kuma ci gaba"
+  "pisti": {
+    "you": "Kai",
+    "yourTeam": "Ƙungiyar ku",
+    "otherTeam": "Abokan hamayya",
+    "target": "Manufa",
+    "deck": "Daras",
+    "emptyPile": "Babu komai a wuri",
+    "pisti": "PİŞTİ",
+    "taken": "Wadanda aka ɗauka",
+    "tapAgain": "Danna sake domin bugawa",
+    "yourTurn": "Lokacinka",
+    "waiting": "{{name}} yana bugawa…",
+    "gameOver": "An gama wasan",
+    "handOver": "An gama hannu {{n}}",
+    "youWon": "Ka yi nasara! 🎉",
+    "winnerIs": "Wanda ya yi nasara: {{name}}",
+    "playAgain": "Sake bugawa",
+    "nextHand": "Hannu na gaba",
+    "rulesTitle": "Yadda ake buga Pişti",
+    "rules": [
+      "Ana sanya katin 4 a tsakiya (na sama yana kallon sama) kuma kowane ɗan wasa yana samun katin 4. Idan hannaye suka ƙare, ana sake rabawa daga daras.",
+      "A lokacinka, buga katin ɗaya. Idan ya yi daidai da katin da ke sama a tsakiya, ka ɗauki dukkan tarin.",
+      "Jack (J) yana ɗaukar dukkan tarin a kowane lokaci.",
+      "Ɗaukar katin ɗaya mai daidaitaccen lamba shine PİŞTİ: maki 10. Jack a kan Jack ɗaya: maki 20.",
+      "Maki: kowane Ace da kowane Jack 1, Ten na Diamonds 3, Two na Clubs 2. Bangaren da ke da katunan fiye da kowa yana samun 3.",
+      "Idan daras ta ƙare, ɗan wasa na ƙarshe da ya ɗauka zai karɓi sauran katunan.",
+      "Bayan adadin hannaye da aka zaɓa (1, 3, 5, 9 ko 13), bangaren da ke da mafi yawan maki zai yi nasara.",
+      "Shawara: katunan da za su iya ɗauka suna ɗan haskakawa. Danna katin sau ɗaya don ɗaga shi, sannan danna kuma domin bugawa."
+    ],
+    "leaveTitle": "Bar teburin?",
+    "leaveText": "Ba za a adana ci gaban wannan wasan na motsa jiki ba.",
+    "leave": "Barin",
+    "score": {
+      "cards": "Katuna",
+      "aces": "Aces",
+      "jacks": "Jacks",
+      "tenOfDiamonds": "10 na Diamonds",
+      "twoOfClubs": "2 na Clubs",
+      "majority": "Mafi yawan katuna",
+      "pistiPoints": "Pişti",
+      "hand": "Wannan hannun",
+      "total": "Jimla"
+    }
   },
-  "blocked": {
-    "ageTitle": "An hana shiga",
-    "age": "An hana ku izinin shiga waɗannan wasannin saboda shekarunku ba su kai 18 ba.",
-    "suspendedTitle": "An dakatar da asusunka na ɗan lokaci",
-    "suspended": "An dakatar da asusunka na ɗan lokaci saboda halin da ya saɓa wa ƙa’idodin al’umma.",
-    "reasonHint": "Zai buɗe da kansa idan lokacin ya ƙare.",
-    "appeal": "Idan kana ganin kuskure ne, aika ƙara:",
-    "send": "Aika ƙara",
-    "appealSent": "An karɓi ƙararka, za a duba ta nan ba da daɗewa ba."
+  "tavla": {
+    "you": "Kai",
+    "bot": "Bot",
+    "botName": "Tavla Bot",
+    "pip": "Matakan da suka rage",
+    "matchTo": "Wasa zuwa wasa {{n}}",
+    "roll": "Jefa zar",
+    "undo": "Koma baya",
+    "pickChecker": "Taɓa wani pul, sannan wurin da kake son kai shi. Taɓa sau biyu domin motsa shi da babban zar.",
+    "pickTarget": "Taɓa wurin da zaka je",
+    "botThinking": "Bot yana tunani…",
+    "opening": "Zarin farko: Kai {{me}} – Bot {{bot}}. {{who}} suka fara!",
+    "youPass": "Babu wurin motsawa, an ba wani dama.",
+    "botPass": "Bot ba shi da wurin motsawa, yanzu dama ce taka.",
+    "rotateHint": "Domin jin daɗin wasan, juya wayarka zuwa yanayin kwance.",
+    "gameOver": "An gama wasa {{n}}",
+    "matchOver": "An gama wasan",
+    "youWonGame": "Ka ci wannan wasan!",
+    "botWonGame": "Bot ne ya ci wannan wasan.",
+    "mars": "MARS! (Maki 2)",
+    "youWonMatch": "Ka ci wasan! 🏆",
+    "botWonMatch": "Bot ne ya ci wasan.",
+    "nextGame": "Wasa na gaba",
+    "rulesTitle": "Yadda ake buga Tavla (backgammon)",
+    "rules": [
+      "Kowane ɗan wasa yana da pul 15. Kawo dukansu gidan ka ka kuma cire su. Gidanka shi ne wurare 6 da ke gefen dama a ƙasa (a gefen hagu idan wayar tana tsaye).",
+      "Jefa zar a lokacin ka kuma motsa pul ɗinka gwargwadon lambobin da suka fito. Idan zar iri ɗaya ta fito (misali 4-4) za ka buga sau huɗu.",
+      "Ba za ka iya sauka a wurin da abokin hamayyarka ke da pul 2 ko fiye ba.",
+      "Sauka a kan guda ɗaya na abokin hamayya yana fitar da shi; yana zuwa tsakiya kuma dole ne ya sake shiga kafin mai shi ya iya motsa wani abu.",
+      "Dole ne ka yi amfani da zar da yawa gwargwadon yiwuwa. Idan za a iya buga ɗaya ne kaɗai, dole ne a yi amfani da wadda ta fi girma.",
+      "Da zaran duk pul ɗinka sun shiga gida za ka iya fara cire su.",
+      "Cire duk pul ɗinka kafin abokin hamayya ya cire ko guda ɗaya shi ne MARS wanda ya kai maki 2.",
+      "Wanda ya fara kaiwa ga maki da aka zaɓa (3, 5 ko 7) shi ne zai ci wasan.",
+      "Yadda ake motsawa: taɓa pul, sannan taɓa wurin da kake son zuwa wanda ke haske. Ka yi kuskure? Danna \"Koma baya\"."
+    ],
+    "openingVs": "Zarin farko: Kai {{me}} – {{oppName}} {{opp}}. {{who}} suka fara!",
+    "oppPass": "{{name}} ba shi da wurिन motsawa, yanzu dama ce taka.",
+    "oppPlaying": "{{name}} yana taka wa…",
+    "wonGameBy": "{{name}} ne ya ci wannan wasan.",
+    "wonMatchBy": "{{name}} ne ya ci wasan."
+  },
+  "okey": {
+    "you": "Kai",
+    "modeClassic": "Classic Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Hannu {{n}}",
+    "chips": "gurɓi",
+    "pointsN": "maki {{n}}",
+    "tilesN": "tawul {{n}}",
+    "pile": "Diyar zana",
+    "indicator": "Alama",
+    "pot": "Kasko",
+    "discardHere": "Zubar a nan",
+    "waiting": "{{name}} yana taka leda...",
+    "drawHint": "Danna sau biyu a kan biyar ko kuma kan dutse da ke ƙasa a hagu",
+    "discardHint": "Danna dutse sau biyu domin zubad da shi, ko kuma jawo shi zuwa ƙasa a dama",
+    "discardHint2": "Latsa \"Zubad\" ko kuma danna kusurwar ƙasa a dama",
+    "canFinish": "Hannunka ya cika! Jawo dutsen da ke haskakawa zuwa tsakiya ko kuma ka zaɓa ka latsa \"Gama\"",
+    "dropToFinish": "Jawo dutse nan domin gamawa",
+    "notComplete": "Hannunka bai gama cika ba tukuna.",
+    "arrangeRuns": "Tsara jerin gwano",
+    "arrangePairs": "Tsara ma'aurata",
+    "show": "Nuna alama",
+    "discard": "Zubar",
+    "finish": "Gama",
+    "shown": "{{name}} ya nuna alamar!",
+    "handOver": "Hannu {{n}} ya ƙare",
+    "gameOver": "An gama wasa",
+    "drawHand": "Tulin ya ƙare, hannun ya zama babu mai nasara.",
+    "youFinished": "Ka gama hannun! 🎉",
+    "finishedBy": "{{name}} ya gama hannun.",
+    "potWon": "{{name}} ya ci kasko: {{n}} kwabe",
+    "youWonGame": "Ka lashe wasan! 🏆",
+    "wonGame": "{{name}} ya lashe wasan.",
+    "kind": {
+      "normal": "Gama na yau da kullum: wasu −2",
+      "okey": "Gama ta hanyar zubar da okey: wasu −4",
+      "pairs": "Gama da ma'aurata: wasu −4",
+      "pairsOkey": "Ma'aurata + zubar da okey: wasu −8"
+    },
+    "rulesTitle": "Yadda ake buga Okey",
+    "rulesTitleCanak": "Yadda ake buga Çanak Okey",
+    "rules": [
+      "Akwai duwatsu 106: launuka 4 (ja, baƙi, shudi, rawaya) masu lambobi 1–13, kowanne launuka biyu, da kuma ƙarin ƙarya 2. Kowanne launi yana da nasa ƙaramin siffa don 'yan wasa masu matsalar bambanta launi.",
+      "Dutsen da ke sama da alama (launi ɗaya, lamba+1) shine OKEY (joker) kuma yana iya zama madadin kowane dutse. Jocan ƙarya (dutsen siffar clover) yana tsayawa ga dutsen okey kansa.",
+      "Ɗan wasan da ya fara yana samun duwatsu 15, sauran kuma 14. A zagayenka ka ɗauka daga tsakiya ko ka ɗauki dutsen ƙarshe da ɗan wasan da ke hagu da kai ya zubar, sa'an nan ka zubar da ɗaya.",
+      "Shirya duwatsunka 14 zuwa rukuni: jerin gwano (launi ɗaya, aƙalla 3 a jere; an yarda da 12-13-1) ko ƙungiyoyi (lamba ɗaya, launuka daban-daban, duwatsu 3 ko 4). Haka kuma za ka iya gamawa da naubi 7.",
+      "Lokacin da hannunka ya cika, zubar da dutsenka na ƙarshe zuwa tsakiya don gamawa. Gamawa ta hanyar zubar da okey ko da ma'aurata yana ba da ƙarin maki.",
+      "Idan kana riƙe da kwafin dutsen alama, latsa \"Nuna alama\" a zagayenka na farko don samun kari.",
+      "Kowa yana farawa da maki 20; lokacin da wani ya gama, sauran suna rasa maki. Lokacin da kowa ya kai 0 wasan yana ƙarewa kuma mafi girman maki ya ci nasara.",
+      "Istaka: jawo duwatsu duk inda kake so. \"Tsara jerin gwano\" da \"Tsara ma'aurata\" suna tsara su ta atomatik."
+    ],
+    "rulesCanak": [
+      "A Çanak Okey kowa yana saka kaso ɗaya a cikin kasko a farkon kowane hannu.",
+      "Gama da Okey ta tile ko tare da ma'aurata zai fashe çanak kuma zai lashe duka. Nuna alama zai ba da rabin.",
+      "Bayan gama na yau da kullum (ko lokacin da tarin ya ƙare) çanak za ta wuce zuwa gaba kuma mai ninka zai tashi: ×2, ×3… har zuwa ×5. Duk wanda ya fashe çanak zai kuma ɗauki rabon × (mai ninka − 1) daga kowane abokin adawa.",
+      "Ma'aurata + okey zai ɗauki ƙarin rabo guda ɗaya daga kowane abokin adawa. Jefa okey yana kashe rabo ɗaya a cikin çanak.",
+      "Launi okey: idan kowane tile a cikin hannunka da aka gama launi ɗaya ne da alamar, an ninka abin da ka ci sau biyu.",
+      "Wasan zai ƙare lokacin da wani ya faɗi zuwa maki 0; ɗan wasan da yake da mafi yawan tsabar kuɗi zai yi nasara."
+    ],
+    "dblDraw": "Danna sau biyu a kan tarin domin ka ja",
+    "dblTake": "Danna sau biyu a kan tile ɗin da aka jefa domin ka ɗauka",
+    "okeyArrived": "★ Ka sami okey!",
+    "okeyArrived2": "★★ Ka sami okey biyu!"
+  },
+  "o101": {
+    "handOf": "Hannu {{n}} / {{total}}",
+    "score": "maki {{n}}",
+    "noMelds": "Babu wanda ya buɗe tukuna. Za a ga melds da aka buɗe a nan.",
+    "drawHint": "Danna sau biyu a tarin, ko tile a hagu na ƙasa (idan kawai za ka yi amfani da shi yanzu)",
+    "mustUseHint": "Dole ne ka yi amfani da tile ɗin da aka ɗauka (shuɗi) a cikin meld a wannan zagayen ko ka mayar da shi",
+    "openHint": "Melds a kan istaka: maki {{n}}. Kana buƙatar 101 domin ka buɗe.",
+    "playHint": "Ajiye melds, ƙara zuwa melds a kan tebur, sannan ka jefa",
+    "open": "Buɗe ({{n}})",
+    "openPairs": "Buɗe ma'aurata ({{n}})",
+    "lay": "Ajiye meld",
+    "return": "Mayar",
+    "discardPenalty": "Jefa (+101 azabtarwa!)",
+    "opened": "{{name}} ya buɗe: maki {{n}}",
+    "openedPairs": "{{name}} ya buɗe da ma'aurata",
+    "penaltyMsg": "{{name}} ya jefa tile mai amfani ko okey: azabtarwa ta +101",
+    "swapPenalty": "{{name}} ya ɗauki okey daga teburin! +101 ga ɗan wasan da ya sanya shi",
+    "pileOut": "Tarin ya ƙare; babu wanda ya gama.",
+    "normalFinish": "Gama na yau da kullum",
+    "okeyFinish": "An gama ta hanyar jefa okey (×2)",
+    "pairsFinish": "An gama da ma'aurata (×2)",
+    "elden": "An gama a lokaci guda (×2)",
+    "thisHand": "Wannan hannun",
+    "penalty": "Azabtarwa",
+    "total": "Jimla",
+    "teamWon": "Ƙungiyar ka ta yi nasara! 🏆",
+    "teamLost": "Ɗayar ƙungiyar ce ta yi nasara.",
+    "err": {
+      "invalidMeld": "Ɗaya daga cikin melds a kan istaka marar inganci ce. Bar tazara tsakanin melds.",
+      "notEnough": "Kana buƙatar aƙalla maki 101 domin ka buɗe.",
+      "invalidPair": "Ɗaya daga cikin ma'auratan marar inganci ce.",
+      "notEnoughPairs": "Kana buƙatar aƙalla ma'aurata 5 domin buɗewa da ma'aurata.",
+      "mustUse": "Yi amfani da tile ɗin da aka ɗauka tukuna ko ka mayar da shi.",
+      "cannotAttach": "Ba za a iya ƙara wannan tile din zuwa ga wannan nau'in ba."
+    },
+    "rulesTitle": "Yadda ake buga 101 Okey",
+    "rules": [
+      "Kowane ɗan wasa yana samun tiles 21, wanda ya fara yana samun 22. Mai nuni, okey da ƙarya joker suna aiki kamar yadda suke a Okey.",
+      "A lokacinka, ja tile daga tsakiya. Kana iya ɗaukar tile ɗin da ɗan wasan da ke hannun hagu ya jefar idan kawai za ka yi amfani da shi a cikin nau'i a wannan zagayen (idan ba haka ba \"Mayar da shi\").",
+      "Don buɗewa, shirya nau'ikan tiles ɗinka a kan istaka tare da tazara a tsakaninsu sannan ka danna \"Buɗe\". Dole ne nau'ikan su kai aƙalla 101 (okey yana ƙidaya azaman tile ɗin da yake maye gurbinsa). Ko kuma buɗe da aƙalla nau'i biyu-biyu 5.",
+      "Jerin launuka ɗaya: aƙalla 3 a jere (ba a yarda da 12-13-1 a cikin 101 ba). Rukuni: lamba ɗaya, launuka dabam-dabam, tiles 3 ko 4.",
+      "Bayan buɗewa, zaɓi tiles ka danna \"Saka nau'i\", ko ka zaɓi tile guda ɗaya ka taɓa wani nau'i a kan tebur don ƙara shi. 'Yan wasan da suka buɗe da nau'i biyu-biyu za su iya saka nau'i biyu-biyu da ƙara tiles ne kawai.",
+      "Kana iya ɗaukar okey daga nau'in tebur ta hanyar maye gurbinsa da ainihin tile ɗin; ɗan wasan da ya sanya okey yana samun +101.",
+      "Azabtarwa (+101): jefar da tile ɗin da za a iya ƙarawa zuwa ga nau'in tebur, jefar da okey. Babu azaba ga tile ɗin da ya ƙare.",
+      "Wanda ya ƙare yana samun −101. 'Yan wasan da ba su taɓa buɗewa ba suna samun +202. 'Yan wasan da suka buɗe suna samun tiles ɗin da suka rage a hannu (okey 101, masu buɗe nau'i biyu-biyu ×2). Ƙarewa da okey, tare da nau'i biyu-biyu, ko a lokaci guda yana ninka maki biyu.",
+      "Bayan adadin hannayen da aka zaɓa, MAPI MUSHROOM (MAFI ƘANƘANTA) gabaɗaya shine mai nasara. A yanayin abokan haɗin gwiwa, abokin wanda ya ƙare yana samun 0 a wannan hannun."
+    ],
+    "dblPenalty": "Jefar da wannan tile din na kawo azaba. Yi amfani da maɓallin da ke ƙasa idan har yanzu kana so.",
+    "layRack": "Saka Nau'i a Tebur ({{n}})",
+    "layRackPairs": "Saka Nau'i Biyu-Biyu ({{n}})",
+    "warnMelds": "Kana da wani nau'i da za ka iya saka a tebur",
+    "warnPairs": "Kana da nau'i biyu-biyu da za ka iya saka a tebur",
+    "warnAttach": "{{n}} daga cikin tiles ɗinka suna dacewa da nau'ikan da ke tebur — kada ka jefar da su!",
+    "penTitle": "Tile na azabtarwa!",
+    "penAttach": "Wannan tile ɗin yana dacewa da wani nau'i a tebur. Jefar da shi yana jawo maki 101 na azabtarwa.",
+    "penOkey": "Wannan tile ɗin shine okey. Jefar da shi yana jawo maki 101 na azabtarwa.",
+    "penConfirm": "Jefar duk da haka (+101)",
+    "openHintPlain": "Shirya nau'ikan tiles ɗinka kuma ka buɗe a 101 ko nau'i biyu-biyu 5.",
+    "openPlain": "Buɗe Hannu"
+  },
+  "online": {
+    "title": "Zauren intanet",
+    "unavailable": "Wasan intanet ba ya samuwa a yanzu.",
+    "authFailed": "An kasa shiga. Duba haɗin intanet ɗinka.",
+    "failed": "Wani abu ya tafi ba da daidai ba, don Allah sake gwadawa.",
+    "roomGone": "Wannan teburin babu shi kuma ko kuma ya cika.",
+    "yourName": "Sunanka a teburin",
+    "namePh": "misali Alex",
+    "guestNote": "Kana yin wasa a matsayin baƙo a yanzu. Lokacin da aka ƙara shiga ta Pi, asusunka zai yi amfani da sunan mai amfani na Pi.",
+    "continue": "Ci gaba",
+    "hello": "Sannu {{name}}!",
+    "changeName": "Canza suna",
+    "createTable": "Ƙirƙiri tebur",
+    "create": "Ƙirƙira",
+    "openTables": "Tebura a buɗe",
+    "loading": "Ana lodi…",
+    "noTables": "Babu tebura a buɗe a yanzu. Ƙirƙiri ɗaya kuma bar wasu su shiga!",
+    "tableOf": "Teburin {{name}}",
+    "join": "Shiga",
+    "testTip": "Shawara: don gwadawa kai kadai, zauna a tebur ɗaya daga wayarka da kwamfutarka.",
+    "botsAfter": "Ƴan wasan da ba su zo cikin minti 2 ba za a maye gurbinsu da bot.",
+    "waitingPlayers": "Ana jiran ƴan wasa",
+    "emptySeat": "Kujera a bude",
+    "botsIn": "Bot za su cika kujerun da ba kowa a ciki cikin s {{n}}",
+    "startingNow": "Ana fara wa…",
+    "leaveTable": "Bar teburin",
+    "backToLobby": "Koma babban zaure",
+    "leaveText": "Idan ka tafi, wani bot zai zauna a kujerarka.",
+    "moveFailed": "Ba a tura motsin ba; an sabunta teburin.",
+    "nextHandSoon": "Hannun da ke gaba zai fara ba da dadewa ba… {{n}}",
+    "sec": "s",
+    "quick": "Wasan gaggawa",
+    "tab": {
+      "tables": "Teburai",
+      "players": "Ƴan wasa",
+      "chat": "Tattaunawa"
+    },
+    "private": "Tebur mai kalmar sirri",
+    "privateHint": "Mutanen da suka san kalmar sirri ne kawai za su iya shiga",
+    "passwordPh": "Kalmar sirri mai lamba 4–8",
+    "passwordTitle": "Kalmar sirrin tebur",
+    "allowSpec": "A buɗe yake ga masu kallo",
+    "sortFriends": "Abokai",
+    "sortLevel": "Mataki",
+    "noPlayers": "Babu sauran ƴan wasa a wannan ɗakin a yanzu.",
+    "playing": "Ana wasa",
+    "idle": "Babu abin da yake yi",
+    "newTable": "{{name}} ya buɗe sabon tebur!",
+    "showTables": "Duba teburai",
+    "new": "Sabon",
+    "inviteExpired": "Wannan teburin yana buƙatar kalmar sirri, ko kuma gayyatarka ta ƙare.",
+    "inviteSalon": "Gayyaci ƴan wasa daga zauren",
+    "inviteSalonHint": "Ɗan wasan zai sami sanarwa. Taɓa “Shiga” zai sanya su a teburinka.",
+    "noPlayersToInvite": "Babu kowa a zauren da za a iya gayyata a yanzu.",
+    "invite": "Gayyato",
+    "invited": "An tura",
+    "inviteSlow": "Gayyata sun yi yawa ga wannan ɗan wasan, jira kaɗan.",
+    "inviteBlocked": "Ba za ka iya gayyatar wannan ɗan wasan ba.",
+    "freeSeat": "Babu kowa",
+    "tableFull": "Cike yake",
+    "playingNow": "Ana wasa",
+    "watch": "Kallo",
+    "onlineNow": "{{n}} a cikin zauren",
+    "onlineNone": "Babu kowa a zauren a yanzu",
+    "allPlayers": "Duka",
+    "sumPlaying": "teburai suna wasa",
+    "sumWaiting": "teburai na jiran ƴan wasa",
+    "sitHere": "Zauna",
+    "botsInMin": "Bot za su ɗauki kujerun da ba kowa a ciki a {{t}}",
+    "spectatorsOn": "A buɗe yake ga masu kallo",
+    "spectatorsOff": "An rufe ga masu kallo",
+    "turnBadge": "LOKACINKA",
+    "readyTitle": "Teburin ya cika! Fara wasan?",
+    "readyStart": "Fara",
+    "readyWaiting": "Kana shirye, ana jiran sauran",
+    "readyHint": "Wasan yana farawa da zaran kowa ya taɓa “Fara”. In ba haka ba zai fara da kansa idan lokaci ya ƙare.",
+    "starting": "Ana farawa",
+    "oppLeft": "Abokin karawarka ya bar teburin, ka yi nasara sakamakon hakan!",
+    "awayBack": "An katse haɗin ka; wani bot ne ya yi maka wasa. Kana nan a teburin.",
+    "yourTurn": "Lokacinka ne",
+    "turnOf": "Lokacin: {{name}}",
+    "filterAll": "Duka",
+    "filterFree": "A buɗe",
+    "filterFull": "Cike",
+    "noTablesFilter": "Babu teburai a cikin wannan tacewar.",
+    "tableNo": "Tebur {{n}}",
+    "table": "Tebur",
+    "stateFull": "CIKE",
+    "stateFree": "A BUƊE · Wuri/Wurare {{n}}",
+    "startWithBots": "Fara Yanzu da Bot",
+    "countdownTitle": "Teburin ya cika! Wasan yana farawa",
+    "countdownHint": "Idan wani ya tafi, ƙidayar za ta tsaya kuma teburin zai sake jiran mutane.",
+    "inviteDeclined": "{{name}} ya ƙi amincewa da gayyatar",
+    "inviteClosed": "Wannan ɗan wasan ya kashe gayyatar tebur.",
+    "invitedMany": "An tura gayyata ga ƴan wasa {{n}}",
+    "inviteSelected": "Gayyaci Waɗanda Aka Zaɓa ({{n}})",
+    "inviteAll": "Gayyaci Duka ({{n}})",
+    "invitesOff": "gayyata a rufe"
+  },
+  "profile": {
+    "title": "Bayanan martaba",
+    "guest": "Asusun baƙo (Shiga ta Pi na zuwa nan ba da jimawa ba)",
+    "level": "Mataki {{n}}",
+    "chips": "gurɓi",
+    "gems": "lu'u-lu'u",
+    "claimDaily": "Karɓi lada na yau da kullum",
+    "calendar": "Kalandar lada",
+    "chipsNote": "Gurɓi don nishaɗin cikin wasa ne kawai: ba a siyar da su, ba a mayar da su kuɗi ko Pi, ko a tura wa wasu.",
+    "nickname": "Sunan laƙabi",
+    "nickPh": "Sunanka a teburin",
+    "save": "Ajiye",
+    "saved": "An ajiye ✓",
+    "nickRules": "Haruffa 3–20; haruffa, lambobi, sarari da _ . - an yarda da su.",
+    "avatar": "Hoto mai wakiltarka",
+    "male": "Namiji",
+    "female": "Mace",
+    "err": {
+      "taken": "Wannan sunan laƙabin an riga an ɗauke shi.",
+      "profanity": "Ba a yarda da wannan sunan laƙabin ba.",
+      "chars": "Haruffa, lambobi, sarari da _ . - ne kawai aka yarda da su.",
+      "length": "Dole ne sunan laƙabi ya zama haruffa 3–20.",
+      "failed": "An kasa ajiyewa, don Allah a sake gwadawa.",
+      "countryWait": "Ana iya sauya ƙasa sau ɗaya kowace kwanaki 30.",
+      "realName": "Cikakken suna bai yi daidai ba (haruffa 3–40)."
+    },
+    "titles": "Lakabi",
+    "toNext": "Nasara {{n}} zuwa {{title}}",
+    "maxTitle": "Mafi girman lakabi!",
+    "record": "{{w}} N · {{l}} R · {{p}}%",
+    "titleNote": "Lakabi na dindindin ne. Nasara a teburin bot ba sa ƙidaya ga lakabi.",
+    "badges": "Baje kolin lambobin yabo",
+    "trophies": "Kofunan gasa",
+    "bdayMemories": "Abubuwan tunawa na ranar haihuwa",
+    "realName": "Cikakken suna (na zaɓi ne)",
+    "realNamePh": "misali Jane Smith",
+    "country": "Ƙasa",
+    "chooseCountry": "Zaɓi ƙasa",
+    "suggestCountry": "Abin da aka ba da shawarar: {{name}} — tabbatar",
+    "showFlag": "Nuna tutata",
+    "showFlagHint": "Idan a kashe yake, za a nuna alamar duniya maimakon haka",
+    "countryNote": "An ba da shawarar ƙasarka daga yankin na'urarka; ba a taɓa amfani da wurinka ba. Ana iya sauya shi sau ɗaya kowace kwanaki 30.",
+    "birthday": "Ranar haihuwata",
+    "day": "Ranar",
+    "month": "Wata",
+    "bdayNote": "Ana rana rana da wata kawai ake tambaya. Ana shigar da shi sau ɗaya ne; canza shi yana buƙatar buƙatar tallafi.",
+    "bdayChange": "Neman sauyi",
+    "uploadPhoto": "Loda hotuna",
+    "removePhoto": "Cire hoto",
+    "photoNote": "Loda naka hoton ko duk wani hoton da kake so. An rage girmansa zuwa 256×256. Idan wayarka ta nemi izinin gallery ko kyamara, danna \"Bada izini\".",
+    "photoSaved": "An adana hotonka.",
+    "photoFailed": "An kasa loda hoton.",
+    "pickGallery": "Zaɓi daga gallery",
+    "takePhoto": "Ɗauki hoto",
+    "photoRules": "Zan loda nawa hoton ko hoto ba tare da abubuwan +18 / na jima'i / tashin hankali / ƙiyayya ba. Hotunan da suka sa doka ana cire su kuma za a iya takaita asusunaj.",
+    "photoNotImage": "Wannan fayil ɗin ba hoto ba ne. Zaɓi JPG, PNG ko WEBP.",
+    "photoUnreadable": "Ba a iya buɗe wannan hoton ba (misali HEIC). Ɗauki hoton JPG ko loda hoton allo."
   },
   "daily": {
     "title": "Kyautar shiga ta wata-wata",
@@ -117,16 +509,44 @@
     "won": "Ka ci! Chip +{{n}}",
     "lost": "Ba wannan karon ba · chip −{{n}}",
     "xp": "XP +{{n}}",
-    "stake": "Kuɗin shiga teburi",
     "denied": {
       "level": "Matakinka bai kai ba tukuna. Matsakaici: 5, Gwani: 15, VIP: mataki 30 (membobin VIP suna shiga ba tare da sharaɗin mataki ba).",
       "chips": "Chip ɗinka bai isa wannan ɗaki ba. Karɓi kyautar yau da kullum, kalli talla ko yi wasa a ɗakin ƙasa."
-    }
+    },
+    "stake": "Kuɗin shiga teburi"
+  },
+  "nav": {
+    "main": "Babban menu",
+    "home": "Wasanni",
+    "social": "Abokai",
+    "messages": "Saƙonni",
+    "shop": "Shago",
+    "profile": "Bayanan kai"
   },
   "pi": {
     "login": "Shiga da Pi",
     "loginWhy": "Haɗa ci gabanka da asusun Pi ka sami alamar Pioneer da aka tabbatar.",
     "loginFailed": "Ba a iya shiga da Pi ba. Buɗe Ludora a cikin Pi Browser ka sake gwadawa."
+  },
+  "gate": {
+    "welcome": "Barka da zuwa Ludora!",
+    "intro": "Yi wasan Pişti, Tavla, Okey da 101 Okey tare da Pioneers daga ko’ina a duniya.",
+    "adult": "Ludora na masu shekaru 18 zuwa sama ne kaɗai.",
+    "noGambling": "Babu caca: babu wasan da ake ci ko rasa kuɗi na gaske ko Pi.",
+    "chips": "Ba za a iya sayan chip ba, ko canza shi zuwa Pi ko kuɗi, ko tura shi ga wani.",
+    "acceptTerms": "Na karanta kuma na yarda da",
+    "acceptPrivacy": "Na karanta kuma na yarda da",
+    "continue": "Yarda kuma ci gaba"
+  },
+  "blocked": {
+    "ageTitle": "An hana shiga",
+    "age": "An hana ku izinin shiga waɗannan wasannin saboda shekarunku ba su kai 18 ba.",
+    "suspendedTitle": "An dakatar da asusunka na ɗan lokaci",
+    "suspended": "An dakatar da asusunka na ɗan lokaci saboda halin da ya saɓa wa ƙa’idodin al’umma.",
+    "reasonHint": "Zai buɗe da kansa idan lokacin ya ƙare.",
+    "appeal": "Idan kana ganin kuskure ne, aika ƙara:",
+    "send": "Aika ƙara",
+    "appealSent": "An karɓi ƙararka, za a duba ta nan ba da daɗewa ba."
   },
   "legal": {
     "menu": "Doka",
@@ -141,23 +561,348 @@
     "app": "Manhaja",
     "account": "Asusu",
     "sound": "Sautuka",
+    "soundHint": "Sautunan kati, zar, pul da tile",
     "reduceMotion": "Rage motsi",
+    "reduceMotionHint": "Ya fi santsi a tsofaffin wayoyi",
     "lightTheme": "Jigo mai haske",
+    "lightThemeHint": "Jigon duhu shine tsoho",
     "tips": "Shawarwari",
+    "tipsHint": "Maɓallin shawara da darussa a teburin motsa jiki",
     "globalBanners": "Sanarwa na gaba ɗaya",
+    "globalBannersHint": "Bikin ranar haihuwa da manyan tutocin kyauta",
     "pranks": "Martanin wasa",
-    "delete": "Goge asusuna"
+    "pranksHint": "Idan a kashe yake, babu wanda zai iya turo muku da martanin barkwanci",
+    "piLinked": "An haɗa shi da asusun Pi: {{name}}",
+    "guestNote": "Kuna wasa a matsayin baƙo. Shiga Pi zai buɗe da zarar aikace-aikacen yana kan Pi.",
+    "delete": "Goge asusuna",
+    "deleteWarn": "Ana aiwatar da buƙatar ku cikin kwanaki 30 kuma zaku iya soke ta a wannan lokacin. Chips, lu'lu'u, badges da abokai an goge su har abada.",
+    "deleteConfirm": "Ee, share",
+    "deletePending": "An karɓi buƙatar sharewarka kuma za a kammala ta cikin kwanaki 30.",
+    "deleteCancel": "Soke buƙatar sharewa",
+    "publicLinks": "Hanyar haɗin yanar gizo ta jama'a:"
+  },
+  "privacy": {
+    "title": "Sirri",
+    "friendReq": "Wa zai iya turo min buƙatun abokantaka?",
+    "req_all": "Kowa",
+    "req_fof": "Abokan abokai",
+    "req_none": "Babu kowa",
+    "hideOnline": "Ƙulla matsayi na na kan layi",
+    "hideOnlineHint": "Ba za ku bayyana a cikin jerin 'yan wasan ɗaki ba",
+    "hideChips": "Boye ma'aunin chip na",
+    "hideChipsHint": "An boye ma'aunin ku akan katin ɗan wasan ku",
+    "handWatch": "Abokai za su iya kallon hannuna",
+    "handWatchHint": "Abokan da ke son koyo za su iya kallon wasanku kai tsaye",
+    "nickOnly": "Nuna kawai sunan barkwanci na ga wasu",
+    "nickOnlyHint": "Cikakken sunanka yana da sirri",
+    "birthdayBanner": "Sunan sunana sunana sunana sunana sunana sunana suna sunana sunana sunana sunana sunana sunana sunana sunana sunana sunana suna",
+    "birthdayBannerHint": "Kuna bayyana a cikin tutar bikin duniya",
+    "invites": "Gayyata ta tebur",
+    "inv_all": "Kowa",
+    "inv_friends": "Abokai kawai",
+    "inv_none": "A kashe",
+    "invitesHint": "Idan a kashe, babu wanda zai iya gayyatarka zuwa tebur; kun nuna kamar \"gayyatar a kashe\" a cikin jerin gayyata."
   },
   "chat": {
     "title": "Hira",
+    "table": "Tattaunawar tebur",
+    "lobby": "Tattaunawar shiga",
+    "salon": "{{salon}} tattaunawar ɗaki",
+    "spectators": "Tattaunawar masu kallo",
+    "open": "Buɗe tattaunawa",
+    "empty": "Babu saƙo tukuna. Kai ka fara gaisuwa!",
     "placeholder": "Rubuta saƙo…",
     "send": "Aika",
-    "empty": "Babu saƙo tukuna. Kai ka fara gaisuwa!",
-    "translate": "Fassara"
+    "readOnly": "Masu kallo ba za su iya rubuta a cikin tattaunawar wasan ba.",
+    "translate": "Fassara",
+    "noTranslate": "Fassara babu yanzu.",
+    "err": {
+      "muted": "An rufe tattaunawar ku na ɗan lokaci.",
+      "slow": "Yi sannu a hankali.",
+      "length": "Saƙon yayi tsawo sosai.",
+      "channel": "Ba za ku iya rubuta a cikin wannan tattaunawar ba.",
+      "failed": "Ba a iya aika saƙon ba."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Aika kyauta",
+    "profile": "Bayanan martaba"
+  },
+  "card": {
+    "title": "Katin ɗan wasa",
+    "verified": "Tabbataccen Pioneer",
+    "hiddenFlag": "Ƙasa ta ɓoye",
+    "online": "Kan layi",
+    "offline": "Baya kan layi",
+    "fairPlay": "Wasan adalci {{n}}",
+    "won": "Ya yi nasara",
+    "lost": "Ya ɓace",
+    "topGifts": "Yawancin kyaututtukan da aka karɓa",
+    "addFriend": "Ƙara aboki",
+    "requestSent": "An aika buƙata",
+    "accept": "Karɓa",
+    "friends": "Abokai",
+    "message": "Saƙo",
+    "msgNeedsFriend": "Kuna buƙatar zama abokai don aika saƙonni.",
+    "gift": "Kyauta / martani",
+    "invite": "Gayyato zuwa tebur",
+    "invited": "An aika gayyata.",
+    "block": "Tace",
+    "unblock": "Cire buloka",
+    "report": "Rauhi",
+    "err": {
+      "blocked": "Ba za ku iya hulɗa da wannan ɗan wasan ba.",
+      "closed": "Wannan ɗan wasan ba ya karɓar buƙatun abokantaka.",
+      "fof": "Wannan ɗan wasan kawai yana karɓar buƙatun daga abokan abokai.",
+      "toomany": "Kuna da buƙatun da ke jiran aiki da yawa.",
+      "norequest": "Ba a samun buƙatar ba.",
+      "slow": "Da fatan za a jira ɗan lokaci.",
+      "failed": "Ayyukan sun gaza.",
+      "notHost": "Mai tebur ne kawai zai iya aika gayyata."
+    }
+  },
+  "report": {
+    "title": "Rahoton {{name}}",
+    "note": "Ƙaramin bayani (na zaɓi)",
+    "send": "Aika rahoton",
+    "private": "Rahoton ku na sirri ne; ba a taɓa gaya wa ɗayan ɗan wasan wanda ya kai musu rahoto ba. Ana haɗa saƙonni masu alaƙa ta atomatik azaman shaida.",
+    "safety": "Idan kuna jin kuna cikin tsanani sosai, da fatan za a kira lambar gaggawa ta gida nan take.",
+    "thanks": "Na gode. Za a sake duba rahotonku.",
+    "limited": "An taƙaita rahoton ku na ɗan lokaci.",
+    "cat": {
+      "sexual_harassment": "Cin zarafin jima'i ko hari",
+      "sexual_abuse": "Zagin jima'i",
+      "minor_inappropriate": "Halaye marasa dace ga ƙarami",
+      "underage": "Wannan mai amfani yana ƙasa da shekaru 18",
+      "threat": "Barazana",
+      "blackmail": "Baƙar fata",
+      "fraud": "Zamba",
+      "hate": "Maganar ƙiyayya",
+      "insult": "Zagi / zagi",
+      "cheating": "Yaudara",
+      "photo": "Hoto mara dace",
+      "other": "Wani"
+    }
+  },
+  "gift": {
+    "title": "Kyauta don {{name}}",
+    "note": "Ana kashe lu'lu'u; mai karɓa ba ya karɓar lu'lu'u ko chips.",
+    "cardNote": "Ƙaramin bayani (na zaɓi)",
+    "sent": "An aika kyautar ku zuwa {{name}}!",
+    "tab": {
+      "treat": "Abincin da aka ba da",
+      "love": "Soyayya",
+      "show": "Nunawa",
+      "prank": "Barkwanci",
+      "birthday": "Ranar haihuwa"
+    },
+    "err": {
+      "noGems": "Babu isassun lu'lu'u.",
+      "slow": "Kuna iya aika wa ɗan wasa guda ɗaya kowane daƙiƙa 10.",
+      "noPranks": "Wannan ɗan wasan ya kashe martanin barkwanci.",
+      "blocked": "Ba za ka iya tura kyauta ga wannan ɗan wasan ba.",
+      "between": "Yayinda kuke kallon hannu, za ku iya tura kyaututtuka tsakanin hannaye.",
+      "failed": "An kasa turawa."
+    },
+    "tea": "Shayi",
+    "coffee": "Kofi",
+    "water": "Ruwa",
+    "cocoa": "Chocolate mai zafi",
+    "juice": "Ruwan 'ya'yan itace",
+    "lemonade": "Lemo",
+    "cookie": "Kuki",
+    "icecream": "Kankara mai daɗi",
+    "chocolate": "Chocolate",
+    "cake": "Kek",
+    "pizza": "Yankan pizza",
+    "fruit": "Farantin 'ya'yan itace",
+    "caketray": "Kwanon kek",
+    "rose": "Furen rose",
+    "heart": "Zuciya",
+    "applause": "Tafi",
+    "bravo": "Kyautar ƙwarewa",
+    "bouquet": "Taron furanni",
+    "medal": "Lambar yabo",
+    "trophy": "Kofi",
+    "fireworks": "Wutar batir",
+    "crown": "Rawani",
+    "diamondShow": "Nunin lu'u-lu'u",
+    "punch": "Glove na dambe",
+    "pillow": "Yaƙin matashi",
+    "tomato": "Tumatir",
+    "splash": "Fesa ruwa",
+    "zzz": "Bacoci zzz",
+    "turtle": "Kunkuru",
+    "clock": "Zo mu yi wasa!",
+    "rooster": "Zakara",
+    "bdayCard": "Katin gaisuwa mai suna",
+    "bdayBalloons": "Taron balloon mai suna",
+    "bdayCake": "Kek din ranar haihuwa mai suna",
+    "bdayFlowers": "Taron furanni",
+    "bdayFireworks": "Wutar batir mai suna",
+    "queenCrown": "Rawanin Sarauniya",
+    "kingCrown": "Rawanin Sarki",
+    "goldThrone": "Karagar Zinariya",
+    "starSky": "Sararin Samaniya Mai Tawagar Taurari"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Abokai",
+      "requests": "Buƙatun",
+      "search": "Nema",
+      "lobby": "Dakin jiran",
+      "invite": "Gayyato",
+      "blocked": "Wadanda aka rufe"
+    },
+    "none": "Babu abokai tukuna. Taɓa ’yan wasan da kuka haɗu a tebur domin ƙara su.",
+    "inGame": "A cikin wasa",
+    "incoming": "Buƙatun da suka shigo",
+    "outgoing": "Buƙatun da aka tura",
+    "noRequests": "Babu buƙatun da ke jiran amsa.",
+    "decline": "Ƙi",
+    "cancel": "Janye",
+    "searchPh": "Sunan barkwanci ko sunan mai amfani na Pi",
+    "search": "Nema",
+    "notFound": "Ba a sami ’yan wasa ba.",
+    "noBlocked": "Ba ka rufe kowa ba.",
+    "birthdayToday": "Ranar haihuwa yau: {{names}}",
+    "onlineList": "A kan layin yanar gizo",
+    "offlineList": "Ba a kan layin yanar gizo ba",
+    "noneOnline": "Babu abokan da ke kan layin yanar gizo yanzu.",
+    "noneOffline": "Duk abokanka suna kan layin yanar gizo.",
+    "whereSalon": "Dakin hutu na {{salon}}",
+    "waitingAtTable": "yana jiran ’yan wasa",
+    "playing": "yana wasa",
+    "whereSocial": "A shafin sada zumunta",
+    "whereHome": "A babban shafin gida",
+    "seenMin": "an ga {{n}} minti da suka wuce",
+    "seenHour": "an ga {{n}} awa da suka wuce",
+    "seenDay": "an ga {{n}} rana da suka wuce"
+  },
+  "dm": {
+    "blocked": "Ba za ka iya tura wa wannan mutumin saƙo ba."
+  },
+  "inbox": {
+    "title": "Akwatin saƙo",
+    "dms": "Saƙonnin sirri",
+    "markAll": "Saka duka a matsayin waɗanda aka karanta",
+    "deleteRead": "Goge waɗanda aka karanta",
+    "deleteSel": "Goge waɗanda aka zaɓa ({{n}})",
+    "delete": "Goge",
+    "select": "Zaɓi",
+    "empty": "Akwatin saƙonka babu komai.",
+    "official": "Sanarwar hukuma",
+    "system": "Sanarwa",
+    "supportReply": "Martanin tallafi: {{topic}}",
+    "noFriends": "Ƙara abokai tukun kafin ka tura saƙo."
+  },
+  "invite": {
+    "how": "Raba lambar gayyatarka. Lokacin da abokinka ya yi amfani da ita a shiga ta farko kuma ya kammala wasanni 5, za ka sami kwakwalwan kwamfuta 2,000 + lu'u-lu'u 5 kuma za su sami kwakwalwan kwamfuta 2,000 (har zuwa kyaututtukan gayyata 20 a wata).",
+    "share": "Raba",
+    "copied": "An kwafi!",
+    "shareText": "Yi wasan Okey, Tavla da Pişti tare da ni a kan Ludora! Lambar gayyatata: {{code}} {{link}}",
+    "enterCode": "Lambar gayyatar abokinka",
+    "use": "Yi amfani da lamba",
+    "redeemed": "An adana lambar gayyata. Kyautarka za ta zo bayan wasanni 5!",
+    "mine": "Abokan da na gayyata ({{n}} masu nasara)",
+    "done": "An ba da kyauta",
+    "progress": "Wasanni {{n}}/5",
+    "reward": "Kyautarka ta gayyata ta iso!",
+    "err": {
+      "code": "Lamba mara inganci.",
+      "done": "Ka riga ka yi amfani da lambar gayyata.",
+      "late": "Za a iya amfani da lambobin gayyata a cikin kwanaki 7 na farko.",
+      "self": "Ba za ka iya amfani da naka lambar ba."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} yana gayyatarka zuwa teburin {{game}}",
+    "join": "Shiga",
+    "watchInvite": "{{name}} yana gayyatarka ka kalli hannunsa",
+    "watch": "Kalla",
+    "tournamentMatch": "{{name}}: wasan gasarka ya fara!",
+    "go": "Tafi",
+    "gift": "{{name}} ya tura maka {{gift}}",
+    "friendBirthday": "Yau ce ranar haihuwar abokinka {{name}}!",
+    "newMessage": "Kana da sabon saƙo",
+    "decline": "Ƙi"
+  },
+  "celebrate": {
+    "title": "In ban da alheri! Mukamin {{game}} naka: {{title}}",
+    "level": "Matsayi ya haura: {{n}}!",
+    "achievement": "An buɗe nasara: {{name}}",
+    "season": "Ka gama kakar wasan {{game}} a matsayi na #{{rank}}!",
+    "tournament": "Kai ne zakaran gasar!"
+  },
+  "banner": {
+    "birthday": "🎉 Yau ce ranar haihuwar {{to}}! {{from}} ya tura {{gift}}.",
+    "gift": "{{from}} ya tura {{gift}} ga {{to}}!",
+    "congrats": "Taya murna"
+  },
+  "bday": {
+    "happy": "Barkad da ranar haihuwa {{name}}!",
+    "frame": "Anabin kyakkyawar fuskar zagaye ta Ranar Haihuwa da hular biki suna kan bayanan martabarka a yau.",
+    "today": "Ranar haihuwa a yau!",
+    "todayList": "Masu ranar haihuwa a yau",
+    "gift": "Kyautar ranar haihuwarka: {{chips}} chips + {{gems}} gems"
   },
   "tasks": {
     "title": "Ayyuka",
-    "claim": "Karɓa"
+    "daily": "Ayyukan yau da kullum",
+    "claim": "Karɓa",
+    "anyGame": "a kowane wasa",
+    "bonus": "Cika duka uku don samun +{{n}} gem.",
+    "vipExtra": "Membobin VIP suna samun aiki na huɗu.",
+    "resetIn": "za a sake saita su bayan awa {{h}} minti {{m}}",
+    "allDone": "An kammala dukkan ayyukan yau!"
+  },
+  "task": {
+    "play": "Yi wasanni {{n}} ({{game}})",
+    "win": "Ci wasanni {{n}} ({{game}})",
+    "pisti": "Yi Pişti {{n}}",
+    "okeyFinish": "Gama lokaci {{n}} tare da joker tile",
+    "gift": "Aika kyauta ga aboki/abokai {{n}}",
+    "mars": "Yi mars (gammon) {{n}}",
+    "chat": "Rubuta saƙonni {{n}}",
+    "friend": "Yi sabon aboki/abokai {{n}}"
+  },
+  "ach": {
+    "title": "Nasarori",
+    "firstWin": {
+      "name": "Nasarar farko",
+      "desc": "Ci nasara a wasanka na farko"
+    },
+    "firstOkey": {
+      "name": "Kwararren Okey",
+      "desc": "Gama wasa da joker tile a karon farko"
+    },
+    "pisti10": {
+      "name": "Mai farautar Pişti",
+      "desc": "Yi Pişti sau 10"
+    },
+    "mars5": {
+      "name": "Kwararren Gammon",
+      "desc": "Yi mars sau 5 a cikin Tavla"
+    },
+    "gifts100": {
+      "name": "Zuciya mai bayarwa",
+      "desc": "Aika kyaututtuka 100"
+    },
+    "countries7": {
+      "name": "Dan ƙasar duniya",
+      "desc": "Yi wasa tare da 'yan wasa daga kasashe 7 daban-daban"
+    },
+    "games100": {
+      "name": "Mai yawan zuwa zauren",
+      "desc": "Yi wasanni 100"
+    },
+    "friends10": {
+      "name": "Masoyin mutane",
+      "desc": "Yi abokai 10"
+    },
+    "allGames": {
+      "name": "Kwararre a kowane fanni",
+      "desc": "Yi duk wasanni hudu a intanet"
+    }
   },
   "title": {
     "caylak": "Sabo",
@@ -169,7 +914,1409 @@
     "ustat": "Malami",
     "efsane": "Jarumi"
   },
+  "badges": {
+    "preview": "Duban saitin tambari",
+    "general": "Babban lakabi",
+    "locked": "A kulle",
+    "earned": "Ka sami wannan tambarin!",
+    "left": "Nasara {{n}} ta rage",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Zakaran gwajin",
+    "top3": "Manyan 3",
+    "top10": "Manyan 10",
+    "top100": "Manyan 100",
+    "trophy": "Kofin gasar {{game}}",
+    "invite": "Gayyata mai nasara {{n}}",
+    "club": "Kungiyar mako #{{rank}}",
+    "loyal": "Amincin Dan Wasa na Wata ({{month}})",
+    "bdaystar": "Tauraron Ranar Haihuwa",
+    "vipMonthly": "Kyautar VIP ta wata",
+    "cirak": "Tambarin Mataimaki",
+    "usta": "Tambarin Kwararre",
+    "efsane": "Almara"
+  },
+  "lb": {
+    "title": "Jadawalin gwajin",
+    "season": "Kakar wasa",
+    "week": "Na mako",
+    "all": "Duk lokacin",
+    "daysLeft": "Kwana {{n}}",
+    "seasonEnds": "Kakar wasa ta ƙare a cikin kwanaki {{n}}",
+    "seasonHow": "Maki na kakar wasa sun fito ne daga wasannin da aka ci a wannan wata: Acemi 1, Regular 2, Master 3, VIP 4 points. Teburorin bot ba sa lissafi.",
+    "myRank": "Matsayinka: {{rank}} ({{n}})",
+    "empty": "Babu jerin matsayi tukuna. Ka zama na farko!"
+  },
+  "club": {
+    "title": "Kungiyoyi",
+    "search": "Bincika kungiyoyi",
+    "create": "Ƙirƙiri kungiya (💎{{n}})",
+    "createTitle": "Sabungiyar kungiya",
+    "name": "Sunan kungiya",
+    "emblem": "Alama",
+    "desc": "Bayani",
+    "openJoin": "Kowa zai iya shiga",
+    "weekly": "Kungiyoyin mako",
+    "members": "Mambobi {{n}}/{{max}}",
+    "open": "A bude",
+    "closed": "Ta hanyar roƙo",
+    "how": "Nasirorin mambobi suna ba da maki ga kungiyar. A karshen mako dukkan mambobin kungiyoyi 3 na farko suna samun chips da tambarin kungiya.",
+    "myClub": "#{{rank}} a wannan mako · maki {{pts}}",
+    "weekRank": "Matsayin mako: {{rank}} · maki {{pts}}",
+    "join": "Shiga",
+    "request": "Nemi shiga",
+    "joined": "Ka shiga kungiyar!",
+    "requested": "An tura roƙonku.",
+    "already": "Kuna cikin wata kungiya tuni.",
+    "full": "Kungiyar ta cika.",
+    "taken": "An riga an dauki wannan sunan.",
+    "badName": "Ba a yarda da sunan ba.",
+    "gone": "Ba a gami kungiyar ba.",
+    "membersTab": "Mambobi",
+    "chat": "Tattaunawar kungiya",
+    "requests": "Roƙon shiga",
+    "promote": "Sanya mataimaki",
+    "demote": "Cire mataimaki",
+    "kick": "Cire",
+    "leave": "Bar kungiya",
+    "tournament": "Ƙirƙiri gasar kungiya",
+    "weekReward": "Kungiyarka ta gama mako a matsayi na #{{rank}}!",
+    "role": {
+      "owner": "Shugaba",
+      "admin": "Mataimaki",
+      "member": "Mamba"
+    }
+  },
+  "tour": {
+    "title": "Gasanni",
+    "prizes": "Kyaututtuka kofuna ne, tambari da lakabi kawai; babu kyautar kudi ko Pi.",
+    "create": "Ƙirƙiri gasa",
+    "createBtn": "Ƙirƙira",
+    "none": "Babu buɗaɗɗen gasa a yanzu.",
+    "join": "Shiga",
+    "leave": "Barin",
+    "full": "Gasar ta cika.",
+    "clubOnly": "Wannan gasar ta mambobin kungiya ce kawai.",
+    "clubAdminOnly": "Shugaban kungiya ko mataimaka ne kawai za su iya ƙirƙirar gasar kungiya.",
+    "name": "Sunan gasa",
+    "players": "'Yan wasa {{n}}",
+    "entry": "Shiga (gems)",
+    "free": "Kyauta",
+    "community": "Al'umma (na zabi)",
+    "communityPh": "misali Al'ummar Pi ta Istanbul",
+    "clubOnlyOpt": "Kungiyata kawai",
+    "sponsor": "Kasuwancin daukar nauyi (admin)",
+    "clubTag": "Kungiya",
+    "round": "Zaguna {{n}}",
+    "goMatch": "Je zu wasan ka",
+    "status": {
+      "open": "An buɗe rijista",
+      "running": "Yana ci gaba",
+      "done": "An gama",
+      "cancelled": "An soke"
+    },
+    "daily": "Gasar yau",
+    "all": "Dukkan gasa",
+    "dailyHint": "Kyauta ne shiga. Yana farawa idan teburin ya cika, zakaran zai ci chips {{n}}.",
+    "joined": "Ka riga ka shiga"
+  },
+  "spec": {
+    "masters": "Kalli ƙwararru",
+    "none": "Babu teburin kallo a yanzu.",
+    "watch": "Kalli",
+    "watching": "Yanayin kallo",
+    "watchingHand": "Kana kallon hannun abokinka",
+    "inviteWatch": "Gayyaci aboki ya kalli hannuna",
+    "invite": "Gayyaci",
+    "noOnlineFriends": "Babu aboki a intanet.",
+    "err": {
+      "closed": "Wannan teburin a rufe yake ga masu kallo.",
+      "seated": "Kai ɗan wasa ne a wannan teburin.",
+      "tournament": "Ba a kallon hannu a gasa.",
+      "notseated": "Ɗan wasan ba ya teburin.",
+      "noperm": "Ana buƙatar izinin ɗan wasan don kallon hannunsa.",
+      "conflict": "Ba a kallon hannu domin wani abokinka yana wannan teburin.",
+      "failed": "An kasa kallon."
+    }
+  },
+  "room": {
+    "players": "Ƴan wasa a teburin",
+    "giftHint": "Taɓa ɗan wasa don katin sa, kyauta da martani.",
+    "birthday": "Yau ce ranar haihuwar {{name}}!",
+    "titleUp": "{{name}} yanzu shi ne {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Lu'u-lu'u",
+      "vip": "VIP",
+      "items": "Kayan ado",
+      "earn": "Samu chips",
+      "history": "Tarihi"
+    },
+    "gemsNote": "Ana siyan lu'u-lu'u da Pi kaɗai, kuma ana amfani da su wajen kyauta, kayan ado, VIP da shiga gasa. Ba a taɓa amfani da su azaman caca a teburba.",
+    "piSoon": "Biyan kuɗi da Pi zai buɗe da zaran an amince da manhajar a Pi Network.",
+    "noChipSale": "Ba a taɓa siyar da chips. Sami chips ta wajen yin wasa, ladan kullum da kallon tallace-tallace.",
+    "pack": {
+      "small": "Ƙaramin fakiti",
+      "medium": "Matsakaicin fakiti",
+      "large": "Babban fakiti"
+    },
+    "memo": "Ludora lu'u-lu'u {{n}}",
+    "gemsAdded": "An ƙara lu'u-lu'u {{n}} a asusunka!",
+    "noGems": "Ba ka da isasshen lu'u-lu'u.",
+    "owned": "Ka riga ka mallaki wannan.",
+    "vipPitch": "Tare da VIP: ƙarin chips kowace rana, suna mai walƙiya da kayan ado na musamman na kowane wata!",
+    "vipActive": "Matsayin VIP ɗinka yana aiki · Sauran kwanaki {{n}}",
+    "vipPerk": {
+      "daily": "Ladan shiga na yau da kullum chips 3,000 maimakon 1,000",
+      "badge": "Alamar VIP da suna mai walƙiya a bayanin martaba da teburai",
+      "salon": "Shiga ɗakin VIP ba tare da buƙatar mataki ba",
+      "cosmetic": "Kayan ado na musamman na VIP kowane wata",
+      "task": "Aiki na huɗu na kullum"
+    },
+    "vipFair": "VIP ba ya ba da wani fifiko a wasa: katuna, zarge-zarge da haɗawa iri ɗaya ne ga kowa.",
+    "vipPlan": {
+      "week": "Na mako-mako",
+      "month": "Na wata-wata"
+    },
+    "vipBought": "An fara zama ɗan ƙungiyar VIP ɗinka!",
+    "noAutoRenew": "Babu sabuntawa ta atomatik; za a tunatar da kai kwanaki 3 kafin ya ƙare.",
+    "vipEnding": "VIP ɗinka zai ƙare a cikin kwanaki {{n}}",
+    "vipRenew": "Taɓa don sabuntawa",
+    "slot": {
+      "frame": "Tsarin hoton fuska",
+      "table": "Jigon tebur",
+      "back": "Bayan katin",
+      "tile": "Salon tile",
+      "emoji": "Emoji"
+    },
+    "equip": "Yi amfani",
+    "unequip": "Cire",
+    "equipped": "Ana amfani da shi yanzu.",
+    "unequipped": "An cire.",
+    "bought": "An siya!",
+    "cosmeticNote": "Kayan ado ba sa shafar sakamakon wasa.",
+    "earnPitch": "Kalli gajeriyar tallar da aka ba da lada ta zaɓinka don samun chips. Babu tallace-tallace na tilas.",
+    "adsSoon": "Tallace-tallacen da ake ba da lada za su buɗe da zaran an karɓi manhajar a cibiyar tallar Pi Ad Network.",
+    "adsLeft": "Sauran tallace-tallace {{left}} cikin {{limit}} na yau.",
+    "adsTomorrow": "Ka gama tallace-tallacen yau — dawo gobe!",
+    "watchAd": "Kalli talla, sami chips {{n}}",
+    "adReward": "+{{n}} chips aka samu!",
+    "makeup": "Cika ranar kalanda da aka rasa da talla (sauran {{n}})",
+    "makeupDone": "An cika ranar kalanda!",
+    "nothingMissed": "Ba ka rasa ko rana ɗaya ba a wannan watan.",
+    "ad": {
+      "closed": "An rufe tallar kafin ta gama.",
+      "unavailable": "Babu talla a yanzu, gwada an jima.",
+      "unsupported": "Ana iya kallon tallace-tallace ne kawai a cikin Pi Browser.",
+      "error": "An kasa nuna tallar."
+    },
+    "dailyHint": "Kuna kuma da ladan shiga na yau da kullum da ayyukan yau da kullum.",
+    "noHistory": "Babu siyayya tukuna.",
+    "status": {
+      "created": "An fara",
+      "approved": "An amince",
+      "completed": "An kammala",
+      "cancelled": "An soke",
+      "failed": "Kuskure"
+    }
+  },
+  "cos": {
+    "frame_neon": "Tsarin neon",
+    "frame_ocean": "Tsarin teku",
+    "frame_leaf": "Tsarin ganye",
+    "frame_royal": "Tsarin sarauta",
+    "frame_bronze": "Tsarin tagulla",
+    "frame_silver": "Tsarin azurfa",
+    "frame_gold": "Tsarin zinariya",
+    "frame_animated": "Tsarin mai motsi",
+    "frame_birthday": "Tsarin ranar haihuwa",
+    "back_ocean": "Bayan katin teku",
+    "back_sunset": "Bayan katin faɗuwar rana",
+    "back_geo": "Bayan katin lissafi",
+    "back_forest": "Bayan katin daji",
+    "tile_marble": "Tile na marmara",
+    "tile_night": "Tile na dare",
+    "table_navy": "Teburin ruwan ɗumi",
+    "table_burgundy": "Teburin ja mai duhu",
+    "table_wood": "Teburin katako",
+    "table_master": "Teburin ƙwararru",
+    "emoji_fun": "Emojis na nishaɗi",
+    "emoji_food": "Emojis masu daɗi",
+    "emoji_sport": "Emojis na wasanni",
+    "table_night": "Teburin tsakiyar dare",
+    "table_gold": "Teburin VIP na zinariya",
+    "back_gold": "Bayan katin zinariya",
+    "tile_pearl": "Tile na lu'u-lu'u",
+    "table_sedef": "Teburin ƙawata da sadfa",
+    "frame_pass": "Tsarin Iznik (Katin Lokaci)",
+    "back_pass": "Bayan katin Iznik (Katin Lokaci)",
+    "table_pass": "Teburin Iznik (Katin Lokaci)"
+  },
+  "help": {
+    "title": "Taimako",
+    "tab": {
+      "rules": "Yadda ake wasa",
+      "faq": "Tambayoyi",
+      "support": "Taimako"
+    },
+    "scoring": "Maki",
+    "replayTutorial": "Nuna koyarwa sake",
+    "tutorialReset": "Za a sake nuna koyarwa a wasanka na gaba.",
+    "searchFaq": "Bincika tambayoyi…",
+    "noResults": "Babu sakamako."
+  },
+  "support": {
+    "topic": {
+      "label": "Batun",
+      "payment": "Matsalar biya",
+      "bug": "Kwaro",
+      "account": "Asusu",
+      "birthday": "Canjin ranar haihuwa",
+      "appeal": "Roƙo",
+      "other": "Wani"
+    },
+    "placeholder": "Bayyana matsalar a taƙaice…",
+    "screenshot": "Hoton allo (na zaɓi)",
+    "send": "Aika",
+    "sent": "An karɓi buƙatarka. Za a tura amsa a saƙonninka.",
+    "slow": "Buƙatu da yawa - da fatan za a sake gwadawa daga baya.",
+    "replyNote": "Ana samun amsoshi a cikin saƙonnin app ɗinka."
+  },
+  "tutorial": {
+    "next": "Na gaba",
+    "skip": "Tsallake",
+    "start": "Fara wasa",
+    "pisti": [
+      "Barka da zuwa Pişti! Manufar ita ce kamata katunan daga tsakiya da samun maki.",
+      "Saka katin da yake da kima iri ɗaya da katin da ke sama a tsakiya domin ɗaukar dukkan tarin.",
+      "Jaki (J) koyaushe yana ɗaukar tarin.",
+      "Idan akwai katin guda ɗaya a tsakiya kuma ka ɗauka da katin daidai da shi, wancan PİŞTİ ne: maki 10! Jaki kan Jaki shine 20.",
+      "Ka maƙale? Matse maɓallin 💡 Shawara a ƙasa hagu."
+    ],
+    "tavla": [
+      "Barka da zuwa Tavla! Kawo dukkan pullarka gida ka fitar da su.",
+      "A lokacinka, matse zar don juyawa; maki masu yiwuwa zasu haska.",
+      "Matse pul, sannan matse wurin da aka haska. Biyu suna ba ka motsi huɗu.",
+      "Ana iya bugun pul guda ɗaya a tura shi bar; dole ne ka dawo da shi ciki tukuna.",
+      "Gama kafin abokin hamayyarka ya fitar da kowane pul don MARS: maki biyu!"
+    ],
+    "okey": [
+      "Barka da zuwa Okey! Shirya tile 14 zuwa cikin jerin da rukuni, sannan gama ta watsar da tile ɗinka na 15.",
+      "Jerin: lambobi masu zuwa a jere masu launi ɗaya (5-6-7). Rukuni: lamba ɗaya, launuka daban-daban (9-9-9).",
+      "Tile okey joker ne: ɗaya sama da tile mai nuna alama.",
+      "A lokacinka zana daga tsakiya ko ɗauki tile ɗin da makwabcinka na hagu ya watsar, sannan ka watsar da ɗaya.",
+      "Ja janyo tiles don shirya istaka naka, ko kuma ka yi amfani da maɓallan “Tsara jerin” / “Tsara naubi”."
+    ],
+    "okey101": [
+      "Barka da zuwa 101 Okey! Buɗewarku ta farko na buƙatar jimillar melds aƙalla maki 101, ko aƙalla naubi 5.",
+      "Bayan buɗewa za ku iya ƙara tiles zuwa melds a kan tebur.",
+      "Tiles da suka rage a hannunka za a ƙirga su azaman maki tar da hantara; mafi ƙarancin maki shi ke yin nasara.",
+      "Gama wasa da joker tile yana ninka makinsu sau biyu.",
+      "Ka maƙale? Taɓa maɓallin 💡 Na'ura."
+    ],
+    "batak": [
+      "Barka da zuwa Batak! Na farko shine caca: yi hasashen sau nawa zaka iya ɗauka kuma ka yi caca 5–13, ko ka wuce.",
+      "Wanda ya yi mafi girman caca zai zaɓi trump. Trump yana doke kowane irin suit.",
+      "Dole ne ka bi suit kuma ka doke tebur idan za ka iya. Katunan da za a iya bugawa suna haske.",
+      "Yi cacarka kuma za ka sami maki na hannun da ka ɗauka; idan ka rasa za ka yi asarar cacar.",
+      "Ka maƙale? Taɓa maɓallin 💡 Na'ura a ƙasan hagu."
+    ],
+    "poker": [
+      "Barka da zuwa Poker! Yi mafi kyawun hannun kati 5 daga katunan ka 2 da katunan 5 da aka raba.",
+      "A lokacinwanka yi amfani da maɓallan da ke ƙasa: Fold, Check/Call, Raise ko All-In.",
+      "Taɓa Raise don zaɓar bet naka da maɓallin zamewa.",
+      "Kalli matsayin hannu tare da maɓallin ?. Ka maƙale? 💡 Na'ura yana gaya maka damarka."
+    ]
+  },
+  "hint": {
+    "button": "Na'ura",
+    "wait": "Ba lokacinka ba ne tukuna, don Allah jira.",
+    "pistiNow": "Yi PİŞTİ tare da {{card}}!",
+    "pistiTake": "Ɗauki tulin tare da {{card}}.",
+    "pistiJack": "Kwashe tulin tare da {{card}} (Jack).",
+    "pistiSafe": "Wasan {{card}} yana da alama lafiya.",
+    "tavlaRoll": "Jefa dice.",
+    "tavlaNoMove": "Babu motsin da ya dace da wannan jifa; lokacinka zai wuce.",
+    "tavlaMove": "Motsin da aka ba da shawara: {{moves}}",
+    "tavlaHit": "Bugun abokin hamayya: {{moves}}",
+    "tavlaOff": "Cire pul: {{moves}}",
+    "okeyPile": "Ja daga tsakiyar tulin.",
+    "okeyTake": "Ɗauki tile da maƙwabcinka ya jefa — yana taimaka maka.",
+    "okeyDiscard": "Jefa wannan tile din: {{tile}}",
+    "okeyFinish": "Hannunka ya shirya! Gama ta hanyar jefa {{tile}}.",
+    "o101Draw": "Ja daga tulin.",
+    "o101Take": "Ɗauki tile na gefe; yana taimaka maka buɗewa.",
+    "o101Open": "Kana iya buɗe hannunka (101+).",
+    "o101OpenPairs": "Kana iya buɗewa da naubi.",
+    "o101Lay": "Saka sabon meld a ƙasa.",
+    "o101Attach": "Ƙara tile zuwa meld a kan tebur.",
+    "o101Discard": "Jefa wannan tile din: {{tile}}",
+    "o101Think": "Cire mafi girman tile ɗinka guda ɗaya.",
+    "batakBid": "Hannunka yana da kyau don cacar {{n}}.",
+    "batakPass": "Yin caca da wannan hannun yana da haɗari; wuce.",
+    "batakTrump": "Mafiha mafi karfi shine {{suit}}; ka sanya shi ya zama trump.",
+    "batakCard": "Gwada bugun {{card}}.",
+    "poker_fold": "Kimanin kashi {{p}}% na samun nasara; kiran ya yi tsada sosai, ka fita.",
+    "poker_check": "Kimanin kashi {{p}}% na samun nasara; duba ka jira.",
+    "poker_call": "Kimanin kashi {{p}}% na samun nasara; ya dace a kira.",
+    "poker_raise": "Kimanin kashi {{p}}% na samun nasara; ka kara domin girman pot.",
+    "poker_allin": "Kimanin kashi {{p}}% na samun nasara; lokaci ne mai kyau na shiga da komai (all-in)."
+  },
+  "faq": {
+    "chips": {
+      "q": "Menene chips da kuma yadda zan samu su?",
+      "a": "Chips sune na'urar nishaɗi a cikin wasa. Kuna samun su ta hanyar kyautar maraba, lada na shiga kullum, ayyuka, talla masu lada, lakabi da ladan kakar wasa. Shigar tebur yana amfani da chips."
+    },
+    "gems": {
+      "q": "Menene lu'u-lu'u (gems)?",
+      "a": "Za a iya siyan lu'u-lu'u kawai da Pi kuma ana amfani da su don kyaututtuka, kayan kwalliya, VIP da shiga gasa. Ba za a iya amfani da su azaman fare ko musanya su zuwa chips ba."
+    },
+    "noBuyChips": {
+      "q": "Zan iya siyan chips?",
+      "a": "A'a. Ba a taba siyan chips ba, ko musanya su zuwa Pi ko kuɗi, ko kuma a tura su tsakanin 'yan ajiya. Babu caca a Ludora."
+    },
+    "vip": {
+      "q": "Menene VIP ke ba ni?",
+      "a": "Lada na shiga kullum na chips 3,000, alamar VIP da suna mai sheki, shiga dakin VIP ba tare da buƙatar matakin ba, kayan kwalliya na musamman na wata-wata da aiki na huɗu na yau da kullum. Babu wani amfani a cikin wasa."
+    },
+    "calendar": {
+      "q": "Yadda kalandar shiga ta kowane wata ke aiki?",
+      "a": "Kowace rana da kuka shiga a wancan watan tana motsa ku rana ɗaya gaba; rasa rana ba ya taba sake saita shi. Sanduna suna jiran a kwanaki 7, 14, 21 da 28. Har sau 3 a wata zaka iya cika ranar da aka rasa da talla."
+    },
+    "titles": {
+      "q": "Yadda lakabi ke aiki?",
+      "a": "Kuna tashi daga Rookie zuwa Legend a kowane wasa bisa ga wasannin da aka ci. Lakabi na dindindin ne; teburin bot da yawan nasarorin da aka maimaita akan 'yan wasa iri ɗaya ba sa ƙidaya."
+    },
+    "friends": {
+      "q": "Ta yaya zan ƙara abokai?",
+      "a": "Matsa ɗan wasa a tebur ko a cikin daki kuma zaɓi “Ƙara aboki”, ko nemo su ta laƙabi a Social > Search. Saƙonni tsakanin abokai kawai suke."
+    },
+    "report": {
+      "q": "Ta yaya zan ba da rahoto game da wani?",
+      "a": "Matsa “Report” a kan katin ɗan wasan kuma zaɓi rukunin. Rahotanni suna da sirri; saƙonnin da suka dace suna haɗe ta atomatik azaman shaida."
+    },
+    "block": {
+      "q": "Me ke faruwa lokacin da na toshe wani?",
+      "a": "Ba za su iya aika muku da sakonni ba, aika buƙatun aboki ko kyaututtuka, zaune a teburinku ko ganin bayanan martabarku."
+    },
+    "delete": {
+      "q": "Yadda zan share asusuna?",
+      "a": "Settings > Account > “Delete my account”. An kammala shi a cikin kwanaki 30 kuma zaka iya soke a wannan lokacin."
+    },
+    "bots": {
+      "q": "Menene bots?",
+      "a": "Idan ba a isa 'yan wasa su shiga tebur a cikin mintuna 2 ba, 'yan wasan kwamfuta suna cika wuraren da ba kowa. Ana sanya alamar “Bot” a koyaushe ga bots."
+    },
+    "disconnect": {
+      "q": "Idan haɗin yanar gizo na ya katse fa?",
+      "a": "Kuna da daƙiƙa 60 don komawa; lokacin ku ya ƙare ana yin motsin ku ta atomatik, sannan wani bot zai ɗauki wurin zama kuma makin wasan gaskiya zai faɗi."
+    },
+    "age": {
+      "q": "Akwai iyakar shekaru?",
+      "a": "Ee, Ludora na shekaru 18 da sama ne kawai. Shiga yana tare da asusun Pi; ba mu taba tambayar ranar haihuwarku ba."
+    },
+    "pi": {
+      "q": "Ta yaya zan shiga da Pi?",
+      "a": "Buɗe aikace-aikacen a Pi Browser kuma matsa “Sign in with Pi”. Ci gaban baƙon ku yana da alaƙa da asusun Pi ku."
+    },
+    "ads": {
+      "q": "Shin dole ne in kalli talla?",
+      "a": "A'a. Akwai tallace-tallace masu lada kawai da kuka zaɓi kallo; kowanne yana ba da chips, har zuwa 20 kowace rana."
+    },
+    "season": {
+      "q": "Menene kakar wasa?",
+      "a": "Kowanne wata akwai jerin sunayen jagororin kakar wasa a kowane wasa. A ƙarshen wata manyan 100 suna samun alamar kakar wasa da chips; lakabi ba sa shafa."
+    },
+    "clubs": {
+      "q": "Yadda kulob ke aiki?",
+      "a": "Ka kafa ko shiga wata kungiya ta mutane har 30. Nasarar mambobi tana ba kungiya maki; kungiyoyin da suka fi kowa maki 3 a mako suna samun lada."
+    },
+    "tournaments": {
+      "q": "Ta yaya zan shiga gasa?",
+      "a": "Shiga gasa ta jama'a daga shafin Gasa (Tournaments). Idan ta cika, za a haɗa mutane ta atomatik. Ladar ita ce kofuna, tambari da lakabi."
+    },
+    "spectate": {
+      "q": "Zan iya kallon teburin wasa?",
+      "a": "E, ta \"Kalli gwanaye\" ko daga teburin aboki. Don ganin hannun aboki, kana buƙatar izininsa."
+    },
+    "birthday": {
+      "q": "Me ke faruwa a ranar haihuwata?",
+      "a": "Idan ka saka ranar da watan haihuwarka a bayanan martabarka, a safiyar ranar haihuwarka za ka sami guntuwar kyauta da lu'u-lu'u da kuma keɓaɓɓen tsari da hula ta biki na tsawon sa'o'i 24."
+    },
+    "invite": {
+      "q": "Menene ladar gayyata?",
+      "a": "Lokacin da wani aboki da ya shiga da lambar gayyatarka ya kammala wasanni 5, za ka sami guntu 2,000 + lu'u-lu'u 5 sannan shi kuma zai sami guntu 2,000."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti wasan tattara katin ne da ake bugawa da katunan 52 ta wurin 'yan wasa 2 ko 4 (mutane 4 na iya bugawa a rukuni).",
+      "steps": [
+        "A farko ana sa katunan 4 a tsakiya tare da na sama yana fuskantar sama; ana ba kowane ɗan wasa katunan 4.",
+        "‘Yan wasa suna buga katin ɗaya bayan ɗaya a jere. Idan ya yi daidai da lambar katin da ke sama a tsakiya, ana daukar dukkan tulin.",
+        "Jack (J) koyaushe yana daukar tulin.",
+        "Ɗaukar katin guda ɗaya mai daidaitacciyar lamba shine Pişti (maki 10); Jack akan Jack shine maki 20.",
+        "Lokacin da hannaye suka ƙare, ana sake raba sabbin katunan 4; lokacin da tarin katin ya ƙare, ɗan wasa na ƙarshe da ya ɗauka zai ɗauki katunan da suka rage.",
+        "Ana zaɓar adadin wasanni lokacin da aka ƙirƙiri tebur (hannaye 1, 3, 5, 9 ko 13); mafi yawan maki bayan hannu na ƙarshe ya yi nasara."
+      ],
+      "scoring": [
+        [
+          "Kowace As",
+          "1"
+        ],
+        [
+          "Kowace Jack",
+          "1"
+        ],
+        [
+          "10 na Diamonds",
+          "3"
+        ],
+        [
+          "2 na Clubs",
+          "2"
+        ],
+        [
+          "Mafi yawan katunan",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Pişti ta Jack akan Jack",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla wasan tseren 'yan wasa biyu ne tare da masu duba 15 kowanne da ƙuri'a biyu.",
+      "steps": [
+        "Ana jefa ƙuri'a lafiya a kan uwar garken; tagwaye suna ba da motsi huɗu.",
+        "Masu duba suna motsawa ta lambobin da aka jefa; ba za ku iya sauka a kan aya mai masu duba biyu ko fiye na adawa ba.",
+        "Za a iya buga mai duba guda ɗaya a kuma aika shi zuwa mashaya; dole ne ya sake shiga kafin wasu motsi.",
+        "Da zaran dukkan masu duba ku sun tafi gida kuna fara fita.",
+        "Idan babu motsi mai yiwuwa juyowar ku tana wucewa ta atomatik.",
+        "Ana zaɓar tsawon wasan lokacin da aka ƙirƙiri tebur (maki 1, 3, 5, 9 ko 13)."
+      ],
+      "scoring": [
+        [
+          "Nasarar yau da kullun",
+          "maki 1"
+        ],
+        [
+          "Mars (abokin hamayya bai haifi masu duba ba)",
+          "maki 2"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Ana bugu 4 'yan da' maki 106 'yan ta': 4 kala, dangi 1-13 da bogi 2 garya okey. Ana Okey yana wasa.",
+      "steps": [
+        "Ana nuna wani 'yan ta' za a juya; 'yan ta' na gaba da shi shi ne okey kuma yana aiki a matsayin joker. Fake okeys suna tsaye don okey tile.",
+        "Kowane ɗan wasa yana samun tiles 14 (wanda ya fara 15).",
+        "A juzu'i kuna zane daga tsakiya ko ɗaukar watsar da makwabcin ku na hagu, sannan ku jefa tile guda ɗaya.",
+        "Lokacin da hannunka ya zama duka gudu (launi iri ɗaya, jere) da saiti (lamba iri ɗaya, launuka daban-daban), jefar da tile ɗinka na ƙarshe don gamawa.",
+        "Hakanan zaka iya gamawa tare da ma'aurata 7.",
+        "Nuna alamar a zagaye na farko yana samun bonus.",
+        "Kowa yana farawa da maki 20. Wasan yana ƙarewa lokacin da aka buga lambar hannaye da aka zaɓa (1, 3, 5, 9 ko 13) ko kuma ɗan wasa ya kai 0; mafi girman maki ya yi nasara."
+      ],
+      "scoring": [
+        [
+          "Gama al'ada",
+          "Abokan hamayya -2"
+        ],
+        [
+          "Gama da okey",
+          "Abokan hamayya -4"
+        ],
+        [
+          "Gama da ma'aurata",
+          "Abokan hamayya -4"
+        ],
+        [
+          "Ma'aurata + gama okey",
+          "Abokan hamayya -8"
+        ],
+        [
+          "Nuna alamar",
+          "Abokan hamayya -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey yana amfani da ka'idodin okey na classic, ƙari tukunya tare da mai ninkawa a tsakiya wanda ke girma a cikin hannaye.",
+      "steps": [
+        "A farkon kowane hannu kowa yana sanya rabo ɗaya a cikin tukunyar.",
+        "Gama ta hanyar jefar da okey ko tare da ma'aurata yana fasa tukunyar kuma ya ci duka.",
+        "Bayan an gama al'ada ko tarin fanko tukunyar tana wucewa kuma mai ninkawa ya tashi (har zuwa ×5).",
+        "Duk wanda ya fasa tukunyar yana ɗaukar rabo × (mai ninkawa − 1) daga kowane abokin hamayya.",
+        "Jefar da okey yana kashe rabo ɗaya a cikin tukunyar.",
+        "Wasan yana ƙarewa lokacin da wani ya sauka zuwa maki 0; ɗan wasa mafi girma chips ya yi nasara.",
+        "Komai da komai iri ɗaya ne da classic okey."
+      ],
+      "scoring": [
+        [
+          "Okey gama",
+          "Pot + multiplier bonus"
+        ],
+        [
+          "Ma'aurata gama",
+          "Pot + multiplier bonus"
+        ],
+        [
+          "Ma'aurata + okey",
+          "Plus rabo 1 daga kowane abokin hamayya"
+        ],
+        [
+          "Launi okey",
+          "Winnings ×2"
+        ],
+        [
+          "Alamar",
+          "Rabin tukunya"
+        ],
+        [
+          "Jefar da okey",
+          "Rabo 1 a cikin tukunyar"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey 'yan wasa 4 (solo ko ƙungiyoyi) suna buga su tare da tiles 106; manufar ita ce gamawa tare da mafi ƙarancin maki azabtarwa.",
+      "steps": [
+        "An nuna alama da okey din; okey din yana aiki a matsayin joker.",
+        "Bude farkon ka dole ya zama aƙalla maki 101, ko kuma aƙalla nau'i-nau'i (pairs) 5.",
+        "Bayan ka bude, zaka iya sanya tiles zuwa cikin naka da kuma na abokan karawarka.",
+        "Dole ne a yi amfani da tile da aka dauka daga gefe a daidai wannan zagayen.",
+        "Dan wasan da ya kwashe hannunsa ne zai yi nasara; tiles din da suka rage a hannu za a lasafta su a matsayin azabar maki.",
+        "Ana nuna teburin maki bayan kowane zagaye; idan an kammala adadin zagayen da aka zaba (1, 3, 5, 9 ko 13), wanda yake da mafi ƙarancin maki zai yi nasara.",
+        "Jefa tile din da ya dace da wani gurbin da ke kan tebur (ban da tile dinka na karshe) ko kuma jefa okey zai jawo maki azaba 101, ko ka bude ko ba ka bude ba.",
+        "A kan teburin taimako, tiles din da za a iya bugawa suna nuna kore, wadanda za a iya bude su suna nuna zinariya kuma ana tambaya kafin a yi harbin da zai jawo azaba. Teburirran da ba su da taimako ba su da wadannan gargadin."
+      ],
+      "scoring": [
+        [
+          "Dan wasan da ya gama",
+          "-101"
+        ],
+        [
+          "Wanda bai taba budewa ba",
+          "+202"
+        ],
+        [
+          "Wanda ya bude, amma yana da tiles a hannu",
+          "Jimlar tiles din"
+        ],
+        [
+          "Gama wasa da okey",
+          "Maki ×2"
+        ],
+        [
+          "Gama wasa da nau'i-nau'i ko a lokaci guda",
+          "Maki ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Ana buga Batak mai tayi (Bidding Batak) ne da 'yan wasa hudu, kowa yana buga wa kansa ne. Ka ci tayin ka kuma ka cika shi, ko kuma ka nitse mai tayin.",
+      "steps": [
+        "Ana raba wa kowa katunan 13; tayi yana farawa daga 5 zuwa 13.",
+        "Kowane dan wasa yana magana sau ɗaya: babban tayi ko kuma Wucewa (Pass).",
+        "Mai tayin zai zabi koz da kuma fitar da katin farko.",
+        "Dole ne ka bi launi kuma ka fi katin tebur girma idan zaka iya.",
+        "Babu katin launi? Yi amfani da koz; ba a bude koz sai an fara fasa shi.",
+        "Babban katin ko babban koz shi ke daukar hannun."
+      ],
+      "scoring": [
+        [
+          "Cika tayin",
+          "+ adadin hannayen da aka dauka"
+        ],
+        [
+          "Rashin cika tayin",
+          "− adadin tayin"
+        ],
+        [
+          "Sauran 'yan wasa",
+          "+ adadin hannayen da suka dauka"
+        ],
+        [
+          "Karshen wasa",
+          "Jimlar da ta fi girma ce ke cin nasara"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: yi mafi kyawun hannu daga katunan 2 da ke boye da katunan 5 da ke tsakiya, ko kuma sa kowa ya janye.",
+      "steps": [
+        "Ana sanya kanana da manyan makafi (blinds) a hagu na mai raba katin.",
+        "Katunan 2 a boye ga kowa; zagayen caca na farko.",
+        "Flop: katunan 3 a tsakiya, zagayen caca.",
+        "Turn: katin 4, zagayen caca.",
+        "River: katin 5, zagayen caca na karshe.",
+        "'Yan wasan da suka rage suna bude katunansu; mafi kyawun hannun katin 5 zai lashe pot."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Mafi kyawun hannu"
+        ],
+        [
+          "Straight Flush",
+          "Run a daya ɗaya"
+        ],
+        [
+          "Four of a Kind",
+          "Guda 4 masu daraja ɗaya"
+        ],
+        [
+          "Full House",
+          "Uku + biyu"
+        ],
+        [
+          "Flush",
+          "Guda 5 masu kala ɗaya"
+        ],
+        [
+          "Straight",
+          "Guda 5 a jere"
+        ],
+        [
+          "Three of a Kind",
+          "Guda 3 masu daraja ɗaya"
+        ],
+        [
+          "Two Pair",
+          "Biyu biyu guda biyu"
+        ],
+        [
+          "Pair",
+          "Guda 2 masu daraja ɗaya"
+        ],
+        [
+          "High Card",
+          "Mafi rauni"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "A wasan 8-ball bilardo, ka saka ƙwallayenka — masu kauri (1–7) ko masu ratsi (9–15) — sannan ka saka baƙar ƙwallo ta 8 domin cin nasara. Idan an raba ƙungiyoyin, ƙwallayenka za su samu da'ira ta kore kuma na abokin hamayyarka za su samu ta ja.",
+      "steps": [
+        "Teburin yana da farar ƙwallon bugu, masu kauri 1–7, masu ratsi 9–15 da kuma baƙar ƙwallo ta 8.",
+        "Nufi: taɓa ko ja a kan tebur; riƙe ◀ ▶ don daidaita shi sosai. Layin da ya yanke yana nuna hanyar farar ƙwallon, da'irar wurin taɓawa ta farko, layin zinari inda ƙwallon da aka nufa za ta tafi.",
+        "Bugawa: danna sandar ƙarfi, ja zuwa dama sannan ka saki. Yadda ka fi ja, haka bugun zai fi karfi.",
+        "Bayan buɗewa teburin yana a buɗe: ƙungiyar ƙwallo ta farko da ka saka (mai kauri ko mai ratsi) ta ce.",
+        "Saka ɗaya daga cikin ƙwallayen ƙungiyarka kuma za ka sake bugawa; idan ba haka ba sai turn na abokin hamayyarka.",
+        "Laifuka: farar ƙwallo ta fada rami, rashin taɓa ko wace ƙwallo, ko taɓa ta ƙungiyar da ba ta taku ba (ko baƙar 8 da wuri) da farko. Bayan laifi abokin hamayya zai sami ƙwallo a hannu.",
+        "Gama ƙungiyarka, sannan ka saka ta 8 don cin nasara. Saka ta 8 da wuri ko da laifi yana sa ka sha kaye. Idan ta 8 ta fado a lokacinbuɗewa ana mayar da ita wurinta."
+      ]
+    },
+    "satranc": {
+      "intro": "A wasan Satranç manufar ita ce ka kai hari ga sarkin abokin hamayya ta yadda ba zai iya tserewa ba (shahmat). Yi wasa da bot a matakai 3, 'yan wasa biyu a kan na'ura ɗaya, ko a teburin yanar gizo.",
+      "steps": [
+        "Taɓa wani ɗan wasa don ganin motsinsa (digo; da'ira don kamawa). Taɓa murabba'in da aka nufa ko ja ka saki ɗan wasan.",
+        "Sarki: murabba'i ɗaya kowace insha. Sarauniya: kowane nisa madaidaici ko na karkata. Kanka: madaidaiciya. Bishop: mai karkata. Knight: sifar \"L\", yana tsalle a kan ɗan wasa. Piyon: murabba'i ɗaya gaba (biyu a motsinsa na farko), yana kamawa ta karkata.",
+        "Rok: idan sarki da kanka ba su motsa ba, murabba'in da ke tsakanin su babu komai kuma sarki ba ya wuce ta cikin hari, motsa sarki murabba'i biyu zuwa ga kanka; kanka yana tsalle ta gefe.",
+        "Geçerken alma: idan piyon na abokin gaba ya ci gaba murabba'i biyu kuma ya sauka kusa da piyon ɗinka, za ka iya kamata ta karkata a baya a mataki na gaba.",
+        "Terfi: piyon da ya isa matakin ƙarshe ya zama sarauniya, kanka, bishop ko knight; taga zaɓi tana buɗe.",
+        "Idan sarkinka yana fuskantar hari (shah) dole ne ka tsayar da barazanar. Idan ba za ka iya ba, shahmat ne kuma wasan ya ƙare.",
+        "Zane: pat, rashin isassun kaya, dokar motsi 50, ko matsayi ɗaya sau uku.",
+        "A teburin yanar gizo ana zana launuka ba tare da an zaba ba kuma kana da daƙiƙa 40 a kowane motsi; idan lokaci ya ƙare za a yi maka motsi ta atomatik. Barin teburin yana sa ka rasa wasan."
+      ],
+      "scoring": [
+        [
+          "Shahmat ko abokin hamayyarka ya yi murabus",
+          "Ka yi nasara (kujerar taka ce)"
+        ],
+        [
+          "Pat, rashin isassun kaya, motsi 50, sau uku",
+          "Zane"
+        ],
+        [
+          "Yi murabus ko barin tebur",
+          "Ka yi rashi"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Çarpan Rulet yana ƙara rabe-raben walkiya 50x–500x akan lambobi 1–5 a kowane zagaye zuwa rulet ta Turai (0–36). Yi aiki kaɗai, ko buga irin wannan ƙafafun tare da wasu a teburin yanar gizo.",
+      "steps": [
+        "Zaɓi guntu ka taɓa lamba ko yanki a teburin. Taɓa layuka da kusurwoyi tsakanin lambobi don raba, titin, kusurwa da zaɓin layuka shida.",
+        "Danna \"Spin\" (ko kunna ƙidayar atomatik tare da maɓallin agogon yashi). Caca tana rufe.",
+        "Walkiya ta buge: an zaɓi lambobi 1 zuwa 5 kuma kowanne yana samun rabe-raben 50x, 100x, 200x, 300x, 400x ko 500x.",
+        "Ƙafar tana juyawa kuma ƙwallon ta sauka a kan lamba. Caca masu nasara suna haske kuma biyan kuɗin yana zuwa ga ma'aunin kuɗinka.",
+        "Caca mai madauwari yawanci tana biyan 29:1. Idan ƙwallon ta sauka a kan lambar walkiya, cacar da ka yi a kai tana biyan rabe-raben (misali guntu 10 × 100x = nasarar 1,000, 1,010 tare da cacarka).",
+        "Walkiya tana shafa cacar kai tsaye kawai. A kan 0, duk cacar waje (launi, maraƙi/mauda, 1-18/19-36, dozin, ginshiƙai) sun yi rashi.",
+        "A teburin yanar gizo kowa yana farawa da maki 1,000. Sanya cacarka kowane zagaye kuma danna \"Hazırım\" (za ka iya tsallake ba tare da yin caca ba); mafi yawan maki 500 a kowane zagaye.",
+        "Lokacin da kowa ya shirya walkiya tana buge kuma ƙafar tana juyawa. Bayan adadin zagayoyi da aka saita, mafi girman maki yana cin nasarar kujerar."
+      ],
+      "scoring": [
+        [
+          "Kai tsaye",
+          "29:1"
+        ],
+        [
+          "Kai tsaye + walkiya",
+          "50:1 – 500:1"
+        ],
+        [
+          "Raba",
+          "17:1"
+        ],
+        [
+          "Titi",
+          "11:1"
+        ],
+        [
+          "Kusurwa",
+          "8:1"
+        ],
+        [
+          "Layi shida",
+          "5:1"
+        ],
+        [
+          "Dozin / Ginshiƙi",
+          "2:1"
+        ],
+        [
+          "Ja-Baƙi · Maraƙi-Mauda · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Mai Gudanarwa"
+  },
+  "share": {
+    "button": "Raba",
+    "iWon": "NA CI!",
+    "text": "{{headline}} a teburin {{game}}. Zo mu yi wasa tare: {{link}}",
+    "saved": "An adana hoton, an kwafi saƙon."
+  },
+  "bug": {
+    "button": "Bayar da rahoton matsala",
+    "title": "Bayar da rahoton matsala",
+    "captured": "An adana allo na yanzu. Zaɓi abin da ya faru ko ƙara taƙaitaccen bayani idan kana so.",
+    "cat": {
+      "dondu": "Ya daskare",
+      "kural": "Dokar da ba daidai ba",
+      "goruntu": "Matsalar nunawa",
+      "baglanti": "An cire haɗin",
+      "diger": "Wani"
+    },
+    "notePh": "Taƙaitaccen bayani (na zaɓi)",
+    "send": "Aika",
+    "cancel": "Soke",
+    "thanks": "Na gode! An karɓi rahoton #{{id}}. Za mu sanar da ku a nan idan an gyara.",
+    "sendFail": "An kasa aikawa. Duba haɗin yanar gizon ku kuma ku ƙara gwadawa.",
+    "mine": "Rahotannina ({{n}})",
+    "auto": "Ta atomatik",
+    "status": {
+      "new": "yana jiran",
+      "fixing": "ana gyara",
+      "fixed": "an gyara",
+      "needs_decision": "yana jiran shawara",
+      "duplicate": "an riga an ba da rahoto",
+      "wontfix": "babu buƙatar canji"
+    },
+    "fixedTitle": "Matsalar da kuka ba da rahoton (#{{id}}) an gyara ta!",
+    "reload": "Sake lodawa",
+    "close": "Rufe",
+    "crashed": "Wani abu ya tafi ba da daidai ba. An ba da rahoton matsalar ta atomatik."
+  },
+  "fx": {
+    "youWon": "KA CI NASARA!",
+    "nextTime": "Sa'a a karo na gaba!",
+    "rematch": "Sake wasa",
+    "playAgain": "Sabon tebur, daidaitawa iri ɗaya",
+    "toSalon": "Koma falo",
+    "seeScores": "Duba maki",
+    "addFriendHint": "Ƙara 'yan wasan da kuka haɗu da su a matsayin abokai:",
+    "okeyFinish": "OKEY YA GAMA!",
+    "pairsFinish": "MAURAI SUN GAMA!",
+    "pairsOkeyFinish": "MAURAI + OKEY!",
+    "elden": "AN GAMA DAGA HANNU!",
+    "duses": "BIIYU BIYU!",
+    "mars": "MARS!",
+    "react": "Amsa mai sauri",
+    "reactMute": "Kashe amsoshi",
+    "reactUnmute": "Kunna amsoshi",
+    "yourTurn": "Turn ɗinka!",
+    "throw": "Jefa:",
+    "throwAt": "jefa wa wa?",
+    "teaFor": "{{name}} ya saya muku shayi!",
+    "autoLobby": "Komawa zuwa lobi a cikin daƙiƙa {{n}}",
+    "continue": "Ci gaba",
+    "toLobby": "Koma Lobi",
+    "continueGone": "Teburin ba a buɗe yake ba kuma, komawa lobi.",
+    "noChipsToContinue": "Kana buƙatar tsabar kuɗi guda {{n}} don ci gaba"
+  },
+  "league": {
+    "bronze": "Gasar Bronze",
+    "silver": "Gasar Silver",
+    "gold": "Gasar Gold",
+    "diamond": "Gasar Diamond",
+    "master": "Gasar Master",
+    "toNext": "Maki {{n}} da suka rage don {{name}}",
+    "top": "Kana a babban matakin gasar!",
+    "points": "maki",
+    "how": "Kowace nasara ta yanar gizo tana ba da maki na gasar (Mai farawa 1, Matsakaici 2, Kwararre 3, VIP 4). Gasar tana sabuntawa a ranar 1 ta kowane wata."
+  },
+  "welcome": {
+    "s1t": "Barka da zuwa Ludora!",
+    "s1b": "Tsabar kuɗi guda {{n}} suna jiran ka a asusunka. Yi Pişti, Backgammon, Okey da 101 Okey tare da mutane na gaske.",
+    "s2t": "Fara a dakin karɓar baƙi",
+    "s2b": "Taɓa \"☕ Shiga dakin karɓar baƙi\" don ganin wanda yake kan layi, waɗanne tebur ne ke da wuri ko a cike, kuma ka yi hira da ɗakin. Idan ka shirya, zauna a tebur ko ka taɓa \"Wasan gaggawa\".",
+    "s3t": "Kammala ayyuka, samun tsabar kuɗi",
+    "s3b": "Sabbin ayyuka suna zuwa kowace rana. Yi nasara don hawa matakan gasar: Bronze, Silver, Gold, Diamond, Master.",
+    "skip": "Tsallake",
+    "next": "Na gaba",
+    "start": "Mu tafi!"
+  },
+  "autopilot": {
+    "label": "Kwan komputa na wasa",
+    "playing": "Kwamfuta tana taka wa",
+    "handOver": "Mikawa kwamfuta",
+    "takeBack": "Karɓa da kanka",
+    "handOverHint": "Kwamfutan tana taka mawa. Zaka iya karɓar wasan a duk lokacin da kake so kafin a gama. Nasara ko rashin nasara naka ne.",
+    "takeBackHint": "Karɓi wasan ka cigaba da bugawa da kanka."
+  },
+  "net": {
+    "signal": "Haɗin yanar gizo: {{n}}/4",
+    "offline": "Babu Intanet"
+  },
+  "say": {
+    "sesbes": "Shida da biyar! 🎲",
+    "marsOldun": "An doke ka da gaske! 😅",
+    "kapiKapandi": "An rufe ƙofa 🚪",
+    "pulKirildi": "An buge! 💥",
+    "zarSeni": "Kwan na son ka 😏",
+    "okeyBende": "Ina da okey 😏",
+    "cifteGidiyorum": "Ina neman tagwaye ✌️",
+    "gosterge": "Alama! 👀",
+    "tasVer": "Bani tile! 🙏",
+    "bitiyorum": "Na kusa gamawa, ka shirya! 🏁",
+    "actim": "Na buɗe! 💪",
+    "isledim": "Na haɗa ✅",
+    "cezaYedin": "Tarar da aka baka 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Jack nawa ne 🃏",
+    "yerdekilerBenim": "Abin da ke ƙasa nawa ne 😎",
+    "kartSay": "Ƙidaya katinan 🤓",
+    "sansli": "Ranakarka ta sa'a ce 🍀",
+    "ihaleBenim": "Tayin nawa ne! 💪",
+    "kozCek": "Ina jawo koz ♠️",
+    "battin": "Kamar kana nutsewa 😏",
+    "elBenim": "Wannan hannun nawa ne ✋",
+    "blof": "Shin wannan yaudara ce? 🤨",
+    "gordum": "Na gani 👀",
+    "allinGeliyor": "Komai na zuwa ne 🔥",
+    "guzelEl": "Hannu mai kyau 👏"
+  },
+  "tea": {
+    "sip": "Sha shayi kaɗan",
+    "refill": "Ƙara shayi"
+  },
+  "stk": {
+    "vur": "Bugo teburin",
+    "biyik": "Murɗa gemu",
+    "tespih": "Tasbaha",
+    "cay": "Busawa shayi",
+    "opucuk": "Sumbaci tile",
+    "zar": "Girgiza kwan",
+    "dans": "Rawar murna",
+    "terle": "Gumi"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Hanyar zuwa, nuna min abin da kake da shi.",
+        "Na yi shekaru arba'in ina bugawa a wannan teburin, yaro.",
+        "A hankali, tile ba zasu gudu ba.",
+        "A zamaninmu ba haka muke bugawa ba."
+      ],
+      "win": [
+        "Kwararre kwararre ne, yaro!",
+        "Ka ga sarkin kanti kuwa?",
+        "Wannan kashi na farko ne kawai."
+      ],
+      "lose": [
+        "Tile sun yi fushi da ni yau...",
+        "Sa'a ce kawai, sa'a ce!",
+        "Zaka gani a karo na gaba."
+      ],
+      "big": [
+        "Karɓi wannan!",
+        "Haka ake yin sa!"
+      ],
+      "ouch": [
+        "To, ba mummunan ba.",
+        "Hmph, ba zato ba tsammani."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Shayi yana kaina, wasan ma yana kaina!",
+        "Wannan hannun nawa ne, ina jin haka!",
+        "Ka ga wanda ya shigo teburin!",
+        "Shayi biyu anan!"
+      ],
+      "win": [
+        "Hahaha! Shayi yana kanku!",
+        "Kawoonku yana kan ganiya!",
+        "Wa ya ce na tsufa?"
+      ],
+      "lose": [
+        "Babu damuwa, hannu na gaba namu ne!",
+        "Na kalli wani wuri ne, gaskiya.",
+        "To shikenan, ka samu wannan."
+      ],
+      "big": [
+        "Oho, ka ga wannan!",
+        "Ina murmushi anan!"
+      ],
+      "ouch": [
+        "Kai, a hankali!",
+        "Da gaske?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Kasance mai natsuwa, tunani, sannan ka buga.",
+        "Kowa yana tafiya da kyau.",
+        "Za mu iya sha wani shayen?"
+      ],
+      "win": [
+        "Yi hakuri masoya, wannan nawa ne.",
+        "Hakuri yana kawo nasara."
+      ],
+      "lose": [
+        "Ina taya murna, ka cancanci hakan.",
+        "Wasan mai dadi, an buga da kyau."
+      ],
+      "big": [
+        "Ga shi nan!",
+        "A shiru-shiru..."
+      ],
+      "ouch": [
+        "Aikin arziki!",
+        "Motsi mai kyau."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Falin kofi na yau",
+    "tap": "Juya kofi, bari mu duba falinka",
+    "brewing": "Kofin yana sanyi...",
+    "seen": "Akwai {{s}} a cikin kofinka",
+    "inCup": "Na ga {{s}} a cikin kofinka.",
+    "luckyGame": "Wasan sa'arka: {{g}}",
+    "luckyNo": "Lambar sa'arka",
+    "note": "Don nishaɗi kawai, ba ya shafar kowane wasa.",
+    "sym": {
+      "bird": "tshuntsu",
+      "road": "hanya",
+      "fish": "kifi",
+      "ring": "zobe",
+      "mountain": "duka",
+      "heart": "zuciya",
+      "key": "maɓalli",
+      "star": "tauraro",
+      "tree": "bili",
+      "horse": "dokoki",
+      "moon": "wani jinjirin wata",
+      "eye": "wata ƙadangaren ido"
+    },
+    "mean": {
+      "bird": "Ana tafe da albishir, wataƙila gayyata daga aboki zuwa teburi.",
+      "road": "Akwai dogon zango na nasara a gaba; buga da haƙuri.",
+      "fish": "Alheri a ƙofar gida! Çip ɗinka na iya ƙaruwa yau.",
+      "ring": "Akwai haɗin gwiwa mai ƙarfi; sa'a na tare da kai a wasannin rukuni.",
+      "mountain": "Wani ƙwaƙƙwaran abokin hamayya yana jira, amma kai ne zaka hau kan dutsen.",
+      "heart": "Abuta a teburin wasa; wataƙila za ka yi sabon aboki yau.",
+      "key": "Ana buɗe ƙofar da ta rufe; tile ɗin da kake jira zai zo a ƙarshe.",
+      "star": "Tauraruwar ka tana Haskaka! Babban lokaci na iya zuwa yau.",
+      "tree": "Ana zuwa da nasara mai tushe; babu buƙatar sauri.",
+      "horse": "Ana ganin saurin nasara; yi hankali a hannayen farko.",
+      "moon": "Sa'a tana da yawa a wasannin dare; hasken wata yana tare da kai.",
+      "eye": "Kar ka bari a yi maka mummunan ido! Abokan hamayya na kishin ka, ka kwantar da hankalinka."
+    }
+  },
+  "skill": {
+    "title": "Matsayin ƙwarewa",
+    "cirak": "Ɗalibi",
+    "kalfa": "Maigida Chin",
+    "usta": "Kwararre",
+    "ustabasi": "Babban Kwararre",
+    "efsane": "Tsohon Gwani",
+    "hint": "Saurin wasa yana haɗa ka da 'yan wasa kusa da matsayinka. Yana ƙaruwa yayin da kake doke gaske 'yan wasa.",
+    "none": "Babu matsayi tukuna, buga a yanar gizo!",
+    "games": "wasanni {{n}}"
+  },
+  "coachNote": {
+    "title": "Bayanin Kocin",
+    "stat": {
+      "handsWon": "hannayen da aka ci",
+      "points": "maki naka",
+      "score101": "maki/hukuncin ka",
+      "score": "maki",
+      "pisti": "pişti",
+      "hands": "hannaye",
+      "hits": "checker da aka buga",
+      "hitTaken": "checker ɗinka da aka buga",
+      "doubles": "zar biyu",
+      "bidsMade": "ihale da ka karɓa",
+      "chips": "çip ɗinka",
+      "biggestPot": "babban tukunya"
+    },
+    "tip": {
+      "okeyWin": "Wasa mai kyau! Manufa ta gaba: gama da joker tile don samun ninki biyu na maki.",
+      "okeyPairs": "Idan ka tattara jozi 5 ko sama da haka, ka yi tunanin tafiya zuwa jozi; tana ba da maki sau biyu.",
+      "okeyWatch": "Kalli waɗannan tile ɗin da ɗan wasan dama yake ɗauka; kada ka ba shi abin da yake bukata.",
+      "o101Win": "Madalla! Gwada gamawa a lokaci guda: yana ba abokan hamayya hukunci sau biyu.",
+      "o101Penalty": "Jefa tile mai amfani ko joker tile yana jawo hukunci. Duba farko meld a teburin.",
+      "o101Open": "Don buɗe 101, gina jere da manyan tile (10–13) da farko; buɗewa da wuri yana sauƙaƙe rayuwa.",
+      "pistiWin": "Murna! Ka tuna da katin da aka buga; hasashen abin da sauran ke riƙe yana sa ka zama wanda ba a iya nasara a kansa.",
+      "pistiWatch": "Lokacin da katin guda yake a tebur, daidaita shi shine Pişti (maki 10). Yi hankali da lokacin!",
+      "pistiJack": "Ajiye Jack don babban tumpatsa; buga shi a tebur mara komai yana ɓata maki.",
+      "tavlaBlots": "Kada ka bar checker ɗaya; yi maki da biyu domin kada a buga su.",
+      "tavlaAggro": "Wasa mai jaruhci! Buga da rufe maki ya sa ka ci wasan.",
+      "tavlaPrime": "Gina maki 6 a jere kuma abokin hamayya ba zai iya wucewa ba. Gwada shi!",
+      "tavlaRace": "Lokacin da kake gaba, gudu zuwa gida maimakon bugawa; idan kana baya, gina maki.",
+      "batakWin": "Madalla! Tare da hannu masu ƙarfi, yi bid ɗan sama kadan don samun ƙarin maki.",
+      "batakBidLow": "Yi bid a kan tabbas ɗin hannaye: As, dogon koz da gajeren launuka.",
+      "batakTrump": "Bayan lashe bid, jawo koz da farko; da zarar abokan hamayya sun gama, manyan katunan ka zasu dauki hannaye.",
+      "pokerWin": "Murna! Ci gaba da ɗaga hannaye masu ƙarfi don girma tukunya.",
+      "pokerTight": "Kada ka buga kowane hannu; fado da raunin hannayen farko yana ceton çip.",
+      "pokerPosition": "Kusa da mai raba katin (yin aiki na ƙarshe) zaka iya buga ƙarin hannaye."
+    }
+  },
+  "hall": {
+    "sign": "Gidan Kofe na Ludora",
+    "ocak": "Wurin shayi",
+    "list": "Jerin",
+    "view": "Gidan kofe"
+  },
+  "pass": {
+    "title": "Katin Lokaci",
+    "sub": "Buga don buɗe matakan da tattara lada",
+    "free": "Kyauta",
+    "gold": "Zinare",
+    "buy": "Buɗe Zinare · 💎 {{n}}",
+    "owned": "An buɗe Zinare ✓",
+    "claim": "Karɓa",
+    "claimed": "An karɓa",
+    "locked": "maki {{n}}",
+    "points": "Makin lokacinka: {{n}}",
+    "next": "Mataki na gaba: maki {{n}} suka rage",
+    "ends": "Kwanaki {{n}} suka rage a lokacin",
+    "got": "An karɓi lada!",
+    "noGems": "Ba ka da isassun duwatsu masu daraja.",
+    "legal": "Katin Lokaci yana ba da çip na wasa, duwatsu masu daraja da kayan ado kawai. Ba shi da kuɗi na gaske, Pi ko ƙimar crypto kuma ba za a iya jujjuya shi zuwa Pi ko canja wuri ba. Ana buɗe Zinare da duwatsu masu daraja, yana ƙarewa tare da lokacin wasa, kuma ba a mayar da duwatsu masu daraja da aka kashe. Ladaran da ba a karɓa ba za su ƙare a ƙarshen lokacin wasa.",
+    "item": "Abu: {{name}}",
+    "open": "Katin Lokaci"
+  },
   "brand": {
     "tagline": "ZAUREN WASANNI NA INTANET"
+  },
+  "canak": {
+    "penalty": "{{name}} ya jefa joker tile: çip {{n}} a cikin tukunyar tarayya",
+    "broke": "{{name}} ya fasa tukunyar! +{{n}} çip (×{{m}})",
+    "carry": "Tukunyar ta ci gaba, multiplier yanzu ×{{m}}",
+    "renk": "Launi joker tile! An ninka kyautar sau biyu",
+    "mult": "Multiplier"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Maça",
+      "H": "Kupa",
+      "D": "Karo",
+      "C": "Sinek"
+    },
+    "handOf": "Hannu {{n}}/{{total}}",
+    "pts": "maki {{n}}",
+    "tricksN": "hannaye {{n}}",
+    "cardsN": "katuna {{n}}",
+    "pass": "Wuce",
+    "bidTitle": "Yi bid",
+    "mustBid": "Kowa ya wuce; a matsayin mai raba katin dole ka yi bid aƙalla 5.",
+    "pickTrump": "Zaɓi koz",
+    "yourBid": "Lokacinka na yin bid",
+    "waitBid": "{{name}} na yin bid…",
+    "waitTrump": "{{name}} na zaɓar koz…",
+    "waiting": "{{name}} na wasa…",
+    "highBid": "Mafi girman bid: {{n}}",
+    "noBidYet": "Babu bid tukuna",
+    "made": "{{name}} ya yi bid ({{n}})!",
+    "sank": "{{name}} ya faɗi! (bid {{n}})",
+    "colTricks": "Hannayen da aka ɗauka",
+    "colHand": "Makin hannu",
+    "colTotal": "Jimla",
+    "rulesTitle": "Yadda ake buga Batak",
+    "rules": [
+      "'Yan wasa huɗu, kowa da kansa; kowa yana samun katuna 13.",
+      "Bid: daga damar mai raba katin, kowa yana magana sau ɗaya, yana yin bid mafi girma fiye da da (5 zuwa 13) ko wucewa. Idan kowa ya wuce, mai raba katin dole ne ya yi bid aƙalla 5.",
+      "Wanda ya fi kowane bid girma yana zaɓar koz (Maça, Kupa, Karo, Sinek) kuma yana fara katin farko.",
+      "Dole ne ka bi launi, kuma idan zaka iya doke katin mafi girma a teburin dole ne ka yi haka.",
+      "Idan ba za ka iya bin launi ba dole ne ka buga koz, ka wuce koz idan zaka iya. Idan babu koz, buga duk abin da kake so.",
+      "Ba a iya fitar da koz har sai wani ya buga koz (sai dai idan kuna da koz kawai).",
+      "Mafi girman katin launin da aka bi yana cin nasara a hannun, sai dai idan an buga koz. Wanda ya yi nasara zai fara na gaba.",
+      "Maki: idan wanda ya yi bid ya yi bid, zai samu maki na hannayen da aka ɗauka, idan ba haka ba sai a cire adadin bid ɗin. Sauran suna samun maki na hannayensu.",
+      "Bayan adadin hannayen da aka zaɓa, mafi girman jimlar maki zai ci nasara."
+    ]
+  },
+  "poker": {
+    "pot": "Tukunya",
+    "blinds": "Blinds {{sb}}/{{bb}}",
+    "handN": "Hannu {{n}}/{{max}}",
+    "busted": "Çip ɗinka sun ƙare; kana kallon teburin.",
+    "out": "Fitse",
+    "waiting": "{{name}} yana tunani…",
+    "wonWith": "{{name}} ya lashe kwanon: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} ya lashe kwanon (+{{n}})",
+    "fold": "Janye",
+    "check": "Bincika",
+    "call": "Bi",
+    "bet": "Caca",
+    "raise": "Ƙara",
+    "raiseTo": "Sanya ya zama {{n}}",
+    "act": {
+      "fold": "Janye",
+      "check": "Bincika",
+      "call": "Ya bi",
+      "raise": "Ya ɗaga",
+      "allin": "Duka"
+    },
+    "hand": {
+      "high": "Kati mafi girma",
+      "pair": "Biyu",
+      "twoPair": "Biyu biyu",
+      "trips": "Uku",
+      "straight": "Jere",
+      "flush": "Launi ɗaya",
+      "full": "Full House",
+      "quads": "Huɗu",
+      "straightFlush": "Jere mai launi ɗaya",
+      "royal": "Royal Flush"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A na launi ɗaya",
+      "straightFlush": "Biyar a jere, launi ɗaya",
+      "quads": "Kati huɗu masu daraja ɗaya",
+      "full": "Uku tare da biyu",
+      "flush": "Kati biyar na launi ɗaya",
+      "straight": "Biyar a jere, kowane launi",
+      "trips": "Kati uku masu daraja ɗaya",
+      "twoPair": "Nau'i biyu daban-daban",
+      "pair": "Kati biyu masu daraja ɗaya",
+      "high": "Babu komai: babban kati"
+    },
+    "ranksTitle": "Darajojin hannu (mafi kyau a farko)",
+    "rulesTitle": "Yadda ake buga Poker (Texas Hold'em)",
+    "rules": [
+      "Kowa yana farawa da guntuwar tebur iri ɗaya (guntun wasa, ba su da ainihin daraja).",
+      "Maɓallin Dila (D) yana motsawa a kowane hannu. Dan wasan da ke gefen hagu yana sanya ƙaramin makaho, na gaba kuma babban makaho. Makafi suna tashi kowane hannaye 6.",
+      "Kowa yana samun kati 2 a rufe. Sa'an nan kati 3 (Flop), kati 1 (Turn) da kati 1 (River) ana raba su a bude a tsakiya.",
+      "A lokacinka: Janye, Bincika (idan babu caca), Bi (daidaita caca), Ƙara, ko Sanya Duka.",
+      "Idan kowa ya janye, dan wasan ƙarshe ya lashe kwanon. Bayan kogi sauran 'yan wasan suna nuna: mafi kyawun hannun kati 5 daga katin ku 2 da 5 a teburin sun yi nasara.",
+      "Ɗan wasan da ya sanya duka zai iya cin nasara kawai abin da ya sanya; sauran na zuwa gefen kwanon. Hannaye masu daidaita suna raba kwanon.",
+      "Wasan yana ƙarewa lokacin da ɗan wasa ɗaya kawai ke da guntuwa ko kuma an kai iyakar hannu; mafi yawan guntuwa sun yi nasara."
+    ]
+  },
+  "bilardo": {
+    "solids": "Mai ƙarfi",
+    "stripes": "Mai ratsi",
+    "open": "Tebur a buɗe",
+    "eightIn": "{{name}} ya saka 8!",
+    "eightLost": "{{name}} ya saka 8 ba bisa ka'ida ba!",
+    "foul": {
+      "scratch": "Laifi: farar ƙwallon ta shiga - ƙwallo a hannu don {{opp}}",
+      "noContact": "Laifi: babu ƙwallon da aka buga - ƙwallo a hannu don {{opp}}",
+      "wrongFirst": "Laifi: an fara buga ba daidai ba - ƙwallo a hannu don {{opp}}"
+    },
+    "assigned": "{{name}}: {{group}}",
+    "respot": "An ɗauke 8 a lokacin hutu kuma an sake sanyawa",
+    "again": "{{name}} ya sake harbi",
+    "badSpot": "Farar ƙwallon ba za ta iya zuwa can ba",
+    "rolling": "Ƙwallaye suna birgima…",
+    "botThinking": "{{name}} yana nufa…",
+    "breakHint": "Hutu: ja farar ƙwallon bayan layin. Nufi, sannan ka ja kuma ka saki sandar iko.",
+    "ballInHand": "Ƙwallo a hannu: ja farar ƙwallon ko'ina, sannan ka harba.",
+    "goEight": "An share rukunin! Yanzu ka saka 8.",
+    "yourShot": "Taɓa teburin don nufi, sannan ka ja kuma ka saki sandar iko.",
+    "restart": "Sake farawa",
+    "restartTitle": "Sake fara wasan?",
+    "restartText": "Wasan yana ƙarewa kuma an sake jera ƙwallaye.",
+    "left": "Juya nufi hagu",
+    "right": "Juya nufi dama",
+    "power": "Ikon harbi",
+    "pullToShoot": "Ja ka saki",
+    "youWon": "Ka yi nasara!",
+    "youLost": "{{name}} ya yi nasara",
+    "wonText": "Kun share ƙungiyar ku kuma kun saka 8. Barka da aiki!",
+    "lostText": "Ba a wannan lokacin ba. Wani wasan?",
+    "level_easy": "Bot mai sauƙi",
+    "level_normal": "Kwararren bot",
+    "rulesTitle": "Yadda ake buga Pool (8-ball)",
+    "rules": [
+      "Tebur yana da farar ƙwallon cue, mai ƙarfi 1–7, ratsi 9–15 da baƙar fata 8.",
+      "Nufi: taɓa ko ja a teburin; riƙe ◀ ▶ don ƙaramin nufi. Layin da aka yanke yana nuna hanyar farar ƙwallon, zoben farko da aka tuntuɓi, layin zinariya inda ƙwallon zata tafi.",
+      "Harba: danna sandar iko, ja dama ka saki. Yawan da kuka ja, mafi wuyar harbin.",
+      "Bayan hutu teburin a buɗe yake: ƙungiyar ƙwallon farko da kuka saka (mai ƙarfi ko ratsi) naku ne.",
+      "Saka ɗaya daga cikin ƙungiyar ku kuma ku sake harba; idan ba haka ba lokacin abokin hamayyar ku ne.",
+      "Laifuka: scratching farar ƙwallon, buga babu ƙwallo, ko buga ƙungiyar ba daidai ba (ko 8 da wuri sosai) da farko. Bayan laifi abokin hamayyar yana samun ƙwallo a hannu.",
+      "Share ƙungiyar ku, sannan ku saka 8 don yin nasara. Sanya 8 da wuri ko tare da laifi yana ɓacewa. Idan 8 ya faɗi a hutu ana sake sanya shi."
+    ],
+    "oppTurn": "{{name}} yana nufa…",
+    "legendMine": "Naku: {{group}}",
+    "legendOpp": "Abokin hamayya: {{group}}",
+    "eightBall": "8-ball"
+  },
+  "rulet": {
+    "balance": "Ma'auni",
+    "bet": "Caca",
+    "practice": "Guntun motsa jiki · ba a amfani da ainihin guntuwar ku",
+    "noHistory": "Babu zagaye tukuna",
+    "straightPays": "Madaidaici {{n}}:1",
+    "spin": "Juya",
+    "spinning": "Ana juyawa…",
+    "undo": "Sake",
+    "clear": "Goge",
+    "rebet": "Sake caca",
+    "auto": "Yanayin atomatik (ƙidayar lokaci)",
+    "sound": "Sauti",
+    "chip": "Zaɓi guntu",
+    "noFunds": "Babu isasshen ma'auni",
+    "refill": "Cika ma'auni",
+    "refilled": "An sake saita ma'auni zuwa 10,000",
+    "striking": "Haske ya buge!",
+    "result": "Sakamakon zagaye",
+    "youWon": "Kun ci +{{n}}!",
+    "partial": "An dawo da {{n}}",
+    "noWin": "Babu nasara a wannan zagaye",
+    "strikeHit": "{{n}} lamba ce ta walƙiya: ×{{m}}",
+    "totals": "Caca {{staked}} · An dawo da {{returned}}",
+    "next": "Sabon zagaye",
+    "autoNext": "atomatik",
+    "odd": "Marasa tabbas",
+    "even": "Ko ma",
+    "red": "Ja",
+    "black": "Baƙi",
+    "column": "Shafi {{n}}",
+    "kind": {
+      "split": "Raba",
+      "street": "Titi",
+      "corner": "Kona",
+      "line": "Layi shida"
+    },
+    "stats": "Kididdiga",
+    "statsNote": "Dangane da zagaye {{n}} na karshe",
+    "hot": "Mai zafi",
+    "cold": "Mai sanyi",
+    "oddEven": "Marasa tabbas / Ma'aurata",
+    "strikesWon": "An buga da walƙiya",
+    "best": "Mafi kyawun zagaye",
+    "rulesTitle": "Yadda ake buga Multiplier Roulette",
+    "rules": [
+      "Zaɓi guntu sannan ka taɓa lamba ko wuri akan teburin. Taɓa layuka da kusurwoyi tsakanin lambobi don raba, titi, kusurwa da fare shida.",
+      "Latsa \"Kewaya\" (ko kunna ƙidayar atomatik tare da maɓallin agogon sandar). Fare sun rufe.",
+      "Walƙiya ta buge: An zaɓi lambobi 1 zuwa 5 kuma kowannensu yana samun lambar ninkawa ta 50x, 100x, 200x, 300x, 400x ko 500x.",
+      "Kewaye yana juyawa kuma ƙwallon ta sauka akan lamba. Fare masu nasara suna haskakawa kuma biyan kuɗi yana zuwa daidaiton ku.",
+      "Fare mai nisa yawanci yana biyan 29:1. Idan ƙwallon ta sauka akan lambar walƙiya, fare ɗinka kai tsaye akan ta yana biyan adadin ninki (misali guntu 10 × 100x = nasara 1,000, 1,000 tare da fare ɗinka).",
+      "Walƙiya tana shafar fare kai tsaye kawai. Akan 0, duk fare na waje (launi, mara/ma'aurata, 1-18/19-36, dozin, ginshiƙai) sun rasa.",
+      "Wannan wasan yana amfani da guntuwar horo, ba guntuwar asusunka ba. Idan sun ƙare zaka iya cika kyauta."
+    ],
+    "paysTitle": "Biyan kuɗi (nasara mai tsafta : fare)",
+    "paysList": [
+      "Kai tsaye|29:1",
+      "Kai tsaye + walƙiya|50:1 – 500:1",
+      "Raba|17:1",
+      "Titi|11:1",
+      "Kusurwa|8:1",
+      "Layi shida|5:1",
+      "Dozin / Ginshiƙi|2:1",
+      "Ja-Baƙi · Mara-Ma'aurata · 1-18/19-36|1:1"
+    ],
+    "ready": "A shirye",
+    "skip": "Wuce wannan zagaye",
+    "waiting": "Ana jira…",
+    "nextSoon": "Zagaye na gaba yana fara nan ba da jimawa ba…",
+    "roundOf": "Zagaye {{n}}/{{total}}",
+    "rounds": "Zagaye",
+    "roundsN": "{{n}} zagaye",
+    "maxBet": "Mafi yawan maki {{n}} a kowane zagaye"
+  },
+  "satranc": {
+    "setupTitle": "Sabon wasan Satranç",
+    "mode": "Nau'in wasa",
+    "vsBot": "da kwamfuta",
+    "local": "Yan wasa biyu",
+    "localHint": "Yi bi-da-bi akan na'ura guda. Yi amfani da \"Juya\" don juye allo.",
+    "level": "Matsayin wahala",
+    "levels": {
+      "easy": "Mai sauƙi",
+      "normal": "Matsakaici",
+      "hard": "Mai wuya"
+    },
+    "color": "Launin ka",
+    "white": "Fari",
+    "black": "Baƙi",
+    "random": "Rastgele",
+    "start": "Fara",
+    "you": "Kai",
+    "bot": "Kwamfuta",
+    "thinking": "Kwamfuta tana tunani…",
+    "yourTurn": "Motsinka",
+    "botTurn": "Motsin kwamfuta",
+    "turnOf": "Lokacin {{side}}",
+    "check": "Şah!",
+    "undo": "Soke",
+    "flip": "Juya",
+    "resign": "Miƙa wuya",
+    "resignConfirm": "Kuna da tabbas kuna son miƙa wuya? Za a ɗauki wasan a matsayin wanda aka rasa.",
+    "newGame": "Sabon wasa",
+    "copyPgn": "Kwafi PGN",
+    "copied": "An kwafi motsi (PGN)",
+    "viewBoard": "Duba allo",
+    "youWon": "Ka yi nasara!",
+    "youLost": "Ka yi rashin nasara",
+    "whiteWon": "Fari ya yi nasara",
+    "blackWon": "Baƙi ya yi nasara",
+    "draw": "Daidaito",
+    "reason": {
+      "checkmate": "Şah mat",
+      "stalemate": "Stalemate: babu motsin da ya dace kuma babu barazanar şah",
+      "insufficient": "Babu isasshen kayan aiki don yin mat",
+      "fifty": "Dokar motsi 50: babu motsin piyon ko kamawa a cikin motsi 50",
+      "threefold": "Maimaitawa sau uku",
+      "resign": "Miƙa wuya"
+    },
+    "promote": "Inganta piyon zuwa…",
+    "piece": {
+      "Q": "Vezir",
+      "R": "Kale",
+      "B": "Fil",
+      "N": "At",
+      "K": "Şah",
+      "P": "Piyon"
+    },
+    "moves": "Motsi",
+    "noMoves": "Babu motsi tukuna",
+    "rulesTitle": "Yadda ake buga Satranç",
+    "rules": [
+      "Taɓa guntu don ganin motsinsa (digo; zobe don kamawa). Taɓa murabba'in da ake nufi ko jawo ka sauke guntuwar.",
+      "Şah: murabba'i ɗaya kowace insha. Vezir: kowane nisa madaidaici ko maƙala. Kale: madaidaici. Fil: maƙala. At: siffar \"L\", yana tsalle ta kan guntuwa. Piyon: murabba'i ɗaya gaba (biyu a motsinsa na farko), yana kamawa ta maƙala.",
+      "Castling: idan şah da kale ba su motsa ba, murabba'an da ke tsakanin su a bace suke kuma şah baya wucewa ta barazana, matsar da şah murabba'i biyu zuwa ga kale; kalen yana tsallake.",
+      "En passant: idan piyon na abokan gaba ya ci gaba da murabba'i biyu kuma ya sauka kusa da piyon ɗinka, zaka iya kamawa ta maƙala a baya a kan ainihin motsi na gaba.",
+      "Promotion: piyon da ya isa matsayi na ƙarshe ya zama vezir, kale, fil ko at; mai zaɓe yana buɗewa.",
+      "Idan an kawo wa şah ɗinka hari dole ne ka dakatar da barazanar. Idan ba za ka iya ba, şah mat ne kuma wasan ya ƙare.",
+      "Daidaito: stalemate, rashin isasshen kayan aiki, dokar motsi 50, ko matsayi guda sau uku.",
+      "A cikin jerin motsi ana nuna guntuwa a matsayin alamomi (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" shine kamawa, \"+\" şah, \"#\" mat. Maɓallin PGN yana kwafi wasan."
+    ],
+    "oppTurn": "{{name}} yana tunani"
   }
 }

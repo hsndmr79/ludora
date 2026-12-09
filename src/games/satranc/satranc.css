@@ -6,8 +6,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   color: #f6ebd9;
   background: radial-gradient(120% 80% at 50% 30%, #3a2414 0%, #1d120a 60%, #0d0805 100%);
   user-select: none;
@@ -17,7 +19,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  padding: calc(6px + var(--game-safe-top)) 8px 6px;
   background: linear-gradient(180deg, rgba(20, 12, 6, 0.95), rgba(20, 12, 6, 0.6));
   box-shadow: inset 0 -1px 0 rgba(232, 194, 106, 0.35);
 }
@@ -176,7 +178,7 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
 .ch-foot {
   display: flex;
   gap: 6px;
-  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  padding: 6px 10px calc(8px + var(--game-safe-bottom));
   background: linear-gradient(0deg, rgba(14, 8, 4, 0.96), rgba(14, 8, 4, 0.6));
   box-shadow: inset 0 1px 0 rgba(232, 194, 106, 0.3);
   justify-content: center;
@@ -212,3 +214,64 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
 .ch-clock { margin-left: auto; min-width: 28px; text-align: center; font: 700 13px/1 var(--font-num, inherit); padding: 4px 7px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); color: var(--gold); }
 .ch-clock.is-hurry { color: #ff6b5b; animation: ch-pulse 0.8s ease-in-out infinite alternate; }
 @keyframes ch-pulse { to { opacity: 0.55; } }
+
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .ch {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .ch-bar {
+    padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
+  }
+  .ch-main {
+    flex: none;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 24vw);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'opponent status' 'board moves' 'player moves';
+    gap: 3px 8px;
+    padding: 3px calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
+    --bs: min(74vw, calc(100dvh - 112px), 540px);
+  }
+  .ch-main > .ch-player:first-child {
+    grid-area: opponent;
+    width: 100%;
+    min-height: 28px;
+    padding: 2px 6px;
+  }
+  .ch-boardwrap {
+    grid-area: board;
+    justify-self: center;
+    width: var(--bs);
+    height: var(--bs);
+  }
+  .ch-main > .ch-player:nth-child(3) {
+    grid-area: player;
+    width: 100%;
+    min-height: 28px;
+    padding: 2px 6px;
+  }
+  .ch-status {
+    grid-area: status;
+    align-self: center;
+    margin: 0;
+    min-height: 0;
+    font-size: 12px;
+  }
+  .ch-moves {
+    grid-area: moves;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: auto;
+    padding: 4px 6px;
+    white-space: normal;
+  }
+  .ch-foot {
+    padding: 3px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
+  }
+}

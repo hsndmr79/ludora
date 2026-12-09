@@ -18,6 +18,7 @@ import type { BilardoAction, BilardoServerState } from '../../server/bilardoAdap
 import './bilardo.css';
 import { GIcon } from '../../ui/GIcon';
 import { Emo } from '../../ui/Emoji';
+import { localGamePoint } from '../../ui/gameCoordinates';
 
 export interface BilardoConfig {
   level: BotLevel;
@@ -382,16 +383,17 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
     const el = wrap.current;
     if (!el) return;
     const fit = () => {
-      const r = el.getBoundingClientRect();
+      const width = el.clientWidth;
+      const height = el.clientHeight;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const v = makeView(r.width, r.height, dpr);
+      const v = makeView(width, height, dpr);
       viewRef.current = v;
       for (const c of [base.current, top.current]) {
         if (!c) continue;
-        c.width = Math.round(r.width * dpr);
-        c.height = Math.round(r.height * dpr);
-        c.style.width = `${r.width}px`;
-        c.style.height = `${r.height}px`;
+        c.width = Math.round(width * dpr);
+        c.height = Math.round(height * dpr);
+        c.style.width = `${width}px`;
+        c.style.height = `${height}px`;
       }
       drawTable(base.current!.getContext('2d')!, v);
       draw();
@@ -492,8 +494,8 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
 
   // ---------------- Giris: nisan / beyazi yerlestirme ----------------
   const pt = (e: RPointerEvent) => {
-    const r = top.current!.getBoundingClientRect();
-    return toWorld(viewRef.current!, e.clientX - r.left, e.clientY - r.top);
+    const point = localGamePoint(top.current!, e.clientX, e.clientY);
+    return toWorld(viewRef.current!, point.x, point.y);
   };
   const onDown = (e: RPointerEvent) => {
     if (!myTurnRef.current || !viewRef.current) return;
@@ -558,8 +560,8 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
   // Guc cubugu: bas, cek, birak -> vurus
   const barRef = useRef<HTMLDivElement>(null);
   const setPw = (e: RPointerEvent) => {
-    const r = barRef.current!.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const bar = barRef.current!;
+    const p = Math.max(0, Math.min(1, localGamePoint(bar, e.clientX, e.clientY).x / bar.clientWidth));
     powerRef.current = p;
     setPower(p);
     draw();

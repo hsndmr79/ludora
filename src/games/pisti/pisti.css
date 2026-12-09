@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top)) 10px 6px;
+  padding: calc(8px + var(--game-safe-top)) 10px 6px;
 }
 .gbar .iconbtn {
   background: linear-gradient(180deg, rgba(40, 30, 22, 0.9), rgba(18, 13, 10, 0.9));
@@ -482,7 +482,7 @@
 .me {
   position: relative;
   z-index: 6;
-  padding: 4px 8px env(safe-area-inset-bottom);
+  padding: 4px 8px var(--game-safe-bottom);
 }
 .me__info {
   display: flex;
@@ -608,4 +608,69 @@
   .pisti--p4 .ptable { inset: 104px 16% 18px; }
   .seat--left { left: 4%; }
   .seat--right { right: 4%; }
+}
+
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pisti:not(.poker) {
+    --pcw: clamp(30px, 6vh, 50px);
+    --hcw: clamp(36px, 8vh, 56px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'header' 'table' 'controls';
+  }
+  .pisti:not(.poker) > .gbar {
+    grid-area: header;
+    padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
+  }
+  .pisti:not(.poker) > .ptable-wrap {
+    grid-area: table;
+    min-width: 0;
+    padding-right: var(--game-safe-right);
+    padding-left: var(--game-safe-left);
+  }
+  .pisti:not(.poker) > .me {
+    grid-area: controls;
+    min-width: 0;
+    padding: 2px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
+  }
+  .pisti:not(.poker) .ptable {
+    inset: 54px 8px 4px;
+  }
+  .pisti--p4:not(.poker) .ptable {
+    inset: 54px 38px 4px;
+  }
+  .pisti:not(.poker) .seat--top {
+    top: 0;
+  }
+  .pisti:not(.poker) .seat--left,
+  .pisti:not(.poker) .seat--right {
+    width: 56px;
+  }
+  .pisti:not(.poker) .seat--left {
+    left: 0;
+  }
+  .pisti:not(.poker) .seat--right {
+    right: 0;
+  }
+  .pisti:not(.poker) .seat .avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .pisti:not(.poker) .me__info {
+    min-height: 32px;
+    gap: 8px;
+    margin: 0 2px;
+  }
+  .pisti:not(.poker) .me__info .avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .pisti:not(.poker) .hand {
+    height: calc(var(--hcw) * 1.4 + 16px);
+    padding-top: 8px;
+  }
+  .pisti:not(.poker) .hand__card {
+    touch-action: manipulation;
+  }
 }

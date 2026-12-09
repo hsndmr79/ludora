@@ -335,6 +335,21 @@
   }
 }
 
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .batak {
+    --bcw: clamp(28px, 6vh, 44px);
+  }
+  .batak .bhand {
+    --hcw: clamp(40px, 8.5vh, 58px);
+    height: calc(var(--hcw) * 1.4 + 14px);
+    padding-top: 8px;
+  }
+  .batak .hand__card {
+    margin: 0 calc(var(--hcw) * -0.21);
+  }
+}
+
 /* Koltuk: puan ve alinan el ayri satirda (yan koltuklar dar) */
 .bstat {
   display: inline-flex;

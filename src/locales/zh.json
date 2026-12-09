@@ -4,6 +4,10 @@
     "preparing": "正在布置牌桌…",
     "language": "语言"
   },
+  "gameAccess": {
+    "title": "手机畅玩",
+    "message": "在 Pi Browser 或移动端浏览器中打开 Ludora 即可开始游戏。"
+  },
   "common": {
     "back": "返回",
     "howToPlay": "怎么玩？",
@@ -13,15 +17,8 @@
     "bot": "机器人",
     "close": "关闭"
   },
-  "nav": {
-    "main": "主菜单",
-    "home": "游戏",
-    "social": "社交",
-    "messages": "消息",
-    "shop": "商店",
-    "profile": "我的"
-  },
   "home": {
+    "previewNote": "预览版本：目前你可以与电脑对战。真人对战桌即将上线。",
     "games": "游戏",
     "practice": "练习",
     "inProgress": "即将推出",
@@ -57,7 +54,32 @@
     "playOnline": "在线对战",
     "playOnlineDesc": "真人同桌。120 秒后空位由机器人补上。",
     "learn": "玩法教学",
-    "learnDesc": "图文并茂，一步步学会规则"
+    "learnDesc": "图文并茂，一步步学会规则",
+    "onlineIn": "{{n}} 人在线",
+    "quickPlay": "开始游戏",
+    "enterLobby": "进入大厅",
+    "batakNote": "每人叫牌一次，叫牌者选择主牌。（游戏内积分，无实际价值。）",
+    "batakSetup": "Batak 设置",
+    "batakHands": "局数",
+    "pokerNote": "每人以 2,000 桌上筹码开始；盲注每 6 局上升一次。（游戏内筹码，无实际价值。）",
+    "pokerSetup": "Poker 设置",
+    "pokerSeats": "牌桌",
+    "gameCount": "游戏局数",
+    "assist": "牌桌类型",
+    "assistOn": "有提示",
+    "assistOff": "无提示",
+    "assistOnHint": "可出的牌会发光，高风险出牌会二次确认，并且会提示手牌中的顺子/刻子组合。",
+    "assistOffHint": "无警告或高亮显示；惩罚照常计算。适合高手玩家。",
+    "bannerAlt": "Ludora 游戏大厅：Pişti、Tavla、Okey、Çanak Okey、101 Okey、Batak、Poker 和 Bilardo",
+    "deck_osmanli": "奥斯曼",
+    "bilardoSetup": "台球桌",
+    "bilardoNote": "2人 8球台球。如果无人加入，2分钟后将有机器人入座。",
+    "satrancSetup": "国际象棋桌",
+    "satrancNote": "2人国际象棋。随机分配颜色；每步限时 40 秒。如果无人加入，2分钟后将有机器人入座。",
+    "satrancDesc": "2人 · 每步 40 秒",
+    "ruletSetup": "倍率轮盘桌",
+    "ruletNote": "每人携带 1,000 积分入座，在同一个转盘上进行下注。每轮最多下注 500 积分。轮数结束后，最高分者赢得奖池。2分钟后机器人将填满空座位。",
+    "rights": "版权所有。"
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "凑满 101 分开牌，接牌，避免罚分。"
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "用 joker 牌或对子收尾来赢取不断增长的共享奖池。"
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "赢得叫牌，选择主牌，赢取墩数。"
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "德州扑克：虚张声势，赢取奖池。"
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8球台球：瞄准，调整力度，清空你的花色并打进 8 号球。"
+    },
+    "rulet": {
+      "name": "倍率轮盘",
+      "desc": "欧洲轮盘 + 闪电：幸运数字最高可达 500 倍。"
+    },
+    "satranc": {
+      "name": "Satranc",
+      "desc": "与在线对手或 3 个难度的电脑对战。"
     }
   },
-  "gate": {
-    "welcome": "欢迎来到 Ludora！",
-    "intro": "与世界各地的 Pioneer 一起玩 Pişti、Tavla（双陆棋）、Okey 和 101 Okey。",
-    "adult": "Ludora 仅限 18 岁及以上用户使用。",
-    "noGambling": "无赌博：任何游戏都不会赢得或输掉真实货币或 Pi。",
-    "chips": "筹码不能购买、不能兑换成 Pi 或现金，也不能转让。",
-    "acceptTerms": "我已阅读并接受",
-    "acceptPrivacy": "我已阅读并接受",
-    "continue": "接受并继续"
+  "pisti": {
+    "you": "你",
+    "yourTeam": "你的队伍",
+    "otherTeam": "对手队伍",
+    "target": "目标",
+    "deck": "牌堆",
+    "emptyPile": "空",
+    "pisti": "PİŞTİ",
+    "taken": "已获得",
+    "tapAgain": "再次点击以出牌",
+    "yourTurn": "轮到你了",
+    "waiting": "{{name}} 正在出牌…",
+    "gameOver": "游戏结束",
+    "handOver": "第 {{n}} 局结束",
+    "youWon": "你赢了！ 🎉",
+    "winnerIs": "获胜者：{{name}}",
+    "playAgain": "再玩一次",
+    "nextHand": "下一局",
+    "rulesTitle": "Pişti 怎么玩",
+    "rules": [
+      "中央翻开 4 张牌（最上面一张正面朝上），每位玩家发 4 张牌。手牌用完后，从牌堆中重新发牌。",
+      "轮到你时，出一张牌。如果它与中央最上面的牌点数相同，你将拿走整堆牌。",
+      "J（钩子/杰克）总是能拿走整堆牌。",
+      "用同点数的单张牌收走单张牌即为 PİŞTİ：积 10 分。用 J 收走单张 J：积 20 分。",
+      "积分规则：每个 A 和每个 J 计 1 分，方块 10 计 3 分，梅花 2 计 2 分。拥有最多牌的一方积 3 分。",
+      "牌堆用完后，最后一次拿牌的玩家拿走剩下的牌。",
+      "在选定的局数（1、3、5、9 或 13 局）结束后，积分最高的一方获胜。",
+      "小贴士：可以拿走牌的牌会微微发光。点击一张牌选中它，再次点击即可出牌。"
+    ],
+    "leaveTitle": "离开牌桌？",
+    "leaveText": "这场练习游戏的进度将不会被保存。",
+    "leave": "离开",
+    "score": {
+      "cards": "牌数",
+      "aces": "A",
+      "jacks": "J",
+      "tenOfDiamonds": "方块 10",
+      "twoOfClubs": "梅花 2",
+      "majority": "最多牌",
+      "pistiPoints": "Pişti",
+      "hand": "本局",
+      "total": "总计"
+    }
   },
-  "blocked": {
-    "ageTitle": "拒绝访问",
-    "age": "由于您未满 18 岁，您进入这些游戏的权限已被拒绝。",
-    "suspendedTitle": "你的账号已被暂时停用",
-    "suspended": "由于违反社区准则，你的账号已被暂时停用。",
-    "reasonHint": "期限结束后会自动恢复。",
-    "appeal": "如果你认为这是误判，请提交申诉：",
-    "send": "提交申诉",
-    "appealSent": "我们已收到你的申诉，会尽快处理。"
+  "tavla": {
+    "you": "你",
+    "bot": "机器人",
+    "botName": "Tavla 机器人",
+    "pip": "剩余步数",
+    "matchTo": "{{n}} 分制比赛",
+    "roll": "掷骰子",
+    "undo": "撤销",
+    "pickChecker": "点击一个棋子，然后点击目标位置。双击可使用较大的骰子移动。",
+    "pickTarget": "点击要移动到的格子",
+    "botThinking": "机器人正在思考…",
+    "opening": "开局投掷：你 {{me}} – 机器人 {{bot}}。{{who}}先开始！",
+    "youPass": "没有合法步数，跳过回合。",
+    "botPass": "机器人没有合法步数，轮到你了。",
+    "rotateHint": "为了获得更好的游戏体验，请将手机转为横屏。",
+    "gameOver": "第 {{n}} 局游戏结束",
+    "matchOver": "比赛结束",
+    "youWonGame": "你赢了这局游戏！",
+    "botWonGame": "机器人赢了这局游戏。",
+    "mars": "GAMMON！(2 分)",
+    "youWonMatch": "你赢了这场比赛！ 🏆",
+    "botWonMatch": "机器人赢了这场比赛。",
+    "nextGame": "下一局游戏",
+    "rulesTitle": "Tavla (双陆棋) 怎么玩",
+    "rules": [
+      "每位玩家有 15 枚棋子。将所有棋子移入你的内盘并将其移出棋盘。你的内盘是右下角的 6 个格子（竖屏时为左下角）。",
+      "轮到你时掷骰子，并根据显示的数字移动棋子。掷出对子（例如 4-4）可以走四次。",
+      "你不能降落在有 2 个或更多对方棋子的格子上。",
+      "降落在单个对方棋子上会将其击打；它会进入中间的栏中，并且在其主人能够移动其他棋子之前必须先重新入场。",
+      "你必须尽可能多地使用骰子。如果只能走一个骰子，则必须使用点数较大的那个。",
+      "当你的所有棋子都在内盘时，你就可以开始将它们移出棋盘了。",
+      "在对手移出任何棋子之前移出所有棋子即为 gammon (MARS)，价值 2 分。",
+      "首先达到选定分数（3、5 或 7 分）的人赢得比赛。",
+      "移动方法：点击一个棋子，然后点击发光的的目标格子。走错了？按“撤销”。"
+    ],
+    "openingVs": "开局投掷：你 {{me}} – {{oppName}} {{opp}}。{{who}}先开始！",
+    "oppPass": "{{name}} 没有合法步数，轮到你了。",
+    "oppPlaying": "{{name}} 正在出牌…",
+    "wonGameBy": "{{name}} 赢了这局游戏。",
+    "wonMatchBy": "{{name}} 赢了这场比赛。"
+  },
+  "okey": {
+    "you": "你",
+    "modeClassic": "经典 Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "第 {{n}} 局",
+    "chips": "筹码",
+    "pointsN": "{{n}} 分",
+    "tilesN": "{{n}} 张牌",
+    "pile": "摸牌堆",
+    "indicator": "翻醒牌",
+    "pot": "奖池",
+    "discardHere": "丢在这里",
+    "waiting": "{{name}} 正在出牌…",
+    "drawHint": "双击牌堆或左下角的牌",
+    "discardHint": "双击要丢弃的牌，或将其拖动到右下角",
+    "discardHint2": "按“丢弃”或点击右下角",
+    "canFinish": "你的手牌已完成！将发光的牌拖到中间，或选择它并点击“胡牌”",
+    "dropToFinish": "将牌拖到这里即可胡牌",
+    "notComplete": "你的手牌还没凑齐哦。",
+    "arrangeRuns": "按顺子排序",
+    "arrangePairs": "按对子排序",
+    "show": "亮翻醒牌",
+    "discard": "丢弃",
+    "finish": "胡牌",
+    "shown": "{{name}} 亮出了翻醒牌！",
+    "handOver": "第 {{n}} 局结束",
+    "gameOver": "游戏结束",
+    "drawHand": "牌堆抽光了，本局平局。",
+    "youFinished": "你胡牌啦！🎉",
+    "finishedBy": "{{name}} 胡牌了。",
+    "potWon": "{{name}} 赢得了奖池：{{n}} 筹码",
+    "youWonGame": "你赢了游戏！🏆",
+    "wonGame": "{{name}} 赢得了游戏。",
+    "kind": {
+      "normal": "普通胡牌：其他人 −2",
+      "okey": "打出万能牌（joker）胡牌：其他人 −4",
+      "pairs": "对子胡牌：其他人 −4",
+      "pairsOkey": "对子 + 打出万能牌（joker）胡牌：其他人 −8"
+    },
+    "rulesTitle": "Okey 规则说明",
+    "rulesTitleCanak": "Çanak Okey 规则说明",
+    "rules": [
+      "共有 106 张牌：4 种颜色（红、黑、蓝、黄）数字 1–13，每种两张，外加 2 张假万能牌（false joker）。每种颜色也有专属的小形状，方便色觉辨认障碍玩家识别。",
+      "翻醒牌上一张的牌（同色，数字+1）是万能牌（joker），可以当成任意牌使用。假万能牌（四叶草牌）本身就代表万能牌。",
+      "先手玩家获得 15 张牌，其他人 14 张。轮到你时，从中间摸牌，或者拿走你左手边玩家丢弃的最后一张牌，然后丢弃一张。",
+      "将你的 14 张牌整理成组：顺子（同色，至少 3 张连号；允许 12-13-1）或刻子（同数字，不同颜色，3 或 4 张）。你也可以用 7 对子胡牌。",
+      "当你的手牌凑齐后，将最后一张牌丢到中间即可胡牌。通过打出万能牌（joker）或对子胡牌可获得额外积分。",
+      "如果你手上有翻醒牌的同款牌，在你的第一回合点击“亮翻醒牌”可获得奖励。",
+      "每个人以 20 分开始；当有人胡牌时，其他人扣分。当有人降至 0 分时游戏结束，得分最高者获胜。",
+      "牌架：可将牌随意拖动到任何位置。“按顺子排序”和“按对子排序”会自动帮理顺。"
+    ],
+    "rulesCanak": [
+      "在 Çanak Okey 中，每局开始时每位玩家都要向奖池投入一份。",
+      "通过打出万能牌（joker）或对子胡牌可以砸开奖池并赢得全部奖池。亮出翻醒牌可赢得一半。",
+      "在普通胡牌后（或摸牌堆用完时），奖池会累积并且倍数上升：×2、×3…最高到 ×5。砸开奖池的人还将从每个对手那里获得 分摊额 × (倍数 − 1) 的筹码。",
+      "对子 + 万能牌胡牌会从每个对手那里多拿一份。打出万能牌（joker）需要向奖池缴纳一份罚金。",
+      "同色万能牌（Colour okey）：如果你胡牌时的所有牌都是翻醒牌的颜色，你的奖金将翻倍。",
+      "当有人降至 0 分时游戏结束；拥有最多筹码的玩家获胜。"
+    ],
+    "dblDraw": "双击牌堆抽牌",
+    "dblTake": "双击丢弃的牌以拾取",
+    "okeyArrived": "★ 你摸到了万能牌（joker）！",
+    "okeyArrived2": "★★ 你摸到了双万能牌（joker）！"
+  },
+  "o101": {
+    "handOf": "第 {{n}} / {{total}} 局",
+    "score": "{{n}} 分",
+    "noMelds": "还没有人开牌。已开的牌组将显示在这里。",
+    "drawHint": "双击牌堆或左下角的牌（仅限你现在就要用它时）",
+    "mustUseHint": "你必须在本回合的牌组中使用拿到的牌（蓝色），或者把它放回",
+    "openHint": "牌架上的牌组：{{n}} 分。你需要 101 分才能开牌。",
+    "playHint": "摆放牌组，附加到桌上的牌组，然后丢弃",
+    "open": "开牌 ({{n}})",
+    "openPairs": "开对子 ({{n}})",
+    "lay": "摆放牌组",
+    "return": "放回",
+    "discardPenalty": "丢弃（+101 罚分！）",
+    "opened": "{{name}} 已开牌：{{n}} 分",
+    "openedPairs": "{{name}} 用对子开牌",
+    "penaltyMsg": "{{name}} 丢弃了一张可用的牌或万能牌（joker）：+101 罚分",
+    "swapPenalty": "{{name}} 拿走了桌上的万能牌（joker）！摆放它的玩家获得 +101",
+    "pileOut": "牌堆用完了；无人胡牌。",
+    "normalFinish": "普通胡牌",
+    "okeyFinish": "打出万能牌（joker）胡牌 (×2)",
+    "pairsFinish": "对子胡牌 (×2)",
+    "elden": "一次性胡牌 (×2)",
+    "thisHand": "本局",
+    "penalty": "罚分",
+    "total": "总计",
+    "teamWon": "你们的队伍赢了！🏆",
+    "teamLost": "对方队伍赢了。",
+    "err": {
+      "invalidMeld": "牌架上的某个牌组无效。请在牌组之间留出空隙。",
+      "notEnough": "你需要至少 101 分才能开牌。",
+      "invalidPair": "其中一个对子无效。",
+      "notEnoughPairs": "用对子开牌需要至少 5 个对子。",
+      "mustUse": "请先使用拿到的牌或将其放回。",
+      "cannotAttach": "这张牌不能添加到该牌组中。"
+    },
+    "rulesTitle": "101 Okey 规则说明",
+    "rules": [
+      "每位玩家分得 21 张牌，先手 22 张。翻醒牌、万能牌（joker）和假万能牌的作用与 Okey 相同。",
+      "轮到你时从中间摸牌。只有当你打算在本回合的牌组中使用它时，才可以拿走左侧玩家丢弃的牌（否则选择“放回”）。",
+      "要开牌，请在牌架上摆放牌组并在其间留出空隙，然后点击“开牌”。牌组总分必须至少为 101 分（万能牌按它替代的牌计算点数）。或者用至少 5 个对子开牌。",
+      "顺子：同色，至少 3 张连号（101 中不允许 12-13-1）。刻子：同数字，不同颜色，3 或 4 张。",
+      "开牌后，选择牌并点击“摆放牌组”来放置新牌组，或者选择单张牌并轻点桌上的牌组进行附加。用对子开牌的玩家只能放置对子并附加牌。",
+      "你可以用真正的牌替换桌上牌组中的万能牌（joker）来拿走它；放置万能牌的玩家获得 +101 罚分。",
+      "罚分（+101）：丢弃本可附加到桌上牌组的牌，丢弃万能牌（joker）。胡牌的那张牌没有罚分。",
+      "胡牌者得 −101 分。从未开牌的玩家得 +202 分。已开牌的玩家获得手中剩余牌的点数（万能牌 101，对子开牌者 ×2）。通过万能牌、对子或一次性胡牌可使分数翻倍。",
+      "在选定的局数结束后，总分最低者获胜。在双人组队模式中，胡牌者的队友在该局得 0 分。"
+    ],
+    "dblPenalty": "丢弃这张牌将受到惩罚。如果你仍然想丢弃，请使用下方的按钮。",
+    "layRack": "摆放牌组 ({{n}})",
+    "layRackPairs": "摆放对子 ({{n}})",
+    "warnMelds": "你有一个可以摆放的牌组",
+    "warnPairs": "你有一个可以摆放的对子",
+    "warnAttach": "你的 {{n}} 张牌可以附加到桌上的牌组 —— 别把它们丢了！",
+    "penTitle": "罚分牌！",
+    "penAttach": "这张牌可以附加到桌上的牌组。丢弃它将扣除 101 罚分。",
+    "penOkey": "这张牌是万能牌（joker）。丢弃它将扣除 101 罚分。",
+    "penConfirm": "仍然丢弃（+101）",
+    "openHintPlain": "整理你的牌组，达到 101 分或 5 个对子即可开牌。",
+    "openPlain": "开牌"
+  },
+  "online": {
+    "title": "在线大厅",
+    "unavailable": "在线对战目前不可用。",
+    "authFailed": "登录失败。请检查你的网络连接。",
+    "failed": "出错了，请重试。",
+    "roomGone": "此牌桌已不存在或已满。",
+    "yourName": "你在牌桌上的昵称",
+    "namePh": "例如 亚历克斯",
+    "guestNote": "你目前以游客身份游玩。添加 Pi 登录后，你的账户将使用你的 Pi 用户名。",
+    "continue": "继续",
+    "hello": "你好 {{name}}！",
+    "changeName": "更改名字",
+    "createTable": "创建牌桌",
+    "create": "创建",
+    "openTables": "开放牌桌",
+    "loading": "加载中…",
+    "noTables": "当前没有开放的牌桌。创建一个让其他人加入吧！",
+    "tableOf": "{{name}} 的牌桌",
+    "join": "加入",
+    "testTip": "提示：若想独自测试，可用手机和电脑在同一张桌子就座。",
+    "botsAfter": "2分钟未入座的玩家将由机器人代替。",
+    "waitingPlayers": "正在等待玩家",
+    "emptySeat": "空座位",
+    "botsIn": "{{n}} 秒后机器人将填补空座位",
+    "startingNow": "即将开始…",
+    "leaveTable": "离开牌桌",
+    "backToLobby": "返回大厅",
+    "leaveText": "如果离开，机器人将接替你的位置。",
+    "moveFailed": "出牌发送失败；牌桌已刷新。",
+    "nextHandSoon": "下一局即将开始… {{n}}",
+    "sec": "秒",
+    "quick": "快速匹配",
+    "tab": {
+      "tables": "牌桌",
+      "players": "玩家",
+      "chat": "聊天"
+    },
+    "private": "密码桌",
+    "privateHint": "只有知道密码的人才能加入",
+    "passwordPh": "4–8位数字密码",
+    "passwordTitle": "牌桌密码",
+    "allowSpec": "允许旁观者",
+    "sortFriends": "好友",
+    "sortLevel": "等级",
+    "noPlayers": "当前房间没有其他玩家。",
+    "playing": "游戏中",
+    "idle": "闲置",
+    "newTable": "{{name}} 开启了一张新牌桌！",
+    "showTables": "查看牌桌",
+    "new": "新",
+    "inviteExpired": "此牌桌需要密码，或者邀请已过期。",
+    "inviteSalon": "从大厅邀请玩家",
+    "inviteSalonHint": "玩家将收到通知。点击“加入”即可直接在你的牌桌就座。",
+    "noPlayersToInvite": "当前大厅没有可邀请的玩家。",
+    "invite": "邀请",
+    "invited": "已发送",
+    "inviteSlow": "向该玩家发送邀请过于频繁，请稍候。",
+    "inviteBlocked": "你无法邀请此玩家。",
+    "freeSeat": "空闲",
+    "tableFull": "已满",
+    "playingNow": "正在进行",
+    "watch": "观战",
+    "onlineNow": "大厅内有 {{n}} 人",
+    "onlineNone": "当前大厅没有其他人",
+    "allPlayers": "全部",
+    "sumPlaying": "张牌桌正在游戏",
+    "sumWaiting": "张牌桌正在等待玩家",
+    "sitHere": "就座",
+    "botsInMin": "{{t}} 后机器人将接管空座位",
+    "spectatorsOn": "牌桌允许旁观",
+    "spectatorsOff": "牌桌禁止旁观",
+    "turnBadge": "轮到",
+    "readyTitle": "牌桌已满！开始游戏吗？",
+    "readyStart": "开始",
+    "readyWaiting": "你已准备，正在等待其他人",
+    "readyHint": "只要所有人都点击“开始”，游戏就会立即开始。否则时间耗尽后将自动开始。",
+    "starting": "正在开始",
+    "oppLeft": "你的对手离开了牌桌，你被判获胜！",
+    "awayBack": "你的连接曾断开，在你离开期间由机器人代玩。你已重新回到牌桌。",
+    "yourTurn": "轮到你了",
+    "turnOf": "轮到：{{name}}",
+    "filterAll": "全部",
+    "filterFree": "开放",
+    "filterFull": "已满",
+    "noTablesFilter": "此筛选条件下没有牌桌。",
+    "tableNo": "牌桌 {{n}}",
+    "table": "牌桌",
+    "stateFull": "已满",
+    "stateFree": "开放 · {{n}} 个座位",
+    "startWithBots": "与机器人立即开始",
+    "countdownTitle": "牌桌已满！游戏即将开始",
+    "countdownHint": "如果有人离开，倒计时将停止，牌桌将重新等待玩家。",
+    "inviteDeclined": "{{name}} 拒绝了邀请",
+    "inviteClosed": "该玩家已关闭牌桌邀请。",
+    "invitedMany": "已向 {{n}} 位玩家发送邀请",
+    "inviteSelected": "邀请所选 ({{n}})",
+    "inviteAll": "邀请全部 ({{n}})",
+    "invitesOff": "已关闭邀请"
+  },
+  "profile": {
+    "title": "个人资料",
+    "guest": "访客账户（Pi 登录即将推出）",
+    "level": "等级 {{n}}",
+    "chips": "筹码",
+    "gems": "宝石",
+    "claimDaily": "领取每日奖励",
+    "calendar": "奖励日历",
+    "chipsNote": "筹码仅用于游戏内娱乐：无法购买、无法兑换成现金或 Pi，也无法发送给他人。",
+    "nickname": "昵称",
+    "nickPh": "你在牌桌上显示的名字",
+    "save": "保存",
+    "saved": "已保存 ✓",
+    "nickRules": "3–20个字符；允许使用字母、数字、空格和 _ . -。",
+    "avatar": "头像",
+    "male": "男",
+    "female": "女",
+    "err": {
+      "taken": "该昵称已被占用。",
+      "profanity": "该昵称不合规。",
+      "chars": "仅允许使用字母、数字、空格和 _ . -。",
+      "length": "昵称必须为 3–20 个字符。",
+      "failed": "无法保存，请重试。",
+      "countryWait": "国家/地区每 30 天只能更改一次。",
+      "realName": "全名无效（需 3–40 个字母）。"
+    },
+    "titles": "头衔",
+    "toNext": "再赢 {{n}} 场即可获得 {{title}}",
+    "maxTitle": "最高头衔！",
+    "record": "{{w}} 胜 · {{l}} 负 · 胜率 %{{p}}",
+    "titleNote": "头衔永久有效。在机器人牌桌上的胜利不计入头衔。",
+    "badges": "徽章展示",
+    "trophies": "赛事奖杯",
+    "bdayMemories": "生日回忆",
+    "realName": "全名（可选）",
+    "realNamePh": "例如：张三",
+    "country": "国家/地区",
+    "chooseCountry": "选择国家/地区",
+    "suggestCountry": "建议：{{name}} — 确认",
+    "showFlag": "显示我的国旗",
+    "showFlagHint": "若关闭，将显示地球图标代替",
+    "countryNote": "国家/地区根据你的设备区域推荐；绝不会使用定位。每 30 天可更改一次。",
+    "birthday": "我的生日",
+    "day": "日",
+    "month": "月",
+    "bdayNote": "仅需填写日和月。只能填写一次，如需更改请联系客服支持。",
+    "bdayChange": "申请更改",
+    "uploadPhoto": "上传照片",
+    "removePhoto": "移除照片",
+    "photoNote": "你可以上传你自己的照片或任何喜欢的图片。图片将被调整为 256×256 像素。如果手机提示相册或相机权限，请点击“允许”。",
+    "photoSaved": "照片已保存。",
+    "photoFailed": "照片上传失败。",
+    "pickGallery": "从相册选择",
+    "takePhoto": "拍照",
+    "photoRules": "我将上传自己的照片或不含 18+ / 色情 / 暴力 / 仇恨内容的图片。违规图片将被删除，我的账户可能会受到限制。",
+    "photoNotImage": "该文件不是图片。请选择 JPG、PNG 或 WEBP 格式。",
+    "photoUnreadable": "无法打开此图片（例如 HEIC 格式）。请拍摄 JPG 照片或上传截图。"
   },
   "daily": {
     "title": "每月登录奖励",
@@ -117,16 +509,44 @@
     "won": "你赢了！+{{n}} 筹码",
     "lost": "这次没赢 · −{{n}} 筹码",
     "xp": "+{{n}} 经验",
-    "stake": "入场费",
     "denied": {
       "level": "你的等级还不够。进阶场：5 级，大师场：15 级，VIP 场：30 级（VIP 会员不受等级限制）。",
       "chips": "筹码不足以进入此场。领取每日奖励、观看广告或去低一级的场次。"
-    }
+    },
+    "stake": "入场费"
+  },
+  "nav": {
+    "main": "主菜单",
+    "home": "游戏",
+    "social": "社交",
+    "messages": "消息",
+    "shop": "商店",
+    "profile": "我的"
   },
   "pi": {
     "login": "使用 Pi 登录",
     "loginWhy": "将进度绑定到你的 Pi 账号并获得已验证 Pioneer 标志。",
     "loginFailed": "无法使用 Pi 登录。请在 Pi Browser 中打开 Ludora 后重试。"
+  },
+  "gate": {
+    "welcome": "欢迎来到 Ludora！",
+    "intro": "与世界各地的 Pioneer 一起玩 Pişti、Tavla（双陆棋）、Okey 和 101 Okey。",
+    "adult": "Ludora 仅限 18 岁及以上用户使用。",
+    "noGambling": "无赌博：任何游戏都不会赢得或输掉真实货币或 Pi。",
+    "chips": "筹码不能购买、不能兑换成 Pi 或现金，也不能转让。",
+    "acceptTerms": "我已阅读并接受",
+    "acceptPrivacy": "我已阅读并接受",
+    "continue": "接受并继续"
+  },
+  "blocked": {
+    "ageTitle": "拒绝访问",
+    "age": "由于您未满 18 岁，您进入这些游戏的权限已被拒绝。",
+    "suspendedTitle": "你的账号已被暂时停用",
+    "suspended": "由于违反社区准则，你的账号已被暂时停用。",
+    "reasonHint": "期限结束后会自动恢复。",
+    "appeal": "如果你认为这是误判，请提交申诉：",
+    "send": "提交申诉",
+    "appealSent": "我们已收到你的申诉，会尽快处理。"
   },
   "legal": {
     "menu": "法律信息",
@@ -141,23 +561,348 @@
     "app": "应用",
     "account": "账号",
     "sound": "音效",
+    "soundHint": "卡牌、骰子、棋子和瓦片音效",
     "reduceMotion": "减少动画",
+    "reduceMotionHint": "在旧手机上更流畅",
     "lightTheme": "浅色主题",
+    "lightThemeHint": "默认使用深色主题",
     "tips": "提示",
+    "tipsHint": "练习桌上的提示按钮与教程",
     "globalBanners": "全局公告",
+    "globalBannersHint": "生日庆典与豪华礼物横幅",
     "pranks": "恶作剧互动",
-    "delete": "删除我的账号"
+    "pranksHint": "如果关闭，将没有人能向你发送搞怪互动",
+    "piLinked": "已绑定 Pi 账户：{{name}}",
+    "guestNote": "你当前以游客身份游玩。应用在 Pi 网络上线后将开放 Pi 登录。",
+    "delete": "删除我的账号",
+    "deleteWarn": "你的申请将在 30 天内处理，期间你可以取消。芯片、钻石、徽章和好友将被永久删除。",
+    "deleteConfirm": "是的，删除",
+    "deletePending": "你的删除申请已收到，将在 30 天内完成。",
+    "deleteCancel": "取消删除申请",
+    "publicLinks": "公开链接："
+  },
+  "privacy": {
+    "title": "隐私",
+    "friendReq": "谁可以向我发送好友请求？",
+    "req_all": "所有人",
+    "req_fof": "好友的好友",
+    "req_none": "无人",
+    "hideOnline": "隐藏我的在线状态",
+    "hideOnlineHint": "你将不会出现在房间玩家列表中",
+    "hideChips": "隐藏我的芯片余额",
+    "hideChipsHint": "你的余额在个人资料卡上不可见",
+    "handWatch": "好友可以旁观我的手牌",
+    "handWatchHint": "想学习的好友可以实时观看你的牌局",
+    "nickOnly": "向他人仅显示我的昵称",
+    "nickOnlyHint": "你的真实姓名保持私密",
+    "birthdayBanner": "我的名字可能会在生日当天出现",
+    "birthdayBannerHint": "你将出现在全局庆典横幅中",
+    "invites": "牌桌邀请",
+    "inv_all": "所有人",
+    "inv_friends": "仅好友",
+    "inv_none": "关闭",
+    "invitesHint": "关闭时，无人能邀请你加入牌桌；在邀请列表中显示为“拒绝邀请”。"
   },
   "chat": {
     "title": "聊天",
+    "table": "牌桌聊天",
+    "lobby": "大厅聊天",
+    "salon": "{{salon}} 房间聊天",
+    "spectators": "旁观者聊天",
+    "open": "打开聊天",
+    "empty": "还没有消息，先打个招呼吧！",
     "placeholder": "输入消息…",
     "send": "发送",
-    "empty": "还没有消息，先打个招呼吧！",
-    "translate": "翻译"
+    "readOnly": "旁观者不能在游戏聊天中发言。",
+    "translate": "翻译",
+    "noTranslate": "翻译功能当前不可用。",
+    "err": {
+      "muted": "你的聊天功能已被暂时禁言。",
+      "slow": "慢一点，你发得太快了。",
+      "length": "消息太长了。",
+      "channel": "你不能在此聊天室发言。",
+      "failed": "消息发送失败。"
+    },
+    "emoji": "表情符号",
+    "sendGift": "发送礼物",
+    "profile": "个人资料"
+  },
+  "card": {
+    "title": "玩家资料卡",
+    "verified": "已验证的 Pioneer",
+    "hiddenFlag": "国家已隐藏",
+    "online": "在线",
+    "offline": "离线",
+    "fairPlay": "公平竞赛 {{n}}",
+    "won": "胜利",
+    "lost": "失败",
+    "topGifts": "收到最多的礼物",
+    "addFriend": "加好友",
+    "requestSent": "请求已发送",
+    "accept": "接受",
+    "friends": "已是好友",
+    "message": "发消息",
+    "msgNeedsFriend": "你需要先成为好友才能发送消息。",
+    "gift": "礼物 / 互动",
+    "invite": "邀请至牌桌",
+    "invited": "邀请已发送。",
+    "block": "屏蔽",
+    "unblock": "解除屏蔽",
+    "report": "举报",
+    "err": {
+      "blocked": "你无法与该玩家互动。",
+      "closed": "该玩家不接受好友请求。",
+      "fof": "该玩家仅接受好友的好友发出的请求。",
+      "toomany": "你有太多待处理的请求。",
+      "norequest": "未找到请求。",
+      "slow": "请稍候。",
+      "failed": "操作失败。",
+      "notHost": "只有牌桌房主才能发送邀请。"
+    }
+  },
+  "report": {
+    "title": "举报 {{name}}",
+    "note": "简短描述（可选）",
+    "send": "提交举报",
+    "private": "你的举报是保密的；系统绝不会向对方透露是谁举报的。相关聊天记录将自动作为证据附加。",
+    "safety": "如果你感到严重的人身危险，请立即拨打当地的紧急求助电话。",
+    "thanks": "谢谢你。你的举报将会被审核。",
+    "limited": "你的举报权限已被暂时限制。",
+    "cat": {
+      "sexual_harassment": "性骚扰或侵犯",
+      "sexual_abuse": "性虐待",
+      "minor_inappropriate": "对未成年人的不当行为",
+      "underage": "该用户看起来未满 18 岁",
+      "threat": "威胁",
+      "blackmail": "敲诈勒索",
+      "fraud": "诈骗",
+      "hate": "仇恨言论",
+      "insult": "辱骂 / 侮辱",
+      "cheating": "作弊",
+      "photo": "不当照片",
+      "other": "其他"
+    }
+  },
+  "gift": {
+    "title": "向 {{name}} 赠送礼物",
+    "note": "将消耗钻石；接收方不会获得钻石或芯片。",
+    "cardNote": "简短留言（可选）",
+    "sent": "你的礼物已成功发送给 {{name}}！",
+    "tab": {
+      "treat": "心意",
+      "love": "爱意",
+      "show": "秀场",
+      "prank": "恶作剧",
+      "birthday": "生日"
+    },
+    "err": {
+      "noGems": "钻石不足。",
+      "slow": "你每 10 秒才能向同一个人发送一次。",
+      "noPranks": "该玩家已关闭恶作剧互动。",
+      "blocked": "你无法向该玩家发送礼物。",
+      "between": "观看对局时，你可以在每局结束时发送礼物。",
+      "failed": "发送失败。"
+    },
+    "tea": "茶",
+    "coffee": "咖啡",
+    "water": "水",
+    "cocoa": "热巧克力",
+    "juice": "果汁",
+    "lemonade": "柠檬水",
+    "cookie": "曲奇",
+    "icecream": "冰淇淋",
+    "chocolate": "巧克力",
+    "cake": "蛋糕",
+    "pizza": "披萨切片",
+    "fruit": "水果拼盘",
+    "caketray": "蛋糕盘",
+    "rose": "玫瑰",
+    "heart": "爱心",
+    "applause": "掌声",
+    "bravo": "点赞徽章",
+    "bouquet": "花束",
+    "medal": "奖牌",
+    "trophy": "奖杯",
+    "fireworks": "烟花",
+    "crown": "皇冠",
+    "diamondShow": "钻石秀",
+    "punch": "拳击手套",
+    "pillow": "枕头大战",
+    "tomato": "西红柿",
+    "splash": "水花四溅",
+    "zzz": "打瞌睡",
+    "turtle": "乌龟",
+    "clock": "快出牌！",
+    "rooster": "公鸡",
+    "bdayCard": "定制贺卡",
+    "bdayBalloons": "定制气球束",
+    "bdayCake": "定制生日蛋糕",
+    "bdayFlowers": "鲜花束",
+    "bdayFireworks": "定制烟花",
+    "queenCrown": "女王王冠",
+    "kingCrown": "国王王冠",
+    "goldThrone": "黄金宝座",
+    "starSky": "星空"
+  },
+  "friends": {
+    "tab": {
+      "friends": "好友",
+      "requests": "请求",
+      "search": "搜索",
+      "lobby": "大厅",
+      "invite": "邀请",
+      "blocked": "已屏蔽"
+    },
+    "none": "还没有好友。点击桌上的玩家即可添加好友。",
+    "inGame": "游戏中",
+    "incoming": "收到的请求",
+    "outgoing": "发出的请求",
+    "noRequests": "暂无待处理的请求。",
+    "decline": "拒绝",
+    "cancel": "撤回",
+    "searchPh": "昵称或 Pi 用户名",
+    "search": "搜索",
+    "notFound": "未找到玩家。",
+    "noBlocked": "你没有屏蔽任何人。",
+    "birthdayToday": "今日生日：{{names}}",
+    "onlineList": "在线",
+    "offlineList": "离线",
+    "noneOnline": "当前没有在线好友。",
+    "noneOffline": "你的所有好友都在线。",
+    "whereSalon": "{{salon}} 休息室",
+    "waitingAtTable": "等待玩家",
+    "playing": "游玩中",
+    "whereSocial": "在社交页面",
+    "whereHome": "在主界面",
+    "seenMin": "{{n}}分钟前在线",
+    "seenHour": "{{n}}小时前在线",
+    "seenDay": "{{n}}天前在线"
+  },
+  "dm": {
+    "blocked": "你无法向此人发送消息。"
+  },
+  "inbox": {
+    "title": "收件箱",
+    "dms": "私信",
+    "markAll": "全部标为已读",
+    "deleteRead": "删除已读",
+    "deleteSel": "删除所选 ({{n}})",
+    "delete": "删除",
+    "select": "选择",
+    "empty": "收件箱为空。",
+    "official": "官方公告",
+    "system": "系统通知",
+    "supportReply": "客服回复：{{topic}}",
+    "noFriends": "请先添加好友才能发送消息。"
+  },
+  "invite": {
+    "how": "分享你的邀请码。当好友在首次登录时使用该邀请码并完成 5 场游戏，你将获得 2,000 筹码 + 5 颗钻石，他们也将获得 2,000 筹码（每月最多可获得 20 次邀请奖励）。",
+    "share": "分享",
+    "copied": "已复制！",
+    "shareText": "快来在 Ludora 上和我一起玩 Okey、Tavla 和 Pişti 吧！我的邀请码：{{code}} {{link}}",
+    "enterCode": "好友的邀请码",
+    "use": "使用兑换码",
+    "redeemed": "邀请码已保存。完成 5 场游戏后即可领取奖励！",
+    "mine": "我邀请的好友（已成功 {{n}} 个）",
+    "done": "已领奖",
+    "progress": "{{n}}/5 局游戏",
+    "reward": "你的邀请奖励已到账！",
+    "err": {
+      "code": "无效的邀请码。",
+      "done": "你已经使用过邀请码了。",
+      "late": "邀请码只能在注册的前 7 天内使用。",
+      "self": "你不能使用自己的邀请码。"
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} 邀请你加入 {{game}}牌局",
+    "join": "加入",
+    "watchInvite": "{{name}} 邀请你来观战",
+    "watch": "观战",
+    "tournamentMatch": "{{name}}：你的锦标赛比赛开始了！",
+    "go": "前往",
+    "gift": "{{name}} 送给你一个 {{gift}}",
+    "friendBirthday": "今天是好友 {{name}} 的生日！",
+    "newMessage": "你有一条新消息",
+    "decline": "拒绝"
+  },
+  "celebrate": {
+    "title": "恭喜！你的 {{game}} 头衔：{{title}}",
+    "level": "等级提升：{{n}}！",
+    "achievement": "解锁成就：{{name}}",
+    "season": "你在 {{game}} 赛季中排名第 {{rank}}！",
+    "tournament": "你是本次锦标赛的冠军！"
+  },
+  "banner": {
+    "birthday": "🎉 今天是 {{to}} 的生日！{{from}} 送出了 {{gift}}。",
+    "gift": "{{from}} 向 {{to}} 送出了 {{gift}}！",
+    "congrats": "祝贺"
+  },
+  "bday": {
+    "happy": "祝 {{name}} 生日快乐！",
+    "frame": "今天你的主页上有限定的生日边框和派对帽。",
+    "today": "今天是生日！",
+    "todayList": "今日寿星",
+    "gift": "你的生日礼物：{{chips}} 筹码 + {{gems}} 钻石"
   },
   "tasks": {
     "title": "任务",
-    "claim": "领取"
+    "daily": "每日任务",
+    "claim": "领取",
+    "anyGame": "在任意游戏中",
+    "bonus": "完成全部三个可获得 +{{n}} 钻石。",
+    "vipExtra": "VIP 成员可获得第四个任务。",
+    "resetIn": "{{h}}小时 {{m}}分钟后重置",
+    "allDone": "今天的任务已全部完成！"
+  },
+  "task": {
+    "play": "玩 {{n}} 局游戏 ({{game}})",
+    "win": "赢得 {{n}} 局游戏 ({{game}})",
+    "pisti": "达成 {{n}} 次 Pişti",
+    "okeyFinish": "使用 joker 牌胡牌 {{n}} 次",
+    "gift": "向 {{n}} 位好友发送礼物",
+    "mars": "达成 {{n}} 次 gammon",
+    "chat": "发送 {{n}} 条消息",
+    "friend": "结交 {{n}} 个新好友"
+  },
+  "ach": {
+    "title": "成就",
+    "firstWin": {
+      "name": "初次胜利",
+      "desc": "赢得你的第一局游戏"
+    },
+    "firstOkey": {
+      "name": "Okey 大师",
+      "desc": "首次使用 joker 牌胡牌"
+    },
+    "pisti10": {
+      "name": "Pişti 猎人",
+      "desc": "达成 10 次 Pişti"
+    },
+    "mars5": {
+      "name": "Gammon 专家",
+      "desc": "在 Tavla 中达成 5 次 gammon"
+    },
+    "gifts100": {
+      "name": "慷慨之心",
+      "desc": "发送 100 个礼物"
+    },
+    "countries7": {
+      "name": "世界公民",
+      "desc": "与来自 7 个不同国家的玩家一起玩"
+    },
+    "games100": {
+      "name": "大厅常客",
+      "desc": "玩 100 局游戏"
+    },
+    "friends10": {
+      "name": "社交达人",
+      "desc": "结交 10 个好友"
+    },
+    "allGames": {
+      "name": "全能高手",
+      "desc": "在线玩所有四款游戏"
+    }
   },
   "title": {
     "caylak": "菜鸟",
@@ -169,7 +914,1409 @@
     "ustat": "名家",
     "efsane": "传奇"
   },
+  "badges": {
+    "preview": "徽章套装预览",
+    "general": "综合称号",
+    "locked": "已锁定",
+    "earned": "你已获得此徽章！",
+    "left": "还需赢 {{n}} 局",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "冠军",
+    "top3": "前 3 名",
+    "top10": "前 10 名",
+    "top100": "前 100 名",
+    "trophy": "{{game}} 锦标赛奖杯",
+    "invite": "成功邀请 {{n}} 人",
+    "club": "本周俱乐部 #{{rank}}",
+    "loyal": "本月忠实玩家 ({{month}})",
+    "bdaystar": "生日之星",
+    "vipMonthly": "VIP 每月礼物",
+    "cirak": "学徒徽章",
+    "usta": "大师徽章",
+    "efsane": "传奇"
+  },
+  "lb": {
+    "title": "排行榜",
+    "season": "赛季",
+    "week": "每周",
+    "all": "总榜",
+    "daysLeft": "{{n}} 天",
+    "seasonEnds": "赛季将在 {{n}} 天后结束",
+    "seasonHow": "赛季积分来源于本月赢得的游戏：新手 1 分，常规 2 分，大师 3 分，VIP 4 分。人机桌不计入积分。",
+    "myRank": "你的排名：{{rank}} ({{n}})",
+    "empty": "暂无排名。来抢先上榜吧！"
+  },
+  "club": {
+    "title": "俱乐部",
+    "search": "搜索俱乐部",
+    "create": "创建俱乐部 (💎{{n}})",
+    "createTitle": "新俱乐部",
+    "name": "俱乐部名称",
+    "emblem": "徽标",
+    "desc": "描述",
+    "openJoin": "任何人可加入",
+    "weekly": "本周俱乐部",
+    "members": "{{n}}/{{max}} 成员",
+    "open": "开放",
+    "closed": "需申请",
+    "how": "成员的胜利将为俱乐部赢得积分。周末时，前 3 名俱乐部的所有成员都将获得筹码和俱乐部徽章。",
+    "myClub": "本周第 {{rank}} 名 · {{pts}} 积分",
+    "weekRank": "每周排名：{{rank}} · {{pts}} 积分",
+    "join": "加入",
+    "request": "申请加入",
+    "joined": "你已加入该俱乐部！",
+    "requested": "你的申请已发送。",
+    "already": "你已经在一个俱乐部中了。",
+    "full": "俱乐部已满。",
+    "taken": "此名称已被占用。",
+    "badName": "名称不符合规范。",
+    "gone": "未找到俱乐部。",
+    "membersTab": "成员",
+    "chat": "俱乐部聊天",
+    "requests": "入会申请",
+    "promote": "设为副会长",
+    "demote": "取消副会长",
+    "kick": "移除",
+    "leave": "离开俱乐部",
+    "tournament": "创建俱乐部锦标赛",
+    "weekReward": "你的俱乐部本周获得了第 {{rank}} 名！",
+    "role": {
+      "owner": "会长",
+      "admin": "副会长",
+      "member": "成员"
+    }
+  },
+  "tour": {
+    "title": "锦标赛",
+    "prizes": "奖品仅为奖杯、徽章和称号；不设现金或 Pi 奖品。",
+    "create": "创建锦标赛",
+    "createBtn": "创建",
+    "none": "当前没有开放的锦标赛。",
+    "join": "加入",
+    "leave": "离开",
+    "full": "锦标赛已满。",
+    "clubOnly": "此锦标赛仅限俱乐部成员参加。",
+    "clubAdminOnly": "只有俱乐部会长或副会长才能创建俱乐部锦标赛。",
+    "name": "锦标赛名称",
+    "players": "{{n}} 名玩家",
+    "entry": "报名费 (钻石)",
+    "free": "免费",
+    "community": "社群 (可选)",
+    "communityPh": "例如：伊斯坦布尔 Pi 社群",
+    "clubOnlyOpt": "仅限我的俱乐部",
+    "sponsor": "赞助商（管理员）",
+    "clubTag": "俱乐部",
+    "round": "第 {{n}} 轮",
+    "goMatch": "前往我的比赛",
+    "status": {
+      "open": "报名中",
+      "running": "进行中",
+      "done": "已结束",
+      "cancelled": "已取消"
+    },
+    "daily": "每日杯赛",
+    "all": "所有锦标赛",
+    "dailyHint": "免费参加。满桌即开赛，冠军赢得 {{n}} 筹码。",
+    "joined": "已报名"
+  },
+  "spec": {
+    "masters": "观赏高手对局",
+    "none": "当前没有可观看的牌桌。",
+    "watch": "观看",
+    "watching": "旁观模式",
+    "watchingHand": "你正在观看好友的手牌",
+    "inviteWatch": "邀请好友来观战我的手牌",
+    "invite": "邀请",
+    "noOnlineFriends": "没有在线好友。",
+    "err": {
+      "closed": "本桌禁止旁观。",
+      "seated": "你是本桌的玩家。",
+      "tournament": "锦标赛中无法观看手牌。",
+      "notseated": "该玩家不在桌上。",
+      "noperm": "需要该玩家允许才能观看其手牌。",
+      "conflict": "由于你的另一位好友也在本桌，无法观看手牌。",
+      "failed": "无法观看。"
+    }
+  },
+  "room": {
+    "players": "桌上玩家",
+    "giftHint": "点击玩家查看资料卡、礼物和互动表情。",
+    "birthday": "今天是 {{name}} 的生日！",
+    "titleUp": "{{name}} 现在是 {{game}} {{title}} 了！"
+  },
+  "shop": {
+    "tab": {
+      "gems": "钻石",
+      "vip": "VIP",
+      "items": "外观",
+      "earn": "赚取筹码",
+      "history": "历史记录"
+    },
+    "gemsNote": "钻石只能用 Pi 购买，用于赠送礼物、购买外观、VIP 以及锦标赛报名。绝不能用作牌桌上的赌注。",
+    "piSoon": "应用在 Pi Network 上通过审核后，将开放 Pi 支付。",
+    "noChipSale": "筹码绝不出售。通过游玩、每日奖励和观看广告来赚取筹码。",
+    "pack": {
+      "small": "小礼包",
+      "medium": "中礼包",
+      "large": "大礼包"
+    },
+    "memo": "Ludora {{n}} 颗钻石",
+    "gemsAdded": "{{n}} 颗钻石已添加到你的账户！",
+    "noGems": "钻石不足。",
+    "owned": "你已经拥有此物品。",
+    "vipPitch": "开通 VIP：每天获得更多筹码、炫酷名字以及专属每月外观！",
+    "vipActive": "VIP 会员生效中 · 剩余 {{n}} 天",
+    "vipPerk": {
+      "daily": "每日登录奖励从 1,000 提升至 3,000 筹码",
+      "badge": "个人资料与牌桌上显示 VIP 徽章和炫酷名字",
+      "salon": "无等级门槛进入 VIP 游戏室",
+      "cosmetic": "每月专属 VIP 外观",
+      "task": "第四个每日任务"
+    },
+    "vipFair": "VIP 不提供任何游戏内优势：牌、骰子和匹配对局对所有人都是公平一致的。",
+    "vipPlan": {
+      "week": "每周",
+      "month": "每月"
+    },
+    "vipBought": "你的 VIP 会员已生效！",
+    "noAutoRenew": "不会自动续费；到期前 3 天会提醒你。",
+    "vipEnding": "你的 VIP 将在 {{n}} 天后到期",
+    "vipRenew": "点击续费",
+    "slot": {
+      "frame": "头像框",
+      "table": "牌桌主题",
+      "back": "牌背",
+      "tile": "麻将牌样式",
+      "emoji": "表情"
+    },
+    "equip": "使用",
+    "unequip": "卸下",
+    "equipped": "正在使用。",
+    "unequipped": "已卸下。",
+    "bought": "购买成功！",
+    "cosmeticNote": "外观绝不影响游戏结果。",
+    "earnPitch": "自主观看短视频广告即可赚取筹码。绝无强制广告。",
+    "adsSoon": "应用加入 Pi 广告网络（Pi Ad Network）后将开放激励广告。",
+    "adsLeft": "今天还剩 {{left}}/{{limit}} 次广告机会。",
+    "adsTomorrow": "你今天的广告次数已用完——明天再来吧！",
+    "watchAd": "看广告，赚取 {{n}} 筹码",
+    "adReward": "+{{n}} 筹码已到账！",
+    "makeup": "通过观看广告补签错过的一天（剩余 {{n}} 次）",
+    "makeupDone": "已成功补签！",
+    "nothingMissed": "你这个月没有错过任何一天。",
+    "ad": {
+      "closed": "广告未播放完即被关闭。",
+      "unavailable": "当前暂无广告，请稍后再试。",
+      "unsupported": "只能在 Pi Browser 中观看广告。",
+      "error": "广告无法显示。"
+    },
+    "dailyHint": "你还有每日登录奖励和每日任务可领。",
+    "noHistory": "暂无购买记录。",
+    "status": {
+      "created": "已开始",
+      "approved": "已批准",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "failed": "出错"
+    }
+  },
+  "cos": {
+    "frame_neon": "霓虹边框",
+    "frame_ocean": "海洋边框",
+    "frame_leaf": "树叶边框",
+    "frame_royal": "皇家边框",
+    "frame_bronze": "青铜边框",
+    "frame_silver": "白银边框",
+    "frame_gold": "黄金边框",
+    "frame_animated": "动态边框",
+    "frame_birthday": "生日边框",
+    "back_ocean": "海洋牌背",
+    "back_sunset": "日落牌背",
+    "back_geo": "几何牌背",
+    "back_forest": "森林牌背",
+    "tile_marble": "大理石牌",
+    "tile_night": "暗夜牌",
+    "table_navy": "藏青牌桌",
+    "table_burgundy": "勃艮第红牌桌",
+    "table_wood": "木质牌桌",
+    "table_master": "高手牌桌",
+    "emoji_fun": "趣味表情",
+    "emoji_food": "美食表情",
+    "emoji_sport": "运动表情",
+    "table_night": "午夜蓝牌桌",
+    "table_gold": "黄金 VIP 牌桌",
+    "back_gold": "黄金牌背",
+    "tile_pearl": "珍珠牌",
+    "table_sedef": "珍珠母镶嵌牌桌",
+    "frame_pass": "伊兹尼克边框（赛季通行证）",
+    "back_pass": "伊兹尼克卡牌背面（赛季通行证）",
+    "table_pass": "伊兹尼克牌桌（赛季通行证）"
+  },
+  "help": {
+    "title": "帮助",
+    "tab": {
+      "rules": "玩法介绍",
+      "faq": "常见问题",
+      "support": "客服支持"
+    },
+    "scoring": "计分规则",
+    "replayTutorial": "重新观看教程",
+    "tutorialReset": "教程将在你的下一局游戏中重新显示。",
+    "searchFaq": "搜索问题…",
+    "noResults": "未找到结果。"
+  },
+  "support": {
+    "topic": {
+      "label": "主题",
+      "payment": "支付问题",
+      "bug": "游戏Bug",
+      "account": "账号",
+      "birthday": "修改生日",
+      "appeal": "申诉",
+      "other": "其他"
+    },
+    "placeholder": "请简要描述你的问题…",
+    "screenshot": "截图（可选）",
+    "send": "发送",
+    "sent": "你的请求已收到，回复将发送至你的收件箱。",
+    "slow": "请求过于频繁，请稍后再试。",
+    "replyNote": "回复将发送至你的应用内收件箱。"
+  },
+  "tutorial": {
+    "next": "下一步",
+    "skip": "跳过",
+    "start": "开始游戏",
+    "pisti": [
+      "欢迎来到 Pişti！目标是从中间收集卡牌并获取积分。",
+      "出牌时若与中间最上面的卡牌点数相同，即可收走整个牌堆。",
+      "J（杰克）可以收走整个牌堆。",
+      "如果中间只有一张牌，而你用同点数的牌收走它，即为 Pişti：10分！用J收J则得20分。",
+      "遇到困难？点击左下角的 💡 提示按钮。"
+    ],
+    "tavla": [
+      "欢迎来到 Tavla！把你的所有棋子带回自家并将其收掉。",
+      "轮到你时点击骰子掷出，可移动的位置会发光。",
+      "点击一颗棋子，然后点击高亮的落点。掷出双倍点数可走四步。",
+      "单颗棋子会被击打并送回栏杆区；你必须先把它重新走回棋盘。",
+      "在对手收掉任何棋子之前完成即为 MARS（双倍胜）：两分！"
+    ],
+    "okey": [
+      "欢迎来到 Okey！将 14 个同色顺子或同数组排列好，然后打出第 15 个牌完成胡牌。",
+      "顺子：同色连续数字（5-6-7）。数组：同数不同色（9-9-9）。",
+      "joker牌即为百搭牌：比指示牌大一号。",
+      "轮到你时：从中间抽牌或拿左侧邻家打出的牌，然后打出一张牌。",
+      "拖动牌来整理你的tile rack，或使用“按顺子排序”/“按对子排序”按钮。"
+    ],
+    "okey101": [
+      "欢迎来到 101 Okey！你首次开局时组合的牌点数总和必须至少达到 101，或者拥有至少 5 对子。",
+      "开局后，你可以将牌添加到桌上的牌组中。",
+      "留在你手里的牌将作为罚分计算；得分最低者获胜。",
+      "用 joker 牌完成胡牌可使积分翻倍。",
+      "遇到困难？点击 💡 提示按钮。"
+    ],
+    "batak": [
+      "欢迎来到 Batak！首先是叫牌：猜测你能赢多少轮，叫 5–13 之间的数字，或选择过。",
+      "叫牌最高者决定 trump。trump 大于任何其他花色。",
+      "如果可以，你必须跟同花色并压过桌上的牌。可出的牌会发光。",
+      "达成叫牌目标即可获得对应轮数的积分；未达成则扣除相应叫牌点数。",
+      "遇到困难？点击左下角的 💡 提示按钮。"
+    ],
+    "poker": [
+      "欢迎来到 Poker！用你手里的 2 张牌和公共的 5 张牌组合出最好的 5 张牌型。",
+      "轮到你时使用下方按钮：弃牌、看牌/跟注、加注或全押。",
+      "点击加注并使用滑块选择你的下注额。",
+      "通过 ? 按钮查看牌型大小排名。遇到困难？💡 提示会告诉你胜率。"
+    ]
+  },
+  "hint": {
+    "button": "提示",
+    "wait": "还没轮到你，请稍候。",
+    "pistiNow": "用 {{card}} 来一个 PİŞTİ！",
+    "pistiTake": "用 {{card}} 收走牌堆。",
+    "pistiJack": "用 {{card}}（Vale）清空牌堆。",
+    "pistiSafe": "打出 {{card}} 看起来很安全。",
+    "tavlaRoll": "掷骰子。",
+    "tavlaNoMove": "这个点数没有合法的移动走法；将直接跳过你的回合。",
+    "tavlaMove": "建议走法：{{moves}}",
+    "tavlaHit": "击打对手棋子：{{moves}}",
+    "tavlaOff": "收起棋子：{{moves}}",
+    "okeyPile": "从中间牌堆抽牌。",
+    "okeyTake": "拿取邻家丢弃的牌——这对手头有用。",
+    "okeyDiscard": "打出这张牌：{{tile}}",
+    "okeyFinish": "你已经准备好了！打出 {{tile}} 即可获胜。",
+    "o101Draw": "从牌堆抽牌。",
+    "o101Take": "拿侧边的牌；它能帮你开牌。",
+    "o101Open": "你可以开牌了（101分及以上）。",
+    "o101OpenPairs": "你可以用对子开牌。",
+    "o101Lay": "下一组新的牌组。",
+    "o101Attach": "将牌添加到桌上的牌组中。",
+    "o101Discard": "打出这张牌：{{tile}}",
+    "o101Think": "清理掉你手里点数最高的单张牌。",
+    "batakBid": "你的手牌看起来足够叫 {{n}} 分。",
+    "batakPass": "用这手牌叫牌风险很高；请选择过。",
+    "batakTrump": "你最强的花色是 {{suit}}；把它设为 trump 吧。",
+    "batakCard": "尝试打出 {{card}}。",
+    "poker_fold": "胜率约为 %{{p}}；跟注代价太大，选择弃牌。",
+    "poker_check": "胜率约为 %{{p}}；过牌并等待。",
+    "poker_call": "胜率约为 %{{p}}；值得跟注。",
+    "poker_raise": "胜率约为 %{{p}}；加注来扩大底池。",
+    "poker_allin": "胜率约为 %{{p}}；全押的好时机。"
+  },
+  "faq": {
+    "chips": {
+      "q": "什么是筹码？如何获取筹码？",
+      "a": "筹码是游戏内的娱乐代币。你可以通过欢迎奖励、每日登录奖励、任务、观看广告、头衔以及赛季奖励来获取。进入游戏桌需要消耗筹码。"
+    },
+    "gems": {
+      "q": "什么是宝石？",
+      "a": "宝石只能通过 Pi 购买，用于赠送礼物、购买外观、VIP 以及参加锦标赛。它们绝不能用作筹码或兑换成筹码。"
+    },
+    "noBuyChips": {
+      "q": "我可以购买筹码吗？",
+      "a": "不可以。筹码绝不能购买、兑换成 Pi 或现金，也不能在玩家之间转账。Ludora 中不存在赌博。"
+    },
+    "vip": {
+      "q": "VIP 能为我带来什么？",
+      "a": "每天 3,000 筹码的登录奖励、VIP 徽章与炫彩昵称、无等级限制进入 VIP 房间、每月专属外观以及第四个每日任务。不会提供任何游戏内数值优势。"
+    },
+    "calendar": {
+      "q": "每月登录日历是如何运作的？",
+      "a": "当月每天登录都会使你向前推进一天；漏掉一天绝不会重置进度。宝箱将在第 7、14、21 和 28 天等待你领取。每个月最多可以通过观看广告补签 3 天。"
+    },
+    "titles": {
+      "q": "头衔是如何运作的？",
+      "a": "根据在各款游戏中的获胜局数，你的段位将从新手一路晋升至传奇。头衔是永久的；机器人牌桌以及与同一玩家过度重复获胜的局数不计入内。"
+    },
+    "friends": {
+      "q": "如何添加好友？",
+      "a": "点击牌桌或房间里的玩家并选择“添加好友”，或在“社交 > 搜索”中通过昵称找到他们。聊天仅限好友之间进行。"
+    },
+    "report": {
+      "q": "如何举报他人？",
+      "a": "点击玩家卡片上的“举报”并选择一个类别。举报内容绝对保密；相关聊天记录将自动作为证据附上。"
+    },
+    "block": {
+      "q": "拉黑某人后会发生什么？",
+      "a": "他们将无法给你发消息、发送好友请求或礼物、坐在你的桌子旁或查看你的个人资料详情。"
+    },
+    "delete": {
+      "q": "如何删除我的账号？",
+      "a": "前往“设置 > 账号 > 删除我的账号”。请求将在 30 天内完成，在此期间你可以取消删除。"
+    },
+    "bots": {
+      "q": "什么是机器人？",
+      "a": "如果在 2 分钟内没有足够玩家加入牌桌，电脑玩家将会填补空位。机器人始终带有“Bot”标签。"
+    },
+    "disconnect": {
+      "q": "如果我掉线了怎么办？",
+      "a": "你有 60 秒的时间重新连接；当时间耗尽时，你的操作将自动执行，随后机器人会接管你的座位，并且你的公平竞赛评分会下降。"
+    },
+    "age": {
+      "q": "有年龄限制吗？",
+      "a": "有的，Ludora 仅限 18 岁及以上用户使用。使用 Pi 账号登录；我们绝不会索取你的出生日期。"
+    },
+    "pi": {
+      "q": "如何通过 Pi 登录？",
+      "a": "在 Pi Browser 中打开应用并点击“使用 Pi 登录”。你的游客进度将与你的 Pi 账号绑定。"
+    },
+    "ads": {
+      "q": "我必须观看广告吗？",
+      "a": "不用。这里只有你选择观看的奖励广告；每次观看都会奖励筹码，每天最多 20 次。"
+    },
+    "season": {
+      "q": "什么是赛季？",
+      "a": "每个游戏每月都会有一个赛季排行榜。月底时前 100 名将获得赛季徽章和筹码奖励；头衔不受影响。"
+    },
+    "clubs": {
+      "q": "如何加入或创建俱乐部？",
+      "a": "你可以创建或加入一个最多30人的俱乐部。成员的胜利能为俱乐部赢得积分，每周前3名的俱乐部将获得奖励。"
+    },
+    "tournaments": {
+      "q": "如何参加锦标赛？",
+      "a": "在锦标赛界面中加入一个公开的锦标赛。当人数满额时，对阵表将自动生成。奖品包括奖杯、徽章和称号。"
+    },
+    "spectate": {
+      "q": "我可以观战其他牌桌吗？",
+      "a": "可以，通过“观战大师”或从好友的牌桌进入。要查看好友的手牌，需要获得对方的许可。"
+    },
+    "birthday": {
+      "q": "生日当天有什么福利？",
+      "a": "如果你在个人资料中添加了生日的月份和日期，生日当天早晨你将获得筹码和宝石奖励，以及专属头像框和持续24小时的派对帽。"
+    },
+    "invite": {
+      "q": "好友邀请奖励是什么？",
+      "a": "当使用你的邀请码加入的好友完成5局游戏时，你将获得2,000筹码 + 5宝石，他们也将获得2,000筹码。"
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti 是一款由2到4名玩家（4人可组队）使用52张扑克牌进行对抗的吃牌游戏。",
+      "steps": [
+        "开局时桌面中央放置4张牌，最上面一张正面朝上；每位玩家发4张牌。",
+        "玩家轮流出牌。如果打出的牌与中央最上面一张牌的点数相同，则可收走整堆牌。",
+        "一张J（杰克）可以收走整堆牌。",
+        "用同点数单牌收走单张牌即为 Pişti（积10分）；用J收走J则为 Pişti，积20分。",
+        "手牌出完后重新发4张；当牌堆耗尽时，最后收牌的玩家拿走剩余的牌。",
+        "游戏局数在建房时选择（1、3、5、9或13局）；最后一局结束后得分最高者获胜。"
+      ],
+      "scoring": [
+        [
+          "每张 A",
+          "1"
+        ],
+        [
+          "每张 J",
+          "1"
+        ],
+        [
+          "方块 10",
+          "3"
+        ],
+        [
+          "梅花 2",
+          "2"
+        ],
+        [
+          "获得最多牌",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "J 对 J Pişti",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla（双陆棋）是一款双人竞速游戏，每人拥有15枚棋子和两颗骰子。",
+      "steps": [
+        "骰子在服务器上安全掷出；若掷出双子，可走四步。",
+        "棋子按骰子点数前进；不能落在有两枚或以上对方棋子的点位上。",
+        "单枚棋子可以被击打并送至中杆；该棋子必须先重新入局，才能进行其他移动。",
+        "当你的所有棋子都回到内盘后，便可开始将棋子移出盘面。",
+        "如果没有可行的移动，你的回合将自动跳过。",
+        "比赛局数在建房时选择（1、3、5、9或13分）。"
+      ],
+      "scoring": [
+        [
+          "普通胜利",
+          "1分"
+        ],
+        [
+          "马尔斯（对手未能移出任何棋子）",
+          "2分"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey 供4名玩家使用106块瓷砖进行：4种颜色，两套1–13的数字以及2张假 joker 牌。",
+      "steps": [
+        "翻开一张指示牌；比它大一号的瓷砖即为 joker 牌，可作为百搭牌使用。假 joker 牌用来代替 joker 牌。",
+        "每位玩家发14块瓷砖（先手15块）。",
+        "你轮流从中间抓牌或拿左侧邻座玩家弃掉的牌，然后打出一块瓷砖。",
+        "当你的手牌全部为顺子（同色且连续）和刻子（同数字不同颜色）时，打出最后一块瓷砖即宣告胡牌。",
+        "你也可以通过凑齐7对牌来胡牌。",
+        "在第一轮展示指示牌可获得奖励。",
+        "每个人从20分开始。当完成选定的局数（1、3、5、9或13局）或某位玩家的积分降至0时游戏结束；积分最高者获胜。"
+      ],
+      "scoring": [
+        [
+          "普通胡牌",
+          "对手 -2"
+        ],
+        [
+          "用 joker 牌胡牌",
+          "对手 -4"
+        ],
+        [
+          "对子胡牌",
+          "对手 -4"
+        ],
+        [
+          "对子 + joker 胡牌",
+          "对手 -8"
+        ],
+        [
+          "展示指示牌",
+          "对手 -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey 使用经典的 Okey 规则，并在中间加入了一个随着牌局进行不断累积的共享底池（Çanak）及其倍数。",
+      "steps": [
+        "每局开始时，每位玩家向底池投入一份筹码。",
+        "通过打出 joker 或凑对胡牌可以“砸碎”底池并赢得其中的全部筹码。",
+        "如果是普通胡牌或牌堆耗尽，底池将滚动累积到下一局，且倍数会上升（最高可达 ×5）。",
+        "砸碎底池的人将从每位对手处获得 份额 × (倍数 − 1) 的额外筹码。",
+        "将 joker 牌打到桌上会受到罚款，需向底池投入一份筹码。",
+        "当有人降到0分时游戏结束；拥有最多筹码的玩家获胜。",
+        "其余规则与经典 Okey 相同。"
+      ],
+      "scoring": [
+        [
+          "Joker 胡牌",
+          "底池 + 倍数奖励"
+        ],
+        [
+          "对子胡牌",
+          "底池 + 倍数奖励"
+        ],
+        [
+          "对子 + joker",
+          "外加每位对手1份筹码"
+        ],
+        [
+          "同色 joker",
+          "奖金 ×2"
+        ],
+        [
+          "指示牌",
+          "底池的一半"
+        ],
+        [
+          "把 joker 扔到桌上",
+          "向底池缴纳1份罚款"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey 供4名玩家（单人或组队）使用106块瓷砖进行；目标是以最少的罚分结束游戏。",
+      "steps": [
+        "设定指示牌和 joker 牌；joker 牌充当百搭牌。",
+        "你的首次开牌总点数必须至少达到101分，或者至少拥有5个对子。",
+        "开牌后，你可以将瓷砖添加到自己和对手的牌组中。",
+        "从旁边抓取的瓷砖必须在当前回合内使用。",
+        "清空手牌的玩家赢得该局；留在手牌中的瓷砖将转换为罚分。",
+        "每局结束后显示积分榜；当完成选定的局数（1、3、5、9或13局）后，总分最低者获胜。",
+        "无论你是否已经开牌，只要打出能与桌上牌组组合的瓷砖（胡牌瓷砖除外）或 joker 牌，就会被罚101分。",
+        "在辅助模式桌上，可用的瓷砖会发出绿光，可组合的牌组会闪烁金色边框，违规弃牌会弹出提示。无辅助模式的桌子则没有这些提示。"
+      ],
+      "scoring": [
+        [
+          "胡牌玩家",
+          "-101"
+        ],
+        [
+          "从未开牌",
+          "+202"
+        ],
+        [
+          "已开牌，手牌仍有剩余",
+          "手牌点数总和"
+        ],
+        [
+          "用 joker 胡牌",
+          "积分 ×2"
+        ],
+        [
+          "对子胡牌或直接手牌胡",
+          "积分 ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "叫分 Batak 供四名玩家各自为战。赢得叫分并达成目标，或者将叫分者击败（使其扣分）。",
+      "steps": [
+        "每人发13张牌；叫分从5到13不等。",
+        "每位玩家发言一次：喊出更高叫分或选择“过（Pass）”。",
+        "叫分最高者选择主牌（koz）并率先出牌。",
+        "必须跟随相同花色，如果可以，必须出比桌上更大的牌压过。",
+        "没有该花色的牌？必须出主牌（koz）；在主牌被“打破”之前，不能主动出主牌。",
+        "最大的牌或最大的主牌赢得这一轮。"
+      ],
+      "scoring": [
+        [
+          "达成叫分目标",
+          "+ 赢得的轮数"
+        ],
+        [
+          "未达成叫分目标",
+          "− 叫分点数（即遭罚）"
+        ],
+        [
+          "其他玩家",
+          "+ 赢得的轮数"
+        ],
+        [
+          "游戏结束",
+          "总分最高者获胜"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "德州扑克：利用2张底牌和5张公共牌组合出最好的手牌，或者通过下注迫使其他所有人弃牌。",
+      "steps": [
+        "由庄家左侧的玩家下小盲注和大盲注。",
+        "每人发2张底牌；进行第一轮下注。",
+        "翻牌圈（Flop）：发出3张公共牌，进行下注。",
+        "转牌圈（Turn）：发出第4张公共牌，进行下注。",
+        "河牌圈（River）：发出第5张公共牌，进行最后一次下注。",
+        "Remaining players show; the best 5-card hand wins."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Best hand"
+        ],
+        [
+          "Straight Flush",
+          "Run in one suit"
+        ],
+        [
+          "Four of a Kind",
+          "4 of a rank"
+        ],
+        [
+          "Full House",
+          "Trips + pair"
+        ],
+        [
+          "Flush",
+          "5 of a suit"
+        ],
+        [
+          "Straight",
+          "5 in a row"
+        ],
+        [
+          "Three of a Kind",
+          "3 of a rank"
+        ],
+        [
+          "Two Pair",
+          "Two pairs"
+        ],
+        [
+          "Pair",
+          "2 of a rank"
+        ],
+        [
+          "High Card",
+          "Weakest"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "在8球台球中，先将你的目标球组——实色球（1-7）或花色球（9-15）全部打进，然后把黑8打进即可获胜。分组确定后，你的球会带有绿色光圈，对手的球会带有红色光圈。",
+      "steps": [
+        "球桌上有白色的主球、实色球1–7、花色球9–15以及黑8。",
+        "瞄准：在桌面上点击或拖动；长按 ◀ ▶ 按钮进行微调。虚线表示主球的轨迹，光圈表示首次接触点，金色线条表示目标球的行进方向。",
+        "击球：按下下方的力度条，向右拉动然后松开。拉得越远，击球力度越大。",
+        "开球后球桌处于开放状态：你打进的第一个球所属的球组（实色或花色）即为你的目标球组。",
+        "将你这组的球打进可以继续击球；否则轮到对手。",
+        "犯规：主球落袋、未击中任何球、或首先击中对手的球（或过早击中黑8）。犯规后对手获得“手中球”特权：可将白球摆放在任意位置。",
+        "清空你的球组，然后将黑8打进即可获胜。如果过早打进黑8或因犯规打进黑8则判负。若开球时黑8落袋，则将其重新摆放到球桌上。"
+      ]
+    },
+    "satranc": {
+      "intro": "Satranç的目标是攻击对方的国王，使其无路可逃（将死）。你可以选择与3个难度的机器人对战、在同一设备上双人对战，或加入在线牌桌。",
+      "steps": [
+        "点击棋子查看可移动的位置（圆点标记，吃子位置用光环标记）。点击目标方格或直接拖放棋子。",
+        "王：向任意方向移动一格。后：沿直线或对角线移动任意距离。车：直线移动。象：对角线移动。马：“L”形移动，可跳过其他棋子。兵：向前移动一格（首次移动可走两格），通过对角线吃子。",
+        "王车易位：如果王和车均未移动过，且它们之间的方格为空、王没有穿过受攻击的格子，可将王朝车的方向移动两格，车则跳过王身旁。",
+        "吃过路兵：如果对方的兵向前迈了两格并落在你的兵身旁，你可以在紧接着的下一回合斜向后方吃掉它。",
+        "升变：当兵到达底线时可变为后、车、象或马；届时会弹出选择窗口。",
+        "如果你的王受到攻击（被将军），你必须化解此威胁。如果无法化解，即为将死，游戏结束。",
+        "和棋：逼和、子力不足、50回合规则，或相同局面出现三次。",
+        "在在线牌桌上，颜色随机分配，每步操作限时40秒；超时将为你自动走子。离开牌桌将视作输掉游戏。"
+      ],
+      "scoring": [
+        [
+          "将死或对手认输",
+          "你赢了（赢得底池）"
+        ],
+        [
+          "逼和、子力不足、50回合、三次重复",
+          "平局"
+        ],
+        [
+          "认输或离开牌桌",
+          "你输了"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "倍率Rulet在欧洲轮盘（0–36）的基础上，每轮在1–5个数字上随机附加50倍–500倍的闪电倍率。你可以独自练习，或在在线牌桌上与其他玩家一同下注同一个轮盘。",
+      "steps": [
+        "选择筹码，然后点击桌上的数字或区域。点击数字之间的线条和交叉点，可以下注分区注、街注、角注和线注。",
+        "按下“旋转轮盘”（或使用沙漏按钮开启自动倒计时）。下注随即关闭。",
+        "闪电降临：随机选中1到5个数字，每个数字将获得50x、100x、200x、300x、400x或500x的倍率。",
+        "轮盘旋转，小球最终停在一个数字上。中奖的下注会发光，奖金将发放到你的余额中。",
+        "单数直注通常赔率为29:1。如果小球落在了闪电数字上，你对该数字的直注将按照倍率赔付（例如：10筹码 × 100x = 1,000奖励，连同本金共返还1,010）。",
+        "闪电仅对单数直注生效。若开出0，所有外部下注（颜色、单双、1-18/19-36、打、列）全输。",
+        "在在线牌桌上，每位玩家以1,000积分开局。每轮下注后点击“准备”（可以不下注直接跳过）；每轮最多下注500积分。",
+        "当所有玩家准备就绪后，闪电降临且轮盘开始旋转。达到指定的轮数后，积分最高者赢得底池。"
+      ],
+      "scoring": [
+        [
+          "单数直注",
+          "29:1"
+        ],
+        [
+          "单数直注 + 闪电",
+          "50:1 – 500:1"
+        ],
+        [
+          "分注",
+          "17:1"
+        ],
+        [
+          "街注",
+          "11:1"
+        ],
+        [
+          "角注",
+          "8:1"
+        ],
+        [
+          "线注",
+          "5:1"
+        ],
+        [
+          "打注 / 列注",
+          "2:1"
+        ],
+        [
+          "红黑 · 单双 · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "管理"
+  },
+  "share": {
+    "button": "分享",
+    "iWon": "我赢了！",
+    "text": "在 {{game}} 桌上 {{headline}}。快来和我一起玩：{{link}}",
+    "saved": "图片已保存，消息已复制。"
+  },
+  "bug": {
+    "button": "报告问题",
+    "title": "报告问题",
+    "captured": "当前屏幕状态已保存。请选择发生的情况，或者顺便写个简短的备注。",
+    "cat": {
+      "dondu": "卡死",
+      "kural": "规则错误",
+      "goruntu": "显示异常",
+      "baglanti": "断开连接",
+      "diger": "其他"
+    },
+    "notePh": "简短备注（可选）",
+    "send": "发送",
+    "cancel": "取消",
+    "thanks": "谢谢！已收到反馈 #{{id}}。修复后我们会在这里通知你。",
+    "sendFail": "发送失败。请检查你的网络连接后重试。",
+    "mine": "我的反馈 ({{n}})",
+    "auto": "自动",
+    "status": {
+      "new": "等待中",
+      "fixing": "修复中",
+      "fixed": "已修复",
+      "needs_decision": "等待决定",
+      "duplicate": "已重复反馈",
+      "wontfix": "无需更改"
+    },
+    "fixedTitle": "你报告的问题 (#{{id}}) 已经修复啦！",
+    "reload": "重新加载",
+    "close": "关闭",
+    "crashed": "出了一点小状况。该问题已自动上报。"
+  },
+  "fx": {
+    "youWon": "你赢了！",
+    "nextTime": "祝下次好运！",
+    "rematch": "再来一局",
+    "playAgain": "相同设置，新开一局",
+    "toSalon": "返回大厅",
+    "seeScores": "查看得分",
+    "addFriendHint": "添加你遇到的玩家为好友：",
+    "okeyFinish": "胡了！",
+    "pairsFinish": "对对胡！",
+    "pairsOkeyFinish": "对对胡带joker！",
+    "elden": "手牌直接胡！",
+    "duses": "双六！",
+    "mars": "完胜！",
+    "react": "快速反应",
+    "reactMute": "关闭表情互动",
+    "reactUnmute": "开启表情互动",
+    "yourTurn": "轮到你啦！",
+    "throw": "扔：",
+    "throwAt": "要扔给谁？",
+    "teaFor": "{{name}} 请你喝了杯茶！",
+    "autoLobby": "{{n}} 秒后返回大厅",
+    "continue": "继续",
+    "toLobby": "返回大厅",
+    "continueGone": "牌局已关闭，正在返回大厅。",
+    "noChipsToContinue": "你需要 {{n}} 个筹码才能继续"
+  },
+  "league": {
+    "bronze": "青铜联赛",
+    "silver": "白银联赛",
+    "gold": "黄金联赛",
+    "diamond": "钻石联赛",
+    "master": "大师联赛",
+    "toNext": "再得 {{n}} 积分即可晋级 {{name}}",
+    "top": "你已处于顶级联赛！",
+    "points": "积分",
+    "how": "每场在线胜利都会获得联赛积分（初学者 1 分，中级 2 分，大师 3 分，VIP 4 分）。联赛于每月 1 日重置。"
+  },
+  "welcome": {
+    "s1t": "欢迎来到 Ludora！",
+    "s1b": "{{n}} 个筹码正在你的账户中等你。与真人一起畅玩 Pişti、Tavla、Okey 和 101 Okey。",
+    "s2t": "从大厅开始",
+    "s2b": "点击“☕ 进入大厅”查看谁在线、哪些牌局已满或有空，并与房间里的人聊天。准备好后，入座或点击“快速游戏”。",
+    "s3t": "完成任务，赢取筹码",
+    "s3b": "每天都有新任务。赢得比赛以晋级联赛：青铜、白银、黄金、钻石、大师。",
+    "skip": "跳过",
+    "next": "下一步",
+    "start": "我们走！"
+  },
+  "autopilot": {
+    "label": "游戏机器人",
+    "playing": "机器人代打中",
+    "handOver": "交由机器人代打",
+    "takeBack": "接管",
+    "handOverHint": "机器人将为你代打。在游戏结束前的任何时候都可以收回控制权。输赢都算你的。",
+    "takeBackHint": "收回游戏控制权，继续亲自游玩。"
+  },
+  "net": {
+    "signal": "连接状况：{{n}}/4",
+    "offline": "无连接"
+  },
+  "say": {
+    "sesbes": "六五！🎲",
+    "marsOldun": "完胜！😅",
+    "kapiKapandi": "关门打狗 🚪",
+    "pulKirildi": "吃子！💥",
+    "zarSeni": "骰子爱死你了 😏",
+    "okeyBende": "Joker牌在我这 😏",
+    "cifteGidiyorum": "正朝着对子冲 ✌️",
+    "gosterge": "显示牌！👀",
+    "tasVer": "给个牌吧！🙏",
+    "bitiyorum": "要胡了，准备好！🏁",
+    "actim": "开牌了！💪",
+    "isledim": "配牌成功 ✅",
+    "cezaYedin": "你吃罚单啦 😅",
+    "pisti": "PİŞTİ！🎉",
+    "valeBenden": "Joker在我手 🃏",
+    "yerdekilerBenim": "桌上的都是我的 😎",
+    "kartSay": "数数牌面吧 🤓",
+    "sansli": "今天你很幸运 🍀",
+    "ihaleBenim": "底池归我！💪",
+    "kozCek": "王牌出击 ♠️",
+    "battin": "看来你要沉了 😏",
+    "elBenim": "这一轮我的 ✋",
+    "blof": "这是在诈唬吗？🤨",
+    "gordum": "跟注 👀",
+    "allinGeliyor": "全压来袭 🔥",
+    "guzelEl": "好手气 👏"
+  },
+  "tea": {
+    "sip": "品一口茶",
+    "refill": "续杯茶"
+  },
+  "stk": {
+    "vur": "拍桌子",
+    "biyik": "捻胡子",
+    "tespih": "盘念珠",
+    "cay": "吹吹茶",
+    "opucuk": "亲吻牌",
+    "zar": "摇骰子",
+    "dans": "快乐扭动",
+    "terle": "捏把汗"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "来吧，让我看看你的本事。",
+        "小家伙，我在这个桌上玩了四十年了。",
+        "别急，牌又不会跑。",
+        "想当年我们可不这么玩。"
+      ],
+      "win": [
+        "大师就是大师，小伙子！",
+        "看到茶馆之王了吗？",
+        "这只是热身而已。"
+      ],
+      "lose": [
+        "今天牌跟我闹脾气呢……",
+        "纯属运气，纯属运气！",
+        "下次有你好看的。"
+      ],
+      "big": [
+        "吃我这招！",
+        "这才叫玩牌！"
+      ],
+      "ouch": [
+        "哟，还不错嘛。",
+        "哼，侥幸罢了。"
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "茶我请，局我组！",
+        "这把稳了，我能感觉得到！",
+        "看看谁来桌上了！",
+        "小二，来两杯茶！"
+      ],
+      "win": [
+        "哈哈哈！茶钱你们付咯！",
+        "大叔宝刀未老！",
+        "谁说我老了？"
+      ],
+      "lose": [
+        "没事，下一把看我们的！",
+        "说实话，刚才我走神了。",
+        "行吧行吧，这把算你赢。"
+      ],
+      "big": [
+        "噢吼，开眼界了！",
+        "我在旁边偷着乐呢！"
+      ],
+      "ouch": [
+        "哎哟，慢着点！",
+        "真的假的？"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "保持冷静，动动脑筋再出牌。",
+        "大家状态都不错。",
+        "要不要再来杯茶？"
+      ],
+      "win": [
+        "不好意思啦各位，这把归我。",
+        "耐心者胜。"
+      ],
+      "lose": [
+        "恭喜，实至名归。",
+        "精彩的局，承让。"
+      ],
+      "big": [
+        "这就对了！",
+        "静悄悄地赢下……"
+      ],
+      "ouch": [
+        "干得漂亮！",
+        "漂亮的走位。"
+      ]
+    }
+  },
+  "fortune": {
+    "title": "今日咖啡占卜",
+    "tap": "倒扣茶杯，来看看你的运势",
+    "brewing": "茶杯正在冷却……",
+    "seen": "你的杯子里有{{s}}",
+    "inCup": "我在你的杯子里看到了{{s}}。",
+    "luckyGame": "幸运游戏：{{g}}",
+    "luckyNo": "幸运数字",
+    "note": "纯属娱乐，不影响任何游戏结果。",
+    "sym": {
+      "bird": "一只鸟",
+      "road": "一条路",
+      "fish": "一条鱼",
+      "ring": "一枚戒指",
+      "mountain": "一座山",
+      "heart": "一颗心",
+      "key": "一把钥匙",
+      "star": "一颗星星",
+      "tree": "一棵树",
+      "horse": "一匹马",
+      "moon": "一弯新月",
+      "eye": "一颗蓝眼邪灵珠"
+    },
+    "mean": {
+      "bird": "好消息正在路上，说不定是朋友的桌局邀请。",
+      "road": "前方连胜在望；耐心一点，胜利就在脚下。",
+      "fish": "财源滚滚！今天你的筹码可能会暴涨。",
+      "ring": "一段坚固的合作即将到来；双人合作局里你会福星高照。",
+      "mountain": "强劲的对手正在等待，但翻越这座高山的终究是你。",
+      "heart": "桌上皆挚友；你今天可能会结识新朋友。",
+      "key": "紧闭的大门敞开；你一直等待的那张棋子终于要来了。",
+      "star": "你的星运高照！今天可能会迎来高光时刻。",
+      "tree": "根基深厚的胜利即将来临；无需着急。",
+      "horse": "速战速决的胜利在向你招手；前几手要多加小心。",
+      "moon": "夜场游戏运气爆棚；月光正庇佑着你。",
+      "eye": "敲敲木头去霉运！对手都在眼红你，淡定一点。"
+    }
+  },
+  "skill": {
+    "title": "技术评分",
+    "cirak": "学徒",
+    "kalfa": "熟练工",
+    "usta": "高手",
+    "ustabasi": "大师",
+    "efsane": "传奇",
+    "hint": "快速对局会为你匹配水平相近的玩家。打败真实玩家即可提升评分。",
+    "none": "暂无评分，快去在线对局吧！",
+    "games": "{{n}} 局游戏"
+  },
+  "coachNote": {
+    "title": "教练笔记",
+    "stat": {
+      "handsWon": "赢下的牌局",
+      "points": "你的积分",
+      "score101": "你的罚分/积分",
+      "score": "得分",
+      "pisti": "pişti",
+      "hands": "局数",
+      "hits": "击打的棋子",
+      "hitTaken": "被击打的棋子",
+      "doubles": "双骰",
+      "bidsMade": "叫牌成功",
+      "chips": "你的筹码",
+      "biggestPot": "最大底池"
+    },
+    "tip": {
+      "okeyWin": "太棒了！下一个目标：用joker tile收尾以获得双倍积分。",
+      "okeyPairs": "如果你收集了5对或更多对子，可以考虑走对子路线；这样能得双倍分。",
+      "okeyWatch": "留意你右边玩家从桌上拿走了什么牌；别给他喂需要的牌。",
+      "o101Win": "太棒了！尝试一口气收尾：这会给对手带来双倍罚分。",
+      "o101Penalty": "打出可组合的牌或joker会扣分。出牌前先看看桌上的牌组。",
+      "o101Open": "要开局101，请先用大牌（10–13）搭成顺子；早点开局会更轻松。",
+      "pistiWin": "恭喜！记住出过的牌；猜出别人手里留什么能让你所向披靡。",
+      "pistiWatch": "当桌上只有一张牌时，对上它就能来一次 Pişti（10分）。盯紧那个时刻！",
+      "pistiJack": "把J留到大牌堆时再出；在空桌上打J简直浪费分数。",
+      "tavlaBlots": "别留下单个棋子；用两个棋子做成门卡，这样对方就打不到了。",
+      "tavlaAggro": "打得真霸气！击打并关闭卡点为你赢得了比赛。",
+      "tavlaPrime": "连着造6个卡点，对手的棋子就休想过关。去试试吧！",
+      "tavlaRace": "领先时赶紧把棋子往家里跑，而不是去打别人；落后时则要多造卡点。",
+      "batakWin": "太棒了！手牌很好的话，稍微叫高一点来赢取更多积分。",
+      "batakBidLow": "根据绝对稳赢的牌来叫牌：A、长门主牌和短门花色。",
+      "batakTrump": "赢得叫牌后先抽主牌；等对手主牌出完，你的大牌就能通吃。",
+      "pokerWin": "恭喜！手牌好时继续加注来把底池做大。",
+      "pokerTight": "别每把都玩；起手牌太烂时选择盖牌能帮你保住筹码。",
+      "pokerPosition": "坐在庄家附近（最后行动）时，你可以玩更多手牌。"
+    }
+  },
+  "hall": {
+    "sign": "Ludora 咖啡馆",
+    "ocak": "茶水台",
+    "list": "排行榜",
+    "view": "咖啡馆"
+  },
+  "pass": {
+    "title": "赛季通行证",
+    "sub": "游玩以解锁等级并收集奖励",
+    "free": "免费",
+    "gold": "黄金",
+    "buy": "解锁黄金路线 · 💎 {{n}}",
+    "owned": "黄金路线已解锁 ✓",
+    "claim": "领取",
+    "claimed": "已领取",
+    "locked": "{{n}} 点",
+    "points": "你的赛季积分：{{n}}",
+    "next": "下一级：还差 {{n}} 积分",
+    "ends": "赛季还剩 {{n}} 天",
+    "got": "奖励已领取！",
+    "noGems": "钻石不足。",
+    "legal": "赛季通行证仅提供游戏内筹码、钻石和外观道具。它不具任何真实货币、Pi币或加密货币价值，无法兑换成 Pi币或进行转让。黄金路线需使用钻石解锁，随赛季结束而失效，消耗的钻石不予退还。未领取的奖励将在赛季结束时过期。",
+    "item": "物品：{{name}}",
+    "open": "赛季通行证"
+  },
   "brand": {
     "tagline": "在线游戏厅"
+  },
+  "canak": {
+    "penalty": "{{name}} 扔出了joker tile：shared pot 罚入 {{n}} 筹码",
+    "broke": "{{name}} 砸开了 shared pot！+{{n}} 筹码 (×{{m}})",
+    "carry": "shared pot 顺延，当前倍率 ×{{m}}",
+    "renk": "同色 joker tile！奖金翻倍",
+    "mult": "倍率"
+  },
+  "batak": {
+    "trump": "主牌",
+    "suit": {
+      "S": "黑桃",
+      "H": "红桃",
+      "D": "方块",
+      "C": "梅花"
+    },
+    "handOf": "第 {{n}}/{{total}} 手",
+    "pts": "{{n}} 分",
+    "tricksN": "{{n}} 把",
+    "cardsN": "{{n}} 张牌",
+    "pass": "过",
+    "bidTitle": "叫牌",
+    "mustBid": "所有人过牌；作为庄家，你必须至少叫 5 点。",
+    "pickTrump": "选择主牌",
+    "yourBid": "轮到你叫牌",
+    "waitBid": "{{name}} 正在叫牌…",
+    "waitTrump": "{{name}} 正在选主牌…",
+    "waiting": "{{name}} 正在出牌…",
+    "highBid": "最高叫牌：{{n}}",
+    "noBidYet": "暂无叫牌",
+    "made": "{{name}} 叫牌成功 ({{n}})！",
+    "sank": "{{name}} 倒闭了！（叫牌 {{n}}）",
+    "colTricks": "赢取数",
+    "colHand": "本局得分",
+    "colTotal": "总计",
+    "rulesTitle": "Batak 怎么玩？",
+    "rules": [
+      "四人各自为战，每人发 13 张牌。",
+      "叫牌：从庄家右手边开始，每人发言一次，叫出比前一个更高的数字（5 到 13）或选择过。如果所有人都过，庄家必须至少叫 5。",
+      "叫牌最高者选择主牌（黑桃、红桃、方块、梅花）并打出第一张牌。",
+      "必须跟随出同花色，如果有能压过桌上最大牌的同花色牌，则必须出。",
+      "如果没有该花色，必须出主牌，有更大的主牌必须压。如果没有主牌，可随意出牌。",
+      "在有人打出主牌之前，不得用主牌开局（除非你手里只剩主牌）。",
+      "出牌中最大的一张牌赢得这局，除非有人出了主牌。赢家出下一张牌。",
+      "计分：叫牌者成功则获得赢得的牌局分，否则扣除叫牌数。其他人获得各自赢得的牌局分。",
+      "指定局数结束后，总分最高者获胜。"
+    ]
+  },
+  "poker": {
+    "pot": "底池",
+    "blinds": "盲注 {{sb}}/{{bb}}",
+    "handN": "第 {{n}}/{{max}} 手",
+    "busted": "你的筹码用光了，正在观战。",
+    "out": "已出局",
+    "waiting": "{{name}} 正在思考…",
+    "wonWith": "{{name}} 赢得了底池：{{hand}} (+{{n}})",
+    "wonPot": "{{name}} 赢得了底池 (+{{n}})",
+    "fold": "弃牌",
+    "check": "看牌",
+    "call": "跟注",
+    "bet": "下注",
+    "raise": "加注",
+    "raiseTo": "加到 {{n}}",
+    "act": {
+      "fold": "弃牌",
+      "check": "看牌",
+      "call": "跟注",
+      "raise": "加注",
+      "allin": "全押"
+    },
+    "hand": {
+      "high": "高牌",
+      "pair": "对子",
+      "twoPair": "两对",
+      "trips": "三条",
+      "straight": "顺子",
+      "flush": "同花",
+      "full": "葫芦",
+      "quads": "四条",
+      "straightFlush": "同花顺",
+      "royal": "皇家同花顺"
+    },
+    "handDesc": {
+      "royal": "同花色 10-J-Q-K-A",
+      "straightFlush": "同花色连续 5 张",
+      "quads": "四张同点数牌",
+      "full": "三条加一对",
+      "flush": "五张同花色牌",
+      "straight": "花色不同的连续 5 张",
+      "trips": "三张同点数牌",
+      "twoPair": "两个不同的对子",
+      "pair": "两张同点数牌",
+      "high": "其他都没有：最大单牌"
+    },
+    "ranksTitle": "牌型排名（由大到小）",
+    "rulesTitle": "怎么玩 Poker (Texas Hold'em)",
+    "rules": [
+      "每个人以相同的桌上筹码开始（游戏内筹码，无实际价值）。",
+      "庄家 (D) 按钮每手牌移动一次。其左侧玩家下小盲注，下一位下大盲注。盲注每 6 手牌升高一次。",
+      "每人发 2 张底牌。然后翻牌圈 3 张 (Flop)、转牌圈 1 张 (Turn) 和河牌圈 1 张 (River) 依次在中间面朝上发出。",
+      "轮到你时：弃牌、看牌（如果没有下注）、跟注（匹配下注）、加注或全押。",
+      "如果其他人全部弃牌，最后剩下的玩家赢得底池。河牌圈结束后，剩余玩家亮牌：用你的 2 张底牌和桌上的 5 张牌组合出最好的 5 张牌赢牌。",
+      "全押的玩家只能赢得他们投入的部分；多余的进入边池。平局时平分底池。",
+      "当只剩一名玩家有筹码或达到手牌上限时游戏结束；筹码最多者获胜。"
+    ]
+  },
+  "bilardo": {
+    "solids": "全色",
+    "stripes": "花色",
+    "open": "开局桌面",
+    "eightIn": "{{name}} 打进了 8 号球！",
+    "eightLost": "{{name}} 违规打进了 8 号球！",
+    "foul": {
+      "scratch": "犯规：白球进袋 — {{opp}} 获得自由球",
+      "noContact": "犯规：未击中任何球 — {{opp}} 获得自由球",
+      "wrongFirst": "犯规：首先击中错误的球 — {{opp}} 获得自由球"
+    },
+    "assigned": "{{name}}：{{group}} 球",
+    "respot": "8 号球在开球时落袋，已重新摆放",
+    "again": "{{name}} 再次击球",
+    "badSpot": "白球不能放在那里",
+    "rolling": "球滚动中…",
+    "botThinking": "{{name}} 正在瞄准…",
+    "breakHint": "开球：将白球拖动到线后。瞄准，然后拉动并释放力量条。",
+    "ballInHand": "自由球：将白球拖到任意位置，然后击球。",
+    "goEight": "你的组别已清空！现在把 8 号球打进。",
+    "yourShot": "触摸桌面进行瞄准，然后拉动并释放力量条。",
+    "restart": "重新开始",
+    "restartTitle": "重新开始游戏？",
+    "restartText": "当前游戏将结束并重新摆球。",
+    "left": "向左微调瞄准",
+    "right": "向右微调瞄准",
+    "power": "击球力量",
+    "pullToShoot": "拉动并释放",
+    "youWon": "你赢了！",
+    "youLost": "{{name}} 赢了",
+    "wonText": "你清空了你的球并打进了 8 号球。干得好！",
+    "lostText": "这次没赢。再来一局？",
+    "level_easy": "简单机器人",
+    "level_normal": "专家机器人",
+    "rulesTitle": "怎么玩 Bilardo (8-ball)",
+    "rules": [
+      "桌上有白色主球、1-7号全色球、9-15号花色球以及黑色 8 号球。",
+      "瞄准：在桌面上触摸或拖动；按住 ◀ ▶ 进行精细瞄准。虚线显示白球轨迹，圆环显示首次接触点，金色线显示目标球的行进方向。",
+      "击球：按下力量条，向右拉动并释放。拉得越远，击球越有力。",
+      "开球后桌面开放：你打进的第一个球的组别（全色或花色）即为你的组别。",
+      "打进你那一组的球即可再次击球；否则轮到对手。",
+      "犯规：白球进袋、未击中任何球、或首先击中错误的组别（或过早击中 8 号球）。犯规后对手获得“自由球”：可将白球放在任意位置。",
+      "清空你的组别，然后打进 8 号球即可获胜。过早打进 8 号球或犯规打进则输掉比赛。开球时 8 号球落袋将重新摆放。"
+    ],
+    "oppTurn": "{{name}} 正在瞄准…",
+    "legendMine": "你的：{{group}}",
+    "legendOpp": "对手：{{group}}",
+    "eightBall": "8 球"
+  },
+  "rulet": {
+    "balance": "余额",
+    "bet": "下注",
+    "practice": "练习筹码 · 不会使用你的真实筹码",
+    "noHistory": "暂无回合",
+    "straightPays": "单数 {{n}}:1",
+    "spin": "旋转",
+    "spinning": "旋转中…",
+    "undo": "撤销",
+    "clear": "清空",
+    "rebet": "重复下注",
+    "auto": "自动模式（倒计时）",
+    "sound": "声音",
+    "chip": "选择筹码",
+    "noFunds": "余额不足",
+    "refill": "充值余额",
+    "refilled": "余额已重置为 10,000",
+    "striking": "闪电降临！",
+    "result": "回合结果",
+    "youWon": "你赢了 +{{n}}！",
+    "partial": "已退还 {{n}}",
+    "noWin": "本局未中奖",
+    "strikeHit": "{{n}} 是闪电数字：×{{m}}",
+    "totals": "下注 {{staked}} · 退还 {{returned}}",
+    "next": "新回合",
+    "autoNext": "自动",
+    "odd": "单数",
+    "even": "双数",
+    "red": "红",
+    "black": "黑",
+    "column": "第 {{n}} 列",
+    "kind": {
+      "split": "分注",
+      "street": "三列",
+      "corner": "四角",
+      "line": "六线"
+    },
+    "stats": "统计",
+    "statsNote": "基于最近 {{n}} 轮",
+    "hot": "热门",
+    "cold": "冷门",
+    "oddEven": "单 / 双",
+    "strikesWon": "捕获闪电",
+    "best": "最佳一轮",
+    "rulesTitle": "倍数轮盘怎么玩？",
+    "rules": [
+      "选择筹码并点击桌上的数字或区域。点击数字之间的线条和角落即可进行分注、街注、角注和六线注。",
+      "按下“旋转”（或使用沙漏按钮开启自动倒计时）。下注关闭。",
+      "闪电降临：随机选择 1 到 5 个数字，每个数字获得 50x、100x、200x、300x、400x 或 500x 的倍数。",
+      "转盘转动，球停在某个数字上。中奖的下注会发光，奖金将发放到你的余额中。",
+      "单数直注通常赔率是 29:1。如果球落在闪电数字上，你对该数字的直注将按倍数赔付（例如：10 个筹码 × 100x = 1,000 奖金，连同下注退回 1,010）。",
+      "闪电仅影响直注。如果开出 0，所有外部下注（颜色、单双、1-18/19-36、打、列）全输。",
+      "本游戏使用练习筹码，与你的账户筹码无关。如果用完可以免费补充。"
+    ],
+    "paysTitle": "赔率（净赢利 : 下注）",
+    "paysList": [
+      "单注|29:1",
+      "单注 + 闪电|50:1 – 500:1",
+      "分注|17:1",
+      "街注|11:1",
+      "角注|8:1",
+      "六线注|5:1",
+      "打 / 列|2:1",
+      "红黑 · 单双 · 1-18/19-36|1:1"
+    ],
+    "ready": "准备好了",
+    "skip": "本轮跳过",
+    "waiting": "等待中…",
+    "nextSoon": "下一轮即将开始…",
+    "roundOf": "第 {{n}}/{{total}} 轮",
+    "rounds": "轮数",
+    "roundsN": "{{n}} 轮",
+    "maxBet": "每轮最多下注 {{n}} 点"
+  },
+  "satranc": {
+    "setupTitle": "新Satranç游戏",
+    "mode": "游戏类型",
+    "vsBot": "人机对战",
+    "local": "双人对战",
+    "localHint": "在同一台设备上轮流操作。点击“翻转”可旋转棋盘。",
+    "level": "难度",
+    "levels": {
+      "easy": "简单",
+      "normal": "中等",
+      "hard": "困难"
+    },
+    "color": "你的颜色",
+    "white": "白方",
+    "black": "黑方",
+    "random": "随机",
+    "start": "开始",
+    "you": "你",
+    "bot": "电脑",
+    "thinking": "电脑思考中…",
+    "yourTurn": "轮到你了",
+    "botTurn": "电脑的回合",
+    "turnOf": "轮到：{{side}}",
+    "check": "将军！",
+    "undo": "撤销",
+    "flip": "翻转",
+    "resign": "认输",
+    "resignConfirm": "确定要认输吗？本局将被判为输。",
+    "newGame": "新游戏",
+    "copyPgn": "复制 PGN",
+    "copied": "走法 (PGN) 已复制",
+    "viewBoard": "查看棋盘",
+    "youWon": "你赢了！",
+    "youLost": "你输了",
+    "whiteWon": "白方获胜",
+    "blackWon": "黑方获胜",
+    "draw": "平局",
+    "reason": {
+      "checkmate": "将死",
+      "stalemate": "逼平：无法走子且未被将军",
+      "insufficient": "子力不足无法将死",
+      "fifty": "50步规则：50步内无兵移动或吃子",
+      "threefold": "三次重复局面",
+      "resign": "认输结束"
+    },
+    "promote": "兵升变为…",
+    "piece": {
+      "Q": "后",
+      "R": "车",
+      "B": "象",
+      "N": "马",
+      "K": "王",
+      "P": "兵"
+    },
+    "moves": "走法",
+    "noMoves": "暂无走法",
+    "rulesTitle": "Satranç怎么玩",
+    "rules": [
+      "点击棋子查看可移动位置（圆点标记，可吃子处为环形）。点击目标格子或拖放棋子。",
+      "王：向任意方向走一格。后：直线或斜线任意距离。车：直线。象：斜线。马：走“L”形，可跳过其他棋子。兵：向前走一格（第一步可走两格），斜向吃子。",
+      "王车易位：如果王和车未移动过，且中间没有棋子阻挡，王没有处于被将军状态，将王向车方向移动两格，车则跨过王。",
+      "过路兵：如果敌方兵前进两格并落在你的兵旁边，你可以在紧接着的下一步斜向将其吃掉。",
+      "升变：兵到达底线时可变为后、车、象或马，会弹出选择框。",
+      "如果你的王遭到攻击（将军），你必须解除威胁。如果无法解除，则为将死，游戏结束。",
+      "平局：逼平、子力不足、50步规则或同一局面出现三次。",
+      "走法列表中棋子显示为符号（♘马，♗象，♖车，♕后，♔王），“x”表示吃子，“+”表示将军，“#”表示将死。PGN 按钮可复制游戏记录。"
+    ],
+    "oppTurn": "{{name}} 思考中"
   }
 }

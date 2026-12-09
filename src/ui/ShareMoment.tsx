@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useProfile } from '../net/profile';
+import { createPiAppUrl } from '../net/piAppLink';
 import { inPiBrowser, shareText } from '../net/pi';
 
 import { Emo } from './Emoji';
@@ -123,7 +124,7 @@ export function ShareMoment({ info, className = 'btn btn--ghost' }: { info: Mome
     setMsg(null);
     const name = prof?.profile?.name ?? 'Ludora';
     const code = prof?.profile?.inviteCode ?? '';
-    const link = code ? `${location.origin}/?invite=${code}` : location.origin;
+    const link = createPiAppUrl(code || undefined);
     const gameName = t(`games.${info.game}.name`, { defaultValue: info.game });
     const text = t('share.text', { headline: info.headline, game: gameName, link });
     try {

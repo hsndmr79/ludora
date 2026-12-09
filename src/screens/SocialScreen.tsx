@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame, onlineAvailable } from '../net/supabase';
+import { createPiAppUrl } from '../net/piAppLink';
 import { useSocial, type PublicCard } from '../net/social';
 import { useProfile } from '../net/profile';
 import { ScreenHeader } from '../ui/ScreenHeader';
@@ -240,7 +241,7 @@ function InviteTab() {
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
   const my = prof?.profile?.inviteCode ?? '';
-  const link = `${location.origin}/?invite=${my}`;
+  const link = createPiAppUrl(my);
   useEffect(() => {
     callGame<{ list: any[] }>('invitedList', {})
       .then((r) => setList(r.list))

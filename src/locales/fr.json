@@ -4,6 +4,10 @@
     "preparing": "Préparation des tables…",
     "language": "Langue"
   },
+  "gameAccess": {
+    "title": "Jouer sur mobile",
+    "message": "Ouvre Ludora dans Pi Browser ou un navigateur mobile pour jouer."
+  },
   "common": {
     "back": "Retour",
     "howToPlay": "Comment jouer ?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Fermer"
   },
-  "nav": {
-    "main": "Menu principal",
-    "home": "Jeux",
-    "social": "Social",
-    "messages": "Messages",
-    "shop": "Boutique",
-    "profile": "Profil"
-  },
   "home": {
+    "previewNote": "Version de test : tu peux t'entraîner contre l'ordinateur pour l'instant. Les tables avec de vrais joueurs arrivent bientôt.",
     "games": "Jeux",
     "practice": "Entraînement",
     "inProgress": "Bientôt",
@@ -57,7 +54,32 @@
     "playOnline": "Jouer en ligne",
     "playOnlineDesc": "De vrais joueurs à la même table. Les places libres sont prises par des bots après 120 secondes.",
     "learn": "Comment jouer",
-    "learnDesc": "Apprends les règles pas à pas, en images"
+    "learnDesc": "Apprends les règles pas à pas, en images",
+    "onlineIn": "{{n}} en ligne",
+    "quickPlay": "Jouer",
+    "enterLobby": "Entrer dans le salon",
+    "batakNote": "Chacun fait une enchère ; celui qui remporte l'enchère choisit les atouts. (Points en jeu, aucune valeur réelle.)",
+    "batakSetup": "Paramètres de Batak",
+    "batakHands": "Nombre de manches",
+    "pokerNote": "Tout le monde commence avec 2 000 jetons de table ; les blindes augmentent toutes les 6 manches. (Jetons en jeu, aucune valeur réelle.)",
+    "pokerSetup": "Paramètres de Poker",
+    "pokerSeats": "Table",
+    "gameCount": "Nombre de parties",
+    "assist": "Type de table",
+    "assistOn": "Assistée",
+    "assistOff": "Non assistée",
+    "assistOnHint": "Les tuiles jouables brillent, les défausses risquées demandent confirmation et tu es averti des combinaisons dans ta main.",
+    "assistOffHint": "Aucun avertissement ni surbrillance ; les pénalités s'appliquent toujours. Pour les joueurs expérimentés.",
+    "bannerAlt": "Salle de jeux Ludora : Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker et Bilardo",
+    "deck_osmanli": "Ottoman",
+    "bilardoSetup": "Table de Bilardo",
+    "bilardoNote": "Bilardo à la 8 (8-ball) à 2 joueurs. Si personne ne rejoint, un bot s'installe après 2 minutes.",
+    "satrancSetup": "Table de Satranç",
+    "satrancNote": "Échecs à 2 joueurs. Les couleurs sont tirées au sort ; tu as 40 secondes par coup. Si aucun adversaire n'arrive, un bot s'installe après 2 minutes.",
+    "satrancDesc": "2 joueurs · 40 s par coup",
+    "ruletSetup": "Table de Rulet avec multiplicateurs",
+    "ruletNote": "Tout le monde s'assoit avec 1 000 points et parie sur la même roue. Jusqu'à 500 points par tour. Une fois les tours terminés, le score le plus élevé remporte le pot. Les bots remplissent les sièges vides après 2 minutes.",
+    "rights": "Tous droits réservés."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Ouvre avec 101 points, complète les combinaisons, évite les pénalités."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Finis avec le joker ou des paires pour décrocher le pot croissant."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Remporte l'enchère, choisis les atouts et remporte les plis."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em : bluffe et remporte le pot."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8-ball : vise, règle la puissance, élimine ton groupe et empoche le 8."
+    },
+    "rulet": {
+      "name": "Rulet",
+      "desc": "Roulette européenne + éclair : jusqu'à 500x sur les numéros chanceux."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Affronte des adversaires en ligne ou l'ordinateur sur 3 niveaux."
     }
   },
-  "gate": {
-    "welcome": "Bienvenue sur Ludora !",
-    "intro": "Joue au Pişti, au Tavla (backgammon), à l’Okey et au 101 Okey avec des Pioneers du monde entier.",
-    "adult": "Ludora est réservé aux personnes de 18 ans et plus.",
-    "noGambling": "Pas de jeux d’argent : aucun jeu ne permet de gagner ou perdre de l’argent réel ou des Pi.",
-    "chips": "Les jetons ne peuvent pas être achetés, convertis en Pi ou en argent, ni transférés.",
-    "acceptTerms": "J’ai lu et j’accepte les",
-    "acceptPrivacy": "J’ai lu et j’accepte la",
-    "continue": "Accepter et continuer"
+  "pisti": {
+    "you": "Toi",
+    "yourTeam": "Ton équipe",
+    "otherTeam": "Riviaux",
+    "target": "Objectif",
+    "deck": "Pioche",
+    "emptyPile": "Vide",
+    "pisti": "PİŞTİ",
+    "taken": "Ramassé",
+    "tapAgain": "Appuie à nouveau pour jouer",
+    "yourTurn": "À toi de jouer",
+    "waiting": "{{name}} joue...",
+    "gameOver": "Partie terminée",
+    "handOver": "Manche {{n}} terminée",
+    "youWon": "Tu as gagné ! 🎉",
+    "winnerIs": "Gagnant : {{name}}",
+    "playAgain": "Rejouer",
+    "nextHand": "Manche suivante",
+    "rulesTitle": "Comment jouer à Pişti",
+    "rules": [
+      "4 cartes vont au milieu (la du dessus face visible) et chaque joueur reçoit 4 cartes. Une fois les mains épuisées, 4 autres sont distribuées depuis la pioche.",
+      "À ton tour, joue une carte. Si elle correspond à la valeur de la carte du dessus au milieu, tu ramasses toute la pile.",
+      "Un Valet (J) ramasse toujours toute la pile.",
+      "Ramasser une carte seule de même valeur fait un PİŞTİ : 10 points. Un Valet sur un Valet seul : 20 points.",
+      "Points : chaque As et chaque Valet 1, 10 de Carreau 3, 2 de Trèfle 2. Le camp qui a le plus de cartes obtient 3.",
+      "Quand la pioche est vide, le dernier joueur à avoir capturé prend les cartes restantes.",
+      "Après le nombre de manches choisi (1, 3, 5, 9 ou 13), le camp ayant le plus de points gagne.",
+      "Astuce : les cartes qui peuvent capturer brillent doucement. Appuie une fois sur une carte pour la soulever, puis à nouveau pour jouer."
+    ],
+    "leaveTitle": "Quitter la table ?",
+    "leaveText": "La progression dans cette partie d'entraînement ne sera pas sauvegardée.",
+    "leave": "Quitter",
+    "score": {
+      "cards": "Cartes",
+      "aces": "As",
+      "jacks": "Valets",
+      "tenOfDiamonds": "10 de Carreau",
+      "twoOfClubs": "2 de Trèfle",
+      "majority": "Le plus de cartes",
+      "pistiPoints": "Pişti",
+      "hand": "Cette manche",
+      "total": "Total"
+    }
   },
-  "blocked": {
-    "ageTitle": "Accès refusé",
-    "age": "L’accès à ces jeux vous a été refusé car vous avez moins de 18 ans.",
-    "suspendedTitle": "Ton compte est temporairement suspendu",
-    "suspended": "Ton compte a été suspendu pour un temps en raison d’un comportement contraire aux règles de la communauté.",
-    "reasonHint": "Il sera rouvert automatiquement à la fin de la période.",
-    "appeal": "Si tu penses qu’il s’agit d’une erreur, fais appel :",
-    "send": "Envoyer l’appel",
-    "appealSent": "Ton appel a été reçu et sera examiné rapidement."
+  "tavla": {
+    "you": "Toi",
+    "bot": "Bot",
+    "botName": "Tavla Bot",
+    "pip": "Cases restantes",
+    "matchTo": "Match en {{n}} points",
+    "roll": "Lancer les dés",
+    "undo": "Annuler",
+    "pickChecker": "Appuie sur un pion, puis sur sa destination. Double-tap pour le déplacer avec le plus grand dé.",
+    "pickTarget": "Appuie sur la flèche où aller",
+    "botThinking": "Le bot réfléchit...",
+    "opening": "Lancer d'ouverture : Toi {{me}} – Bot {{bot}}. {{who}} commence !",
+    "youPass": "Aucun coup possible, le tour passe.",
+    "botPass": "Le bot n'a aucun coup possible, à ton tour.",
+    "rotateHint": "Pour une meilleure expérience de jeu, passe ton téléphone en mode paysage.",
+    "gameOver": "Partie {{n}} terminée",
+    "matchOver": "Match terminé",
+    "youWonGame": "Tu as gagné cette partie !",
+    "botWonGame": "Le bot a gagné cette partie.",
+    "mars": "MARS ! (2 points)",
+    "youWonMatch": "Tu as gagné le match ! 🏆",
+    "botWonMatch": "Le bot a gagné le match.",
+    "nextGame": "Partie suivante",
+    "rulesTitle": "Comment jouer au Tavla (backgammon)",
+    "rules": [
+      "Chaque joueur a 15 pions. Amène-les tous dans ton barrat et sors-les. Ton camp est constitué des 6 flèches en bas à droite (en bas à gauche en mode portrait).",
+      "Lance les dés à ton tour et déplace les pions selon les chiffres indiqués. Les doubles (ex. 4-4) se jouent quatre fois.",
+      "Tu ne peux pas atterrir sur une flèche occupée par 2 pions adverses ou plus.",
+      "Atterrir sur un pion adverse isolé le frappe ; il va sur la barre du milieu et doit re-rentrer avant que son propriétaire ne puisse bouger autre chose.",
+      "Tu dois utiliser autant de dés que possible. Si un seul peut être joué, le plus grand doit l'être.",
+      "Une fois tous tes pions rentrés à la maison, tu peux commencer à les sortir.",
+      "Sortir tous ses pions avant que l'adversaire n'en sorte un seul est un mars (MARS) valant 2 points.",
+      "Le premier à atteindre le score choisi (3, 5 ou 7) remporte le match.",
+      "Comment jouer : appuie sur un pion, puis sur une flèche cible brillante. Une erreur ? Appuie sur \"Annuler\"."
+    ],
+    "openingVs": "Lancer d'ouverture : Toi {{me}} – {{oppName}} {{opp}}. {{who}} commence !",
+    "oppPass": "{{name}} n'a aucun coup possible, à ton tour.",
+    "oppPlaying": "{{name}} joue...",
+    "wonGameBy": "{{name}} a gagné cette partie.",
+    "wonMatchBy": "{{name}} a gagné le match."
+  },
+  "okey": {
+    "you": "Toi",
+    "modeClassic": "Okey classique",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Manche {{n}}",
+    "chips": "jetons",
+    "pointsN": "{{n}} pts",
+    "tilesN": "{{n}} tuiles",
+    "pile": "Pioche",
+    "indicator": "Indicateur",
+    "pot": "Pot commun",
+    "discardHere": "Jeter ici",
+    "waiting": "{{name}} joue…",
+    "drawHint": "Appuie deux fois sur la pioche ou sur la tuile en bas à gauche",
+    "discardHint": "Appuie deux fois sur une tuile pour la défausser, ou glisse-la en bas à droite",
+    "discardHint2": "Appuie sur \"Jeter\" ou touche le coin inférieur droit",
+    "canFinish": "Ta main est complète ! Glisse la tuile lumineuse au milieu ou sélectionne-la et appuie sur \"Terminer\"",
+    "dropToFinish": "Glisse une tuile ici pour terminer",
+    "notComplete": "Ta main n'est pas encore complète.",
+    "arrangeRuns": "Trier les suites",
+    "arrangePairs": "Trier les paires",
+    "show": "Montrer l'indicateur",
+    "discard": "Jeter",
+    "finish": "Terminer",
+    "shown": "{{name}} a montré l'indicateur !",
+    "handOver": "Manche {{n}} terminée",
+    "gameOver": "Partie terminée",
+    "drawHand": "La pioche est vide, la manche est à égalité.",
+    "youFinished": "Tu as terminé la manche ! 🎉",
+    "finishedBy": "{{name}} a terminé la manche.",
+    "potWon": "{{name}} a gagné le pot : {{n}} jetons",
+    "youWonGame": "Tu as gagné la partie ! 🏆",
+    "wonGame": "{{name}} a gagné la partie.",
+    "kind": {
+      "normal": "Fin normale : les autres −2",
+      "okey": "Fin en jetant le joker : les autres −4",
+      "pairs": "Fin avec des paires : les autres −4",
+      "pairsOkey": "Paires + jet du joker : les autres −8"
+    },
+    "rulesTitle": "Comment jouer à Okey",
+    "rulesTitleCanak": "Comment jouer à Çanak Okey",
+    "rules": [
+      "Il y a 106 tuiles : 4 couleurs (rouge, noir, bleu, jaune) numérotées de 1 à 13, deux de chaque, plus 2 faux jokers. Chaque couleur a aussi sa propre petite forme pour les joueurs daltoniens.",
+      "La tuile juste au-dessus de l'indicateur (même couleur, numéro +1) est le joker et peut remplacer n'importe quelle tuile. Le faux joker (tuile trèfle) remplace le joker lui-même.",
+      "Le joueur qui commence reçoit 15 tuiles, les autres 14. À ton tour, pioche dans le milieu ou prends la dernière tuile défaussée par le joueur à ta gauche, puis défausse-en une.",
+      "Organise tes 14 tuiles en combinaisons : suites (même couleur, au moins 3 d'affilée ; 12-13-1 est autorisé) ou groupes (même numéro, couleurs différentes, 3 ou 4 tuiles). Tu peux aussi terminer avec 7 paires.",
+      "Quand ta main est complète, défausse ta dernière tuile au milieu pour terminer. Finir en jetant le joker ou avec des paires rapporte des points bonus.",
+      "Si tu possèdes un exemplaire de la tuile indicatrice, appuie sur \"Montrer l'indicateur\" à ton premier tour pour un bonus.",
+      "Tout le monde commence avec 20 points ; quand quelqu'un termine, les autres perdent des points. Quand quelqu'un atteint 0, la partie se termine et le score le plus élevé l'emporte.",
+      "Chevalet : glisse les tuiles où tu veux. \"Trier les suites\" et \"Trier les paires\" les organisent automatiquement."
+    ],
+    "rulesCanak": [
+      "Dans Çanak Okey, tout le monde verse une mise dans le pot au début de chaque manche.",
+      "Finir en jetant le joker ou avec des paires fait sauter le pot et permet de tout remporter. Montrer l'indicateur en fait gagner la moitié.",
+      "Après une fin normale (ou quand la pioche est vide), le pot est reporté et le multiplicateur augmente : ×2, ×3… jusqu'à ×5. Celui qui fait sauter le pot prend aussi mise × (multiplicateur − 1) à chaque adversaire.",
+      "Paires + joker prend une mise de plus à chaque adversaire. Jeter le joker coûte une mise dans le pot.",
+      "Joker couleur : si chaque tuile de ta main terminée est de la couleur de l'indicateur, tes gains sont doublés.",
+      "La partie se termine quand quelqu'un tombe à 0 point ; le joueur avec le plus de jetons gagne."
+    ],
+    "dblDraw": "Appuie deux fois sur la pioche pour piocher",
+    "dblTake": "Appuie deux fois sur la tuile défaussée pour la prendre",
+    "okeyArrived": "★ Tu as obtenu un joker !",
+    "okeyArrived2": "★★ Tu as obtenu les deux jokers !"
+  },
+  "o101": {
+    "handOf": "Manche {{n}} / {{total}}",
+    "score": "{{n}} pts",
+    "noMelds": "Personne n'a encore ouvert. Les combinaisons ouvertes apparaissent ici.",
+    "drawHint": "Appuie deux fois sur la pioche ou sur la tuile en bas à gauche (seulement si tu vas l'utiliser maintenant)",
+    "mustUseHint": "Tu dois utiliser la tuile prise (bleue) dans une combinaison ce tour-ci ou la remettre en place",
+    "openHint": "Combinaisons sur ton chevalet : {{n}} points. Il te faut 101 pour ouvrir.",
+    "playHint": "Pose des combinaisons, ajoute aux combinaisons sur la table, puis défausse",
+    "open": "Ouvrir ({{n}})",
+    "openPairs": "Ouvrir par paires ({{n}})",
+    "lay": "Poser combinaison",
+    "return": "Remettre en place",
+    "discardPenalty": "Jeter (+101 de pénalité !)",
+    "opened": "{{name}} a ouvert : {{n}} points",
+    "openedPairs": "{{name}} a ouvert avec des paires",
+    "penaltyMsg": "{{name}} a jeté une tuile jouable ou le joker : +101 de pénalité",
+    "swapPenalty": "{{name}} a pris le joker de la table ! +101 pour le joueur qui l'avait posé",
+    "pileOut": "La pioche est vide ; personne n'a terminé.",
+    "normalFinish": "Fin normale",
+    "okeyFinish": "Fin en jetant le joker (×2)",
+    "pairsFinish": "Fin avec des paires (×2)",
+    "elden": "Fin d'un coup (×2)",
+    "thisHand": "Cette manche",
+    "penalty": "Pénalité",
+    "total": "Total",
+    "teamWon": "Votre équipe a gagné ! 🏆",
+    "teamLost": "L'autre équipe a gagné.",
+    "err": {
+      "invalidMeld": "L'une des combinaisons sur ton chevalet est invalide. Laisse un espace entre les combinaisons.",
+      "notEnough": "Il te faut au moins 101 points pour ouvrir.",
+      "invalidPair": "L'une des paires est invalide.",
+      "notEnoughPairs": "Il te faut au moins 5 paires pour ouvrir avec des paires.",
+      "mustUse": "Utilise d'abord la tuile prise ou remets-la en place.",
+      "cannotAttach": "Cette tuile ne peut pas être ajoutée à cette combinaison."
+    },
+    "rulesTitle": "Comment jouer à 101 Okey",
+    "rules": [
+      "Chaque joueur reçoit 21 tuiles, celui qui commence 22. L'indicateur, le joker et le faux joker fonctionnent comme dans Okey.",
+      "À ton tour, pioche au milieu. Tu ne peux prendre la tuile défaussée par le joueur à ta gauche que si tu l'utilises dans une combinaison ce tour-ci (sinon \"Remettre en place\").",
+      "Pour ouvrir, arrange tes combinaisons sur le chevalet en laissant des espaces entre elles et appuie sur \"Ouvrir\". Les combinaisons doivent totaliser au moins 101 (le joker compte pour la tuile qu'il remplace). Ou ouvre avec au moins 5 paires.",
+      "Suite : même couleur, au moins 3 d'affilée (12-13-1 n'est pas autorisé dans 101). Groupe : même numéro, couleurs différentes, 3 ou 4 tuiles.",
+      "Après avoir ouvert, sélectionne des tuiles et appuie sur \"Poser combinaison\", ou sélectionne une tuile et touche une combinaison sur la table pour l'ajouter. Les joueurs ayant ouvert avec des paires ne peuvent poser que des paires et ajouter des tuiles.",
+      "Tu peux prendre le joker d'une combinaison de la table en le remplaçant par la vraie tuile ; le joueur qui a posé le joker reçoit +101.",
+      "Pénalités (+101) : jeter une tuile qui aurait pu être ajoutée à une combinaison de la table, jeter le joker. Pas de pénalité pour la tuile de fin.",
+      "Celui qui finit marque −101. Les joueurs qui n'ont jamais ouvert marquent +202. Les joueurs qui ont ouvert marquent les tuiles laissées en main (joker 101, ouvreurs de paires ×2). Finir avec le joker, avec des paires ou d'un coup double les scores.",
+      "Après le nombre de manches choisi, le TOTAL LE PLUS BAS gagne. En mode par équipe, le partenaire de celui qui finit marque 0 pour cette manche."
+    ],
+    "dblPenalty": "Jeter cette tuile entraîne une pénalité. Utilise le bouton ci-dessous si tu veux quand même le faire.",
+    "layRack": "Poser les combinaisons ({{n}})",
+    "layRackPairs": "Poser les paires ({{n}})",
+    "warnMelds": "Tu as une combinaison que tu peux poser",
+    "warnPairs": "Tu as une paire que tu peux poser",
+    "warnAttach": "{{n}} de tes tuiles s'intègrent dans des combinaisons sur la table — ne les jette pas !",
+    "penTitle": "Tuile de pénalité !",
+    "penAttach": "Cette tuile s'intègre dans une combinaison sur la table. La jeter coûte 101 points de pénalité.",
+    "penOkey": "Cette tuile est le joker. La jeter coûte 101 points de pénalité.",
+    "penConfirm": "Jeter quand même (+101)",
+    "openHintPlain": "Organise tes combinaisons et ouvre à 101 ou 5 paires.",
+    "openPlain": "Ouvrir la main"
+  },
+  "online": {
+    "title": "Salon en ligne",
+    "unavailable": "Le jeu en ligne n'est pas disponible pour le moment.",
+    "authFailed": "Connexion impossible. Vérifie ta connexion Internet.",
+    "failed": "Un problème est survenu, réessaie.",
+    "roomGone": "Cette table n'existe plus ou est complète.",
+    "yourName": "Ton nom à la table",
+    "namePh": "ex. Alex",
+    "guestNote": "Tu joues en tant qu'invité pour l'instant. Lorsque la connexion Pi sera ajoutée, ton compte utilisera ton nom d'utilisateur Pi.",
+    "continue": "Continuer",
+    "hello": "Bonjour {{name}} !",
+    "changeName": "Modifier le nom",
+    "createTable": "Créer une table",
+    "create": "Créer",
+    "openTables": "Tables ouvertes",
+    "loading": "Chargement…",
+    "noTables": "Aucune table ouverte pour l'instant. Crée-en une et laisse les autres rejoindre !",
+    "tableOf": "Table de {{name}}",
+    "join": "Rejoindre",
+    "testTip": "Astuce : pour tester seul, installe-toi à la même table depuis ton téléphone et ton ordinateur.",
+    "botsAfter": "Les joueurs absents après 2 minutes sont remplacés par des bots.",
+    "waitingPlayers": "En attente de joueurs",
+    "emptySeat": "Siège vide",
+    "botsIn": "Des bots occuperont les sièges vides dans {{n}} s",
+    "startingNow": "Démarrage…",
+    "leaveTable": "Quitter la table",
+    "backToLobby": "Retour au salon",
+    "leaveText": "Si tu quittes, un bot prendra ta place.",
+    "moveFailed": "Impossible d'envoyer le coup ; la table a été actualisée.",
+    "nextHandSoon": "La prochaine manche commence bientôt… {{n}}",
+    "sec": "s",
+    "quick": "Partie rapide",
+    "tab": {
+      "tables": "Tables",
+      "players": "Joueurs",
+      "chat": "Chat"
+    },
+    "private": "Table privée",
+    "privateHint": "Seules les personnes connaissant le mot de passe peuvent rejoindre",
+    "passwordPh": "Mot de passe de 4 à 8 chiffres",
+    "passwordTitle": "Mot de passe de la table",
+    "allowSpec": "Ouvert aux spectateurs",
+    "sortFriends": "Amis",
+    "sortLevel": "Niveau",
+    "noPlayers": "Aucun autre joueur dans ce salon pour le moment.",
+    "playing": "En train de jouer",
+    "idle": "Inactif",
+    "newTable": "{{name}} a ouvert une nouvelle table !",
+    "showTables": "Voir les tables",
+    "new": "Nouveau",
+    "inviteExpired": "Cette table requiert un mot de passe ou votre invitation a expiré.",
+    "inviteSalon": "Inviter des joueurs du salon",
+    "inviteSalonHint": "Le joueur reçoit une notification. En appuyant sur « Rejoindre », il s'assoit directement à votre table.",
+    "noPlayersToInvite": "Personne à inviter dans le salon pour le moment.",
+    "invite": "Inviter",
+    "invited": "Envoyé",
+    "inviteSlow": "Trop d'invitations envoyées à ce joueur, veuillez patienter un instant.",
+    "inviteBlocked": "Vous ne pouvez pas inviter ce joueur.",
+    "freeSeat": "Libre",
+    "tableFull": "Plein",
+    "playingNow": "En cours",
+    "watch": "Regarder",
+    "onlineNow": "{{n}} dans le salon",
+    "onlineNone": "Personne d'autre dans le salon pour l'instant",
+    "allPlayers": "Tous",
+    "sumPlaying": "tables en cours de partie",
+    "sumWaiting": "tables en attente de joueurs",
+    "sitHere": "S'asseoir",
+    "botsInMin": "Les bots prendront les sièges vides dans {{t}}",
+    "spectatorsOn": "Ouvert aux spectateurs",
+    "spectatorsOff": "Fermé aux spectateurs",
+    "turnBadge": "TOUR",
+    "readyTitle": "La table est pleine ! Démarrer la partie ?",
+    "readyStart": "Démarrer",
+    "readyWaiting": "Vous êtes prêt, en attente des autres",
+    "readyHint": "La partie commence dès que tout le monde appuie sur « Démarrer ». Sinon, elle se lance automatiquement à la fin du temps imparti.",
+    "starting": "Démarrage",
+    "oppLeft": "Votre adversaire a quitté la table, vous remportez la victoire par forfait !",
+    "awayBack": "Vous avez été déconnecté ; un bot a joué pour vous. Vous êtes de retour à la table.",
+    "yourTurn": "À ton tour",
+    "turnOf": "Tour de : {{name}}",
+    "filterAll": "Tous",
+    "filterFree": "Ouvert",
+    "filterFull": "Plein",
+    "noTablesFilter": "Aucune table pour ce filtre.",
+    "tableNo": "Table {{n}}",
+    "table": "Table",
+    "stateFull": "PLEIN",
+    "stateFree": "OUVERT · {{n}} place(s)",
+    "startWithBots": "Commencer immédiatement avec des bots",
+    "countdownTitle": "Table pleine ! La partie commence",
+    "countdownHint": "Si quelqu'un part, le compte à rebours s'arrête et la table attend à nouveau.",
+    "inviteDeclined": "{{name}} a refusé l'invitation",
+    "inviteClosed": "Ce joueur a désactivé les invitations à une table.",
+    "invitedMany": "Invitations envoyées à {{n}} joueurs",
+    "inviteSelected": "Inviter la sélection ({{n}})",
+    "inviteAll": "Tout inviter ({{n}})",
+    "invitesOff": "invitations désactivées"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Compte invité (connexion Pi bientôt disponible)",
+    "level": "Niveau {{n}}",
+    "chips": "jetons",
+    "gems": "gemmes",
+    "claimDaily": "Récupérer la récompense quotidienne",
+    "calendar": "Calendrier des récompenses",
+    "chipsNote": "Les jetons sont uniquement destinés au divertissement dans le jeu : ils ne peuvent pas être achetés, convertis en argent ou en Pi, ni envoyés à d'autres joueurs.",
+    "nickname": "Pseudo",
+    "nickPh": "Ton nom à la table",
+    "save": "Enregistrer",
+    "saved": "Enregistré ✓",
+    "nickRules": "3 à 20 caractères ; lettres, chiffres, espaces et _ . - autorisés.",
+    "avatar": "Avatar",
+    "male": "Homme",
+    "female": "Femme",
+    "err": {
+      "taken": "Ce pseudo est déjà pris.",
+      "profanity": "Ce pseudo n'est pas autorisé.",
+      "chars": "Seules les lettres, chiffres, espaces et _ . - sont autorisés.",
+      "length": "Le pseudo doit contenir entre 3 et 20 caractères.",
+      "failed": "Impossible d'enregistrer, veuillez réessayer.",
+      "countryWait": "Le pays ne peut être modifié qu'une fois tous les 30 jours.",
+      "realName": "Le nom complet n'est pas valide (3 à 40 lettres)."
+    },
+    "titles": "Titres",
+    "toNext": "{{n}} victoires pour {{title}}",
+    "maxTitle": "Titre maximal !",
+    "record": "{{w}} V · {{l}} D · %{{p}}",
+    "titleNote": "Les titres sont permanents. Les victoires sur les tables de bots ne comptent pas pour les titres.",
+    "badges": "Vitrine des badges",
+    "trophies": "Trophées de tournoi",
+    "bdayMemories": "Souvenirs d'anniversaire",
+    "realName": "Nom complet (facultatif)",
+    "realNamePh": "ex. Jean Dupont",
+    "country": "Pays",
+    "chooseCountry": "Choisir le pays",
+    "suggestCountry": "Suggéré : {{name}} — confirmer",
+    "showFlag": "Afficher mon drapeau",
+    "showFlagHint": "Si désactivé, une icône de globe s'affiche à la place",
+    "countryNote": "Votre pays est suggéré à partir de la région de votre appareil ; la localisation n'est jamais utilisée. Il peut être modifié une fois tous les 30 jours.",
+    "birthday": "Mon anniversaire",
+    "day": "Jour",
+    "month": "Mois",
+    "bdayNote": "Seuls le jour et le mois sont demandés. Ils sont saisis une seule fois ; les modifier nécessite une demande au support.",
+    "bdayChange": "Demander une modification",
+    "uploadPhoto": "Téléerger une photo",
+    "removePhoto": "Supprimer la photo",
+    "photoNote": "Téléerge ta propre photo ou l'image de ton choix. Elle sera redimensionnée en 256×256. Si ton téléphone demande l'accès à la galerie ou à la caméra, appuie sur \"Autoriser\".",
+    "photoSaved": "Ta photo a bien été enregistrée.",
+    "photoFailed": "Échec du téléchargement de la photo.",
+    "pickGallery": "Choisir dans la galerie",
+    "takePhoto": "Prendre une photo",
+    "photoRules": "Je vais télécharger ma propre photo ou une image sans contenu 18+, sexuel, violent ou haineux. Les images enfreignant cette règle seront supprimées et mon compte pourra être restreint.",
+    "photoNotImage": "Ce fichier n'est pas une image. Choisis un JPG, PNG ou WEBP.",
+    "photoUnreadable": "Impossible d'ouvrir cette image (ex. HEIC). Prends une photo au format JPG ou téléerge une capture d'écran."
   },
   "daily": {
     "title": "Récompense de connexion mensuelle",
@@ -117,16 +509,44 @@
     "won": "Gagné ! +{{n}} jetons",
     "lost": "Pas cette fois · −{{n}} jetons",
     "xp": "+{{n}} XP",
-    "stake": "Mise de table",
     "denied": {
       "level": "Ton niveau n’est pas encore suffisant. Intermédiaire : 5, Maître : 15, VIP : niveau 30 (les membres VIP entrent sans condition de niveau).",
       "chips": "Pas assez de jetons pour cette salle. Récupère ta récompense quotidienne, regarde une pub ou joue dans une salle inférieure."
-    }
+    },
+    "stake": "Mise de table"
+  },
+  "nav": {
+    "main": "Menu principal",
+    "home": "Jeux",
+    "social": "Social",
+    "messages": "Messages",
+    "shop": "Boutique",
+    "profile": "Profil"
   },
   "pi": {
     "login": "Se connecter avec Pi",
     "loginWhy": "Lie ta progression à ton compte Pi et obtiens le badge Pioneer vérifié.",
     "loginFailed": "Connexion avec Pi impossible. Ouvre Ludora dans Pi Browser et réessaie."
+  },
+  "gate": {
+    "welcome": "Bienvenue sur Ludora !",
+    "intro": "Joue au Pişti, au Tavla (backgammon), à l’Okey et au 101 Okey avec des Pioneers du monde entier.",
+    "adult": "Ludora est réservé aux personnes de 18 ans et plus.",
+    "noGambling": "Pas de jeux d’argent : aucun jeu ne permet de gagner ou perdre de l’argent réel ou des Pi.",
+    "chips": "Les jetons ne peuvent pas être achetés, convertis en Pi ou en argent, ni transférés.",
+    "acceptTerms": "J’ai lu et j’accepte les",
+    "acceptPrivacy": "J’ai lu et j’accepte la",
+    "continue": "Accepter et continuer"
+  },
+  "blocked": {
+    "ageTitle": "Accès refusé",
+    "age": "L’accès à ces jeux vous a été refusé car vous avez moins de 18 ans.",
+    "suspendedTitle": "Ton compte est temporairement suspendu",
+    "suspended": "Ton compte a été suspendu pour un temps en raison d’un comportement contraire aux règles de la communauté.",
+    "reasonHint": "Il sera rouvert automatiquement à la fin de la période.",
+    "appeal": "Si tu penses qu’il s’agit d’une erreur, fais appel :",
+    "send": "Envoyer l’appel",
+    "appealSent": "Ton appel a été reçu et sera examiné rapidement."
   },
   "legal": {
     "menu": "Mentions légales",
@@ -141,23 +561,348 @@
     "app": "Application",
     "account": "Compte",
     "sound": "Effets sonores",
+    "soundHint": "Sons des cartes, dés, pions et jetons (tuiles)",
     "reduceMotion": "Réduire les animations",
+    "reduceMotionHint": "Plus fluide sur les anciens téléphones",
     "lightTheme": "Thème clair",
+    "lightThemeHint": "Le thème sombre est activé par défaut",
     "tips": "Astuces",
+    "tipsHint": "Bouton d'indice et tutoriels aux tables d'entraînement",
     "globalBanners": "Annonces globales",
+    "globalBannersHint": "Célébrations d'anniversaire et bannières de grands cadeaux",
     "pranks": "Réactions farceuses",
-    "delete": "Supprimer mon compte"
+    "pranksHint": "Si désactivé, personne ne peut t'envoyer de réactions farceuses",
+    "piLinked": "Lié au compte Pi : {{name}}",
+    "guestNote": "Tu joues en tant qu'invité. La connexion Pi sera disponible dès que l'application sera lancée sur Pi.",
+    "delete": "Supprimer mon compte",
+    "deleteWarn": "Ta demande est traitée sous 30 jours et tu peux l'annuler pendant cette période. Les jetons, diamants, badges et amis seront définitivement supprimés.",
+    "deleteConfirm": "Oui, supprimer",
+    "deletePending": "Ta demande de suppression a bien été reçue et sera traitée sous 30 jours.",
+    "deleteCancel": "Annuler la demande de suppression",
+    "publicLinks": "Lien public :"
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "friendReq": "Qui peut m'envoyer des demandes d'ami ?",
+    "req_all": "Tout le monde",
+    "req_fof": "Amis d'amis",
+    "req_none": "Personne",
+    "hideOnline": "Masquer mon statut en ligne",
+    "hideOnlineHint": "Tu n'apparaîtras pas dans les listes de joueurs des salons",
+    "hideChips": "Masquer mon solde de jetons",
+    "hideChipsHint": "Ton solde est masqué sur ta carte de joueur",
+    "handWatch": "Les amis peuvent voir mon jeu",
+    "handWatchHint": "Les amis qui veulent apprendre peuvent regarder ta partie en direct",
+    "nickOnly": "Afficher uniquement mon pseudo aux autres",
+    "nickOnlyHint": "Ton nom complet reste privé",
+    "birthdayBanner": "Mon nom peut apparaître le jour de mon anniversaire",
+    "birthdayBannerHint": "Tu apparais dans la bannière de célébration mondiale",
+    "invites": "Invitations à la table",
+    "inv_all": "Tout le monde",
+    "inv_friends": "Amis uniquement",
+    "inv_none": "Désactivé",
+    "invitesHint": "Lorsque c'est désactivé, personne ne peut t'inviter à une table ; tu apparais comme \"invitations désactivées\" dans les listes d'invitation."
   },
   "chat": {
     "title": "Discussion",
+    "table": "Chat de la table",
+    "lobby": "Chat du lobby",
+    "salon": "Chat du salon {{salon}}",
+    "spectators": "Chat des spectateurs",
+    "open": "Ouvrir le chat",
+    "empty": "Pas encore de messages. Dis bonjour en premier !",
     "placeholder": "Écris un message…",
     "send": "Envoyer",
-    "empty": "Pas encore de messages. Dis bonjour en premier !",
-    "translate": "Traduire"
+    "readOnly": "Les spectateurs ne peuvent pas écrire dans le chat du jeu.",
+    "translate": "Traduire",
+    "noTranslate": "La traduction n'est pas disponible pour le moment.",
+    "err": {
+      "muted": "Ton chat a été temporairement désactivé.",
+      "slow": "Ralentis un peu.",
+      "length": "Le message est trop long.",
+      "channel": "Tu ne peux pas écrire dans ce chat.",
+      "failed": "Impossible d'envoyer le message."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Envoyer un cadeau",
+    "profile": "Profil"
+  },
+  "card": {
+    "title": "Carte du joueur",
+    "verified": "Pioneer vérifié",
+    "hiddenFlag": "Pays masqué",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "fairPlay": "Fair-play {{n}}",
+    "won": "Victoires",
+    "lost": "Défaites",
+    "topGifts": "Cadeaux les plus reçus",
+    "addFriend": "Ajouter un ami",
+    "requestSent": "Demande envoyée",
+    "accept": "Accepter",
+    "friends": "Amis",
+    "message": "Envoyer un message",
+    "msgNeedsFriend": "Vous devez être amis pour vous envoyer des messages.",
+    "gift": "Cadeau / réaction",
+    "invite": "Inviter à la table",
+    "invited": "Invitation envoyée.",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "report": "Signaler",
+    "err": {
+      "blocked": "Tu ne peux pas interagir avec ce joueur.",
+      "closed": "Ce joueur n'accepte pas les demandes d'ami.",
+      "fof": "Ce joueur n'accepte que les demandes des amis d'amis.",
+      "toomany": "Tu as trop de demandes en attente.",
+      "norequest": "Demande introuvable.",
+      "slow": "Veuillez patienter un moment.",
+      "failed": "L'action a échoué.",
+      "notHost": "Seul le propriétaire de la table peut envoyer des invitations."
+    }
+  },
+  "report": {
+    "title": "Signaler {{name}}",
+    "note": "Brève description (facultatif)",
+    "send": "Envoyer le signalement",
+    "private": "Ton signalement est confidentiel ; l'autre joueur ne saura jamais qui l'a signalé. Les messages associés sont joints automatiquement comme preuves.",
+    "safety": "Si tu te sens en grave danger, appelle immédiatement ton numéro d'urgence local.",
+    "thanks": "Merci. Ton signalement va être examiné.",
+    "limited": "Ton droit de signalement est temporairement restreint.",
+    "cat": {
+      "sexual_harassment": "Harcèlement ou agression sexuelle",
+      "sexual_abuse": "Abus sexuel",
+      "minor_inappropriate": "Comportement inapproprié envers un mineur",
+      "underage": "Cet utilisateur semble avoir moins de 18 ans",
+      "threat": "Menace",
+      "blackmail": "Chantage",
+      "fraud": "Fraude",
+      "hate": "Discours haineux",
+      "insult": "Juron / insultes",
+      "cheating": "Tricherie",
+      "photo": "Photo inappropriée",
+      "other": "Autre"
+    }
+  },
+  "gift": {
+    "title": "Cadeau pour {{name}}",
+    "note": "Des diamants sont dépensés ; le destinataire ne reçoit ni diamants ni jetons.",
+    "cardNote": "Court message (facultatif)",
+    "sent": "Ton cadeau a été envoyé à {{name}} !",
+    "tab": {
+      "treat": "Friandises",
+      "love": "Amour",
+      "show": "Spectacles",
+      "prank": "Farces",
+      "birthday": "Anniversaire"
+    },
+    "err": {
+      "noGems": "Pas assez de diamants.",
+      "slow": "Tu peux en envoyer au même joueur toutes les 10 secondes.",
+      "noPranks": "Ce joueur a désactivé les réactions farceuses.",
+      "blocked": "Tu ne peux pas envoyer de cadeaux à ce joueur.",
+      "between": "En regardant une main, tu peux envoyer des cadeaux entre les mains.",
+      "failed": "Échec de l'envoi."
+    },
+    "tea": "Thé",
+    "coffee": "Café",
+    "water": "Eau",
+    "cocoa": "Chocolat chaud",
+    "juice": "Jus de fruit",
+    "lemonade": "Limonade",
+    "cookie": "Biscuit",
+    "icecream": "Glace",
+    "chocolate": "Chocolat",
+    "cake": "Gâteau",
+    "pizza": "Part de pizza",
+    "fruit": "Assiette de fruits",
+    "caketray": "Plateau de gâteau",
+    "rose": "Rose",
+    "heart": "Cœur",
+    "applause": "Applaudissements",
+    "bravo": "Badge bravo",
+    "bouquet": "Bouquet de fleurs",
+    "medal": "Médaille",
+    "trophy": "Trophée",
+    "fireworks": "Feu d'artifice",
+    "crown": "Couronne",
+    "diamondShow": "Spectacle de diamants",
+    "punch": "Gant de boxe",
+    "pillow": "Bataille de coussins",
+    "tomato": "Tomate",
+    "splash": "Éclaboussure d'eau",
+    "zzz": "Zzz endormi",
+    "turtle": "Tortue",
+    "clock": "Allez, joue !",
+    "rooster": "Coq",
+    "bdayCard": "Carte de vœux personnalisée",
+    "bdayBalloons": "Bouquet de ballons personnalisé",
+    "bdayCake": "Gâteau d'anniversaire personnalisé",
+    "bdayFlowers": "Bouquet de fleurs",
+    "bdayFireworks": "Feu d'artifice personnalisé",
+    "queenCrown": "Couronne de la Reine",
+    "kingCrown": "Couronne du Roi",
+    "goldThrone": "Trône d'or",
+    "starSky": "Ciel étoilé"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Amis",
+      "requests": "Demandes",
+      "search": "Rechercher",
+      "lobby": "Lobby",
+      "invite": "Inviter",
+      "blocked": "Bloqués"
+    },
+    "none": "Pas encore d'amis. Touche les joueurs rencontrés aux tables pour les ajouter.",
+    "inGame": "En jeu",
+    "incoming": "Demandes reçues",
+    "outgoing": "Demandes envoyées",
+    "noRequests": "Aucune demande en attente.",
+    "decline": "Refuser",
+    "cancel": "Retirer",
+    "searchPh": "Pseudo ou nom d'utilisateur Pi",
+    "search": "Rechercher",
+    "notFound": "Aucun joueur trouvé.",
+    "noBlocked": "Tu n'as bloqué personne.",
+    "birthdayToday": "Anniversaire aujourd'hui : {{names}}",
+    "onlineList": "En ligne",
+    "offlineList": "Hors ligne",
+    "noneOnline": "Aucun ami en ligne pour le moment.",
+    "noneOffline": "Tous tes amis sont en ligne.",
+    "whereSalon": "Salon {{salon}}",
+    "waitingAtTable": "en attente de joueurs",
+    "playing": "en jeu",
+    "whereSocial": "Sur la page sociale",
+    "whereHome": "Sur l'écran d'accueil",
+    "seenMin": "vu il y a {{n}} min",
+    "seenHour": "vu il y a {{n}} h",
+    "seenDay": "vu il y a {{n}} j"
+  },
+  "dm": {
+    "blocked": "Tu ne peux pas envoyer de message à cette personne."
+  },
+  "inbox": {
+    "title": "Boîte de réception",
+    "dms": "Messages privés",
+    "markAll": "Tout marquer comme lu",
+    "deleteRead": "Supprimer les lus",
+    "deleteSel": "Supprimer la sélection ({{n}})",
+    "delete": "Supprimer",
+    "select": "Sélectionner",
+    "empty": "Ta boîte de réception est vide.",
+    "official": "Annonce officielle",
+    "system": "Notification",
+    "supportReply": "Réponse du support : {{topic}}",
+    "noFriends": "Ajoute d'abord des amis pour envoyer des messages."
+  },
+  "invite": {
+    "how": "Partage ton code d'invitation. Lorsque ton ami l'utilise lors de sa première connexion et termine 5 parties, tu reçois 2 000 jetons + 5 diamants et il reçoit 2 000 jetons (jusqu'à 20 récompenses d'invitation par mois).",
+    "share": "Partager",
+    "copied": "Copié !",
+    "shareText": "Viens jouer à Okey, Tavla et Pişti avec moi sur Ludora ! Mon code d'invitation : {{code}} {{link}}",
+    "enterCode": "Code d'invitation de ton ami",
+    "use": "Utiliser le code",
+    "redeemed": "Code d'invitation enregistré. Ta récompense arrive après 5 parties !",
+    "mine": "Amis invités ({{n}} réussis)",
+    "done": "Récompensé",
+    "progress": "{{n}}/5 parties",
+    "reward": "Ta récompense d'invitation est arrivée !",
+    "err": {
+      "code": "Code invalide.",
+      "done": "Tu as déjà utilisé un code d'invitation.",
+      "late": "Les codes d'invitation peuvent être utilisés dans les 7 premiers jours.",
+      "self": "Tu ne peux pas utiliser ton propre code."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} t'invite à une table de {{game}}",
+    "join": "Rejoindre",
+    "watchInvite": "{{name}} t'invite à regarder sa main",
+    "watch": "Regarder",
+    "tournamentMatch": "{{name}} : ton match de tournoi a commencé !",
+    "go": "Aller",
+    "gift": "{{name}} t'a envoyé {{gift}}",
+    "friendBirthday": "C'est l'anniversaire de ton ami {{name}} aujourd'hui !",
+    "newMessage": "Tu as un nouveau message",
+    "decline": "Refuser"
+  },
+  "celebrate": {
+    "title": "Félicitations ! Ton titre {{game}} : {{title}}",
+    "level": "Niveau supérieur : {{n}} !",
+    "achievement": "Succès débloqué : {{name}}",
+    "season": "Tu as terminé la saison {{game}} à la #{{rank}} place !",
+    "tournament": "Tu es le champion du tournoi !"
+  },
+  "banner": {
+    "birthday": "🎉 C'est l'anniversaire de {{to}} aujourd'hui ! {{from}} a envoyé {{gift}}.",
+    "gift": "{{from}} a envoyé {{gift}} à {{to}} !",
+    "congrats": "Féliciter"
+  },
+  "bday": {
+    "happy": "Joyeux anniversaire {{name}} !",
+    "frame": "Votre cadre d'anniversaire spécial et votre chapeau de fête sont sur votre profil aujourd'hui.",
+    "today": "C'est votre anniversaire !",
+    "todayList": "Anniversaires du jour",
+    "gift": "Votre cadeau d'anniversaire : {{chips}} jetons + {{gems}} gemmes"
   },
   "tasks": {
     "title": "Missions",
-    "claim": "Récupérer"
+    "daily": "Quêtes quotidiennes",
+    "claim": "Récupérer",
+    "anyGame": "dans n'importe quel jeu",
+    "bonus": "Terminez les trois pour obtenir +{{n}} gemme.",
+    "vipExtra": "Les membres VIP ont droit à une quatrième quête.",
+    "resetIn": "réinitialisation dans {{h}}h {{m}}m",
+    "allDone": "Toutes les quêtes du jour sont terminées !"
+  },
+  "task": {
+    "play": "Jouer à {{n}} parties ({{game}})",
+    "win": "Gagner {{n}} parties ({{game}})",
+    "pisti": "Réaliser {{n}} Pişti",
+    "okeyFinish": "Terminer {{n}} fois avec le joker tile",
+    "gift": "Envoyer un cadeau à {{n}} ami(s)",
+    "mars": "Réaliser {{n}} mars (gammon)",
+    "chat": "Écrire {{n}} messages",
+    "friend": "Se faire {{n}} nouvel(le)(s) ami(s)"
+  },
+  "ach": {
+    "title": "Succès",
+    "firstWin": {
+      "name": "Première victoire",
+      "desc": "Gagnez votre première partie"
+    },
+    "firstOkey": {
+      "name": "Maître du Okey",
+      "desc": "Terminez avec le joker tile pour la première fois"
+    },
+    "pisti10": {
+      "name": "Chasseur de Pişti",
+      "desc": "Réalisez 10 Pişti"
+    },
+    "mars5": {
+      "name": "Expert du gammon",
+      "desc": "Réalisez 5 mars au Tavla"
+    },
+    "gifts100": {
+      "name": "Cœur généreux",
+      "desc": "Envoyez 100 cadeaux"
+    },
+    "countries7": {
+      "name": "Citoyen du monde",
+      "desc": "Jouez avec des joueurs de 7 pays différents"
+    },
+    "games100": {
+      "name": "Habitué du Kahvehane",
+      "desc": "Jouez 100 parties"
+    },
+    "friends10": {
+      "name": "Papillon social",
+      "desc": "Ajoutez 10 amis"
+    },
+    "allGames": {
+      "name": "Polyvalent",
+      "desc": "Jouez aux quatre jeux en ligne"
+    }
   },
   "title": {
     "caylak": "Bleu",
@@ -169,7 +914,1409 @@
     "ustat": "Virtuose",
     "efsane": "Légende"
   },
+  "badges": {
+    "preview": "Aperçu de l'ensemble de badges",
+    "general": "Titre général",
+    "locked": "Verrouillé",
+    "earned": "Vous avez gagné ce badge !",
+    "left": "{{n}} victoires restantes",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Champion",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "Trophée du tournoi {{game}}",
+    "invite": "{{n}} invitations réussies",
+    "club": "Club de la semaine #{{rank}}",
+    "loyal": "Joueur fidjèle du mois ({{month}})",
+    "bdaystar": "Étoile d'anniversaire",
+    "vipMonthly": "Cadeau mensuel VIP",
+    "cirak": "Badge d'apprenti",
+    "usta": "Badge de maître",
+    "efsane": "Légende"
+  },
+  "lb": {
+    "title": "Classement",
+    "season": "Saison",
+    "week": "Hebdomadaire",
+    "all": "Tous les temps",
+    "daysLeft": "{{n}} jours",
+    "seasonEnds": "Fin de saison dans {{n}} jours",
+    "seasonHow": "Les points de saison proviennent des parties gagnées ce mois-ci : Débutant 1, Régulier 2, Maître 3, VIP 4 points. Les tables de bots ne comptent pas.",
+    "myRank": "Votre rang : {{rank}} ({{n}})",
+    "empty": "Aucun classement pour l'instant. Soyez le premier !"
+  },
+  "club": {
+    "title": "Clubs",
+    "search": "Rechercher des clubs",
+    "create": "Créer un club (💎{{n}})",
+    "createTitle": "Nouveau club",
+    "name": "Nom du club",
+    "emblem": "Blason",
+    "desc": "Description",
+    "openJoin": "Ouvert à tous",
+    "weekly": "Clubs de la semaine",
+    "members": "{{n}}/{{max}} membres",
+    "open": "Ouvert",
+    "closed": "Sur demande",
+    "how": "Les victoires des membres rapportent des points au club. À la fin de la semaine, tous les membres des 3 meilleurs clubs reçoivent des jetons et un badge de club.",
+    "myClub": "#{{rank}} cette semaine · {{pts}} points",
+    "weekRank": "Rang de la semaine : {{rank}} · {{pts}} points",
+    "join": "Rejoindre",
+    "request": "Demander à rejoindre",
+    "joined": "Vous avez rejoint le club !",
+    "requested": "Votre demande a été envoyée.",
+    "already": "Vous faites déjà partie d'un club.",
+    "full": "Le club est complet.",
+    "taken": "Ce nom est déjà pris.",
+    "badName": "Nom non autorisé.",
+    "gone": "Club introuvable.",
+    "membersTab": "Membres",
+    "chat": "Chat du club",
+    "requests": "Demandes d'adhésion",
+    "promote": "Nommer adjoint",
+    "demote": "Retirer l'adjoint",
+    "kick": "Exclure",
+    "leave": "Quitter le club",
+    "tournament": "Créer un tournoi de club",
+    "weekReward": "Votre club a terminé la semaine à la place #{{rank}} !",
+    "role": {
+      "owner": "Président",
+      "admin": "Adjoint",
+      "member": "Membre"
+    }
+  },
+  "tour": {
+    "title": "Tournois",
+    "prizes": "Les prix sont uniquement des trophées, des badges et des titres ; il n'y a pas de prix en argent ou en Pi.",
+    "create": "Créer un tournoi",
+    "createBtn": "Créer",
+    "none": "Aucun tournoi ouvert pour le moment.",
+    "join": "Rejoindre",
+    "leave": "Quitter",
+    "full": "Le tournoi est complet.",
+    "clubOnly": "Ce tournoi est réservé aux membres du club.",
+    "clubAdminOnly": "Seul le président du club ou les adjoints peuvent créer des tournois de club.",
+    "name": "Nom du tournoi",
+    "players": "{{n}} joueurs",
+    "entry": "Entrée (gemmes)",
+    "free": "Gratuit",
+    "community": "Communauté (optionnel)",
+    "communityPh": "ex. Communauté Pi Istanbul",
+    "clubOnlyOpt": "Seulement mon club",
+    "sponsor": "Entreprise sponsor (admin)",
+    "clubTag": "Club",
+    "round": "Manche {{n}}",
+    "goMatch": "Aller à mon match",
+    "status": {
+      "open": "Inscriptions ouvertes",
+      "running": "En cours",
+      "done": "Terminé",
+      "cancelled": "Annulé"
+    },
+    "daily": "Tournoi du jour",
+    "all": "Tous les tournois",
+    "dailyHint": "Participation gratuite. Commence dès que la table est pleine, le champion remporte {{n}} jetons.",
+    "joined": "Inscrit"
+  },
+  "spec": {
+    "masters": "Regarder les maîtres",
+    "none": "Aucune table à regarder pour le moment.",
+    "watch": "Regarder",
+    "watching": "Mode spectateur",
+    "watchingHand": "Vous regardez la main de votre ami",
+    "inviteWatch": "Inviter un ami à regarder ma main",
+    "invite": "Inviter",
+    "noOnlineFriends": "Aucun ami en ligne.",
+    "err": {
+      "closed": "Cette table est fermée aux spectateurs.",
+      "seated": "Vous êtes joueur à cette table.",
+      "tournament": "Le visionnage des mains est désactivé dans les tournois.",
+      "notseated": "Le joueur n'est pas à la table.",
+      "noperm": "L'autorisation du joueur est requise pour voir sa main.",
+      "conflict": "Le visionnage des mains est désactivé car un autre de vos amis se trouve à cette table.",
+      "failed": "Impossible de regarder."
+    }
+  },
+  "room": {
+    "players": "Joueurs à la table",
+    "giftHint": "Touchez un joueur pour voir sa carte, ses cadeaux et ses réactions.",
+    "birthday": "C'est l'anniversaire de {{name}} aujourd'hui !",
+    "titleUp": "{{name}} est maintenant {{title}} de {{game}} !"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Gemmes",
+      "vip": "VIP",
+      "items": "Cosmétiques",
+      "earn": "Gagner des jetons",
+      "history": "Historique"
+    },
+    "gemsNote": "Les gemmes ne peuvent être achetées qu'avec Pi et servent pour les cadeaux, les cosmétiques, le VIP et l'inscription aux tournois. Elles ne peuvent jamais être utilisées comme mise aux tables.",
+    "piSoon": "Les paiements en Pi seront disponibles dès que l'application sera approuvée sur Pi Network.",
+    "noChipSale": "Les jetons ne sont jamais vendus. Gagnez des jetons en jouant, grâce aux récompenses quotidiennes et en regardant des publicités.",
+    "pack": {
+      "small": "Petit pack",
+      "medium": "Pack moyen",
+      "large": "Grand pack"
+    },
+    "memo": "Ludora {{n}} gemmes",
+    "gemsAdded": "{{n}} gemmes ajoutées à votre compte !",
+    "noGems": "Pas assez de gemmes.",
+    "owned": "Vous possédez déjà ceci.",
+    "vipPitch": "Avec le VIP : plus de jetons chaque jour, un nom brillant et un cosmétique mensuel spécial !",
+    "vipActive": "Votre VIP est actif · Reste {{n}} jours",
+    "vipPerk": {
+      "daily": "Récompense de connexion quotidienne de 3 000 jetons au lieu de 1 000",
+      "badge": "Badge VIP et nom brillant sur le profil et aux tables",
+      "salon": "Accès au salon VIP sans condition de niveau",
+      "cosmetic": "Un cosmétique VIP spécial chaque mois",
+      "task": "Une quatrième tâche quotidienne"
+    },
+    "vipFair": "Le VIP n'offre aucun avantage en jeu : les cartes, les dés et le matchmaking sont les mêmes pour tout le monde.",
+    "vipPlan": {
+      "week": "Hebdomadaire",
+      "month": "Mensuel"
+    },
+    "vipBought": "Votre abonnement VIP a commencé !",
+    "noAutoRenew": "Pas de renouvellement automatique ; vous recevrez un rappel 3 jours avant la fin.",
+    "vipEnding": "Votre VIP se termine dans {{n}} jours",
+    "vipRenew": "Touchez pour renouveler",
+    "slot": {
+      "frame": "Cadre",
+      "table": "Thème de table",
+      "back": "Dos de carte",
+      "tile": "Style de tuile",
+      "emoji": "Emoji"
+    },
+    "equip": "Utiliser",
+    "unequip": "Retirer",
+    "equipped": "Actuellement utilisé.",
+    "unequipped": "Retiré.",
+    "bought": "Acheté !",
+    "cosmeticNote": "Les cosmétiques n'affectent jamais les résultats des jeux.",
+    "earnPitch": "Regardez une courte publicité récompensée de votre choix pour gagner des jetons. Il n'y a pas de publicités forcées.",
+    "adsSoon": "Les publicités récompensées seront disponibles une fois l'application acceptée sur le réseau publicitaire Pi.",
+    "adsLeft": "Encore {{left}} publicités sur {{limit}} aujourd'hui.",
+    "adsTomorrow": "Vous avez utilisé toutes vos publicités d'aujourd'hui — revenez demain !",
+    "watchAd": "Regarder une publicité, gagner {{n}} jetons",
+    "adReward": "+{{n}} jetons gagnés !",
+    "makeup": "Remplir un jour de calendrier manqué avec une publicité ({{n}} restant(s))",
+    "makeupDone": "Un jour du calendrier a été rempli !",
+    "nothingMissed": "Vous n'avez manqué aucun jour ce mois-ci.",
+    "ad": {
+      "closed": "La publicité a été fermée avant la fin.",
+      "unavailable": "Pas de publicité pour le moment, réessayez plus tard.",
+      "unsupported": "Les publicités ne peuvent être visionnées que dans Pi Browser.",
+      "error": "La publicité n'a pas pu être affichée."
+    },
+    "dailyHint": "Vous avez également votre récompense de connexion quotidienne et vos tâches quotidiennes.",
+    "noHistory": "Aucun achat pour le moment.",
+    "status": {
+      "created": "Commencé",
+      "approved": "Approuvé",
+      "completed": "Terminé",
+      "cancelled": "Annulé",
+      "failed": "Échec"
+    }
+  },
+  "cos": {
+    "frame_neon": "Cadre néon",
+    "frame_ocean": "Cadre océan",
+    "frame_leaf": "Cadre feuille",
+    "frame_royal": "Cadre royal",
+    "frame_bronze": "Cadre bronze",
+    "frame_silver": "Cadre argent",
+    "frame_gold": "Cadre or",
+    "frame_animated": "Cadre animé",
+    "frame_birthday": "Cadre d'anniversaire",
+    "back_ocean": "Dos de carte océan",
+    "back_sunset": "Dos de carte coucher de soleil",
+    "back_geo": "Dos de carte géométrique",
+    "back_forest": "Dos de carte forêt",
+    "tile_marble": "Tuiles en marbre",
+    "tile_night": "Tuiles de nuit",
+    "table_navy": "Table bleu marine",
+    "table_burgundy": "Table bordeaux",
+    "table_wood": "Table en bois",
+    "table_master": "Table de maître",
+    "emoji_fun": "Emojis amusants",
+    "emoji_food": "Emojis délicieux",
+    "emoji_sport": "Emojis sport",
+    "table_night": "Table nuit étoilée",
+    "table_gold": "Table VIP or",
+    "back_gold": "Dos de carte or",
+    "tile_pearl": "Tuiles nacrées",
+    "table_sedef": "Table en nacre",
+    "frame_pass": "Cadre Iznik (Pass de saison)",
+    "back_pass": "Dos de carte Iznik (Pass de saison)",
+    "table_pass": "Table Iznik (Pass de saison)"
+  },
+  "help": {
+    "title": "Aide",
+    "tab": {
+      "rules": "Comment jouer",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "scoring": "Scores",
+    "replayTutorial": "Revoir les tutoriels",
+    "tutorialReset": "Les tutoriels s'afficheront à nouveau lors de ta prochaine partie.",
+    "searchFaq": "Rechercher des questions…",
+    "noResults": "Aucun résultat."
+  },
+  "support": {
+    "topic": {
+      "label": "Sujet",
+      "payment": "Problème de paiement",
+      "bug": "Bug",
+      "account": "Compte",
+      "birthday": "Changement de date de naissance",
+      "appeal": "Réclamation",
+      "other": "Autre"
+    },
+    "placeholder": "Décris brièvement le problème…",
+    "screenshot": "Capture d'écran (optionnel)",
+    "send": "Envoyer",
+    "sent": "Ta demande a bien été reçue. La réponse arrivera dans ta boîte de réception.",
+    "slow": "Trop de requêtes — réessaie plus tard.",
+    "replyNote": "Les réponses arrivent dans ta boîte de réception en jeu."
+  },
+  "tutorial": {
+    "next": "Suivant",
+    "skip": "Passer",
+    "start": "Commencer à jouer",
+    "pisti": [
+      "Bienvenue sur Pişti ! Le but est de capturer les cartes du milieu pour marquer des points.",
+      "Joue une carte de la même valeur que la carte du dessus au milieu pour ramasser tout le tas.",
+      "Un Valet (J) ramasse toujours tout le tas.",
+      "S'il n'y a qu'une seule carte au milieu et que tu la prends avec la même valeur, c'est un PİŞTİ : 10 points ! Un Valet sur un Valet rapporte 20 points.",
+      "Bloqué ? Appuie sur le bouton 💡 Indice en bas à gauche."
+    ],
+    "tavla": [
+      "Bienvenue au Tavla ! Amène tous tes checkers dans ton camp et sors-les.",
+      "À ton tour, appuie sur les dice pour les lancer ; les points jouables s'illuminent.",
+      "Appuie sur un checker, puis sur la cible en surbrillance. Les doubles te donnent quatre coups.",
+      "Un checker isolé peut être touché et envoyé sur la barre ; tu dois d'abord le faire revenir.",
+      "Finis avant que ton adversaire ne sorte le moindre checker pour faire un MARS : deux points !"
+    ],
+    "okey": [
+      "Bienvenue à Okey ! Organise 14 tiles en suites et en groupes, puis termine en jetant ton 15e tile.",
+      "Suite : numéros consécutifs de la même couleur (5-6-7). Groupe : même numéro, couleurs différentes (9-9-9).",
+      "Le joker tile est un joker : celui qui se trouve juste au-dessus du tile indicateur.",
+      "À ton tour, piocher dans le tas du milieu ou prends le tile jeté par ton voisin de gauche, puis défausse-en un.",
+      "Glisse les tiles pour organiser ton istaka, ou utilise les boutons « Trier suites » / « Trier paires »."
+    ],
+    "okey101": [
+      "Bienvenue au 101 Okey ! Ton première ouverture nécessite des melds totalisant au moins 101 points, ou au moins 5 paires.",
+      "Après l'ouverture, tu peux ajouter des tiles aux melds sur la table.",
+      "Les tiles qui restent dans ta main comptent comme des points de pénalité ; le score le plus bas l'emporte.",
+      "Finir avec le joker tile double les points.",
+      "Bloqué ? Appuie sur le bouton 💡 Indice."
+    ],
+    "batak": [
+      "Bienvenue au Batak ! D'abord les enchères : devine combien de tricks tu peux faire et annonce entre 5 et 13, ou passe.",
+      "Celui qui fait la plus haute enchère choisit les trumps. Les trumps battent toutes les autres couleurs.",
+      "Tu dois suivre la couleur demandée et battre la table si tu le peux. Les cartes jouables brillent.",
+      "Réussis ton contrat et tu marques les tricks que tu as pris ; rate-le et tu perds le montant de ton enchère.",
+      "Bloqué ? Appuie sur le bouton 💡 Indice en bas à gauche."
+    ],
+    "poker": [
+      "Bienvenue au Poker ! Fais la meilleure main de 5 cartes avec tes 2 cartes et les 5 cartes partagées.",
+      "À ton tour, utilise les boutons ci-dessous : Coucher, Suivre/Parole, Relancer ou Tapis (All-In).",
+      "Appuie sur Relancer pour choisir ta mise avec le curseur.",
+      "Consulte le classement des mains avec le bouton ?. Bloqué ? L'💡 Indice t'indique tes chances."
+    ]
+  },
+  "hint": {
+    "button": "Indice",
+    "wait": "Ce n'est pas encore ton tour, patiente un peu.",
+    "pistiNow": "Fais un PİŞTİ avec {{card}} !",
+    "pistiTake": "Prends le tas avec {{card}}.",
+    "pistiJack": "Nettoie le tas avec {{card}} (Valet).",
+    "pistiSafe": "Jouer {{card}} a l'air sûr.",
+    "tavlaRoll": "Lance les dice.",
+    "tavlaNoMove": "Aucun coup possible avec ce lancer ; ton tour va passer.",
+    "tavlaMove": "Coups suggérés : {{moves}}",
+    "tavlaHit": "Frappe l'adversaire : {{moves}}",
+    "tavlaOff": "Sors tes checkers : {{moves}}",
+    "okeyPile": "Pioche dans le tas du milieu.",
+    "okeyTake": "Prends le tile jeté par ton voisin — il te sera utile.",
+    "okeyDiscard": "Défausse ce tile : {{tile}}",
+    "okeyFinish": "Ta main est prête ! Termine en défaussant {{tile}}.",
+    "o101Draw": "Pioche dans le tas.",
+    "o101Take": "Prends le tile sur le côté ; il t'aide à ouvrir.",
+    "o101Open": "Tu peux ouvrir ta main (101+).",
+    "o101OpenPairs": "Tu peux ouvrir avec des paires.",
+    "o101Lay": "Pose un nouveau meld.",
+    "o101Attach": "Ajoute un tile à un meld sur la table.",
+    "o101Discard": "Défausse ce tile : {{tile}}",
+    "o101Think": "Débarrasse-toi de tes tiles isolés les plus élevés.",
+    "batakBid": "Ta main est idéale pour une enchère de {{n}}.",
+    "batakPass": "Prendre une enchère avec cette main est risqué ; passe.",
+    "batakTrump": "Ta couleur la plus forte est {{suit}} ; fais-en tes trumps.",
+    "batakCard": "Essaie de jouer {{card}}.",
+    "poker_fold": "Environ {{p}} % de chances de gagner ; suivre est trop cher, couche-toi.",
+    "poker_check": "Environ {{p}} % de chances de gagner ; fais parole et attends.",
+    "poker_call": "Environ {{p}} % de chances de gagner ; ça vaut le coup de suivre.",
+    "poker_raise": "Environ {{p}} % de chances de gagner ; relance pour grossir le pot.",
+    "poker_allin": "Environ {{p}} % de chances de gagner ; c'est le bon moment pour faire Tapis."
+  },
+  "faq": {
+    "chips": {
+      "q": "Que sont les jetons et comment en gagner ?",
+      "a": "Les jetons sont une unité de divertissement en jeu. Tu en gagnes grâce au bonus de bienvenue, la récompense de connexion quotidienne, les tâches, les pubs récompensées, les titres et les récompenses de saison. L'entrée aux tables coûte des jetons."
+    },
+    "gems": {
+      "q": "Que sont les gemmes ?",
+      "a": "Les gemmes ne peuvent être achetées qu'avec Pi et servent pour les cadeaux, les cosmétiques, le statut VIP et l'entrée aux tournois. Elles ne peuvent jamais être utilisées comme mise ni converties en jetons."
+    },
+    "noBuyChips": {
+      "q": "Puis-je acheter des jetons ?",
+      "a": "Non. Les jetons ne peuvent jamais être achetés, convertis en Pi ou en argent, ni transférés entre joueurs. Il n'y a pas de jeu d'argent sur Ludora."
+    },
+    "vip": {
+      "q": "Que m'apporte le statut VIP ?",
+      "a": "Une récompense quotidienne de connexion de 3 000 jetons, un badge VIP et un nom brillant, l'accès au salon VIP sans condition de niveau, un cosmétique mensuel exclusif et une quatrième tâche quotidienne. Aucun avantage en jeu."
+    },
+    "calendar": {
+      "q": "Comment fonctionne le calendrier de connexion mensuel ?",
+      "a": "Chaque jour où tu te connectes ce mois-là te fait avancer d'un jour ; rater un jour ne remet jamais tout à zéro. Des coffres t'attendent les jours 7, 14, 21 et 28. Jusqu'à 3 fois par mois, tu peux rattraper un jour manqué en regardant une pub."
+    },
+    "titles": {
+      "q": "Comment fonctionnent les titres ?",
+      "a": "Tu montes de Rookie à Légende dans chaque jeu en fonction des parties gagnées. Les titres sont permanents ; les tables de bots et les victoires répétées excessives contre les mêmes joueurs ne comptent pas."
+    },
+    "friends": {
+      "q": "Comment ajouter des amis ?",
+      "a": "Appuie sur un joueur à une table ou dans un salon et choisis « Ajouter en ami », ou trouve-le par son pseudo dans Social > Rechercher. La messagerie est réservée aux amis."
+    },
+    "report": {
+      "q": "Comment signaler quelqu'un ?",
+      "a": "Appuie sur « Signaler » sur la carte du joueur et choisis une catégorie. Les signalements sont confidentiels ; les messages associés sont joints automatiquement comme preuves."
+    },
+    "block": {
+      "q": "Que se passe-t-il quand je bloque quelqu'un ?",
+      "a": "Il ne peut plus t'envoyer de messages, de demandes d'amis ou de cadeaux, s'asseoir à ta table ni voir les détails de ton profil."
+    },
+    "delete": {
+      "q": "Comment supprimer mon compte ?",
+      "a": "Paramètres > Compte > « Supprimer mon compte ». C'est effectué sous 30 jours et tu peux annuler ta demande pendant cette période."
+    },
+    "bots": {
+      "q": "Que sont les bots ?",
+      "a": "Si assez de joueurs ne rejoignent pas une table en 2 minutes, des joueurs virtuels remplissent les sièges vides. Les bots portent toujours l'étiquette « Bot »."
+    },
+    "disconnect": {
+      "q": "Que se passe-t-il si je suis déconnecté ?",
+      "a": "Tu as 60 secondes pour revenir ; lorsque ton temps est écoulé, ton coup est joué automatiquement, puis un bot prend ta place et ton score de fair-play baisse."
+    },
+    "age": {
+      "q": "Y a-t-il une limite d'âge ?",
+      "a": "Oui, Ludora est réservé aux 18 ans et plus. La connexion se fait via un compte Pi ; nous ne demandons jamais ta date de naissance."
+    },
+    "pi": {
+      "q": "Comment me connecter avec Pi ?",
+      "a": "Ouvre l'application dans Pi Browser et appuie sur « Se connecter avec Pi ». Ta progression en tant qu'invité est liée à ton compte Pi."
+    },
+    "ads": {
+      "q": "Suis-je obligé de regarder des pubs ?",
+      "a": "Non. Il y a seulement des pubs récompensées que tu choisis de regarder ; chacune donne des jetons, jusqu'à 20 par jour."
+    },
+    "season": {
+      "q": "Qu'est-ce qu'une saison ?",
+      "a": "Chaque mois, il y a un classement de saison par jeu. À la fin du mois, le top 100 reçoit un badge de saison et des jetons ; les titres ne sont pas affectés."
+    },
+    "clubs": {
+      "q": "Comment fonctionnent les clubs ?",
+      "a": "Crée ou rejoins un club pouvant compter jusqu'à 30 personnes. Les victoires des membres rapportent des points au club ; les 3 meilleurs clubs de la semaine remportent des récompenses."
+    },
+    "tournaments": {
+      "q": "Comment participer à un tournoi ?",
+      "a": "Rejoins un tournoi ouvert depuis l'écran Tournois. Une fois complet, le tableau est créé automatiquement. Les prix sont des trophées, des badges et des titres."
+    },
+    "spectate": {
+      "q": "Est-ce que je peux regarder des tables ?",
+      "a": "Oui, via « Regarder les maîtres » ou depuis la table d'un ami. Pour voir le jeu d'un ami, tu as besoin de sa permission."
+    },
+    "birthday": {
+      "q": "Que se passe-t-il le jour de mon anniversaire ?",
+      "a": "Si tu ajoutes ton jour et ton mois sur ton profil, le matin de ton anniversaire, tu reçois des jetons et des gemmes en cadeau, ainsi qu'un cadre spécial et un chapeau de fête pendant 24 heures."
+    },
+    "invite": {
+      "q": "C'est quoi la récompense d'invitation ?",
+      "a": "Quand un ami qui a rejoint avec ton code termine 5 parties, tu obtiens 2 000 jetons + 5 gemmes et lui obtient 2 000 jetons."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti est un jeu de capture de cartes joué avec un jeu de 52 cartes par 2 ou 4 joueurs (à 4, on peut jouer en équipe).",
+      "steps": [
+        "Au début, 4 cartes sont posées au milieu et la du dessus est retournée ; chaque joueur reçoit 4 cartes.",
+        "Les joueurs jouent une carte à tour de rôle. Si elle correspond à la valeur de la carte du dessus au milieu, toute la pile est ramassée.",
+        "Un Valet (J) ramasse toujours la pile.",
+        "Ramasser une seule carte de même valeur fait un Pişti (10 points) ; un Valet sur un Valet vaut 20 points.",
+        "Quand les mains sont vides, 4 nouvelles cartes sont distribuées ; à la fin du paquet, le dernier joueur ayant capturé prend les cartes restantes.",
+        "Le nombre de manches est choisi lors de la création de la table (1, 3, 5, 9 ou 13 mains) ; le score le plus élevé après la dernière main gagne."
+      ],
+      "scoring": [
+        [
+          "Chaque As",
+          "1"
+        ],
+        [
+          "Chaque Valet",
+          "1"
+        ],
+        [
+          "10 de Carreau",
+          "3"
+        ],
+        [
+          "2 de Trèfle",
+          "2"
+        ],
+        [
+          "Le plus de cartes",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Pişti de Valet sur Valet",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla (backgammon) est un jeu de course à deux joueurs avec 15 checkers chacun et deux dés.",
+      "steps": [
+        "Les dés sont lancés de manière sécurisée sur le serveur ; les doubles donnent quatre mouvements.",
+        "Les checkers se déplacent selon les nombres obtenus ; tu ne peux pas atterrir sur une flèche avec deux checkers adverses ou plus.",
+        "Un checker isolé peut être touché et envoyé sur la barre ; il doit rejouer avant tout autre mouvement.",
+        "Une fois que tous tes checkers sont dans ton camp, tu commences à les sortir.",
+        "Si aucun coup n'est possible, ton tour passe automatiquement.",
+        "La longueur du match est choisie à la création de la table (1, 3, 5, 9 ou 13 points)."
+      ],
+      "scoring": [
+        [
+          "Victoire normale",
+          "1 point"
+        ],
+        [
+          "Mars (l'adversaire n'a sorti aucun checker)",
+          "2 points"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey se joue à 4 joueurs avec 106 tuiles : 4 couleurs, deux séries de 1 à 13 et 2 faux joker.",
+      "steps": [
+        "Une tuile d'indication est retournée ; la tuile juste au-dessus est le joker et sert de joker. Les faux jokers remplacent la tuile joker.",
+        "Chaque joueur reçoit 14 tuiles (celui qui commence en a 15).",
+        "À ton tour, tu pioches au milieu ou tu prends la défausse de ton voisin de gauche, puis tu jettes une tuile.",
+        "Quand ta main ne contient que des suites (même couleur, consécutives) et des paires (même nombre, couleurs différentes), jette ta dernière tuile pour finir.",
+        "Tu peux aussi finir avec 7 paires.",
+        "Montrer l'indicateur lors du premier tour rapporte un bonus.",
+        "Tout le monde commence avec 20 points. Le partie se termine quand le nombre de mains choisi (1, 3, 5, 9 ou 13) est joué ou qu'un joueur atteint 0 ; le score le plus élevé gagne."
+      ],
+      "scoring": [
+        [
+          "Victoire normale",
+          "Adversaires -2"
+        ],
+        [
+          "Finir avec le joker",
+          "Adversaires -4"
+        ],
+        [
+          "Finir avec des paires",
+          "Adversaires -4"
+        ],
+        [
+          "Paires + joker pour finir",
+          "Adversaires -8"
+        ],
+        [
+          "Montrer l'indicateur",
+          "Adversaires -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey utilise les règles classiques de l'Okey, avec en plus une cagnotte dotée d'un multiplicateur au milieu qui grandit au fil des mains.",
+      "steps": [
+        "Au début de chaque main, tout le monde met une part dans la cagnotte.",
+        "Finir en jetant le joker ou avec des paires fait sauter la cagnotte et permet de tout remporter.",
+        "Après une fin normale ou si la pioche est vide, la cagnotte est reportée et le multiplicateur augmente (jusqu'à ×5).",
+        "Celui qui fait sauter la cagnotte prend part × (multiplicateur − 1) à chaque adversaire.",
+        "Jeter le joker coûte une part à verser dans la cagnotte.",
+        "La partie se termine quand quelqu'un tombe à 0 point ; le joueur avec le plus de jetons gagne.",
+        "Tout le reste est identique à l'Okey classique."
+      ],
+      "scoring": [
+        [
+          "Fin avec le joker",
+          "Bonus cagnotte + multiplicateur"
+        ],
+        [
+          "Fin avec des paires",
+          "Bonus cagnotte + multiplicateur"
+        ],
+        [
+          "Paires + joker",
+          "Plus 1 part de chaque adversaire"
+        ],
+        [
+          "Joker de couleur",
+          "Gains ×2"
+        ],
+        [
+          "Indicateur",
+          "La moitié de la cagnotte"
+        ],
+        [
+          "Jeter le joker",
+          "1 part dans la cagnotte"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey se joue à 4 joueurs (en solo ou en équipe) avec 106 tuiles ; l'objectif est de finir avec le moins de points de pénalité.",
+      "steps": [
+        "L'indicateur et le joker sont définis ; le joker fait office de joker.",
+        "Ta première ouverture doit faire au moins 101 points au total, ou être d'au moins 5 paires.",
+        "Après avoir ouvert, tu peux ajouter des tuiles à tes propres combinaisons et à celles des adversaires.",
+        "Une tuile prise sur le côté doit être utilisée lors du même tour.",
+        "Le joueur qui vide sa main gagne la main ; les tuiles restantes en main deviennent des points de pénalité.",
+        "Un tableau des scores s'affiche après chaque main ; lorsque le nombre de mains choisi (1, 3, 5, 9 ou 13) est terminé, le total le plus bas l'emporte.",
+        "Jeter une tuile qui peut s'intégrer à une combinaison sur la table (sauf ta tuile de fin) ou jeter le joker coûte 101 points de pénalité, que tu aies ouvert ou non.",
+        "Sur les tables assistées, les tuiles jouables brillent en vert, les combinaisons posables brillent en doré et les défausses risquées demandent confirmation. Les tables non assistées n'ont aucun avertissement."
+      ],
+      "scoring": [
+        [
+          "Joueur qui finit",
+          "-101"
+        ],
+        [
+          "N'a jamais ouvert",
+          "+202"
+        ],
+        [
+          "A ouvert, tuiles restantes en main",
+          "Somme des tuiles"
+        ],
+        [
+          "Finir avec le joker",
+          "Points ×2"
+        ],
+        [
+          "Finir avec des paires ou d'un coup",
+          "Points ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Batak aux enchères se joue à quatre joueurs, chacun pour soi. Remporte l'enchère et réussis-la, ou coule l'enchérisseur.",
+      "steps": [
+        "Tout le monde reçoit 13 cartes ; les enchères vont de 5 à 13.",
+        "Chaque joueur parle une fois : une enchère plus haute ou Passe.",
+        "L'enchérisseur choisit les atouts et commence.",
+        "Suis la couleur et bats la table si tu le peux.",
+        "Pas de carte de la couleur ? Joue un atout ; les atouts ne peuvent pas être joués tant qu'ils n'ont pas été coupés.",
+        "La carte la plus forte ou l'atout le plus fort remporte le pli."
+      ],
+      "scoring": [
+        [
+          "Réussir l'enchère",
+          "+ plis remportés"
+        ],
+        [
+          "Manquer l'enchère",
+          "− l'enchère"
+        ],
+        [
+          "Autres joueurs",
+          "+ plis remportés"
+        ],
+        [
+          "Fin de partie",
+          "Le total le plus élevé gagne"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em : fais la meilleure main à partir de 2 cartes cachées et de 5 cartes partagées, ou fais se coucher tout le monde.",
+      "steps": [
+        "Les petites et grosses blindes sont placées à gauche du donneur.",
+        "2 cartes cachées chacun ; premier tour de mises.",
+        "Flop : 3 cartes partagées, tour de mises.",
+        "Turn : 4e carte, tour de mises.",
+        "River : 5e carte, dernier tour de mises.",
+        "Les joueurs restants montrent leurs cartes ; la meilleure main de 5 cartes gagne."
+      ],
+      "scoring": [
+        [
+          "Quinte flush royale",
+          "Meilleure main"
+        ],
+        [
+          "Quinte flush",
+          "Suite de la même couleur"
+        ],
+        [
+          "Carré",
+          "4 cartes de même valeur"
+        ],
+        [
+          "Full",
+          "Brelan + paire"
+        ],
+        [
+          "Couleur",
+          "5 cartes de la même couleur"
+        ],
+        [
+          "Suite",
+          "5 cartes se suivent"
+        ],
+        [
+          "Brelan",
+          "3 cartes de même valeur"
+        ],
+        [
+          "Deux paires",
+          "Deux paires"
+        ],
+        [
+          "Paire",
+          "2 cartes de même valeur"
+        ],
+        [
+          "Carte haute",
+          "La plus faible"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Au billard 8-ball, rentre ton groupe (pleines 1–7 ou rayées 9–15), puis empoche la 8 noire pour gagner. Une fois les groupes définis, tes boules ont un anneau vert et celles de ton adversaire un anneau rouge.",
+      "steps": [
+        "La table comporte la boule blanche, les pleines 1–7, les rayées 9–15 et la 8 noire.",
+        "Visée : touche ou fais glisser sur la table ; maintiens ◀ ▶ pour un réglage précis. La ligne pointillée montre la trajectoire de la blanche, l'anneau le premier contact, et la ligne dorée la direction de la boule visée.",
+        "Tir : appuie sur la barre de puissance, tire vers la droite et relâche. Plus tu tires, plus le tir est puissant.",
+        "Après la casse, la table est ouverte : le groupe de la première boule que tu rentres (pleines ou rayées) devient le tien.",
+        "Empoche une boule de ton groupe et tu rejoues ; sinon, c'est au tour de ton adversaire.",
+        "Fautes : faire entrer la blanche, ne toucher aucune boule, ou toucher le mauvais groupe (ou la 8 trop tôt) en premier. Après une faute, l'adversaire prend la blanche en main.",
+        "Termine ton groupe, puis empoche la 8 pour gagner. Rentrer la 8 trop tôt ou lors d'une faute fait perdre. Si la 8 tombe à la casse, elle est remacée."
+      ]
+    },
+    "satranc": {
+      "intro": "Au Satranç, le but est d'attaquer le roi adverse pour qu'il ne puisse s'échapper (échec et mat). Affronte le bot à 3 niveaux, joue à deux sur un même appareil ou à une table en ligne.",
+      "steps": [
+        "Touche une pièce pour voir ses mouvements (points ; anneaux pour les captures). Touche la case cible ou glisse-dépose la pièce.",
+        "Roi : d'une case dans n'importe quelle direction. Dame : toute distance en ligne droite ou diagonale. Tour : en ligne droite. Fou : en diagonale. Cavalier : en \"L\", saute par-dessus les pièces. Pion : d'une case en avant (deux au premier coup), capture en diagonale.",
+        "Roque : si le roi et la tour n'ont pas bougé, que les cases entre eux sont vides et que le roi ne passe pas par un échec, déplace le roi de deux cases vers la tour ; la tour saute par-dessus.",
+        "En passant : si un pion adverse avance de deux cases et arrive à côté de ton pion, tu peux le capturer en diagonale par derrière au coup suivant.",
+        "Promotion : un pion atteignant la dernière rangée devient une dame, une tour, un fou ou un cavalier ; un sélecteur s'ouvre.",
+        "Si ton roi est attaqué (échec), tu dois parer la menace. Si tu ne le peux pas, c'est échec et mat et la partie s'arrête.",
+        "Parties nulles : pat, matériel insuffisant, règle des 50 coups ou triple répétition de la position.",
+        "À une table en ligne, les couleurs sont tirées au sort et tu as 40 secondes par coup ; si le temps s'écoule, un coup est joué pour toi. Quitter la table fait perdre la partie."
+      ],
+      "scoring": [
+        [
+          "Échec et mat ou abandon de l'adversaire",
+          "Tu gagnes (le pot est à toi)"
+        ],
+        [
+          "Pat, matériel insuffisant, 50 coups, triple répétition",
+          "Nul"
+        ],
+        [
+          "Abandon ou départ de la table",
+          "Tu perds"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "La Rulet multiplicateurs ajoute des multiplicateurs éclair de 50x à 500x sur 1 à 5 numéros à chaque tour de la roulette européenne (0–36). Entraîne-toi en solo ou joue sur la même roue avec d'autres à une table en ligne.",
+      "steps": [
+        "Choisis un jeton et touche un numéro ou une zone de la table. Touche les lignes et coins entre les numéros pour les paris cheval, transversale, carré etainlain.",
+        "Appuie sur \"Tourner\" (ou active le compte à rebours auto avec le bouton sablier). Les paris se ferment.",
+        "L'éclair s'abat : 1 à 5 numéros sont choisis et reçoivent un multiplicateur de 50x, 100x, 200x, 300x, 400x ou 500x.",
+        "La roue tourne et la bille s'arrête sur un numéro. Les paris gagnants brillent et le gain va dans ton solde.",
+        "Un pari plein paie normalement 29:1. Si la bille tombe sur un numéro éclair, ton pari plein dessus paie le multiplicateur (ex. 10 jetons × 100x = 1 000 de gain, 1 010 avec ta mise).",
+        "L'éclair ne touche que les paris pleins. Sur le 0, tous les paris extérieurs (couleur, pair/impair, 1-18/19-36, douzaines, colonnes) perdent.",
+        "À une table en ligne, tout le monde commence avec 1 000 points. Place tes paris à chaque tour et appuie sur \"Prêt\" (tu peux passer sans parier) ; au maximum 500 points par tour.",
+        "Quand tout le monde est prêt, l'éclair frappe et la roue tourne. Une fois le nombre de tours défini, le score le plus élevé remporte le pot de la table."
+      ],
+      "scoring": [
+        [
+          "Plein",
+          "29:1"
+        ],
+        [
+          "Plein + éclair",
+          "50:1 – 500:1"
+        ],
+        [
+          "Cheval",
+          "17:1"
+        ],
+        [
+          "Transversale",
+          "11:1"
+        ],
+        [
+          "Carré",
+          "8:1"
+        ],
+        [
+          "Sixain",
+          "5:1"
+        ],
+        [
+          "Douzaine / Colonne",
+          "2:1"
+        ],
+        [
+          "Rouge-Noir · Pair-Impair · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Administration"
+  },
+  "share": {
+    "button": "Partager",
+    "iWon": "J'AI GAGNÉ !",
+    "text": "{{headline}} à la table {{game}}. Viens jouer avec moi : {{link}}",
+    "saved": "Image enregistrée, message copié."
+  },
+  "bug": {
+    "button": "Signaler un problème",
+    "title": "Signaler un problème",
+    "captured": "L'écran actuel a été enregistré. Choisis ce qui s'est passé ou ajoute une petite note si tu veux.",
+    "cat": {
+      "dondu": "Bloqué",
+      "kural": "Mauvaise règle",
+      "goruntu": "Bug d'affichage",
+      "baglanti": "Déconnecté",
+      "diger": "Autre"
+    },
+    "notePh": "Petite note (facultatif)",
+    "send": "Envoyer",
+    "cancel": "Annuler",
+    "thanks": "Merci ! Signalement #{{id}} bien reçu. On te tiendra informé ici quand ce sera réglé.",
+    "sendFail": "Impossible d'envoyer. Vérifie ta connexion et réessaie.",
+    "mine": "Mes signalements ({{n}})",
+    "auto": "Automatique",
+    "status": {
+      "new": "en attente",
+      "fixing": "en cours de correction",
+      "fixed": "corrigé",
+      "needs_decision": "en attente de décision",
+      "duplicate": "déjà signalé",
+      "wontfix": "aucun changement nécessaire"
+    },
+    "fixedTitle": "Le problème que tu as signalé (#{{id}}) est corrigé !",
+    "reload": "Recharger",
+    "close": "Fermer",
+    "crashed": "Un problème est survenu. Le souci a été signalé automatiquement."
+  },
+  "fx": {
+    "youWon": "TU AS GAGNÉ !",
+    "nextTime": "Plus de chance la prochaine fois !",
+    "rematch": "Revanche",
+    "playAgain": "Nouvelle table, mêmes paramètres",
+    "toSalon": "Retour au salon",
+    "seeScores": "Voir les scores",
+    "addFriendHint": "Ajoute les joueurs rencontrés en amis :",
+    "okeyFinish": "FINI OKEY !",
+    "pairsFinish": "FINI EN PAIRES !",
+    "pairsOkeyFinish": "PAIRES + OKEY !",
+    "elden": "FINI DE LA MAIN !",
+    "duses": "DOUBLE SIX !",
+    "mars": "MARS !",
+    "react": "Réaction rapide",
+    "reactMute": "Couper les réactions",
+    "reactUnmute": "Activer les réactions",
+    "yourTurn": "À toi !",
+    "throw": "Lancer :",
+    "throwAt": "lancer sur qui ?",
+    "teaFor": "{{name}} t'a offert un thé !",
+    "autoLobby": "Retour au salon dans {{n}}s",
+    "continue": "Continuer",
+    "toLobby": "Retour au salon",
+    "continueGone": "La table n'est plus ouverte, retour au salon en cours.",
+    "noChipsToContinue": "Il te faut {{n}} jetons pour continuer"
+  },
+  "league": {
+    "bronze": "Ligue Bronze",
+    "silver": "Ligue Argent",
+    "gold": "Ligue Or",
+    "diamond": "Ligue Diamant",
+    "master": "Ligue Maître",
+    "toNext": "{{n}} points de plus pour {{name}}",
+    "top": "Tu es dans la ligue supérieure !",
+    "points": "points",
+    "how": "Chaque victoire en ligne rapporte des points de ligue (Débutant 1, Intermédiaire 2, Maître 3, VIP 4). Les ligues sont réinitialisées le 1er de chaque mois."
+  },
+  "welcome": {
+    "s1t": "Bienvenue sur Ludora !",
+    "s1b": "{{n}} jetons t'attendent sur ton compte. Joue à Pişti, Tavla, Okey et 101 Okey avec de vrais joueurs.",
+    "s2t": "Commence par le lobby",
+    "s2b": "Appuie sur \"☕ Entrer dans le lobby\" pour voir qui est en ligne, quelles tables sont pleines ou libres, et discute avec le salon. Quand tu es prêt, installe-toi à une table ou appuie sur \"Partie rapide\".",
+    "s3t": "Termine des missions, gagne des jetons",
+    "s3b": "De nouvelles missions arrivent chaque jour. Gagne des parties pour grimper dans les ligues : Bronze, Argent, Or, Diamant, Maître.",
+    "skip": "Passer",
+    "next": "Suivant",
+    "start": "C'est parti !"
+  },
+  "autopilot": {
+    "label": "Bot de jeu",
+    "playing": "Le bot joue",
+    "handOver": "Confier au bot",
+    "takeBack": "Reprendre",
+    "handOverHint": "Le bot joue à ta place. Reprends la main quand tu veux avant la fin de la partie. Les gains et pertes sont pour toi.",
+    "takeBackHint": "Reprends la partie et continue à jouer toi-même."
+  },
+  "net": {
+    "signal": "Connexion : {{n}}/4",
+    "offline": "Pas de connexion"
+  },
+  "say": {
+    "sesbes": "Six-cinq ! 🎲",
+    "marsOldun": "Mars ! 😅",
+    "kapiKapandi": "Porte fermée 🚪",
+    "pulKirildi": "Touché ! 💥",
+    "zarSeni": "Les dés t'adorent 😏",
+    "okeyBende": "J'ai le joker 😏",
+    "cifteGidiyorum": "Je pars sur les paires ✌️",
+    "gosterge": "Indicateur ! 👀",
+    "tasVer": "Donne-moi un tuile ! 🙏",
+    "bitiyorum": "Je finis, préparez-vous ! 🏁",
+    "actim": "J'ai ouvert ! 💪",
+    "isledim": "J'ai posé ✅",
+    "cezaYedin": "Pénalité pour toi 😅",
+    "pisti": "PIŞTI ! 🎉",
+    "valeBenden": "Le valet est à moi 🃏",
+    "yerdekilerBenim": "Le tas est à moi 😎",
+    "kartSay": "Compte les cartes 🤓",
+    "sansli": "Jour de chance pour toi 🍀",
+    "ihaleBenim": "L'enchère est à moi ! 💪",
+    "kozCek": "Je tire les atouts ♠️",
+    "battin": "On dirait que tu coules 😏",
+    "elBenim": "Ce pli est à moi ✋",
+    "blof": "C'est un bluff ? 🤨",
+    "gordum": "Je vois 👀",
+    "allinGeliyor": "Tapis arrive 🔥",
+    "guzelEl": "Belle main 👏"
+  },
+  "tea": {
+    "sip": "Bois une gorgée de ton thé",
+    "refill": "Remets du thé"
+  },
+  "stk": {
+    "vur": "Frapper la table",
+    "biyik": "Friser la moustache",
+    "tespih": "Chapelet",
+    "cay": "Souffler sur le thé",
+    "opucuk": "Embrasser la tuile",
+    "zar": "Secouer les dés",
+    "dans": "Danse de la joie",
+    "terle": "En sueur"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Allez, montre-moi ce que tu sais faire.",
+        "Je joue à cette table depuis quarante ans, gamin.",
+        "Calme-toi, les tuiles ne vont pas s'enfuir.",
+        "De mon temps, on ne jouait pas comme ça."
+      ],
+      "win": [
+        "Un maître reste un maître, gamin !",
+        "Tu vois le roi de la Kahvehane ?",
+        "Ce n'était que l'échauffement."
+      ],
+      "lose": [
+        "Les tuiles me font la tête aujourd'hui...",
+        "Pur bol, pur bol !",
+        "Tu verras la prochaine fois."
+      ],
+      "big": [
+        "Prends ça !",
+        "C'est comme ça qu'on fait !"
+      ],
+      "ouch": [
+        "Eh bien, pas mal.",
+        "Hum, un coup de chance."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Le thé est pour moi, et la partie aussi !",
+        "Cette main est pour moi, je le sens !",
+        "Regardez qui a rejoint la table !",
+        "Garçon, deux thés !"
+      ],
+      "win": [
+        "Hahaha ! Le thé est pour vous !",
+        "Ton oncle est toujours en forme !",
+        "Qui a dit que je vieillissais ?"
+      ],
+      "lose": [
+        "Pas de souci, la prochaine main est pour nous !",
+        "Je regardais ailleurs, juré.",
+        "Bon, d'accord, tu as gagné celle-là."
+      ],
+      "big": [
+        "Oho, regarde ça !",
+        "Je rigole sous cape !"
+      ],
+      "ouch": [
+        "Oulala, doucement !",
+        "Sérieux ?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Reste calme, réfléchis, puis joue.",
+        "Tout le monde se débrouille bien.",
+        "On prend un autre thé ?"
+      ],
+      "win": [
+        "Désolée les chéris, celle-là est pour moi.",
+        "La patience finit par payer."
+      ],
+      "lose": [
+        "Félicitations, tu l'as bien mérité.",
+        "Joli jeu, bien joué."
+      ],
+      "big": [
+        "Et voilà !",
+        "En toute discrétion..."
+      ],
+      "ouch": [
+        "Bien joué !",
+        "Très beau mouvement."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Le marc de café du jour",
+    "tap": "Retourne la tasse, lisons ton avenir",
+    "brewing": "La tasse refroidit...",
+    "seen": "Il y a {{s}} dans ta tasse",
+    "inCup": "Je vois {{s}} dans ta tasse.",
+    "luckyGame": "Ton jeu de chance : {{g}}",
+    "luckyNo": "Ton chiffre chance",
+    "note": "Juste pour le fun, cela n'affecte aucun jeu.",
+    "sym": {
+      "bird": "un oiseau",
+      "road": "un chemin",
+      "fish": "un poisson",
+      "ring": "une bague",
+      "mountain": "une montagne",
+      "heart": "un cœur",
+      "key": "une clé",
+      "star": "une étoile",
+      "tree": "un arbre",
+      "horse": "un cheval",
+      "moon": "un croissant de lune",
+      "eye": "une perle contre le mauvais œil"
+    },
+    "mean": {
+      "bird": "De bonnes nouvelles approchent, peut-être une invitation à une table par un ami.",
+      "road": "Une longue série de victoires t'attend ; joue patiemment.",
+      "fish": "L'abondance est à ta porte ! Tes jetons pourraient augmenter aujourd'hui.",
+      "ring": "Un partenariat solide se profile ; la chance te sourit dans les jeux en équipe.",
+      "mountain": "Un adversaire coriace t'attend, mais c'est toi qui le surmonteras.",
+      "heart": "L'amitié est à l'honneur ; tu te feras peut-être un nouvel ami aujourd'hui.",
+      "key": "Une porte fermée s'ouvre ; la tuile que tu attends finira par arriver.",
+      "star": "Ton étoile brille ! Un grand moment t'attend peut-être aujourd'hui.",
+      "tree": "Une victoire enracinée se prépare ; inutile de te presser.",
+      "horse": "Une victoire rapide en vue ; fais attention lors des premières manches.",
+      "moon": "La chance est au rendez-vous dans les jeux nocturnes ; la lune veille sur toi.",
+      "eye": "Touchez du bois ! Tes rivaux t'envient, reste calme."
+    }
+  },
+  "skill": {
+    "title": "Niveau de compétence",
+    "cirak": "Apprenti",
+    "kalfa": "Compagnon",
+    "usta": "Maître",
+    "ustabasi": "Maître principal",
+    "efsane": "Légende",
+    "hint": "La partie rapide te associe à des joueurs de ton niveau. Ce score augmente à mesure que tu bats de vrais joueurs.",
+    "none": "Pas encore de niveau, joue en ligne !",
+    "games": "{{n}} parties"
+  },
+  "coachNote": {
+    "title": "Note du coach",
+    "stat": {
+      "handsWon": "manches gagnées",
+      "points": "tes points",
+      "score101": "ton score",
+      "score": "score",
+      "pisti": "pişti",
+      "hands": "manches",
+      "hits": "pions touchés",
+      "hitTaken": "pions touchés subis",
+      "doubles": "doubles dés",
+      "bidsMade": "enchères réussies",
+      "chips": "tes jetons",
+      "biggestPot": "plus grand pot"
+    },
+    "tip": {
+      "okeyWin": "Super partie ! Prochain objectif : finir avec le joker pour doubler les points.",
+      "okeyPairs": "Si tu cumules 5 paires ou plus, envisage de faire des paires ; cela rapporte double.",
+      "okeyWatch": "Observe quelles tuiles le joueur à ta droite pioche ; ne lui donne pas ce dont il a besoin.",
+      "o101Win": "Très bien ! Essaie de finir d'un coup : cela inflige le double de pénalités aux adversaires.",
+      "o101Penalty": "Défausser une tuile jouable ou le joker coûte une pénalité. Vérifie d'abord les combinaisons sur la table.",
+      "o101Open": "Pour ouvrir à 101, construis d'abord des suites avec les tuiles fortes (10-13) ; ouvrir tôt simplifie la vie.",
+      "pistiWin": "Félicitations ! Mémorise les cartes jouées ; deviner ce que les autres tiennent te rend imbattable.",
+      "pistiWatch": "Quand une seule carte est sur la table, l'égaler fait un Pişti (10 points). Guette ce moment !",
+      "pistiJack": "Garde le Valet pour un gros tas ; le jouer sur une table vide gâche des points.",
+      "tavlaBlots": "Ne laisse pas de pions isolés ; fais des points avec deux pour qu'ils ne puissent pas être frappés.",
+      "tavlaAggro": "Jeu audacieux ! Frapper et fermer des cases t'a fait gagner la partie.",
+      "tavlaPrime": "Construis 6 cases d'affilée et l'adversaire ne pourra plus passer. Essaie !",
+      "tavlaRace": "Quand tu es en avance, fonce vers la maison au lieu de frapper ; quand tu es en retard, construis des cases.",
+      "batakWin": "Super ! Avec de fortes mains, encheris un peu plus haut pour marquer plus de points.",
+      "batakBidLow": "Encheris sur des plis sûrs : des As, des atouts longs et des couleurs courtes.",
+      "batakTrump": "Après avoir remporté l'enchère, tire les atouts d'abord ; une fois que les adversaires n'en ont plus, tes cartes fortes remportent les plis.",
+      "pokerWin": "Félicitations ! Continue à relancer avec de fortes mains pour faire grossir le pot.",
+      "pokerTight": "Ne joue pas toutes les mains ; se coucher sur des mains de départ faibles protège tes jetons.",
+      "pokerPosition": "Près du donneur (en jouant en dernier), tu peux jouer plus de mains."
+    }
+  },
+  "hall": {
+    "sign": "Café Ludora",
+    "ocak": "Comptoir à thé",
+    "list": "Liste",
+    "view": "Kahvehane"
+  },
+  "pass": {
+    "title": "Passe de saison",
+    "sub": "Joue pour débloquer des paliers et récupérer des récompenses",
+    "free": "Gratuit",
+    "gold": "Or",
+    "buy": "Débloquer Or · 💎 {{n}}",
+    "owned": "Or débloqué ✓",
+    "claim": "Récupérer",
+    "claimed": "Récupéré",
+    "locked": "{{n}} pts",
+    "points": "Tes points de saison : {{n}}",
+    "next": "Prochain palier : encore {{n}} points",
+    "ends": "{{n}} jours restants dans la saison",
+    "got": "Récompense récupérée !",
+    "noGems": "Pas assez de diamants.",
+    "legal": "La Passe de saison donne uniquement des jetons, des diamants et des éléments cosmétiques en jeu. Elle n'a aucune valeur en argent réel, en Pi ou en crypto et ne peut être ni convertie en Pi ni transférée. La voie Or se débloque avec des diamants, se termine avec la saison et les diamants dépensés ne sont pas remboursés. Les récompenses non réclamées expirent à la fin de la saison.",
+    "item": "Objet : {{name}}",
+    "open": "Passe de saison"
+  },
   "brand": {
     "tagline": "SALON DE JEUX EN LIGNE"
+  },
+  "canak": {
+    "penalty": "{{name}} a jeté le joker : {{n}} jetons de pénalité dans le pot",
+    "broke": "{{name}} a cassé le pot ! +{{n}} jetons (×{{m}})",
+    "carry": "Le pot est reporté, le multiplicateur est maintenant de ×{{m}}",
+    "renk": "Joker couleur ! Gains doublés",
+    "mult": "Multiplicateur"
+  },
+  "batak": {
+    "trump": "Atout",
+    "suit": {
+      "S": "Piques",
+      "H": "Cœurs",
+      "D": "Carreaux",
+      "C": "Trèfles"
+    },
+    "handOf": "Manche {{n}}/{{total}}",
+    "pts": "{{n}} pts",
+    "tricksN": "{{n}} plis",
+    "cardsN": "{{n}} cartes",
+    "pass": "Passe",
+    "bidTitle": "Faire une enchère",
+    "mustBid": "Tout le monde a passé ; en tant que donneur, tu dois enchérir au moins à 5.",
+    "pickTrump": "Choisir les atouts",
+    "yourBid": "C'est à ton tour d'enchérir",
+    "waitBid": "{{name}} enchérit…",
+    "waitTrump": "{{name}} choisit les atouts…",
+    "waiting": "{{name}} joue…",
+    "highBid": "Enchère la plus haute : {{n}}",
+    "noBidYet": "Aucune enchère pour l'instant",
+    "made": "{{name}} a réussi son enchère ({{n}}) !",
+    "sank": "{{name}} a chuté ! (enchère de {{n}})",
+    "colTricks": "Plis",
+    "colHand": "Points de la manche",
+    "colTotal": "Total",
+    "rulesTitle": "Comment jouer à Batak",
+    "rules": [
+      "Quatre joueurs, chacun pour soi ; tout le monde reçoit 13 cartes.",
+      "Enchères : en commençant à droite du donneur, chaque joueur parle une fois, en enchérissant plus haut que le précédent (de 5 à 13) ou en passant. Si tout le monde passe, le donneur doit enchérir au moins à 5.",
+      "Le plus haut enchérisseur choisit les atouts (Piques, Cœurs, Carreaux, Trèfles) et joue la première carte.",
+      "Tu dois suivre la couleur demandée, et si tu peux battre la carte la plus haute sur la table, tu dois le faire.",
+      "Si tu ne peux pas suivre la couleur, tu dois jouer un atout, en sur-coupant si possible. S'il n'y a pas d'atout, joue n'importe quoi.",
+      "Les atouts ne peuvent pas être joués en premier tant qu'un joueur n'en a pas posé un (sauf si tu n'as que des atouts en main).",
+      "La carte la plus forte de la couleur jouée remporte le pli, sauf si un atout a été joué. Le gagnant entame le pli suivant.",
+      "Score : si l'enchérisseur réussit son contrat, il marque les plis obtenus, sinon il perd le montant de l'enchère. Les autres marquent leurs plis.",
+      "Après le nombre de manches choisi, le total le plus élevé l'emporte."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Blindes {{sb}}/{{bb}}",
+    "handN": "Main {{n}}/{{max}}",
+    "busted": "Tu n'as plus de jetons ; tu observes la table.",
+    "out": "Éliminé",
+    "waiting": "{{name}} réfléchit…",
+    "wonWith": "{{name}} remporte le pot : {{hand}} (+{{n}})",
+    "wonPot": "{{name}} remporte le pot (+{{n}})",
+    "fold": "Se coucher",
+    "check": "Parole",
+    "call": "Suivre",
+    "bet": "Miser",
+    "raise": "Relancer",
+    "raiseTo": "Porter à {{n}}",
+    "act": {
+      "fold": "Passer",
+      "check": "Parole",
+      "call": "A suivi",
+      "raise": "A relancé",
+      "allin": "Tapis"
+    },
+    "hand": {
+      "high": "Carte haute",
+      "pair": "Paire",
+      "twoPair": "Deux paires",
+      "trips": "Brelan",
+      "straight": "Quinte",
+      "flush": "Couleur",
+      "full": "Full",
+      "quads": "Carré",
+      "straightFlush": "Quinte flush",
+      "royal": "Quinte flush royale"
+    },
+    "handDesc": {
+      "royal": "10-V-D-R-As d'une même couleur",
+      "straightFlush": "Cinq cartes consécutives de la même couleur",
+      "quads": "Quatre cartes de même valeur",
+      "full": "Un brelan plus une paire",
+      "flush": "Cinq cartes de la même couleur",
+      "straight": "Cinq cartes consécutives, toutes couleurs",
+      "trips": "Trois cartes de même valeur",
+      "twoPair": "Deux paires différentes",
+      "pair": "Deux cartes de même valeur",
+      "high": "Rien d'autre : la carte la plus haute"
+    },
+    "ranksTitle": "Classement des mains (de la meilleure à la moins bonne)",
+    "rulesTitle": "Comment jouer au Poker (Texas Hold'em)",
+    "rules": [
+      "Tout le monde commence avec le même nombre de jetons de table (jetons en jeu, sans valeur réelle).",
+      "Le bouton du Dealer (D) se déplace à chaque main. Le joueur à sa gauche pose la petite blinde, le suivant la grosse blinde. Les blindes augmentent toutes les 6 mains.",
+      "Chacun reçoit 2 cartes cachées. Ensuite, 3 cartes (Flop), 1 carte (Turn) et 1 carte (River) sont dévoilées au milieu.",
+      "À votre tour : Se coucher, Parole (s'il n'y a pas de mise), Suivre (égaler la mise), Relancer ou Tapis.",
+      "Si tout le monde se couche, le dernier joueur remporte le pot. Après la River, les joueurs restants montrent leurs cartes : la meilleure combinaison de 5 cartes entre vos 2 cartes et les 5 sur la table l'emporte.",
+      "Un joueur à tapis ne peut gagner que ce qu'il a misé ; le reste va dans un pot secondaire. En cas d'égalité, le pot est partagé.",
+      "La partie s'arrête lorsqu'un seul joueur a des jetons ou que la limite de mains est atteinte ; celui qui a le plus de jetons gagne."
+    ]
+  },
+  "bilardo": {
+    "solids": "Pleines",
+    "stripes": "Rayées",
+    "open": "Table ouverte",
+    "eightIn": "{{name}} a empoché le 8 !",
+    "eightLost": "{{name}} a empoché le 8 de manière irrégulière !",
+    "foul": {
+      "scratch": "Faute : la blanche est rentrée — balle en main pour {{opp}}",
+      "noContact": "Faute : aucune bille touchée — balle en main pour {{opp}}",
+      "wrongFirst": "Faute : mauvaise première bille touchée — balle en main pour {{opp}}"
+    },
+    "assigned": "{{name}} : billes {{group}}",
+    "respot": "Le 8 est tombé à la casse et a été replacé",
+    "again": "{{name}} rejoue",
+    "badSpot": "La blanche ne peut pas aller ici",
+    "rolling": "Les billes roulent…",
+    "botThinking": "{{name}} vise…",
+    "breakHint": "Casse : faites glisser la blanche derrière la ligne. Visez, puis tirez et relâchez la barre de puissance.",
+    "ballInHand": "Balle en main : glissez la blanche où vous voulez, puis tirez.",
+    "goEight": "Groupe nettoyé ! Empochez maintenant le 8.",
+    "yourShot": "Touchez la table pour viser, puis tirez et relâchez la barre de puissance.",
+    "restart": "Recommencer",
+    "restartTitle": "Recommencer la partie ?",
+    "restartText": "Cette partie se termine et les billes sont replacées.",
+    "left": "Tourner la visée à gauche",
+    "right": "Tourner la visée à droite",
+    "power": "Puissance du tir",
+    "pullToShoot": "Tirer et relâcher",
+    "youWon": "Vous avez gagné !",
+    "youLost": "{{name}} a gagné",
+    "wonText": "Vous avez éliminé votre groupe et empoché le 8. Bien joué !",
+    "lostText": "Pas cette fois. Une autre partie ?",
+    "level_easy": "Bot facile",
+    "level_normal": "Bot expert",
+    "rulesTitle": "Comment jouer au Billard (8-ball)",
+    "rules": [
+      "La table comporte la bille blanche, les pleines 1-7, les rayées 9-15 et la noire 8.",
+      "Visée : touchez ou glissez sur la table ; maintenez ◀ ▶ pour un réglage fin. La ligne pointillée montre la trajectoire de la blanche, l'anneau le premier contact, la ligne dorée la direction de la bille cible.",
+      "Tir : appuyez sur la barre de puissance, tirez vers la droite et relâchez. Plus vous tirez, plus le tir est puissant.",
+      "Après la casse, la table est ouverte : le groupe de la première bille que vous empochez (pleines ou rayées) devient le vôtre.",
+      "Empochez une bille de votre groupe et vous rejouez ; sinon, c'est au tour de votre adversaire.",
+      "Fautes : faire entrer la blanche, ne toucher aucune bille, ou toucher le mauvais groupe en premier (ou le 8 trop tôt). Après une faute, l'adversaire obtient la balle en main.",
+      "Éliminez votre groupe, puis empochez le 8 pour gagner. Empocher le 8 trop tôt ou sur une faute fait perdre. Si le 8 tombe à la casse, il est replacé."
+    ],
+    "oppTurn": "{{name}} vise…",
+    "legendMine": "Vos billes : {{group}}",
+    "legendOpp": "Adversaire : {{group}}",
+    "eightBall": "8 top"
+  },
+  "rulet": {
+    "balance": "Solde",
+    "bet": "Mise",
+    "practice": "Jetons d'entraînement · vos vrais jetons ne sont pas utilisés",
+    "noHistory": "Aucun tour pour le moment",
+    "straightPays": "Numéro plein {{n}}:1",
+    "spin": "Tourner",
+    "spinning": "En cours…",
+    "undo": "Annuler",
+    "clear": "Effacer",
+    "rebet": "Rejouer",
+    "auto": "Mode auto (compte à rebours)",
+    "sound": "Son",
+    "chip": "Choisir un jeton",
+    "noFunds": "Solde insuffisant",
+    "refill": "Recharger le solde",
+    "refilled": "Solde réinitialisé à 10 000",
+    "striking": "Frappe éclair !",
+    "result": "Résultat du tour",
+    "youWon": "Vous avez gagné +{{n}} !",
+    "partial": "{{n}} remboursé",
+    "noWin": "Aucun gain ce tour-ci",
+    "strikeHit": "{{n}} était un numéro éclair : ×{{m}}",
+    "totals": "Mise {{staked}} · Gagné {{returned}}",
+    "next": "Nouveau tour",
+    "autoNext": "auto",
+    "odd": "Impair",
+    "even": "Pair",
+    "red": "Rouge",
+    "black": "Noir",
+    "column": "Colonne {{n}}",
+    "kind": {
+      "split": "Cheval",
+      "street": "Transversale",
+      "corner": "Carré",
+      "line": "Sixain"
+    },
+    "stats": "Statistiques",
+    "statsNote": "Basé sur les {{n}} derniers rounds",
+    "hot": "Chaud",
+    "cold": "Froid",
+    "oddEven": "Impair / Pair",
+    "strikesWon": "Éclairs attrapés",
+    "best": "Meilleur round",
+    "rulesTitle": "Comment jouer à la Roulette Multiplicateur ?",
+    "rules": [
+      "Choisis ton jeton et touche un numéro ou une zone sur la table. Touche les lignes et les coins entre les numéros pour placer des paris en cheval, transversal, carré ou sixains.",
+      "Appuie sur \"Tourner\" (ou active le compte à rebours automatique avec le bouton sablier). Les paris sont fermés.",
+      "La foudre tombe : 1 à 5 numéros sont choisis et reçoivent chacun un multiplicateur de 50x, 100x, 200x, 300x, 400x ou 500x.",
+      "La roue tourne et la bille s'arrête sur un numéro. Les paris gagnants s'illuminent et le paiement est ajouté à ton solde.",
+      "Un pari en plein paie normalement 29:1. Si la bille tombe sur un numéro foudroyé, ton pari en plein dessus paie selon le multiplicateur (ex. 10 jetons × 100x = 1 000 de gain, 1 010 avec ton pari).",
+      "La foudre n'affecte que les paris en plein. Sur 0, tous les paris extérieurs (couleur, pair/impair, 1-18/19-36, douzaines, colonnes) perdent.",
+      "Ce jeu utilise des jetons d'entraînement, pas les jetons de ton compte. Si tu en manques, tu peux en recharger gratuitement."
+    ],
+    "paysTitle": "Paiements (gain net : mise)",
+    "paysList": [
+      "Plein|29:1",
+      "Plein + foudre|50:1 – 500:1",
+      "Cheval|17:1",
+      "Transversale|11:1",
+      "Carré|8:1",
+      "Sixain|5:1",
+      "Douzaine / Colonne|2:1",
+      "Rouge-Noir · Pair-Impair · 1-18/19-36|1:1"
+    ],
+    "ready": "Prêt",
+    "skip": "Passer ce round",
+    "waiting": "En attente…",
+    "nextSoon": "Le prochain round commence bientôt…",
+    "roundOf": "Round {{n}}/{{total}}",
+    "rounds": "Rounds",
+    "roundsN": "{{n}} rounds",
+    "maxBet": "Au maximum {{n}} points par round"
+  },
+  "satranc": {
+    "setupTitle": "Nouvelle partie d'échecs",
+    "mode": "Type de jeu",
+    "vsBot": "contre l'ordinateur",
+    "local": "Deux joueurs",
+    "localHint": "Jouez à tour de rôle sur le même appareil. Utilisez \"Retourner\" pour pivoter l'échiquier.",
+    "level": "Difficulté",
+    "levels": {
+      "easy": "Facile",
+      "normal": "Moyen",
+      "hard": "Difficile"
+    },
+    "color": "Ta couleur",
+    "white": "Blanc",
+    "black": "Noir",
+    "random": "Aléatoire",
+    "start": "Commencer",
+    "you": "Toi",
+    "bot": "Ordinateur",
+    "thinking": "L'ordinateur réfléchit…",
+    "yourTurn": "À ton tour",
+    "botTurn": "Tour de l'ordinateur",
+    "turnOf": "Tour de : {{side}}",
+    "check": "Échec !",
+    "undo": "Annuler",
+    "flip": "Retourner",
+    "resign": "Abandonner",
+    "resignConfirm": "Es-tu sûr de vouloir abandonner ? La partie sera comptée comme perdue.",
+    "newGame": "Nouvelle partie",
+    "copyPgn": "Copier le PGN",
+    "copied": "Coups (PGN) copiés",
+    "viewBoard": "Voir l'échiquier",
+    "youWon": "Tu as gagné !",
+    "youLost": "Tu as perdu",
+    "whiteWon": "Les blancs gagnent",
+    "blackWon": "Les noirs gagnent",
+    "draw": "Match nul",
+    "reason": {
+      "checkmate": "Échec et mat",
+      "stalemate": "Pat : aucun coup légal et pas d'échec",
+      "insufficient": "Matériel insuffisant pour mater",
+      "fifty": "Règle des 50 coups : aucun mouvement de pion ni capture en 50 coups",
+      "threefold": "Triple répétition de la position",
+      "resign": "Abandon"
+    },
+    "promote": "Promouvoir le pion en…",
+    "piece": {
+      "Q": "Dame",
+      "R": "Tour",
+      "B": "Fou",
+      "N": "Cavalier",
+      "K": "Roi",
+      "P": "Pion"
+    },
+    "moves": "Coups",
+    "noMoves": "Aucun coup pour l'instant",
+    "rulesTitle": "Comment jouer aux échecs",
+    "rules": [
+      "Touche une pièce pour voir ses déplacements (points ; anneaux pour les captures). Touche la case cible ou glisse et dépose la pièce.",
+      "Roi : d'une case dans n'importe quelle direction. Dame : n'importe quelle distance en ligne droite ou en diagonale. Tour : en ligne droite. Fou : en diagonale. Cavalier : en \"L\", en sautant par-dessus les pièces. Pion : d'une case vers l'avant (deux lors de son premier coup), capture en diagonale.",
+      "Roque : si le roi et la tour n'ont pas bougé, que les cases entre eux sont vides et que le roi ne passe pas par une case contrôlée, déplace le roi de deux cases vers la tour ; la tour saute par-dessus.",
+      "En passant : si un pion ennemi avance de deux cases et se retrouve à côté de ton pion, tu peux le capturer en diagonale derrière lui dès le coup suivant.",
+      "Promotion : un pion atteignant la dernière rangée devient une dame, une tour, un fou ou un cavalier ; un sélecteur s'ouvre.",
+      "Si ton roi est attaqué (échec), tu dois parer la menace. Si tu ne le peux pas, c'est échec et mat et la partie se termine.",
+      "Nuls : pat, matériel insuffisant, règle des 50 coups ou même position répétée trois fois.",
+      "Dans la liste des coups, les pièces sont affichées par des symboles (♘ cavalier, ♗ fou, ♖ tour, ♕ dame, ♔ roi), \"x\" est une capture, \"+\" un échec, \"#\" un mat. Le bouton PGN copie la partie."
+    ],
+    "oppTurn": "{{name}} réfléchit"
   }
 }

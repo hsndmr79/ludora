@@ -4,6 +4,10 @@
     "preparing": "Masalar hazırlanıyor…",
     "language": "Dil"
   },
+  "gameAccess": {
+    "title": "Mobilde oyna",
+    "message": "Oyunlara Pi Browser veya mobil tarayıcıdan erişebilirsin."
+  },
   "common": {
     "back": "Geri",
     "howToPlay": "Nasıl oynanır?",
@@ -177,7 +181,7 @@
     "opening": "Açılış zarı: Sen {{me}} – Bot {{bot}}. {{who}} başlıyor!",
     "youPass": "Oynayacak hamlen yok, sıra geçti.",
     "botPass": "Botun oynayacak hamlesi yok, sıra sende.",
-    "rotateHint": "Tavla'yı rahat oynamak için telefonunu dikeyden yatay konuma çevir.",
+    "rotateHint": "Oyunu daha rahat oynamak için telefonunu yatay konuma çevir.",
     "gameOver": "{{n}}. oyun bitti",
     "matchOver": "Maç bitti",
     "youWonGame": "Bu oyunu sen kazandın!",

@@ -4,6 +4,10 @@
     "preparing": "Inihahanda ang mga mesa…",
     "language": "Wika"
   },
+  "gameAccess": {
+    "title": "Maglaro sa mobile",
+    "message": "Buksan ang Ludora sa Pi Browser o mobile browser para maglaro."
+  },
   "common": {
     "back": "Bumalik",
     "howToPlay": "Paano laruin?",
@@ -13,15 +17,8 @@
     "bot": "Bot",
     "close": "Isara"
   },
-  "nav": {
-    "main": "Pangunahing menu",
-    "home": "Mga laro",
-    "social": "Social",
-    "messages": "Mensahe",
-    "shop": "Tindahan",
-    "profile": "Profile"
-  },
   "home": {
+    "previewNote": "Bersyong pasilip: maaari kang mag-ensayo laban sa computer muna. Malapit nang buksan ang mga mesa para sa mga totoong manlalaro.",
     "games": "Mga laro",
     "practice": "Pagsasanay",
     "inProgress": "Malapit na",
@@ -57,7 +54,32 @@
     "playOnline": "Maglaro online",
     "playOnlineDesc": "Totoong manlalaro sa iisang mesa. Pupunuin ng bot ang bakante pagkalipas ng 120 segundo.",
     "learn": "Paano laruin",
-    "learnDesc": "Alamin ang mga patakaran nang hakbang-hakbang, may larawan"
+    "learnDesc": "Alamin ang mga patakaran nang hakbang-hakbang, may larawan",
+    "onlineIn": "{{n}} online",
+    "quickPlay": "Maglaro ngayon",
+    "enterLobby": "Pumasok sa lobby",
+    "batakNote": "Ang bawat isa ay nagbibigay ng bid nang isang beses; ang nanalo sa bid ang pipili ng koz. (Mga puntos sa loob ng laro, walang totoong halaga.)",
+    "batakSetup": "Mga setting ng Batak",
+    "batakHands": "Bilang ng mga el",
+    "pokerNote": "Ang lahat ay nagsisimula sa 2,000 chip sa mesa; ang mga blind ay tumataas bawat 6 na el. (Mga chip sa loob ng laro, walang totoong halaga.)",
+    "pokerSetup": "Mga setting ng Poker",
+    "pokerSeats": "Mesa",
+    "gameCount": "Bilang ng mga laro",
+    "assist": "Uri ng mesa",
+    "assistOn": "May tulong",
+    "assistOff": "Walang tulong",
+    "assistOnHint": "Ang mga magagamit na taş ay umiilaw, ang mga mapanganib na tapon ay humihingi muna ng kumpirmasyon, at binibigyan ka ng babala tungkol sa mga meld sa iyong istaka.",
+    "assistOffHint": "Walang babala o ilaw; umiiral pa rin ang mga parusa. Para sa mga bihasang manlalaro.",
+    "bannerAlt": "Ludora game hall: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker at Bilardo",
+    "deck_osmanli": "Ottoman",
+    "bilardoSetup": "Mesa ng Bilardo",
+    "bilardoNote": "2-player 8-ball pool. Kung walang sumali, uupo ang isang bot pagkalipas ng 2 minuto.",
+    "satrancSetup": "Mesa ng Satranç",
+    "satrancNote": "2-player chess. Ang mga kulay ay pinipili nang vétele; mayroon kang 40 segundo sa bawat galaw. Kung walang dumating na kalaban, uupo ang isang bot pagkalipas ng 2 minuto.",
+    "satrancDesc": "2 manlalaro · 40 s bawat galaw",
+    "ruletSetup": "Mesa ng Çarpan Rulet",
+    "ruletNote": "Ang lahat ay uupo na may 1,000 puntos at tumataya sa parehong gulong. Hanggang 500 puntos bawat tur. Kapag tapos na ang mga tur, ang pinakamataas na iskor ang mananalo sa pot. Pinupuno ng mga bot ang mga bakanteng upuan pagkalipas ng 2 minuto.",
+    "rights": "Lahat ng Karapatan Nakareserba."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Magbukas gamit ang 101 puntos, magdagdag, iwasan ang multa."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Tapusin gamit ang okey o mga pares upang makuha ang lumalaking çanak."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Manalo sa bid, piliin ang koz, kolektahin ang mga el."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: mag-bluff at kunin ang pot."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "8-ball: mag-target, itakda ang lakas, tapusin ang iyong grupo at ipasok ang 8."
+    },
+    "rulet": {
+      "name": "Çarpan Rulet",
+      "desc": "European roulette + lightning: hanggang 500x sa mga masuwerteng numero."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Maglaro laban sa mga online na kalaban o sa computer sa 3 antas."
     }
   },
-  "gate": {
-    "welcome": "Maligayang pagdating sa Ludora!",
-    "intro": "Maglaro ng Pişti, Tavla (backgammon), Okey at 101 Okey kasama ang mga Pioneer mula sa buong mundo.",
-    "adult": "Para lamang sa edad 18 pataas ang Ludora.",
-    "noGambling": "Walang sugal: walang larong nananalo o natatalo ng totoong pera o Pi.",
-    "chips": "Hindi mabibili, mapapalitan sa Pi o pera, o maililipat ang chips.",
-    "acceptTerms": "Nabasa ko at tinatanggap ko ang",
-    "acceptPrivacy": "Nabasa ko at tinatanggap ko ang",
-    "continue": "Tanggapin at magpatuloy"
+  "pisti": {
+    "you": "Ikaw",
+    "yourTeam": "Ang iyong koponan",
+    "otherTeam": "Kalaban",
+    "target": "Target",
+    "deck": "Deck",
+    "emptyPile": "Bakante",
+    "pisti": "PİŞTİ",
+    "taken": "Nakuha",
+    "tapAgain": "Pindutin ulit para maglaro",
+    "yourTurn": "Turn mo na",
+    "waiting": "Naglaro si {{name}}…",
+    "gameOver": "Tapos na ang laro",
+    "handOver": "Tapos na ang {{n}} round",
+    "youWon": "Nanalo ka! 🎉",
+    "winnerIs": "Panalo: {{name}}",
+    "playAgain": "Laro ulit",
+    "nextHand": "Susunod na round",
+    "rulesTitle": "Paano maglaro ng Pişti",
+    "rules": [
+      "4 na card ang ilalagay sa gitna (nakaharap ang nasa ibaba) at 4 na card bawat player. Kapag naubos ang mga hawak na card, bibigyan ulit mula sa deck.",
+      "Sa turn mo, maglabas ng isang card. Kapag kapareho ito ng halaga ng nasa itaas sa gitna, kukunin mo ang buong bunton.",
+      "Ang Jack (J) ay laging kumukuha ng buong bunton.",
+      "Ang pagkuha ng nag-iisang card na may kaparehong halaga ay PİŞTİ: 10 puntos. Jack sa nag-iisang Jack: 20 puntos.",
+      "Puntos: bawat Ace at bawat Jack ay 1, Ten of Diamonds ay 3, Two of Clubs ay 2. Ang may pinakamaraming card ay makakakuha ng 3.",
+      "Kapag naubos ang deck, ang huling player na kumuha ang makakakuha ng mga natitirang card.",
+      "Matapos ang napiling bilang ng mga round (1, 3, 5, 9 o 13), ang may pinakamaraming puntos ang panalo.",
+      "Tip: ang mga card na maaaring kumuha ay medyo kumikinang. Pindutin ang isang card nang isang beses para iangat, pindutin ulit para ilabas."
+    ],
+    "leaveTitle": "Umalis sa mesa?",
+    "leaveText": "Hindi ma-save ang progreso sa praktis na larong ito.",
+    "leave": "Umalis",
+    "score": {
+      "cards": "Mga card",
+      "aces": "Mga Ace",
+      "jacks": "Mga Jack",
+      "tenOfDiamonds": "10 ng Diamonds",
+      "twoOfClubs": "2 ng Clubs",
+      "majority": "Maraming card",
+      "pistiPoints": "Pişti",
+      "hand": "Round na ito",
+      "total": "Kabuuan"
+    }
   },
-  "blocked": {
-    "ageTitle": "Tinanggihan ang access",
-    "age": "Tinanggihan ang iyong access sa mga larong ito dahil ikaw ay wala pang 18 taong gulang.",
-    "suspendedTitle": "Pansamantalang sinuspinde ang iyong account",
-    "suspended": "Sinuspinde ang iyong account nang ilang panahon dahil sa paglabag sa mga patakaran ng komunidad.",
-    "reasonHint": "Kusa itong bubuksan muli pagkatapos ng panahon.",
-    "appeal": "Kung sa tingin mo ay mali ito, mag-apela:",
-    "send": "Ipadala ang apela",
-    "appealSent": "Natanggap ang iyong apela at susuriin ito agad."
+  "tavla": {
+    "you": "Ikaw",
+    "bot": "Bot",
+    "botName": "Tavla Bot",
+    "pip": "Mga natitirang hakbang",
+    "matchTo": "Labanan ang {{n}}",
+    "roll": "I-roll ang zar",
+    "undo": "I-undo",
+    "pickChecker": "Pindutin ang isang pul, pagkatapos ang destinasyon nito. I-tap nang dalawang beses para igalaw gamit ang mas malaking zar.",
+    "pickTarget": "Pindutin ang puntong paglilipatan",
+    "botThinking": "Nag-iisip ang bot…",
+    "opening": "Pambungad na zar: Ikaw {{me}} – Bot {{bot}}. Si {{who}} ang magsisimula!",
+    "youPass": "Walang wastong galaw, lumipat ang turn.",
+    "botPass": "Walang wastong galaw ang bot, turn mo na.",
+    "rotateHint": "Para sa pinakamagandang karanasan sa laro, i-rotate ang iyong telepono sa pahalang.",
+    "gameOver": "Tapos na ang laro {{n}}",
+    "matchOver": "Tapos na ang laban",
+    "youWonGame": "Nanalo ka sa larong ito!",
+    "botWonGame": "Nanalo ang bot sa larong ito.",
+    "mars": "MARS! (2 puntos)",
+    "youWonMatch": "Nanalo ka sa laban! 🏆",
+    "botWonMatch": "Nanalo ang bot sa laban.",
+    "nextGame": "Susunod na laro",
+    "rulesTitle": "Paano maglaro ng Tavla (backgammon)",
+    "rules": [
+      "Ang bawat manlalaro ay may 15 pul. Dalhin silang lahat sa iyong bahay at alisin sa board. Ang iyong bahay ay ang 6 na punto sa kanang ibaba (kaliwang ibaba kung patayo).",
+      "I-roll ang zar sa iyong turn at igalaw ang mga pul ayon sa ipinapakitang numero. Ang magkapareho (hal. 4-4) ay nilalaro nang apat na beses.",
+      "Hindi ka maaaring lumapag sa isang punto na may 2 o higit pang pul ng kalaban.",
+      "Ang paglapag sa nag-iisang pul ng kalaban ay tatama dito; pupunta ito sa bar at kailangang bumalik bago makagalaw ng iba ang may-ari nito.",
+      "Kailangan mong gamitin ang pinakamaraming zar hangga't maaari. Kung isa lang ang pwedeng laruin, ang mas mataas ang dapat gamitin.",
+      "Kapag nasa bahay na ang lahat ng iyong pul, maaari mo nang simulan ang pag-aalis sa kanila.",
+      "Ang pag-aalis ng lahat ng pul bago makapag-alis ang kalaban ay isang gammon (MARS) na nagkakahalaga ng 2 puntos.",
+      "Ang unang umabot sa napiling puntos (3, 5 o 7) ang mananalo sa laban.",
+      "Paano gumalaw: pindutin ang isang pul, pagkatapos ay i-tap ang umiilaw na puntong paglalagyan. Nagkamali? Pindutin ang \"I-undo\"."
+    ],
+    "openingVs": "Pambungad na zar: Ikaw {{me}} – {{oppName}} {{opp}}. Si {{who}} ang magsisimula!",
+    "oppPass": "Si {{name}} ay walang wastong galaw, turn mo na.",
+    "oppPlaying": "Naglaro si {{name}}…",
+    "wonGameBy": "Nanalo si {{name}} sa larong ito.",
+    "wonMatchBy": "Nanalo si {{name}} sa laban."
+  },
+  "okey": {
+    "you": "Ikaw",
+    "modeClassic": "Klasikong Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Kamay {{n}}",
+    "chips": "mga chips",
+    "pointsN": "{{n}} pts",
+    "tilesN": "{{n}} mga tile",
+    "pile": "Koleksyon ng bunot",
+    "indicator": "Tagapag-pahiwatig",
+    "pot": "Pot",
+    "discardHere": "I-tapon dito",
+    "waiting": "Naglaro si {{name}}…",
+    "drawHint": "I-double tap ang bunotan o ang tile sa ibabang kaliwa",
+    "discardHint": "I-double tap ang tile para itapon ito, o i-drag ito sa ibabang kanang bahagi",
+    "discardHint2": "Pindutin ang \"Itapon\" o i-tap ang ibabang kanang sulok",
+    "canFinish": "Buo na ang kamay mo! I-drag ang nagniningning na tile sa gitna o piliin ito at pindutin ang \"Tapusin\"",
+    "dropToFinish": "I-drag ang tile dito para matapos",
+    "notComplete": "Hindi pa buo ang kamay mo.",
+    "arrangeRuns": "Iayos ang sunod-sunod",
+    "arrangePairs": "Iayos ang pares",
+    "show": "Ipakita ang tagapag-pahiwatig",
+    "discard": "Itapon",
+    "finish": "Tapusin",
+    "shown": "Ipinakita ni {{name}} ang tagapag-pahiwatig!",
+    "handOver": "Tapos na ang round {{n}}",
+    "gameOver": "Tapos na ang laro",
+    "drawHand": "Naubos ang bunotan, tabla ang round.",
+    "youFinished": "Tinapos mo ang round! 🎉",
+    "finishedBy": "Tinapos ni {{name}} ang round.",
+    "potWon": "Napanalunan ni {{name}} ang pot: {{n}} chips",
+    "youWonGame": "Nanalo ka sa laro! 🏆",
+    "wonGame": "Nanalo si {{name}} sa laro.",
+    "kind": {
+      "normal": "Normal na pagtatapos: ang iba ay −2",
+      "okey": "Natapos sa pagtapon ng joker tile: ang iba ay −4",
+      "pairs": "Natapos sa pamamagitan ng mga pares: ang iba ay −4",
+      "pairsOkey": "Pares + pagtapon ng joker tile: ang iba ay −8"
+    },
+    "rulesTitle": "Paano maglaro ng Okey",
+    "rulesTitleCanak": "Paano maglaro ng Çanak Okey",
+    "rules": [
+      "Mayroong 106 na tile: 4 na kulay (pula, itim, asul, dilaw) na may numerong 1–13, dalawa sa bawat isa, at may 2 maling joker. Ang bawat kulay ay mayroon ding sariling maliit na hugis para sa mga manlalarong may color-blind.",
+      "Ang tile na isang numero sa itaas ng tagapag-pahiwatig (parehong kulay, numero + 1) ay ang JOKER tile at maaaring kumatawan sa anumang tile. Ang maling joker (clover tile) ay kumakatawan sa mismong joker tile.",
+      "Ang unang manlalaro ay makakatanggap ng 15 tile, ang iba naman ay 14. Sa iyong turno, bumunot mula sa gitna o kunin ang huling tile na itinapon ng manlalaro sa iyong kaliwa, pagkatapos ay magtapon ng isang tile.",
+      "Ayusin ang iyong 14 na tile sa mga set: sunod-sunod (parehong kulay, hindi bababa sa 3 magkakasunod; pinapayagan ang 12-13-1) o mga grupo (parehong numero, magkakaibang kulay, 3 o 4 na tile). Maaari ka ring manalo gamit ang 7 pares.",
+      "Kapag buo na ang iyong kamay, itapon ang iyong huling tile sa gitna para matapos. Ang pagtatapos sa pamamagitan ng pagtapon ng joker tile o gamit ang mga pares ay mayroong karagdagang puntos.",
+      "Kung hawak mo ang kopya ng tile ng tagapag-pahiwatig, pindutin ang \"Ipakita ang tagapag-pahiwatig\" sa iyong unang turno para sa bonus.",
+      "Lahat ay nagsisimula sa 20 puntos; kapag may natapos, ang iba ay mawawalan ng puntos. Kapag may umabot sa 0, magtatapos ang laro at ang may pinakamataas na puntos ang mananalo.",
+      "Tile rack: i-drag ang mga tile saan mo gusto. Ang \"Iayos ang sunod-sunod\" at \"Iayos ang pares\" ay awtomatikong mag-aayos sa kanila."
+    ],
+    "rulesCanak": [
+      "Sa Çanak Okey, ang bawat isa ay naglalagay ng isang share sa pot sa simula ng bawat round.",
+      "Ang pagtatapos sa pamamagitan ng pagtapon ng joker tile o gamit ang mga pares ay magbubukas sa pot at mapapanalunan ang lahat ng ito. Ang pagpapakita ng tagapag-pahiwatig ay magpanalo ng kalahati.",
+      "Pagkatapos ng normal na pagtatapos (o kapag naubos ang bunotan), ang pot ay madadala sa susunod at tataas ang multiplier: ×2, ×3… hanggang ×5. Ang sinumang makabasag ng pot ay kukuha din ng share × (multiplier − 1) mula sa bawat kalaban.",
+      "Ang mga pares + joker tile ay kumukuha ng isa pang share mula sa bawat kalaban. Ang pagtapon ng joker tile ay nagkakahalaga ng isang share na mapupunta sa pot.",
+      "Kulay ng joker tile: kung ang bawat tile sa iyong tapos na kamay ay kulay ng tagapag-pahiwatig, ang iyong napanalunan ay madodoble.",
+      "Magtatapos ang laro kapag ang isang tao ay bumaba sa 0 puntos; ang manlalaro na may pinakamaraming chips ang nananalo."
+    ],
+    "dblDraw": "I-double tap ang bunotan para bumunot",
+    "dblTake": "I-double tap ang itinapon na tile para kunin ito",
+    "okeyArrived": "★ Nakakuha ka ng joker tile!",
+    "okeyArrived2": "★★ Nakakuha ka ng dalawang joker tile!"
+  },
+  "o101": {
+    "handOf": "Round {{n}} / {{total}}",
+    "score": "{{n}} pts",
+    "noMelds": "Wala pang nagbubukas. Dito lalabas ang mga binuksang meld.",
+    "drawHint": "I-double tap ang bunotan, o ang tile sa ibabang kaliwa (kung gagamitin mo na ngayon)",
+    "mustUseHint": "Dapat mong gamitin ang kinuha na tile (asul) sa isang meld ngayong turno o ibalik ito",
+    "openHint": "Mga meld sa iyong tile rack: {{n}} puntos. Kailangan mo ng 101 para magbukas.",
+    "playHint": "Maglagay ng mga meld, idagdag sa mga meld sa mesa, pagkatapos ay magtapon",
+    "open": "Magbukas ({{n}})",
+    "openPairs": "Magbukas ng mga pares ({{n}})",
+    "lay": "Maglagay ng meld",
+    "return": "Ibalik",
+    "discardPenalty": "Itapon (+101 na parusa!)",
+    "opened": "Binuksan ni {{name}}: {{n}} puntos",
+    "openedPairs": "Binuksan ni {{name}} gamit ang mga pares",
+    "penaltyMsg": "Nag-tapon si {{name}} ng magagamit na tile o ng joker tile: +101 na parusa",
+    "swapPenalty": "Kinuha ni {{name}} ang joker tile mula sa mesa! +101 sa manlalaro na naglagay nito",
+    "pileOut": "Naubos ang bunotan; walang natapos.",
+    "normalFinish": "Normal na pagtatapos",
+    "okeyFinish": "Natapos sa pagtapon ng joker tile (×2)",
+    "pairsFinish": "Natapos gamit ang mga pares (×2)",
+    "elden": "Natapos nang sabay-minsan (×2)",
+    "thisHand": "Round na ito",
+    "penalty": "Parusa",
+    "total": "Kabuuan",
+    "teamWon": "Nanalo ang iyong koponan! 🏆",
+    "teamLost": "Nanalo ang kabilang koponan.",
+    "err": {
+      "invalidMeld": "Mayroong hindi wastong meld sa iyong tile rack. Mag-iwan ng puwang sa pagitan ng mga meld.",
+      "notEnough": "Kailangan mo ng hindi bababa sa 101 puntos para magbukas.",
+      "invalidPair": "Mayroong hindi wastong pares.",
+      "notEnoughPairs": "Kailangan mo ng hindi bababa sa 5 pares para magbukas gamit ang mga pares.",
+      "mustUse": "Gamitin muna ang kinuha na tile o ibalik ito.",
+      "cannotAttach": "Hindi maaaring idagdag ang tile na ito sa meld na iyon."
+    },
+    "rulesTitle": "Paano maglaro ng 101 Okey",
+    "rules": [
+      "Ang bawat manlalaro ay nakakakuha ng 21 tile, ang nag-uumpisa ay 22. Ang tagapag-pahiwatig, joker tile at maling joker ay gumagana tulad ng sa Okey.",
+      "Sa iyong turno, bumunot mula sa gitna. Maaari mong kunin ang tile na itinapon ng manlalaro sa iyong kaliwa kung gagamitin mo ito sa isang meld ngayong turno (kung hindi ay \"Ibalik\").",
+      "Para magbukas, ayusin ang iyong mga meld sa tile rack na may mga puwang sa pagitan nila at pindutin ang \"Magbukas\". Ang mga meld ay dapat umabot sa hindi bababa sa 101 (ang joker tile ay binibilang bilang tile na pinalitan nito). O kaya ay magbukas ng hindi bababa sa 5 pares.",
+      "Sunod-sunod: parehong kulay, hindi bababa sa 3 sunod-sunod (hindi pinapayagan ang 12-13-1 sa 101). Grupo: parehong numero, magkakaibang kulay, 3 o 4 na tile.",
+      "Pagkatapos magbukas, pumili ng mga tile at pindutin ang \"Maglagay ng meld\", o pumili ng isang tile at i-tap ang isang meld sa mesa upang idagdag ito. Ang mga manlalaro na nagbukas gamit ang mga pares ay maaari lamang maglagay ng mga pares at magdagdag ng mga tile.",
+      "Maaari mong kunin ang joker tile mula sa isang meld sa mesa sa pamamagitan ng pagpapalit nito ng totoong tile; ang manlalaro na naglagay ng joker tile ay makakatanggap ng +101.",
+      "Mga Parusa (+101): pagtapon ng tile na maaari sanang idagdag sa isang meld sa mesa, pagtapon ng joker tile. Walang parusa para sa nagtatapos na tile.",
+      "Ang nagtatapos ay nakakakuha ng −101. Ang mga manlalaro na hindi kailanman nagbukas ay nakakakuha ng +202. Ang mga manlalaro na nagbukas ay makakakuha ng mga natitirang tile sa kamay (joker tile ay 101, ang mga nagbukas ng pares ay ×2). Ang pagtatapos gamit ang joker tile, mga pares, o nang sabay-minsan ay nagdodoble sa mga puntos.",
+      "Pagkatapos ng napiling bilang ng mga round, ang PINAKAMABABANG kabuuan ang mananalo. Sa mode ng magkakampi, ang kasama ng nagtatapos ay makakakuha ng 0 puntos sa round na iyon."
+    ],
+    "dblPenalty": "Ang pagtapon ng tile na ito ay magbibigay ng parusa. Gamitin ang pindutan sa ibaba kung gusto mo pa ring itapon.",
+    "layRack": "I-lay ang mga Meld ({{n}})",
+    "layRackPairs": "I-lay ang mga Pares ({{n}})",
+    "warnMelds": "Mayroon kang meld na maaari mong ilatag",
+    "warnPairs": "Mayroon kang pares na maaari mong ilatag",
+    "warnAttach": "{{n}} sa iyong mga tile ang nababagay sa mga meld sa mesa — huwag itong itapon!",
+    "penTitle": "Tile ng parusa!",
+    "penAttach": "Ang tile na ito ay nababagay sa isang meld sa mesa. Ang pagtapon nito ay nagkakahalaga ng 101 na parusang puntos.",
+    "penOkey": "Ang tile na ito ay ang joker tile. Ang pagtapon nito ay nagkakahalaga ng 101 na parusang puntos.",
+    "penConfirm": "Itapon pa rin (+101)",
+    "openHintPlain": "Ayusin ang iyong mga meld at magbukas sa 101 o 5 pares.",
+    "openPlain": "Buksan ang Kamay"
+  },
+  "online": {
+    "title": "Online na lobby",
+    "unavailable": "Hindi available ang online na laro sa ngayon.",
+    "authFailed": "Hindi naka-sign in. Suriin ang iyong koneksyon sa internet.",
+    "failed": "May nangyaring mali, pakisubukan ulit.",
+    "roomGone": "Ang mesang ito ay wala na o puno na.",
+    "yourName": "Ang pangalan mo sa mesa",
+    "namePh": "hal. Alex",
+    "guestNote": "Naglalaro ka bilang panauhin sa ngayon. Kapag naidagdag ang pag-sign in sa Pi, gagamitin ng iyong account ang iyong username sa Pi.",
+    "continue": "Magpatuloy",
+    "hello": "Kumusta {{name}}!",
+    "changeName": "Baguhin ang pangalan",
+    "createTable": "Gumawa ng mesa",
+    "create": "Gumawa",
+    "openTables": "Mga bukas na mesa",
+    "loading": "Naglo-load…",
+    "noTables": "Walang mga bukas na mesa sa ngayon. Gumawa ng isa at hayaang sumali ang iba!",
+    "tableOf": "Mesa ni {{name}}",
+    "join": "Sumali",
+    "testTip": "Tip: Para mag-isa na sumubok, umupo sa parehong lamesa mula sa iyong telepono at computer.",
+    "botsAfter": "Ang mga manlalarong hindi dumating sa loob ng 2 minuto ay papalitan ng mga bot.",
+    "waitingPlayers": "Naghihintay ng mga manlalaro",
+    "emptySeat": "Bakanteng upuan",
+    "botsIn": "Pupunuin ng mga bot ang mga bakanteng upuan sa loob ng {{n}} s",
+    "startingNow": "Magsisimula na…",
+    "leaveTable": "Lisanin ang lamesa",
+    "backToLobby": "Bumalik sa lobby",
+    "leaveText": "Kung aalis ka, isang bot ang papalit sa iyong upuan.",
+    "moveFailed": "Hindi naipadala ang galaw; nai-refresh ang lamesa.",
+    "nextHandSoon": "Magsisimula na ang susunod na el sandali… {{n}}",
+    "sec": "s",
+    "quick": "Mabilis na laban",
+    "tab": {
+      "tables": "Mga Lamesa",
+      "players": "Mga Manlalaro",
+      "chat": "Chat"
+    },
+    "private": "Lamesang may password",
+    "privateHint": "Ang mga nakakaalam lang ng password ang makakasali",
+    "passwordPh": "4–8 na digit na password",
+    "passwordTitle": "Password ng lamesa",
+    "allowSpec": "Buksan sa mga manonood",
+    "sortFriends": "Mga Kaibigan",
+    "sortLevel": "Antas",
+    "noPlayers": "Walang ibang manlalaro sa silid na ito ngayon.",
+    "playing": "Naglaro",
+    "idle": "Idle",
+    "newTable": "Nagbukas si {{name}} ng bagong lamesa!",
+    "showTables": "Tingnan ang mga lamesa",
+    "new": "Bago",
+    "inviteExpired": "Nangangailangan ang lamesang ito ng password, o nag-expire na ang iyong imbitasyon.",
+    "inviteSalon": "Mag-imbita ng mga manlalaro mula sa salon",
+    "inviteSalonHint": "Makakatanggap ng abiso ang manlalaro. Ang pag-tap sa “Sumali” ay mag-uupuan sa kanila sa iyong lamesa.",
+    "noPlayersToInvite": "Walang sinuman sa salon na maaaring imbitahan ngayon.",
+    "invite": "Mag-imbita",
+    "invited": "Naipadala na",
+    "inviteSlow": "Napakaraming imbitasyon sa manlalarong ito, maghintay sandali.",
+    "inviteBlocked": "Hindi mo maaaring imbitahan ang manlalarong ito.",
+    "freeSeat": "Bakante",
+    "tableFull": "Puno na",
+    "playingNow": "Naglaro",
+    "watch": "Manood",
+    "onlineNow": "{{n}} sa salon",
+    "onlineNone": "Wala nang ibang tao sa salon sa ngayon",
+    "allPlayers": "Lahat",
+    "sumPlaying": "mga lamesang naglalaro",
+    "sumWaiting": "mga lamesang naghihintay ng manlalaro",
+    "sitHere": "Umupo",
+    "botsInMin": "Kukunin ng mga bot ang mga bakanteng upuan sa {{t}}",
+    "spectatorsOn": "Buksan sa mga manonood",
+    "spectatorsOff": "Sarado sa mga manonood",
+    "turnBadge": "TURNO",
+    "readyTitle": "Puno na ang lamesa! Simulan ang laro?",
+    "readyStart": "Simulan",
+    "readyWaiting": "Handa ka na, naghihintay sa iba",
+    "readyHint": "Magsisimula ang laro sa sandaling i-tap ng lahat ang “Simulan”. Kung hindi, magsisimula ito nang kusa kapag naubos ang oras.",
+    "starting": "Nagsisimula",
+    "oppLeft": "Umalis ang iyong kalaban sa lamesa, ikaw ang nanalo dahil sa pag-walkout!",
+    "awayBack": "Na-disconnect ka; isang bot ang naglaro para sa iyo. Bumalik ka na sa lamesa.",
+    "yourTurn": "Turno mo na",
+    "turnOf": "Turno ni: {{name}}",
+    "filterAll": "Lahat",
+    "filterFree": "Buksan",
+    "filterFull": "Puno na",
+    "noTablesFilter": "Walang mga lamesa sa filter na ito.",
+    "tableNo": "Lamesa {{n}}",
+    "table": "Lamesa",
+    "stateFull": "PUNO NA",
+    "stateFree": "BUKAS · {{n}} na upuan",
+    "startWithBots": "Magsimula Na sa mga Bot",
+    "countdownTitle": "Puno na ang lamesa! Nagsisimula na ang laro",
+    "countdownHint": "Kung may aalis, hihinto ang countdown at maghihintay ulit ang lamesa.",
+    "inviteDeclined": "Tinanggihan ni {{name}} ang imbitasyon",
+    "inviteClosed": "Ipinatigil ng manlalarong ito ang mga imbitasyon sa lamesa.",
+    "invitedMany": "Naipadala ang mga imbitasyon sa {{n}} na manlalaro",
+    "inviteSelected": "Imbitahan ang mga Napili ({{n}})",
+    "inviteAll": "Imbitahan Lahat ({{n}})",
+    "invitesOff": "nakapatay ang imbitasyon"
+  },
+  "profile": {
+    "title": "Profile",
+    "guest": "Guest account (malapit nang dumating ang pag-sign-in sa Pi)",
+    "level": "Antas {{n}}",
+    "chips": "mga chip",
+    "gems": "mga hiyas",
+    "claimDaily": "Kunin ang araw-araw na gantimpala",
+    "calendar": "Kalendaryo ng gantimpala",
+    "chipsNote": "Ang mga chip ay para lamang sa kasiyahan sa laro: hindi ito maaaring bilhin, palitan ng pera o Pi, o ipadala sa iba.",
+    "nickname": "Palayaw",
+    "nickPh": "Ang pangalan mo sa lamesa",
+    "save": "I-save",
+    "saved": "Na-save na ✓",
+    "nickRules": "3–20 karakter; mga titik, numero, espasyo at _ . - ang pinapayagan.",
+    "avatar": "Avatar",
+    "male": "Lalaki",
+    "female": "Babae",
+    "err": {
+      "taken": "Ginagamit na ang palayaw na ito.",
+      "profanity": "Hindi pinapayagan ang palayaw na ito.",
+      "chars": "Mga titik, numero, espasyo at _ . - lamang ang pinapayagan.",
+      "length": "Ang palayaw ay dapat na 3–20 karakter.",
+      "failed": "Hindi na-save, mangyaring subukang muli.",
+      "countryWait": "Maaaring palitan ang bansa minsan bawat 30 araw.",
+      "realName": "Hindi wastong buong pangalan (3–40 titik)."
+    },
+    "titles": "Mga Titulo",
+    "toNext": "{{n}} panalo para sa {{title}}",
+    "maxTitle": "Pinakamataas na titulo!",
+    "record": "{{w}} P · {{l}} T · {{p}}%",
+    "titleNote": "Permanenteng nakaimbak ang mga titulo. Ang mga panalo sa mga lamesa ng bot ay hindi binibilang sa mga titulo.",
+    "badges": "Bintana ng mga badge",
+    "trophies": "Mga tropeo sa paligsahan",
+    "bdayMemories": "Mga alaala sa kaarawan",
+    "realName": "Buong pangalan (opsyonal)",
+    "realNamePh": "hal. Jane Smith",
+    "country": "Bansa",
+    "chooseCountry": "Pumili ng bansa",
+    "suggestCountry": "Iminungkahi: {{name}} — kumpirmahin",
+    "showFlag": "Ipakita ang aking watawat",
+    "showFlagHint": "Kung naka-off, isang icon ng globo ang ipinapakita sa halip",
+    "countryNote": "Iminumungkahi ang iyong bansa mula sa rehiyon ng iyong device; hindi kailanman ginagamit ang lokasyon. Maaari itong baguhin minsan bawat 30 araw.",
+    "birthday": "Aking kaarawan",
+    "day": "Araw",
+    "month": "Buwan",
+    "bdayNote": "Araw at buwan lang ang itatanong. Minsan lamang ito inilalagay; ang pagpapalit ay nangangailangan ng kahilingan sa suporta.",
+    "bdayChange": "Humiling ng pagpapalit",
+    "uploadPhoto": "Mag-upload ng larawan",
+    "removePhoto": "Alisin ang larawan",
+    "photoNote": "Mag-upload ng sarili mong larawan o anumang litratong gusto mo. Ito ay ibinabagay sa sukat na 256×256. Kung humingi ng pahintulot ang iyong telepono para sa gallery o kamera, i-tap ang \"Payagan\".",
+    "photoSaved": "Na-save ang iyong larawan.",
+    "photoFailed": "Hindi natuloy ang pag-upload ng larawan.",
+    "pickGallery": "Pumili mula sa gallery",
+    "takePhoto": "Kumuha ng larawan",
+    "photoRules": "Mag-upload ako ng sarili kong larawan o larawang walang 18+ / sekswal / marahas / mapoot na nilalaman. Ang mga larawang lumalabag sa panuntunan ay aalisin at ang aking account ay maaaring paghigpitan.",
+    "photoNotImage": "Ang file na ito ay hindi isang larawan. Pumili ng JPG, PNG o WEBP.",
+    "photoUnreadable": "Hindi nabuksan ang larawang ito (hal. HEIC). Kumuha ng larawang JPG o mag-upload ng screenshot."
   },
   "daily": {
     "title": "Buwanang gantimpala sa pag-login",
@@ -117,16 +509,44 @@
     "won": "Nanalo ka! +{{n}} chips",
     "lost": "Hindi ngayon · −{{n}} chips",
     "xp": "+{{n}} XP",
-    "stake": "Entry sa mesa",
     "denied": {
       "level": "Kulang pa ang iyong level. Katamtaman: 5, Bihasa: 15, VIP: level 30 (puwedeng pumasok ang VIP kahit walang level).",
       "chips": "Kulang ang chips para sa silid na ito. Kunin ang pang-araw-araw na gantimpala, manood ng ad o maglaro sa mas mababang silid."
-    }
+    },
+    "stake": "Entry sa mesa"
+  },
+  "nav": {
+    "main": "Pangunahing menu",
+    "home": "Mga laro",
+    "social": "Social",
+    "messages": "Mensahe",
+    "shop": "Tindahan",
+    "profile": "Profile"
   },
   "pi": {
     "login": "Mag-sign in gamit ang Pi",
     "loginWhy": "I-link ang progreso sa iyong Pi account at makuha ang tatak na verified Pioneer.",
     "loginFailed": "Hindi makapag-sign in gamit ang Pi. Buksan ang Ludora sa Pi Browser at subukang muli."
+  },
+  "gate": {
+    "welcome": "Maligayang pagdating sa Ludora!",
+    "intro": "Maglaro ng Pişti, Tavla (backgammon), Okey at 101 Okey kasama ang mga Pioneer mula sa buong mundo.",
+    "adult": "Para lamang sa edad 18 pataas ang Ludora.",
+    "noGambling": "Walang sugal: walang larong nananalo o natatalo ng totoong pera o Pi.",
+    "chips": "Hindi mabibili, mapapalitan sa Pi o pera, o maililipat ang chips.",
+    "acceptTerms": "Nabasa ko at tinatanggap ko ang",
+    "acceptPrivacy": "Nabasa ko at tinatanggap ko ang",
+    "continue": "Tanggapin at magpatuloy"
+  },
+  "blocked": {
+    "ageTitle": "Tinanggihan ang access",
+    "age": "Tinanggihan ang iyong access sa mga larong ito dahil ikaw ay wala pang 18 taong gulang.",
+    "suspendedTitle": "Pansamantalang sinuspinde ang iyong account",
+    "suspended": "Sinuspinde ang iyong account nang ilang panahon dahil sa paglabag sa mga patakaran ng komunidad.",
+    "reasonHint": "Kusa itong bubuksan muli pagkatapos ng panahon.",
+    "appeal": "Kung sa tingin mo ay mali ito, mag-apela:",
+    "send": "Ipadala ang apela",
+    "appealSent": "Natanggap ang iyong apela at susuriin ito agad."
   },
   "legal": {
     "menu": "Legal",
@@ -141,23 +561,348 @@
     "app": "App",
     "account": "Account",
     "sound": "Sound effects",
+    "soundHint": "Mga tunog ng kard, dice, checker at tile",
     "reduceMotion": "Bawasan ang animation",
+    "reduceMotionHint": "Mas maayos sa mga lumang telepono",
     "lightTheme": "Light theme",
+    "lightThemeHint": "Ang dark theme ang default",
     "tips": "Mga tip",
+    "tipsHint": "Button ng pahiwatig at mga tutorial sa mga mesa ng praktisan",
     "globalBanners": "Pandaigdigang anunsyo",
+    "globalBannersHint": "Mga pagdiriwang ng kaarawan at malalaking banner ng regalo",
     "pranks": "Pabirong reaksyon",
-    "delete": "Burahin ang account ko"
+    "pranksHint": "Kung naka-off, walang makakapagpadala sa iyo ng mga reaksyong biro",
+    "piLinked": "Nakakonekta sa Pi account: {{name}}",
+    "guestNote": "Naglalaro ka bilang bisita. Magbubukas ang pag-sign-in sa Pi kapag live na ang app sa Pi.",
+    "delete": "Burahin ang account ko",
+    "deleteWarn": "Ang iyong kahilingan ay pinoproseso sa loob ng 30 araw at maaari mo itong kanselahin sa panahong iyon. Ang mga chip, hiyas, badge at kaibigan ay permanenteng mabubura.",
+    "deleteConfirm": "Oo, burahin",
+    "deletePending": "Natanggap ang iyong kahilingan sa pagbubura at makukumpleto sa loob ng 30 araw.",
+    "deleteCancel": "Kanselahin ang kahilingan sa pagbubura",
+    "publicLinks": "Pampublikong link:"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "friendReq": "Sino ang maaaring magpadala sa akin ng mga kahilingan sa pakikipagkaibigan?",
+    "req_all": "Lahat",
+    "req_fof": "Mga kaibigan ng mga kaibigan",
+    "req_none": "Wala",
+    "hideOnline": "Itago ang aking online status",
+    "hideOnlineHint": "Hindi ka lalabas sa mga listahan ng manlalaro sa silid",
+    "hideChips": "Itago ang balanse ng aking chip",
+    "hideChipsHint": "Ang iyong balanse ay nakatago sa iyong player card",
+    "handWatch": "Maaaring panoorin ng mga kaibigan ang aking kamay",
+    "handWatchHint": "Ang mga kaibigang gustong matuto ay maaaring manood ng iyong laro nang live",
+    "nickOnly": "Ipakita lamang ang aking palayaw sa iba",
+    "nickOnlyHint": "Ang iyong buong pangalan ay mananatiling pribado",
+    "birthdayBanner": "Maaaring lumabas ang aking pangalan sa aking kaarawan",
+    "birthdayBannerHint": "Lalabas ka sa pandaigdigang banner ng pagdiriwang",
+    "invites": "Mga imbitasyon sa mesa",
+    "inv_all": "Lahat",
+    "inv_friends": "Mga kaibigan lamang",
+    "inv_none": "Naka-off",
+    "invitesHint": "Kapag naka-off, walang makakapag-imbita sa iyo sa isang mesa; lalabas ka bilang \"mga imbitasyon naka-off\" sa mga listahan ng imbitasyon."
   },
   "chat": {
     "title": "Chat",
+    "table": "Chat sa mesa",
+    "lobby": "Chat sa lobby",
+    "salon": "Chat sa {{salon}} room",
+    "spectators": "Chat ng mga manonood",
+    "open": "Buksan ang chat",
+    "empty": "Wala pang mensahe. Bumati ka muna!",
     "placeholder": "Mag-type ng mensahe…",
     "send": "Ipadala",
-    "empty": "Wala pang mensahe. Bumati ka muna!",
-    "translate": "Isalin"
+    "readOnly": "Hindi maaaring sumulat ang mga manonood sa chat ng laro.",
+    "translate": "Isalin",
+    "noTranslate": "Hindi magagamit ang pagsasalin sa ngayon.",
+    "err": {
+      "muted": "Pansamantalang naka-mute ang iyong chat.",
+      "slow": "Bagalan nang kaunti.",
+      "length": "Tila masyadong mahaba ang mensahe.",
+      "channel": "Hindi ka maaaring sumulat sa chat na ito.",
+      "failed": "Hindi naipadala ang mensahe."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Magpadala ng regalo",
+    "profile": "Profile"
+  },
+  "card": {
+    "title": "Player card",
+    "verified": "Verified Pioneer",
+    "hiddenFlag": "Nakatago ang bansa",
+    "online": "Online",
+    "offline": "Offline",
+    "fairPlay": "Fair play {{n}}",
+    "won": "Nanalo",
+    "lost": "Natalo",
+    "topGifts": "Pinakamaraming natanggap na regalo",
+    "addFriend": "Magdagdag ng kaibigan",
+    "requestSent": "Naipadala na ang kahilingan",
+    "accept": "Tanggapin",
+    "friends": "Magkaibigan",
+    "message": "Mensahe",
+    "msgNeedsFriend": "Kailangan ninyong maging magkaibigan para makapagpadala ng mga mensahe.",
+    "gift": "Regalo / reaksyon",
+    "invite": "Mag-imbita sa mesa",
+    "invited": "Naipadala ang imbitasyon.",
+    "block": "I-block",
+    "unblock": "Alisin ang block",
+    "report": "I-report",
+    "err": {
+      "blocked": "Hindi ka maaaring makipag-ugnayan sa manlalarong ito.",
+      "closed": "Hindi tumatanggap ng mga kahilingan sa pakikipagkaibigan ang manlalarong ito.",
+      "fof": "Tumatanggap lamang ang manlalarong ito ng mga kahilingan mula sa mga kaibigan ng mga kaibigan.",
+      "toomany": "Mayroon kang masyadong maraming nakabinbing kahilingan.",
+      "norequest": "Hindi natagpuan ang kahilingan.",
+      "slow": "Mangyaring maghintay ng sandali.",
+      "failed": "Nabigo ang pagkilos.",
+      "notHost": "Tanging ang may-ari lamang ng mesa ang maaaring magpadala ng mga imbitasyon."
+    }
+  },
+  "report": {
+    "title": "I-report si {{name}}",
+    "note": "Maikling paglalarawan (opsyonal)",
+    "send": "Ipadala ang report",
+    "private": "Ang iyong report ay kumpidensyal; hindi kailanman sasabihin sa kabilang manlalaro kung sino ang nag-report sa kanila. Ang mga kaugnay na mensahe ay awtomatikong inilalakip bilang ebidensya.",
+    "safety": "Kung sa tingin mo ay nasa malubhang panganib ka, mangyaring tawagan kaagad ang iyong lokal na numerong pang-emergency.",
+    "thanks": "Salamat. Susuriin ang iyong report.",
+    "limited": "Pansamantalang pinaghihigpitan ang iyong pag-report.",
+    "cat": {
+      "sexual_harassment": "Sekswal na panliligaw o pag-atake",
+      "sexual_abuse": "Sekswal na pang-aabuso",
+      "minor_inappropriate": "Hindi angkop na pag-uugali sa isang menor de edad",
+      "underage": "Mukhang wala pang 18 ang user na ito",
+      "threat": "Banta",
+      "blackmail": "Pang-a-blackmail",
+      "fraud": "Panloloko",
+      "hate": "Poot na pananalita",
+      "insult": "Pag mura / pag-insulto",
+      "cheating": "Pandaraya",
+      "photo": "Hindi angkop na larawan",
+      "other": "Iba pa"
+    }
+  },
+  "gift": {
+    "title": "Regalo para kay {{name}}",
+    "note": "Nababawasan ang mga hiyas; walang matatanggap na hiyas o chip ang tatanggap.",
+    "cardNote": "Maikling tala (opsyonal)",
+    "sent": "Naipadala ang iyong regalo kay {{name}}!",
+    "tab": {
+      "treat": "Mga treat",
+      "love": "Pagmamahal",
+      "show": "Mga palabas",
+      "prank": "Mga biro",
+      "birthday": "Kaarawan"
+    },
+    "err": {
+      "noGems": "Kulang ang iyong mga hiyas.",
+      "slow": "Maaari kang magpadala sa parehong manlalaro bawat 10 segundo.",
+      "noPranks": "Pinatay ng manlalarong ito ang mga reaksyong biro.",
+      "blocked": "Hindi ka pwedeng magpadala ng regalo sa manlalarong ito.",
+      "between": "Habang nanonood ng isang kamay, maaari kang magpadala ng mga regalo sa pagitan ng mga laro.",
+      "failed": "Hindi naipadala."
+    },
+    "tea": "Tsaa",
+    "coffee": "Kape",
+    "water": "Tubig",
+    "cocoa": "Mainit na tsokolate",
+    "juice": "Katas ng prutas",
+    "lemonade": "Limonada",
+    "cookie": "Kuki",
+    "icecream": "Ice cream",
+    "chocolate": "Tsokolate",
+    "cake": "Keyk",
+    "pizza": "Hiwa ng pizza",
+    "fruit": "Platito ng prutas",
+    "caketray": "Tray ng keyk",
+    "rose": "Rosas",
+    "heart": "Puso",
+    "applause": "Palakpakan",
+    "bravo": "Badge ng magaling",
+    "bouquet": "Bouquet ng bulaklak",
+    "medal": "Medalya",
+    "trophy": "Trofeo",
+    "fireworks": "Paputok",
+    "crown": "Korona",
+    "diamondShow": "Palabas ng diamante",
+    "punch": "Glove sa boksing",
+    "pillow": "Labanan sa unan",
+    "tomato": "Kamatis",
+    "splash": "Tilamsik ng tubig",
+    "zzz": "Antok na zzz",
+    "turtle": "Pagong",
+    "clock": "Dali, maglaro ka na!",
+    "rooster": "Tandang",
+    "bdayCard": "May pangalang greeting card",
+    "bdayBalloons": "May pangalang kumpol ng lobo",
+    "bdayCake": "May pangalang birthday cake",
+    "bdayFlowers": "Bouquet ng bulaklak",
+    "bdayFireworks": "May pangalang paputok",
+    "queenCrown": "Korona ng Reyna",
+    "kingCrown": "Korona ng Hari",
+    "goldThrone": "Gintong Trono",
+    "starSky": "Mabituin na Langit"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Mga Kaibigan",
+      "requests": "Mga Kahilingan",
+      "search": "Maghanap",
+      "lobby": "Lobi",
+      "invite": "Mag-imbita",
+      "blocked": "Naka-block"
+    },
+    "none": "Wala pang mga kaibigan. I-tap ang mga manlalarong nakilala mo sa mga mesa para idagdag sila.",
+    "inGame": "Nasa laro",
+    "incoming": "Mga papasok na kahilingan",
+    "outgoing": "Mga ipinadalang kahilingan",
+    "noRequests": "Walang naghihintay na kahilingan.",
+    "decline": "Tanggihan",
+    "cancel": "Bawiin",
+    "searchPh": "Palayaw o Pi username",
+    "search": "Maghanap",
+    "notFound": "Walang nahanap na manlalaro.",
+    "noBlocked": "Wala ka pang bina-block.",
+    "birthdayToday": "Kaarawan ngayon: {{names}}",
+    "onlineList": "Online",
+    "offlineList": "Offline",
+    "noneOnline": "Walang online na kaibigan ngayon.",
+    "noneOffline": "Online lahat ng mga kaibigan mo.",
+    "whereSalon": "{{salon}} salon",
+    "waitingAtTable": "naghihintay ng mga manlalaro",
+    "playing": "naglalakbay",
+    "whereSocial": "Nasa pahina ng sosyal",
+    "whereHome": "Nasa home screen",
+    "seenMin": "huling nakita {{n}} min ang nakalipas",
+    "seenHour": "huling nakita {{n}} oras ang nakalipas",
+    "seenDay": "huling nakita {{n}} araw ang nakalipas"
+  },
+  "dm": {
+    "blocked": "Hindi ka pwedeng magmensahe sa taong ito."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "dms": "Mga pribadong mensahe",
+    "markAll": "Markahan lahat bilang nabasa na",
+    "deleteRead": "Burahin ang mga nabasa na",
+    "deleteSel": "Burahin ang napili ({{n}})",
+    "delete": "Burahin",
+    "select": "Piliin",
+    "empty": "Laman ng iyong inbox ay walang laman.",
+    "official": "Opisyal na anunsyo",
+    "system": "Notipikasyon",
+    "supportReply": "Sagot ng suporta: {{topic}}",
+    "noFriends": "Magdagdag muna ng mga kaibigan para magpadala ng mga mensahe."
+  },
+  "invite": {
+    "how": "Ibahagi ang iyong invite code. Kapag ginamit ito ng iyong kaibigan sa unang pag-sign in at nakumpleto ang 5 laro, makakakuha ka ng 2,000 chips + 5 gems at sila ay makakakuha ng 2,000 chips (hanggang sa 20 gantimpala ng pag-imbita bawat buwan).",
+    "share": "Ibahagi",
+    "copied": "Nakopya na!",
+    "shareText": "Maglaro ng Okey, Tavla at Pişti kasama ko sa Ludora! Ang aking invite code: {{code}} {{link}}",
+    "enterCode": "Invite code ng iyong kaibigan",
+    "use": "Gamitin ang code",
+    "redeemed": "Nai-save na ang invite code. Darating ang iyong gantimpala pagkatapos ng 5 laro!",
+    "mine": "Mga kaibigang inanyayahan ko ({{n}} matagumpay)",
+    "done": "Nabigyan ng gantimpala",
+    "progress": "{{n}}/5 laro",
+    "reward": "Dumating na ang iyong gantimpala sa pag-imbita!",
+    "err": {
+      "code": "Hindi wastong code.",
+      "done": "Gumamit ka na ng invite code.",
+      "late": "Magagamit ang mga invite code sa loob ng unang 7 araw.",
+      "self": "Hindi mo magagamit ang sarili mong code."
+    }
+  },
+  "toast": {
+    "tableInvite": "Inaanyayahan ka ni {{name}} sa isang mesa ng {{game}}",
+    "join": "Sumali",
+    "watchInvite": "Inaanyayahan ka ni {{name}} na panoorin ang kanyang kamay",
+    "watch": "Panoorin",
+    "tournamentMatch": "{{name}}: nagsimula na ang laban mo sa paligsahan!",
+    "go": "Pumunta",
+    "gift": "Nagpadala si {{name}} sa iyo ng {{gift}}",
+    "friendBirthday": "Ngayon ang kaibigan mong si {{name}} ay kaarawan!",
+    "newMessage": "May bago kang mensahe",
+    "decline": "Tanggihan"
+  },
+  "celebrate": {
+    "title": "Maligayang bati! Ang iyong titulo sa {{game}}: {{title}}",
+    "level": "Nag-level up: {{n}}!",
+    "achievement": "Na-unlock ang tagumpay: {{name}}",
+    "season": "Natapos mo ang season ng {{game}} sa ika-#{{rank}}!",
+    "tournament": "Ikaw ang kampeon ng paligsahan!"
+  },
+  "banner": {
+    "birthday": "🎉 Kaarawan ngayon ni {{to}}! Nagpadala si {{from}} ng {{gift}}.",
+    "gift": "Nagpadala si {{from}} ng {{gift}} kay {{to}}!",
+    "congrats": "Batiin"
+  },
+  "bday": {
+    "happy": "Maligayang kaarawan {{name}}!",
+    "frame": "Ang iyong espesyal na Birthday frame at party hat ay nasa iyong profile ngayon.",
+    "today": "Kaarawan ngayon!",
+    "todayList": "Mga may kaarawan ngayon",
+    "gift": "Ang iyong regalo sa kaarawan: {{chips}} chips + {{gems}} gems"
   },
   "tasks": {
     "title": "Mga gawain",
-    "claim": "Kunin"
+    "daily": "Mga pang-araw-araw na gawain",
+    "claim": "Kunin",
+    "anyGame": "sa anong laro",
+    "bonus": "Tapusin ang lahat ng tatlo para sa +{{n}} gem.",
+    "vipExtra": "Ang mga VIP member ay may ika-apat na gawain.",
+    "resetIn": "magre-reset sa loob ng {{h}}h {{m}}m",
+    "allDone": "Tapos na ang lahat ng gawain ngayong araw!"
+  },
+  "task": {
+    "play": "Maglaro ng {{n}} laro ({{game}})",
+    "win": "Manalo ng {{n}} laro ({{game}})",
+    "pisti": "Gumawa ng {{n}} Pişti",
+    "okeyFinish": "Tapusin nang {{n}} beses gamit ang joker tile",
+    "gift": "Magpadala ng regalo sa {{n}} kaibigan",
+    "mars": "Gumawa ng {{n}} mars (gammon)",
+    "chat": "Sumulat ng {{n}} mensahe",
+    "friend": "Magdagdag ng {{n}} bagong kaibigan"
+  },
+  "ach": {
+    "title": "Mga Nakamit",
+    "firstWin": {
+      "name": "Unang tagumpay",
+      "desc": "Manalo sa iyong unang laro"
+    },
+    "firstOkey": {
+      "name": "Master ng joker tile",
+      "desc": "Tapusin gamit ang joker tile sa unang pagkakataon"
+    },
+    "pisti10": {
+      "name": "Mangangaso ng Pişti",
+      "desc": "Gumawa ng 10 Pişti"
+    },
+    "mars5": {
+      "name": "Eksperto sa gammon",
+      "desc": "Gumawa ng 5 mars sa Tavla"
+    },
+    "gifts100": {
+      "name": "Galanteng puso",
+      "desc": "Magpadala ng 100 regalo"
+    },
+    "countries7": {
+      "name": "Mamamayan ng mundo",
+      "desc": "Maglaro sa mga manlalaro mula sa 7 iba't ibang bansa"
+    },
+    "games100": {
+      "name": "Suki ng hall",
+      "desc": "Maglaro ng 100 laro"
+    },
+    "friends10": {
+      "name": "Social butterfly",
+      "desc": "Magkaroon ng 10 kaibigan"
+    },
+    "allGames": {
+      "name": "All-rounder",
+      "desc": "Maglaro ng apat na laro online"
+    }
   },
   "title": {
     "caylak": "Bago",
@@ -169,7 +914,1409 @@
     "ustat": "Birtuoso",
     "efsane": "Alamat"
   },
+  "badges": {
+    "preview": "Silip sa badge set",
+    "general": "Pangkalahatang titulo",
+    "locked": "Naka-lock",
+    "earned": "Nakuha mo ang badge na ito!",
+    "left": "{{n}} panalo na lang",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Kampeon",
+    "top3": "Top 3",
+    "top10": "Top 10",
+    "top100": "Top 100",
+    "trophy": "{{game}} tropeo ng paligsahan",
+    "invite": "{{n}} matagumpay na imbitasyon",
+    "club": "Club of the week #{{rank}}",
+    "loyal": "Tapat na Manlalaro ng Buwan ({{month}})",
+    "bdaystar": "Birthday Star",
+    "vipMonthly": "Buwanang regalo para sa VIP",
+    "cirak": "Badge ng Apprentice",
+    "usta": "Badge ng Master",
+    "efsane": "Alamat"
+  },
+  "lb": {
+    "title": "Leaderboard",
+    "season": "Sezon",
+    "week": "Lingguhan",
+    "all": "Lahat ng oras",
+    "daysLeft": "{{n}} araw",
+    "seasonEnds": "Magtatapos ang sezon sa loob ng {{n}} araw",
+    "seasonHow": "Ang mga puntos sa sezon ay galing sa mga nanalong laro ngayong buwan: Rookie 1, Regular 2, Master 3, VIP 4 na puntos. Hindi kasama ang mga bot table.",
+    "myRank": "Ang iyong ranggo: {{rank}} ({{n}})",
+    "empty": "Wala pang ranggo. Ikaw ang una!"
+  },
+  "club": {
+    "title": "Mga Club",
+    "search": "Maghanap ng mga club",
+    "create": "Gumawa ng club (💎{{n}})",
+    "createTitle": "Bagong club",
+    "name": "Pangalan ng club",
+    "emblem": "Emblem",
+    "desc": "Paglalarawan",
+    "openJoin": "Pwedeng sumali ang lahat",
+    "weekly": "Mga club ng linggo",
+    "members": "{{n}}/{{max}} miyembro",
+    "open": "Bukas",
+    "closed": "Sa pamamagitan ng kahilingan",
+    "how": "Ang mga panalo ng mga miyembro ay nagbibigay ng puntos sa club. Sa pagtatapos ng linggo, ang lahat ng miyembro ng top 3 club ay makakatanggap ng chips at club badge.",
+    "myClub": "Sa linggong ito ay #{{rank}} · {{pts}} puntos",
+    "weekRank": "Ranggo ngayong linggo: {{rank}} · {{pts}} puntos",
+    "join": "Sumali",
+    "request": "Magpadala ng kahilingang sumali",
+    "joined": "Sumali ka na sa club!",
+    "requested": "Naipadala na ang iyong kahilingan.",
+    "already": "Nasa isang club ka na.",
+    "full": "Puno na ang club.",
+    "taken": "Gamit na ang pangalang ito.",
+    "badName": "Hindi pinapayagan ang pangalang ito.",
+    "gone": "Hindi nahanap ang club.",
+    "membersTab": "Mga miyembro",
+    "chat": "Chat ng club",
+    "requests": "Mga kahilingang sumali",
+    "promote": "Gawing deputy",
+    "demote": "Alisin bilang deputy",
+    "kick": "Alisin",
+    "leave": "Umalis sa club",
+    "tournament": "Gumawa ng paligsahan ng club",
+    "weekReward": "Ntapos ng iyong club ang linggo sa #{{rank}}!",
+    "role": {
+      "owner": "Presidente",
+      "admin": "Deputy",
+      "member": "Miyembro"
+    }
+  },
+  "tour": {
+    "title": "Mga Paligsahan",
+    "prizes": "Ang mga premyo ay mga tropeo, badge, at titulo lamang; walang premyong pera o Pi.",
+    "create": "Gumawa ng paligsahan",
+    "createBtn": "Gumawa",
+    "none": "Walang bukas na paligsahan sa ngayon.",
+    "join": "Sumali",
+    "leave": "Umalis",
+    "full": "Puno na ang paligsahan.",
+    "clubOnly": "Ang paligsahan na ito ay para lamang sa mga miyembro ng club.",
+    "clubAdminOnly": "Ang presidente o mga deputy lang ng club ang pwedeng gumawa ng mga paligsahan ng club.",
+    "name": "Pangalan ng paligsahan",
+    "players": "{{n}} manlalaro",
+    "entry": "Entry (mga gem)",
+    "free": "Libre",
+    "community": "Komunidad (opsyonal)",
+    "communityPh": "hal. Istanbul Pi Community",
+    "clubOnlyOpt": "Para sa aking club lamang",
+    "sponsor": "Negosyong sponsor (admin)",
+    "clubTag": "Club",
+    "round": "Round {{n}}",
+    "goMatch": "Pumunta sa aking laban",
+    "status": {
+      "open": "Buksan ang rehistrasyon",
+      "running": "Kasalukuyang naglalaro",
+      "done": "Tapos na",
+      "cancelled": "Kinansela"
+    },
+    "daily": "Pang-araw-araw na tasa",
+    "all": "Lahat ng paligsahan",
+    "dailyHint": "Libreng sumali. Magsisimula kapag puno na, ang kampeon ay mananalo ng {{n}} chips.",
+    "joined": "Sumali na"
+  },
+  "spec": {
+    "masters": "Panoorin ang mga master",
+    "none": "Walang mga mesa na mapapanood ngayon.",
+    "watch": "Panoorin",
+    "watching": "Mode ng manonood",
+    "watchingHand": "Pinapanood mo ang kamay ng iyong kaibigan",
+    "inviteWatch": "Mag-imbita ng kaibigan na manood ng aking kamay",
+    "invite": "Mag-imbita",
+    "noOnlineFriends": "Walang online na mga kaibigan.",
+    "err": {
+      "closed": "Sarado ang mesang ito sa mga manonood.",
+      "seated": "Ikaw ay manlalaro sa mesang ito.",
+      "tournament": "Ang panonood ng kamay ay naka-off sa mga paligsahan.",
+      "notseated": "Ang manlalaro ay nasa labas ng mesa.",
+      "noperm": "Kailangan ang pahintulot ng manlalaro upang mapanood ang kanilang kamay.",
+      "conflict": "Naka-off ang panonood ng kamay dahil ang isa mo pang kaibigan ay nasa mesang ito.",
+      "failed": "Hindi mapanood."
+    }
+  },
+  "room": {
+    "players": "Mga manlalaro sa mesa",
+    "giftHint": "I-tap ang manlalaro para sa kanyang kard, mga regalo at reaksyon.",
+    "birthday": "Kaarawan ngayon ni {{name}}!",
+    "titleUp": "Si {{name}} ay isa nang {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Gems",
+      "vip": "VIP",
+      "items": "Cosmetics",
+      "earn": "Kumita ng chips",
+      "history": "Kasaysayan"
+    },
+    "gemsNote": "Ang gems ay nabibili lamang gamit ang Pi at ginagamit para sa mga regalo, cosmetics, VIP at pagsali sa paligsahan. Hindi kailanman magagamit bilang taya sa mga mesa.",
+    "piSoon": "Magbubukas ang mga pagbabayad sa Pi kapag na-approve na ang app sa Pi Network.",
+    "noChipSale": "Hindi ibinebenta ang mga chip. Kumita ng chips sa pamamagitan ng paglalaro, pang-araw-araw na gantimpala at panonood ng mga ad.",
+    "pack": {
+      "small": "Maliit na pack",
+      "medium": "Katamtamang pack",
+      "large": "Malaking pack"
+    },
+    "memo": "Ludora {{n}} gems",
+    "gemsAdded": "Idinagdag ang {{n}} gems sa iyong account!",
+    "noGems": "Kulang ang iyong gems.",
+    "owned": "Mayroon ka na nito.",
+    "vipPitch": "Sa VIP: mas maraming chips araw-araw, makinang na pangalan at espesyal na buwanang cosmetic!",
+    "vipActive": "Aktibo ang iyong VIP · {{n}} na araw na lang ang natitira",
+    "vipPerk": {
+      "daily": "Pang-araw-araw na gantimpala sa pag-login na 3,000 sa halip na 1,000 chips",
+      "badge": "VIP badge at makinang na pangalan sa profile at mga mesa",
+      "salon": "Pumasok sa VIP room nang walang kinakailangang antas",
+      "cosmetic": "Isang espesyal na VIP cosmetic bawat buwan",
+      "task": "Pang-apat na araw-araw na gawain"
+    },
+    "vipFair": "Walang ibinibigay na kalamangan sa laro ang VIP: pareho para sa lahat ang mga kard, dice at matchmaking.",
+    "vipPlan": {
+      "week": "Lingguhan",
+      "month": "Buwanan"
+    },
+    "vipBought": "Nagsimula na ang iyong membership sa VIP!",
+    "noAutoRenew": "Walang awtomatikong pag-renew; aalalahanin ka 3 araw bago ito matapos.",
+    "vipEnding": "Matatapos ang iyong VIP sa loob ng {{n}} araw",
+    "vipRenew": "I-tap para i-renew",
+    "slot": {
+      "frame": "Frame",
+      "table": "Tema ng mesa",
+      "back": "Likod ng kard",
+      "tile": "Estilo ng tile",
+      "emoji": "Emoji"
+    },
+    "equip": "Gamitin",
+    "unequip": "Alisin",
+    "equipped": "Ginagamit na.",
+    "unequipped": "Inalis na.",
+    "bought": "Binili na!",
+    "cosmeticNote": "Hinding-hindi naaapektuhan ng mga cosmetic ang resulta ng laro.",
+    "earnPitch": "Manood ng maikling may gantimpalang ad na gusto mo para kumita ng chips. Walang sapilitang ad.",
+    "adsSoon": "Magbubukas ang mga may gantimpalang ad kapag tinanggap na ang app sa Pi Ad Network.",
+    "adsLeft": "{{left}} na lang sa {{limit}} na ad ang natitira ngayon.",
+    "adsTomorrow": "Nagamit mo na ang mga ad ngayon — bumalik bukas!",
+    "watchAd": "Manood ng ad, kumita ng {{n}} chips",
+    "adReward": "Nanalo ng +{{n}} chips!",
+    "makeup": "Punan ang napalampas na araw sa kalendaryo gamit ang ad (may {{n}} natitira)",
+    "makeupDone": "Napunan ang isang araw sa kalendaryo!",
+    "nothingMissed": "Wala kang napalampas na araw ngayong buwan.",
+    "ad": {
+      "closed": "Isinara ang ad bago matapos.",
+      "unavailable": "Walang ad sa ngayon, subukan ulit mamaya.",
+      "unsupported": "Mapapanood lamang ang mga ad sa loob ng Pi Browser.",
+      "error": "Hindi maipalabas ang ad."
+    },
+    "dailyHint": "Mayroon ka ring pang-araw-araw na gantimpala sa pag-login at mga pang-araw-araw na gawain.",
+    "noHistory": "Wala pang binili.",
+    "status": {
+      "created": "Nagsimula na",
+      "approved": "Na-approve",
+      "completed": "Tapos na",
+      "cancelled": "Kinansela",
+      "failed": "Nabigo"
+    }
+  },
+  "cos": {
+    "frame_neon": "Neon frame",
+    "frame_ocean": "Ocean frame",
+    "frame_leaf": "Leaf frame",
+    "frame_royal": "Royal frame",
+    "frame_bronze": "Bronze frame",
+    "frame_silver": "Silver frame",
+    "frame_gold": "Gold frame",
+    "frame_animated": "Animated frame",
+    "frame_birthday": "Birthday frame",
+    "back_ocean": "Ocean card back",
+    "back_sunset": "Sunset card back",
+    "back_geo": "Geometric card back",
+    "back_forest": "Forest card back",
+    "tile_marble": "Marble tiles",
+    "tile_night": "Night tiles",
+    "table_navy": "Navy table",
+    "table_burgundy": "Burgundy table",
+    "table_wood": "Wooden table",
+    "table_master": "Master’s table",
+    "emoji_fun": "Fun emojis",
+    "emoji_food": "Tasty emojis",
+    "emoji_sport": "Sport emojis",
+    "table_night": "Midnight table",
+    "table_gold": "Gold VIP table",
+    "back_gold": "Gold card back",
+    "tile_pearl": "Pearl tiles",
+    "table_sedef": "Mother-of-pearl table",
+    "frame_pass": "Iznik frame (Season Pass)",
+    "back_pass": "Iznik card back (Season Pass)",
+    "table_pass": "Iznik table (Season Pass)"
+  },
+  "help": {
+    "title": "Tulong",
+    "tab": {
+      "rules": "Paano maglaro",
+      "faq": "FAQ",
+      "support": "Suporta"
+    },
+    "scoring": "Puntos",
+    "replayTutorial": "Ipakita ulit ang mga tutorial",
+    "tutorialReset": "Ipapakita ulit ang mga tutorial sa susunod mong laro.",
+    "searchFaq": "Maghanap ng tanong…",
+    "noResults": "Walang nahanap."
+  },
+  "support": {
+    "topic": {
+      "label": "Paksa",
+      "payment": "Problema sa bayad",
+      "bug": "Bug",
+      "account": "Account",
+      "birthday": "Pagbabago ng kaarawan",
+      "appeal": "Apela",
+      "other": "Iba pa"
+    },
+    "placeholder": "Ilarawan nang maikli ang problema…",
+    "screenshot": "Screenshot (opsyonal)",
+    "send": "Ipadala",
+    "sent": "Natanggap ang iyong kahilingan. Darating ang sagot sa iyong inbox.",
+    "slow": "Sobrang daming kahilingan — pakisubukan ulit mamaya.",
+    "replyNote": "Darating ang mga sagot sa iyong in-app inbox."
+  },
+  "tutorial": {
+    "next": "Susunod",
+    "skip": "Laktawan",
+    "start": "Simulang maglaro",
+    "pisti": [
+      "Maligayang pagdating sa Pişti! Ang layunin ay makuha ang mga card mula sa gitna at makaipon ng puntos.",
+      "Maglabas ng card na kapareho ng ranggo ng pinakataas na card sa gitna para makuha ang buong bunton.",
+      "Palaging kinukuha ng Jack (J) ang bunton.",
+      "Kung iisang card na lang ang nasa gitna at kinuha mo ito gamit ang kaparehong ranggo, PİŞTİ iyon: 10 puntos! Ang Jack sa ibabaw ng Jack ay 20.",
+      "Naipit? I-tap ang 💡 Hint na button sa ibaba sa kaliwa."
+    ],
+    "tavla": [
+      "Maligayang pagdating sa Tavla! Dalhin ang lahat ng iyong pul sa bahay at alisin ang mga ito.",
+      "Sa iyong turn, i-tap ang zar para i-roll; iilaw ang mga pwedeng paggalawan.",
+      "I-tap ang isang pul, pagkatapos ay i-tap ang naka-highlight na target. Ang doubles ay nagbibigay sa iyo ng apat na galaw.",
+      "Ang nag-iisang pul ay pwedeng tamaan at ipadala sa bar; kailangan mo itong munang ibalik sa laro.",
+      "Tapusin bago makapag-alis ng kahit anong pul ang iyong kalaban para sa MARS: dalawang puntos!"
+    ],
+    "okey": [
+      "Maligayang pagdating sa Okey! Ayusin ang 14 tile sa mga serye at grupo, pagkatapos ay tapusin sa pamamagitan ng pagtapon ng iyong ika-15 tile.",
+      "Serye: magkakasunod na numero ng parehong kulay (5-6-7). Grupo: parehong numero, magkakaibang kulay (9-9-9).",
+      "Ang joker tile ay ang okey: isa sa taas ng tile na tagapagpahiwatig.",
+      "Sa iyong turn, kumuha mula sa gitna o kunin ang tile na itinapon ng iyong katabi sa kaliwa, pagkatapos ay magtapon ng isa.",
+      "I-drag ang mga tile para ayusin ang iyong istaka, o gamitin ang mga button na “Iayos ang serye” / “Iayos ang pares”."
+    ],
+    "okey101": [
+      "Maligayang pagdating sa 101 Okey! Ang iyong unang bukas ay kailangang may kabuuang melds na hindi bababa sa 101 puntos, o hindi bababa sa 5 pares.",
+      "Pagkatapos magbukas, maaari kang magdagdag ng mga tile sa mga meld sa mesa.",
+      "Ang mga tile na natira sa iyong kamay ay bibilangin bilang penalty points; ang pinakamababang puntos ang panalo.",
+      "Ang pagtatapos gamit ang okey tile ay nagdodoble sa mga puntos.",
+      "Naipit? I-tap ang 💡 Hint button."
+    ],
+    "batak": [
+      "Maligayang pagdating sa Batak! Una ang bidding: hulaan kung ilang el ang kaya mong makuha at mag-bid ng 5–13, o mag-pass.",
+      "Ang may pinakamataas na bid ang pipili ng koz. Dinadaig ng koz ang lahat ng iba pang suit.",
+      "Kailangan mong sundin ang suit at daigin ang mesa kung kaya mo. Lumiliwanag ang mga pwedeng ilabas na card.",
+      "Abutin ang iyong bid at makakakuha ka ng mga puntos para sa mga el na nakuha mo; kapag nabigo ka, mawawala sa iyo ang bid.",
+      "Naipit? I-tap ang 💡 Hint button sa ibaba sa kaliwa."
+    ],
+    "poker": [
+      "Maligayang pagdating sa Poker! Buuin ang pinakamahusay na 5-card na kamay mula sa iyong 2 card at sa 5 nakabahaging card.",
+      "Sa iyong turn, gamitin ang mga button sa ibaba: Pas, Check/Call, Itaas ang taya o All-In.",
+      "I-tap ang Itaas ang taya para piliin ang iyong taya gamit ang slider.",
+      "Tingnan ang ranggo ng kamay gamit ang ? button. Naipit? Sinasabi sa iyo ng 💡 Hint ang iyong tsansa."
+    ]
+  },
+  "hint": {
+    "button": "Hint",
+    "wait": "Hindi mo pa turn, pakiantay.",
+    "pistiNow": "Gumawa ng PİŞTİ gamit ang {{card}}!",
+    "pistiTake": "Kunin ang bunton gamit ang {{card}}.",
+    "pistiJack": "Walisin ang bunton gamit ang {{card}} (Jack).",
+    "pistiSafe": "Mukhang ligtas ilabas ang {{card}}.",
+    "tavlaRoll": "I-roll ang zar.",
+    "tavlaNoMove": "Walang legal na galaw sa zar na ito; lilipat ang iyong turn.",
+    "tavlaMove": "Mga iminungkahing galaw: {{moves}}",
+    "tavlaHit": "Basagin ang kalaban: {{moves}}",
+    "tavlaOff": "Mag-alis ng pul: {{moves}}",
+    "okeyPile": "Kumuha mula sa gitnang tumpok.",
+    "okeyTake": "Kunin ang tile na itinapon ng iyong katabi — nakakatulong ito sa iyo.",
+    "okeyDiscard": "Itapon ang tile na ito: {{tile}}",
+    "okeyFinish": "Handa na ang iyong kamay! Tapusin sa pamamagitan ng pagtapon ng {{tile}}.",
+    "o101Draw": "Kumuha mula sa tumpok.",
+    "o101Take": "Kunin ang gilid na tile; nakakatulong ito sa pagbubukas mo.",
+    "o101Open": "Maaari mong buksan ang iyong kamay (101+).",
+    "o101OpenPairs": "Maaari kang magbukas gamit ang mga pares.",
+    "o101Lay": "Magbaba ng bagong per.",
+    "o101Attach": "Magdagdag ng tile sa isang per sa mesa.",
+    "o101Discard": "Itapon ang tile na ito: {{tile}}",
+    "o101Think": "Alisin ang iyong pinakamataas na iisang tile.",
+    "batakBid": "Maganda ang hitsura ng iyong kamay para sa bid na {{n}}.",
+    "batakPass": "Mapanganib ang pag-bid gamit ang kamay na ito; mag-pass.",
+    "batakTrump": "Ang iyong pinakamalakas na suit ay {{suit}}; gawin itong koz.",
+    "batakCard": "Subukang ilabas ang {{card}}.",
+    "poker_fold": "Humigit-kumulang {{p}}% para manalo; masyadong mahal ang pag-call, mag-pass.",
+    "poker_check": "Humigit-kumulang {{p}}% para manalo; mag-check at maghintay.",
+    "poker_call": "Humigit-kumulang {{p}}% para manalo; sulit i-call.",
+    "poker_raise": "Humigit-kumulang {{p}}% para manalo; itaas ang taya para palakihin ang pot.",
+    "poker_allin": "Humigit-kumulang {{p}}% para manalo; magandang pagkakataon para mag-all-in."
+  },
+  "faq": {
+    "chips": {
+      "q": "Ano ang mga çip at paano ko ito kikitain?",
+      "a": "Ang çip ay isang yunit ng libangan sa laro. Kikitain mo sila sa pamamagitan ng welcome bonus, pang-araw-araw na login reward, mga misyon, may gantimpalang ad, mga unvan at gantimpala sa season. Ginagamit ang mga çip sa pagpasok sa mga mesa."
+    },
+    "gems": {
+      "q": "Ano ang mga elmas?",
+      "a": "Mabibili lang ang mga elmas gamit ang Pi at ginagamit para sa mga regalo, kosmetiko, VIP at pagpasok sa paligsahan. Hindi sila kailanman magagamit bilang taya o mai-convert sa çip."
+    },
+    "noBuyChips": {
+      "q": "Maaari ba akong bumili ng çip?",
+      "a": "Hindi. Ang mga çip ay hindi kailanman maaaring bilhin, i-convert sa Pi o pera, o ilipat sa pagitan ng mga manlalaro. Walang sugal sa Ludora."
+    },
+    "vip": {
+      "q": "Ano ang ibinibigay sa akin ng VIP?",
+      "a": "Isang 3,000-çip na pang-araw-araw na login reward, VIP badge at kumikinang na pangalan, pagpasok sa VIP room nang walang kinakailangang antas, buwanang espesyal na kosmetiko at ikaapat na araw-araw na misyon. Walang kalamangan sa laro."
+    },
+    "calendar": {
+      "q": "Paano gumagana ang buwanang login calendar?",
+      "a": "Araw-araw kang nag-login sa buwan na iyon ay magpapasulong sa iyo ng isang araw; ang pagkaligtaan ng isang araw ay hindi kailanman nag-reset nito. Naghihintay ang mga kahon sa mga araw 7, 14, 21 at 28. Hanggang 3 beses sa isang buwan maaari mong punan ang isang nakaligtaang araw ng isang ad."
+    },
+    "titles": {
+      "q": "Paano gumagana ang mga unvan?",
+      "a": "Umususbong ka mula sa Rookie hanggang Legend sa bawat laro batay sa mga nanalong laro. Permanenteng ang mga unvan; ang mga mesa ng bot at labis na paulit-ulit na panalo laban sa parehong mga manlalaro ay hindi binibilang."
+    },
+    "friends": {
+      "q": "Paano ako magdagdag ng mga kaibigan?",
+      "a": "I-tap ang isang manlalaro sa isang mesa o sa isang room at piliin ang “Magdagdag ng kaibigan”, o hanapin sila sa pamamagitan ng palayaw sa Social > Maghanap. Ang pagmemensahe ay sa pagitan lamang ng mga kaibigan."
+    },
+    "report": {
+      "q": "Paano ko i-report ang isang tao?",
+      "a": "I-tap ang “I-report” sa card ng manlalaro at pumili ng kategorya. Kumpidensyal ang mga report; awtomatikong nakalakip ang mga kaugnay na mensahe bilang ebidensya."
+    },
+    "block": {
+      "q": "Ano ang mangyayari kapag hinarangan ko ang isang tao?",
+      "a": "Hindi ka nila ma-memensahe, mapadalhan ng mga kahilingan sa pakikipagkaibigan o regalo, umupo sa iyong mesa o makita ang iyong mga detalye sa profile."
+    },
+    "delete": {
+      "q": "Paano ko tatanggalin ang aking account?",
+      "a": "Mga Setting > Account > “Tanggalin ang aking account”. Nakukumpleto ito sa loob ng 30 araw at maaari kang kanselahin sa panahong iyon."
+    },
+    "bots": {
+      "q": "Ano ang mga bot?",
+      "a": "Kung walang sapat na mga manlalaro na sumali sa isang mesa sa loob ng 2 minuto, pinupuno ng mga manlalaro ng computer ang mga bakanteng upuan. Ang mga bot ay laging may label na “Bot”."
+    },
+    "disconnect": {
+      "q": "Paano kung maputol ang koneksyon ko?",
+      "a": "Mayroon kang 60 segundo upang bumalik; kapag naubos ang iyong oras, awtomatikong ginagawa ang iyong galaw, pagkatapos ay umupo ang isang bot sa iyong upuan at bumababa ang iyong iskor sa fair-play."
+    },
+    "age": {
+      "q": "May limitasyon ba sa edad?",
+      "a": "Oo, ang Ludora ay para sa edad 18 pataas lamang. Ang pag-sign in ay gamit ang isang Pi account; hindi namin hinihingi ang iyong petsa ng kapanganakan."
+    },
+    "pi": {
+      "q": "Paano ako mag-sign in gamit ang Pi?",
+      "a": "Buksan ang app sa Pi Browser at i-tap ang “Mag-sign in gamit ang Pi”. Ang iyong pag-unlad bilang bisita ay naka-link sa iyong Pi account."
+    },
+    "ads": {
+      "q": "Kailangan ko bang manood ng mga ad?",
+      "a": "Hindi. Mayroon lamang mga may gantimpalang ad na pinili mong panoorin; ang bawat isa ay nagbibigay ng mga çip, hanggang 20 bawat araw."
+    },
+    "season": {
+      "q": "Ano ang isang season?",
+      "a": "Bawat buwan mayroong season leaderboard bawat laro. Sa katapusan ng buwan ang nangungunang 100 ay nakakakuha ng season badge at mga çip; ang mga unvan ay hindi apektado."
+    },
+    "clubs": {
+      "q": "Paano gumagana ang mga club?",
+      "a": "Lumikha o sumali sa isang club ng hanggang 30 katao. Ang mga panalo ng mga miyembro ay kumikita ng mga puntos ng club; ang nangungunang 3 club ng linggo ay nakakakuha ng mga gantimpala."
+    },
+    "tournaments": {
+      "q": "Paano ako sasali sa isang paligsahan?",
+      "a": "Sumali sa isang bukas na torneo mula sa screen ng Mga Torneo. Kapag napuno ito, awtomatikong gagawin ang bracket. Ang mga premyo ay mga tropeyo, badge, at titulo."
+    },
+    "spectate": {
+      "q": "Maaari ko bang panoorin ang mga mesa?",
+      "a": "Oo, sa pamamagitan ng \"Panoorin ang mga master\" o mula sa mesa ng kaibigan. Para makita ang hand ng isang kaibigan, kailangan mo ang kanyang pahintulot."
+    },
+    "birthday": {
+      "q": "Ano ang mangyayari sa aking kaarawan?",
+      "a": "Kung ilalagay mo ang iyong araw at buwan sa iyong profile, sa umaga ng iyong kaarawan ay makakatanggap ka ng mga libreng chip at hiyas pati na rin ang espesyal na frame at party hat sa loob ng 24 oras."
+    },
+    "invite": {
+      "q": "Ano ang gantimpala sa pag-imbita?",
+      "a": "Kapag ang isang kaibigan na sumali gamit ang iyong code ay nakumpleto ang 5 laro, makakatanggap ka ng 2,000 chip + 5 hiyas at sila ay makakatanggap ng 2,000 chip."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Ang Pişti ay isang larong pang-koleksyon ng kard na nilalaro gamit ang 52-kard na deck ng 2 o 4 na manlalaro (ang 4 ay maaaring maglaro nang may kakampi).",
+      "steps": [
+        "Sa simula, 4 na kard ang inilalagay sa gitna at ang nasa ibtuktok ay nakaharap; bawat manlalaro ay binibigyan ng 4 na kard.",
+        "Ang mga manlalaro ay naglalaro ng isang kard nang salit-salit. Kung tumugma ito sa ranggo ng pang-itaas na kard sa gitna, kukunin ang buong tumpok.",
+        "Ang isang Jack (J) ay laging kumukuha ng tumpok.",
+        "Ang pagkuha ng solong kard na may parehong ranggo ay isang Pişti (10 puntos); ang Jack sa ibabaw ng Jack ay 20 puntos.",
+        "Kapag naubos ang mga hand, 4 na bagong kard ang ipinamamahagi; kapag natapos ang deck, kukunin ng huling manlalaro na kumuha ang mga natitirang kard.",
+        "Ang bilang ng mga laro ay pinipili kapag ginawa ang mesa (1, 3, 5, 9 o 13 hand); ang pinakamataas na puntos pagkatapos ng huling hand ang nananalo."
+      ],
+      "scoring": [
+        [
+          "Bawat Ace",
+          "1"
+        ],
+        [
+          "Bawat Jack",
+          "1"
+        ],
+        [
+          "10 ng Diamonds",
+          "3"
+        ],
+        [
+          "2 ng Clubs",
+          "2"
+        ],
+        [
+          "Karamihan sa mga kard",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Jack-on-Jack Pişti",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Ang Tavla (backgammon) ay isang larong karera para sa dalawang manlalaro na may tig-15 pul at dalawang zar.",
+      "steps": [
+        "Ang mga zar ay ligtas na inilulunsad sa server; ang mga dobleng numero ay nagbibigay ng apat na galaw.",
+        "Ang mga pul ay gumagalaw ayon sa mga numerong lumabas; hindi ka maaaring lumapag sa isang punto na may dalawa o higit pang kalabang pul.",
+        "Ang isang solong pul ay maaaring tamaan at ipadala sa bar; kailangan muna nitong pumasok ulit bago ang iba pang mga galaw.",
+        "Kapag ang lahat ng iyong pul ay nasa bahay na, simulan mo nang alisin ang mga ito.",
+        "Kung walang posibleng galaw, awtomatikong lilipas ang iyong pagkakataon.",
+        "Ang haba ng laban ay pinipili kapag ginawa ang mesa (1, 3, 5, 9 o 13 puntos)."
+      ],
+      "scoring": [
+        [
+          "Normal na panalo",
+          "1 puntos"
+        ],
+        [
+          "Mars (walang natingnang pul ang kalaban)",
+          "2 puntos"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Ang Okey ay nilalaro ng 4 na manlalaro gamit ang 106 tile: 4 na kulay, dalawang set ng 1–13 at 2 maling okey.",
+      "steps": [
+        "Isasabay ang pagbubukas ng isang tile bilang indicator; ang kasunod na tile nito ay ang okey at magsisilbing joker. Ang mga pekeng okey ay pamalit sa tile ng okey.",
+        "Ang bawat manlalaro ay binibigyan ng 14 na tile (15 sa unang magsisimula).",
+        "Sa iyong turn, bubunot ka mula sa gitna o kukunin ang itinapon ng iyong katabi sa kaliwa, pagkatapos ay magtatapon ka ng isang tile.",
+        "Kapag ang iyong kamay ay puro serye (magkaparehong kulay, magkakasunod) at grupo (magkaparehong numero, magkakaibang kulay), itapon ang iyong huling tile para manalo.",
+        "Maaari ka ring manalo sa pamamagitan ng 7 pares.",
+        "Ang pagpapakita ng indicator sa unang round ay may bonus.",
+        "Lahat ay nagsisimula sa 20 puntos. Nagtatapos ang laro kapag natapos na ang napiling bilang ng el (1, 3, 5, 9, o 13) o umabot sa 0 ang isang manlalaro; ang pinakamataas na puntos ang panalo."
+      ],
+      "scoring": [
+        [
+          "Normal na pagtatapos",
+          "Mga kalaban -2"
+        ],
+        [
+          "Tapusin gamit ang okey",
+          "Mga kalaban -4"
+        ],
+        [
+          "Tapusin gamit ang mga pares",
+          "Mga kalaban -4"
+        ],
+        [
+          "Pares + okey na pagtatapos",
+          "Mga kalaban -8"
+        ],
+        [
+          "Pagpapakita ng indicator",
+          "Mga kalaban -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Ang Çanak Okey ay nilalaro gamit ang mga klasikong patakaran ng okey, kasama ang isang çanak sa gitna na may multiplier na lumalaki habang tumatagal ang mga el.",
+      "steps": [
+        "Sa simula ng bawat el, lahat ay naglalagay ng isang share sa çanak.",
+        "Ang pagtatapos sa pamamagitan ng pagtapon ng okey o gamit ang mga pares ay magbubukas sa çanak at makukuha ang buong laman nito.",
+        "Pagkatapos ng normal na pagtatapos o kapag naubos ang tumpok, ang çanak ay mapapasausad at tataas ang multiplier (hanggang ×5).",
+        "Kung sino ang makabasag ng çanak ay kukuha ng share × (multiplier − 1) mula sa bawat kalaban.",
+        "Ang pagtapon ng okey ay magdudulot ng parusa na isang share sa çanak.",
+        "Matatapos ang laro kapag may bumagsak sa 0 puntos; ang manlalarong may pinakamaraming chips ang panalo.",
+        "Ang lahat ng iba pa ay katulad ng klasikong okey."
+      ],
+      "scoring": [
+        [
+          "Pagtatapos gamit ang Okey",
+          "Çanak + multiplier bonus"
+        ],
+        [
+          "Pagtatapos gamit ang mga pares",
+          "Çanak + multiplier bonus"
+        ],
+        [
+          "Pares + okey",
+          "Dagdag na 1 share mula sa bawat kalaban"
+        ],
+        [
+          "Kulay okey",
+          "Panalo ×2"
+        ],
+        [
+          "Indicator",
+          "Kalahati ng çanak"
+        ],
+        [
+          "Pagtapon ng okey",
+          "1 share na parusa sa çanak"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "Ang 101 Okey ay nilalaro ng 4 na manlalaro (solohan o pangkatan) gamit ang 106 na tile; ang layunin ay tapusin ang laro na may pinakamababang puntos ng parusa.",
+      "steps": [
+        "Ang indicator at okey ay itinakda; ang okey ay nagsisilbing joker.",
+        "Ang iyong unang pagbubukas ay dapat umabot ng hindi bababa sa 101 puntos, o kaya ay may hindi bababa sa 5 pares.",
+        "Pagkatapos magbukas, pwede kang magdagdag ng mga tile sa sarili mo at sa mga meld ng kalaban.",
+        "Ang tile na kinuha mula sa gilid ay dapat gamitin sa parehong turn.",
+        "Ang manlalarong umubos ng kanyang hand ang mananalo sa el; ang mga tile na natira sa hand ay magiging penalty points.",
+        "Ang table ng puntos ay ipinapakita pagkatapos ng bawat el; kapag natapos na ang napiling bilang ng el (1, 3, 5, 9 o 13), ang may pinakamababang kabuuan ang mananalo.",
+        "Ang pagtatapon ng tile na kasya sa meld sa mesa (maliban sa iyong finishing tile) o sa okey ay may multang 101 penalty points, nagbukas ka man o hindi.",
+        "Sa mga assisted table, ang mga pwedeng laruing tile ay kumikinang na berde, ang pwedeng buksang meld ay ginto, at ang mga delikadong itatapon ay magtatanong muna. Ang mga unassisted table ay walang babala."
+      ],
+      "scoring": [
+        [
+          "Manlalarong umubos",
+          "-101"
+        ],
+        [
+          "Hindi nagbukas kailanman",
+          "+202"
+        ],
+        [
+          "Nagbukas, may natirang tile sa hand",
+          "Kabuuan ng mga tile"
+        ],
+        [
+          "Tapusin gamit ang okey",
+          "Mga Puntos ×2"
+        ],
+        [
+          "Tapusin gamit ang pares o isang bagsak",
+          "Mga Puntos ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Ang Bidding Batak ay lalaruin ng apat na manlalaro, kanya-kanya. Manalo sa bid at tuparin ito, o paitasin ang nag-bid.",
+      "steps": [
+        "Ang bawat isa ay makakakuha ng 13 card; ang mga bid ay mula 5 hanggang 13.",
+        "Bawat manlalaro ay magsasalita nang isang beses: mas mataas na bid o Pass.",
+        "Ang nag-bid ang pipili ng trump at mangunguna.",
+        "Sundin ang suit at talunin ang mesa kung kaya mo.",
+        "Walang card ng suit? Mag-drop ng trump; hindi pwedeng manguna sa trump hangga't hindi pa nababasag.",
+        "Ang pinakamataas na card o pinakamataas na trump ang kukuha sa trick."
+      ],
+      "scoring": [
+        [
+          "Pagtupad sa bid",
+          "+ nakuhang trick"
+        ],
+        [
+          "Hindi natupad ang bid",
+          "− ang bid"
+        ],
+        [
+          "Ibang mga manlalaro",
+          "+ nakuhang trick"
+        ],
+        [
+          "Katapusan ng laro",
+          "Pinakamataas na kabuuan ang panalo"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: buuin ang pinakamagandang hand mula sa 2 nakatagong card at 5 ibinahaging card, o piliting mag-fold ang iba.",
+      "steps": [
+        "Ang maliliit at malalaking blind ay inilalagay sa kaliwa ng dealer.",
+        "2 nakatagong card sa bawat isa; unang betting round.",
+        "Flop: 3 ibinahaging card, betting round.",
+        "Turn: ika-4 na card, betting round.",
+        "River: ika-5 card, huling betting round.",
+        "Ibubunyag ng natitirang mga manlalaro; ang pinakamagandang 5-card hand ang mananalo."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Pinakamagandang kamay"
+        ],
+        [
+          "Straight Flush",
+          "Sunod-sunod na magkaparehong suit"
+        ],
+        [
+          "Four of a Kind",
+          "4 na magkatulad ang ranggo"
+        ],
+        [
+          "Full House",
+          "Tatluhan + pares"
+        ],
+        [
+          "Flush",
+          "5 magkakaparehong suit"
+        ],
+        [
+          "Straight",
+          "5 sunod-sunod"
+        ],
+        [
+          "Three of a Kind",
+          "3 magkatulad ang ranggo"
+        ],
+        [
+          "Two Pair",
+          "Dalawang pares"
+        ],
+        [
+          "Pair",
+          "2 magkatulad ang ranggo"
+        ],
+        [
+          "High Card",
+          "Pinakamahina"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Sa 8-ball, ipasok ang iyong grupo — solid (1–7) o stripe (9–15) — pagkatapos ay i-shoot ang itim na 8 para manalo. Kapag naitakda na ang mga grupo, ang iyong mga bola ay may berdeng singsing at ang sa kalaban mo ay pulang singsing.",
+      "steps": [
+        "Ang mesa ay may puting cue ball, solid 1–7, stripe 9–15, at ang itim na 8.",
+        "Pag-target: pindutin o i-drag sa mesa; pindutin nang matagal ang ◀ ▶ para sa eksaktong pag-target. Ipinapakita ng putol-putol na linya ang landas ng cue ball, ang singsing ang unang pagtamaan, at ang gintong linya kung saan pupunta ang target na bola.",
+        "Paghampas: pindutin ang power bar, hilahin pakanan at bitawan. Kung gaano kalayo ang hila mo, mas malakas ang tira.",
+        "Pagkatapos ng break, bukas ang mesa: ang grupo ng unang bolang naipasok mo (solid o stripe) ang mapupunta sa iyo.",
+        "Magpasok ng isa mula sa iyong grupo at ikaw ay titira ulit; kung hindi, turn na ng iyong kalaban.",
+        "Mga Foul: pagpapasok ng cue ball, kawalan ng tama sa bola, o pagtama muna sa maling grupo (o sa 8 nang masyadong maaga). Pagkatapos ng foul, makukuha ng kalaban ang bola sa kamay.",
+        "Linisin ang iyong grupo, pagkatapos ay ipasok ang 8 para manalo. Ang pagpasok sa 8 nang maaga o may foul ay talo. Kung mahulog ang 8 sa break, ibabalik ito sa pwesto."
+      ]
+    },
+    "satranc": {
+      "intro": "Sa Satranç, ang layunin ay atakihin ang hari ng kalaban para hindi na ito makatakas (checkmate). Maglaro laban sa bot sa 3 antas, dalawang manlalaro sa isang device, o sa isang online na mesa.",
+      "steps": [
+        "Pindutin ang isang piyesa para makita ang galaw nito (mga tuldok; mga singsing para sa pangkain). Pindutin ang target na parisukat o i-drag and drop ang piyesa.",
+        "Hari: isang parisukat sa alinmang direksyon. Reyna: anumang distansya nang tuwid o pahilis. Roke: tuwid. Obispo: pahilis. Kabayo: hugis \"L\", tumatalon sa ibabaw ng mga piyesa. Pawn: isang parisukat pasulong (dalawa sa unang galaw nito), kumakain nang pahilis.",
+        "Castling: kung ang hari at roke ay hindi pa gumalaw, walang laman ang mga parisukat sa pagitan at hindi dadaan ang hari sa check, ilipat ang hari ng dalawang parisukat patungo sa roke; tatalon ang roke sa tabi nito.",
+        "En passant: kung ang pawn ng kalaban ay umusad ng dalawang parisukat at lumapag sa tabi ng iyong pawn, maaari mo itong kainin nang pahilis sa likod sa mismong susunod na galaw.",
+        "Promosyon: ang pawn na umabot sa dulo ay nagiging reyna, roke, obispo, o kabayo; magbubukas ang isang pagpipilian.",
+        "Kung ang iyong hari ay inaatake (check) kailangan mong pigilan ang banta. Kung hindi mo magawa, ito ay checkmate at tapos na ang laro.",
+        "Mga tabla: stalemate, kulang na piyesa, patakaran sa 50 galaw, o tatlong beses na parehong posisyon.",
+        "Sa isang online na mesa, ang mga kulay ay pinipili nang random at mayroon kang 40 segundo sa bawat galaw; kung maubos ang oras, awtomatiko kang igagalaw. Ang pag-alis sa mesa ay talo sa laro."
+      ],
+      "scoring": [
+        [
+          "Checkmate o sumuko ang kalaban",
+          "Nanalo ka (sa iyo ang pot)"
+        ],
+        [
+          "Stalemate, kulang na piyesa, 50 galaw, tatlong ulit",
+          "Tabla"
+        ],
+        [
+          "Pagsuko o pag-alis sa mesa",
+          "Talo ka"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Ang Çarpan Rulet ay nagdaragdag ng 50x–500x lightning multipliers sa 1–5 na numero bawat round sa European roulette (0–36). Magsanay nang mag-isa, o maglaro sa parehong gulong kasama ang iba sa isang online na mesa.",
+      "steps": [
+        "Pumili ng chip at pindutin ang isang numero o lugar sa mesa. Pindutin ang mga guhit at sulok sa pagitan ng mga numero para sa mga pusta na split, street, corner, at six line.",
+        "Pindutin ang \"I-spin ang gulong\" (o i-on ang auto countdown gamit ang hourglass button). Magsasara ang mga taya.",
+        "Bumagsak ang kidlat: 1 hanggang 5 numero ang pipiliin at ang bawat isa ay makakatanggap ng 50x, 100x, 200x, 300x, 400x, o 500x na multiplier.",
+        "Umiikot ang gulong at lumapag ang bola sa isang numero. Kumikinang ang mga panalong taya at mapupunta sa iyong balanse ang premyo.",
+        "Ang straight bet ay karaniwang nagbabayad ng 29:1. Kung lumapag ang bola sa lightning number, ang iyong straight bet dito ay magbabayad ng multiplier (hal. 10 chips × 100x = 1,000 panalo, kasama ang iyong taya ay 1,010).",
+        "Ang kidlat ay para lang sa mga straight bet. Sa 0, matatalo ang lahat ng labas na taya (kulay, odd/even, 1-18/19-36, dozen, column).",
+        "Sa isang online na mesa, lahat ay nagsisimula sa 1,000 puntos. Ilagay ang iyong mga taya bawat round at pindutin ang \"Handa na\" (maaari kang mag-pass nang walang taya); maximum na 500 puntos bawat round.",
+        "Kapag handa na ang lahat, didilat ang kidlat at iikot ang gulong. Pagkatapos ng itinakdang bilang ng mga round, ang may pinakamataas na puntos ang mananalo sa pot."
+      ],
+      "scoring": [
+        [
+          "Straight",
+          "29:1"
+        ],
+        [
+          "Straight + kidlat",
+          "50:1 – 500:1"
+        ],
+        [
+          "Split",
+          "17:1"
+        ],
+        [
+          "Street",
+          "11:1"
+        ],
+        [
+          "Corner",
+          "8:1"
+        ],
+        [
+          "Six line",
+          "5:1"
+        ],
+        [
+          "Dozen / Column",
+          "2:1"
+        ],
+        [
+          "Pulang-Itim · Odd-Even · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Admin"
+  },
+  "share": {
+    "button": "Ibahagi",
+    "iWon": "NANALO AKO!",
+    "text": "{{headline}} sa {{game}} na mesa. Halika't makipaglaro sa akin: {{link}}",
+    "saved": "Na-save ang larawan, na-copy ang mensahe."
+  },
+  "bug": {
+    "button": "Mag-ulat ng problema",
+    "title": "Mag-ulat ng problema",
+    "captured": "Na-save ang kasalukuyang screen. Piliin kung ano ang nangyari o magdagdag ng maikling tala kung gusto mo.",
+    "cat": {
+      "dondu": "Nag-freeze",
+      "kural": "Maling panuntunan",
+      "goruntu": "Glitch sa display",
+      "baglanti": "Naputol ang koneksyon",
+      "diger": "Iba pa"
+    },
+    "notePh": "Maikling tala (opsyonal)",
+    "send": "Ipadala",
+    "cancel": "Kanselahin",
+    "thanks": "Salamat! Natanggap ang ulat #{{id}}. Ipaalam namin sa iyo dito kapag naayos na.",
+    "sendFail": "Hindi maipadala. Suriin ang iyong koneksyon at subukang muli.",
+    "mine": "Aking mga ulat ({{n}})",
+    "auto": "Awtomatiko",
+    "status": {
+      "new": "naghihintay",
+      "fixing": "inaayos",
+      "fixed": "naayos na",
+      "needs_decision": "nagohihihintay ng desisyon",
+      "duplicate": "naiulat na",
+      "wontfix": "walang kinakailangang pagbabago"
+    },
+    "fixedTitle": "Naayos na ang problemang iniulat mo (#{{id}})!",
+    "reload": "I-reload",
+    "close": "Isara",
+    "crashed": "May nangyaring hindi inaasahan. Awtomatikong naiulat ang problema."
+  },
+  "fx": {
+    "youWon": "NANALO KA!",
+    "nextTime": "Sa susunod, ikaw naman!",
+    "rematch": "Rematch",
+    "playAgain": "Bagong mesa, parehong setting",
+    "toSalon": "Bumalik sa lobby",
+    "seeScores": "Tingnan ang mga marka",
+    "addFriendHint": "Idagdag bilang kaibigan ang mga nakasalamuha mong manlalaro:",
+    "okeyFinish": "NAG-OKEY!",
+    "pairsFinish": "CHIFTE BITIN!",
+    "pairsOkeyFinish": "CHIFTE + OKEY!",
+    "elden": "TAPOS MULA SA KAMAY!",
+    "duses": "DOUBLE SIX!",
+    "mars": "GAMMON!",
+    "react": "Mabilis na reaksyon",
+    "reactMute": "I-mute ang mga reaksyon",
+    "reactUnmute": "I-unmute ang mga reaksyon",
+    "yourTurn": "Turn mo na!",
+    "throw": "Magtapon:",
+    "throwAt": "kanino ibabato?",
+    "teaFor": "Binigyan ka ni {{name}} ng tsaa!",
+    "autoLobby": "Babalik sa lobi sa loob ng {{n}}s",
+    "continue": "Magpatuloy",
+    "toLobby": "Bumalik sa Lobi",
+    "continueGone": "Hindi na bukas ang mesa, bumabalik sa lobi.",
+    "noChipsToContinue": "Kailangan mo ng {{n}} chips para magpatuloy"
+  },
+  "league": {
+    "bronze": "Bronze League",
+    "silver": "Silver League",
+    "gold": "Gold League",
+    "diamond": "Diamond League",
+    "master": "Master League",
+    "toNext": "{{n}} pang puntos para sa {{name}}",
+    "top": "Nasa pinakamataas na liga ka na!",
+    "points": "puntos",
+    "how": "Ang bawat panalo sa online ay nagbibigay ng puntos sa liga (Beginner 1, Middle 2, Master 3, VIP 4). Nagre-reset ang mga liga tuwing ika-1 ng buwan."
+  },
+  "welcome": {
+    "s1t": "Maligayang pagdating sa Ludora!",
+    "s1b": "Naghihintay ang {{n}} chips sa iyong account. Maglaro ng Pişti, Backgammon, Okey at 101 Okey kasama ang mga totoong tao.",
+    "s2t": "Magsimula sa lobby",
+    "s2b": "I-tap ang \"☕ Pumasok sa lobby\" para makita kung sino ang online, kung anong mga mesa ang puno o bakante, at makipag-chat sa silom. Kapag handa ka na, umupo sa isang mesa o i-tap ang \"Mabilis na laro\".",
+    "s3t": "Tapusin ang mga misyon, kumita ng chips",
+    "s3b": "May dumarating na mga bagong misyon araw-araw. Manalo para umakyat sa mga liga: Bronze, Silver, Gold, Diamond, Master.",
+    "skip": "Laktawan",
+    "next": "Sunod",
+    "start": "Tara na!"
+  },
+  "autopilot": {
+    "label": "Game bot",
+    "playing": "Naglaro ang bot",
+    "handOver": "Ibigay sa bot",
+    "takeBack": "Kunin pabalik",
+    "handOverHint": "Ang bot ang maglalaro para sa iyo. Kunin itong pabalik anumang oras bago matapos ang laro. Sayo ang mga panalo/talo.",
+    "takeBackHint": "Kunin pabalik ang laro at ikaw na ang magpatuloy sa paglalaro."
+  },
+  "net": {
+    "signal": "Koneksyon: {{n}}/4",
+    "offline": "Walang koneksyon"
+  },
+  "say": {
+    "sesbes": "Anim-lima! 🎲",
+    "marsOldun": "Gammon! 😅",
+    "kapiKapandi": "Sarado ang pinto 🚪",
+    "pulKirildi": "Tinamaan! 💥",
+    "zarSeni": "Mahal ka ng mga dice 😏",
+    "okeyBende": "Nasa akin ang joker 😏",
+    "cifteGidiyorum": "Pumupunta sa mga pares ✌️",
+    "gosterge": "Tagapagpahiwatig! 👀",
+    "tasVer": "Bigyan mo ako ng tile! 🙏",
+    "bitiyorum": "Tinatapos na, maghanda ka! 🏁",
+    "actim": "Binuksan! 💪",
+    "isledim": "Inilabas ✅",
+    "cezaYedin": "May parusa ka 😅",
+    "pisti": "PİŞTİ! 🎉",
+    "valeBenden": "Akin ang Jack 🃏",
+    "yerdekilerBenim": "Akin ang bunton 😎",
+    "kartSay": "Bilangin ang mga kard 🤓",
+    "sansli": "Masuwerteng araw para sa iyo 🍀",
+    "ihaleBenim": "Akin ang bid! 💪",
+    "kozCek": "Hinihila ang mga trump ♠️",
+    "battin": "Parang lumulubog ka na 😏",
+    "elBenim": "Akin ang round na ito ✋",
+    "blof": "Bluff ba yan? 🤨",
+    "gordum": "Nakita ko 👀",
+    "allinGeliyor": "Paparating na ang All-in 🔥",
+    "guzelEl": "Magandang laro 👏"
+  },
+  "tea": {
+    "sip": "Uminom ng iyong tsaa",
+    "refill": "Dagdagan ang tsaa"
+  },
+  "stk": {
+    "vur": "Hampasin ang mesa",
+    "biyik": "I-twirl ang bigote",
+    "tespih": "Rosaryo",
+    "cay": "Ihipan ang tsaa",
+    "opucuk": "Halikan ang tile",
+    "zar": "I-shake ang dice",
+    "dans": "Masayang sayaw",
+    "terle": "Pinagpapawisan"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Halika nga, ipakita mo kung ano ang kaya mo.",
+        "Apatnapung taon na akong naglalaro sa mesang ito, bata.",
+        "Dahan-dahan, hindi tatakbo ang mga tile.",
+        "Noong araw ko, hindi kami naglalaro nang ganyan."
+      ],
+      "win": [
+        "Ang master ay master talaga, bata!",
+        "Nakita mo ba ang hari ng coffee house?",
+        "Warm-up lang yun."
+      ],
+      "lose": [
+        "Nakatampo sa akin ang mga tile ngayon…",
+        "Tusong swerte, swerte lang!",
+        "Makikita mo sa susunod."
+      ],
+      "big": [
+        "Kunin mo yan!",
+        "Ganoon dapat gawin!"
+      ],
+      "ouch": [
+        "Aba, hindi masama.",
+        "Hmph, suwerteng tsamba."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Sagot ko ang tsaa, pati na rin ang laro!",
+        "Akin ang hand na ito, nararamdaman ko!",
+        "Tingnan mo kung sino ang sumali sa mesa!",
+        "Dalawang tsaa dito!"
+      ],
+      "win": [
+        "Hahaha! Sagot niyo ang tsaa!",
+        "Magaling pa rin si Tiyo!",
+        "Sino ang nagsabing tumatanda na ako?"
+      ],
+      "lose": [
+        "Walang anuman, sa susunod na hand tayo naman!",
+        "Sa iba ako nakatingin, totoo.",
+        "Sige na nga, sa iyo na ang isang ito."
+      ],
+      "big": [
+        "Oho, tignan mo yan!",
+        "Napapangiti ako dito!"
+      ],
+      "ouch": [
+        "Whoa, dahan-dahan lang!",
+        "Seryoso?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Maging kalmado, mag-isip, saka maglaro.",
+        "Maganda ang ginagawa ng lahat.",
+        "Iinom ba tayo ng isa pang tsaa?"
+      ],
+      "win": [
+        "Pasensya na mga mahal, akin ang isang ito.",
+        "Ang pasensya ang nananalo."
+      ],
+      "lose": [
+        "Binabati kita, pinaghirapan mo yan.",
+        "Magandang laro, mahusay ang paglalaro."
+      ],
+      "big": [
+        "Ayan na nga!",
+        "Tahimik na ginagawa…"
+      ],
+      "ouch": [
+        "Magaling!",
+        "Napakagandang galaw."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Hula sa kape ngayon",
+    "tap": "Baliktarin ang tasa, tignan natin ang swerte mo",
+    "brewing": "Lumalamig ang tasa…",
+    "seen": "May {{s}} sa iyong tasa",
+    "inCup": "May nakikita akong {{s}} sa iyong tasa.",
+    "luckyGame": "Masuwerteng laro: {{g}}",
+    "luckyNo": "Masuwerteng numero",
+    "note": "Para sa kasiyahan lamang, hindi ito nakakaapekto sa anumang laro.",
+    "sym": {
+      "bird": "isang ibon",
+      "road": "isang kalsada",
+      "fish": "isang isda",
+      "ring": "isang singsing",
+      "mountain": "isang bundok",
+      "heart": "isang puso",
+      "key": "isang susi",
+      "star": "isang bituin",
+      "tree": "isang puno",
+      "horse": "isang kabayo",
+      "moon": "isang buwan",
+      "eye": "isang kuwintas na pampasuwerte"
+    },
+    "mean": {
+      "bird": "May darating na magandang balita, baka imbitasyon sa lamesa mula sa kaibigan.",
+      "road": "May mahabang sunod-sunod na panalo sa hinaharap; maglaro nang may pasensya.",
+      "fish": "Kasaganaan sa iyong pintuan! Baka dumami ang iyong mga chips ngayon.",
+      "ring": "Nagpapakita ng matatag na sosyohan; pinapaboran ka ng swerte sa mga larong pangkoponan.",
+      "mountain": "Naghihintay ang isang mahigpit na kalaban, ngunit ikaw ang aakyat at mangingibabaw.",
+      "heart": "Dostay sa lamesa; baka makatagpo ka ng bagong kaibigan ngayon.",
+      "key": "Bumubukas ang saradong pinto; darating na rin sa wakas ang tile na hinihintay mo.",
+      "star": "Kumikinang ang iyong bituin! Baka may mangyaring malaking sandali ngayon.",
+      "tree": "May darating na matibay na tagumpay; hindi kailangang magmadali.",
+      "horse": "Mabilis na panalo ang nagpapakita; mag-ingat sa mga unang el.",
+      "moon": "Mataas ang swerte sa mga larong panggabi; kasama mo ang liwanag ng buwan.",
+      "eye": "Huwag muna batiin! Inggit sa iyo ang mga kalaban, manatiling kalmado."
+    }
+  },
+  "skill": {
+    "title": "Puntos sa husay",
+    "cirak": "Aprentis",
+    "kalfa": "Kasamang Manggagawa",
+    "usta": "Master",
+    "ustabasi": "Pangunahing Master",
+    "efsane": "Alamat",
+    "hint": "Ipinagtatugma ka ng mabilis na laro sa mga manlalarong malapit sa iyong antas. Lumalaki ito habang natatalo mo ang mga totoong manlalaro.",
+    "none": "Wala pang puntos, maglaro online!",
+    "games": "{{n}} laro"
+  },
+  "coachNote": {
+    "title": "Tala ng Coach",
+    "stat": {
+      "handsWon": "napanalunang el",
+      "points": "iyong mga puntos",
+      "score101": "iyong iskor",
+      "score": "iskor",
+      "pisti": "pişti",
+      "hands": "el",
+      "hits": "tinamaang pul",
+      "hitTaken": "tinamaan ang iyong pul",
+      "doubles": "pwedeng dobleng dice",
+      "bidsMade": "tinanggap na ihale",
+      "chips": "iyong chip",
+      "biggestPot": "pinakamalaking pot"
+    },
+    "tip": {
+      "okeyWin": "Magaling na laro! Susunod na layunin: tapusin gamit ang joker tile para sa dobleng puntos.",
+      "okeyPairs": "Kung makakolekta ka ng 5 o higit pang pares, isiping mag-pares; doble ang puntos nito.",
+      "okeyWatch": "Pansinin kung aling mga tile ang pinupulot ng manlalaro sa iyong kanan; huwag silang bigyan ng kailangan nila.",
+      "o101Win": "Napakahusay! Subukang tapusin nang sabay-sabay: nagbibigay ito sa mga kalaban ng dobleng parusa.",
+      "o101Penalty": "Ang pagtatapon ng magagamit na tile o ng joker tile ay may multa. Suriin muna ang mga meld sa mesa.",
+      "o101Open": "Upang magbukas ng 101, bumuo muna ng mga serye gamit ang matataas na tile (10-13); mas madali ang buhay kapag maagang nagbukas.",
+      "pistiWin": "Binabati kita! Tandaan ang mga nalarong kard; ang paghula sa hawak ng iba ay nagpapasensitibo sa iyo.",
+      "pistiWatch": "Kapag may iisang kard sa mesa, ang pagtutugma nito ay Pişti (10 puntos). Abangan ang sandaling iyon!",
+      "pistiJack": "I-save ang Jack para sa malaking tumpok; ang paglalaro nito sa bakanteng mesa ay nag-aaksaya ng puntos.",
+      "tavlaBlots": "Huwag iwanang nag-iisa ang mga pul; gumawa ng mga punto na may dalawa para hindi sila matamaan.",
+      "tavlaAggro": "Matapang na laro! Ang pagtama at pagsasara ng mga punto ay nagpanalo sa iyo.",
+      "tavlaPrime": "Bumuo ng 6 na punto nang sunud-sunod at hindi makakatawid ang kalaban. Subukan mo!",
+      "tavlaRace": "Kapag nangunguna, umuwi na lang kaysa tumama; kapag nahuhuli, bumuo ng mga punto.",
+      "batakWin": "Magaling! Sa malalakas na el, mag-bid nang medyo mataas para makakuha ng mas maraming puntos.",
+      "batakBidLow": "Mag-bid sa tiyak na mga el: mga As, mahabang koz, at maiikling kulay.",
+      "batakTrump": "Pagkatapos manalo sa pag-bid, hilahin muna ang koz; kapag naubusan ang mga kalaban, kukuha ng el ang iyong matataas na kard.",
+      "pokerWin": "Binabati kita! Patuloy na magtaas gamit ang malalakas na el para palakihin ang pot.",
+      "pokerTight": "Huwag laruin ang bawat el; ang pag-fold ng mga mahinang panimulang el ay nagliligtas ng mga chip.",
+      "pokerPosition": "Malapit sa dealer (huling kumikilos) maaari kang maglaro ng mas maraming el."
+    }
+  },
+  "hall": {
+    "sign": "Ludora Kahvehane",
+    "ocak": "Kanto ng tsaa",
+    "list": "Listahan",
+    "view": "Kahvehane"
+  },
+  "pass": {
+    "title": "Pass ng Season",
+    "sub": "Maglaro upang mag-unlock ng mga tier at mangolekta ng mga gantimpala",
+    "free": "Libre",
+    "gold": "Ginto",
+    "buy": "I-unlock ang Ginto · 💎 {{n}}",
+    "owned": "Na-unlock ang Ginto ✓",
+    "claim": "Kunin",
+    "claimed": "Nakuha na",
+    "locked": "{{n}} pts",
+    "points": "Iyong mga puntos sa season: {{n}}",
+    "next": "Susunod na tier: {{n}} na puntos na lang",
+    "ends": "{{n}} na araw na lang ang natitira sa season",
+    "got": "Nakuha na ang gantimpala!",
+    "noGems": "Kulangkulang ang mga elmas mo.",
+    "legal": "Ang Pass ng Season ay nagbibigay lamang ng mga in-game na chip, elmas, at kosmetiko. Wala itong halaga sa totoong pera, Pi, o crypto at hindi maaaring palitan sa Pi o ilipat. Ang Ginto ay ina-unlock gamit ang mga elmas, nagtatapos sa pagtatapos ng season, at ang mga nagastos na elmas ay hindi ibinabalik. Ang mga hindi nakuhang gantimpala ay mag-e-expire sa pagtatapos ng season.",
+    "item": "Bagay: {{name}}",
+    "open": "Pass ng Season"
+  },
   "brand": {
     "tagline": "ONLINE NA GAME LOUNGE"
+  },
+  "canak": {
+    "penalty": "Itinapon ni {{name}} ang joker tile: {{n}} na chips sa pot bilang parusa",
+    "broke": "Binasag ni {{name}} ang pot! +{{n}} na chips (×{{m}})",
+    "carry": "Naka-carry over ang pot, ang multiplier ngayon ay ×{{m}}",
+    "renk": "Kulay joker tile! Nadoble ang mga panalo",
+    "mult": "Multiplier"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Espada",
+      "H": "Puso",
+      "D": "Diyamante",
+      "C": "Klab"
+    },
+    "handOf": "El {{n}}/{{total}}",
+    "pts": "{{n}} pts",
+    "tricksN": "{{n}} el",
+    "cardsN": "{{n}} kard",
+    "pass": "Pasa",
+    "bidTitle": "Mag-bid",
+    "mustBid": "Pasa ang lahat; bilang dealer kailangan mong mag-bid ng kahit 5 man lang.",
+    "pickTrump": "Piliin ang koz",
+    "yourBid": "Oras mo nang mag-bid",
+    "waitBid": "Nag-a-bid si {{name}}…",
+    "waitTrump": "Pinipili ni {{name}} ang koz…",
+    "waiting": "Naglaro si {{name}}…",
+    "highBid": "Pinakamataas na bid: {{n}}",
+    "noBidYet": "Wala pang bid",
+    "made": "Nakuha ni {{name}} ang bid ({{n}})!",
+    "sank": "Bumagsak si {{name}}! (bid {{n}})",
+    "colTricks": "Mga El",
+    "colHand": "Puntos ng el",
+    "colTotal": "Kabuuan",
+    "rulesTitle": "Paano maglaro ng Batak",
+    "rules": [
+      "Apat na manlalaro, bawat isa para sa sarili; lahat ay nakakakuha ng 13 kard.",
+      "Pag-bid: simula sa kanan ng dealer, ang bawat manlalaro ay magsasalita nang minsan, nag-bi-bid nang mas mataas kaysa dati (5 hanggang 13) o nagpapasa. Kung ang lahat ay pumasa, ang dealer ay dapat mag-bid ng hindi bababa sa 5.",
+      "Ang pinakamataas na bidder ang pipili ng koz (Espada, Puso, Diyamante, Klab) at mangunguna sa unang kard.",
+      "Kailangan mong sundin ang kulay, at kung kaya mong talunin ang pinakamataas na kard sa mesa, dapat mong gawin ito.",
+      "Kung hindi mo masundan ang kulay, kailangan mong maglaro ng koz, na ihihigitan kung kaya mo. Kung walang koz, maglaro ng anuman.",
+      "Hindi maaaring pangunahan ang koz hanggang sa may maglaro ng koz (maliban kung puro koz lamang ang hawak mo).",
+      "Ang pinakamataas na kard ng nilalarong kulay ang panalo sa el, maliban kung may naglaro ng koz. Ang nanalo ang susunod na mangunguna.",
+      "Puntos: kung nakuha ng bidder ang bid, nakakakuha siya ng mga el na nakuha, kung hindi ay minus ang bid. Ang iba ay nakakakuha ng kanilang mga el.",
+      "Pagkatapos ng napiling bilang ng mga el, ang may pinakamataas na kabuuan ang mananalo."
+    ]
+  },
+  "poker": {
+    "pot": "Pot",
+    "blinds": "Blinds {{sb}}/{{bb}}",
+    "handN": "El {{n}}/{{max}}",
+    "busted": "Ubos na ang iyong mga chip; nanonood sa mesa.",
+    "out": "Out",
+    "waiting": "{{name}} ay nag-iisip…",
+    "wonWith": "Nanalo si {{name}} sa pot: {{hand}} (+{{n}})",
+    "wonPot": "Nanalo si {{name}} sa pot (+{{n}})",
+    "fold": "Fold",
+    "check": "Check",
+    "call": "Call",
+    "bet": "Bet",
+    "raise": "Raise",
+    "raiseTo": "Gawing {{n}}",
+    "act": {
+      "fold": "Pas",
+      "check": "Check",
+      "call": "Gördü",
+      "raise": "Nag-raise",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "High Card",
+      "pair": "Pair",
+      "twoPair": "Two Pair",
+      "trips": "Three of a Kind",
+      "straight": "Straight",
+      "flush": "Flush",
+      "full": "Full House",
+      "quads": "Four of a Kind",
+      "straightFlush": "Straight Flush",
+      "royal": "Royal Flush"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A ng iisang suit",
+      "straightFlush": "Limang sunod-sunod, iisang suit",
+      "quads": "Apat na kard na magkapareho ang ranggo",
+      "full": "Three of a kind + isang pair",
+      "flush": "Limang kard na iisang suit",
+      "straight": "Limang sunod-sunod na kard, kahit anong suit",
+      "trips": "Tatlong kard na magkapareho ang ranggo",
+      "twoPair": "Dalawang magkaibang pair",
+      "pair": "Dalawang kard na magkapareho ang ranggo",
+      "high": "Walang iba: pinakamataas na kard"
+    },
+    "ranksTitle": "Ranggo ng kamay (mula sa pinakamataas)",
+    "rulesTitle": "Paano maglaro ng Poker (Texas Hold'em)",
+    "rules": [
+      "Lahat ay nagsisimula sa parehong halaga ng mga chip sa mesa (mga chip sa laro, walang totoong halaga).",
+      "Ang Dealer (D) button ay lumilipat bawat hand. Ang manlalaro sa kaliwa nito ang maglalagay ng small blind, at ang sumunod naman ang big blind. Tumaas ang blinds bawat 6 na hand.",
+      "Bawat isa ay makakatanggap ng 2 nakataob na kard. Pagkatapos, 3 kard (Flop), 1 kard (Turn) at 1 kard (River) ang ibubunyag sa gitna.",
+      "Sa iyong turn: Fold, Check (kung walang taya), Call (pantayan ang taya), Raise, o All-In.",
+      "Kung ang iba ay nag-fold, ang huling manlalaro ang mananalo sa pot. Pagkatapos ng River, ipapakita ng natitirang mga manlalaro ang kanilang mga kard: ang pinakamahusay na 5-card hand mula sa iyong 2 kard at 5 sa mesa ang mananalo.",
+      "Ang all-in na manlalaro ay maaari lamang manalo ng kanyang inihagis; ang labis ay mapupunta sa side pot. Hati ang pot sa magkaparehong hand.",
+      "Ang laro ay natatapos kapag iisang manlalaro na lang ang may mga chip o naabot na ang limitasyon ng hand; ang may pinakamaraming chip ang mananalo."
+    ]
+  },
+  "bilardo": {
+    "solids": "Düz",
+    "stripes": "Çizgili",
+    "open": "Open table",
+    "eightIn": "Naipas ni {{name}} ang 8!",
+    "eightLost": "Iligal na naipas ni {{name}} ang 8!",
+    "foul": {
+      "scratch": "Faul: pumasok ang puting bola — ball in hand para kay {{opp}}",
+      "noContact": "Faul: walang bolang tinamaan — ball in hand para kay {{opp}}",
+      "wrongFirst": "Faul: maling bola ang unang tinamaan — ball in hand para kay {{opp}}"
+    },
+    "assigned": "{{name}}: {{group}}",
+    "respot": "Ang 8 ay nahulog sa break at ibinalik sa pwesto",
+    "again": "Bumaril muli si {{name}}",
+    "badSpot": "Hindi mailalagay ang puting bola diyan",
+    "rolling": "Gumugulong ang mga bola…",
+    "botThinking": "Naglalayon si {{name}}…",
+    "breakHint": "Break: i-drag ang puting bola sa likod ng linya. Tumutok, pagkatapos ay hilahin at bitawan ang power bar.",
+    "ballInHand": "Ball in hand: i-drag ang puting bola kahit saan, pagkatapos ay bumaril.",
+    "goEight": "Tapos na ang grupo! Ipas na ang 8.",
+    "yourShot": "Pindutin ang mesa para tumutok, pagkatapos ay hilahin at bitawan ang power bar.",
+    "restart": "I-restart",
+    "restartTitle": "I-restart ang laro?",
+    "restartText": "Matatapos ang larong ito at muling aayusin ang mga bola.",
+    "left": "I-turn ang aim sa kaliwa",
+    "right": "I-turn ang aim sa kanang",
+    "power": "Lakas ng tira",
+    "pullToShoot": "Hilahin at bitawan",
+    "youWon": "Nanalo ka!",
+    "youLost": "Nanalo si {{name}}",
+    "wonText": "Natapos mo ang iyong grupo at naipas ang 8. Magaling!",
+    "lostText": "Hindi ngayon. Isa pang laro?",
+    "level_easy": "Madaling bot",
+    "level_normal": "Dalubhasang bot",
+    "rulesTitle": "Paano maglaro ng Pool (8-ball)",
+    "rules": [
+      "May puting cue ball ang mesa, solids 1–7, stripes 9–15 at ang itim na 8.",
+      "Aim: hawakan o i-drag sa mesa; pindutin nang matagal ang ◀ ▶ para sa maayos na layunin. Ang putol-putol na linya ay nagpapakita ng landas ng puting bola, ang bilog sa unang contact, ang gintong linya kung saan pupunta ang target na bola.",
+      "Shoot: pindutin ang power bar, hilahin pakanan at bitawan. Kung mas hihilahin mo, mas malakas ang tira.",
+      "Pagkatapos ng break, bukas ang mesa: ang grupo ng unang bolang naipas mo (solids o stripes) ay sa iyo.",
+      "Magpasok ng isa mula sa iyong grupo at bumaril ka muli; kung hindi, turn na ng iyong kalaban.",
+      "Mga Faul: pag-scratch ng puting bola, walang tinamaang bola, o pagtama muna sa maling grupo (o sa 8 nang masyadong maaga). Pagkatapos ng faul, makakakuha ang kalaban ng ball in hand.",
+      "Tapusin ang iyong grupo, pagkatapos ay ipas ang 8 para manalo. Ang pagpapasok ng 8 nang maaga o may faul ay talo. Kung mahuhulog ang 8 sa break, ibabalik ito."
+    ],
+    "oppTurn": "Naglalayon si {{name}}…",
+    "legendMine": "Sa iyo: {{group}}",
+    "legendOpp": "Kalaban: {{group}}",
+    "eightBall": "8-ball"
+  },
+  "rulet": {
+    "balance": "Balanse",
+    "bet": "Taya",
+    "practice": "Practice chips · hindi ginagamit ang iyong totoong chips",
+    "noHistory": "Wala pang rounds",
+    "straightPays": "Straight {{n}}:1",
+    "spin": "Iikot",
+    "spinning": "Umiikot…",
+    "undo": "I-undo",
+    "clear": "I-clear",
+    "rebet": "Ulitin ang taya",
+    "auto": "Auto mode (countdown)",
+    "sound": "Tunog",
+    "chip": "Pumili ng chip",
+    "noFunds": "Kulang ang balanse",
+    "refill": "I-refill ang balanse",
+    "refilled": "Na-reset ang balanse sa 10,000",
+    "striking": "Kidlat!",
+    "result": "Resulta ng round",
+    "youWon": "Nanalo ka ng +{{n}}!",
+    "partial": "Binalik ang {{n}}",
+    "noWin": "Walang panalo sa round na ito",
+    "strikeHit": "Ang {{n}} ay lightning number: ×{{m}}",
+    "totals": "Taya {{staked}} · Binalik {{returned}}",
+    "next": "Bagong round",
+    "autoNext": "auto",
+    "odd": "Odd",
+    "even": "Even",
+    "red": "Pula",
+    "black": "Itim",
+    "column": "Kolum {{n}}",
+    "kind": {
+      "split": "Split",
+      "street": "Street",
+      "corner": "Corner",
+      "line": "Six line"
+    },
+    "stats": "Estatistika",
+    "statsNote": "Batay sa huling {{n}} na round",
+    "hot": "Mainit",
+    "cold": "Malamig",
+    "oddEven": "Magkaiba / Magkapareho",
+    "strikesWon": "Mga tinamaang kidlat",
+    "best": "Pinakamahusay na round",
+    "rulesTitle": "Paano maglaro ng Multiplier Roulette",
+    "rules": [
+      "Pumili ng chip at i-tap ang isang numero o lugar sa mesa. I-tap ang mga linya at sulok sa pagitan ng mga numero para sa split, street, corner, at six line bets.",
+      "Pindutin ang \"Iikot\" (o i-on ang awtomatikong countdown gamit ang button na hourglass). Magsasara ang mga taya.",
+      "Kidlat ang tatama: 1 hanggang 5 numero ang pipiliin at bawat isa ay makakakuha ng 50x, 100x, 200x, 300x, 400x, o 500x multiplier.",
+      "Iikot ang roleta at hihinto ang bola sa isang numero. Mag-iilaw ang mga panalong taya at mapupunta ang premyo sa iyong balanse.",
+      "Ang straight bet ay karaniwang nagbabayad ng 29:1. Kung lumapag ang bola sa numerong may kidlat, ang iyong straight bet dito ay magbabayad ayon sa multiplier (hal. 10 chips × 100x = 1,000 panalo, kasama ang iyong taya ay 1,010).",
+      "Ang kidlat ay para lang sa mga straight bet. Sa 0, matatalo ang lahat ng labas na taya (kulay, odd/even, 1-18/19-36, dozens, columns).",
+      "Ang larong ito ay gumagamit ng mga practice chip, hindi ang mga chip sa iyong account. Kung maubusan ka, maaari kang humingi ulit nang libre."
+    ],
+    "paysTitle": "Mga Payout (netong panalo : taya)",
+    "paysList": [
+      "Straight|29:1",
+      "Straight + kidlat|50:1 – 500:1",
+      "Split|17:1",
+      "Street|11:1",
+      "Corner|8:1",
+      "Six line|5:1",
+      "Dozen / Column|2:1",
+      "Red-Black · Odd-Even · 1-18/19-36|1:1"
+    ],
+    "ready": "Handa na",
+    "skip": "Laktawan ang round na ito",
+    "waiting": "Naghihintay...",
+    "nextSoon": "Magsisimula na ang susunod na round...",
+    "roundOf": "Round {{n}}/{{total}}",
+    "rounds": "Mga round",
+    "roundsN": "{{n}} na round",
+    "maxBet": "Hanggang {{n}} na puntos bawat round"
+  },
+  "satranc": {
+    "setupTitle": "Bagong laro ng Satranç",
+    "mode": "Uri ng laro",
+    "vsBot": "laban sa computer",
+    "local": "Dalawang manlalaro",
+    "localHint": "Maghalinhinan sa parehong device. Gamitin ang \"Iikot\" para ikutin ang board.",
+    "level": "Hirap",
+    "levels": {
+      "easy": "Madali",
+      "normal": "Katamtaman",
+      "hard": "Mahirap"
+    },
+    "color": "Ang iyong kulay",
+    "white": "Puti",
+    "black": "Itim",
+    "random": "Rastgele",
+    "start": "Simulan",
+    "you": "Ikaw",
+    "bot": "Computer",
+    "thinking": "Nag-iisip ang computer...",
+    "yourTurn": "Turn mo na",
+    "botTurn": "Turn ng computer",
+    "turnOf": "Turn ng: {{side}}",
+    "check": "Check!",
+    "undo": "I-undo",
+    "flip": "Iikot",
+    "resign": "Sumuko",
+    "resignConfirm": "Sigurado ka bang gusto mong sumuko? Maituturing na talo ang laro.",
+    "newGame": "Bagong laro",
+    "copyPgn": "Kopyahin ang PGN",
+    "copied": "Nakopya na ang mga galaw (PGN)",
+    "viewBoard": "Tingnan ang board",
+    "youWon": "Nanalo ka!",
+    "youLost": "Natalo ka",
+    "whiteWon": "Nanalo ang puti",
+    "blackWon": "Nanalo ang itim",
+    "draw": "Tabla",
+    "reason": {
+      "checkmate": "Checkmate",
+      "stalemate": "Stalemate: walang legal na galaw at hindi naka-check",
+      "insufficient": "Kulang ang mga piyesa para mamate",
+      "fifty": "Patakaran ng 50 galaw: walang piyon na iginalaw o nakuha sa loob ng 50 galaw",
+      "threefold": "Paulit-ulit na posisyon nang tatlong beses",
+      "resign": "Sumuko"
+    },
+    "promote": "I-promote ang piyon para maging...",
+    "piece": {
+      "Q": "Reyna",
+      "R": "Rook",
+      "B": "Bishop",
+      "N": "Knight",
+      "K": "Hari",
+      "P": "Piyon"
+    },
+    "moves": "Mga galaw",
+    "noMoves": "Wala pang mga galaw",
+    "rulesTitle": "Paano maglaro ng Satranç",
+    "rules": [
+      "I-tap ang isang piyesa para makita ang mga galaw nito (mga tuldok; mga bilog para sa mga pwedeng kainin). I-tap ang target na parisukat o i-drag and drop ang piyesa.",
+      "Hari: isang parisukat sa alinmang direksyon. Reyna: anumang distansya tuwid o pahilis. Rook: tuwid. Bishop: pahilis. Knight: \"L\" ang hugis, lumulukso sa ibabaw ng mga piyesa. Piyon: isang parisukat pasulong (dalawa sa unang galaw), kumakain nang pahilis.",
+      "Castling: kung ang hari at rook ay hindi pa gumagalaw, walang laman ang mga parisukat sa pagitan nila at hindi dumaan ang hari sa check, ilipat ang hari ng dalawang parisukat patungo sa rook; lulukso ang rook sa ibabaw nito.",
+      "En passant: kung ang piyon ng kalaban ay umusad ng dalawang parisukat at lumapag sa tabi ng iyong piyon, maaari mo itong kainin nang pahilis sa likod nito sa susunod na galaw.",
+      "Promotion: ang piyon na umabot sa huling row ay magiging reyna, rook, bishop, o knight; bubukas ang pagpipilian.",
+      "Kung inaatake ang iyong hari (check) kailangan mong pigilan ang banta. Kung hindi mo magawa, ito ay checkmate at tapos na ang laro.",
+      "Tabla: stalemate, kulang na mga piyesa, patakaran ng 50 galaw, o parehong posisyon nang tatlong beses.",
+      "Sa listahan ng mga galaw, ang mga piyesa ay ipinapakita bilang mga simbolo (♘ knight, ♗ bishop, ♖ rook, ♕ reyna, ♔ hari), ang \"x\" ay kainan, ang \"+\" ay check, at ang \"#\" ay mate. Kinokopya ng PGN button ang laro."
+    ],
+    "oppTurn": "Nag-iisip si {{name}}"
   }
 }

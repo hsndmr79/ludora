@@ -4,6 +4,10 @@
     "preparing": "Tunaandaa meza…",
     "language": "Lugha"
   },
+  "gameAccess": {
+    "title": "Cheza kwenye simu",
+    "message": "Fungua Ludora kwenye Pi Browser au kivinjari cha simu ili ucheze."
+  },
   "common": {
     "back": "Rudi",
     "howToPlay": "Jinsi ya kucheza?",
@@ -13,15 +17,8 @@
     "bot": "Roboti",
     "close": "Funga"
   },
-  "nav": {
-    "main": "Menyu kuu",
-    "home": "Michezo",
-    "social": "Marafiki",
-    "messages": "Ujumbe",
-    "shop": "Duka",
-    "profile": "Wasifu"
-  },
   "home": {
+    "previewNote": "Toleo la hakikisho: unaweza kufanya mazoezi dhidi ya kompyuta kwa sasa. Meza zenye wachezaji halisi zitakuja hivi karibuni.",
     "games": "Michezo",
     "practice": "Mazoezi",
     "inProgress": "Inakuja",
@@ -57,7 +54,32 @@
     "playOnline": "Cheza mtandaoni",
     "playOnlineDesc": "Wachezaji halisi mezani moja. Baada ya sekunde 120 roboti hukalia viti wazi.",
     "learn": "Jinsi ya kucheza",
-    "learnDesc": "Jifunze sheria hatua kwa hatua kwa picha"
+    "learnDesc": "Jifunze sheria hatua kwa hatua kwa picha",
+    "onlineIn": "{{n}} mtandaoni",
+    "quickPlay": "Cheza sasa",
+    "enterLobby": "Ingia kwenye lobi",
+    "batakNote": "Kila mtu anatoa bei mara moja; mwenye bei ya juu huchagua koz. (Alama za ndani ya mchezo, hazina thamani halisi.)",
+    "batakSetup": "Mipangilio ya Batak",
+    "batakHands": "Idadi ya mikono",
+    "pokerNote": "Kila mtu anaanza na chipsi 2,000 za meza; vipofu huongezeka kila baada ya mikono 6. (Chipsi za ndani ya mchezo, hazina thamani halisi.)",
+    "pokerSetup": "Mipangilio ya Poker",
+    "pokerSeats": "Meza",
+    "gameCount": "Idadi ya michezo",
+    "assist": "Aina ya meza",
+    "assistOn": "Inayosaidiwa",
+    "assistOff": "Isiyosaidiwa",
+    "assistOnHint": "Tiles zinazoweza kuchezwa zinang'aa, utupaji wa hatari huuliza kwanza, na unaonywa kuhusu melds mkononi.",
+    "assistOffHint": "Hakuna maonyo au mwangaza; adhabu bado zinatumika. Kwa wachezaji wenye uzoefu.",
+    "bannerAlt": "Ukumbi wa michezo wa Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker na Bilardo",
+    "deck_osmanli": "Osmani",
+    "bilardoSetup": "Meza ya Bilardo",
+    "bilardoNote": "Pool ya mipira 8 ya wachezaji 2. Ikiwa hakuna anayejiunga, boti inakaa baada ya dakika 2.",
+    "satrancSetup": "Meza ya Satranç",
+    "satrancNote": "Satranç ya wachezaji 2. Rangi zinachorwa kwa nasibu; una sekunde 40 kwa kila hatua. Ikiwa hakuna mpinzani anayefika, boti inakaa baada ya dakika 2.",
+    "satrancDesc": "Wachezaji 2 · sekunde 40 kwa kila hatua",
+    "ruletSetup": "Meza ya Rulet ya Vizidishi",
+    "ruletNote": "Kila mtu anakaa na alama 1,000 na kuweka dau kwenye gurudumu lile lile. Hadi alama 500 kwa kila raundi. Raundi zinapomalizika, alama ya juu zaidi inashinda pot. Boti zinajaza viti tupu baada ya dakika 2.",
+    "rights": "Haki Zote Zimehifadhiwa."
   },
   "games": {
     "pisti": {
@@ -75,27 +97,397 @@
     "okey101": {
       "name": "101 Okey",
       "desc": "Fungua kwa alama 101, ongeza, epuka adhabu."
+    },
+    "canak": {
+      "name": "Çanak Okey",
+      "desc": "Maliza kwa okey au jozi ili kupasua pot inayokua."
+    },
+    "batak": {
+      "name": "Batak",
+      "desc": "Shinda bei, chagua koz, chukua mbinu."
+    },
+    "poker": {
+      "name": "Poker",
+      "desc": "Texas Hold'em: fanya blọfu na uchukue pot."
+    },
+    "bilardo": {
+      "name": "Bilardo",
+      "desc": "Mpira 8: lenga, weka nguvu, safisha kundi lako na uzamishe mpira 8."
+    },
+    "rulet": {
+      "name": "Rulet",
+      "desc": "Rulet ya Ulaya + umeme: hadi 500x kwenye namba za bahati."
+    },
+    "satranc": {
+      "name": "Satranç",
+      "desc": "Cheza na wapinzani wa mtandaoni au kompyuta katika viwango 3."
     }
   },
-  "gate": {
-    "welcome": "Karibu Ludora!",
-    "intro": "Cheza Pişti, Tavla (backgammon), Okey na 101 Okey na Pioneers kutoka kote duniani.",
-    "adult": "Ludora ni kwa watumiaji wenye umri wa miaka 18 na zaidi pekee.",
-    "noGambling": "Hakuna kamari: hakuna mchezo unaoshinda au kupoteza pesa halisi au Pi.",
-    "chips": "Chipu haziwezi kununuliwa, kubadilishwa kuwa Pi au pesa, wala kuhamishwa.",
-    "acceptTerms": "Nimesoma na ninakubali",
-    "acceptPrivacy": "Nimesoma na ninakubali",
-    "continue": "Kubali na endelea"
+  "pisti": {
+    "you": "Wewe",
+    "yourTeam": "Timu yako",
+    "otherTeam": "Timu pinzani",
+    "target": "Lengo",
+    "deck": "Rundo",
+    "emptyPile": "Tupu",
+    "pisti": "PİŞTİ",
+    "taken": "Alichukua",
+    "tapAgain": "Gusa tena kucheza",
+    "yourTurn": "Zamu yako",
+    "waiting": "{{name}} anacheza…",
+    "gameOver": "Mchezo umekwisha",
+    "handOver": "Mkono wa {{n}} umekwisha",
+    "youWon": "Umeshinda! 🎉",
+    "winnerIs": "Mshindi: {{name}}",
+    "playAgain": "Cheza tena",
+    "nextHand": "Mkono unaofuata",
+    "rulesTitle": "Jinsi ya kucheza Pişti",
+    "rules": [
+      "Kadi 4 huenda katikati (ya juu inatazama juu) na kila mchezaji anapata kadi 4. Mikono ikiisha, kadi 4 zaidi zinatolewa kutoka kwenye rundo.",
+      "Katika zamu yako, cheza kadi moja. Ikiwa inalingana na thamani ya kadi ya juu katikati, unachukua rundo lote.",
+      "Jeki (J) daima huchukua rundo lote.",
+      "Kuchukua kadi moja yenye thamani sawa ni PİŞTİ: pointi 10. Jeki kwenye Jeki moja: pointi 20.",
+      "Pointi: kila Aisi na kila Jeki ni 1, Kumi ya Almasi ni 3, Mbili ya Vilabu ni 2. Upande wenye kadi nyingi hupata 3.",
+      "Rundo linapoisha, mchezaji wa mwisho kukamata huchukua kadi zilizobaki.",
+      "Baada ya idadi iliyochaguliwa ya mikono (1, 3, 5, 9 au 13), upande wenye pointi nyingi hushinda.",
+      "Kidokezo: kadi zinazoweza kukamata huwaka kwa upole. Gusa kadi mara moja ili kuiinua, gusa tena ili kucheza."
+    ],
+    "leaveTitle": "Kuacha meza?",
+    "leaveText": "Maendeleo katika mchezo huu wa mazoezi hayatahifadhiwa.",
+    "leave": "Ondoka",
+    "score": {
+      "cards": "Kadi",
+      "aces": "Aisi",
+      "jacks": "Jeki",
+      "tenOfDiamonds": "10 ya Almasi",
+      "twoOfClubs": "2 ya Vilabu",
+      "majority": "Kadi nyingi zaidi",
+      "pistiPoints": "Pişti",
+      "hand": "Mkono huu",
+      "total": "Jumla"
+    }
   },
-  "blocked": {
-    "ageTitle": "Ufikiaji umekataliwa",
-    "age": "Umekataliwa ruhusa ya kuingia kwenye michezo hii kwa sababu una umri chini ya miaka 18.",
-    "suspendedTitle": "Akaunti yako imesimamishwa kwa muda",
-    "suspended": "Akaunti yako imesimamishwa kwa muda kwa sababu ya tabia inayokiuka miongozo ya jumuiya.",
-    "reasonHint": "Itafunguliwa yenyewe muda ukiisha.",
-    "appeal": "Ukiona ni kosa, tuma rufaa:",
-    "send": "Tuma rufaa",
-    "appealSent": "Rufaa yako imepokelewa na itakaguliwa hivi karibuni."
+  "tavla": {
+    "you": "Wewe",
+    "bot": "Boti",
+    "botName": "Boti ya Tavla",
+    "pip": "Hatua zilizobaki",
+    "matchTo": "Mechi ya {{n}}",
+    "roll": "Viringisha kete",
+    "undo": "Tengua",
+    "pickChecker": "Gonga kete, kisha unakoenda. Gonga mara mbili ili kucheza kwa kete kubwa.",
+    "pickTarget": "Gonga eneo unakotaka kuhamia",
+    "botThinking": "Roboti inafikiria...",
+    "opening": "Kete ya kwanza: Wewe {{me}} – Roboti {{bot}}. {{who}} ndiye anayeanza!",
+    "youPass": "Hakuna hatua halali, zamu imepita.",
+    "botPass": "Roboti haina hatua halali, zamu yako.",
+    "rotateHint": "Kwa uzoefu bora wa kucheza, geuza simu yako iwe mlalo.",
+    "gameOver": "Mchezo wa {{n}} umekwisha",
+    "matchOver": "Mechi imekwisha",
+    "youWonGame": "Umeshinda mchezo huu!",
+    "botWonGame": "Roboti imeshinda mchezo huu.",
+    "mars": "MARS! (Pointi 2)",
+    "youWonMatch": "Umeshinda mechi! 🏆",
+    "botWonMatch": "Roboti imeshinda mechi.",
+    "nextGame": "Mchezo unaofuata",
+    "rulesTitle": "Jinsi ya kucheza Tavla (backgammon)",
+    "rules": [
+      "Kila mchezaji ana kete 15. Leta zote kwenye uwanja wako wa nyumbani na uziondoe. Nyumba yako ni maeneo 6 ya chini kulia (chini kushoto katika hali ya wima).",
+      "Viringisha kete kwenye zamu yako na usogeze kete kulingana na nambari zilizoonyeshwa. Jozi (k.m. 4-4) huchezwa mara nne.",
+      "Huwezi kutua kwenye eneo lenye kete 2 au zaidi za mpinzani.",
+      "Kutua kwenye kete moja ya mpinzani kunaipiga; inaenda kwenye baa na lazima irudi kabla mmiliki wake hajacheza kitu kingine.",
+      "Lazima utumie kete nyingi iwezekanavyo. Ikiwa moja tu inaweza kuchezwa, ile kubwa lazima itumike.",
+      "Mara kete zako zote zikiwa nyumbani unaweza kuanza kuziondoa.",
+      "Kutoa kete zote kabla mpinzani hajaondoa yoyote ni mars (MARS) yenye thamani ya pointi 2.",
+      "Wa kwanza kufika alama uliyochagua (3, 5 au 7) anashinda mechi.",
+      "Jinsi ya kucheza: gonga kete, kisha gonga eneo lengwa linalong'aa. Umefanya kosa? Bonyeza \"Tengua\"."
+    ],
+    "openingVs": "Kete ya kwanza: Wewe {{me}} – {{oppName}} {{opp}}. {{who}} ndiye anayeanza!",
+    "oppPass": "{{name}} hana hatua halali, zamu yako.",
+    "oppPlaying": "{{name}} anacheza...",
+    "wonGameBy": "{{name}} ameshinda mchezo huu.",
+    "wonMatchBy": "{{name}} ameshinda mechi."
+  },
+  "okey": {
+    "you": "Wewe",
+    "modeClassic": "Klasik Okey",
+    "modeCanak": "Çanak Okey",
+    "handNo": "Mkono wa {{n}}",
+    "chips": "chipsi",
+    "pointsN": "pointi {{n}}",
+    "tilesN": "kete {{n}}",
+    "pile": "Rundo la kuchora",
+    "indicator": "Kiashiria",
+    "pot": "Çanak",
+    "discardHere": "Tupa hapa",
+    "waiting": "{{name}} anacheza…",
+    "drawHint": "Gonga mara mbili rundo au kigae kilicho chini kushoto",
+    "discardHint": "Gonga mara mbili kigae ili kukitupa, au kiburute hadi chini kulia",
+    "discardHint2": "Bonyeza \"Tupa\" au gonga kona ya chini kulia",
+    "canFinish": "Mkono wako umekamilika! Buruta kigae kinachong'aa hadi katikati au ukichague na ubonyeze \"Maliza\"",
+    "dropToFinish": "Buruta kigae hapa ili umalize",
+    "notComplete": "Mkono wako bado haujakamilika.",
+    "arrangeRuns": "Panga mfululizo",
+    "arrangePairs": "Panga jozi",
+    "show": "Onyesha kiashiria",
+    "discard": "Tupa",
+    "finish": "Maliza",
+    "shown": "{{name}} ameonyesha kiashiria!",
+    "handOver": "Mkono wa {{n}} umekwisha",
+    "gameOver": "Mchezo umekwisha",
+    "drawHand": "Rundo limekwisha, mkono ni sare.",
+    "youFinished": "Umemaliza mkono! 🎉",
+    "finishedBy": "{{name}} amemaliza mkono.",
+    "potWon": "{{name}} ameshinda Çanak: sarafu {{n}}",
+    "youWonGame": "Umeshinda mchezo! 🏆",
+    "wonGame": "{{name}} ameshinda mchezo.",
+    "kind": {
+      "normal": "Kumaliza kawaida: wengine −2",
+      "okey": "Imemalizika kwa kutupa okey: wengine −4",
+      "pairs": "Imemalizika kwa jozi: wengine −4",
+      "pairsOkey": "Jozi + utupaji wa okey: wengine −8"
+    },
+    "rulesTitle": "Jinsi ya kucheza Okey",
+    "rulesTitleCanak": "Jinsi ya kucheza Çanak Okey",
+    "rules": [
+      "Kuna vigae 106: rangi 4 (nyekundu, nyeusi, bluu, manjano) zenye namba 1–13, mbili za kila moja, pamoja na okey bandia 2. Kila rangi pia ina umbo lake dogo kwa wachezaji wenye upofu wa rangi.",
+      "Kigae kilicho juu ya kiashiria (rangi ile ile, namba+1) ni OKEY (joker) na kinaweza kusimamia kigae chochote. Okey bandia (kigae cha clover) kinasimamia kigae cha okey chenyewe.",
+      "Mchezaji anayeanza anapata vigae 15, wengine 14. Kwenye zamu yako chora kutoka katikati au chukua kigae cha mwisho kilichotupwa na mchezaji aliye upande wako wa kushoto, kisha tupa kimoja.",
+      "Panga vigae vyako 14 katika makundi: mfululizo (rangi ile ile, angalau 3 mfululizo; 12-13-1 inaruhusiwa) au makundi (namba ile ile, rangi tofauti, vigae 3 au 4). Unaweza pia kumaliza kwa jozi 7.",
+      "Wakati mkono wako umekamilika, tupa kigae chako cha mwisho katikati ili kumaliza. Kumaliza kwa kutupa okey au kwa jozi kunatoa pointi za ziada.",
+      "Ukishika nakala ya kigae cha kiashiria, bonyeza \"Onyesha kiashiria\" kwenye zamu yako ya kwanza ili kupata bonasi.",
+      "Kila mtu anaanza na pointi 20; mtu anapomaliza, wengine hupoteza pointi. Mtu yeyote anapofikia 0 mchezo unaisha na alama ya juu zaidi inashinda.",
+      "Istaka: buruta vigae popote upendapo. \"Panga mfululizo\" na \"Panga jozi\" vinavipanga kiotomatiki."
+    ],
+    "rulesCanak": [
+      "Katika Çanak Okey kila mtu huweka hisa moja kwenye çanak mwanzoni mwa kila mkono.",
+      "Kumaliza kwa kutupa okey au kwa jozi kunapasua çanak na kushinda yote. Kuonyesha kiashiria kunashinda nusu.",
+      "Baada ya kumaliza kwa kawaida (au rundo likiisha) çanak huhamia mbele na kizidisho hupanda: ×2, ×3… hadi ×5. Yeyote anayepasua çanak pia huchukua hisa × (kizidisho − 1) kutoka kwa kila mpinzani.",
+      "Jozi + okey inachukua hisa moja zaidi kutoka kwa kila mpinzani. Kutupa okey kunagharimu hisa moja kwenye çanak.",
+      "Rangi okey: ikiwa kila jiwe kwenye mkono wako uliomaliza ni la rangi ya kiashiria, ushindi wako unazidishwa mara mbili.",
+      "Mchezo unaisha mtu anapofikia 0 ya alama; mchezaji mwenye chips nyingi zaidi anashinda."
+    ],
+    "dblDraw": "Gonga mara mbili kwenye rundo ili kuchora",
+    "dblTake": "Gonga mara mbili kwenye jiwe lililotupwa ili kulichukua",
+    "okeyArrived": "★ Umepata okey!",
+    "okeyArrived2": "★★ Umepata okey zote mbili!"
+  },
+  "o101": {
+    "handOf": "Mkono {{n}} / {{total}}",
+    "score": "Alama {{n}}",
+    "noMelds": "Hakuna aliyejifunua bado. Melds zilizofunguliwa zinaonekana hapa.",
+    "drawHint": "Gonga mara mbili kwenye rundo, au jiwe lililo chini kushoto (tu kama utalitumia sasa)",
+    "mustUseHint": "Lazima utumie jiwe ulilochukua (bluu) kwenye meld zamu hii au ulirudishe",
+    "openHint": "Melds kwenye istaka yako: Alama {{n}}. Unahitaji 101 kufungua.",
+    "playHint": "Weka melds, ongeza kwenye melds zilizopo mezani, kisha utupe",
+    "open": "Fungua ({{n}})",
+    "openPairs": "Fungua jozi ({{n}})",
+    "lay": "Weka meld",
+    "return": "Rudisha",
+    "discardPenalty": "Tupa (Adhabu ya +101!)",
+    "opened": "{{name}} amefungua: alama {{n}}",
+    "openedPairs": "{{name}} amefungua kwa jozi",
+    "penaltyMsg": "{{name}} ametupa jiwe linaloweza kuchezwa au okey: adhabu ya +101",
+    "swapPenalty": "{{name}} amechukua okey kutoka mezani! +101 kwa mchezaji aliyeweka",
+    "pileOut": "Rundo limeisha; hakuna aliyemaliza.",
+    "normalFinish": "Kumaliza kwa kawaida",
+    "okeyFinish": "Imemalizika kwa kutupa okey (×2)",
+    "pairsFinish": "Imemalizika kwa jozi (×2)",
+    "elden": "Imemalizika mara moja (×2)",
+    "thisHand": "Mkono huu",
+    "penalty": "Adhabu",
+    "total": "Jumla",
+    "teamWon": "Timu yako imeshinda! 🏆",
+    "teamLost": "Timu nyingine imeshinda.",
+    "err": {
+      "invalidMeld": "Moja ya melds kwenye istaka yako si sahihi. Acha nafasi kati ya melds.",
+      "notEnough": "Unahitaji angalau alama 101 ili kufungua.",
+      "invalidPair": "Moja ya jozi si sahihi.",
+      "notEnoughPairs": "Unahitaji angalau jozi 5 ili kufungua kwa jozi.",
+      "mustUse": "Tumia jiwe ulilochukua kwanza au ulirudishe.",
+      "cannotAttach": "Tile hii haiwezi kuongezwa kwenye mkusanyiko huo."
+    },
+    "rulesTitle": "Jinsi ya kucheza 101 Okey",
+    "rules": [
+      "Kila mchezaji anapata tiles 21, anayeanza 22. Kiashiria, okey na joker bandia zinafanya kazi kama kwenye Okey.",
+      "Kwa zamu yako chora kutoka katikati. Unaweza kuchukua tile iliyotupwa na mchezaji aliye upande wako wa kushoto tu ikiwa utaitumia kwenye mkusanyiko katika zamu hii (vinginevyo \"Rudisha\").",
+      "Ili kufungua, pangilia mikusanyiko yako kwenye ishtaka ukiacha nafasi kati yao na ubonyeze \"Fungua\". Mikusanyiko lazima iwe na jumla ya angalau 101 (okey inahesabika kama tile inayochukua nafasi yake). Au fungua na angalau jozi 5.",
+      "Mfululizo: rangi moja, angalau 3 mfululizo (12-13-1 hairuhusiwi katika 101). Kundi: nambari moja, rangi tofauti, tiles 3 au 4.",
+      "Baada ya kufungua, chagua tiles na ubonyeze \"Weka mkusanyiko\", au chagua tile moja na uguse mkusanyiko kwenye meza ili kuiongeza. Wachezaji waliofungua kwa jozi wanaweza tu kuweka jozi na kuongeza tiles.",
+      "Unaweza kuchukua okey kutoka kwenye mkusanyiko wa meza kwa kuweka tile halisi badala yake; mchezaji aliyeweka okey anapata +101.",
+      "Adhabu (+101): kutupa tile ambayo ingeweza kuongezwa kwenye mkusanyiko wa meza, kutupa okey. Hakuna adhabu kwa tile ya kumalizia.",
+      "Mchezaji anayemaliza anapata −101. Wachezaji ambao hawajawahi kufungua wanapata +202. Wachezaji waliofungua wanapata tiles zilizobaki mkononi (okey 101, wazinduzi wa jozi ×2). Kumaliza na okey, na jozi, au kwa mpigo mmoja kunaongeza alama mara mbili.",
+      "Baada ya idadi iliyochaguliwa ya mikono, jumla ya CHINI ZAIDI inashinda. Kwenye hali ya washirika, mpenzi wa anayemaliza anapata alama 0 kwenye mkono huo."
+    ],
+    "dblPenalty": "Kutupa tile hii kunaleta adhabu. Tumia kitufe kilicho hapa chini ikiwa bado unataka.",
+    "layRack": "Weka Mikusanyiko ({{n}})",
+    "layRackPairs": "Weka Jozi ({{n}})",
+    "warnMelds": "Una mkusanyiko unaoweza kuuweka",
+    "warnPairs": "Una jozi unayoweza kuiweka",
+    "warnAttach": "{{n}} za tiles zako zinafaa kwenye mikusanyiko ya meza — usizitupe!",
+    "penTitle": "Tile ya adhabu!",
+    "penAttach": "Tile hii inafaa kwenye mkusanyiko kwenye meza. Kuitupa kunagharimu alama 101 za adhabu.",
+    "penOkey": "Tile hii ndiyo okey. Kuitupa kunagharimu alama 101 za adhabu.",
+    "penConfirm": " Tupa hata hivyo (+101)",
+    "openHintPlain": "Pangilia mikusanyiko yako na ufungue kwa 101 au jozi 5.",
+    "openPlain": "Fungua Mkono"
+  },
+  "online": {
+    "title": "Sebule ya mtandaoni",
+    "unavailable": "Uchezaji wa mtandaoni haupatikani sasa hivi.",
+    "authFailed": "Imeshindwa kuingia. Angalia mtandao wako.",
+    "failed": "Kuna kitu kimeenda vibaya, tafadhali jaribu tena.",
+    "roomGone": "Meza hii haipo tena au imejaa.",
+    "yourName": "Jina lako kwenye meza",
+    "namePh": "k.m. Alex",
+    "guestNote": "Unacheza kama mgeni kwa sasa. Wakati kuingia kwa Pi kutakapoongezwa, akaunti yako itatumia jina lako la mtumiaji la Pi.",
+    "continue": "Endelea",
+    "hello": "Habari {{name}}!",
+    "changeName": "Badilisha jina",
+    "createTable": "Unda meza",
+    "create": "Unda",
+    "openTables": "Meza za wazi",
+    "loading": "Inapakia…",
+    "noTables": "Hakuna meza za wazi kwa sasa. Unda moja na uruhusu wengine wajumuike!",
+    "tableOf": "Meza ya {{name}}",
+    "join": "Jiunge",
+    "testTip": "Kidokezo: Ili ujaribu peke yako, keti kwenye meza moja kutoka kwenye simu yako na kompyuta.",
+    "botsAfter": "Wachezaji wasiofika ndani ya dakika 2 hubadilishwa na bot.",
+    "waitingPlayers": "Inasubiri wachezaji",
+    "emptySeat": "Kiti tupu",
+    "botsIn": "Bot zitajaza viti tupu baada ya sekunde {{n}}",
+    "startingNow": "Inaanza…",
+    "leaveTable": "Ondoka kwenye meza",
+    "backToLobby": "Rudi ukumbini",
+    "leaveText": "Ukitoka, bot itachukua kiti chako.",
+    "moveFailed": "Hatua haikuweza kutumwa; meza imeboreshwa.",
+    "nextHandSoon": "Mkono unaofuata unaanza hivi karibuni… {{n}}",
+    "sec": "s",
+    "quick": "Meza ya haraka",
+    "tab": {
+      "tables": "Meza",
+      "players": "Wachezaji",
+      "chat": "Gumzo"
+    },
+    "private": "Meza ya nenosiri",
+    "privateHint": "Ni watu tu wanaojua nenosiri ndio wanaoweza kujiunga",
+    "passwordPh": "Nenosiri la tarakimu 4–8",
+    "passwordTitle": "Nenosiri la meza",
+    "allowSpec": "Ruhusu watazamaji",
+    "sortFriends": "Marafiki",
+    "sortLevel": "Kiwango",
+    "noPlayers": "Hakuna wachezaji wengine katika chumba hiki kwa sasa.",
+    "playing": "Inacheza",
+    "idle": "Haichezi",
+    "newTable": "{{name}} amefungua meza mpya!",
+    "showTables": "Ona meza",
+    "new": "Mpya",
+    "inviteExpired": "Meza hii inahitaji nenosiri, au mwaliko wako umepitwa na wakati.",
+    "inviteSalon": "Alika wachezaji kutoka ukumbini",
+    "inviteSalonHint": "Mchezaji anapata taarifa. Kubonyeza \"Jiunge\" kunamweka kwenye meza yako.",
+    "noPlayersToInvite": "Hakuna mtu wa kumwalika ukumbini kwa sasa.",
+    "invite": "Alika",
+    "invited": "Imetumwa",
+    "inviteSlow": "Mialiko mingi sana kwa mchezaji huyu, subiri kidogo.",
+    "inviteBlocked": " Huwezi kumwalika mchezaji huyu.",
+    "freeSeat": "Bure",
+    "tableFull": "Imejaa",
+    "playingNow": "Inachezwa",
+    "watch": "Tazama",
+    "onlineNow": "{{n}} wako ukumbini",
+    "onlineNone": "Hakuna mtu mwingine ukumbini kwa sasa",
+    "allPlayers": "Wote",
+    "sumPlaying": "meza zinazocheza",
+    "sumWaiting": "meza zinazosubiri wachezaji",
+    "sitHere": "Keti",
+    "botsInMin": "Bot zinachukua viti tupu katika {{t}}",
+    "spectatorsOn": "Wazi kwa watazamaji",
+    "spectatorsOff": "Imefungwa kwa watazamaji",
+    "turnBadge": "TURU",
+    "readyTitle": "Meza imejaa! Kuanza mchezo?",
+    "readyStart": "Anza",
+    "readyWaiting": " Uko tayari, unasubiri wengine",
+    "readyHint": "Mchezo unaanza mara tu kila mtu anapobonyeza \"Anza\". Vinginevyo huanza wenyewe wakati muda ukiisha.",
+    "starting": "Inaanza",
+    "oppLeft": "Mpinzani wako ameondoka kwenye meza, umeshinda kwa kuchukua ushindi!",
+    "awayBack": "Umetenganishwa; bot ilikuchezea. Umerudi kwenye meza.",
+    "yourTurn": "Zamu yako",
+    "turnOf": "Zamu ya: {{name}}",
+    "filterAll": "Wote",
+    "filterFree": "Wazi",
+    "filterFull": "Imejaa",
+    "noTablesFilter": "Hakuna meza katika kichungi hiki.",
+    "tableNo": "Meza {{n}}",
+    "table": "Meza",
+    "stateFull": " IMEJAA",
+    "stateFree": "WENYE NAFASI · nafasi {{n}}",
+    "startWithBots": "Anza Sasa na Bot",
+    "countdownTitle": "Meza imejaa! Mchezo unaanza",
+    "countdownHint": "Mtu akiondoka, hesabu inasimama na meza inasubiri tena.",
+    "inviteDeclined": "{{name}} amekataa mwaliko",
+    "inviteClosed": "Mchezaji huyu amezima mialiko ya meza.",
+    "invitedMany": "Mialiko imetumwa kwa wachezaji {{n}}",
+    "inviteSelected": "Alika Waliochaguliwa ({{n}})",
+    "inviteAll": "Alika Wote ({{n}})",
+    "invitesOff": "mialiko imezimwa"
+  },
+  "profile": {
+    "title": "Wasifu",
+    "guest": "Akaunti ya mgeni (Kuingia kwa Pi kunakuja hivi karibuni)",
+    "level": "Kiwango {{n}}",
+    "chips": "chips",
+    "gems": "vito",
+    "claimDaily": "Dai zawadi ya kila siku",
+    "calendar": "Kalenda ya zawadi",
+    "chipsNote": "Chips ni kwa ajili ya kujifurahisha tu kwenye mchezo: haziwezi kununuliwa, kubadilishwa kuwa pesa au Pi, au kutumiwa kwa wengine.",
+    "nickname": "Jina la utani",
+    "nickPh": "Jina lako mezani",
+    "save": "Hifadhi",
+    "saved": " Imehifadhiwa ✓",
+    "nickRules": "Herufi 3–20; herufi, namba, nafasi na _ . - zinaruhusiwa.",
+    "avatar": "Avatar",
+    "male": "Mwanamume",
+    "female": "Mwanamke",
+    "err": {
+      "taken": "Jina hili la utani tayari linatumika.",
+      "profanity": "Jina hili la utani haliruhusiwi.",
+      "chars": "Herufi, namba, nafasi na _ . - pekee ndizo zinazoruhusiwa.",
+      "length": "Jina la utani lazima liwe na herufi 3–20.",
+      "failed": "Imeshindwa kuhifadhi, tafadhali jaribu tena.",
+      "countryWait": "Nchi inaweza kubadilishwa mara moja kila baada ya siku 30.",
+      "realName": "Jina kamili si sahihi (herufi 3–40)."
+    },
+    "titles": "Vichwa",
+    "toNext": " Ushindi {{n}} hadi {{title}}",
+    "maxTitle": "Kichwa cha juu kabisa!",
+    "record": "W {{w}} · L {{l}} · {{p}}%",
+    "titleNote": "Vichwa ni vya kudumu. Ushindi kwenye meza za bot hauhusiki na vichwa.",
+    "badges": "Onyesho la beji",
+    "trophies": "Vikombe vya mashindano",
+    "bdayMemories": "Kumbukumbu za siku ya kuzaliwa",
+    "realName": "Jina kamili (si lazima)",
+    "realNamePh": "k.m. Jane Smith",
+    "country": "Nchi",
+    "chooseCountry": "Chagua nchi",
+    "suggestCountry": "Imependekezwa: {{name}} — thibitisha",
+    "showFlag": "Onyesha bendera yangu",
+    "showFlagHint": "Ikiwa imezimwa, ikoni ya dunia inaonyeshwa badala yake",
+    "countryNote": "Nchi yako inapendekezwa kutoka eneo la kifaa chako; eneo halitumiki kamwe. Inaweza kubadilishwa mara moja kila baada ya siku 30.",
+    "birthday": "Siku yangu ya kuzaliwa",
+    "day": "Siku",
+    "month": "Mwezi",
+    "bdayNote": "Siku na mwezi tu ndizo zinazoulizwa. Inaingizwa mara moja; kuibadilisha kunahitaji ombi la usaidizi.",
+    "bdayChange": "Omba mabadiliko",
+    "uploadPhoto": "Pakia picha",
+    "removePhoto": "Ondoa picha",
+    "photoNote": "Pakia picha yako mwenyewe au picha yoyote unayopenda. Inapunguzwa hadi 256×256. Simu yako ikiomba ruhusa ya ghala au kamera, gusa \"Ruhusu\".",
+    "photoSaved": "Picha yako imehifadhiwa.",
+    "photoFailed": "Imeshindikana kupakia picha.",
+    "pickGallery": "Chagua kutoka kwenye ghala",
+    "takePhoto": "Piga picha",
+    "photoRules": "Nitapakia picha yangu mwenyewe au picha isiyo na maudhui ya 18+ / ngono / ukatili / chuki. Picha zinazokiuka sheria zinaondolewa na akaunti yangu inaweza kuzuiwa.",
+    "photoNotImage": "Faili hii si picha. Chagua JPG, PNG au WEBP.",
+    "photoUnreadable": "Picha hii haikuweza kufunguliwa (k.m. HEIC). Piga picha ya JPG au pakia picha ya skrini."
   },
   "daily": {
     "title": "Zawadi ya kila mwezi ya kuingia",
@@ -117,16 +509,44 @@
     "won": "Umeshinda! Chipu +{{n}}",
     "lost": "Si wakati huu · chipu −{{n}}",
     "xp": "XP +{{n}}",
-    "stake": "Kiingilio cha meza",
     "denied": {
       "level": "Kiwango chako bado hakitoshi. Wa kati: 5, Bingwa: 15, VIP: kiwango 30 (wanachama wa VIP huingia bila sharti la kiwango).",
       "chips": "Chipu hazitoshi kwa ukumbi huu. Chukua zawadi ya kila siku, tazama tangazo au cheza ukumbi wa chini."
-    }
+    },
+    "stake": "Kiingilio cha meza"
+  },
+  "nav": {
+    "main": "Menyu kuu",
+    "home": "Michezo",
+    "social": "Marafiki",
+    "messages": "Ujumbe",
+    "shop": "Duka",
+    "profile": "Wasifu"
   },
   "pi": {
     "login": "Ingia kwa Pi",
     "loginWhy": "Unganisha maendeleo yako na akaunti ya Pi upate alama ya Pioneer aliyethibitishwa.",
     "loginFailed": "Imeshindikana kuingia kwa Pi. Fungua Ludora ndani ya Pi Browser ujaribu tena."
+  },
+  "gate": {
+    "welcome": "Karibu Ludora!",
+    "intro": "Cheza Pişti, Tavla (backgammon), Okey na 101 Okey na Pioneers kutoka kote duniani.",
+    "adult": "Ludora ni kwa watumiaji wenye umri wa miaka 18 na zaidi pekee.",
+    "noGambling": "Hakuna kamari: hakuna mchezo unaoshinda au kupoteza pesa halisi au Pi.",
+    "chips": "Chipu haziwezi kununuliwa, kubadilishwa kuwa Pi au pesa, wala kuhamishwa.",
+    "acceptTerms": "Nimesoma na ninakubali",
+    "acceptPrivacy": "Nimesoma na ninakubali",
+    "continue": "Kubali na endelea"
+  },
+  "blocked": {
+    "ageTitle": "Ufikiaji umekataliwa",
+    "age": "Umekataliwa ruhusa ya kuingia kwenye michezo hii kwa sababu una umri chini ya miaka 18.",
+    "suspendedTitle": "Akaunti yako imesimamishwa kwa muda",
+    "suspended": "Akaunti yako imesimamishwa kwa muda kwa sababu ya tabia inayokiuka miongozo ya jumuiya.",
+    "reasonHint": "Itafunguliwa yenyewe muda ukiisha.",
+    "appeal": "Ukiona ni kosa, tuma rufaa:",
+    "send": "Tuma rufaa",
+    "appealSent": "Rufaa yako imepokelewa na itakaguliwa hivi karibuni."
   },
   "legal": {
     "menu": "Kisheria",
@@ -141,23 +561,348 @@
     "app": "Programu",
     "account": "Akaunti",
     "sound": "Sauti",
+    "soundHint": "Sauti za kadi, kete, viatu na vigae",
     "reduceMotion": "Punguza michoro hai",
+    "reduceMotionHint": "Ni laini zaidi kwenye simu za zamani",
     "lightTheme": "Mandhari angavu",
+    "lightThemeHint": "Mandhari nyeusi ndiyo chaguo-msingi",
     "tips": "Vidokezo",
+    "tipsHint": "Kitufe cha vidokezo na mafunzo kwenye meza za mazoezi",
     "globalBanners": "Matangazo ya jumla",
+    "globalBannersHint": "Sherehe za siku ya kuzaliwa na mabango makubwa ya zawadi",
     "pranks": "Miitikio ya utani",
-    "delete": "Futa akaunti yangu"
+    "pranksHint": "Ikiwa imezimwa, hakuna anayeweza kukutumia miitikio ya mizaha",
+    "piLinked": "Imeunganishwa kwenye akaunti ya Pi: {{name}}",
+    "guestNote": "Unacheza kama mgeni. Kuingia kwa Pi kutafunguka programu itakapozinduliwa rasmi kwenye Pi.",
+    "delete": "Futa akaunti yangu",
+    "deleteWarn": "Ombi lako linashughulikiwa ndani ya siku 30 na unaweza kulighairi wakati huo. Chipsi, almasi, beji na marafiki hufutwa kabisa.",
+    "deleteConfirm": "Ndiyo, futa",
+    "deletePending": "Ombi lako la kufuta limepokelewa na litakamilishwa ndani ya siku 30.",
+    "deleteCancel": "Ghairi ombi la kufuta",
+    "publicLinks": "Kiungo cha umma:"
+  },
+  "privacy": {
+    "title": "Faragha",
+    "friendReq": "Nani anaweza kunitumia maombi ya urafiki?",
+    "req_all": "Kila mtu",
+    "req_fof": "Marafiki wa marafiki",
+    "req_none": "Hakuna mtu",
+    "hideOnline": "Ficha hali yangu ya mtandaoni",
+    "hideOnlineHint": "Hutatoonekana kwenye orodha za wachezaji wa vyumba",
+    "hideChips": "Ficha salio langu la chipsi",
+    "hideChipsHint": "Salio lako limefichwa kwenye kadi yako ya mchezaji",
+    "handWatch": "Marafiki wanaweza kutazama mkono wangu",
+    "handWatchHint": "Marafiki wanaotaka kujifunza wanaweza kutazama mchezo wako moja kwa moja",
+    "nickOnly": "Onyesha jina langu la utani pekee kwa wengine",
+    "nickOnlyHint": "Jina lako kamili linabaki kuwa la siri",
+    "birthdayBanner": "Jina linaweza kuonekana siku yangu ya kuzaliwa",
+    "birthdayBannerHint": "Unaonekana kwenye bango la sherehe za kimataifa",
+    "invites": "Mialiko ya meza",
+    "inv_all": "Kila mtu",
+    "inv_friends": "Marafiki pekee",
+    "inv_none": "Imezimwa",
+    "invitesHint": "Ikiwa imezimwa, hakuna anayeweza kukualika kwenye meza; unaonekana kama \"mialiko imezimwa\" katika orodha za mialiko."
   },
   "chat": {
     "title": "Gumzo",
+    "table": "Mazungumzo ya meza",
+    "lobby": "Mazungumzo ya kushawishi",
+    "salon": "Mazungumzo ya chumba cha {{salon}}",
+    "spectators": "Mazungumzo ya watazamaji",
+    "open": "Fungua mazungumzo",
+    "empty": "Bado hakuna ujumbe. Salimia kwanza!",
     "placeholder": "Andika ujumbe…",
     "send": "Tuma",
-    "empty": "Bado hakuna ujumbe. Salimia kwanza!",
-    "translate": "Tafsiri"
+    "readOnly": "Watazamaji hawawezi kuandika kwenye mazungumzo ya mchezo.",
+    "translate": "Tafsiri",
+    "noTranslate": "Tafsiri haipatikani kwa sasa.",
+    "err": {
+      "muted": "Mazungumzo yako yamezimwa kwa muda.",
+      "slow": "Punguza kasi kidogo.",
+      "length": "Ujumbe ni mrefu sana.",
+      "channel": "Huwezi kuandika kwenye mazungumzo haya.",
+      "failed": "Ujumbe haukuweza kutumwa."
+    },
+    "emoji": "Emoji",
+    "sendGift": "Tuma zawadi",
+    "profile": "Wasifu"
+  },
+  "card": {
+    "title": "Kadi ya mchezaji",
+    "verified": "Pioneer aliyethibitishwa",
+    "hiddenFlag": "Nchi imefichwa",
+    "online": "Mtandaoni",
+    "offline": "Nje ya mtandao",
+    "fairPlay": "Mchezo wa haki {{n}}",
+    "won": "Ameshinda",
+    "lost": "Amepoteza",
+    "topGifts": "Zawadi zilizopokelewa zaidi",
+    "addFriend": "Ongeza rafiki",
+    "requestSent": "Ombi limetumwa",
+    "accept": "Kubali",
+    "friends": "Marafiki",
+    "message": "Ujumbe",
+    "msgNeedsFriend": "Unahitaji kuwa marafiki ili kutuma ujumbe.",
+    "gift": "Zawadi / mwitikio",
+    "invite": "Alika kwenye meza",
+    "invited": "Mwaliko umetumwa.",
+    "block": "Zuia",
+    "unblock": "Ondoa kizuizi",
+    "report": "Ripoti",
+    "err": {
+      "blocked": "Huwezi kuingiliana na mchezaji huyu.",
+      "closed": "Mchezaji huyu hapokei maombi ya urafiki.",
+      "fof": "Mchezaji huyu anakubali maombi kutoka kwa marafiki wa marafiki pekee.",
+      "toomany": "Una maombi mengi sana yanayosubiri.",
+      "norequest": "Ombi halikupatikana.",
+      "slow": "Tafadhali subiri kidogo.",
+      "failed": "Kitendo kimeshindwa.",
+      "notHost": "Mmiliki wa meza pekee ndiye anayeweza kutuma mialiko."
+    }
+  },
+  "report": {
+    "title": "Ripoti {{name}}",
+    "note": "Maelezo mafupi (si lazima)",
+    "send": "Tuma ripoti",
+    "private": "Ripoti yako ni ya siri; mchezaji mwingine haambiwi kamwe ni nani aliyemripoti. Ujumbe husika huambatishwa moja kwa moja kama ushahidi.",
+    "safety": "Ikiwa unajisikia upo katika hatari kubwa, tafadhali piga simu namba yako ya dharura ya hapa nchini mara moja.",
+    "thanks": "Asante. Ripoti yako itakaguliwa.",
+    "limited": "Kuripoti kwako kumezuiwa kwa muda.",
+    "cat": {
+      "sexual_harassment": "Unyanyasaji wa kijinsia au shambulio",
+      "sexual_abuse": "Unyanyasaji wa kijinsia",
+      "minor_inappropriate": "Tabia zisizofaa kwa mtoto",
+      "underage": "Mtumiaji huyu anaonekana kuwa chini ya miaka 18",
+      "threat": "Tishio",
+      "blackmail": "Utoaji rushwa / blackmail",
+      "fraud": "Hila / Udanganyifu",
+      "hate": "Maneno ya chuki",
+      "insult": "Matukano / Tusi",
+      "cheating": "Kudanganya",
+      "photo": "Picha isiyofaa",
+      "other": "Nyingine"
+    }
+  },
+  "gift": {
+    "title": "Zawadi kwa ajili ya {{name}}",
+    "note": "Almasi zinatumika; mpokeaji hapokei almasi wala chipsi.",
+    "cardNote": "Ujumbe mfupi (si lazima)",
+    "sent": "Zawadi yako imetumwa kwa {{name}}!",
+    "tab": {
+      "treat": "Vitu vya kula",
+      "love": "Upendo",
+      "show": "Maonyesho",
+      "prank": "Mizaha",
+      "birthday": "Siku ya kuzaliwa"
+    },
+    "err": {
+      "noGems": "Huna almasi za kutosha.",
+      "slow": "Unaweza kumtumia mchezaji yule yule kila baada ya sekunde 10.",
+      "noPranks": "Mchezaji huyu amezima miitikio ya mizaha.",
+      "blocked": "Huwezi kutuma zawadi kwa mchezaji huyu.",
+      "between": "Unapotazama mkono unaweza kutuma zawadi kati ya mikono.",
+      "failed": "Imeshindikana kutuma."
+    },
+    "tea": "Chai",
+    "coffee": "Kahawa",
+    "water": "Maji",
+    "cocoa": "Chokoleti ya moto",
+    "juice": "Juisi ya matunda",
+    "lemonade": "Limonadi",
+    "cookie": "Kuki",
+    "icecream": "Aiskrimu",
+    "chocolate": "Chokoleti",
+    "cake": "Keki",
+    "pizza": "Kipande cha piza",
+    "fruit": "Sahani ya matunda",
+    "caketray": "Trayi ya keki",
+    "rose": "Waridi",
+    "heart": "Moyo",
+    "applause": "Makofi",
+    "bravo": "Beji ya vizuri sana",
+    "bouquet": "Buketi ya maua",
+    "medal": "Medali",
+    "trophy": "Kombe",
+    "fireworks": "Fataki",
+    "crown": "Taji",
+    "diamondShow": "Onyesho la almasi",
+    "punch": "Glovu ya ndondi",
+    "pillow": "Vita vya mito",
+    "tomato": "Nyanya",
+    "splash": "Maji ya kuruka",
+    "zzz": "Zzz za usingizi",
+    "turtle": "Kobe",
+    "clock": "Haya, cheza!",
+    "rooster": "Jogoo",
+    "bdayCard": "Kadi ya salamu yenye jina",
+    "bdayBalloons": "Kundi la baluni lenye jina",
+    "bdayCake": "Keki ya kuzaliwa yenye jina",
+    "bdayFlowers": "Buketi ya maua",
+    "bdayFireworks": "Fataki zenye jina",
+    "queenCrown": "Taji ya Malkia",
+    "kingCrown": "Taji ya Mfalme",
+    "goldThrone": "Kiti cha Enzi cha Dhahabu",
+    "starSky": "Anga lenye Nyota"
+  },
+  "friends": {
+    "tab": {
+      "friends": "Marafiki",
+      "requests": "Maombi",
+      "search": "Tafuta",
+      "lobby": "Lobi",
+      "invite": "Alika",
+      "blocked": "Waliozuiwa"
+    },
+    "none": "Bado huna marafiki. Gusa wachezaji unaokutana nao kwenye meza ili kuwaongeza.",
+    "inGame": "Yuko kwenye mchezo",
+    "incoming": "Maombi yanayoingia",
+    "outgoing": "Maombi yaliyotumwa",
+    "noRequests": "Hakuna maombi yanayosubiri.",
+    "decline": "Kataa",
+    "cancel": "Ghairi",
+    "searchPh": "Jina la utani au jina la Pi",
+    "search": "Tafuta",
+    "notFound": "Hakuna wachezaji waliopatikana.",
+    "noBlocked": " hujamzuia mtu yeyote.",
+    "birthdayToday": "Siku ya kuzaliwa leo: {{names}}",
+    "onlineList": "Mtandaoni",
+    "offlineList": "Nje ya mtandao",
+    "noneOnline": "Hakuna marafiki mtandaoni kwa sasa.",
+    "noneOffline": "Marafiki zako wote wako mtandaoni.",
+    "whereSalon": "Sebule ya {{salon}}",
+    "waitingAtTable": "anasubiri wachezaji",
+    "playing": "anacheza",
+    "whereSocial": "Kwenye ukurasa wa kijamii",
+    "whereHome": "Kwenye skrini ya nyumbani",
+    "seenMin": "alionekana dakika {{n}} zilizopita",
+    "seenHour": "alionekana saa {{n}} zilizopita",
+    "seenDay": "alionekana siku {{n}} zilizopita"
+  },
+  "dm": {
+    "blocked": "Huwezi kumtumia ujumbe mtu huyu."
+  },
+  "inbox": {
+    "title": "Sanduku la ujumbe",
+    "dms": "Ujumbe wa faragha",
+    "markAll": "Weka zote kuwa zimesomwa",
+    "deleteRead": "Futa zilizosomwa",
+    "deleteSel": "Futa zilizochaguliwa ({{n}})",
+    "delete": "Futa",
+    "select": "Chagua",
+    "empty": "Sanduku lako la ujumbe liko tupu.",
+    "official": "Tangazo rasmi",
+    "system": "Arifa",
+    "supportReply": "Jibu la usaidizi: {{topic}}",
+    "noFriends": "Ongeza marafiki kwanza ili kutuma ujumbe."
+  },
+  "invite": {
+    "how": "Shiriki nambari yako ya mwaliko. Rafiki yako anapoitumia wakati wa kuingia kwa mara ya kwanza na kumaliza michezo 5, unapata chipsi 2,000 + vito 5 na wao wanapata chipsi 2,000 (hadi zawadi 20 za mwaliko kwa mwezi).",
+    "share": "Shiriki",
+    "copied": "Imenakiliwa!",
+    "shareText": "Cheza Okey, Tavla na Pişti na mimi kwenye Ludora! Nambari yangu ya mwaliko: {{code}} {{link}}",
+    "enterCode": "Nambari ya mwaliko ya rafiki yako",
+    "use": "Tumia nambari",
+    "redeemed": "Nambari ya mwaliko imehifadhiwa. Zawadi yako itafika baada ya michezo 5!",
+    "mine": "Marafiki niliowakaribisha ({{n}} waliofanikiwa)",
+    "done": "Imetuzwa",
+    "progress": "Mirengo {{n}}/5",
+    "reward": "Zawadi yako ya mwaliko imefika!",
+    "err": {
+      "code": "Nambari si sahihi.",
+      "done": "Tayari umetumia nambari ya mwaliko.",
+      "late": "Nambari za mwaliko zinaweza kutumika ndani ya siku 7 za kwanza.",
+      "self": "Huwezi kutumia nambari yako mwenyewe."
+    }
+  },
+  "toast": {
+    "tableInvite": "{{name}} anakualika kwenye meza ya {{game}}",
+    "join": "Jiunge",
+    "watchInvite": "{{name}} anakualika utazame mkono wake",
+    "watch": "Tazama",
+    "tournamentMatch": "{{name}}: mechi yako ya mashindano imeanza!",
+    "go": "Nenda",
+    "gift": "{{name}} amekutumia {{gift}}",
+    "friendBirthday": "Leo ni siku ya kuzaliwa ya rafiki yako {{name}}!",
+    "newMessage": "Una ujumbe mpya",
+    "decline": "Kataa"
+  },
+  "celebrate": {
+    "title": "Hongera! Cheo chako cha {{game}}: {{title}}",
+    "level": "Umepanda ngazi: {{n}}!",
+    "achievement": "Mafanikio yamefunguliwa: {{name}}",
+    "season": "Umalizia msimu wa {{game}} katika nafasi ya #{{rank}}!",
+    "tournament": "Wewe ndiye bingwa wa mashindano!"
+  },
+  "banner": {
+    "birthday": "🎉 Leo ni siku ya kuzaliwa ya {{to}}! {{from}} ametuma {{gift}}.",
+    "gift": "{{from}} ametumia {{gift}} kwa {{to}}!",
+    "congrats": "pongeza"
+  },
+  "bday": {
+    "happy": "Heri ya kuzaliwa {{name}}!",
+    "frame": "Kadi yako maalum ya Siku ya Kuzaliwa na kofia ya sherehe viko kwenye wasifu wako leo.",
+    "today": "Siku ya kuzaliwa leo!",
+    "todayList": "Siku za kuzaliwa leo",
+    "gift": "Zawadi yako ya siku ya kuzaliwa: chipsi {{chips}} + vito {{gems}}"
   },
   "tasks": {
     "title": "Kazi",
-    "claim": "Chukua"
+    "daily": "Majukumu ya kila siku",
+    "claim": "Chukua",
+    "anyGame": "katika mchezo wowote",
+    "bonus": "Kamilisha zote tatu kwa +{{n}} kito.",
+    "vipExtra": "Wanachama wa VIP wanapata jukumu la nne.",
+    "resetIn": "inaweka upya baada ya saa {{h}} dk {{m}}",
+    "allDone": "Majukumu yote ya leo yamekamilika!"
+  },
+  "task": {
+    "play": "Cheza michezo {{n}} ({{game}})",
+    "win": "Shinda michezo {{n}} ({{game}})",
+    "pisti": "Fanya Pişti {{n}}",
+    "okeyFinish": "Maliza mara {{n}} kwa kutumia kigae cha joker",
+    "gift": "Tuma zawadi kwa rafiki(s) {{n}}",
+    "mars": "Fanya mars {{n}}",
+    "chat": "Andika jumbe {{n}}",
+    "friend": "Pata rafiki(s) mpya {{n}}"
+  },
+  "ach": {
+    "title": "Mafanikio",
+    "firstWin": {
+      "name": "Ushindi wa kwanza",
+      "desc": "Shinda mchezo wako wa kwanza"
+    },
+    "firstOkey": {
+      "name": "Bingwa wa joker",
+      "desc": "Maliza kwa kigae cha joker kwa mara ya kwanza"
+    },
+    "pisti10": {
+      "name": "Mwindaji wa Pişti",
+      "desc": "Fanya Pişti 10"
+    },
+    "mars5": {
+      "name": "Mtaalamu wa mars",
+      "desc": "Fanya mars 5 katika Tavla"
+    },
+    "gifts100": {
+      "name": "Moyo mkarimu",
+      "desc": "Tuma zawadi 100"
+    },
+    "countries7": {
+      "name": "Raia wa dunia",
+      "desc": "Cheza na wachezaji kutoka nchi 7 tofauti"
+    },
+    "games100": {
+      "name": "Mgeni wa kudumu wa Kahvehane",
+      "desc": "Cheza michezo 100"
+    },
+    "friends10": {
+      "name": "Kipepeo wa kijamii",
+      "desc": "Pata marafiki 10"
+    },
+    "allGames": {
+      "name": "Mtaalamu wa kila kitu",
+      "desc": "Cheza michezo yote minne mtandaoni"
+    }
   },
   "title": {
     "caylak": "Mgeni",
@@ -169,7 +914,1409 @@
     "ustat": "Gwiji",
     "efsane": "Hadithi"
   },
+  "badges": {
+    "preview": "Hakiki ya seti ya beji",
+    "general": "Cheo cha jumla",
+    "locked": "Imefungwa",
+    "earned": "Umepata beji hii!",
+    "left": "Ushindi {{n}} umesalia",
+    "season": "{{month}} · {{game}} · {{rank}}",
+    "top1": "Bingwa",
+    "top3": "Bora 3",
+    "top10": "Bora 10",
+    "top100": "Bora 100",
+    "trophy": "Kombe la mashindano ya {{game}}",
+    "invite": "Mialiko {{n}} iliyofanikiwa",
+    "club": "Klabu ya wiki #{{rank}}",
+    "loyal": "Mchezaji Mwaminifu wa Mwezi ({{month}})",
+    "bdaystar": "Nyota ya Siku ya Kuzaliwa",
+    "vipMonthly": "Zawadi ya kila mwezi ya VIP",
+    "cirak": "Beji ya kibarua",
+    "usta": "Beji ya ubingwa",
+    "efsane": "Hadithi"
+  },
+  "lb": {
+    "title": "Ubao wa wanaoongoza",
+    "season": "Msimu",
+    "week": "Kila wiki",
+    "all": "Wakati wote",
+    "daysLeft": "Siku {{n}}",
+    "seasonEnds": "Msimu unaisha baada ya siku {{n}}",
+    "seasonHow": "Alama za msimu zinatokana na michezo iliyoshindwa mwezi huu: Mwanzilishi 1, Wa kawaida 2, Bingwa 3, VIP 4 alama. Meza za roboti hazihesabiwi.",
+    "myRank": "Cheo chako: {{rank}} ({{n}})",
+    "empty": "Hakuna viwango bado. Kuwa wa kwanza!"
+  },
+  "club": {
+    "title": "Vilabu",
+    "search": "Tafuta vilabu",
+    "create": "Unda klabu (💎{{n}})",
+    "createTitle": "Klabu mpya",
+    "name": "Jina la klabu",
+    "emblem": "Nembo",
+    "desc": "Maelezo",
+    "openJoin": "Yeyote anaweza kujiunga",
+    "weekly": "Vilabu vya wiki",
+    "members": "Wanachama {{n}}/{{max}}",
+    "open": "Wazi",
+    "closed": "Kwa ombi",
+    "how": "Ushindi wa wanachama hupata alama kwa klabu. Mwishoni mwa wiki wanachama wote wa vilabu 3 bora hupata chipsi na beji ya klabu.",
+    "myClub": "#{{rank}} wiki hii · alama {{pts}}",
+    "weekRank": "Cheo cha wiki: {{rank}} · alama {{pts}}",
+    "join": "Jiunge",
+    "request": "Omba kujiunga",
+    "joined": "Umejiunga na klabu!",
+    "requested": "Ombi lako limetumwa.",
+    "already": "Uko tayari kwenye klabu.",
+    "full": "Klabu imejaa.",
+    "taken": "Jina hili limechukuliwa.",
+    "badName": "Jina haliruhusiwi.",
+    "gone": "Klabu haipatikani.",
+    "membersTab": "Wanachama",
+    "chat": "Mazungumzo ya klabu",
+    "requests": "Maombi ya kujiunga",
+    "promote": "Fanya naibu",
+    "demote": "Ondoa naibu",
+    "kick": "Ondoa",
+    "leave": "Ondoka kwenye klabu",
+    "tournament": "Unda mashindano ya klabu",
+    "weekReward": "Klabu yako imemaliza wiki ikiwa #{{rank}}!",
+    "role": {
+      "owner": "Rais",
+      "admin": "Naibu",
+      "member": "Mwanachama"
+    }
+  },
+  "tour": {
+    "title": "Mashindano",
+    "prizes": "Zawadi ni vikombe, beji na vyeo pekee; hakuna zawadi za pesa au za Pi.",
+    "create": "Unda mashindano",
+    "createBtn": "Unda",
+    "none": "Hakuna mashindano ya wazi kwa sasa.",
+    "join": "Jiunge",
+    "leave": "Ondoka",
+    "full": "Mashindano yamejaa.",
+    "clubOnly": "Mashindano haya ni kwa ajili ya wanachama wa klabu pekee.",
+    "clubAdminOnly": "Rais wa klabu au manaibu pekee ndio wanaoweza kuunda mashindano ya klabu.",
+    "name": "Jina la mashindano",
+    "players": "Wachezaji {{n}}",
+    "entry": "Kiingilio (vito)",
+    "free": "Bure",
+    "community": "Jamii (si lazima)",
+    "communityPh": "km. Jamii ya Pi ya Istanbul",
+    "clubOnlyOpt": "Klabu yangu tu",
+    "sponsor": "Biashara ya mfadhili (msimamizi)",
+    "clubTag": "Klabu",
+    "round": "Raundi {{n}}",
+    "goMatch": "Nenda kwenye mechi yangu",
+    "status": {
+      "open": "Usajili uko wazi",
+      "running": "Inaendelea",
+      "done": "Imemalizika",
+      "cancelled": "Imeyeyushwa"
+    },
+    "daily": "Kombe la kila siku",
+    "all": "Mashindano yote",
+    "dailyHint": "Bure kujiunga. Huanza wakati imejaa, bingwa hushinda chipsi {{n}}.",
+    "joined": " Umejiunga"
+  },
+  "spec": {
+    "masters": "Watazame mabingwa",
+    "none": "Hakuna meza za kutazama kwa sasa.",
+    "watch": "Tazama",
+    "watching": "Hali ya mtazamaji",
+    "watchingHand": "Unatazama mkono wa rafiki yako",
+    "inviteWatch": "Alika rafiki atazame mkono wangu",
+    "invite": "Alika",
+    "noOnlineFriends": "Hakuna marafiki mtandaoni.",
+    "err": {
+      "closed": "Meza hii imefungwa kwa watazamaji.",
+      "seated": "Wewe ni mchezaji kwenye meza hii.",
+      "tournament": "Kutazama mikono kumezimwa kwenye mashindano.",
+      "notseated": "Mchezaji hayupo mezani.",
+      "noperm": "Ruhusa ya mchezaji inahitajika ili kutazama mkono wake.",
+      "conflict": "Kutazama mkono kumezimwa kwa sababu rafiki yako mwingine yuko kwenye meza hii.",
+      "failed": "Imeshindikana kutazama."
+    }
+  },
+  "room": {
+    "players": "Wachezaji mezani",
+    "giftHint": "Gusa mchezaji ili kuona kadi yake, zawadi na miitikio.",
+    "birthday": "Leo ni siku ya kuzaliwa ya {{name}}!",
+    "titleUp": "{{name}} sasa ni {{game}} {{title}}!"
+  },
+  "shop": {
+    "tab": {
+      "gems": "Almasi",
+      "vip": "VIP",
+      "items": "Vipodozi",
+      "earn": "Pata chipsi",
+      "history": "Historia"
+    },
+    "gemsNote": "Almasi zinaweza kununuliwa kwa Pi pekee na zinatumika kwa ajili ya zawadi, vipodozi, VIP na kuingia kwenye mashindano. Zisitumike kamwe kama dau kwenye meza.",
+    "piSoon": "Malipo ya Pi yatafunguliwa programu itakapoidhinishwa kwenye Pi Network.",
+    "noChipSale": "Chipsi haziuzwi kamwe. Pata chipsi kwa kucheza, zawadi za kila siku na kutazama matangazo.",
+    "pack": {
+      "small": "Kifurushi kidogo",
+      "medium": "Kifurushi cha wastani",
+      "large": "Kifurushi kikubwa"
+    },
+    "memo": "Ludora almasi {{n}}",
+    "gemsAdded": "Almasi {{n}} zimeongezwa kwenye akaunti yako!",
+    "noGems": "Huna almasi za kutosha.",
+    "owned": "Tayari unayo hii.",
+    "vipPitch": "Ukiwa na VIP: chipsi zaidi kila siku, jina linalong'aa na kipodozi maalum cha kila mwezi!",
+    "vipActive": "Uanachama wako wa VIP uko hai · zimebakia siku {{n}}",
+    "vipPerk": {
+      "daily": "Zawadi ya kuingia kila siku ni chipsi 3,000 badala ya 1,000",
+      "badge": "Beji ya VIP na jina linalong'aa kwenye wasifu na meza",
+      "salon": "Ingia kwenye chumba cha VIP bila sharti la kiwango",
+      "cosmetic": "Kipodozi maalum cha VIP kila mwezi",
+      "task": "Jukumu la nne la kila siku"
+    },
+    "vipFair": "VIP haitoi faida yoyote ya kipekee mchezoni: kadi, kete na ulinganishaji ni sawa kwa kila mtu.",
+    "vipPlan": {
+      "week": "Ya kila wiki",
+      "month": "Ya kila mwezi"
+    },
+    "vipBought": "Uanachama wako wa VIP umeanza!",
+    "noAutoRenew": "Hakuna kujisasisha kiotomatiki; utakumbushwa siku 3 kabla haijaisha.",
+    "vipEnding": "VIP yako inaisha baada ya siku {{n}}",
+    "vipRenew": "Gusa ili kusasisha",
+    "slot": {
+      "frame": "Sura",
+      "table": "Mandhari ya meza",
+      "back": "Nyuma ya kadi",
+      "tile": "Mtindo wa kigae",
+      "emoji": "Emoji"
+    },
+    "equip": "Tumia",
+    "unequip": "Ondoa",
+    "equipped": "Inatumika sasa.",
+    "unequipped": "Imeondolewa.",
+    "bought": "Imenunuliwa!",
+    "cosmeticNote": "Vipodozi haviathiri kamwe matokeo ya mchezo.",
+    "earnPitch": "Tazama tangazo fupi la zawadi kwa hiari yako ili kupata chipsi. Hakuna matangazo ya lazima.",
+    "adsSoon": "Matangazo yenye zawadi yatafunguliwa programu itakapokubaliwa kwenye Mtandao wa Matangazo wa Pi.",
+    "adsLeft": "Matangazo {{left}} kati ya {{limit}} yamebaki leo.",
+    "adsTomorrow": "Umetumia matangazo ya leo — rudi kesho!",
+    "watchAd": "Tazama tangazo, pata chipsi {{n}}",
+    "adReward": "+{{n}} chipsi zilizopatikana!",
+    "makeup": "Jaza siku ya kalendar uliyokosa kwa kutazama tangazo (imebakia {{n}})",
+    "makeupDone": "Siku ya kalenda imejazwa!",
+    "nothingMissed": "Hujakosa siku yoyote mwezi huu.",
+    "ad": {
+      "closed": "Tangazo lilifungwa kabla halijaisha.",
+      "unavailable": "Hakuna matangazo kwa sasa, jaribu tena baadaye.",
+      "unsupported": "Matangazo yanaweza kutazamwa ndani ya Pi Browser pekee.",
+      "error": "Tangazo halikuweza kuonyeshwa."
+    },
+    "dailyHint": "Pia una zawadi yako ya kuingia kila siku na majukumu ya kila siku.",
+    "noHistory": "Hakuna ununuzi bado.",
+    "status": {
+      "created": "imeanza",
+      "approved": "Imethibitishwa",
+      "completed": "Imekamilika",
+      "cancelled": "Imeyeyushwa",
+      "failed": "Imeshindikana"
+    }
+  },
+  "cos": {
+    "frame_neon": "Sura ya neon",
+    "frame_ocean": "Sura ya bahari",
+    "frame_leaf": "Sura ya jani",
+    "frame_royal": "Sura ya kifalme",
+    "frame_bronze": "Sura ya shaba",
+    "frame_silver": "Sura ya fedha",
+    "frame_gold": "Sura ya dhahabu",
+    "frame_animated": "Sura yenye michoro",
+    "frame_birthday": "Sura ya siku ya kuzaliwa",
+    "back_ocean": "Sehemu ya nyuma ya kadi ya bahari",
+    "back_sunset": "Sehemu ya nyuma ya kadi ya machweo",
+    "back_geo": "Sehemu ya nyuma ya kadi ya kijiometri",
+    "back_forest": "Sehemu ya nyuma ya kadi ya msitu",
+    "tile_marble": "Vigae vya marumaru",
+    "tile_night": "Vigae vya usiku",
+    "table_navy": "Meza ya bluu bahari",
+    "table_burgundy": "Meza ya divai nyekundu",
+    "table_wood": "Meza ya mbao",
+    "table_master": "Meza ya bwana",
+    "emoji_fun": "Emoji za kufurahisha",
+    "emoji_food": "Emoji za chakula kitamu",
+    "emoji_sport": "Emoji za michezo",
+    "table_night": "Meza ya usiku wa manane",
+    "table_gold": "Meza ya VIP ya dhahabu",
+    "back_gold": "Sehemu ya nyuma ya kadi ya dhahabu",
+    "tile_pearl": "Vigae vya lulu",
+    "table_sedef": "Meza ya vigae vya lulu",
+    "frame_pass": "Sura ya Iznik (Pasi ya Msimu)",
+    "back_pass": "Sehemu ya nyuma ya kadi ya Iznik (Pasi ya Msimu)",
+    "table_pass": "Meza ya Iznik (Pasi ya Msimu)"
+  },
+  "help": {
+    "title": "Msaada",
+    "tab": {
+      "rules": "Jinsi ya kucheza",
+      "faq": "Maswali yanayoulizwa mara kwa mara",
+      "support": "Msaada"
+    },
+    "scoring": "Ufungaji",
+    "replayTutorial": "Onyesha mafunzo tena",
+    "tutorialReset": "Mafunzo yataonyeshwa tena katika mchezo wako ujao.",
+    "searchFaq": "Tafuta maswali…",
+    "noResults": "Hakuna matokeo."
+  },
+  "support": {
+    "topic": {
+      "label": "Mada",
+      "payment": "Tatizo la malipo",
+      "bug": "Hitilafu",
+      "account": "Akaunti",
+      "birthday": "Mabadiliko ya siku ya kuzaliwa",
+      "appeal": "Rufaa",
+      "other": "Nyingine"
+    },
+    "placeholder": "Eleza tatizo kwa ufupi…",
+    "screenshot": "Picha ya skrini (hiari)",
+    "send": "Tuma",
+    "sent": "Ombi lako limepokelewa. Jibu litafika kwenye sanduku lako la ujumbe.",
+    "slow": "Maombi mengi sana — tafadhali jaribu tena baadaye.",
+    "replyNote": "Majibu yanafika kwenye sanduku lako la ujumbe la ndani ya programu."
+  },
+  "tutorial": {
+    "next": "Ijayo",
+    "skip": "Ruka",
+    "start": "Anza kucheza",
+    "pisti": [
+      "Karibu kwenye Pişti! Lengo ni kukamata kadi kutoka katikati na kupata alama.",
+      "Cheza kadi yenye thamani sawa na kadi ya juu kabisa katikati ili kuchukua rundo lote.",
+      "Jeki (J) daima huchukua rundo.",
+      "Kama kuna kadi moja tu katikati na ukaichukua kwa kadi inayofanana, hiyo ni PİŞTI: alama 10! Jeki kwa Jeki ni 20.",
+      "Umekwama? Gusa kitufe cha 💡 Kidokezo kilicho chini kushoto."
+    ],
+    "tavla": [
+      "Karibu kwenye Tavla (backgammon)! Leta pulu zako zote nyumbani na uziondoe.",
+      "Katika zamu yako gusa kadi ili kurusha; nafasi zinazoweza kuchezwa zinawaka.",
+      "Gusa pulu, kisha gusa sehemu iliyoangaziwa. Jozi zinakupa hatua nne.",
+      "Pulu moja inaweza kupigwa na kutumwa kwenye upau; lazima uirudishe kwanza.",
+      "Maliza kabla ya mpinzani wako kuondoa pulu yoyote ili kupata MARS (gammon): alama mbili!"
+    ],
+    "okey": [
+      "Karibu kwenye Okey! Panga tiles 14 katika mfululizo na makundi, kisha maliza kwa kutupa tile yako ya 15.",
+      "Mfululizo: namba zinazofuatana za rangi moja (5-6-7). Kundi: namba moja, rangi tofauti (9-9-9).",
+      "Tile ya okey ni joki: moja juu ya tile ya kiashiria.",
+      "Katika zamu yako chora kutoka katikati au chukua tile iliyotupwa na jirani yako wa kushoto, kisha tupa moja.",
+      "Buruta tiles kupanga istaka yako, au tumia vitufe vya “Panga mfululizo” / “Panga jozi”."
+    ],
+    "okey101": [
+      "Karibu kwenye 101 Okey! Ufunguzi wako wa kwanza unahitaji melds zenye jumla ya angalau alama 101, au angalau jozi 5.",
+      "Baada ya kufungua unaweza kuongeza tiles kwenye melds kwenye meza.",
+      "Tiles zilizobaki mkononi mwako zinahesabika kama alama za adhabu; alama ya chini zaidi inashinda.",
+      "Kumaliza na tile ya okey kunaongeza alama mara mbili.",
+      "Umekwama? Gusa kitufe cha 💡 Kidokezo."
+    ],
+    "batak": [
+      "Karibu kwenye Batak! Kwanza mnada unakuja: nadhani ni mikono mingapi unaweza kuchukua na uweke dau 5–13, au pita.",
+      "Mtu mwenye dau la juu zaidi anachagua koz. Koz inashinda suti nyingine zote.",
+      "Lazima ufuate suti na kushinda meza ukiweza. Kadi zinazoweza kuchezwa zinang'aa.",
+      "Fanya dau lako na utapata alama za mikono uliyochukua; ukikosa unapoteza dau.",
+      "Umekwama? Gusa kitufe cha 💡 Kidokezo kilicho chini kushoto."
+    ],
+    "poker": [
+      "Karibu kwenye Poker! Fanya mkono bora wa kadi 5 kutoka kwa kadi zako 2 na kadi 5 zinazoshirikiwa.",
+      "Katika zamu yako tumia vitufe hapa chini: Kunjja, Angalia/Wito, Ongeza dau au All-In.",
+      "Gusa Ongeza dau ili kuchagua dau lako kwa upau wa kuteleza.",
+      "Ona viwango vya mkono kwa kitufe cha ?. Umekwama? 💡 Kidokezo kinakuambia nafasi zako."
+    ]
+  },
+  "hint": {
+    "button": "Kidokezo",
+    "wait": "Sio zamu yako bado, tafadhali subiri.",
+    "pistiNow": "Fanya PİŞTI na {{card}}!",
+    "pistiTake": "Chukua rundo na {{card}}.",
+    "pistiJack": "Chagia rundo na {{card}} (Jeki).",
+    "pistiSafe": "Kucheza {{card}} kunaonekana kuwa salama.",
+    "tavlaRoll": "Rushia zao.",
+    "tavlaNoMove": "Hakuna hatua za kisheria na zao hili; zamu yako itapita.",
+    "tavlaMove": "Hatua zilizopendekezwa: {{moves}}",
+    "tavlaHit": "Piga mpinzani: {{moves}}",
+    "tavlaOff": "Ondoa pulu: {{moves}}",
+    "okeyPile": "Chora kutoka kwa rundo la katikati.",
+    "okeyTake": "Chukua tile iliyotupwa na jirani yako — inakusaidia.",
+    "okeyDiscard": "Tupa tile hii: {{tile}}",
+    "okeyFinish": "Mkono wako uko tayari! Maliza kwa kutupa {{tile}}.",
+    "o101Draw": "Chora kutoka kwa rundo.",
+    "o101Take": "Chukua tile ya pembeni; inakusaidia kufungua.",
+    "o101Open": "Unaweza kufungua mkono wako (101+).",
+    "o101OpenPairs": "Unaweza kufungua na jozi.",
+    "o101Lay": "Weka meld mpya.",
+    "o101Attach": "Ongeza tile kwenye meld kwenye meza.",
+    "o101Discard": "Tupa tile hii: {{tile}}",
+    "o101Think": "Ondoa tiles zako za juu zaidi za pekee.",
+    "batakBid": "Mkono wako unaonekana mzuri kwa dau la {{n}}.",
+    "batakPass": "Kuweka dau na mkono huu ni hatari; pita.",
+    "batakTrump": "Suti yako yenye nguvu zaidi ni {{suit}}; ifanye iwe koz.",
+    "batakCard": "Jaribu kucheza {{card}}.",
+    "poker_fold": "Takriban {{p}}% ya kushinda; kuitisha ni ghali sana, kunjja.",
+    "poker_check": "Takriban {{p}}% ya kushinda; angalia na usubiri.",
+    "poker_call": "Takriban {{p}}% ya kushinda; inastahili wito.",
+    "poker_raise": "Takriban {{p}}% ya kushinda; ongeza ili kukuza poti.",
+    "poker_allin": "Takriban {{p}}% ya kushinda; wakati mzuri wa kwenda All-In."
+  },
+  "faq": {
+    "chips": {
+      "q": "Chips ni nini na nazipataje?",
+      "a": "Chips ni kitengo cha burudani ndani ya mchezo. Unazipata kupitia bonasi ya kukaribishwa, zawadi ya kuingia kila siku, majukumu, matangazo yaliyozawadiwa, vyeo na zawadi za msimu. Viingilio vya meza vinatumia chips."
+    },
+    "gems": {
+      "q": "Almasi ni nini?",
+      "a": "Almasi zinaweza kununuliwa tu kwa Pi na zinatumika kwa zawadi, vipodozi, VIP na kuingia kwenye mashindano. Haziwezi kamati kutumiwa kama dau au kubadilishwa kuwa chips."
+    },
+    "noBuyChips": {
+      "q": "Naweza kununua chips?",
+      "a": "Hapana. Chips haziwezi kununuliwa kamati, kubadilishwa kuwa Pi au fedha, au kuhamishwa kati ya wachezaji. Hakuna kamari katika Ludora."
+    },
+    "vip": {
+      "q": "VIP inanipa nini?",
+      "a": "Zawadi ya kuingia kila siku ya chips 3,000, beji ya VIP na jina linalong'aa, kuingia kwenye chumba cha VIP bila hitaji la kiwango, kipodozi maalum cha kila mwezi na jukumu la nne la kila siku. Hakuna faida ya ndani ya mchezo."
+    },
+    "calendar": {
+      "q": "Kalenda ya kuingia kila siku inafanya kazi vipi?",
+      "a": "Kila siku unayoingia mwezi huo inakupeleka siku moja mbele; kukosa siku hakuiweki upya. Vifua vinasubiri siku ya 7, 14, 21 na 28. Hadi mara 3 kwa mwezi unaweza kujaza siku uliyokosa kwa tangazo."
+    },
+    "titles": {
+      "q": "Vyeo vinafanya kazi vipi?",
+      "a": "Unapanda kutoka Rookie hadi Legend katika kila mchezo kulingana na michezo uliyoshinda. Vyeo ni vya kudumu; meza za bot na ushindi mwingi wa kurudia dhidi ya wachezaji wale wale havihesabiwi."
+    },
+    "friends": {
+      "q": "Ninawezaje kuongeza marafiki?",
+      "a": "Gusa mchezaji kwenye meza au chumba na uchague “Ongeza rafiki”, au umtafute kwa jina la utani katika Jamii > Tafuta. Ujumbe ni kati ya marafiki pekee."
+    },
+    "report": {
+      "q": "Ninawezaje kumripoti mtu?",
+      "a": "Gusa “Ripoti” kwenye kadi ya mchezaji na uchague kategoria. Ripoti ni siri; ujumbe husika unaunganishwa moja kwa moja kama ushahidi."
+    },
+    "block": {
+      "q": "Inakuwaje ninapomzuia mtu?",
+      "a": "Hawawezi kukutumia ujumbe, maombi ya urafiki au zawadi, kukaa kwenye meza yako au kuona maelezo ya wasifu wako."
+    },
+    "delete": {
+      "q": "Ninawezaje kufuta akaunti yangu?",
+      "a": "Mipangilio > Akaunti > “Futa akaunti yangu”. Inakamilishwa ndani ya siku 30 na unaweza kughairi wakati huo."
+    },
+    "bots": {
+      "q": "Bots ni nini?",
+      "a": "Ikiwa wachezaji wa kutosha hawatajiunga na meza ndani ya dakika 2, wachezaji wa kompyuta wanajaza viti vitupu. Bots huwekwa lebo “Bot” kila wakati."
+    },
+    "disconnect": {
+      "q": "Ikiwa muunganisho wangu utakatika?",
+      "a": "Una sekunde 60 kurudi; wakati wako ukiisha hatua yako inafanywa kiotomatiki, kisha bot inachukua kiti chako na alama yako ya uchezaji wa haki inashuka."
+    },
+    "age": {
+      "q": "Kuna kikomo cha umri?",
+      "a": "Ndiyo, Ludora ni kwa ajili ya miaka 18 na kuendelea pekee. Kuingia ni kwa akaunti ya Pi; hatuwahi kuuliza tarehe yako ya kuzaliwa."
+    },
+    "pi": {
+      "q": "Ninawezaje kuingia na Pi?",
+      "a": "Fungua programu katika Pi Browser na uguse “Ingia na Pi”. Maendeleo yako ya mgeni yameunganishwa na akaunti yako ya Pi."
+    },
+    "ads": {
+      "q": "Je, lazima nitazame matangazo?",
+      "a": "Hapana. Kuna matangazo tu yaliyozawadiwa unayochagua kutazama; kila moja inatoa chips, hadi 20 kwa siku."
+    },
+    "season": {
+      "q": "Msimu ni nini?",
+      "a": "Kila mwezi kuna ubao wa wanaoongoza wa msimu kwa kila mchezo. Mwishoni mwa mwezi 100 bora wanapata beji ya msimu na chips; vyeo haviathiriwi."
+    },
+    "clubs": {
+      "q": "Vilabu vinafanya kazi vipi?",
+      "a": "Unda au jiunge na klabu ya hadi watu 30. Ushindi wa wanachama hupata alama za klabu; vilabu 3 bora vya wiki vinapata zawadi."
+    },
+    "tournaments": {
+      "q": "Ninawezaje kujiunga na mashindano?",
+      "a": "Jiunge na mashindano ya wazi kutoka kwenye skrini ya Mashindano. Yatakapojaa, mfumo huunda michuano kiotomatiki. Zawadi ni makombe, beji na vyeo."
+    },
+    "spectate": {
+      "q": "Je, ninaweza kutazama meza?",
+      "a": "Ndiyo, kupitia “Tazama mabingwa” au kutoka kwenye meza ya rafiki. Ili kuona mkono wa rafiki unahitaji ruhusa yake."
+    },
+    "birthday": {
+      "q": "Nini hutokea kwenye siku yangu ya kuzaliwa?",
+      "a": "Ukiweka siku na mwezi wako kwenye wasifu wako, asubuhi ya siku yako ya kuzaliwa utapata chipsi na vito vya zawadi pamoja na taji maalum na kofia ya sherehe kwa saa 24."
+    },
+    "invite": {
+      "q": "Zawadi ya mwaliko ni nini?",
+      "a": "Rafiki yako akijiunga kwa kutumia nsimbo yako na kukamilisha michezo 5, unapata chipsi 2,000 + vito 5 na yeye anapata chipsi 2,000."
+    }
+  },
+  "rules": {
+    "pisti": {
+      "intro": "Pişti ni mchezo wa kukusanya kadi unaochezwa na staha ya kadi 52 na wachezaji 2 au 4 (4 wanaweza kucheza kwa timu).",
+      "steps": [
+        "Kuanzoni kadi 4 zimewekwa katikati huku ya juu ikiwa imetazama juu; kila mchezaji anapewa kadi 4.",
+        "Wachezaji hucheza kadi moja kwa zamu. Ikiwa inalingana na thamani ya kadi ya juu katikati, rundo lote linachukuliwa.",
+        "Vali (J) daima huchukua rundo.",
+        "Kuchukua kadi moja yenye thamani inayofanana ni Pişti (alama 10); Vali kwa Vali ni alama 20.",
+        "Mikono inapoisha, kadi 4 mpya zinagawanywa; staha inapoisha, mchezaji wa mwisho aliyekamata huchukua kadi zilizobaki.",
+        "Idadi ya michezo huchaguliwa meza inapoundwa (mikono 1, 3, 5, 9 au 13); alama ya juu zaidi baada ya mkono wa mwisho inashinda."
+      ],
+      "scoring": [
+        [
+          "Kila A",
+          "1"
+        ],
+        [
+          "Kila Vali",
+          "1"
+        ],
+        [
+          "10 ya Almasi",
+          "3"
+        ],
+        [
+          "2 ya Makofi",
+          "2"
+        ],
+        [
+          "Kadi nyingi zaidi",
+          "3"
+        ],
+        [
+          "Pişti",
+          "10"
+        ],
+        [
+          "Pişti ya Vali kwa Vali",
+          "20"
+        ]
+      ]
+    },
+    "tavla": {
+      "intro": "Tavla ni mchezo wa mashindano wa wachezaji wawili wenye vete 15 kila mmoja na kete mbili.",
+      "steps": [
+        "Kete hutupwa kwa usalama kwenye seva; nambari pacha hutoa hatua nne.",
+        "Vete husogea kulingana na nambari zilizotoka; huwezi kutua kwenye nafasi yenye vete mbili au zaidi za mpinzani.",
+        "Vete moja inaweza kupigwa na kutumwa kwenye upau; lazima irudi kuingia kabla ya hatua zingine.",
+        "Vete zako zote zikiwa nyumbani unaanza kuziondoa.",
+        "Kama hakuna hatua inayowezekana zamu yako inapita kiotomatiki.",
+        "Urefu wa mechi huchaguliwa meza inapoundwa (alama 1, 3, 5, 9 au 13)."
+      ],
+      "scoring": [
+        [
+          "Ushindi wa kawaida",
+          "alama 1"
+        ],
+        [
+          "Mars (mpingani hakutoa vete yoyote)",
+          "alama 2"
+        ]
+      ]
+    },
+    "okey": {
+      "intro": "Okey inachezwa na wachezaji 4 wenye vigae 106: rangi 4, seti mbili za 1–13 na vigae 2 vya uongo vya okey.",
+      "steps": [
+        "Jiwe la kiashiria linafunguliwa juu; jiwe lililo juu yake ndilo okey na hufanya kazi kama jota. Okey za uongo husimama badala ya jiwe la okey.",
+        "Kila mchezaji anapewa mawe 14 (anayeanza 15).",
+        "Kwa zamu unachota kutoka katikati au unachukua jiwe lililotupwa na jirani yako wa kushoto, kisha unatupa jiwe moja.",
+        "Mkono wako ukiwa na mfululizo (rangi moja, zinazofuatana) na makundi (namba moja, rangi tofauti), tupa jiwe lako la mwisho ili kumaliza.",
+        "Unaweza pia kumaliza kwa jozi 7.",
+        "Kuonyesha kiashiria katika duru ya kwanza kunakupa bonasi.",
+        "Kila mtu anaanza na alama 20. Mchezo unaisha wakati idadi ya mikono iliyochaguliwa (1, 3, 5, 9 au 13) inapochezwa au mchezaji anapofikia 0; alama ya juu zaidi inashinda."
+      ],
+      "scoring": [
+        [
+          "Kumaliza kawaida",
+          "Wapinzani -2"
+        ],
+        [
+          "Kumaliza na okey",
+          "Wapinzani -4"
+        ],
+        [
+          "Kumaliza na jozi",
+          "Wapinzani -4"
+        ],
+        [
+          "Jozi + kumaliza na okey",
+          "Wapinzani -8"
+        ],
+        [
+          "Kuonyesha kiashiria",
+          "Wapinzani -1"
+        ]
+      ]
+    },
+    "canak": {
+      "intro": "Çanak Okey inatumia sheria za jadi za okey, pamoja na chungu chenye kizidishi katikati ambacho kinakua kadri mikono inavyoendelea.",
+      "steps": [
+        "Mwanzoni mwa kila mkono kila mtu anaweka hisa moja kwenye chungu.",
+        "Kumaliza kwa kutupa okey au kwa jozi kunapasua chungu na kuchukua yote.",
+        "Baada ya kumaliza kawaida au rundo tupu, chungu huhamishiwa duru inayofuata na kizidishi huongezeka (hadi ×5).",
+        "Yeyote anayepasua chungu huchukua hisa × (kizidishi − 1) kutoka kwa kila mpinzani.",
+        "Kutupa okey kunagharimu hisa moja kwenye chungu.",
+        "Mchezo unaisha wakati mtu anaposhuka hadi alama 0; mchezaji aliye na chipsi nyingi zaidi anashinda.",
+        "Kila kitu kingine ni sawa na okey ya kawaida."
+      ],
+      "scoring": [
+        [
+          "Kumaliza kwa okey",
+          "Chungu + bonasi ya kizidishi"
+        ],
+        [
+          "Kumaliza kwa jozi",
+          "Chungu + bonasi ya kizidishi"
+        ],
+        [
+          "Jozi + okey",
+          "Pamoja na hisa 1 kutoka kwa kila mpinzani"
+        ],
+        [
+          "Okey ya rangi",
+          "Ushindi ×2"
+        ],
+        [
+          "Kiashiria",
+          "Nusu ya chungu"
+        ],
+        [
+          "Kutupa okey",
+          "Hisa 1 ndani ya chungu"
+        ]
+      ]
+    },
+    "okey101": {
+      "intro": "101 Okey inachezwa na wachezaji 4 (peke yao au timu) wakiwa na mawe 106; lengo ni kumaliza na alama chache zaidi za adhabu.",
+      "steps": [
+        "Kiashiria na okey vimewekwa; okey hufanya kazi kama jota.",
+        "Ufunguzi wako wa kwanza lazima uwe na jumla ya angalau alama 101, au uwe na angalau jozi 5.",
+        "Baada ya kufungua, unaweza kuongeza vigae kwenye seti zako na za wapinzani.",
+        "Kigae kilichochukuliwa kutoka pembeni lazima kitumike katika zamu hiyo hiyo.",
+        "Mchezaji anayemaliza mkono wake hushinda mkono; vigae vilivyobaki mikononi vinageuka kuwa alama za adhabu.",
+        "Jedwali la alama huonyeshwa baada ya kila mkono; idadi ya mikono iliyochaguliwa (1, 3, 5, 9 au 13) inapokamilika, jumla ya chini zaidi hushinda.",
+        "Kutupa kigae kinachofaa kwenye seti iliyo mezani (isipokuwa kigae chako cha kumalizia) au okey hugharimu alama 101 za adhabu, iwe umefungua au hujaifungua.",
+        "Kwenye meza za usaidizi, vigae vinavyoweza kuchezwa huwaka kijani, seti zinazoweza kuwekwa huwaka dhahabu na utupaji hatari huuliza kwanza. Meza zisizo na usaidizi hazina maonyo."
+      ],
+      "scoring": [
+        [
+          "Mchezaji anayemaliza",
+          "-101"
+        ],
+        [
+          "Hajawahi kufungua",
+          "+202"
+        ],
+        [
+          "Amefungua, vigae vimebaki mkononi",
+          "Jumla ya vigae"
+        ],
+        [
+          "Maliza na okey",
+          "Alama ×2"
+        ],
+        [
+          "Maliza kwa jozi au kwa mpigo mmoja",
+          "Alama ×2"
+        ]
+      ]
+    },
+    "batak": {
+      "intro": "Batak ya Mnada huchezwa na wachezaji wanne, kila mtu kwa ajili yake mwenyewe. Shinda mnada na ufaulu, au mwangushe mnada.",
+      "steps": [
+        "Kila mtu anapata kadi 13; minada huanzia 5 hadi 13.",
+        "Kila mchezaji anazungumza mara moja: mnada wa juu zaidi au Pasi.",
+        "Mtoa mnada huchagua koz na kuanzisha mchezo.",
+        "Fuata rangi na ushinde meza ikiwa unaweza.",
+        "Huna kadi ya rangi hiyo? Tupa koz; koz haziwezi kuchezwa hadi zivunjwe.",
+        "Kadi kubwa zaidi au koz kubwa zaidi hushinda hila."
+      ],
+      "scoring": [
+        [
+          "Kufanikisha mnada",
+          "+ hila zilizochukuliwa"
+        ],
+        [
+          "Kukosa mnada",
+          "− mnada"
+        ],
+        [
+          "Wachezaji wengine",
+          "+ hila zilizochukuliwa"
+        ],
+        [
+          "Mwisho wa mchezo",
+          "Jumla ya juu zaidi hushinda"
+        ]
+      ]
+    },
+    "poker": {
+      "intro": "Texas Hold'em: tengeneza mkono bora kutoka kwa kadi 2 zilizofichwa na kadi 5 zinazoshirikiwa, au fanya kila mtu mwingine apige pasi.",
+      "steps": [
+        "Vipofu vidogo na vikubwa huwekwa upande wa kushoto wa muuzaji.",
+        "Kadi 2 zilizofichwa kila mmoja; duru ya kwanza ya kamari.",
+        "Flop: kadi 3 zinazoshirikiwa, duru ya kamari.",
+        "Turn: kadi ya 4, duru ya kamari.",
+        "River: kadi ya 5, duru ya mwisho ya kamari.",
+        "Wachezaji waliosalia wanaonyesha; mkono bora wa kadi 5 hushinda."
+      ],
+      "scoring": [
+        [
+          "Royal Flush",
+          "Mkono bora zaidi"
+        ],
+        [
+          "Straight Flush",
+          "Mfululizo wa rangi moja"
+        ],
+        [
+          "Four of a Kind",
+          "Kadi 4 za thamani sawa"
+        ],
+        [
+          "Full House",
+          "Tatu + jozi"
+        ],
+        [
+          "Flush",
+          "Kadi 5 za rangi moja"
+        ],
+        [
+          "Straight",
+          "Kadi 5 mfululizo"
+        ],
+        [
+          "Three of a Kind",
+          "Kadi 3 za thamani sawa"
+        ],
+        [
+          "Two Pair",
+          "Jozi mbili"
+        ],
+        [
+          "Pair",
+          "Jozi moja"
+        ],
+        [
+          "High Card",
+          "Dhaifu zaidi"
+        ]
+      ]
+    },
+    "bilardo": {
+      "intro": "Katika 8-ball bilardo, weka kundi lako la mipira — thabiti (1–7) au yenye mistari (9–15) — kisha weka mpira mweusi wa 8 ili ushinde. Makundi yakishapangwa, mipira yako itakuwa na pete ya kijani na ya mpinzani wako pete nyekundu.",
+      "steps": [
+        "Meza ina mpira mweupe wa kuchezea, mipira thabiti 1–7, yenye mistari 9–15 na mpira mweusi wa 8.",
+        "Lengo: gusa au buruta kwenye meza; shikilia ◀ ▶ kwa ajili ya kulenga vizuri. Mstari uliokatika unaonyesha njia ya mpira mweupe, pete inaonyesha mahali pa kwanza pa kugusa, na mstari wa dhahabu unaonyesha uelekeo utakaokwenda mpira unaolengwa.",
+        "Piga: bonyeza upau wa nguvu, vuta kulia na uachilie. Kadiri unavyovuta ndivyo unavyopiga kwa nguvu zaidi.",
+        "Baada ya mwanzo, meza iko wazi: kundi la mpira wa kwanza utakaouweka (thabiti au yenye mistari) linakuwa lako.",
+        "Weka mpira kutoka kwenye kundi lako na utapiga tena; vinginevyo ni zamu ya mpinzani wako.",
+        "Makosa: mpira mweupe kuingia kwenye tundu, kutogusa mpira wowote, au kugusa kundi lisilo sahihi (au 8 mapema sana) kwanza. Baada ya kosa, mpinzani anapata mpira mkononi.",
+        "Maliza kundi lako, kisha weka 8 ili ushinde. Kuweka 8 mapema au kwa kosa kunakufanya upoteze. Kama mpira wa 8 utaanguka mwanzoni, unarudishwa mezani."
+      ]
+    },
+    "satranc": {
+      "intro": "Katika Satranç, lengo ni kushambulia mfalme wa adui ili asiweze kutoroka (shah mat). Cheza na boti katika viwango 3, wachezaji wawili kwenye kifaa kimoja, au kwenye meza ya mtandaoni.",
+      "steps": [
+        "Gusa kipande ili uone hatua zake (nida; pete kwa ajili ya kukamata). Gusa mraba unaotaka au buruta na uachilie kipande.",
+        "Mfalme: mraba mmoja upande wowote. Malkia: umbali wowote moja kwa moja au kimshazari. Ngome: moja kwa moja. Tembo: kimshazari. Faraki: umbo la \"L\", kuruka juu ya vipande. Pioni: mraba mmoja mbele (miwili kwenye hatua yake ya kwanza), inakamata kimshazari.",
+        "Rok: kama mfalme na ngome hazijawahi kusonga, mraba uliopo kati yao hauna kitu na mfalme hapitii katika tishio, sogeza mfalme miraba miwili kuelekea ngome; ngome inaruka pembeni yake.",
+        "Geçerken alma: kama pioni wa adui akisonga mbele miraba miwili na kutua kando ya pioni yako, unaweza kumkamata kimshazari nyuma yake kwenye hatua inayofuata tu.",
+        "Terfi: pioni anayefika safira ya mwisho anageuka kuwa malkia, ngome, tembo au faraki; dirisha la uchaguzi linafunguka.",
+        "Kama mfalme wako anashambuliwa (shah) lazima uondoe tishio hilo. Kama huwezi, ni shah mat na mchezo unaisha.",
+        "Sare: pat, rasilimali haitoshi, kanuni ya hatua 50, au nafasi ile ile kujirudia mara tatu.",
+        "Kwenye meza ya mtandaoni rangi huchorwa kwa bahati nasibu na una sekunde 40 kwa kila hatua; muda ukiisha hatua inafanywa kwa ajili yako. Kuacha meza kunakufanya upoteze mchezo."
+      ],
+      "scoring": [
+        [
+          "Shah mat au mpinzani wako anajitoa",
+          "Unashinda (pot ni yako)"
+        ],
+        [
+          "Pat, rasilimali haitoshi, hatua 50, kurudia mara tatu",
+          "Sare"
+        ],
+        [
+          "Kujitoa au kuacha meza",
+          "Unapoteza"
+        ]
+      ]
+    },
+    "rulet": {
+      "intro": "Çarpan Rulet inaongeza vizidishi vya umeme vya 50x–500x kwenye namba 1–5 kila raundi kwenye rulet ya Ulaya (0–36). Fanya mazoezi peke yako, au cheza gurudumu lile lile na wengine kwenye meza ya mtandaoni.",
+      "steps": [
+        "Chagua chipu na uguse namba au eneo kwenye meza. Gusa mistari na pembe kati ya namba kwa ajili ya dau za namba mbili, tatu, nne na sita.",
+        "Bonyeza \"Zungusha\" (au washa uhesabuji otomatiki wa nyuma kwa kitufe cha saa ya mchanga). Dau zimefungwa.",
+        "Umeme unapiga: namba 1 hadi 5 zinachaguliwa na kila moja inapewa kizidishi cha 50x, 100x, 200x, 300x, 400x au 500x.",
+        "Gurudumu linazunguka na mpira unatua kwenye namba. Dau zilizoshinda zinawaka na malipo yanaenda kwenye salio lako.",
+        "Dau ya namba moja kawaida hulipa 29:1. Kama mpira ukitua kwenye namba ya umeme, dau lako la namba moja linakulipa kizidishi (k.m. chipsi 10 × 100x = ushindi wa 1,000, unarudishiwa 1,010 pamoja na dau lako).",
+        "Umeme unaathiri dau za namba moja pekee. Kwenye 0, dau zote za nje (rangi, isiyo ya kawaida/hata, 1-18/19-36, dazeni, safu wima) zinapoteza.",
+        "Kwenye meza ya mtandaoni kila mtu anaanza na alama 1,000. Weka dau lako kila raundi na ubonyeze \"Niko Tayari\" (unaweza kupita bila kuweka dau); angalau alama 500 kwa kila raundi.",
+        "Kila mtu akiwa tayari umeme unapiga na gurudumu linazunguka. Baada ya idadi maalum ya raundi, alama ya juu zaidi inashinda pot."
+      ],
+      "scoring": [
+        [
+          "Namba moja",
+          "29:1"
+        ],
+        [
+          "Namba moja + umeme",
+          "50:1 – 500:1"
+        ],
+        [
+          "Namba mbili",
+          "17:1"
+        ],
+        [
+          "Namba tatu",
+          "11:1"
+        ],
+        [
+          "Namba nne",
+          "8:1"
+        ],
+        [
+          "Namba sita",
+          "5:1"
+        ],
+        [
+          "Dazeni / Safu wima",
+          "2:1"
+        ],
+        [
+          "Nyekundu-Nyeusi · Isiyo ya kawaida-Hata · 1-18/19-36",
+          "1:1"
+        ]
+      ]
+    }
+  },
+  "admin": {
+    "title": "Utawala"
+  },
+  "share": {
+    "button": "Shiriki",
+    "iWon": "NIMEHESHIMU! / NIMEHESHIMU SHINDANO! (NIMEUSHINDA!)",
+    "text": "{{headline}} kwenye meza ya {{game}}. Njoo ucheze na mimi: {{link}}",
+    "saved": "Picha imehifadhiwa, ujumbe umekopwa."
+  },
+  "bug": {
+    "button": "Ripoti tatizo",
+    "title": "Ripoti tatizo",
+    "captured": "Skrini ya sasa imehifadhiwa. Chagua kilichotokea au ongeza maelezo mafupi kama unataka.",
+    "cat": {
+      "dondu": "Imeganda",
+      "kural": "Sheria si sahihi",
+      "goruntu": "Tatizo la kuonyesha",
+      "baglanti": "Umekatika mtandao",
+      "diger": "Nyingine"
+    },
+    "notePh": "Ujumbe mfupi (si lazima)",
+    "send": "Tuma",
+    "cancel": "Ghairi",
+    "thanks": "Asante! Ripoti #{{id}} imepokelewa. Tutakuarifu hapa itakaporekebishwa.",
+    "sendFail": "Imeshindikana kutuma. Angalia muunganisho wako na ujaribu tena.",
+    "mine": "Ripoti zangu ({{n}})",
+    "auto": "Otomatiki",
+    "status": {
+      "new": "inasubiri",
+      "fixing": "inatafutwa suluhisho",
+      "fixed": "imerekebishwa",
+      "needs_decision": "inasubiri uamuzi",
+      "duplicate": "imesharipotiwa",
+      "wontfix": "hakuna mabadiliko yanayohitajika"
+    },
+    "fixedTitle": "Tatizo uliloripoti (#{{id}}) limerekebishwa!",
+    "reload": "Pakia upya",
+    "close": "Funga",
+    "crashed": "Kuna kitu kimeenda vibaya. Tatizo limeripotiwa kiotomatiki."
+  },
+  "fx": {
+    "youWon": "UMESHINDA!",
+    "nextTime": "Bahati njema wakati ujao!",
+    "rematch": "Meza ya marudiano",
+    "playAgain": "Meza mpya, mipangilio ile ile",
+    "toSalon": "Rudi kwenye ukumbi",
+    "seeScores": "Ona alama",
+    "addFriendHint": "Ongeza wachezaji uliokutana nao kama marafiki:",
+    "okeyFinish": "OMBA OKEY! (UMEMALIZA KWA OKEY!)",
+    "pairsFinish": "UMEMALIZA KWA JOZI!",
+    "pairsOkeyFinish": "JOZI + OKEY!",
+    "elden": "UMEMALIZA KUTOKA MKONONI!",
+    "duses": "DUSHISI! (SITA MBILI!)",
+    "mars": "MARSI!",
+    "react": "Mwitikio wa haraka",
+    "reactMute": "Nyamazisha miitikio",
+    "reactUnmute": "Washa miitikio",
+    "yourTurn": "Zama yako!",
+    "throw": "Tupa:",
+    "throwAt": "mtupe nani?",
+    "teaFor": "{{name}} amekununulia chai!",
+    "autoLobby": "Kurudi kwenye lobi katika sekunde {{n}}",
+    "continue": "Endelea",
+    "toLobby": "Rudi kwenye Lobi",
+    "continueGone": "Meza haipo tena wazi, inarudi kwenye lobi.",
+    "noChipsToContinue": "Unahitaji chipsi {{n}} ili kuendelea"
+  },
+  "league": {
+    "bronze": "Ligi ya Shaba",
+    "silver": "Ligi ya Fedha",
+    "gold": "Ligi ya Dhahabu",
+    "diamond": "Ligi ya Almasi",
+    "master": "Ligi Kuu",
+    "toNext": "Pointi {{n}} zaidi kwa ajili ya {{name}}",
+    "top": "Uko kwenye ligi ya juu kabisa!",
+    "points": "pointi",
+    "how": "Kila ushindi wa mtandaoni unatoa pointi za ligi (Mwanzilishi 1, Wa kati 2, Mtaalamu 3, VIP 4. Ligi huwekwa upya tarehe 1 ya kila mwezi."
+  },
+  "welcome": {
+    "s1t": "Karibu Ludora!",
+    "s1b": "Chipsi {{n}} zinakungoja kwenye akaunti yako. Cheza Pişti, Tavla, Okey na 101 Okey na watu halisi.",
+    "s2t": "Anza kwenye ukumbi",
+    "s2b": "Gusa \"☕ Ingia kwenye ukumbi\" ili uone nani yuko mtandaoni, meza gani zimejaa au ziko wazi, na uzungumze na chumba. Ukiwa tayari, keti kwenye meza au gusa \"Mchezo wa haraka\".",
+    "s3t": "Maliza kazi, jipatie chipsi",
+    "s3b": "Kazi mpya zinawasili kila siku. Shinda ili kupanda ligi: Shaba, Fedha, Dhahabu, Almasi, Mtaalamu.",
+    "skip": "Ruka",
+    "next": "Ifuatayo",
+    "start": "Twendeni!"
+  },
+  "autopilot": {
+    "label": "Roboti ya mchezo",
+    "playing": "Roboti inacheza",
+    "handOver": "Kabidhi kwa roboti",
+    "takeBack": "Chukua tena",
+    "handOverHint": "Roboti inakuchezea. Ichukue wakati wowote kabla mchezo haujaisha. Ushindi/hasara ni vyako.",
+    "takeBackHint": "Chukua mchezo tena na uendelee kucheza mwenyewe."
+  },
+  "net": {
+    "signal": "Muunganisho: {{n}}/4",
+    "offline": "Hakuna muunganisho"
+  },
+  "say": {
+    "sesbes": "Sita-tano! 🎲",
+    "marsOldun": "Umeshindwa vibaya! 😅",
+    "kapiKapandi": "Mlango umefungwa 🚪",
+    "pulKirildi": "Imegongwa! 💥",
+    "zarSeni": "Kete zinakupenda 😏",
+    "okeyBende": "Nina joker tile 😏",
+    "cifteGidiyorum": "Naenda kwa jozi ✌️",
+    "gosterge": "Kionyeshi! 👀",
+    "tasVer": " Nipe tile moja! 🙏",
+    "bitiyorum": "Namaliza, jandae! 🏁",
+    "actim": "Nimefungua! 💪",
+    "isledim": "Nimeweka ✅",
+    "cezaYedin": "Adhabu kwako 😅",
+    "pisti": "PISTI! 🎉",
+    "valeBenden": "Jeki ni yangu 🃏",
+    "yerdekilerBenim": "Rundo ni langu 😎",
+    "kartSay": "Hesabu kadi 🤓",
+    "sansli": "Siku ya bahati kwako 🍀",
+    "ihaleBenim": "Mnada ni wangu! 💪",
+    "kozCek": "Navuta trampu ♠️",
+    "battin": "Inaonekana unazama 😏",
+    "elBenim": "Hii raundi ni yangu ✋",
+    "blof": "Hiyo ni blafu? 🤨",
+    "gordum": "Naita 👀",
+    "allinGeliyor": "All-in inakuja 🔥",
+    "guzelEl": "Rundi nzuri 👏"
+  },
+  "tea": {
+    "sip": "Kunywa chai yako",
+    "refill": "Ongeza chai"
+  },
+  "stk": {
+    "vur": "Piga meza",
+    "biyik": "pindisha masharubu",
+    "tespih": "Teso",
+    "cay": "Pulizia chai",
+    "opucuk": "Busu tile",
+    "zar": "Tikisa kete",
+    "dans": "Cheza kwa furaha",
+    "terle": "Natokwa na jasho"
+  },
+  "botTalk": {
+    "usta": {
+      "idle": [
+        "Haya basi, nionyeshe ulichonacho.",
+        "Nimecheza kwenye meza hii kwa miaka arobaini, kijana.",
+        "Polepole, tiles hazitakimbia.",
+        "Wakati wangu hatukucheza hivyo."
+      ],
+      "win": [
+        "Mtaalamu ni mtaalamu, kijana!",
+        "Unaona mfalme wa kahvehane?",
+        "Huo ulikuwa mwanzo tu."
+      ],
+      "lose": [
+        "Tiles zimekasirika na mimi leo...",
+        "Bahati tupu, bahati tupu!",
+        "Utaona mara ijayo."
+      ],
+      "big": [
+        "Chukua hiyo!",
+        "Ndivyo inavyofanywa!"
+      ],
+      "ouch": [
+        "Naam, sio mbaya.",
+        "Hmph, bahati mbaya."
+      ]
+    },
+    "dayi": {
+      "idle": [
+        "Chai ni juu yangu, mchezo pia ni wangu!",
+        "Rundi hii ni yangu, nahisi hivyo!",
+        "Angalia ni nani aliyejiunga na meza!",
+        "Chai mbili hapa!"
+      ],
+      "win": [
+        "Hahaha! Chai ni kutoka kwenu!",
+        "Mjomba bado yuko vizuri!",
+        "Nani kasema nimezeeka?"
+      ],
+      "lose": [
+        "Hakuna shida, raundi ijayo ni yetu!",
+        "Nilikuwa nikiangalia kwingine, ukweli.",
+        "Sawa sawa, umepata hii."
+      ],
+      "big": [
+        "Oho, angalia hiyo!",
+        "Ninacheka hapa!"
+      ],
+      "ouch": [
+        "Wha, polepole sasa!",
+        "Kwakweli?"
+      ]
+    },
+    "abla": {
+      "idle": [
+        "Tulia, fikiria, kisha ucheze.",
+        "Kila mtu anafanya vizuri.",
+        "Tunywe chai nyingine?"
+      ],
+      "win": [
+        "Samahani wapendwa, hii ni yangu.",
+        "Subira inashinda."
+      ],
+      "lose": [
+        "Hongera, umestahili.",
+        "Mchezo mzuri, ulicheza vizuri."
+      ],
+      "big": [
+        "Tunaenda hapo!",
+        "Kwa utulivu..."
+      ],
+      "ouch": [
+        "Vema sana!",
+        "Hatua nzuri."
+      ]
+    }
+  },
+  "fortune": {
+    "title": "Ramli ya kahawa ya leo",
+    "tap": "Geuza kikombe, tusome ramli yako",
+    "brewing": "Kikombe kinapoa...",
+    "seen": "Kuna {{s}} kwenye kikombe chako",
+    "inCup": "Ninaona {{s}} kwenye kikombe chako.",
+    "luckyGame": "Mchezo wa bahati: {{g}}",
+    "luckyNo": "Nambari ya bahati",
+    "note": "Kwa kujifurahisha tu, haiathiri mchezo wowote.",
+    "sym": {
+      "bird": "ndege",
+      "road": "barabara",
+      "fish": "samaki",
+      "ring": "pete",
+      "mountain": "mlima",
+      "heart": "moyo",
+      "key": "ufunguo",
+      "star": "nyota",
+      "tree": "mti",
+      "horse": "farasi",
+      "moon": "mwezi mwandamo",
+      "eye": "beiya la jicho baya"
+    },
+    "mean": {
+      "bird": "Habari njema iko njiani, labda mwaliko wa meza kutoka kwa rafiki.",
+      "road": "Mfululizo mrefu wa ushindi uko mbele; cheza kwa subira.",
+      "fish": "Baraka mlangoni pako! Chipu zako zinaweza kuongezeka leo.",
+      "ring": "Ushirikiano thabiti unaonekana; bahati iko upande wako katika michezo ya timu.",
+      "mountain": "Mpinzani mgumu anakungoja, lakini wewe ndiye utakayepanda juu yake.",
+      "heart": "Urafiki mezani; unaweza kupata rafiki mpya leo.",
+      "key": "Mlango uliofungwa unafunguka; jiwe unalolingojea litawasili hatimaye.",
+      "star": "Nyota yako ing'aa! Wakati mkubwa unaweza kutokea leo.",
+      "tree": "Ushindi wenye mizizi mirefu unakuja; hakuna haja ya kukimbilia.",
+      "horse": "Ushindi wa haraka unaonekana; kuwa mwangalifu katika mikono ya kwanza.",
+      "moon": "Bahati iko juu katika michezo ya usiku; mwanga wa mwezi upo nawe.",
+      "eye": "Gonga mbao! Wapinzani wanakuhusudu, tulia."
+    }
+  },
+  "skill": {
+    "title": "Kiwango cha ujuzi",
+    "cirak": "Mwanafunzi",
+    "kalfa": "Fundi Msaidizi",
+    "usta": "Fundi Mkuu",
+    "ustabasi": "Mkuu wa Mafundi",
+    "efsane": "Hadithi",
+    "hint": "Mechi ya haraka inakuunganisha na wachezaji walio karibu na kiwango chako. Inaongezeka unapowashinda wachezaji halisi.",
+    "none": "Bado hakuna kiwango, cheza mtandaoni!",
+    "games": "michezo {{n}}"
+  },
+  "coachNote": {
+    "title": "Ujumbe wa Kocha",
+    "stat": {
+      "handsWon": "mikononi uliyoshinda",
+      "points": "alama zako",
+      "score101": "alama zako",
+      "score": "alama",
+      "pisti": "pişti",
+      "hands": "mikono",
+      "hits": "visahihishi vilivyopigwa",
+      "hitTaken": "iliyopigwa",
+      "doubles": "pacha",
+      "bidsMade": "zabuni zilizofanywa",
+      "chips": "chipu zako",
+      "biggestPot": "diko kubwa zaidi"
+    },
+    "tip": {
+      "okeyWin": "Mchezo mzuri! Lengo linalofuata: maliza na jiwe la joker kwa alama mbili mara mbili.",
+      "okeyPairs": "Ukishirikisha jozi 5 au zaidi, fikiria kwenda kwenye pacha; inatoa alama mbili.",
+      "okeyWatch": "Tazama ni mawe gani mchezaji aliye upande wako wa kulia anachukua; usimpe anachohitaji.",
+      "o101Win": "Vizuri sana! Jaribu kumaliza mara moja: inawapa wapinzani adhabu mara mbili.",
+      "o101Penalty": "Kutupa jiwe linaloweza kuchezwa au joker kunaleta adhabu. Angalia michanganyiko kwenye meza kwanza.",
+      "o101Open": "Ili kufungua 101, jenga mfululizo na mawe ya juu (10–13) kwanza; kufungua mapema hurahisisha maisha.",
+      "pistiWin": "Hongera! Kumbuka kadi zilizochezwa; kukisia kile ambacho wengine wanacho hukufanya ushindwe.",
+      "pistiWatch": "Wakati kadi moja iko mezani, kuilinganisha ni Pişti (alama 10). Angalia wakati huo!",
+      "pistiJack": "Hifadhi Jeki kwa rundo kubwa; kuicheza kwenye meza tupu hupoteza alama.",
+      "tavlaBlots": "Usiziache vigae pekee; tengeneza alama na mbili ili zisipigwe.",
+      "tavlaAggro": "Mchezo wa ujasiri! Kupiga na kufunga maeneo kulikupa ushindi wa mechi.",
+      "tavlaPrime": "Jenga alama 6 mfululizo na mpinzani hawezi kupita. Jaribu!",
+      "tavlaRace": "Ukiwa mbele, kimbia nyumbani badala ya kupiga; ukiwa nyuma, jenga alama.",
+      "batakWin": "Vizuri! Kwa mikono yenye nguvu, toa zabuni ya juu kidogo ili kupata alama zaidi.",
+      "batakBidLow": "Toa zabuni kwa mikono ya hakika: As, koz ndefu na rangi fupi.",
+      "batakTrump": "Baada ya kushinda zabuni, vuta koz kwanza; mara wapinzani watakapokosa, kadi zako za juu huchukua mikono.",
+      "pokerWin": "Hongera! Endelea kupandisha kwa mikono yenye nguvu ili kukuza diko.",
+      "pokerTight": "Usicheze kila mkono; kukata mikono dhaifu ya kuanzia huokoa chipu.",
+      "pokerPosition": "Karibu na muuzaji (ukicheza mwisho) unaweza kucheza mikono mingi zaidi."
+    }
+  },
+  "hall": {
+    "sign": "Nyumba ya Kahawa ya Ludora",
+    "ocak": "Kikaango cha chai",
+    "list": "Orodha",
+    "view": "Nyumba ya kahawa"
+  },
+  "pass": {
+    "title": "Pasi ya Msimu",
+    "sub": "Cheza ili ufungue viwango na ukusanye zawadi",
+    "free": "Bure",
+    "gold": "Dhahabu",
+    "buy": "Fungua Dhahabu · 💎 {{n}}",
+    "owned": "Dhahabu imefunguliwa ✓",
+    "claim": "Dai",
+    "claimed": " Imedaiwa",
+    "locked": "alama {{n}}",
+    "points": "Alama zako za msimu: {{n}}",
+    "next": "Kiwango kinachofuata: alama {{n}} zimebaki",
+    "ends": "siku {{n}} zimebaki kwenye msimu",
+    "got": "Zawadi imedaiwa!",
+    "noGems": "Huna vito vya kutosha.",
+    "legal": "Pasi ya Msimu inatoa tu chipu za ndani ya mchezo, vito na vipodozi. Haina thamani ya pesa halisi, Pi au sarafu ya mtandaoni na haiwezi kubadilishwa kuwa Pi au kuhamishwa. Dhahabu inafunguliwa kwa vito, inaisha na msimu, na vito vilivyotumika havirudishwi. Zawadi zisizodaiwa zinaisha muda mwishoni mwa msimu.",
+    "item": "Kitu: {{name}}",
+    "open": "Pasi ya Msimu"
+  },
   "brand": {
     "tagline": "UKUMBI WA MICHEZO MTANDAONI"
+  },
+  "canak": {
+    "penalty": "{{name}} ametupa joker: chipu {{n}} kwenye diko la adhabu",
+    "broke": "{{name}} amevunja diko! +{{n}} chipu (×{{m}})",
+    "carry": "Diko linahamishwa, kizidisho sasa ni ×{{m}}",
+    "renk": "Joker ya rangi! Ushindi umezidishwa mara mbili",
+    "mult": "Kizidisho"
+  },
+  "batak": {
+    "trump": "Koz",
+    "suit": {
+      "S": "Maça",
+      "H": "Kupa",
+      "D": "Karo",
+      "C": "Sinek"
+    },
+    "handOf": "Mkono {{n}}/{{total}}",
+    "pts": "alama {{n}}",
+    "tricksN": "mbinu {{n}}",
+    "cardsN": "kadi {{n}}",
+    "pass": "Pita",
+    "bidTitle": "Weka zabuni",
+    "mustBid": "Kila mtu kapita; kama muuzaji lazima utoe zabuni ya angalau 5.",
+    "pickTrump": "Chagua koz",
+    "yourBid": "Zabuni yako",
+    "waitBid": "{{name}} anatoa zabuni...",
+    "waitTrump": "{{name}} anachagua koz...",
+    "waiting": "{{name}} anacheza...",
+    "highBid": "Zabuni ya juu zaidi: {{n}}",
+    "noBidYet": "Hakuna zabuni bado",
+    "made": "{{name}} kafanya zabuni ({{n}})!",
+    "sank": "{{name}} ameshuka! (zabuni {{n}})",
+    "colTricks": "Mbinu",
+    "colHand": "Mkono",
+    "colTotal": "Jumla",
+    "rulesTitle": "Jinsi ya kucheza Batak",
+    "rules": [
+      "Wachezaji wanne, kila mtu kwa ajili yake; kila mmoja anapata kadi 13.",
+      "Kutoa zabuni: kuanzia upande wa kulia wa muuzaji, kila mchezaji anazungumza mara moja, akitoa zabuni ya juu kuliko awali (5 hadi 13) au kupita. Kila mtu akipita, muuzaji lazima atoe zabuni ya angalau 5.",
+      "Mtoa zabuni wa juu zaidi huchagua koz (Maça, Kupa, Karo, Sinek) na kuongoza kadi ya kwanza.",
+      "Lazima ufuate rangi, na ukiweza kushinda kadi ya juu zaidi mezani lazima ufanye hivyo.",
+      "Kama huwezi kufuata rangi lazima ucheze koz, ukipandisha koz ukiweza. Ukiwa huna koz, cheza chochote.",
+      "Koz haziwezi kuongozwa hadi mtu acheze koz (isipokuwa kama una koz pekee).",
+      "Kadi ya juu zaidi ya rangi iliyoongozwa inashinda mkono, isipokuwa kama koz ilichezwa. Mshindi anaongoza inayofuata.",
+      "Alama: kama mtoa zabuni atafanya zabuni anapata mbinu zilizochukuliwa, vinginevyo anapunguza zabuni. Wengine hupata alama za mbinu zao.",
+      "Baada ya idadi ya mikono iliyochaguliwa, alama za juu zaidi zinashinda."
+    ]
+  },
+  "poker": {
+    "pot": "Diko",
+    "blinds": "Vipofu {{sb}}/{{bb}}",
+    "handN": "Mkono {{n}}/{{max}}",
+    "busted": "Umeishiwa na chipu; unatazama meza.",
+    "out": "Kati",
+    "waiting": "{{name}} anawaza…",
+    "wonWith": "{{name}} ameshinda joti: {{hand}} (+{{n}})",
+    "wonPot": "{{name}} ameshinda joti (+{{n}})",
+    "fold": "Jiondoe",
+    "check": "Hakiki",
+    "call": "Linganisha",
+    "bet": "Weka dau",
+    "raise": "Ongeza dau",
+    "raiseTo": "Fanya iwe {{n}}",
+    "act": {
+      "fold": "Jiondoe",
+      "check": "Hakiki",
+      "call": "alinganisha",
+      "raise": "aliongeza",
+      "allin": "All-In"
+    },
+    "hand": {
+      "high": "Kadi ya Juu",
+      "pair": "Jozi",
+      "twoPair": "Jozi Mbili",
+      "trips": "Tatu za Aina Moja",
+      "straight": "Stereti",
+      "flush": "Flashi",
+      "full": "Fuli",
+      "quads": "Nne za Aina Moja",
+      "straightFlush": "Stereti Flashi",
+      "royal": "Royal Flashi"
+    },
+    "handDesc": {
+      "royal": "10-J-Q-K-A ya rangi moja",
+      "straightFlush": "Tano mfululizo, rangi moja",
+      "quads": "Kadi nne za thamani moja",
+      "full": "Tatu za aina moja + jozi",
+      "flush": "Kadi tano za rangi moja",
+      "straight": "Tano mfululizo, rangi yoyote",
+      "trips": "Kadi tatu za thamani moja",
+      "twoPair": "Jozi mbili tofauti",
+      "pair": "Kadi mbili za thamani moja",
+      "high": "Hakuna lingine: kadi kubwa zaidi"
+    },
+    "ranksTitle": "Viwango vya mkono (bora kwanza)",
+    "rulesTitle": "Jinsi ya kucheza Poker (Texas Hold'em)",
+    "rules": [
+      "Kila mtu anaanza na chipsi za meza zinazofanana (chipsi za mchezo, hazina thamani halisi).",
+      "Kitufe cha Muuzaji (D) kinasonga kila mkono. Mchezaji aliye upande wake wa kushoto anaweka dau dogo la upofu (small blind), na anayefuatia anaweka kubwa (big blind). Dau za upofu huongezeka kila mikono 6.",
+      "Kila mtu anapata kadi 2 za kificho. Kisha kadi 3 (Flop), kadi 1 (Turn) na kadi 1 (River) zinawekwa wazi katikati.",
+      "Kwenye zamu yako: Jiondoe, Hakiki (kama hakuna dau), Linganisha (weka dau sawa), Ongeza dau, au All-In.",
+      "Kama kila mtu mwingine atajiondoa, mchezaji wa mwisho anashinda joti. Baada ya River wachezaji waliobaki wanaonesha: mkono bora wa kadi 5 kutoka kwa kadi zako 2 na 5 za mezani ndio hushinda.",
+      "Mchezaji wa all-in anaweza kushinda tu kile alichoweka; kilichobaki kinaenda kwenye joti la kando. Mikono inayolingana inagawana joti.",
+      "Mchezo unamalizika wakati mchezaji mmoja tu ana chipsi au kikomo cha mkono kimefikiwa; mwenye chipsi nyingi zaidi anashinda."
+    ]
+  },
+  "bilardo": {
+    "solids": "Gumu",
+    "stripes": "Mistari",
+    "open": "Meza wazi",
+    "eightIn": "{{name}} ametumbukiza namba 8!",
+    "eightLost": "{{name}} ametumbukiza namba 8 isivyo halali!",
+    "foul": {
+      "scratch": "Foul: mpira mweupe uliingia — mpira mkononi kwa {{opp}}",
+      "noContact": "Foul: hakuna mpira uliogongwa — mpira mkononi kwa {{opp}}",
+      "wrongFirst": "Foul: mpira usio sahihi umegongwa kwanza — mpira mkononi kwa {{opp}}"
+    },
+    "assigned": "{{name}}: {{group}}",
+    "respot": "Namba 8 ilianguka wakati wa kuchomoa na ikarudishwa kwenye nafasi yake",
+    "again": "{{name}} anapiga tena",
+    "badSpot": "Mpira mweupe hauwezi kwenda hapo",
+    "rolling": "Mipira inajingirika…",
+    "botThinking": "{{name}} analenga…",
+    "breakHint": "Break: buruta mpira mweupe nyuma ya mstari. Lenga, kisha vuta na uachie upau wa nguvu.",
+    "ballInHand": "Mpira mkononi: buruta mpira mweupe popote, kisha piga.",
+    "goEight": "Kundi limeisha! Sasa tumbukiza namba 8.",
+    "yourShot": "Gusa meza ili kulenga, kisha vuta na uachie upau wa nguvu.",
+    "restart": "Anzisha upya",
+    "restartTitle": "Unataka kuanzisha mchezo upya?",
+    "restartText": "Mchezo huu utaisha na mipira itapangwa upya.",
+    "left": "Geuza mlengo kushoto",
+    "right": "Geuza mlengo kulia",
+    "power": "Nguvu ya upigaji",
+    "pullToShoot": "Vuta na uachie",
+    "youWon": "Umeshinda!",
+    "youLost": "{{name}} ameshinda",
+    "wonText": "Umemaliza kundi lako na kutumbukiza namba 8. Vizuri sana!",
+    "lostText": "Si wakati huu. Mchezo mwingine?",
+    "level_easy": "Boti rahisi",
+    "level_normal": "Boti mtaalamu",
+    "rulesTitle": "Jinsi ya kucheza Biliadi (8-ball)",
+    "rules": [
+      "Meza ina mpira mweupe wa kuchezea, magumu 1–7, yenye mistari 9–15 na namba 8 nyeusi.",
+      "Lengo: gusa au buruta kwenye meza; shikilia ◀ ▶ kwa mlengo mzuri. Mstari uliokatika unaonyesha njia ya mpira mweupe, duara linaonyesha eneo la kwanza la mguso, mstari wa dhahabu unaonyesha mahali mpira lengwa utakapokwenda.",
+      "Piga: bonyeza upau wa nguvu, vuta kulia na uachie. Kadiri unavyovuta zaidi, ndivyo unavyopiga kwa nguvu zaidi.",
+      "Baada ya mwanzo (break) meza iko wazi: kundi la mpira wa kwanza utakaoutumbukiza (magumu au yenye mistari) linakuwa lako.",
+      "Tumbukiza mmoja kutoka kundi lako na utapiga tena; vinginevyo ni zamu ya mpinzani wako.",
+      "Makosa (Fouls): kuingiza mpira mweupe kwenye tundu, kugonga mpira wowote, au kugonga kundi lisilofaa (au namba 8 mapema sana) kwanza. Baada ya kosa, mpinzani anapata mpira mkononi.",
+      "Maliza kundi lako, kisha tumbukiza namba 8 ili ushinde. Kutumbukiza namba 8 mapema au kwa kosa kutakufanya ushindwe. Ikiwa namba 8 itaanguka kwenye mwanzo, itarudishwa kwenye nafasi yake."
+    ],
+    "oppTurn": "{{name}} analenga…",
+    "legendMine": "Yako: {{group}}",
+    "legendOpp": "Mpinzani: {{group}}",
+    "eightBall": "Biliadi ya mipira 8"
+  },
+  "rulet": {
+    "balance": "Salio",
+    "bet": "Dau",
+    "practice": "Chipsi za mazoezi · chipsi zako halisi hazitumiki",
+    "noHistory": "Hakuna mizunguko bado",
+    "straightPays": "Namba moja {{n}}:1",
+    "spin": "Zungusha",
+    "spinning": "Inazunguka…",
+    "undo": "Tengua",
+    "clear": "Futa",
+    "rebet": "Weka dau tena",
+    "auto": "Hali ya kiotomatiki (kuhesabu nyuma)",
+    "sound": "Sauti",
+    "chip": "Chagua chipsi",
+    "noFunds": "Salio halitoshi",
+    "refill": "Jaza tena salio",
+    "refilled": "Salio limewekwa upya kuwa 10,000",
+    "striking": "Radi inapiga!",
+    "result": "Matokeo ya mzunguko",
+    "youWon": "Umeshinda +{{n}}!",
+    "partial": "{{n}} imerudishwa",
+    "noWin": "Hakuna ushindi mzunguko huu",
+    "strikeHit": "{{n}} ilikuwa namba ya radi: ×{{m}}",
+    "totals": "Dau {{staked}} · Iliyorudi {{returned}}",
+    "next": "Mzunguko mpya",
+    "autoNext": "otomatiki",
+    "odd": "Isiyo ya kawaida",
+    "even": "Ya kawaida",
+    "red": "Nyekundu",
+    "black": "Nyeusi",
+    "column": "Safu wima {{n}}",
+    "kind": {
+      "split": "Gawanya",
+      "street": "Mtaa",
+      "corner": "Pembe",
+      "line": "Mstari wa sita"
+    },
+    "stats": "Takwimu",
+    "statsNote": "Kulingana na raundi {{n}} zilizopita",
+    "hot": "Moto",
+    "cold": "Baridi",
+    "oddEven": "Isiyo ya kawaida / Hata",
+    "strikesWon": "Mapigo ya umeme",
+    "best": "Raundi bora",
+    "rulesTitle": "Jinsi ya kucheza Rulet ya Vizidishi",
+    "rules": [
+      "Chagua chipi na uguse namba au eneo kwenye meza. Gusa mistari na pembe kati ya namba kwa ajili ya dau za split, street, corner na six line.",
+      "Bonyeza \"Zungusha\" (au washa hesabu otomatiki kwa kitufe cha saa ya mchanga). Dau zimefungwa.",
+      "Umeme unapiga: Namba 1 hadi 5 huchaguliwa na kila moja inapata kizidishi cha 50x, 100x, 200x, 300x, 400x au 500x.",
+      "Gurudumu linazunguka na mpira unatua kwenye namba. Dau zinazoshinda zinawaka na malipo yanaenda kwenye salio lako.",
+      "Dau la moja kwa moja kwa kawaida hulipa 29:1. Ikiwa mpira utatua kwenye namba ya umeme, dau lako la moja kwa moja litalipa kizidishi (mf. chipsi 10 × 100x = ushindi wa 1,000, 1,010 unarudi na dau lako).",
+      "Umeme unaathiri dau za moja kwa moja pekee. Kwenye 0, dau zote za nje (rangi, isiyo ya kawaida/hata, 1-18/19-36, dazeni, safu) zinapoteza.",
+      "Mchezo huu unatumia chipsi za mazoezi, sio chipsi za akaunti yako. Ukimaliza unaweza kujaza bure."
+    ],
+    "paysTitle": "Malipo (ushindi halisi : dau)",
+    "paysList": [
+      "Moja kwa moja|29:1",
+      "Moja kwa moja + umeme|50:1 – 500:1",
+      "Split|17:1",
+      "Street|11:1",
+      "Corner|8:1",
+      "Six line|5:1",
+      "Dazeni / Safu|2:1",
+      "Nyekundu-Nyeusi · Isiyo ya kawaida-Hata · 1-18/19-36|1:1"
+    ],
+    "ready": "Tayari",
+    "skip": "Ruka raundi hii",
+    "waiting": "Inasubiri…",
+    "nextSoon": "Raundi inayofuata itaanza hivi karibuni…",
+    "roundOf": "Raundi {{n}}/{{total}}",
+    "rounds": "Raundi",
+    "roundsN": "Raundi {{n}}",
+    "maxBet": "Angalau pointi {{n}} kwa kila raundi"
+  },
+  "satranc": {
+    "setupTitle": "Mchezo mpya wa Satranç",
+    "mode": "Aina ya mchezo",
+    "vsBot": "dhidi ya kompyuta",
+    "local": "Wachezaji wawili",
+    "localHint": "Pokezana kwenye kifaa kimoja. Tumia \"Geuza\" kuzungusha ubao.",
+    "level": "Ugumu",
+    "levels": {
+      "easy": "Rahisi",
+      "normal": "Wastani",
+      "hard": "Ngumu"
+    },
+    "color": "Rangi yako",
+    "white": "Nyeupe",
+    "black": "Nyeusi",
+    "random": "Nasibu",
+    "start": "Anza",
+    "you": "Wewe",
+    "bot": "Kompyuta",
+    "thinking": "Kompyuta inafikiria…",
+    "yourTurn": "Geu la lako",
+    "botTurn": "Geu la kompyuta",
+    "turnOf": "Geu la {{side}}",
+    "check": "Sheh!",
+    "undo": "Tendua",
+    "flip": "Geuza",
+    "resign": " Jisalimishe",
+    "resignConfirm": "Una uhakika unataka kujiuzulu? Mchezo utahesabiwa kama umepotea.",
+    "newGame": "Mchezo mpya",
+    "copyPgn": "Nakili PGN",
+    "copied": "Hatua (PGN) zimenakiliwa",
+    "viewBoard": "Tazama ubao",
+    "youWon": "Umeshinda!",
+    "youLost": "Umeshindwa",
+    "whiteWon": "Nyeupe imeshinda",
+    "blackWon": "Nyeusi imeshinda",
+    "draw": "Sare",
+    "reason": {
+      "checkmate": "Sheh mati",
+      "stalemate": "Stalemate: hakuna hatua ya kisheria na huko kwenye sheh",
+      "insufficient": "Vifaa haitoshi kufanya mati",
+      "fifty": "Sheria ya hatua 50: hakuna hatua ya pawn au kukamata katika hatua 50",
+      "threefold": "Kurudia mara tatu",
+      "resign": "Kujiuzulu"
+    },
+    "promote": "Mwezeshe pawn kuwa…",
+    "piece": {
+      "Q": "Malkia",
+      "R": "Mnara",
+      "B": "Askofu",
+      "N": "Farasi",
+      "K": "Mfalme",
+      "P": "Pawn"
+    },
+    "moves": "Hatua",
+    "noMoves": "Hakuna hatua bado",
+    "rulesTitle": "Jinsi ya kucheza Satranç",
+    "rules": [
+      "Gusa kipande ili uone hatua zake (dots; pete za kukamata). Gusa mraba unaotakiwa au buruta na udondoshe kipande.",
+      "Mfalme: mraba mmoja upande wowote. Malkia: umbali wowote moja kwa moja au wa mshazari. Mnara: moja kwa moja. Askofu: wa mshazari. Farasi: umbo la \"L\", kuruka juu ya vipande. Pawn: mraba mmoja mbele (mbili kwenye hatua yake ya kwanza), inakamata kwa mshazari.",
+      "Castling: ikiwa mfalme na mnara hawajatembea, mraba kati yao ni wazi na mfalme hapitii kwenye sheh, sogeza mfalme mraba mbili kuelekea mnara; mnara unaruka juu.",
+      "En passant: ikiwa pawn ya adui itaendelea mraba mbili na kutua karibu na pawn yako, unaweza kuikamata kwa mshazari nyuma kwenye hatua inayofuata.",
+      "Kupandishwa cheo: pawn inayofikia safu ya mwisho inakuwa malkia, mnara, askofu au farasi; kiteuzi kinafunguka.",
+      "Ikiwa mfalme wako anashambuliwa (sheh) lazima usitishe tishio. Ikiwa huwezi, ni sheh mati na mchezo unaisha.",
+      "Sare: stalemate, vifaa haitoshi, sheria ya hatua 50, au msimamo huo mara tatu.",
+      "Katika orodha ya hatua, vipande vinaonyeshwa kama alama (♘ farasi, ♗ askofu, ♖ mnara, ♕ malkia, ♔ mfalme), \"x\" ni kukamata, \"+\" sheh, \"#\" mati. Kitufe cha PGN kinakili mchezo."
+    ],
+    "oppTurn": "{{name}} anafikiria"
   }
 }

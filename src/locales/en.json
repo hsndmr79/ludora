@@ -4,6 +4,10 @@
     "preparing": "Setting up the tables…",
     "language": "Language"
   },
+  "gameAccess": {
+    "title": "Play on mobile",
+    "message": "Open Ludora in Pi Browser or a mobile browser to play games."
+  },
   "common": {
     "back": "Back",
     "howToPlay": "How to play?",
@@ -177,7 +181,7 @@
     "opening": "Opening roll: You {{me}} – Bot {{bot}}. {{who}} start(s)!",
     "youPass": "No legal moves, turn passes.",
     "botPass": "Bot has no legal moves, your turn.",
-    "rotateHint": "For the best Tavla experience, turn your phone from portrait to landscape.",
+    "rotateHint": "For the best game experience, turn your phone to landscape.",
     "gameOver": "Game {{n}} finished",
     "matchOver": "Match over",
     "youWonGame": "You won this game!",
