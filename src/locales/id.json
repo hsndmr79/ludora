@@ -42,7 +42,7 @@
     "okeySetup": "Meja Okey",
     "okeyMode": "Jenis permainan",
     "okeyMode_classic": "Okey klasik",
-    "okeyMode_canak": "Çanak Okey (pot)",
+    "okeyMode_canak": "Çanak Okey (periuk)",
     "okeyNote": "Kamu bermain dengan 3 pemain komputer (“Bot”). Semua mulai dengan 20 poin.",
     "okeyNoteCanak": "Setiap ronde menambah chip ke pot. Selesai dengan okey atau dengan pasangan memenangkan seluruh pot.",
     "setup101": "Meja 101 Okey",
@@ -115,7 +115,7 @@
       "desc": "8-ball: bidik, atur kekuatan, bersihkan kelompokmu dan masukkan 8."
     },
     "rulet": {
-      "name": "Multiplier Roulette",
+      "name": "Rulet Pengali",
       "desc": "Roulette Eropa + kilat: hingga 500x pada angka keberuntungan."
     },
     "satranc": {

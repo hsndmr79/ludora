@@ -42,7 +42,7 @@
     "okeySetup": "Mesa ng Okey",
     "okeyMode": "Uri ng laro",
     "okeyMode_classic": "Klasikong Okey",
-    "okeyMode_canak": "Çanak Okey (pot)",
+    "okeyMode_canak": "Çanak Okey (pusta)",
     "okeyNote": "Kalaro mo ang 3 computer player (“Bot”). Lahat ay nagsisimula sa 20 puntos.",
     "okeyNoteCanak": "Bawat round ay nagdadagdag ng chips sa pot. Ang matatapos gamit ang okey o pares ang mananalo ng buong pot.",
     "setup101": "Mesa ng 101 Okey",
@@ -560,7 +560,7 @@
     "language": "Wika",
     "app": "App",
     "account": "Account",
-    "sound": "Sound effects",
+    "sound": "Mga sound effect",
     "soundHint": "Mga tunog ng kard, dice, checker at tile",
     "reduceMotion": "Bawasan ang animation",
     "reduceMotionHint": "Mas maayos sa mga lumang telepono",
@@ -629,7 +629,7 @@
   },
   "card": {
     "title": "Player card",
-    "verified": "Verified Pioneer",
+    "verified": "Na-verify na Pioneer",
     "hiddenFlag": "Nakatago ang bansa",
     "online": "Online",
     "offline": "Offline",
@@ -896,7 +896,7 @@
       "desc": "Maglaro ng 100 laro"
     },
     "friends10": {
-      "name": "Social butterfly",
+      "name": "Paruparong sosyal",
       "desc": "Magkaroon ng 10 kaibigan"
     },
     "allGames": {
@@ -927,9 +927,9 @@
     "top100": "Top 100",
     "trophy": "{{game}} tropeo ng paligsahan",
     "invite": "{{n}} matagumpay na imbitasyon",
-    "club": "Club of the week #{{rank}}",
+    "club": "Klub ng linggo #{{rank}}",
     "loyal": "Tapat na Manlalaro ng Buwan ({{month}})",
-    "bdaystar": "Birthday Star",
+    "bdaystar": "Bituin ng Kaarawan",
     "vipMonthly": "Buwanang regalo para sa VIP",
     "cirak": "Badge ng Apprentice",
     "usta": "Badge ng Master",
@@ -1128,29 +1128,29 @@
     "frame_bronze": "Bronze frame",
     "frame_silver": "Silver frame",
     "frame_gold": "Gold frame",
-    "frame_animated": "Animated frame",
-    "frame_birthday": "Birthday frame",
-    "back_ocean": "Ocean card back",
-    "back_sunset": "Sunset card back",
-    "back_geo": "Geometric card back",
-    "back_forest": "Forest card back",
+    "frame_animated": "Animated na frame",
+    "frame_birthday": "Frame ng kaarawan",
+    "back_ocean": "Likod ng kardang ocean",
+    "back_sunset": "Likod ng kardang sunset",
+    "back_geo": "Likod ng kardang geometric",
+    "back_forest": "Likod ng kardang forest",
     "tile_marble": "Marble tiles",
     "tile_night": "Night tiles",
     "table_navy": "Navy table",
-    "table_burgundy": "Burgundy table",
+    "table_burgundy": "Mesang burgundy",
     "table_wood": "Wooden table",
-    "table_master": "Master’s table",
+    "table_master": "Mesa ng master",
     "emoji_fun": "Fun emojis",
     "emoji_food": "Tasty emojis",
     "emoji_sport": "Sport emojis",
-    "table_night": "Midnight table",
-    "table_gold": "Gold VIP table",
-    "back_gold": "Gold card back",
+    "table_night": "Mesang hatinggabi",
+    "table_gold": "Gintong mesang VIP",
+    "back_gold": "Likod ng kardang ginto",
     "tile_pearl": "Pearl tiles",
-    "table_sedef": "Mother-of-pearl table",
-    "frame_pass": "Iznik frame (Season Pass)",
-    "back_pass": "Iznik card back (Season Pass)",
-    "table_pass": "Iznik table (Season Pass)"
+    "table_sedef": "Mesang mother-of-pearl",
+    "frame_pass": "Iznik na frame (Season Pass)",
+    "back_pass": "Likod ng kardang Iznik (Season Pass)",
+    "table_pass": "Mesang Iznik (Season Pass)"
   },
   "help": {
     "title": "Tulong",
@@ -1385,7 +1385,7 @@
           "10"
         ],
         [
-          "Jack-on-Jack Pişti",
+          "Jack-sa-Jack na Pişti",
           "20"
         ]
       ]
@@ -1677,7 +1677,7 @@
           "5:1"
         ],
         [
-          "Dozen / Column",
+          "Dosena / Kolum",
           "2:1"
         ],
         [
@@ -1755,11 +1755,11 @@
     "noChipsToContinue": "Kailangan mo ng {{n}} chips para magpatuloy"
   },
   "league": {
-    "bronze": "Bronze League",
-    "silver": "Silver League",
-    "gold": "Gold League",
-    "diamond": "Diamond League",
-    "master": "Master League",
+    "bronze": "Ligang bronze",
+    "silver": "Ligang pilak",
+    "gold": "Gintong liga",
+    "diamond": "Ligang diyamante",
+    "master": "Liga ng master",
     "toNext": "{{n}} pang puntos para sa {{name}}",
     "top": "Nasa pinakamataas na liga ka na!",
     "points": "puntos",
@@ -2187,7 +2187,7 @@
     "undo": "I-undo",
     "clear": "I-clear",
     "rebet": "Ulitin ang taya",
-    "auto": "Auto mode (countdown)",
+    "auto": "Awtomatikong mode (countdown)",
     "sound": "Tunog",
     "chip": "Pumili ng chip",
     "noFunds": "Kulang ang balanse",
@@ -2238,8 +2238,8 @@
       "Street|11:1",
       "Corner|8:1",
       "Six line|5:1",
-      "Dozen / Column|2:1",
-      "Red-Black · Odd-Even · 1-18/19-36|1:1"
+      "Dosena / Kolum|2:1",
+      "Pula-Itim · Odd-Even · 1-18/19-36|1:1"
     ],
     "ready": "Handa na",
     "skip": "Laktawan ang round na ito",

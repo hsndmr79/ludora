@@ -1001,7 +1001,7 @@
     "players": "{{n}} Spieler",
     "entry": "Eintritt (Edelsteine)",
     "free": "Kostenlos",
-    "community": "Community (optional)",
+    "community": "Community (freiwillig)",
     "communityPh": "z. B. Istanbul Pi Community",
     "clubOnlyOpt": "Nur für meinen Club",
     "sponsor": "Sponsoren-Unternehmen (Admin)",
@@ -1176,7 +1176,7 @@
       "other": "Sonstiges"
     },
     "placeholder": "Beschreibe kurz das Problem…",
-    "screenshot": "Screenshot (optional)",
+    "screenshot": "Screenshot (freiwillig)",
     "send": "Senden",
     "sent": "Deine Anfrage wurde empfangen. Die Antwort erhältst du in deinem Postfach.",
     "slow": "Zu viele Anfragen – bitte versuche es später erneut.",
@@ -2232,7 +2232,7 @@
     ],
     "paysTitle": "Auszahlungen (Nettogewinn : Einsatz)",
     "paysList": [
-      "Straight|29:1",
+      "Einzelne Zahl|29:1",
       "Straight + Blitz|50:1 – 500:1",
       "Split|17:1",
       "Street|11:1",

@@ -1555,7 +1555,7 @@
         "翻牌圈（Flop）：发出3张公共牌，进行下注。",
         "转牌圈（Turn）：发出第4张公共牌，进行下注。",
         "河牌圈（River）：发出第5张公共牌，进行最后一次下注。",
-        "Remaining players show; the best 5-card hand wins."
+        "剩余玩家亮牌，最好的一手5张牌获胜。"
       ],
       "scoring": [
         [
@@ -1563,11 +1563,11 @@
           "Best hand"
         ],
         [
-          "Straight Flush",
-          "Run in one suit"
+          "同花顺",
+          "同花顺"
         ],
         [
-          "Four of a Kind",
+          "四条",
           "4 of a rank"
         ],
         [
@@ -1583,7 +1583,7 @@
           "5 in a row"
         ],
         [
-          "Three of a Kind",
+          "三条",
           "3 of a rank"
         ],
         [

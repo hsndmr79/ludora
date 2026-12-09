@@ -115,7 +115,7 @@
       "desc": "8 بال: نشانہ لگائیں، طاقت مقرر کریں، اپنا گروپ صاف کریں اور 8 کو ڈوبادیں۔"
     },
     "rulet": {
-      "name": "Multiplier Roulette",
+      "name": "ملٹیپلائر رولیٹ",
       "desc": "یورپی رولیٹی + لائٹننگ: خوش قسمت نمبروں پر 500x تک۔"
     },
     "satranc": {
@@ -880,7 +880,7 @@
       "desc": "10 Pişti banayein"
     },
     "mars5": {
-      "name": "Gammon expert",
+      "name": "مارس کے ماہر",
       "desc": "Tavla mein 5 baar mars banayein"
     },
     "gifts100": {
@@ -896,7 +896,7 @@
       "desc": "100 games khelein"
     },
     "friends10": {
-      "name": "Social butterfly",
+      "name": "سماجی تتلی",
       "desc": "10 dost banayein"
     },
     "allGames": {
@@ -925,13 +925,13 @@
     "top3": "Top 3",
     "top10": "Top 10",
     "top100": "Top 100",
-    "trophy": "{{game}} tournament trophy",
+    "trophy": "{{game}} ٹورنامنٹ ٹرافی",
     "invite": "{{n}} kamyaab invites",
     "club": "Hafte ka club #{{rank}}",
     "loyal": "Maheenay ka Wafadar Khiladi ({{month}})",
-    "bdaystar": "Birthday Star",
+    "bdaystar": "سالگرہ کا ستارہ",
     "vipMonthly": "VIP mahana tohfa",
-    "cirak": "Apprentice badge",
+    "cirak": "شاگرد کا بیج",
     "usta": "Master badge",
     "efsane": "Legend"
   },
@@ -1001,10 +1001,10 @@
     "players": "{{n}} khiladi",
     "entry": "Entry (gems)",
     "free": "Muft",
-    "community": "Community (optional)",
+    "community": "کمیونٹی (اختیاری)",
     "communityPh": "masalan Istanbul Pi Community",
     "clubOnlyOpt": "Sirf mera club",
-    "sponsor": "Sponsor business (admin)",
+    "sponsor": "اسپانسر بزنس (ایڈمن)",
     "clubTag": "Club",
     "round": "راؤنڈ {{n}}",
     "goMatch": "میرے میچ پر جائیں",
@@ -1563,11 +1563,11 @@
           "بہترین ہاتھ"
         ],
         [
-          "Straight Flush",
+          "سٹریٹ فلش",
           "ترتیب وار ایک ہی سوٹ"
         ],
         [
-          "Four of a Kind",
+          "فور آف اے کائنڈ",
           "ایک جیسی قدر کے 4 پتے"
         ],
         [
@@ -1583,7 +1583,7 @@
           "ترتیب وار 5 پتے"
         ],
         [
-          "Three of a Kind",
+          "تھری آف اے کائنڈ",
           "ایک جیسی قدر کے 3 پتے"
         ],
         [

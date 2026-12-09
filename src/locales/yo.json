@@ -115,7 +115,7 @@
       "desc": "8-bọ́ọ̀lù: nípa, ṣètò agbára, sọ ẹgbẹ́ rẹ di mímọ́ kí o sì tẹ bọ́ọ̀lù 8 bọ inú rẹ̀."
     },
     "rulet": {
-      "name": "Multiplier Roulette",
+      "name": "Rulet Alapọpo",
       "desc": "Rulet ti Europe + mànàmáná: tó 500x lórí àwọn nọ́mbà oríire."
     },
     "satranc": {
@@ -1563,11 +1563,11 @@
           "Ọwọ tó dára jù lọ"
         ],
         [
-          "Straight Flush",
+          "Káádì Karùn-ún Ní Ìlà Kan",
           "Àwọn nǹkan tó tẹ̀lé ara wọn ní àwọ̀ kan náà"
         ],
         [
-          "Four of a Kind",
+          "Kare",
           "Mẹ́rin tó jọ ara wọn"
         ],
         [
@@ -1583,7 +1583,7 @@
           "Márùn-ún tó tẹ̀lé ara wọn"
         ],
         [
-          "Three of a Kind",
+          "Mẹta",
           "Mẹ́ta tó jọ ara wọn"
         ],
         [
@@ -1677,11 +1677,11 @@
           "5:1"
         ],
         [
-          "Dozen / Column",
+          "Méjìlá / Ìlà",
           "2:1"
         ],
         [
-          "Red-Black · Odd-Even · 1-18/19-36",
+          "Pupa-Dudu · Ajeji-Meji · 1-18/19-36",
           "1:1"
         ]
       ]
@@ -2100,7 +2100,7 @@
       "flush": "Flush",
       "full": "Full House",
       "quads": "Mẹ́rin ní Ìwọ̀",
-      "straightFlush": "Straight Flush",
+      "straightFlush": "Káádì Karùn-ún Ní Ìlà Kan",
       "royal": "Royal Flush"
     },
     "handDesc": {

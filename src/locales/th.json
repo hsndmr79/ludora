@@ -774,7 +774,7 @@
     "playing": "กำลังเล่น",
     "whereSocial": "บนหน้าโซเชียล",
     "whereHome": "บนหน้าจอหลัก",
-    "seenMin": "seen {{n}} min ago",
+    "seenMin": "เห็นเมื่อ {{n}} นาทีที่แล้ว",
     "seenHour": "seen {{n}} h ago",
     "seenDay": "seen {{n}} d ago"
   },
