@@ -514,3 +514,18 @@
   .pool-bar > .pool-plate:first-of-type { margin-left: auto; }
   .pool-bar > .pool-plate:last-of-type { margin-right: auto; }
 }
+
+/* Duzeltme: masa ve toplar daha buyuk - ust cubuk masanin ust kenarinin uzerinde durur, masa tum yuksekligi kullanir */
+@media (orientation: landscape) and (max-height: 760px) {
+  .pool { grid-template-rows: minmax(0, 1fr); grid-template-areas: 'stage foot'; }
+  .pool-bar {
+    position: absolute;
+    z-index: 6;
+    top: 0;
+    left: 0;
+    right: 66px;
+    pointer-events: none;
+  }
+  .pool-bar > * { pointer-events: auto; }
+  .pool-stage { margin-top: 0; }
+}

@@ -38,6 +38,29 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
   const [tr, setTr] = useState<Record<number, string>>({});
   const listRef = useRef<HTMLDivElement>(null);
 
+  // Panel acikken disariya dokununca, Esc'ye ya da telefonun geri tusuna basinca kapanir
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (inline || !open) return;
+    const onDown = (e: PointerEvent) => {
+      const el = panelRef.current;
+      const tgt = e.target as Node | null;
+      if (!el || !tgt || el.contains(tgt)) return;
+      // Hediye menusu ya da baska bir pencere aciksa ona dokunmak paneli kapatmasin
+      if ((tgt as Element).closest?.('.modal, .giftmenu, .chatfab')) return;
+      setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    // Acilan dokunusun kendisi paneli hemen kapatmasin
+    const id = window.setTimeout(() => document.addEventListener('pointerdown', onDown, true), 0);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(id);
+      document.removeEventListener('pointerdown', onDown, true);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, inline]);
+
   useEffect(() => {
     if (open) setSeen(msgs.length);
     const el = listRef.current;
@@ -79,11 +102,11 @@ export function ChatPanel({ channel, title, readOnly, inline, className }: Props
   };
 
   const body = (
-    <div className={`chat ${inline ? 'chat--inline' : 'chat--panel'} ${className ?? ''}`} role="log" aria-label={title ?? t('chat.title')}>
+    <div ref={panelRef} className={`chat ${inline ? 'chat--inline' : 'chat--panel'} ${className ?? ''}`} role="log" aria-label={title ?? t('chat.title')}>
       {!inline && (
         <div className="chat__head">
           <strong><Emo e="💬" /> {title ?? t('chat.title')}</strong>
-          <button className="iconbtn iconbtn--sm" onClick={() => setOpen(false)} aria-label={t('common.close')}>
+          <button type="button" className="iconbtn chat__close" onClick={() => setOpen(false)} aria-label={t('common.close')}>
             ✕
           </button>
         </div>

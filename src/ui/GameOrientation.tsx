@@ -3,9 +3,11 @@ import { isMobileGameDevice } from '../net/gameAccess';
 
 interface GameOrientationProps {
   active: boolean;
+  /** Oyun masasi mi? (masaustunde dar pencerede de dondurulur); degilse sadece dokunmatik cihazlarda */
+  game?: boolean;
 }
 
-export function GameOrientation({ active }: GameOrientationProps) {
+export function GameOrientation({ active, game = true }: GameOrientationProps) {
   useEffect(() => {
     const root = document.documentElement;
     const orientation = window.screen.orientation;
@@ -25,7 +27,7 @@ export function GameOrientation({ active }: GameOrientationProps) {
       // dikey duzen zaten sorunsuz calisir.
       const portrait = window.matchMedia('(orientation: portrait)').matches;
       const shortSide = Math.min(window.innerWidth, window.innerHeight);
-      const fallback = portrait && (shortSide <= 1100 || navigator.maxTouchPoints > 0);
+      const fallback = portrait && (navigator.maxTouchPoints > 0 || (game && shortSide <= 1100));
       const changed = root.classList.contains('game-landscape-fallback') !== fallback;
       root.classList.toggle('game-landscape-fallback', fallback);
       if (changed) window.dispatchEvent(new Event('ludora:gameorientationchange'));
@@ -73,10 +75,10 @@ export function GameOrientation({ active }: GameOrientationProps) {
       orientation?.removeEventListener('change', syncFallback);
       window.removeEventListener('pointerdown', retryOnGesture, true);
       if (locked) orientation.unlock?.();
-      exitFullscreen();
+      // Tam ekran acik kalir: uygulama butun ekranlarda adres cubugu olmadan gorunur
       root.classList.remove('game-landscape-fallback');
     };
-  }, [active]);
+  }, [active, game]);
 
   return null;
 }
@@ -90,13 +92,5 @@ async function enterFullscreen() {
     else await el.webkitRequestFullscreen?.();
   } catch {
     /* tarayici izin vermedi (dokunus gerekir): bir sonraki dokunusta tekrar denenir */
-  }
-}
-
-function exitFullscreen() {
-  try {
-    if (document.fullscreenElement) void document.exitFullscreen();
-  } catch {
-    /* yok say */
   }
 }

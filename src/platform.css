@@ -1156,3 +1156,201 @@ html.game-landscape-fallback .chesttoast { position: absolute; }
 @media (prefers-reduced-motion: reduce) {
   .playchest.is-ready, .playchest.is-ready .playchest__icon { animation: none; }
 }
+
+/* Sohbet paneli: kapat dugmesi parmakla rahat basilacak boyutta; panel masa dugmelerinin ustunde */
+.chat--panel { z-index: 70; }
+.chat__close {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+  font-weight: 900;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(226, 196, 120, 0.5);
+}
+/* Telefon dik tutulup oyun yan cevrildiginde (game-landscape-fallback) 100dvh uzun kenari olcer;
+   panel ekrandan tasip kapat dugmesi gorunmez oluyordu. Gercek yatay yukseklige (--gh) gore boyutlanir. */
+.chat--panel {
+  width: min(360px, calc(var(--gw) - 16px));
+  height: min(440px, calc(var(--gh) * 0.62));
+  max-height: calc(var(--gh) - 16px - var(--game-safe-bottom));
+}
+html.game-landscape-fallback .chat--panel,
+html.game-landscape-fallback .chatfab { position: absolute; }
+
+/* =====================================================================
+   Butun uygulama yatay (acilis ekranindan sonra). Telefonda yon kilitlenemezse
+   #root 90 derece dondurulur (game-landscape-fallback); sayfalar .appview icinde kayar,
+   sabit ogeler (alt menu, pencereler) dondurulmus ekrana gore konumlanir.
+   ===================================================================== */
+.appview { min-height: 100%; }
+html.game-landscape-fallback .appview {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+html.game-landscape-fallback .tabbar,
+html.game-landscape-fallback .modal,
+html.game-landscape-fallback .toast { position: absolute; }
+html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); overflow-y: auto; }
+
+/* Telefon (yatay, ya da dik tutulup dondurulmus): alt menu sol kenarda dikey serit,
+   ana sayfada oyunlar 4-5 sutun, baslik ve banner kisaltilmis */
+@media (orientation: landscape) and (max-height: 600px),
+       (orientation: portrait) and (max-width: 600px) {
+  .tabbar {
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    width: calc(76px + var(--game-safe-left));
+    height: auto;
+    padding: calc(6px + var(--game-safe-top)) 0 calc(6px + var(--game-safe-bottom)) var(--game-safe-left);
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    border-top: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+  .appview--tabs { padding-inline-start: calc(76px + var(--game-safe-left)); }
+  .home--tabs { padding-bottom: calc(16px + var(--game-safe-bottom)); }
+  .home {
+    max-width: none;
+    padding: calc(8px + var(--game-safe-top)) calc(14px + var(--game-safe-right)) calc(16px + var(--game-safe-bottom)) 14px;
+  }
+  .pilogin { padding-block: 6px; }
+  /* Oyun salonu resmi: ekran yuksekliginin ~%42'si, ortada; cercevesi resme sarili */
+  .lobbybanner {
+    height: calc(var(--gh) * 0.42);
+    width: max-content;
+    max-width: 100%;
+    margin: 6px auto 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .lobbybanner img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+  /* Oyunlar: yatay ekranda 4 sutun (8 oyun = 2 sira) */
+  .gamegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .gametile { min-height: 112px; padding: 10px; }
+  .home__title { margin: 12px 0 8px; }
+}
+
+/* =====================================================================
+   Masa acilirken / hizli oyunda: tam ekran "yukleniyor" (bos ekran kalmasin)
+   ===================================================================== */
+.lobbyload {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background:
+    radial-gradient(55% 55% at 50% 45%, rgba(110, 210, 150, 0.18), transparent 72%),
+    url('/tex/felt.webp') center / 300px repeat,
+    linear-gradient(180deg, rgba(8, 80, 50, 0.94), rgba(5, 52, 32, 0.97));
+  color: #f5f1e4;
+  font-weight: 800;
+}
+.lobbyload p { margin: 0; }
+.lobbyload__spin {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid rgba(226, 196, 120, 0.25);
+  border-top-color: #e2c478;
+  animation: lobbyload-spin 0.8s linear infinite;
+}
+@keyframes lobbyload-spin { to { transform: rotate(360deg); } }
+html.game-landscape-fallback .lobbyload { position: absolute; }
+
+/* =====================================================================
+   Masada bekleme: oyuncu masanin basinda; koltuklar masanin etrafinda,
+   ortada masa no, geri sayim ve dugmeler (Gemini masalariyla ayni tarz)
+   ===================================================================== */
+.waittable {
+  position: relative;
+  min-height: 100%;
+  height: var(--gh);
+  padding: calc(8px + var(--game-safe-top)) calc(10px + var(--game-safe-right)) calc(8px + var(--game-safe-bottom)) calc(10px + var(--game-safe-left));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  color: #f5f1e4;
+  background: radial-gradient(130% 110% at 50% 55%, #24160c 0%, #120b06 70%);
+  overflow: hidden;
+}
+.waittable__head { display: flex; align-items: baseline; gap: 10px; padding-left: 4px; }
+.waittable__head strong { font-size: 18px; }
+.waittable__head span { font-size: 12px; opacity: 0.75; }
+.waittable__felt {
+  position: relative;
+  min-height: 0;
+  border-radius: 40px / 34px;
+  border: 12px solid transparent;
+  background:
+    radial-gradient(55% 50% at 50% 40%, rgba(110, 210, 150, 0.2), transparent 72%) padding-box,
+    radial-gradient(125% 115% at 50% 45%, transparent 52%, rgba(0, 16, 8, 0.6) 100%) padding-box,
+    url('/tex/felt.webp') center / 300px repeat padding-box,
+    linear-gradient(180deg, rgba(8, 80, 50, 0.82), rgba(5, 58, 36, 0.88)) padding-box,
+    url('/tex/walnut.webp') center / 260px repeat border-box;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), inset 0 0 0 1.5px rgba(226, 196, 120, 0.4);
+}
+.wt-seat {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 210px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 14px;
+  background: rgba(16, 38, 30, 0.85);
+  border: 1.5px solid rgba(226, 196, 120, 0.5);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  font-weight: 700;
+}
+.wt-seat.is-empty { border-style: dashed; opacity: 0.75; }
+.wt-seat.is-me { border-color: #8fe36b; box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.4), 0 0 16px rgba(143, 227, 107, 0.35); }
+.wt-seat__ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(0, 0, 0, 0.35); font-size: 18px; flex: none; }
+.wt-seat__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wt-seat--bottom { left: 50%; bottom: 10px; transform: translateX(-50%); }
+.wt-seat--top { left: 50%; top: 10px; transform: translateX(-50%); }
+.wt-seat--left { left: 12px; top: 50%; transform: translateY(-50%); }
+.wt-seat--right { right: 12px; top: 50%; transform: translateY(-50%); }
+/* 5+ koltuk (poker/rulet): masanin etrafinda halka */
+.wt-seat--ring { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.waittable--n5 .wt-seat--ring.r0, .waittable--n6 .wt-seat--ring.r0 { top: auto; bottom: 10px; transform: translateX(-50%); }
+.waittable--n5 .wt-seat--ring.r1, .waittable--n6 .wt-seat--ring.r1 { left: auto; right: 12px; top: 64%; transform: none; }
+.waittable--n5 .wt-seat--ring.r2, .waittable--n6 .wt-seat--ring.r2 { left: auto; right: 12px; top: 14%; transform: none; }
+.waittable--n5 .wt-seat--ring.r3, .waittable--n6 .wt-seat--ring.r3 { left: 50%; top: 10px; transform: translateX(-50%); }
+.waittable--n5 .wt-seat--ring.r4, .waittable--n6 .wt-seat--ring.r4 { left: 12px; top: 14%; transform: none; }
+.waittable--n6 .wt-seat--ring.r5 { left: 12px; top: 64%; transform: none; }
+.waittable__center {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, 56%);
+  max-height: calc(100% - 120px);
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(8, 24, 18, 0.72);
+  border: 1.5px solid rgba(226, 196, 120, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.waittable__center h2 { margin: 0; font-size: 15px; }
+.waittable__center .lobby__countdown { margin: 0; font-size: 20px; font-weight: 900; color: #ffe08a; }
+.waittable__acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.waittable__acts .btn { min-width: 150px; }

@@ -233,6 +233,13 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   quickRef.current = quick;
 
   return (
+    <>
+    {busy && (
+      <div className="lobbyload" role="status" aria-live="polite">
+        <span className="lobbyload__spin" aria-hidden="true" />
+        <p>{t('online.loading')}</p>
+      </div>
+    )}
     <main className={`home lobby lobby--${salon}`}>
       <header className="home__top">
         <button className="iconbtn" onClick={onExit} aria-label={t('common.back')}>
@@ -472,6 +479,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
         </Modal>
       )}
     </main>
+    </>
   );
 }
 
@@ -955,48 +963,56 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
     onLeave();
   };
 
+  // Masada bekleme: oyuncu masanin basinda oturur, diger koltuklar masanin etrafinda; ortada geri sayim
+  const n = live.room.seats;
+  const meSeat = live.mySeat ?? 0;
+  const SIDES: Record<number, string[]> = { 2: ['bottom', 'top'], 3: ['bottom', 'right', 'left'], 4: ['bottom', 'right', 'top', 'left'] };
+  const posOf = (i: number) => (SIDES[n] ? SIDES[n][(i - meSeat + n) % n] : `ring r${(i - meSeat + n) % n}`);
   return (
     <>
       <GameOrientation active />
-    <main className="home lobby">
-      <header className="home__top">
-        <div className="home__brand">
-          <strong>{t(`games.${game === 'okey' && (live.room.config as any)?.mode === 'canak' ? 'canak' : game}.name`)}</strong>
-          <span>{describe(t, game, live.room.config)}</span>
-        </div>
+    <main className={`waittable waittable--${game} waittable--n${n}`}>
+      <header className="waittable__head">
+        <strong>{t(`games.${game === 'okey' && (live.room.config as any)?.mode === 'canak' ? 'canak' : game}.name`)}</strong>
+        <span>{describe(t, game, live.room.config)}</span>
       </header>
-      <section className="lobby__card">
-        <h2 className="home__title">{live.room.table_no ? `${t('online.tableNo', { n: live.room.table_no })} · ` : ''}{t('online.waitingPlayers')}</h2>
-        <ul className="seatlist">
-          {Array.from({ length: live.room.seats }, (_, i) => {
-            const s = live.seats.find((x) => x.seat === i);
-            return (
-              <li key={i} className={s?.user_id || s?.is_bot ? 'is-filled' : ''}>
-                <span className="seatlist__no">{i + 1}</span>
-                {s?.user_id ? (s.user_id === live.userId ? `${s.name} (${t('pisti.you')})` : s.name) : s?.is_bot ? `${s.name} · ${t('common.bot')}` : t('online.emptySeat')}
-              </li>
-            );
-          })}
-        </ul>
-        {!!live.room.stake && (
-          <p className="field__hint">{t('salon.potInfo', { stake: formatNumber(live.room.stake, i18n.language), pot: formatNumber(payouts(live.room.stake, live.room.seats, [0]).prize, i18n.language) })}</p>
-        )}
-        <p className="lobby__countdown">{live.room.ready_at ? t('online.startingNow') : left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
-        {live.room.host === live.userId && !live.room.ready_at && live.seats.some((x) => !x.user_id && !x.is_bot) && (
-          <button className="btn btn--gold" onClick={() => callGame('fillBots', { roomId }).catch(() => {})}>
-            <GIcon name="robot2" /> {t('online.startWithBots')}
-          </button>
-        )}
-        {live.room.host === live.userId && <SpectatorToggle roomId={roomId} on={live.room.spectators !== false} />}
-        <button className="btn btn--ghost" onClick={leave}>
-          {t('online.leaveTable')}
-        </button>
-      </section>
+      <div className="waittable__felt">
+        {Array.from({ length: n }, (_, i) => {
+          const s = live.seats.find((x) => x.seat === i);
+          const filled = !!(s?.user_id || s?.is_bot);
+          const label = s?.user_id ? (s.user_id === live.userId ? `${s.name} (${t('pisti.you')})` : s.name) : s?.is_bot ? s.name : t('online.emptySeat');
+          return (
+            <div key={i} className={`wt-seat wt-seat--${posOf(i)} ${filled ? 'is-filled' : 'is-empty'} ${s?.user_id === live.userId ? 'is-me' : ''}`}>
+              <span className="wt-seat__ico" aria-hidden="true">{filled ? (s?.is_bot ? <GIcon name="robot2" /> : <Emo e="👤" />) : <GIcon name="chair" />}</span>
+              <span className="wt-seat__name">{label}</span>
+              {s?.is_bot && <em className="botbadge">{t('common.bot')}</em>}
+            </div>
+          );
+        })}
+        <section className="waittable__center">
+          <h2>{live.room.table_no ? `${t('online.tableNo', { n: live.room.table_no })} · ` : ''}{t('online.waitingPlayers')}</h2>
+          <p className="lobby__countdown">{live.room.ready_at ? t('online.startingNow') : left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
+          {!!live.room.stake && (
+            <p className="field__hint">{t('salon.potInfo', { stake: formatNumber(live.room.stake, i18n.language), pot: formatNumber(payouts(live.room.stake, live.room.seats, [0]).prize, i18n.language) })}</p>
+          )}
+          <div className="waittable__acts">
+            {live.room.host === live.userId && !live.room.ready_at && live.seats.some((x) => !x.user_id && !x.is_bot) && (
+              <button className="btn btn--gold" onClick={() => callGame('fillBots', { roomId }).catch(() => {})}>
+                <GIcon name="robot2" /> {t('online.startWithBots')}
+              </button>
+            )}
+            <button className="btn btn--ghost" onClick={leave}>
+              {t('online.leaveTable')}
+            </button>
+          </div>
+          {live.room.host === live.userId && <SpectatorToggle roomId={roomId} on={live.room.spectators !== false} />}
+          {live.room.host === live.userId && <DeclineNotes declines={live.room.declines ?? []} />}
+          {live.room.host === live.userId && live.seats.some((x) => !x.user_id && !x.is_bot) && (
+            <InviteSalon roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />
+          )}
+        </section>
+      </div>
       {live.room.ready_at && <StartCountdown room={live.room} seats={live.seats} me={live.mySeat} now={now} />}
-      {live.room.host === live.userId && <DeclineNotes declines={live.room.declines ?? []} />}
-      {live.room.host === live.userId && live.seats.some((x) => !x.user_id && !x.is_bot) && (
-        <InviteSalon roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />
-      )}
     </main>
     </>
   );

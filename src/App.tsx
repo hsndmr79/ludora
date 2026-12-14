@@ -245,6 +245,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
 
   return (
     <>
+      <div className={`appview ${tab && !inGame ? 'appview--tabs' : ''}`}>
       <ErrorBoundary key={route.name} title={t('bug.crashed')} reload={t('bug.reload')}>
       <Suspense fallback={<Splash />}>
         {route.name === 'home' && <Home deck={deck} onDeckChange={onDeckChange} nav={nav} />}
@@ -272,10 +273,12 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'pisti' && <PistiGame config={route.config} onExit={back} />}
       </Suspense>
       </ErrorBoundary>
+      </div>
       {bug}
       {tab && !inGame && <TabBar active={tab} nav={nav} />}
       <Overlays nav={nav} inGame={inGame} />
-      <GameOrientation active={inGameBoard} />
+      {/* Acilis ekranindan sonra butun uygulama yatay: telefonda yon kilitlenir, kilit yoksa ekran dondurulur */}
+      <GameOrientation active game={inGameBoard} />
     </>
   );
 }

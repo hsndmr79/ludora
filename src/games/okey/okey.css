@@ -1294,3 +1294,33 @@
   .okey .ome .obtns .btn:nth-child(1)::before { content: '1 2 3'; color: #c0392b; }
   .okey .ome .obtns .btn:nth-child(2)::before { content: '5 5'; color: #1f5fa8; }
 }
+
+/* =====================================================================
+   Duzeltme: atilan tas yuvalari gercek okey duzeninde (her oyuncu sagindakine atar):
+   sol ust = ustteki oyuncunun, sag ust = sagdakinin, sag alt = benim ("Buraya at"),
+   sol alt = soldakinin (benim alacagim). Seri/Cift diz dugmeleri kucuk.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .okey:not(.o101) .odiscard--tl { top: 12%; left: calc(var(--seatw) + 44px); right: auto; bottom: auto; }
+  .okey:not(.o101) .odiscard--tr { top: 12%; right: calc(var(--seatw) + 44px); left: auto; bottom: auto; }
+  .okey:not(.o101) .odiscard--bl { top: 42%; left: calc(var(--seatw) + 44px); right: auto; bottom: auto; }
+  .okey:not(.o101) .odiscard--br { top: 42%; right: calc(var(--seatw) + 44px); left: auto; bottom: auto; }
+
+  .okey .ome .obtns { grid-template-columns: minmax(0, 1fr) 70px var(--rackw) 70px minmax(0, 1fr); align-content: center; }
+  .okey .ome .obtns .btn {
+    width: 70px;
+    height: auto !important;
+    min-height: 0;
+    max-height: 96px;
+    align-self: center;
+    padding: 6px 4px;
+    font-size: 11px !important;
+    line-height: 1.1;
+    border-radius: 12px;
+  }
+  .okey .ome .obtns .btn:nth-child(1)::before,
+  .okey .ome .obtns .btn:nth-child(2)::before { font-size: 13px; margin-bottom: 5px; padding: 2px 4px; letter-spacing: 0.14em; }
+  .okey .ome .obtns .btn:nth-child(1):nth-last-child(2),
+  .okey .ome .obtns .btn:nth-child(2):nth-last-child(1) { font-size: 12px !important; }
+}

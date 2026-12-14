@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>101 — Orta Alan Hizalama Editörü</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;background:#17100b;color:#f6ebd9;padding:18px 14px 40px}
+  h1{font-size:20px;margin:2px 0 4px}
+  .sub{color:#cdbfa6;font-size:14px;line-height:1.55;max-width:900px}
+  .sub b{color:#ffe2a0}
+  .stage{width:min(920px,97vw);margin:14px auto 0}
+  .topbar2{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+  .tbtn{width:38px;height:38px;border-radius:10px;background:linear-gradient(180deg,#2a2018,#14100c);border:1.5px solid #d9ae4f88;color:#f3dfb4;display:grid;place-items:center;font-weight:900;font-size:17px}
+  .tpill2{background:rgba(20,16,12,.92);border:1.5px solid #d9ae4f66;color:#f3dfb4;border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px}
+  .sp2{flex:1}
+  .felt{position:relative;width:100%;aspect-ratio:680/335;margin:0;border-radius:96px/52px;background:radial-gradient(55% 45% at 50% 42%,rgba(255,240,200,.18),transparent 72%),#14684a url(/tex/felt.webp) center/340px;box-shadow:inset 0 0 0 3px #d9ae4f,inset 0 16px 34px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.6);touch-action:none;overflow:hidden}
+  .orack{position:absolute;pointer-events:none;background:linear-gradient(180deg,#9a6136,#6e3f1d);border-radius:6px;padding:3px;display:flex;gap:1px;box-shadow:0 3px 8px rgba(0,0,0,.5);z-index:5}
+  .orack i{display:block;width:7px;height:11px;border-radius:2px;background:linear-gradient(180deg,#f27453,#c8432f)}
+  .orack.side{flex-wrap:wrap;width:48px}
+  .rackwrap{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+  .sidebtn2{width:11%;background:linear-gradient(180deg,#1d1d22,#0c0c10);border:2px solid #4a4a52;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:clamp(11px,2vw,15px);text-align:center;line-height:1.15;padding:6px 2px}
+  .sidebtn2 .gold{background:linear-gradient(180deg,#ffe39a,#d9ae4f);color:#3a2706;border-radius:10px;padding:6px 10px;font-size:clamp(10px,1.8vw,13px);box-shadow:0 3px 0 #8a6420}
+  .rack2{flex:1;height:112px;position:relative;background:url(/tex/rack.webp) center/100% 100% no-repeat,#4a2a12;border-radius:10px;box-shadow:0 12px 26px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,240,210,.25)}
+  .rack2 .rt{position:absolute;inset:8px 12px;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:1fr 1fr;gap:3px 2px}
+  .rack2 .rt .mt{width:100%;height:100%;font-size:13px}
+  .box{position:absolute;border:2px dashed rgba(246,235,217,.75);background:rgba(3,18,14,.42);border-radius:10px;cursor:grab;user-select:none;color:#ffe9b0;font-weight:800;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:clamp(10px,1.8vw,14px);text-align:center;min-width:30px;min-height:24px;overflow:hidden}
+  .box:active{cursor:grabbing;border-color:#ffd27a}
+  .box.sel{border-color:#ffd27a;box-shadow:0 0 0 2px rgba(255,210,122,.5)}
+  .box .grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(246,235,217,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(246,235,217,.16) 1px,transparent 1px)}
+  .box .rz{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:0 0 10px 0;background:repeating-linear-gradient(45deg,#ffd27a 0 3px,#7a5410 3px 6px);cursor:nwse-resize;z-index:3}
+  .box .nm{pointer-events:none;text-shadow:0 1px 3px #000;padding:0 6px;position:relative;z-index:2}
+  .sample{position:absolute;pointer-events:none;z-index:2}
+  .srow{display:flex;gap:2px;justify-content:center}
+  .mt{display:inline-grid;place-items:center;width:17px;height:24px;background:linear-gradient(180deg,#fffdf6,#e9dcc3);border-radius:3px;font-weight:900;font-size:11px;color:#222;box-shadow:0 1px 0 #c9b086,0 2px 4px rgba(0,0,0,.45)}
+  .mt.c0{color:#cf2f2a}.mt.c1{color:#15181c}.mt.c2{color:#1f5fb8}.mt.c3{color:#df870b}
+  .mt.big{width:32px;height:45px;font-size:16px;border-radius:5px}
+  .mt.back{background:linear-gradient(160deg,#14684a,#0a3a2b);color:#d8ffe9}
+  .mpills{display:flex;flex-direction:column;gap:3px;align-items:center}
+  .mpills span{background:rgba(6,20,34,.92);border:1.5px solid rgba(140,190,240,.55);color:#dceeff;border-radius:7px;padding:2px 8px;font-size:10.5px;min-width:68px;text-align:center}
+  .mpills span.on{background:#1f9d55;border-color:#7be2a8;color:#fff}
+  .frontrow{position:absolute;left:50%;bottom:1.2%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;pointer-events:none;z-index:6}
+  .frontrow .fp{background:rgba(8,8,10,.92);border:1.5px solid #d9ae4f;border-radius:999px;color:#fff;font-weight:800;font-size:11.5px;padding:3px 10px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .tea{display:inline-block;width:14px;height:20px;background:linear-gradient(180deg,#f0b95a,#c46a1c);clip-path:polygon(12% 0,88% 0,74% 100%,26% 100%);border-radius:2px}
+  .disc{position:absolute;width:8%;aspect-ratio:.78;border:2px dashed rgba(246,235,217,.4);border-radius:10px;display:grid;place-items:center;color:rgba(246,235,217,.75);font-size:11px;font-weight:800;pointer-events:none}
+  .plate{position:absolute;background:rgba(8,8,10,.92);border:1.5px solid #d9ae4f;border-radius:999px;color:#fff;font-weight:800;font-size:12px;padding:4px 12px;pointer-events:none}
+  .panel{max-width:920px;margin:16px auto 0;background:#241708;border:2px solid #d9ae4f;border-radius:14px;padding:14px 16px}
+  .panel h2{margin:0 0 8px;font-size:15px;color:#ffe2a0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  button{background:linear-gradient(180deg,#ffe39a,#d9ae4f);color:#3a2706;border:0;border-radius:10px;font-weight:900;padding:9px 16px;font-size:14px;cursor:pointer;box-shadow:0 4px 0 #8a6420}
+  button.ghost{background:#33241a;color:#f6ebd9;box-shadow:none;border:1.5px solid #d9ae4f88}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6420}
+  pre{background:#130c05;border:1px solid #d9ae4f55;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.6;overflow:auto;color:#ffe9b0;white-space:pre}
+  .hint{font-size:13px;color:#d8c6a5;line-height:1.55;margin-top:10px}
+  .ok{color:#7be2a8;font-weight:800}
+</style>
+</head>
+<body>
+<h1>🎲 101 — Orta Alan Hizalama Editörü</h1>
+<p class="sub">Panoları <b>mausla sürükleyerek</b> yerleştir, sağ alt köşeden <b>boyutlandır</b>. Hizalama senin olsun; bitince <b>Kaydet</b>e basıp bana “bitti” de — değerleri buradan alıp oyuna aynen uygularım. Görsellere dokunmuyorum, sadece konum/boyut alıyorum.</p>
+
+<div class="stage">
+  <div class="topbar2"><span class="tbtn">⬅</span><span class="tpill2">101</span><span class="tpill2">1. el / 5</span><span class="sp2"></span><span class="tbtn">?</span></div>
+<div class="felt" id="felt">
+  <span class="disc" style="left:3.5%;top:7%">ıskarta</span>
+  <span class="disc" style="right:3.5%;top:7%">ıskarta</span>
+  <span class="disc" style="left:3.5%;bottom:7%">ıskarta</span>
+  <span class="disc" style="right:3.5%;bottom:7%">ıskarta</span>
+  <span class="plate" style="left:44%;top:-1px">Karşı ↓</span>
+  <span style="position:absolute;left:38%;top:5%;width:24%;height:7%;border:2px dashed #ffd27a;border-radius:8px;color:#ffd27a;font-size:11px;font-weight:800;display:grid;place-items:center;pointer-events:none;text-align:center">karşı taş göstergesi — altı boş kalmalı</span>
+  <div class="orack" data-n="21" style="left:50%;top:9%;transform:translateX(-50%)"></div>
+  <div class="orack side" data-n="14" style="left:3%;top:36%"></div>
+  <div class="orack side" data-n="14" style="right:3%;top:36%"></div>
+  <span class="plate" style="left:44%;bottom:-1px">Sen ↑</span>
+  <div class="frontrow">
+    <span class="fp">● Sen</span>
+    <span class="fp">🤖 Oyun botu</span>
+    <span class="fp"><span class="tea"></span> Çay</span>
+    <span class="fp" style="border-color:#8a7a5a;color:#ffe9b0">Per koy, sonra bir taş at</span>
+  </div>
+</div>
+  <div class="rackwrap">
+    <div class="sidebtn2">Seriye<br>diz<span class="gold">Aç (101)</span></div>
+    <div class="rack2"><div class="rt" id="rackTiles"></div></div>
+    <div class="sidebtn2">Çifte<br>diz</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Konumlar (canlı)</h2>
+  <pre id="out"></pre>
+  <div class="row">
+    <button id="save">💾 Kaydet</button>
+    <button id="copy" class="ghost">CSS'i Kopyala</button>
+    <button id="reset" class="ghost">Sıfırla</button>
+    <span id="msg" class="ok"></span>
+  </div>
+  <p class="hint">İpucu: Pano seçili değilse tıklayıp sürükle; köşeden tutarsan boyutu değişir. “Kaydet”e basınca değerler bu tarayıcıda saklanır — sonra bana “bitti” demen yeterli, gelip alırım. İstersen CSS metnini kopyalayıp sohbete de yapıştırabilirsin.</p>
+</div>
+
+<script>
+  const felt = document.getElementById('felt');
+  const out = document.getElementById('out');
+  const msg = document.getElementById('msg');
+  const DEFS = [
+    { id:'seri', name:'SERİLER (ortada)', cls:'o101-zone--seri', l:10.9, t:9.9, w:52.6, h:70.6, cell:{w:16,h:23} },
+    { id:'pile', name:'DESTE+GÖSTERGE', cls:'o101-top', l:64.1, t:29.2, w:9.4, h:40, cell:{w:34,h:49} },
+    { id:'cift', name:'ÇİFTLER (sağda tek sütun)', cls:'o101-zone--cift', l:73.5, t:8.9, w:14.7, h:71.1, cell:{w:16,h:23} },
+  ];
+  let boxes = [];
+  function makeBox(def) {
+    const el = document.createElement('div');
+    el.className = 'box'; el.dataset.id = def.id;
+    el.innerHTML = '<span class="grid"></span><span class="nm">' + def.name + '</span><span class="rz"></span>';
+    const g = el.querySelector('.grid');
+    if (def.cell) g.style.backgroundSize = def.cell.w + 'px ' + def.cell.h + 'px';
+    const mt = (n, c) => '<span class="mt ' + (c || '') + '">' + n + '</span>';
+    const row = tiles => '<div class="srow">' + tiles.map(t => mt(t[0], t[1])).join('') + '</div>';
+    let sample = '';
+    if (def.id === 'seri') {
+      sample = '<div class="sample" style="top:26px;left:0;right:0;display:flex;flex-direction:column;gap:4px;align-items:center">'
+        + row([[10,'c2'],[11,'c2'],[12,'c2'],[13,'c2']])
+        + row([[8,'c3'],[9,'c3'],[10,'c3']])
+        + row([[5,'c0'],[5,'c2'],[5,'c3']])
+        + '</div>';
+    } else if (def.id === 'cift') {
+      sample = '<div class="sample" style="top:54px;left:0;right:0;display:flex;flex-direction:column;gap:4px;align-items:center">'
+        + [[5,'c0'],[12,'c0'],[7,'c0'],[4,'c2'],[2,'c3']].map(p => row([[p[0],p[1]],[p[0],p[1]]])).join('')
+        + '</div>';
+    } else if (def.id === 'pile') {
+      sample = '<div class="sample" style="top:24px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px">'
+        + '<div class="mpills"><span>Tek</span><span class="on">Yardımlı</span><span>Katlamasız</span><span>1 El</span></div>'
+        + '<span class="mt big c0">5</span>'
+        + '<span style="font-size:9px;color:#f3dfb4;font-weight:800">GÖSTERGE</span>'
+        + '<span class="mt big back">20</span>'
+        + '</div>';
+    }
+    if (sample) el.insertAdjacentHTML('beforeend', sample);
+    if (def.id === 'pile') el.style.overflow = 'visible';
+    felt.appendChild(el);
+    const b = { ...def, el };
+    boxes.push(b); apply(b); hook(b);
+    return b;
+  }
+  function apply(b) {
+    b.el.style.left = b.l + '%'; b.el.style.top = b.t + '%';
+    b.el.style.width = b.w + '%'; b.el.style.height = b.h + '%';
+    if (b.cell) {
+      const fr = felt.getBoundingClientRect();
+      const cols = Math.max(1, Math.floor((b.w / 100 * fr.width - 4) / b.cell.w));
+      const rows = Math.max(1, Math.floor((b.h / 100 * fr.height - 4) / b.cell.h));
+      const nm = b.el.querySelector('.nm');
+      if (nm) nm.textContent = b.name + ' · ' + cols + '×' + rows + ' taş';
+    }
+    render();
+    try { localStorage.setItem('udora-hizalama-v1', JSON.stringify(Object.fromEntries(boxes.map(x => [x.id, { l: x.l, t: x.t, w: x.w, h: x.h }])))); } catch (e) {}
+  }
+  function render() {
+    const lines = boxes.map(b => {
+      const r = Math.round, keys = b.id === 'pile'
+        ? `left:${r(b.l)}%; top:${r(b.t)}%;`
+        : `left:${r(b.l)}%; top:${r(b.t)}%; width:${r(b.w)}%; height:${r(b.h)}%;`;
+      return `.${b.cls} { ${keys} }`;
+    });
+    out.textContent = lines.join('\n');
+  }
+  function hook(b) {
+    const el = b.el;
+    el.addEventListener('pointerdown', e => {
+      document.querySelectorAll('.box.sel').forEach(x => x.classList.remove('sel'));
+      el.classList.add('sel');
+      el.setPointerCapture(e.pointerId);
+      const fr = felt.getBoundingClientRect(), br = el.getBoundingClientRect();
+      const startX = e.clientX, startY = e.clientY;
+      const o = { l: b.l, t: b.t, w: b.w, h: b.h };
+      const mode = e.target.classList.contains('rz') ? 'rz' : 'move';
+      function mv(ev) {
+        const dx = (ev.clientX - startX) / fr.width * 100;
+        const dy = (ev.clientY - startY) / fr.height * 100;
+        if (mode === 'move') {
+          b.l = Math.min(100 - b.w, Math.max(0, o.l + dx));
+          b.t = Math.min(100 - b.h, Math.max(0, o.t + dy));
+        } else {
+          b.w = Math.min(100 - b.l, Math.max(6, o.w + dx));
+          b.h = Math.min(100 - b.t, Math.max(10, o.h + dy));
+        }
+        apply(b);
+      }
+      function up() {
+        el.removeEventListener('pointermove', mv);
+        el.removeEventListener('pointerup', up);
+        el.removeEventListener('pointercancel', up);
+      }
+      el.addEventListener('pointermove', mv);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+      e.preventDefault();
+    });
+  }
+  function load() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('udora-hizalama-v1') || 'null'); } catch(e) {}
+    boxes = [];
+    DEFS.forEach(d => {
+      const s = saved && saved[d.id] ? { ...d, ...saved[d.id] } : d;
+      makeBox(s);
+    });
+  }
+  document.querySelectorAll('.orack').forEach(o => {
+    const n = +(o.dataset.n || 14);
+    o.innerHTML = Array.from({ length: n }, () => '<i></i>').join('');
+  });
+  const rt = document.getElementById('rackTiles');
+  if (rt) {
+    const nums = [10,11,12,13,8,9,10,11,5,6,7,2,4,12,13, 1,6,9,10,2,6,7,9,1,5,3,8,4,3,7];
+    const cols = ['c2','c2','c2','c2','c3','c3','c3','c3','c0','c2','c3','c0','c1','c2','c3'];
+    rt.innerHTML = nums.map((n, i) => '<span class="mt ' + cols[i % 15] + '">' + n + '</span>').join('');
+  }
+  load();
+  document.getElementById('save').onclick = () => {
+    const data = {};
+    boxes.forEach(b => data[b.id] = { l: b.l, t: b.t, w: b.w, h: b.h });
+    try { localStorage.setItem('udora-hizalama-v1', JSON.stringify(data)); } catch(e) {}
+    msg.textContent = '✓ Kaydedildi — şimdi “bitti” diyebilirsin.';
+  };
+  document.getElementById('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(out.textContent); msg.textContent = '✓ CSS kopyalandı.'; }
+    catch(e) { msg.textContent = 'Kopyalanamadı — metni seçip kopyala.'; }
+  };
+  document.getElementById('reset').onclick = () => {
+    try { localStorage.removeItem('udora-hizalama-v1'); } catch(e) {}
+    felt.querySelectorAll('.box').forEach(x => x.remove());
+    boxes = [];
+    DEFS.forEach(d => makeBox({ ...d }));
+    msg.textContent = '';
+  };
+</script>
+</body>
+</html>

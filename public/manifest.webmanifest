@@ -1,0 +1,19 @@
+{
+  "name": "Ludora",
+  "short_name": "Ludora",
+  "description": "Okey, 101, Tavla, Pişti, Batak, Satranç ve Bilardo",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0b5133",
+  "theme_color": "#0D3B34",
+  "lang": "tr",
+  "icons": [
+    { "src": "/ludora-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ludora-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ludora-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

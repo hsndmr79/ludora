@@ -493,7 +493,6 @@
     border: 0 !important;
     box-shadow: none !important;
   }
-  .tavla .gbar__scores { justify-content: flex-start; padding-left: 6px; }
   .tavla .gbar .iconbtn,
   .tavla .scorechip,
   .tavla .gbar__target {
@@ -502,8 +501,6 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
     color: #f5f1e4;
   }
-  .tavla .gbar .iconbtn { order: 3; border-radius: 10px; }
-  .tavla .gbar .iconbtn:first-child { order: 2; margin-left: auto; }
 
   /* Oyuncu kartlari: koyu cam; rakip ustte ortada, ben altta ortada */
   .tavla .tplate {
@@ -518,27 +515,10 @@
     border-color: #8fe36b !important;
     box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
   }
-  .tavla .tplate--opp {
-    left: 50% !important;
-    right: auto !important;
-    top: calc(6px + var(--game-safe-top)) !important;
-    transform: translateX(-50%);
-    z-index: 9;
-  }
-  /* transform yok: icindeki ZAR AT (position: fixed) ekrana gore konumlansin */
-  .tavla .tplate--me {
-    left: 0 !important;
-    right: 0 !important;
-    width: max-content;
-    margin: 0 auto;
-    top: auto !important;
-    bottom: calc(8px + var(--game-safe-bottom)) !important;
-    transform: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    filter: none;
-    z-index: 9;
-  }
+  /* Oyuncu kartlari ust cubukta kalir (tahtanin ve pullarin ustune binmez).
+     ZAR AT kartin icinde ama ekrana gore konumlanir: kartta transform/filtre yok. */
+  .tavla .gbar .iconbtn { border-radius: 10px; }
+  .tavla .tplate--me { transform: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; filter: none; }
 
   /* ZAR AT: sag altta yuvarlak altin dugme */
   .tavla .tbtn-dice {

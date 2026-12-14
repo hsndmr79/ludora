@@ -271,7 +271,10 @@ function shade(hex: string, k: number) {
 }
 
 /** Topun yumusak temas golgesi (isik sol ustten). */
-export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, r = R) {
+/** Toplar ekranda biraz daha iri cizilir (fizik ayni kalir): telefonda daha rahat gorunsun. */
+const VIS = 1.1;
+
+export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, r = R * VIS) {
   const g = ctx.createRadialGradient(x + r * 0.35, y + r * 0.45, r * 0.2, x + r * 0.35, y + r * 0.45, r * 1.35);
   g.addColorStop(0, 'rgba(0,0,0,0.5)');
   g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -286,7 +289,7 @@ export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, 
  * kayar (roll acisina gore); disk arka yuze gecince gorunmez.
  */
 export function drawBall(ctx: CanvasRenderingContext2D, b: Ball, dir: number, scale = 1, labelUp = 0) {
-  const r = R * scale;
+  const r = R * scale * VIS;
   const { x, y, n } = b;
   const base = colorOf(n);
   const stripe = n > 8;
