@@ -553,3 +553,71 @@
     max-width: min(60vw, 480px);
   }
 }
+
+/* =====================================================================
+   Carpan Rulet - diger masalarla ayni Gemini tarzi (oyun su an kapali):
+   zumrut cuha zemin, ceviz kenar, koyu cam paneller ve dugmeler. Yerlesim ayni.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .rl {
+    --glass: rgba(16, 38, 30, 0.82);
+    --glass-line: rgba(226, 196, 120, 0.5);
+    background:
+      radial-gradient(60% 60% at 50% 48%, rgba(110, 210, 150, 0.18), transparent 72%),
+      radial-gradient(130% 120% at 50% 50%, transparent 52%, rgba(0, 14, 6, 0.6) 100%),
+      url('/tex/felt.webp') center / 300px repeat,
+      linear-gradient(180deg, rgba(8, 80, 50, 0.88), rgba(5, 52, 32, 0.94)),
+      #0b5133 !important;
+    box-shadow: inset 0 0 0 10px #4a2712, inset 0 0 0 12px rgba(232, 194, 106, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+  .rl-bar { background: none !important; border: 0 !important; box-shadow: none !important; }
+  .rl-bar .iconbtn,
+  .rl-info,
+  .rl-players,
+  .rl-hist,
+  .rl-sum,
+  .rl-foot .btn--ghost {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    color: #f5f1e4;
+  }
+  .rl-foot { background: none !important; box-shadow: none !important; }
+  .rl-boardwrap {
+    border-radius: 10px;
+    box-shadow: 0 0 0 6px #5b3317, 0 0 0 8px #2c160a, 0 0 0 9px rgba(232, 194, 106, 0.55), 0 18px 34px rgba(0, 0, 0, 0.55) !important;
+  }
+}
+
+/* Carpan Rulet - Gemini ornegi: lacivert-petrol kumarhane salonu, yesil cuha tahta,
+   altin baslik ve parlayan yesil CEVIR dugmesi */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .rl {
+    background:
+      radial-gradient(60% 55% at 50% 45%, rgba(120, 200, 255, 0.12), transparent 72%),
+      radial-gradient(130% 120% at 50% 50%, #12313d 0%, #0b1f29 55%, #050d12 100%) !important;
+    box-shadow: inset 0 0 0 10px #4a2712, inset 0 0 0 12px rgba(232, 194, 106, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.5) !important;
+  }
+  .rl-board {
+    background:
+      url('/tex/felt.webp') center / 260px repeat,
+      linear-gradient(180deg, #13704a, #0b5133) !important;
+  }
+  .rl-bar__title {
+    color: #ffd36b !important;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 10px rgba(143, 216, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.7);
+  }
+  .rl-acts .rl-spin {
+    background: radial-gradient(circle at 50% 35%, #5fe08a, #1e9a4a 70%) !important;
+    border: 2px solid #b8ffcf !important;
+    color: #fff !important;
+    border-radius: 999px !important;
+    box-shadow: 0 0 0 4px rgba(95, 224, 138, 0.25), 0 0 20px rgba(95, 224, 138, 0.5), 0 8px 16px rgba(0, 0, 0, 0.5) !important;
+  }
+}

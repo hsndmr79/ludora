@@ -573,3 +573,78 @@
     animation: none;
   }
 }
+
+/* =====================================================================
+   Poker - diger masalarla ayni Gemini tarzi (oyun su an kapali):
+   zumrut cuha, koyu cam oyuncu kartlari ve ust cubuk. Yerlesim ayni.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pisti.poker {
+    --glass: rgba(16, 38, 30, 0.82);
+    --glass-line: rgba(226, 196, 120, 0.5);
+  }
+  html:not([data-table]) .pisti.poker .ptable__felt,
+  html[data-table=''] .pisti.poker .ptable__felt {
+    background:
+      radial-gradient(55% 55% at 50% 45%, rgba(110, 210, 150, 0.2), transparent 72%),
+      radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 16, 8, 0.55) 100%),
+      url('/tex/felt.webp') center / 300px repeat,
+      linear-gradient(180deg, rgba(8, 80, 50, 0.85), rgba(5, 58, 36, 0.9)),
+      #0b5133 !important;
+  }
+  .pisti.poker .gbar { background: none !important; border: 0 !important; box-shadow: none !important; }
+  .pisti.poker .gbar .iconbtn,
+  .pisti.poker .scorechip,
+  .pisti.poker .gbar__target {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+    color: #f5f1e4;
+  }
+  .pisti.poker .plate {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+  }
+  .pisti.poker .plate--active {
+    border-color: #8fe36b !important;
+    box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4) !important;
+  }
+}
+
+/* Poker - Gemini ornegi: bordo salon, yesil cuha, koyu deri kenar + ceviz ic cerceve,
+   altin POT rozeti, kirmizi PAS / mavi GOR / altin ARTIR dugmeleri */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pisti.poker {
+    background:
+      radial-gradient(70% 60% at 50% 50%, rgba(255, 190, 150, 0.12), transparent 70%),
+      radial-gradient(130% 110% at 50% 55%, #4a1616 0%, #2c0c0c 60%, #160505 100%) !important;
+  }
+  .pisti.poker .ptable {
+    background:
+      linear-gradient(180deg, #2a2a2e, #111114) padding-box !important;
+    border-color: #1a1a1d !important;
+    box-shadow: inset 0 0 0 10px #5b3317, inset 0 0 0 12px rgba(232, 194, 106, 0.45), 0 18px 40px rgba(0, 0, 0, 0.6) !important;
+  }
+  .pisti.poker .pk-pot {
+    background: linear-gradient(180deg, rgba(40, 30, 12, 0.92), rgba(20, 14, 6, 0.92)) !important;
+    border: 1.5px solid #e8c26a !important;
+    border-radius: 999px !important;
+    color: #ffe08a !important;
+    box-shadow: 0 0 14px rgba(232, 194, 106, 0.35) !important;
+  }
+  .pisti.poker .pkbtn {
+    border-radius: 12px !important;
+    font-weight: 900 !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 8px 16px rgba(0, 0, 0, 0.4) !important;
+  }
+  .pisti.poker .pkbtn--fold { background: linear-gradient(180deg, #e2483d, #a71f17) !important; border: 1.5px solid #ff8a80 !important; }
+  .pisti.poker .pkbtn--call { background: linear-gradient(180deg, #3d8fe0, #1c56a6) !important; border: 1.5px solid #9cc8ff !important; }
+  .pisti.poker .pkbtn--raise,
+  .pisti.poker .pkbtn--allin { background: linear-gradient(180deg, #f6c860, #c9861f) !important; border: 1.5px solid #ffe3a0 !important; color: #2a1606 !important; }
+  .pisti.poker .pk-seat .plate { min-width: 150px; }
+}

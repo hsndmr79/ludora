@@ -693,3 +693,101 @@
     touch-action: manipulation;
   }
 }
+
+/* =====================================================================
+   Pisti - Gemini ornegi (yatay): koyu zumrut cuha, ortada ince altin
+   cerceveli oyun alani, koyu cam oyuncu kartlari, ust cubuk sade.
+   Satin al dugmesi yok; cip masa sandigindan kazanilir.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pisti:not(.poker):not(.batak) {
+    --glass: rgba(16, 38, 30, 0.82);
+    --glass-line: rgba(226, 196, 120, 0.5);
+  }
+  html:not([data-table]) .pisti:not(.poker):not(.batak) .ptable__felt,
+  html[data-table=''] .pisti:not(.poker):not(.batak) .ptable__felt {
+    background:
+      radial-gradient(55% 55% at 50% 45%, rgba(110, 210, 150, 0.2), transparent 72%),
+      radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 16, 8, 0.55) 100%),
+      url('/tex/felt.webp') center / 300px repeat,
+      linear-gradient(180deg, rgba(8, 80, 50, 0.85), rgba(5, 58, 36, 0.9)),
+      #0b5133 !important;
+  }
+  /* Ortadaki oyun alani: ince altin cerceveli yuvarlak dikdortgen */
+  .pisti:not(.poker):not(.batak) .ptable__felt::after {
+    content: '';
+    position: absolute;
+    inset: 14% 20% 16%;
+    border: 1.5px solid rgba(226, 196, 120, 0.55);
+    border-radius: 26px;
+    box-shadow: inset 0 0 0 5px rgba(226, 196, 120, 0.08), inset 0 0 40px rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+  }
+  .pisti:not(.poker):not(.batak) .felt-emblem { opacity: 0.12; }
+
+  /* Ust cubuk: skorlar sol ustte cam rozetler, geri ve yardim sag ustte */
+  .pisti:not(.poker):not(.batak) .gbar {
+    position: relative;
+    z-index: 8;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .pisti:not(.poker):not(.batak) .gbar__scores { justify-content: flex-start; padding-left: 6px; }
+  .pisti:not(.poker):not(.batak) .gbar .iconbtn,
+  .pisti:not(.poker):not(.batak) .scorechip,
+  .pisti:not(.poker):not(.batak) .gbar__target {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+    color: #f5f1e4;
+  }
+  .pisti:not(.poker):not(.batak) .gbar .iconbtn { order: 3; border-radius: 10px; }
+  .pisti:not(.poker):not(.batak) .gbar .iconbtn:first-child { order: 2; margin-left: auto; }
+  .pisti:not(.poker):not(.batak) .scorechip--me { border-color: #8fe36b !important; }
+
+  /* Oyuncu kartlari: koyu cam, ince altin cerceve; sirasi gelen yesil parlar */
+  .pisti:not(.poker):not(.batak) .plate {
+    background: var(--glass) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 14px;
+    padding: 4px 14px 4px 4px;
+    gap: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  }
+  .pisti:not(.poker):not(.batak) .plate .avatar { width: 38px; height: 38px; }
+  .pisti:not(.poker):not(.batak) .plate--active {
+    border-color: #8fe36b !important;
+    box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+  }
+  /* Kendi bilgi satirim: koyu cam serit icinde ortada */
+  .pisti:not(.poker):not(.batak) .me__info {
+    padding: 4px 8px;
+    border-radius: 16px;
+    background: rgba(8, 24, 18, 0.55);
+    border: 1px solid rgba(226, 196, 120, 0.3);
+  }
+  .pisti:not(.poker):not(.batak) .me__hint--on {
+    background: rgba(143, 227, 107, 0.16);
+    border: 1.5px solid #8fe36b;
+    color: #d9ffc8;
+    border-radius: 999px;
+  }
+  /* Deste ve sayac */
+  .pisti:not(.poker):not(.batak) .deck__count {
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    color: #f5f1e4;
+  }
+  /* Masa butun ekrani kaplar (kenarlarda ahsap cerceve), ortadaki amblem yerine cerceveli oyun alani */
+  .pisti:not(.poker):not(.batak) > .ptable-wrap { grid-row: 1 / -1; grid-column: 1; position: relative; z-index: 0; }
+  .pisti:not(.poker):not(.batak) > .gbar { grid-row: 1; }
+  .pisti:not(.poker):not(.batak) > .me { position: relative; z-index: 6; }
+  .pisti:not(.poker):not(.batak) .ptable { inset: 3px !important; border-radius: 18% / 30% !important; }
+  .pisti:not(.poker):not(.batak) .felt-emblem { display: none !important; }
+  .pisti:not(.poker):not(.batak) .seat--top { top: 10px !important; }
+  .pisti:not(.poker):not(.batak) .deck { left: 24% !important; }
+}

@@ -300,3 +300,78 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
   }
   .ch-foot .btn { max-width: none; padding: 9px 4px; font-size: 12px; }
 }
+/* =====================================================================
+   Satranc - Gemini ornegi (yatay): yesil cuhali masa, koyu ceviz kenar,
+   akcaagac/ceviz tahta kalin ceviz cerceveli, koyu cam oyuncu kartlari,
+   hamle listesi ve dugmeler koyu cam.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .ch {
+    --glass: rgba(16, 38, 30, 0.82);
+    --glass-line: rgba(226, 196, 120, 0.5);
+    --light: #ecd5ad;
+    --dark: #8a5a33;
+    --bs: min(calc(var(--gh) - 104px - var(--game-safe-top) - var(--game-safe-bottom)), calc(var(--gw) - 360px), 760px);
+    background:
+      radial-gradient(60% 60% at 50% 48%, rgba(110, 210, 150, 0.18), transparent 72%),
+      radial-gradient(130% 120% at 50% 50%, transparent 52%, rgba(0, 14, 6, 0.6) 100%),
+      url('/tex/felt.webp') center / 300px repeat,
+      linear-gradient(180deg, rgba(8, 80, 50, 0.88), rgba(5, 52, 32, 0.94)),
+      #0b5133 !important;
+    box-shadow: inset 0 0 0 10px #4a2712, inset 0 0 0 12px rgba(232, 194, 106, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+  .ch-bar { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 14px; }
+  .ch-bar .iconbtn,
+  .ch-pgnbtn {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  }
+  .ch-main { padding-left: calc(20px + var(--game-safe-left)); padding-right: calc(20px + var(--game-safe-right)); }
+  /* Tahta: kalin koyu ceviz cerceve, altin ince cizgi, derin golge */
+  .ch-boardwrap {
+    margin-top: 10px;
+    box-shadow:
+      0 0 0 13px #5b3317,
+      0 0 0 15px #2c160a,
+      0 0 0 16px rgba(232, 194, 106, 0.55),
+      0 26px 44px rgba(0, 0, 0, 0.6) !important;
+  }
+  /* Oyuncu kartlari: koyu cam; sirasi gelen yesil parlar */
+  .ch-main > .ch-player {
+    background: var(--glass) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+    color: #f5f1e4;
+  }
+  .ch-main > .ch-player.is-turn,
+  .ch-main > .ch-player.is-active {
+    border-color: #8fe36b !important;
+    box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4) !important;
+  }
+  .ch-status { color: #f5f1e4; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); font-size: 18px; }
+  .ch-moves {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+    color: #f5f1e4;
+  }
+  .ch-foot .btn {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    color: #f5f1e4 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+  }
+  .ch-foot .btn--gold {
+    background: linear-gradient(180deg, #f6d27a, #d9a640) !important;
+    color: #2a1606 !important;
+    border-color: #ffe3a0 !important;
+  }
+}

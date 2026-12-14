@@ -453,3 +453,133 @@
 .tavla--land .tcontrols { min-height: 0; padding-top: 1px; }
 .tavla--land .tcontrols__btns { flex: 0 1 420px; }
 .tavla--land .tcontrols__btns .btn { min-height: 34px; }
+
+/* =====================================================================
+   Tavla - Gemini ornegi (yatay): zumrut cuha zemin, koyu ceviz tahta,
+   fildisi ve koyu ceviz ucgenler, koyu cam oyuncu kartlari (rakip ustte
+   ortada, ben altta ortada), sag altta yuvarlak altin ZAR AT, sol altta Geri al.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .tavla {
+    --glass: rgba(16, 38, 30, 0.82);
+    --glass-line: rgba(226, 196, 120, 0.5);
+  }
+  html:not([data-table]) .tavla,
+  html[data-table=''] .tavla {
+    --tv-tri-1: #fbf4e4;
+    --tv-tri-2: #dccba3;
+    background:
+      radial-gradient(60% 60% at 50% 45%, rgba(110, 210, 150, 0.18), transparent 72%),
+      radial-gradient(130% 120% at 50% 50%, transparent 50%, rgba(0, 14, 6, 0.65) 100%),
+      url('/tex/felt.webp') center / 300px repeat,
+      linear-gradient(180deg, rgba(8, 80, 50, 0.88), rgba(5, 52, 32, 0.94)),
+      #0b5133 !important;
+  }
+  /* Oyun alani: koyu ceviz; koyu ucgenler ceviz-turuncu */
+  html:not([data-table]) .tavla .tv-maple,
+  html[data-table=''] .tavla .tv-maple { fill: url(#tv-walnut); opacity: 0.9; }
+  html:not([data-table]) .tavla #tv-dark stop:first-child,
+  html[data-table=''] .tavla #tv-dark stop:first-child { stop-color: #7a4120; }
+  html:not([data-table]) .tavla #tv-dark stop:last-child,
+  html[data-table=''] .tavla #tv-dark stop:last-child { stop-color: #2e1407; }
+  .tavla .tboard { filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)); }
+
+  /* Ust cubuk: skorlar sol ustte, geri ve yardim sag ustte; arka plan yok */
+  .tavla .gbar {
+    position: relative;
+    z-index: 8;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .tavla .gbar__scores { justify-content: flex-start; padding-left: 6px; }
+  .tavla .gbar .iconbtn,
+  .tavla .scorechip,
+  .tavla .gbar__target {
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+    color: #f5f1e4;
+  }
+  .tavla .gbar .iconbtn { order: 3; border-radius: 10px; }
+  .tavla .gbar .iconbtn:first-child { order: 2; margin-left: auto; }
+
+  /* Oyuncu kartlari: koyu cam; rakip ustte ortada, ben altta ortada */
+  .tavla .tplate {
+    background: var(--glass) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid var(--glass-line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+  }
+  .tavla .tplate--active {
+    border-color: #8fe36b !important;
+    box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+  }
+  .tavla .tplate--opp {
+    left: 50% !important;
+    right: auto !important;
+    top: calc(6px + var(--game-safe-top)) !important;
+    transform: translateX(-50%);
+    z-index: 9;
+  }
+  /* transform yok: icindeki ZAR AT (position: fixed) ekrana gore konumlansin */
+  .tavla .tplate--me {
+    left: 0 !important;
+    right: 0 !important;
+    width: max-content;
+    margin: 0 auto;
+    top: auto !important;
+    bottom: calc(8px + var(--game-safe-bottom)) !important;
+    transform: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    filter: none;
+    z-index: 9;
+  }
+
+  /* ZAR AT: sag altta yuvarlak altin dugme */
+  .tavla .tbtn-dice {
+    position: fixed !important;
+    right: calc(22px + var(--game-safe-right));
+    bottom: calc(16px + var(--game-safe-bottom));
+    width: 92px;
+    height: 92px;
+    padding: 0;
+    border-radius: 50% !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    border: 3px solid #f3d58a !important;
+    background: radial-gradient(circle at 50% 35%, #5a3a1c, #2a1709 75%) !important;
+    color: #fff4d6 !important;
+    font: 900 15px/1 system-ui, sans-serif;
+    box-shadow: 0 0 0 4px rgba(243, 213, 138, 0.25), 0 10px 22px rgba(0, 0, 0, 0.55) !important;
+    z-index: 20;
+  }
+  .tavla .tbtn-dice__ico { font-size: 30px; }
+  html.game-landscape-fallback .tavla .tbtn-dice { position: absolute !important; }
+
+  /* Geri al: sol altta kucuk cam dugme */
+  .tavla .tcontrols { background: none !important; border: 0 !important; box-shadow: none !important; }
+  .tavla .tcontrols__btns > .btn {
+    position: fixed;
+    left: calc(22px + var(--game-safe-left));
+    bottom: calc(16px + var(--game-safe-bottom));
+    width: auto !important;
+    min-width: 120px;
+    padding: 0 16px;
+    background: var(--glass) !important;
+    border: 1.5px solid var(--glass-line) !important;
+    color: #f5f1e4 !important;
+    border-radius: 12px;
+    z-index: 9;
+  }
+  html.game-landscape-fallback .tavla .tcontrols__btns > .btn { position: absolute; }
+  /* Durum yazisi gizli (kartlar ve "Sira" rozeti yeterli); cerceve koyu ceviz */
+  .tavla .tstatus { display: none; }
+  html:not([data-table]) .tavla,
+  html[data-table=''] .tavla { --wood-1: #7a4724; --wood-2: #4f2a12; --wood-3: #2e170a; }
+}
