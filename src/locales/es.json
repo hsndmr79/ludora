@@ -15,7 +15,8 @@
     "gotIt": "Entendido",
     "cancel": "Cancelar",
     "bot": "Bot",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "pressBackAgain": "Pulsa atrás otra vez para salir"
   },
   "home": {
     "previewNote": "Versión de vista previa: por ahora puedes practicar contra la computadora. Las mesas con jugadores reales llegarán pronto.",

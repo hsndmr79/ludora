@@ -15,7 +15,8 @@
     "gotIt": "知道了",
     "cancel": "取消",
     "bot": "机器人",
-    "close": "关闭"
+    "close": "关闭",
+    "pressBackAgain": "再按一次返回键退出"
   },
   "home": {
     "previewNote": "预览版本：目前你可以与电脑对战。真人对战桌即将上线。",

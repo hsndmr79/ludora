@@ -265,3 +265,57 @@
     animation: none;
   }
 }
+
+/* ---------- 101 "Plus" yerlesimi (yatay): cuha tam ekran, ıstaka ustte ----------
+   Ortada buyuk per panosu (seriler), sagda ciftler sutunu, aralarinda gosterge + deste.
+   Pano izgarasi tas boyunda: her kare bir tas (ıstaka taslariyla orantili). */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .o101 {
+    /* panodaki tas: ıstaka tasinin ~%62'si */
+    --mtw: clamp(17px, calc(var(--gh) * 0.062), 40px);
+    --side: calc(var(--seatw) + var(--ttw) + 44px);
+  }
+  .o101 .ofelt {
+    inset: calc(2px + var(--game-safe-top)) calc(2px + var(--game-safe-right)) calc(2px + var(--game-safe-bottom)) calc(2px + var(--game-safe-left));
+  }
+  .o101 .o101-zone--seri,
+  .o101 .o101-zone--cift {
+    --ttw: var(--mtw);
+    top: 8%;
+    height: 50%;
+    gap: 4px 10px;
+    padding: 8px;
+    background-color: rgba(10, 30, 48, 0.82);
+    background-size: auto;
+  }
+  .o101 .o101-zone--seri {
+    left: var(--side);
+    width: calc((100% - 2 * var(--side)) * 0.68);
+    background-image:
+      linear-gradient(90deg, transparent calc(50% - 1px), rgba(190, 220, 245, 0.35) 50%, transparent calc(50% + 1px)),
+      linear-gradient(rgba(190, 220, 245, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(190, 220, 245, 0.09) 1px, transparent 1px);
+    background-size: 100% 100%, calc(var(--mtw) + 1px) calc(var(--mtw) * 1.36 + 4px), calc(var(--mtw) + 1px) calc(var(--mtw) * 1.36 + 4px);
+  }
+  .o101 .o101-zone--cift {
+    left: auto;
+    right: var(--side);
+    width: calc((100% - 2 * var(--side)) * 0.17);
+    background-image:
+      linear-gradient(rgba(190, 220, 245, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(190, 220, 245, 0.09) 1px, transparent 1px);
+    background-size: calc(var(--mtw) + 1px) calc(var(--mtw) * 1.36 + 4px);
+  }
+  .o101 .o101-top {
+    top: 33%;
+    left: calc(var(--side) + (100% - 2 * var(--side)) * 0.755);
+    --ttw: clamp(26px, calc(var(--gh) * 0.1), 50px);
+  }
+  /* Atilan tas kareleri: yan oyuncunun hemen yaninda, panonun ust ve alt hizasinda */
+  .o101 .odiscard--tl { top: 8%; left: calc(var(--seatw) + 26px); bottom: auto; right: auto; }
+  .o101 .odiscard--bl { top: calc(58% - (var(--ttw) + 20px) / 0.8); left: calc(var(--seatw) + 26px); bottom: auto; right: auto; }
+  .o101 .odiscard--tr { top: 8%; right: calc(var(--seatw) + 26px); bottom: auto; left: auto; }
+  .o101 .odiscard--br { top: calc(58% - (var(--ttw) + 20px) / 0.8); right: calc(var(--seatw) + 26px); bottom: auto; left: auto; }
+  .o101 .o101-meld { background: rgba(0, 0, 0, 0.3); }
+}

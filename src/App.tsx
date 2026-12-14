@@ -135,6 +135,22 @@ export default function App() {
 }
 
 const GAME_BOARDS: string[] = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'rulet', 'satranc'];
+/** "Cikmak icin tekrar bas" notu (2 sn). */
+function showBackToast(text: string) {
+  document.querySelector('.backtoast')?.remove();
+  const el = document.createElement('div');
+  el.className = 'backtoast';
+  el.textContent = text;
+  el.setAttribute('role', 'status');
+  Object.assign(el.style, {
+    position: 'fixed', left: '50%', bottom: 'calc(84px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)',
+    zIndex: '9999', padding: '9px 16px', borderRadius: '999px', background: 'rgba(12, 10, 8, 0.88)', color: '#f6ead2',
+    font: '700 13px/1.3 system-ui, sans-serif', boxShadow: '0 6px 18px rgba(0,0,0,.45)', pointerEvents: 'none',
+  } as Partial<CSSStyleDeclaration>);
+  (document.getElementById('root') ?? document.body).appendChild(el);
+  window.setTimeout(() => el.remove(), 2000);
+}
+
 /** Oyun masalarinin kok siniflari (geri tusu masanin kendi cikis sorusunu acar). */
 const BOARD_ROOTS = '.pisti, .tavla, .okey, .pool, .ch, .rl';
 
@@ -166,10 +182,26 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
 
   // Android geri tusu / tarayici geri: bir onceki ekrana don.
   // Oyun masasindayken masadan hemen cikilmaz: oyunun kendi "Masadan cikilsin mi?" sorusu acilir.
+  const lastHomeBack = useRef(0);
   useEffect(() => {
+    // Ana sayfada geri tusu icin bir gecmis adimi (dokunusla eklenir; Chrome dokunussuz eklenen adimi atlar)
+    const arm = () => {
+      if (!(history.state as { ludora?: boolean } | null)?.ludora) history.pushState({ ludora: true }, '');
+    };
+    window.addEventListener('pointerdown', arm, { once: true, capture: true });
     const onPop = () => {
       const cur = stackRef.current;
-      if (cur.length <= 1) return;
+      if (cur.length <= 1) {
+        // Ana sayfa: uygulamayi kapatmak icin geri tusuna 2 saniye icinde iki kez basilir
+        if (Date.now() - lastHomeBack.current < 2000) {
+          history.back();
+          return;
+        }
+        lastHomeBack.current = Date.now();
+        history.pushState({ ludora: true }, '');
+        showBackToast(t('common.pressBackAgain'));
+        return;
+      }
       const top = cur[cur.length - 1];
       if (GAME_BOARDS.includes(top.name) || top.name === 'online') {
         // Masadaki geri dugmesi (cevrimici salonda oturulan masa dahil)
@@ -183,7 +215,10 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
       back();
     };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('pointerdown', arm, { capture: true });
+    };
   }, [back, t]);
 
   if (splash || (onlineAvailable && prof?.loading)) return <Splash />;

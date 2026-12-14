@@ -15,7 +15,8 @@
     "gotIt": "Compris",
     "cancel": "Annuler",
     "bot": "Bot",
-    "close": "Fermer"
+    "close": "Fermer",
+    "pressBackAgain": "Appuie encore sur retour pour quitter"
   },
   "home": {
     "previewNote": "Version de test : tu peux t'entraîner contre l'ordinateur pour l'instant. Les tables avec de vrais joueurs arrivent bientôt.",

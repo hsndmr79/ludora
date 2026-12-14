@@ -15,7 +15,8 @@
     "gotIt": "Got it",
     "cancel": "Cancel",
     "bot": "Bot",
-    "close": "Close"
+    "close": "Close",
+    "pressBackAgain": "Press back again to exit"
   },
   "home": {
     "previewNote": "Preview version: you can practise against the computer for now. Tables with real players are coming soon.",

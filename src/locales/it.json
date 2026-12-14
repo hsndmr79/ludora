@@ -15,7 +15,8 @@
     "gotIt": "Capito",
     "cancel": "Annulla",
     "bot": "Bot",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "pressBackAgain": "Premi di nuovo indietro per uscire"
   },
   "home": {
     "previewNote": "Versione di anteprima: per ora puoi fare pratica contro il computer. I tavoli con giocatori veri arriveranno presto.",
