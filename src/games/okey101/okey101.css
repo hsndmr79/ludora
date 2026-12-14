@@ -397,3 +397,39 @@
     border: 1.5px solid var(--glass-line);
   }
 }
+
+/* ---------- 101 Gemini: kural rozetleri (Tekli / Yardimli / El), el puani kutusu ---------- */
+.o101-badges { display: grid; gap: 4px; width: 100%; }
+.o101-badges span {
+  display: block;
+  padding: 3px 4px;
+  border-radius: 7px;
+  background: rgba(30, 60, 48, 0.9);
+  border: 1px solid rgba(200, 235, 210, 0.3);
+  color: #e8f2ea;
+  font: 700 10px/1.2 system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.o101-pts {
+  display: inline-grid;
+  place-items: center;
+  min-width: 54px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: rgba(8, 24, 18, 0.85);
+  border: 1.5px solid rgba(226, 196, 120, 0.55);
+  color: #f5f1e4;
+  font: 900 18px/1 system-ui, sans-serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.o101-pts.is-ok { border-color: #8fe36b; color: #c9ffb5; box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.35), 0 0 14px rgba(143, 227, 107, 0.45); }
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .okey.o101 .o101-top { justify-content: flex-start; gap: 6px; }
+  .okey.o101 .o101-top .oindicator .otile,
+  .okey.o101 .o101-top .opile .otile { --ttw: clamp(24px, calc(var(--gh) * 0.085), 44px); }
+}

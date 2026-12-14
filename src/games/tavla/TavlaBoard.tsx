@@ -186,7 +186,8 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   // Zar animasyonu ve "hamle yok" uyarisi
   // Zar sadece gercekten yeni atis olunca atilir (sunucudan ayni durumun yeni kopyasi gelince degil)
   const rollId = `${state.gameNo}:${state.rollNo ?? state.rolled.join('-') + ':' + state.turn}`;
-  const lastRolled = useRef(rollId);
+  // Ilk acilista (acilis zari dahil) mevcut zar da masada gorunsun
+  const lastRolled = useRef('');
   // Masadaki zarlar yeni zar atilana kadar sabit durur (sira degisince de kaybolmaz)
   const [shownDice, setShownDice] = useState<{ v: [number, number]; dark: boolean; fromTop: boolean } | null>(null);
   useEffect(() => {

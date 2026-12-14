@@ -1354,3 +1354,98 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
 .waittable__center .lobby__countdown { margin: 0; font-size: 20px; font-weight: 900; color: #ffe08a; }
 .waittable__acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .waittable__acts .btn { min-width: 150px; }
+
+/* =====================================================================
+   Masa uzeri yuvarlak dugmeler (sohbet, oyuncular, tepki) ve masa sandigi
+   oyuncu kartlarinin / guc cubugunun ustune binmesin: oyuna gore yer.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  /* Okey ailesi, Pisti, Batak: ust sagda, geri/yardim dugmelerinin solunda yan yana */
+  html:has(#root :is(.okey, .pisti)) :is(.chatfab, .roomplayers, .qreact__btn) {
+    top: calc(10px + var(--game-safe-top));
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  html:has(#root :is(.okey, .pisti)) .chatfab { inset-inline-end: calc(112px + var(--game-safe-right)); }
+  html:has(#root :is(.okey, .pisti)) .roomplayers { inset-inline-end: calc(158px + var(--game-safe-right)); }
+  html:has(#root :is(.okey, .pisti)) .qreact__btn { inset-inline-end: calc(204px + var(--game-safe-right)); }
+  /* Satranc: PGN / zil / yardim dugmelerinin solunda */
+  html:has(#root .ch) :is(.chatfab, .roomplayers, .qreact__btn) { top: calc(8px + var(--game-safe-top)); width: 38px; height: 38px; font-size: 17px; }
+  html:has(#root .ch) .chatfab { inset-inline-end: calc(150px + var(--game-safe-right)); }
+  html:has(#root .ch) .roomplayers { inset-inline-end: calc(194px + var(--game-safe-right)); }
+  html:has(#root .ch) .qreact__btn { inset-inline-end: calc(238px + var(--game-safe-right)); }
+  /* Bilardo: sag kenar guc cubugu; dugmeler sol altta, masanin solunda */
+  html:has(#root .pool) :is(.chatfab, .roomplayers, .qreact__btn) {
+    top: auto;
+    inset-inline-end: auto;
+    inset-inline-start: calc(12px + var(--game-safe-left));
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  html:has(#root .pool) .chatfab { bottom: calc(56px + var(--game-safe-bottom)); }
+  html:has(#root .pool) .roomplayers { bottom: calc(102px + var(--game-safe-bottom)); }
+  html:has(#root .pool) .qreact__btn { bottom: calc(148px + var(--game-safe-bottom)); }
+  /* Masa sandigi: 101 ve Batak'ta yan oyuncu kartinin ustune binmesin -> sol alt */
+  html:has(#root :is(.o101, .batak)) .playchest { top: auto; bottom: calc(10px + var(--game-safe-bottom)); transform: none; }
+}
+
+/* =====================================================================
+   Masa ustu bilgi seridi (Gemini): cip sayisi + masa sandigi hap seklinde.
+   Okey ailesinde sol ustte yan yana; diger masalarda sol kenarda ortada alt alta.
+   Satin alma dugmesi yok.
+   ===================================================================== */
+.tablehud {
+  position: fixed;
+  z-index: 40;
+  left: calc(10px + env(safe-area-inset-left));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+.tablehud > * { pointer-events: auto; }
+html.game-landscape-fallback .tablehud { position: absolute; }
+.tablehud__chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: rgba(16, 38, 30, 0.86);
+  border: 1.5px solid rgba(226, 196, 120, 0.5);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  color: #fff3cf;
+  font: 900 15px/1 system-ui, sans-serif;
+}
+.tablehud__coin { font-size: 22px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+.tablehud .playchest {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 36px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.tablehud .playchest__icon { font-size: 22px; }
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  html:has(#root .okey) .tablehud {
+    top: calc(10px + var(--game-safe-top));
+    left: calc(16px + var(--game-safe-left));
+    transform: none;
+    flex-direction: row;
+  }
+  html:has(#root .okey) .hintbtn { top: calc(58px + var(--game-safe-top)) !important; }
+}

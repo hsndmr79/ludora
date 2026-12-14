@@ -312,7 +312,7 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
     --glass-line: rgba(226, 196, 120, 0.5);
     --light: #ecd5ad;
     --dark: #8a5a33;
-    --bs: min(calc(var(--gh) - 62px - var(--game-safe-top) - var(--game-safe-bottom)), calc(var(--gw) - 300px), 820px);
+    --bs: min(calc(var(--gh) - 76px - var(--game-safe-top) - var(--game-safe-bottom)), calc(var(--gw) - 300px), 820px);
     background:
       radial-gradient(60% 60% at 50% 48%, rgba(110, 210, 150, 0.18), transparent 72%),
       radial-gradient(130% 120% at 50% 50%, transparent 52%, rgba(0, 14, 6, 0.6) 100%),

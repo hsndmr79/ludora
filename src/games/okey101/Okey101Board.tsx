@@ -453,6 +453,12 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             })}
 
             <div className="o101-top">
+              {/* Masa kurallari rozetleri (Gemini ornegi) */}
+              <div className="o101-badges" aria-hidden="true">
+                <span>{config.teams ? t('home.teams') : t('home.solo')}</span>
+                <span>{assist ? t('home.assistOn') : t('home.assistOff')}</span>
+                <span>{t('o101.handOf', { n: state.handNo, total: config.hands })}</span>
+              </div>
               <div className="oindicator">
                 <TileView tile={state.indicator} okey={{ color: state.indicator.color, num: -1 }} />
                 <span className="oindicator__label">{t('okey.indicator')}</span>
@@ -508,6 +514,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               </span>
             </span>
           </div>
+          {inPlay && !opened && <span className={`o101-pts ${rackPoints >= 101 ? 'is-ok' : ''}`} title={t('o101.openHint', { n: rackPoints })}>{rackPoints}</span>}
           {autopilot && <AutoPilot {...autopilot} />}
           <TeaGlass />
           <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>

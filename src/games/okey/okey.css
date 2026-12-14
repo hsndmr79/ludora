@@ -1324,3 +1324,17 @@
   .okey .ome .obtns .btn:nth-child(1):nth-last-child(2),
   .okey .ome .obtns .btn:nth-child(2):nth-last-child(1) { font-size: 12px !important; }
 }
+
+/* =====================================================================
+   Gemini Okey yerlesimi (birebir): atilan taslar oyuncunun onunde -
+   soldaki oyuncununki kartinin saginda, sagdakininki kartinin solunda,
+   ustteki oyuncununki onun altinda ortada; benimki ıstakanin ustunde sagda.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .okey:not(.o101) .odiscard--bl { top: 31%; left: calc(var(--seatw) + 40px); right: auto; bottom: auto; }
+  .okey:not(.o101) .odiscard--tr { top: 31%; right: calc(var(--seatw) + 40px); left: auto; bottom: auto; }
+  .okey:not(.o101) .odiscard--tl { top: calc(var(--gh) * 0.13); left: calc(50% - var(--dw) / 2); right: auto; bottom: auto; }
+  .okey:not(.o101) .odiscard--br { top: 42%; right: calc(var(--seatw) + 40px); left: auto; bottom: auto; }
+  .okey:not(.o101) .ocenter { inset: 30% 32% 40%; }
+}

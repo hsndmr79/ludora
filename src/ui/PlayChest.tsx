@@ -69,9 +69,11 @@ export function PlayChest({ active }: { active: boolean }) {
     };
   }, [onBoard]);
 
-  if (!onBoard || !info || info.done) return null;
-  const left = Math.max(0, info.leftMs - (now - base.current));
-  const ready = left <= 0;
+  if (!onBoard) return null;
+  const chips = prof?.profile?.chips;
+  const showChest = !!info && !info.done;
+  const left = info ? Math.max(0, info.leftMs - (now - base.current)) : 0;
+  const ready = showChest && left <= 0;
 
   const open = async () => {
     if (!ready || busy.current) return;
@@ -95,11 +97,21 @@ export function PlayChest({ active }: { active: boolean }) {
     }
   };
 
+  // Masa ustu bilgi seridi (Gemini ornegi): sol ustte cip sayisi ve masa sandigi. Satin alma yok.
   return (
-    <button type="button" className={`playchest ${ready ? 'is-ready' : ''}`} onClick={open} aria-label={`🎁 ${info.step + 1}/${info.total}`}>
-      <span className="playchest__icon" aria-hidden="true">🎁</span>
-      <span className="playchest__time">{ready ? `+${info.chips}` : mmss(left)}</span>
-      <span className="playchest__step">{info.step + 1}/{info.total}</span>
-    </button>
+    <div className="tablehud">
+      {typeof chips === 'number' && (
+        <span className="tablehud__chips" aria-label={`${chips.toLocaleString()} 🪙`}>
+          <span className="tablehud__coin" aria-hidden="true">🪙</span>
+          {chips.toLocaleString()}
+        </span>
+      )}
+      {showChest && info && (
+        <button type="button" className={`playchest ${ready ? 'is-ready' : ''}`} onClick={open} aria-label={`🎁 ${info.step + 1}/${info.total}`}>
+          <span className="playchest__icon" aria-hidden="true">🎁</span>
+          <span className="playchest__time">{ready ? `+${info.chips}` : mmss(left)}</span>
+        </button>
+      )}
+    </div>
   );
 }
