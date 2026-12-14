@@ -53,7 +53,7 @@
     "practiceVsBot": "Bota karşı pratik",
     "practiceVsBotDesc": "Bilgisayar oyuncularıyla, internet gerekmeden.",
     "playOnline": "Çevrimiçi oyna",
-    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 2 dakika sonra bot oturur.",
+    "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 15 saniye sonra bot oturur.",
     "learn": "Nasıl oynanır?",
     "learnDesc": "Kuralları resimli ve adım adım öğren",
     "onlineIn": "{{n}} kişi online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Ludora oyun salonu: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker ve Bilardo",
     "deck_osmanli": "Osmanlı",
     "bilardoSetup": "Bilardo masası",
-    "bilardoNote": "2 kişilik 8 top bilardo. Rakip gelmezse 2 dakika sonra bot oturur.",
+    "bilardoNote": "2 kişilik 8 top bilardo. Rakip gelmezse 15 saniye sonra bot oturur.",
     "satrancSetup": "Satranç masası",
-    "satrancNote": "2 kişilik satranç. Renkler oyun başında rastgele belirlenir; her hamle için 40 saniye var. Rakip gelmezse 2 dakika sonra bot oturur.",
+    "satrancNote": "2 kişilik satranç. Renkler oyun başında rastgele belirlenir; her hamle için 40 saniye var. Rakip gelmezse 15 saniye sonra bot oturur.",
     "satrancDesc": "2 kişilik · hamle başı 40 sn",
     "ruletSetup": "Çarpan Rulet masası",
-    "ruletNote": "Herkes masaya 1.000 puanla oturur, aynı çarka bahis koyar. Turda en fazla 500 puan konabilir. Turlar bitince en çok puanı olan potu kazanır. Boş koltuklara 2 dakika sonra bot oturur.",
+    "ruletNote": "Herkes masaya 1.000 puanla oturur, aynı çarka bahis koyar. Turda en fazla 500 puan konabilir. Turlar bitince en çok puanı olan potu kazanır. Boş koltuklara 15 saniye sonra bot oturur.",
     "rights": "Tüm Hakları Saklıdır."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "{{name}} masası",
     "join": "Katıl",
     "testTip": "İpucu: Tek başına denemek için telefonundan ve bilgisayarından aynı masaya otur.",
-    "botsAfter": "2 dakika içinde gelmeyen oyuncuların yerine \"Bot\" oturur.",
+    "botsAfter": "15 saniye içinde gelmeyen oyuncuların yerine \"Bot\" oturur.",
     "waitingPlayers": "Oyuncular bekleniyor",
     "emptySeat": "Boş koltuk",
     "botsIn": "{{n}} sn sonra boş koltuklara bot oturacak",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Botlar nedir?",
-      "a": "Bir masada 2 dakika içinde yeterli oyuncu gelmezse boş yerlere bilgisayar oyuncusu oturur. Botlar her zaman “Bot” etiketiyle görünür."
+      "a": "Bir masada 15 saniye içinde yeterli oyuncu gelmezse boş yerlere bilgisayar oyuncusu oturur. Botlar her zaman “Bot” etiketiyle görünür."
     },
     "disconnect": {
       "q": "Bağlantım koparsa ne olur?",

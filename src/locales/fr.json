@@ -53,7 +53,7 @@
     "practiceVsBot": "S’entraîner contre des bots",
     "practiceVsBotDesc": "Avec des joueurs ordinateur, sans internet.",
     "playOnline": "Jouer en ligne",
-    "playOnlineDesc": "De vrais joueurs à la même table. Les places libres sont prises par des bots après 120 secondes.",
+    "playOnlineDesc": "De vrais joueurs à la même table. Les places libres sont prises par des bots après 15 secondes.",
     "learn": "Comment jouer",
     "learnDesc": "Apprends les règles pas à pas, en images",
     "onlineIn": "{{n}} en ligne",
@@ -74,12 +74,12 @@
     "bannerAlt": "Salle de jeux Ludora : Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker et Bilardo",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Table de Bilardo",
-    "bilardoNote": "Bilardo à la 8 (8-ball) à 2 joueurs. Si personne ne rejoint, un bot s'installe après 2 minutes.",
+    "bilardoNote": "Bilardo à la 8 (8-ball) à 2 joueurs. Si personne ne rejoint, un bot s'installe après 15 secondes.",
     "satrancSetup": "Table de Satranç",
-    "satrancNote": "Échecs à 2 joueurs. Les couleurs sont tirées au sort ; tu as 40 secondes par coup. Si aucun adversaire n'arrive, un bot s'installe après 2 minutes.",
+    "satrancNote": "Échecs à 2 joueurs. Les couleurs sont tirées au sort ; tu as 40 secondes par coup. Si aucun adversaire n'arrive, un bot s'installe après 15 secondes.",
     "satrancDesc": "2 joueurs · 40 s par coup",
     "ruletSetup": "Table de Rulet avec multiplicateurs",
-    "ruletNote": "Tout le monde s'assoit avec 1 000 points et parie sur la même roue. Jusqu'à 500 points par tour. Une fois les tours terminés, le score le plus élevé remporte le pot. Les bots remplissent les sièges vides après 2 minutes.",
+    "ruletNote": "Tout le monde s'assoit avec 1 000 points et parie sur la même roue. Jusqu'à 500 points par tour. Une fois les tours terminés, le score le plus élevé remporte le pot. Les bots remplissent les sièges vides après 15 secondes.",
     "rights": "Tous droits réservés."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Table de {{name}}",
     "join": "Rejoindre",
     "testTip": "Astuce : pour tester seul, installe-toi à la même table depuis ton téléphone et ton ordinateur.",
-    "botsAfter": "Les joueurs absents après 2 minutes sont remplacés par des bots.",
+    "botsAfter": "Les joueurs absents après 15 secondes sont remplacés par des bots.",
     "waitingPlayers": "En attente de joueurs",
     "emptySeat": "Siège vide",
     "botsIn": "Des bots occuperont les sièges vides dans {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Que sont les bots ?",
-      "a": "Si assez de joueurs ne rejoignent pas une table en 2 minutes, des joueurs virtuels remplissent les sièges vides. Les bots portent toujours l'étiquette « Bot »."
+      "a": "Si assez de joueurs ne rejoignent pas une table en 15 secondes, des joueurs virtuels remplissent les sièges vides. Les bots portent toujours l'étiquette « Bot »."
     },
     "disconnect": {
       "q": "Que se passe-t-il si je suis déconnecté ?",

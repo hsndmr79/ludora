@@ -53,7 +53,7 @@
     "practiceVsBot": "Mag-practice laban sa bot",
     "practiceVsBotDesc": "Kasama ang computer, walang internet.",
     "playOnline": "Maglaro online",
-    "playOnlineDesc": "Totoong manlalaro sa iisang mesa. Pupunuin ng bot ang bakante pagkalipas ng 120 segundo.",
+    "playOnlineDesc": "Totoong manlalaro sa iisang mesa. Pupunuin ng bot ang bakante pagkalipas ng 15 segundo.",
     "learn": "Paano laruin",
     "learnDesc": "Alamin ang mga patakaran nang hakbang-hakbang, may larawan",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Ludora game hall: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker at Bilardo",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Mesa ng Bilardo",
-    "bilardoNote": "2-player 8-ball pool. Kung walang sumali, uupo ang isang bot pagkalipas ng 2 minuto.",
+    "bilardoNote": "2-player 8-ball pool. Kung walang sumali, uupo ang isang bot pagkalipas ng 15 segundo.",
     "satrancSetup": "Mesa ng Satranç",
-    "satrancNote": "2-player chess. Ang mga kulay ay pinipili nang vétele; mayroon kang 40 segundo sa bawat galaw. Kung walang dumating na kalaban, uupo ang isang bot pagkalipas ng 2 minuto.",
+    "satrancNote": "2-player chess. Ang mga kulay ay pinipili nang vétele; mayroon kang 40 segundo sa bawat galaw. Kung walang dumating na kalaban, uupo ang isang bot pagkalipas ng 15 segundo.",
     "satrancDesc": "2 manlalaro · 40 s bawat galaw",
     "ruletSetup": "Mesa ng Çarpan Rulet",
-    "ruletNote": "Ang lahat ay uupo na may 1,000 puntos at tumataya sa parehong gulong. Hanggang 500 puntos bawat tur. Kapag tapos na ang mga tur, ang pinakamataas na iskor ang mananalo sa pot. Pinupuno ng mga bot ang mga bakanteng upuan pagkalipas ng 2 minuto.",
+    "ruletNote": "Ang lahat ay uupo na may 1,000 puntos at tumataya sa parehong gulong. Hanggang 500 puntos bawat tur. Kapag tapos na ang mga tur, ang pinakamataas na iskor ang mananalo sa pot. Pinupuno ng mga bot ang mga bakanteng upuan pagkalipas ng 15 segundo.",
     "rights": "Lahat ng Karapatan Nakareserba."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Mesa ni {{name}}",
     "join": "Sumali",
     "testTip": "Tip: Para mag-isa na sumubok, umupo sa parehong lamesa mula sa iyong telepono at computer.",
-    "botsAfter": "Ang mga manlalarong hindi dumating sa loob ng 2 minuto ay papalitan ng mga bot.",
+    "botsAfter": "Ang mga manlalarong hindi dumating sa loob ng 15 segundo ay papalitan ng mga bot.",
     "waitingPlayers": "Naghihintay ng mga manlalaro",
     "emptySeat": "Bakanteng upuan",
     "botsIn": "Pupunuin ng mga bot ang mga bakanteng upuan sa loob ng {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Ano ang mga bot?",
-      "a": "Kung walang sapat na mga manlalaro na sumali sa isang mesa sa loob ng 2 minuto, pinupuno ng mga manlalaro ng computer ang mga bakanteng upuan. Ang mga bot ay laging may label na “Bot”."
+      "a": "Kung walang sapat na mga manlalaro na sumali sa isang mesa sa loob ng 15 segundo, pinupuno ng mga manlalaro ng computer ang mga bakanteng upuan. Ang mga bot ay laging may label na “Bot”."
     },
     "disconnect": {
       "q": "Paano kung maputol ang koneksyon ko?",

@@ -53,7 +53,7 @@
     "practiceVsBot": "Fanya mazoezi na roboti",
     "practiceVsBotDesc": "Na wachezaji wa kompyuta, bila intaneti.",
     "playOnline": "Cheza mtandaoni",
-    "playOnlineDesc": "Wachezaji halisi mezani moja. Baada ya sekunde 120 roboti hukalia viti wazi.",
+    "playOnlineDesc": "Wachezaji halisi mezani moja. Baada ya sekunde 15 roboti hukalia viti wazi.",
     "learn": "Jinsi ya kucheza",
     "learnDesc": "Jifunze sheria hatua kwa hatua kwa picha",
     "onlineIn": "{{n}} mtandaoni",
@@ -74,12 +74,12 @@
     "bannerAlt": "Ukumbi wa michezo wa Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker na Bilardo",
     "deck_osmanli": "Osmani",
     "bilardoSetup": "Meza ya Bilardo",
-    "bilardoNote": "Pool ya mipira 8 ya wachezaji 2. Ikiwa hakuna anayejiunga, boti inakaa baada ya dakika 2.",
+    "bilardoNote": "Pool ya mipira 8 ya wachezaji 2. Ikiwa hakuna anayejiunga, boti inakaa baada ya sekunde 15.",
     "satrancSetup": "Meza ya Satranç",
-    "satrancNote": "Satranç ya wachezaji 2. Rangi zinachorwa kwa nasibu; una sekunde 40 kwa kila hatua. Ikiwa hakuna mpinzani anayefika, boti inakaa baada ya dakika 2.",
+    "satrancNote": "Satranç ya wachezaji 2. Rangi zinachorwa kwa nasibu; una sekunde 40 kwa kila hatua. Ikiwa hakuna mpinzani anayefika, boti inakaa baada ya sekunde 15.",
     "satrancDesc": "Wachezaji 2 · sekunde 40 kwa kila hatua",
     "ruletSetup": "Meza ya Rulet ya Vizidishi",
-    "ruletNote": "Kila mtu anakaa na alama 1,000 na kuweka dau kwenye gurudumu lile lile. Hadi alama 500 kwa kila raundi. Raundi zinapomalizika, alama ya juu zaidi inashinda pot. Boti zinajaza viti tupu baada ya dakika 2.",
+    "ruletNote": "Kila mtu anakaa na alama 1,000 na kuweka dau kwenye gurudumu lile lile. Hadi alama 500 kwa kila raundi. Raundi zinapomalizika, alama ya juu zaidi inashinda pot. Boti zinajaza viti tupu baada ya sekunde 15.",
     "rights": "Haki Zote Zimehifadhiwa."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Meza ya {{name}}",
     "join": "Jiunge",
     "testTip": "Kidokezo: Ili ujaribu peke yako, keti kwenye meza moja kutoka kwenye simu yako na kompyuta.",
-    "botsAfter": "Wachezaji wasiofika ndani ya dakika 2 hubadilishwa na bot.",
+    "botsAfter": "Wachezaji wasiofika ndani ya sekunde 15 hubadilishwa na bot.",
     "waitingPlayers": "Inasubiri wachezaji",
     "emptySeat": "Kiti tupu",
     "botsIn": "Bot zitajaza viti tupu baada ya sekunde {{n}}",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Bots ni nini?",
-      "a": "Ikiwa wachezaji wa kutosha hawatajiunga na meza ndani ya dakika 2, wachezaji wa kompyuta wanajaza viti vitupu. Bots huwekwa lebo “Bot” kila wakati."
+      "a": "Ikiwa wachezaji wa kutosha hawatajiunga na meza ndani ya sekunde 15, wachezaji wa kompyuta wanajaza viti vitupu. Bots huwekwa lebo “Bot” kila wakati."
     },
     "disconnect": {
       "q": "Ikiwa muunganisho wangu utakatika?",

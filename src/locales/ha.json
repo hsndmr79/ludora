@@ -53,7 +53,7 @@
     "practiceVsBot": "Atisaye da bot",
     "practiceVsBotDesc": "Da ’yan wasan kwamfuta, ba tare da intanet ba.",
     "playOnline": "Yi wasa a intanet",
-    "playOnlineDesc": "’Yan wasa na gaske a teburi ɗaya. Bayan daƙiƙa 120 bot suna cike kujerun da babu kowa.",
+    "playOnlineDesc": "’Yan wasa na gaske a teburi ɗaya. Bayan daƙiƙa 15 bot suna cike kujerun da babu kowa.",
     "learn": "Yadda ake wasa",
     "learnDesc": "Koyi dokoki mataki-mataki da hotuna",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Dakin wasan Ludora: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker da Pool",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Teburin Bilardo",
-    "bilardoNote": "Bilardo na mutum 2 mai ƙwallo 8. Idan babu wanda ya shiga, bot zai zauna bayan minti 2.",
+    "bilardoNote": "Bilardo na mutum 2 mai ƙwallo 8. Idan babu wanda ya shiga, bot zai zauna bayan daƙiƙa 15.",
     "satrancSetup": "Teburin Satranç",
-    "satrancNote": "Satranç na mutum 2. An zabi launuka ba tare da an shirya ba; kana da daƙiƙa 40 a kowane motsi. Idan babu abokin hamayya da ya zo, bot zai zauna bayan minti 2.",
+    "satrancNote": "Satranç na mutum 2. An zabi launuka ba tare da an shirya ba; kana da daƙiƙa 40 a kowane motsi. Idan babu abokin hamayya da ya zo, bot zai zauna bayan daƙiƙa 15.",
     "satrancDesc": "Mutane 2 · daƙiƙa 40 kowane motsi",
     "ruletSetup": "Teburin Rulet mai ninka",
-    "ruletNote": "Kowa yana zaune da maki 1,000 kuma yana yin fare akan wannan ƙafafun. Har zuwa maki 500 a kowane zagaye. Lokacin da zagayen suka ƙare, mafi girman maki zai lashe kofi. Bot suna cika wuraren da ba kowa bayan minti 2.",
+    "ruletNote": "Kowa yana zaune da maki 1,000 kuma yana yin fare akan wannan ƙafafun. Har zuwa maki 500 a kowane zagaye. Lokacin da zagayen suka ƙare, mafi girman maki zai lashe kofi. Bot suna cika wuraren da ba kowa bayan daƙiƙa 15.",
     "rights": "Dukkan Hakƙoƙi An Kiyaye su."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Teburin {{name}}",
     "join": "Shiga",
     "testTip": "Shawara: don gwadawa kai kadai, zauna a tebur ɗaya daga wayarka da kwamfutarka.",
-    "botsAfter": "Ƴan wasan da ba su zo cikin minti 2 ba za a maye gurbinsu da bot.",
+    "botsAfter": "Ƴan wasan da ba su zo cikin daƙiƙa 15 ba za a maye gurbinsu da bot.",
     "waitingPlayers": "Ana jiran ƴan wasa",
     "emptySeat": "Kujera a bude",
     "botsIn": "Bot za su cika kujerun da ba kowa a ciki cikin s {{n}}",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Menene bots?",
-      "a": "Idan ba a isa 'yan wasa su shiga tebur a cikin mintuna 2 ba, 'yan wasan kwamfuta suna cika wuraren da ba kowa. Ana sanya alamar “Bot” a koyaushe ga bots."
+      "a": "Idan ba a isa 'yan wasa su shiga tebur a cikin daƙiƙa 15 ba, 'yan wasan kwamfuta suna cika wuraren da ba kowa. Ana sanya alamar “Bot” a koyaushe ga bots."
     },
     "disconnect": {
       "q": "Idan haɗin yanar gizo na ya katse fa?",

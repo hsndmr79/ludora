@@ -53,7 +53,7 @@
     "practiceVsBot": "Ṣe ìdánrawò pẹ̀lú bọ́ọ̀tì",
     "practiceVsBotDesc": "Pẹ̀lú òṣèré kọ̀ǹpútà, láìsí íńtánẹ́ẹ̀tì.",
     "playOnline": "Ṣeré lórí ayélujára",
-    "playOnlineDesc": "Àwọn òṣèré gidi lórí tábìlì kan náà. Lẹ́yìn ìṣẹ́jú-àáyá 120, bọ́ọ̀tì máa jókòó sí ìjókòó òfo.",
+    "playOnlineDesc": "Àwọn òṣèré gidi lórí tábìlì kan náà. Lẹ́yìn ìṣẹ́jú-àáyá 15, bọ́ọ̀tì máa jókòó sí ìjókòó òfo.",
     "learn": "Bí a ṣe ń ṣeré",
     "learnDesc": "Kọ́ àwọn òfin ní ìgbésẹ̀-ìgbésẹ̀ pẹ̀lú àwòrán",
     "onlineIn": "{{n}} lórí ayélujára",
@@ -74,12 +74,12 @@
     "bannerAlt": "Gbọ̀ngàn eré Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker àti Pool",
     "deck_osmanli": "Ti Ottoman",
     "bilardoSetup": "Tábìlì Pool",
-    "bilardoNote": "Pool 8-bọ́ọ̀lù fún èèyàn méjì. Bí kò bá sí ẹni tó darapọ̀ mọ́ ọn, bọ́tì kan yóò jókòó lẹ́yìn ìṣẹ́jú 2.",
+    "bilardoNote": "Pool 8-bọ́ọ̀lù fún èèyàn méjì. Bí kò bá sí ẹni tó darapọ̀ mọ́ ọn, bọ́tì kan yóò jókòó lẹ́yìn ìṣẹ́jú-àáyá 15.",
     "satrancSetup": "Tábìlì Satranç",
-    "satrancNote": "Satranç fún èèyàn méjì. A máa ń pín àwọn àwọ̀ ní àìròtẹ́lẹ̀; o ní ìṣẹ́jú 40 fún ìgbésẹ̀ kọ̀ọ̀kan. Bí kò bá sí alátakọ tó dé, bọ́tì kan yóò jókòó lẹ́yìn ìṣẹ́jú 2.",
+    "satrancNote": "Satranç fún èèyàn méjì. A máa ń pín àwọn àwọ̀ ní àìròtẹ́lẹ̀; o ní ìṣẹ́jú 40 fún ìgbésẹ̀ kọ̀ọ̀kan. Bí kò bá sí alátakọ tó dé, bọ́tì kan yóò jókòó lẹ́yìn ìṣẹ́jú-àáyá 15.",
     "satrancDesc": "Àwọn agbábọ́ọ̀lù 2 · 40 s fún ìgbésẹ̀ kọ̀ọ̀kan",
     "ruletSetup": "Tábìlì Rulet oni-ìpòpọ̀",
-    "ruletNote": "Gbogbo ènìyàn jókòó sí tábìlì pẹ̀lú àwọn àmì 1,000 wọ́n sì ń ta bẹ́ẹ̀tì lórí kẹ̀kẹ́ kan náà. Tó ń tó àwọn àmì 500 fúnyìí gẹ̀dẹ̀gẹ̀dẹ̀ kọ̀ọ̀kan. Nígbà tí àwọn ìyipo bá parí, ẹni tó ní àmì tó ga jù lọ ni yóò gba pot náà. Àwọn bọ́tì máa ń kún àwọn ààyè tí ó ṣófo lẹ́yìn ìṣẹ́jú 2.",
+    "ruletNote": "Gbogbo ènìyàn jókòó sí tábìlì pẹ̀lú àwọn àmì 1,000 wọ́n sì ń ta bẹ́ẹ̀tì lórí kẹ̀kẹ́ kan náà. Tó ń tó àwọn àmì 500 fúnyìí gẹ̀dẹ̀gẹ̀dẹ̀ kọ̀ọ̀kan. Nígbà tí àwọn ìyipo bá parí, ẹni tó ní àmì tó ga jù lọ ni yóò gba pot náà. Àwọn bọ́tì máa ń kún àwọn ààyè tí ó ṣófo lẹ́yìn ìṣẹ́jú-àáyá 15.",
     "rights": "Gbogbo Ẹ̀tọ́ ni a ní í pa mọ́."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Tàbilì {{name}}",
     "join": "Dàpọ̀ mọ́ ọn",
     "testTip": "Ìtọ́ni: Láti dàǹwò nìkan, jókòó sí orí tàbilì kan náà láti orí foonù rẹ àti kọmputà rẹ.",
-    "botsAfter": "Àwọn olòrè tí kò dé láàrin ìsẹ́jú mejì ni a ropò wọn pèlú bɔtù.",
+    "botsAfter": "Àwọn òṣèré tí kò bá dé láàárín ìṣẹ́jú-àáyá 15 ni bọ́ọ̀tì yóò rọ́pò.",
     "waitingPlayers": "Nreti àwọn olòrè",
     "emptySeat": "Ìjókòó tí kò ní ènìyàn",
     "botsIn": "Àwọn bɔtù yóò kún àwọn ìjókòó tí kò ní ènìyàn ní {{n}} ìsẹ́jú àbáyà",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Kini àwọn bot?",
-      "a": "Tó bá jẹ́ pé àwọn òṣèré tí ó tó kò wọlé sí tábìlì láàárọ̀ ìṣẹ́jú 2, àwọn òṣèré kọmputa ma ń kún àwọn ààyè tí ó ṣofo. A ma ń pè àwọn bot ní “Bot” nígbà gbogbo."
+      "a": "Tó bá jẹ́ pé àwọn òṣèré tí ó tó kò wọlé sí tábìlì láàárọ̀ ìṣẹ́jú-àáyá 15, àwọn òṣèré kọmputa ma ń kún àwọn ààyè tí ó ṣofo. A ma ń pè àwọn bot ní “Bot” nígbà gbogbo."
     },
     "disconnect": {
       "q": "Kini tó bá jẹ́ pé asopọ̀ mi gé?",

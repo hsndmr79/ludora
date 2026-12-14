@@ -53,7 +53,7 @@
     "practiceVsBot": "Practice vs bots",
     "practiceVsBotDesc": "With computer players, no internet needed.",
     "playOnline": "Play online",
-    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 2 minutes.",
+    "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 15 seconds.",
     "learn": "How to play",
     "learnDesc": "Learn the rules step by step with pictures",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Ludora game hall: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker and Pool",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Pool table",
-    "bilardoNote": "2-player 8-ball pool. If nobody joins, a bot sits down after 2 minutes.",
+    "bilardoNote": "2-player 8-ball pool. If nobody joins, a bot sits down after 15 seconds.",
     "satrancSetup": "Chess table",
-    "satrancNote": "2-player chess. Colours are drawn at random; you have 40 seconds per move. If no opponent arrives, a bot sits down after 2 minutes.",
+    "satrancNote": "2-player chess. Colours are drawn at random; you have 40 seconds per move. If no opponent arrives, a bot sits down after 15 seconds.",
     "satrancDesc": "2 players · 40 s per move",
     "ruletSetup": "Multiplier Roulette table",
-    "ruletNote": "Everyone sits down with 1,000 points and bets on the same wheel. Up to 500 points per round. When the rounds are over, the highest score wins the pot. Bots fill empty seats after 2 minutes.",
+    "ruletNote": "Everyone sits down with 1,000 points and bets on the same wheel. Up to 500 points per round. When the rounds are over, the highest score wins the pot. Bots fill empty seats after 15 seconds.",
     "rights": "All Rights Reserved."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "{{name}}'s table",
     "join": "Join",
     "testTip": "Tip: to test alone, sit at the same table from your phone and your computer.",
-    "botsAfter": "Players who do not arrive within 2 minutes are replaced by bots.",
+    "botsAfter": "Players who do not arrive within 15 seconds are replaced by bots.",
     "waitingPlayers": "Waiting for players",
     "emptySeat": "Empty seat",
     "botsIn": "Bots will fill empty seats in {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "What are bots?",
-      "a": "If not enough players join a table within 2 minutes, computer players fill the empty seats. Bots are always labelled “Bot”."
+      "a": "If not enough players join a table within 15 seconds, computer players fill the empty seats. Bots are always labelled “Bot”."
     },
     "disconnect": {
       "q": "What if I disconnect?",

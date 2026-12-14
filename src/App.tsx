@@ -9,6 +9,7 @@ import { ProfileProvider, useProfile } from './net/profile';
 import { SocialProvider } from './net/social';
 import { SettingsProvider } from './net/settings';
 import { onlineAvailable } from './net/supabase';
+import { PlayChest } from './ui/PlayChest';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
 import type { OkeyConfig } from './games/okey/engine';
@@ -259,6 +260,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'tournaments' && <TournamentsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'admin' && <AdminScreen onExit={back} />}
         {route.name === 'online' && <OnlineLobby game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} quick={route.quick} nav={nav} />}
+        {onlineAvailable && <PlayChest active={inGame} />}
         {route.name === 'okey101' && <Okey101Game config={route.config} onExit={back} />}
         {route.name === 'batak' && <BatakGame config={route.config} onExit={back} />}
         {route.name === 'poker' && <PokerGame config={route.config} onExit={back} />}

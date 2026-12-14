@@ -319,3 +319,81 @@
   .o101 .odiscard--br { top: calc(58% - (var(--ttw) + 20px) / 0.8); right: calc(var(--seatw) + 26px); bottom: auto; left: auto; }
   .o101 .o101-meld { background: rgba(0, 0, 0, 0.3); }
 }
+
+/* ---------- 101 Plus duzeltme 2: pano bosluklari kapandi ----------
+   Sol atilan tas karesi | seri panosu | gosterge+deste | cift panosu | sag atilan tas karesi
+   aralarinda 6px; hepsi ayni ust ve alt hizada (pano yuksekligi). */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .o101 {
+    --pin: calc(var(--seatw) + 26px + var(--ttw) + 20px + 6px);
+    --pb: calc(100% - 2 * var(--pin));
+    --gcol: max(calc(var(--pb) * 0.11), calc(clamp(26px, calc(var(--gh) * 0.1), 50px) + 22px));
+    --ccol: calc(var(--pb) * 0.18);
+  }
+  .o101 .o101-zone--seri {
+    left: var(--pin);
+    width: calc(var(--pb) - var(--gcol) - var(--ccol) - 12px);
+  }
+  .o101 .o101-zone--cift {
+    right: var(--pin);
+    width: var(--ccol);
+  }
+  .o101 .o101-top {
+    top: 8%;
+    height: 50%;
+    left: calc(var(--pin) + var(--pb) - var(--ccol) - 6px - var(--gcol));
+    width: var(--gcol);
+    transform: none;
+    justify-content: space-evenly;
+    padding: 6px 4px;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- 101 Gemini yerlesimi: yan oyuncular yatay kart, atilan taslar kartin ust/altinda ---------- */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  /* ---------- 101: yan oyuncular yatay kart, atilan taslar kartin ust/altinda ---------- */
+  .okey.o101 { --pin: calc(var(--seatw) * 1.75 + 34px); }
+  .okey.o101 .oseat--left,
+  .okey.o101 .oseat--right { top: 42%; width: calc(var(--seatw) * 1.75); }
+  .okey.o101 .oseat--left .plate,
+  .okey.o101 .oseat--right .plate {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 6px 10px 6px 6px;
+    text-align: left;
+  }
+  .okey.o101 .oseat--left .avatar,
+  .okey.o101 .oseat--right .avatar { width: 40px; height: 40px; }
+  .okey.o101 .odiscard--tl { top: 14%; left: calc(22px + var(--game-safe-left) + var(--seatw) * 0.875 - var(--dw) / 2); bottom: auto; right: auto; }
+  .okey.o101 .odiscard--bl { top: 60%; left: calc(22px + var(--game-safe-left) + var(--seatw) * 0.875 - var(--dw) / 2); bottom: auto; right: auto; }
+  .okey.o101 .odiscard--tr { top: 14%; right: calc(22px + var(--game-safe-right) + var(--seatw) * 0.875 - var(--dw) / 2); bottom: auto; left: auto; }
+  .okey.o101 .odiscard--br { top: 60%; right: calc(22px + var(--game-safe-right) + var(--seatw) * 0.875 - var(--dw) / 2); bottom: auto; left: auto; }
+  .okey.o101 .o101-zone--seri,
+  .okey.o101 .o101-zone--cift,
+  .okey.o101 .o101-top { top: 13%; height: 43%; }
+  .okey.o101 .o101-zone--seri,
+  .okey.o101 .o101-zone--cift {
+    background-color: rgba(0, 40, 22, 0.3) !important;
+    border: 1.5px solid rgba(220, 210, 150, 0.4) !important;
+    border-radius: 12px;
+  }
+  .okey.o101 .o101-zone--seri {
+    background-image:
+      linear-gradient(90deg, transparent calc(50% - 1px), rgba(220, 210, 150, 0.45) 50%, transparent calc(50% + 1px)),
+      linear-gradient(rgba(210, 240, 220, 0.13) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(210, 240, 220, 0.13) 1px, transparent 1px) !important;
+  }
+  .okey.o101 .o101-zone--cift {
+    background-image:
+      linear-gradient(rgba(210, 240, 220, 0.13) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(210, 240, 220, 0.13) 1px, transparent 1px) !important;
+  }
+  .okey.o101 .o101-top {
+    background: var(--glass);
+    border: 1.5px solid var(--glass-line);
+  }
+}

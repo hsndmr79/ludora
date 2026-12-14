@@ -53,7 +53,7 @@
     "practiceVsBot": "Latihan melawan bot",
     "practiceVsBotDesc": "Dengan pemain komputer, tanpa internet.",
     "playOnline": "Main online",
-    "playOnlineDesc": "Pemain sungguhan di meja yang sama. Kursi kosong diisi bot setelah 120 detik.",
+    "playOnlineDesc": "Pemain sungguhan di meja yang sama. Kursi kosong diisi bot setelah 15 detik.",
     "learn": "Cara bermain",
     "learnDesc": "Pelajari aturan langkah demi langkah dengan gambar",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Aula game Ludora: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker dan Pool",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Meja biliar",
-    "bilardoNote": "Biliar 8-ball 2 pemain. Jika tidak ada yang bergabung, bot akan duduk setelah 2 menit.",
+    "bilardoNote": "Biliar 8-ball 2 pemain. Jika tidak ada yang bergabung, bot akan duduk setelah 15 detik.",
     "satrancSetup": "Meja catur",
-    "satrancNote": "Catur 2 pemain. Warna diundi secara acak; kamu punya 40 detik per langkah. Jika tidak ada lawan yang datang, bot akan duduk setelah 2 menit.",
+    "satrancNote": "Catur 2 pemain. Warna diundi secara acak; kamu punya 40 detik per langkah. Jika tidak ada lawan yang datang, bot akan duduk setelah 15 detik.",
     "satrancDesc": "2 pemain · 40 dtk per langkah",
     "ruletSetup": "Meja Multiplier Roulette",
-    "ruletNote": "Semua orang duduk dengan 1.000 poin dan bertaruh pada roda yang sama. Hingga 500 poin per ronde. Saat ronde selesai, skor tertinggi memenangkan pot. Bot mengisi kursi kosong setelah 2 menit.",
+    "ruletNote": "Semua orang duduk dengan 1.000 poin dan bertaruh pada roda yang sama. Hingga 500 poin per ronde. Saat ronde selesai, skor tertinggi memenangkan pot. Bot mengisi kursi kosong setelah 15 detik.",
     "rights": "Hak Cipta Dilindungi Undang-Undang."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Meja {{name}}",
     "join": "Gabung",
     "testTip": "Tip: Untuk mencoba sendiri, duduklah di meja yang sama dari ponsel dan komputer kamu.",
-    "botsAfter": "Pemain yang tidak hadir dalam 2 menit akan digantikan oleh bot.",
+    "botsAfter": "Pemain yang tidak hadir dalam 15 detik akan digantikan oleh bot.",
     "waitingPlayers": "Menunggu pemain",
     "emptySeat": "Kursi kosong",
     "botsIn": "Bot akan mengisi kursi kosong dalam {{n}} dtk",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Apa itu bot?",
-      "a": "Jika pemain yang bergabung ke meja tidak cukup dalam 2 menit, pemain komputer akan mengisi kursi kosong. Bot selalu diberi label \"Bot\"."
+      "a": "Jika pemain yang bergabung ke meja tidak cukup dalam 15 detik, pemain komputer akan mengisi kursi kosong. Bot selalu diberi label \"Bot\"."
     },
     "disconnect": {
       "q": "Bagaimana jika koneksiku terputus?",

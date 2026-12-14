@@ -524,12 +524,12 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
           <button className="btn btn--ghost" onClick={() => setRack(arrangePairs101(myHand, state))}>
             {t('okey.arrangePairs')}
           </button>
-          {inPlay && !opened && openMelds && (
+          {inPlay && !opened && openMelds?.ok && (
             <button className={`btn ${openMelds.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('melds')}>
               {assist ? t('o101.open', { n: rackPoints }) : t('o101.openPlain')}
             </button>
           )}
-          {inPlay && !opened && openPairs && pairSegs.length >= 5 && (
+          {inPlay && !opened && openPairs?.ok && pairSegs.length >= 5 && (
             <button className={`btn ${openPairs.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('pairs')}>
               {t('o101.openPairs', { n: pairSegs.length })}
             </button>

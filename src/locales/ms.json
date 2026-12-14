@@ -53,7 +53,7 @@
     "practiceVsBot": "Berlatih dengan bot",
     "practiceVsBotDesc": "Dengan pemain komputer, tanpa internet.",
     "playOnline": "Main dalam talian",
-    "playOnlineDesc": "Pemain sebenar di meja yang sama. Tempat kosong diisi bot selepas 120 saat.",
+    "playOnlineDesc": "Pemain sebenar di meja yang sama. Tempat kosong diisi bot selepas 15 saat.",
     "learn": "Cara bermain",
     "learnDesc": "Belajar peraturan langkah demi langkah dengan gambar",
     "onlineIn": "{{n}} sedang online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Dewan permainan Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker dan Bilardo",
     "deck_osmanli": "Uthmaniyah",
     "bilardoSetup": "Meja Bilardo",
-    "bilardoNote": "Bilardo 8-bola 2 pemain. Jika tiada sesiapa menyertai, bot akan duduk selepas 2 minit.",
+    "bilardoNote": "Bilardo 8-bola 2 pemain. Jika tiada sesiapa menyertai, bot akan duduk selepas 15 saat.",
     "satrancSetup": "Meja Satranç",
-    "satrancNote": "Satranç 2 pemain. Warna ditentukan secara rawak; anda mempunyai 40 saat setiap langkah. Jika tiada lawan tiba, bot akan duduk selepas 2 minit.",
+    "satrancNote": "Satranç 2 pemain. Warna ditentukan secara rawak; anda mempunyai 40 saat setiap langkah. Jika tiada lawan tiba, bot akan duduk selepas 15 saat.",
     "satrancDesc": "2 pemain · 40 s setiap langkah",
     "ruletSetup": "Meja Rulet Pengganda",
-    "ruletNote": "Semua orang duduk dengan 1,000 mata dan bertaruh pada roda yang sama. Sehingga 500 mata setiap pusingan. Apabila pusingan tamat, skor tertinggi memenangi periuk. Bot mengisi tempat kosong selepas 2 minit.",
+    "ruletNote": "Semua orang duduk dengan 1,000 mata dan bertaruh pada roda yang sama. Sehingga 500 mata setiap pusingan. Apabila pusingan tamat, skor tertinggi memenangi periuk. Bot mengisi tempat kosong selepas 15 saat.",
     "rights": "Hak Cipta Terpelihara."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Meja {{name}}",
     "join": "Sertai",
     "testTip": "Petua: Untuk menguji secara sendirian, duduk di meja yang sama dari telefon dan komputer anda.",
-    "botsAfter": "Pemain yang tidak tiba dalam masa 2 minit akan digantikan oleh bot.",
+    "botsAfter": "Pemain yang tidak tiba dalam masa 15 saat akan digantikan oleh bot.",
     "waitingPlayers": "Menunggu pemain",
     "emptySeat": "Tempat duduk kosong",
     "botsIn": "Bot akan mengisi tempat duduk kosong dalam masa {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Apakah bot?",
-      "a": "Jika tidak cukup pemain menyertai meja dalam masa 2 minit, pemain komputer mengisi tempat duduk kosong. Bot sentiasa dilabelkan “Bot”."
+      "a": "Jika tidak cukup pemain menyertai meja dalam masa 15 saat, pemain komputer mengisi tempat duduk kosong. Bot sentiasa dilabelkan “Bot”."
     },
     "disconnect": {
       "q": "Bagaimana jika sambungan saya terputus?",

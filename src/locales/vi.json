@@ -53,7 +53,7 @@
     "practiceVsBot": "Luyện với bot",
     "practiceVsBotDesc": "Chơi với máy, không cần internet.",
     "playOnline": "Chơi trực tuyến",
-    "playOnlineDesc": "Người chơi thật cùng bàn. Sau 120 giây ghế trống sẽ có bot.",
+    "playOnlineDesc": "Người chơi thật cùng bàn. Sau 15 giây ghế trống sẽ có bot.",
     "learn": "Cách chơi",
     "learnDesc": "Học luật từng bước bằng hình ảnh",
     "onlineIn": "{{n}} người đang online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Phòng game Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker và Bilardo",
     "deck_osmanli": "Ottoman",
     "bilardoSetup": "Bàn Bilardo",
-    "bilardoNote": "Bida 8 bóng 2 người chơi. Nếu không ai vào, bot sẽ tự động ngồi vào sau 2 phút.",
+    "bilardoNote": "Bida 8 bóng 2 người chơi. Nếu không ai vào, bot sẽ tự động ngồi vào sau 15 giây.",
     "satrancSetup": "Bàn Satranç",
-    "satrancNote": "Cờ vua 2 người. Màu quân được bốc thăm ngẫu nhiên; bạn có 40 giây mỗi nước đi. Nếu không có đối thủ vào, bot sẽ tự động ngồi vào sau 2 phút.",
+    "satrancNote": "Cờ vua 2 người. Màu quân được bốc thăm ngẫu nhiên; bạn có 40 giây mỗi nước đi. Nếu không có đối thủ vào, bot sẽ tự động ngồi vào sau 15 giây.",
     "satrancDesc": "2 người · 40 giây mỗi nước",
     "ruletSetup": "Bàn Rulet nhân hệ số",
-    "ruletNote": "Mọi người ngồi vào bàn với 1.000 điểm và đặt cược vào cùng một vòng quay. Tối đa 500 điểm mỗi vòng. Khi hết vòng, điểm cao nhất sẽ thắng çanak. Bot sẽ lấp đầy ghế trống sau 2 phút.",
+    "ruletNote": "Mọi người ngồi vào bàn với 1.000 điểm và đặt cược vào cùng một vòng quay. Tối đa 500 điểm mỗi vòng. Khi hết vòng, điểm cao nhất sẽ thắng çanak. Bot sẽ lấp đầy ghế trống sau 15 giây.",
     "rights": "Bảo lưu mọi quyền."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Bàn của {{name}}",
     "join": "Tham gia",
     "testTip": "Mẹo: Để thử nghiệm một mình, hãy ngồi vào cùng một bàn từ điện thoại và máy tính của bạn.",
-    "botsAfter": "Những người chơi không vào trong vòng 2 phút sẽ được thay thế bằng bot.",
+    "botsAfter": "Những người chơi không vào trong vòng 15 giây sẽ được thay thế bằng bot.",
     "waitingPlayers": "Đang chờ người chơi",
     "emptySeat": "Ghế trống",
     "botsIn": "Bot sẽ lấp đầy ghế trống sau {{n}} giây",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Bot là gì?",
-      "a": "Nếu không có đủ người chơi tham gia bàn trong vòng 2 phút, người chơi máy tính sẽ lấp đầy các chỗ trống. Bot luôn được dán nhãn “Bot”."
+      "a": "Nếu không có đủ người chơi tham gia bàn trong vòng 15 giây, người chơi máy tính sẽ lấp đầy các chỗ trống. Bot luôn được dán nhãn “Bot”."
     },
     "disconnect": {
       "q": "Điều gì xảy ra nếu tôi bị ngắt kết nối?",

@@ -25,6 +25,9 @@ import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { GIcon } from '../ui/GIcon';
 
 import { EmojiText } from '../ui/Emoji';
+
+/** Bota karsi pratik kapali: oyuncular cevrimici masalara yonlenir, bos koltuklara 15 sn sonra etiketli bot oturur. */
+const PRACTICE_VS_BOT = false;
 type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'rulet' | 'satranc';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
@@ -191,6 +194,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
               <strong><GIcon name="globe" className="gicon--lg" /> {t('home.playOnline')}</strong>
               <span>{t('home.playOnlineDesc')}</span>
             </button>
+            {PRACTICE_VS_BOT && (
             <button
               className="choose__btn choose__btn--bot"
               onClick={() => {
@@ -206,6 +210,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
               <strong><GIcon name="robot" className="gicon--lg" /> {t('home.practiceVsBot')}</strong>
               <span>{t('home.practiceVsBotDesc')}</span>
             </button>
+            )}
             <button
               className="choose__btn choose__btn--learn"
               onClick={() => {

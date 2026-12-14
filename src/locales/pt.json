@@ -53,7 +53,7 @@
     "practiceVsBot": "Treinar contra bots",
     "practiceVsBotDesc": "Com jogadores do computador, sem internet.",
     "playOnline": "Jogar online",
-    "playOnlineDesc": "Jogadores reais na mesma mesa. Lugares vazios recebem bots após 120 segundos.",
+    "playOnlineDesc": "Jogadores reais na mesma mesa. Lugares vazios recebem bots após 15 segundos.",
     "learn": "Como jogar",
     "learnDesc": "Aprenda as regras passo a passo, com imagens",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Salão de jogos Ludora: Pişti, Tavla, Okey, Çanak Okey, 101 Okey, Batak, Poker e Bilardo",
     "deck_osmanli": "Otomano",
     "bilardoSetup": "Mesa de bilhar",
-    "bilardoNote": "Bilhar 8-ball para 2 jogadores. Se ninguém entrar, um bot senta-se após 2 minutos.",
+    "bilardoNote": "Bilhar 8-ball para 2 jogadores. Se ninguém entrar, um bot senta-se após 15 segundos.",
     "satrancSetup": "Mesa de xadrez",
-    "satrancNote": "Xadrez para 2 jogadores. As cores são sorteadas; você tem 40 segundos por jogada. Se nenhum oponente chegar, um bot senta-se após 2 minutos.",
+    "satrancNote": "Xadrez para 2 jogadores. As cores são sorteadas; você tem 40 segundos por jogada. Se nenhum oponente chegar, um bot senta-se após 15 segundos.",
     "satrancDesc": "2 jogadores · 40 s por jogada",
     "ruletSetup": "Mesa de Roleta Multiplicadora",
-    "ruletNote": "Todos sentam-se com 1.000 pontos e apostam na mesma roda. Até 500 pontos por rodada. Quando as rodadas terminam, a maior pontuação ganha o pot. Bots preenchem os lugares vazios após 2 minutos.",
+    "ruletNote": "Todos sentam-se com 1.000 pontos e apostam na mesma roda. Até 500 pontos por rodada. Quando as rodadas terminam, a maior pontuação ganha o pot. Bots preenchem os lugares vazios após 15 segundos.",
     "rights": "Todos os Direitos Reservados."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Mesa de {{name}}",
     "join": "Entrar",
     "testTip": "Dica: para testar sozinho, sente-se na mesma mesa usando seu telefone e seu computador.",
-    "botsAfter": "Jogadores que não chegarem em 2 minutos serão substituídos por bots.",
+    "botsAfter": "Jogadores que não chegarem em 15 segundos serão substituídos por bots.",
     "waitingPlayers": "Aguardando jogadores",
     "emptySeat": "Lugar vazio",
     "botsIn": "Os bots preencherão os lugares vazios em {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "O que são bots?",
-      "a": "Se jogadores suficientes não entrarem em uma mesa em até 2 minutos, jogadores controlados pelo computador preenchem os lugares vazios. Os bots são sempre rotulados como \"Bot\"."
+      "a": "Se jogadores suficientes não entrarem em uma mesa em até 15 segundos, jogadores controlados pelo computador preenchem os lugares vazios. Os bots são sempre rotulados como \"Bot\"."
     },
     "disconnect": {
       "q": "E se minha conexão cair?",

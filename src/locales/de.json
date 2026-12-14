@@ -53,7 +53,7 @@
     "practiceVsBot": "Gegen Bots üben",
     "practiceVsBotDesc": "Mit Computerspielern, ohne Internet.",
     "playOnline": "Online spielen",
-    "playOnlineDesc": "Echte Spieler am selben Tisch. Freie Plätze werden nach 120 Sekunden mit Bots besetzt.",
+    "playOnlineDesc": "Echte Spieler am selben Tisch. Freie Plätze werden nach 15 Sekunden mit Bots besetzt.",
     "learn": "Spielanleitung",
     "learnDesc": "Lerne die Regeln Schritt für Schritt mit Bildern",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Ludora-Spielhalle: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker und Bilardo",
     "deck_osmanli": "Osmanisch",
     "bilardoSetup": "Bilardo-Tisch",
-    "bilardoNote": "8-Ball-Bilardo für 2 Spieler. Tritt niemand bei, übernimmt nach 2 Minuten ein Bot.",
+    "bilardoNote": "8-Ball-Bilardo für 2 Spieler. Tritt niemand bei, übernimmt nach 15 Sekunden ein Bot.",
     "satrancSetup": "Satranç-Tisch",
-    "satrancNote": "Satranç für 2 Spieler. Farben werden zufällig gelost; 40 Sekunden Bedenkzeit pro Zug. Kommt kein Gegner, springt nach 2 Minuten ein Bot ein.",
+    "satrancNote": "Satranç für 2 Spieler. Farben werden zufällig gelost; 40 Sekunden Bedenkzeit pro Zug. Kommt kein Gegner, springt nach 15 Sekunden ein Bot ein.",
     "satrancDesc": "2 Spieler · 40 Sek. pro Zug",
     "ruletSetup": "Multiplikator-Rulet-Tisch",
-    "ruletNote": "Jeder startet mit 1.000 Punkten und setzt auf denselben Kessel. Bis zu 500 Punkte pro Runde. Am Ende gewinnt die höchste Punktzahl den Pot. Bots füllen freie Plätze nach 2 Minuten.",
+    "ruletNote": "Jeder startet mit 1.000 Punkten und setzt auf denselben Kessel. Bis zu 500 Punkte pro Runde. Am Ende gewinnt die höchste Punktzahl den Pot. Bots füllen freie Plätze nach 15 Sekunden.",
     "rights": "Alle Rechte vorbehalten."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Tisch von {{name}}",
     "join": "Beitreten",
     "testTip": "Tipp: Um alleine zu testen, setze dich vom Smartphone und Computer an denselben Tisch.",
-    "botsAfter": "Spieler, die nicht innerhalb von 2 Minuten erscheinen, werden durch Bots ersetzt.",
+    "botsAfter": "Spieler, die nicht innerhalb von 15 Sekunden erscheinen, werden durch Bots ersetzt.",
     "waitingPlayers": "Warten auf Spieler",
     "emptySeat": "Freier Platz",
     "botsIn": "Bots besetzen freie Plätze in {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Was sind Bots?",
-      "a": "Wenn innerhalb von 2 Minuten nicht genügend Spieler an einen Tisch kommen, füllen Computerspieler die freien Plätze. Bots sind immer mit „Bot“ gekennzeichnet."
+      "a": "Wenn innerhalb von 15 Sekunden nicht genügend Spieler an einen Tisch kommen, füllen Computerspieler die freien Plätze. Bots sind immer mit „Bot“ gekennzeichnet."
     },
     "disconnect": {
       "q": "Was passiert bei einem Verbindungsabbruch?",

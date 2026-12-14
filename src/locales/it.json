@@ -53,7 +53,7 @@
     "practiceVsBot": "Allenati contro i bot",
     "practiceVsBotDesc": "Con giocatori computer, senza internet.",
     "playOnline": "Gioca online",
-    "playOnlineDesc": "Giocatori veri allo stesso tavolo. Dopo 120 secondi i posti liberi vanno ai bot.",
+    "playOnlineDesc": "Giocatori veri allo stesso tavolo. Dopo 15 secondi i posti liberi vanno ai bot.",
     "learn": "Come si gioca",
     "learnDesc": "Impara le regole passo dopo passo con immagini",
     "onlineIn": "{{n}} online",
@@ -74,12 +74,12 @@
     "bannerAlt": "Sala giochi Ludora: Pişti, Backgammon, Okey, Çanak Okey, 101 Okey, Batak, Poker e Bilardo",
     "deck_osmanli": "Ottomano",
     "bilardoSetup": "Tavolo da biliardo",
-    "bilardoNote": "Biliardo palla 8 a 2 giocatori. Se nessuno si unisce, un bot si siede dopo 2 minuti.",
+    "bilardoNote": "Biliardo palla 8 a 2 giocatori. Se nessuno si unisce, un bot si siede dopo 15 secondi.",
     "satrancSetup": "Tavolo da scacchi",
-    "satrancNote": "Scacchi a 2 giocatori. I colori vengono sorteggiati casualmente; hai 40 secondi a mossa. Se non arriva nessun avversario, un bot si siede dopo 2 minuti.",
+    "satrancNote": "Scacchi a 2 giocatori. I colori vengono sorteggiati casualmente; hai 40 secondi a mossa. Se non arriva nessun avversario, un bot si siede dopo 15 secondi.",
     "satrancDesc": "2 giocatori · 40 s a mossa",
     "ruletSetup": "Tavolo Roulette con moltiplicatore",
-    "ruletNote": "Tutti si siedono con 1.000 punti e puntano sulla stessa ruota. Fino a 500 punti per round. Alla fine dei round, il punteggio più alto vince il Çanak. I bot occupano i posti vuoti dopo 2 minuti.",
+    "ruletNote": "Tutti si siedono con 1.000 punti e puntano sulla stessa ruota. Fino a 500 punti per round. Alla fine dei round, il punteggio più alto vince il Çanak. I bot occupano i posti vuoti dopo 15 secondi.",
     "rights": "Tutti i diritti riservati."
   },
   "games": {
@@ -353,7 +353,7 @@
     "tableOf": "Tavolo di {{name}}",
     "join": "Unisciti",
     "testTip": "Suggerimento: per fare una prova da solo, siediti allo stesso tavolo dal tuo telefono e dal tuo computer.",
-    "botsAfter": "I giocatori che non arrivano entro 2 minuti saranno sostituiti da bot.",
+    "botsAfter": "I giocatori che non arrivano entro 15 secondi saranno sostituiti da bot.",
     "waitingPlayers": "In attesa dei giocatori",
     "emptySeat": "Posto vuoto",
     "botsIn": "I bot occuperanno i posti vuoti tra {{n}} s",
@@ -1306,7 +1306,7 @@
     },
     "bots": {
       "q": "Cosa sono i bot?",
-      "a": "Se abbastanza giocatori non si uniscono a un tavolo entro 2 minuti, i giocatori controllati dal computer occupano i posti vuoti. I bot sono sempre etichettati come “Bot”."
+      "a": "Se abbastanza giocatori non si uniscono a un tavolo entro 15 secondi, i giocatori controllati dal computer occupano i posti vuoti. I bot sono sempre etichettati come “Bot”."
     },
     "disconnect": {
       "q": "E se la mia connessione cade?",
