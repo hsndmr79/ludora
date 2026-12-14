@@ -233,6 +233,7 @@
   inset: 5px;
   border-radius: 999px;
   transform-origin: left center;
+  transform: scaleX(var(--pw, 0));
   background: linear-gradient(90deg, #3ddc84, #f0d24f 55%, #f07a1a 80%, #e0402a);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
 }
@@ -251,6 +252,7 @@
 .pool-power__knob {
   position: absolute;
   top: 50%;
+  left: calc(var(--pw, 0) * 100%);
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
@@ -344,5 +346,75 @@
   .pool-foot {
     padding-right: calc(8px + var(--game-safe-right));
     padding-left: calc(8px + var(--game-safe-left));
+  }
+}
+
+/* ---------- Yatay ekran (telefon): masa ekranin neredeyse tamamini kaplar ----------
+   Guc cubugu sag kenarda dikey (gercek istakayi geri ceker gibi: asagi cek, birak), durum yazisi
+   masanin altinda kucuk bir not. Ust bar inceltildi. */
+@media (orientation: landscape) and (max-height: 760px) {
+  .pool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'bar bar' 'stage foot';
+  }
+  .pool-bar { grid-area: bar; padding-top: calc(2px + var(--game-safe-top)); padding-bottom: 2px; }
+  .pool-bar .iconbtn { width: 34px; height: 34px; }
+  .pool-plate .avatar { width: 28px; height: 28px; }
+  .pool-stage { grid-area: stage; margin: 0 0 calc(2px + var(--game-safe-bottom)) calc(2px + var(--game-safe-left)); }
+  .pool-foot {
+    grid-area: foot;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 66px;
+    padding: 4px calc(6px + var(--game-safe-right)) calc(6px + var(--game-safe-bottom)) 4px;
+  }
+  .pool-status {
+    position: absolute;
+    z-index: 4;
+    left: calc((100% - 66px) / 2);
+    bottom: calc(4px + var(--game-safe-bottom));
+    transform: translateX(-50%);
+    max-width: 70%;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    text-align: center;
+    background: rgba(10, 6, 3, 0.62);
+    pointer-events: none;
+  }
+  .pool-legend { display: none; }
+  .pool-ctrl {
+    flex: 1;
+    flex-direction: column;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    gap: 8px;
+    min-height: 0;
+  }
+  .pool-nudge { width: 40px; height: 40px; }
+  .pool-power {
+    flex: 1;
+    width: 40px;
+    height: auto;
+    min-height: 110px;
+  }
+  .pool-power__fill {
+    transform-origin: center top;
+    transform: scaleY(var(--pw, 0));
+    background: linear-gradient(180deg, #3ddc84, #f0d24f 55%, #f07a1a 80%, #e0402a);
+  }
+  .pool-power__knob {
+    left: 50%;
+    top: calc(var(--pw, 0) * 100%);
+    margin: -15px 0 0 -15px;
+  }
+  .pool-power__label {
+    writing-mode: vertical-rl;
+    font-size: 11px;
   }
 }

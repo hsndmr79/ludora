@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
@@ -134,6 +134,10 @@ export default function App() {
   );
 }
 
+const GAME_BOARDS: string[] = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'rulet', 'satranc'];
+/** Oyun masalarinin kok siniflari (geri tusu masanin kendi cikis sorusunu acar). */
+const BOARD_ROOTS = '.pisti, .tavla, .okey, .pool, .ch, .rl';
+
 const TAB_OF: Partial<Record<Route['name'], Tab>> = { home: 'home', social: 'social', messages: 'messages', shop: 'shop', profile: 'profile' };
 
 function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: DeckStyle) => void }) {
@@ -149,20 +153,38 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     return () => window.clearTimeout(id);
   }, []);
 
-  const nav: Nav = useCallback((r) => setStack((s) => (TAB_OF[r.name] ? [{ name: 'home' }, ...(r.name === 'home' ? [] : [r])] : [...s, r])), []);
+  const nav: Nav = useCallback((r) => {
+    setStack((s) => (TAB_OF[r.name] ? [{ name: 'home' }, ...(r.name === 'home' ? [] : [r])] : [...s, r]));
+    // Her ekran gecisi tarayici gecmisine bir adim ekler. Dokunusla eklendigi icin Android/Chrome
+    // geri tusu bu adimlari atlamaz; geri tusu uygulamayi kapatmak yerine bir onceki ekrana doner.
+    if (r.name !== 'home') history.pushState({ ludora: true }, '');
+  }, []);
   const back = useCallback(() => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)), []);
   const home = useCallback(() => setStack([{ name: 'home' }]), []);
+  const stackRef = useRef(stack);
+  stackRef.current = stack;
 
-  // Android geri tusu / tarayici geri: bir onceki ekrana don
+  // Android geri tusu / tarayici geri: bir onceki ekrana don.
+  // Oyun masasindayken masadan hemen cikilmaz: oyunun kendi "Masadan cikilsin mi?" sorusu acilir.
   useEffect(() => {
-    history.pushState(null, '');
     const onPop = () => {
-      history.pushState(null, '');
+      const cur = stackRef.current;
+      if (cur.length <= 1) return;
+      const top = cur[cur.length - 1];
+      if (GAME_BOARDS.includes(top.name) || top.name === 'online') {
+        // Masadaki geri dugmesi (cevrimici salonda oturulan masa dahil)
+        const btn = document.querySelector<HTMLButtonElement>(`#root :is(${BOARD_ROOTS}) .iconbtn[aria-label="${CSS.escape(t('common.back'))}"]`);
+        if (btn && !btn.disabled) {
+          history.pushState({ ludora: true }, '');
+          btn.click();
+          return;
+        }
+      }
       back();
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [back]);
+  }, [back, t]);
 
   if (splash || (onlineAvailable && prof?.loading)) return <Splash />;
   const bug = <BugButton testMode={!!prof?.flags?.testMode} />;

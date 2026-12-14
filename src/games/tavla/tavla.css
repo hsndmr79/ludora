@@ -422,3 +422,34 @@
 .trotate ~ .ttoast {
   top: 84%;
 }
+
+/* Zar At: oyuncu plakasinin solunda yuvarlak, parlayan dugme (alttaki uzun cubuk kaldirildi) */
+.tbtn-dice {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -2px 2px -2px -2px;
+  padding: 4px 12px 4px 4px;
+  border: 0;
+  border-radius: 999px;
+  font: 900 14px/1 system-ui, sans-serif;
+  color: #2a1a08;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fff3c4 0%, #f0c24f 50%, #c78f22 100%);
+  box-shadow: 0 3px 0 #7d5510, 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: tv-dice-glow 1.4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes tv-dice-glow {
+  50% { box-shadow: 0 3px 0 #7d5510, 0 0 0 3px rgba(255, 226, 140, 0.45), 0 0 18px rgba(255, 210, 110, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+}
+.tbtn-dice:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #7d5510, 0 2px 5px rgba(0, 0, 0, 0.45); }
+.tbtn-dice:disabled { opacity: 0.5; animation: none; }
+.tbtn-dice__ico .tdie { width: 30px; height: 30px; padding: 4px; animation: none; border-radius: 22%; }
+.tbtn-dice__ico .tdie i { width: 5px; height: 5px; }
+.tavla--land .tplate--me:has(.tbtn-dice) { width: auto; max-width: 46vw; }
+/* Alt kontrol: yalnizca Geri al + durum yazisi (ince) */
+.tavla--land .tcontrols { min-height: 0; padding-top: 1px; }
+.tavla--land .tcontrols__btns { flex: 0 1 420px; }
+.tavla--land .tcontrols__btns .btn { min-height: 34px; }

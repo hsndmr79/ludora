@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
-import { callGame, onlineAvailable } from '../net/supabase';
+import { onlineAvailable } from '../net/supabase';
 import type { OnlineGameId } from './OnlineLobby';
 import { useProfile } from '../net/profile';
 import { UserAvatar } from '../ui/UserAvatar';
@@ -79,15 +79,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       setShowDaily(true);
     }
   }, [prof?.daily?.canClaim, welcome]);
-  // Her oyunda kac kisi cevrimici (30 sn'de bir yenilenir)
-  const [online, setOnline] = useState<Record<string, number> | null>(null);
-  useEffect(() => {
-    if (!onlineAvailable) return;
-    const load = () => callGame<{ counts: Record<string, number> }>('onlineCounts', {}).then((r) => setOnline(r.counts ?? {})).catch(() => {});
-    load();
-    const id = window.setInterval(load, 30_000);
-    return () => window.clearInterval(id);
-  }, []);
+  // Oyun kartlarinda cevrimici kisi sayisi gosterilmez (bos gorunen salon oyuncuyu kaciriyordu).
   const [teams101, setTeams101] = useState(false);
 
   return (
@@ -158,11 +150,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             <span className="gametile__name">{t(`games.${g.id}.name`)}</span>
             <span className="gametile__desc">{t(`games.${g.id}.desc`)}</span>
             {!g.ready && <span className="gametile__badge">{t('home.inProgress')}</span>}
-            {online && (
-              <span className="gametile__online">
-                <i aria-hidden="true" /> {t('home.onlineIn', { n: online[g.id] ?? 0 })}
-              </span>
-            )}
           </button>
         ))}
       </div>

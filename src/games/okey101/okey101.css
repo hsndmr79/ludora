@@ -56,8 +56,19 @@
 }
 .o101-zone.has-melds {
   border-style: solid;
-  border-color: rgba(246, 235, 217, 0.30);
-  background: rgba(3, 18, 14, 0.48);
+}
+/* Per panosu: koyu, izgarali, cerceveli tahta (gercek 101 masalarindaki acik alan gibi) */
+.o101-zone--seri,
+.o101-zone--cift {
+  border: 1px solid rgba(160, 200, 230, 0.18);
+  background-color: rgba(8, 26, 38, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 8px 18px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+.o101-zone--cift {
+  background-image:
+    linear-gradient(90deg, transparent calc(33.3% - 1px), rgba(160, 200, 230, 0.16) 33.3%, transparent calc(33.3% + 1px)),
+    linear-gradient(90deg, transparent calc(66.6% - 1px), rgba(160, 200, 230, 0.16) 66.6%, transparent calc(66.6% + 1px));
 }
 /* Acan ortaya acar: seriler ortadaki buyuk alanda, ciftler sagdaki dar alanda */
 .o101-zone--seri {
@@ -96,7 +107,8 @@
   gap: 1px;
   padding: 3px 3px 3px 5px;
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
   border-left: 3px solid var(--owner, #d9ae4f);
   max-width: 100%;
 }
@@ -121,7 +133,7 @@
 
 /* 15 sutunlu ıstaka */
 .o101-rack {
-  --rw: min(100%, calc(15 * 0.09 * 100dvh), 780px);
+  --rw: min(100%, calc(15 * 0.09 * var(--gh)), 780px);
   grid-template-columns: repeat(15, minmax(0, 1fr));
   gap: 7px 2px;
 }
@@ -149,13 +161,13 @@
     inset: 12px 52px 6px;
   }
   .o101-zone--seri, .o101-zone--cift {
-    --ttw: clamp(10px, 3.6vh, 15px);
+    --ttw: clamp(13px, calc(var(--gh) * 0.05), 28px);
   }
   .o101-top {
-    --ttw: clamp(22px, 8vh, 36px);
+    --ttw: clamp(24px, calc(var(--gh) * 0.095), 46px);
   }
   .o101-rack {
-    --rw: min(calc(100% - 176px), 660px);
+    --rw: min(calc(100% - 200px), calc(15 * 0.1 * var(--gh)), 940px);
     gap: 4px 2px;
   }
   .o101 .ome {
@@ -186,7 +198,7 @@
 /* Kisa yatay ekran (telefon): panolar sigmasi icin yukseklikleri artir, taslari kucult */
 @media (max-height: 480px) {
   .o101-zone--seri, .o101-zone--cift {
-    --ttw: clamp(9px, 3vh, 13px);
+    --ttw: clamp(12px, calc(var(--gh) * 0.045), 18px);
   }
 }
 

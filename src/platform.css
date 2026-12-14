@@ -54,6 +54,22 @@
 .tabbar__badge { position: absolute; top: 6px; inset-inline-end: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-style: normal; line-height: 18px; text-align: center; }
 .tabbar__badge--inline { position: static; margin-inline-start: auto; }
 
+/* Oyun alaninin gercek yatay olculeri: dondurulmus (dikey telefon) modda eksenler yer degistirir.
+   Masa/kart/tas boyutlari bunlara gore hesaplanir (vh yerine). */
+:root {
+  --gh: 100vh;
+  --gh: 100dvh;
+  --gw: 100vw;
+}
+html.game-landscape-fallback {
+  --gh: 100vw;
+  --gw: 100vh;
+  --gw: 100dvh;
+}
+
+/* "Sira sende" notu da oyun alani gibi donsun (#root icine eklenir) */
+html.game-landscape-fallback .turntoast { position: absolute; }
+
 html.game-landscape-fallback {
   --game-safe-top: env(safe-area-inset-left, 0px);
   --game-safe-right: env(safe-area-inset-top, 0px);

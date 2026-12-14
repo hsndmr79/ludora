@@ -550,6 +550,8 @@ function SalonOnline({ where, rooms, myId, onAll }: { where: string; rooms: Room
         }
     return out;
   }, [list, rooms, myId]);
+  // Salon bossa "kimse yok" yazisi gosterilmez (oyuncuyu kaciriyordu); bos koltuklara bot oturur.
+  if (people.length === 0) return null;
   return (
     <section className="salononline" aria-label={t('online.onlineNow', { n: people.length })}>
       <div className="salononline__head">

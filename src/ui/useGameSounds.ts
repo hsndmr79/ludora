@@ -153,7 +153,8 @@ function turnAlert() {
   el.className = 'turntoast';
   el.setAttribute('role', 'status');
   el.textContent = `🔔 ${label}`;
-  document.body.appendChild(el);
+  // Oyun alani (#root) yatay modda dondurulur; not da onun icinde olmali, yoksa dik gorunur.
+  (document.getElementById('root') ?? document.body).appendChild(el);
   window.setTimeout(() => el.remove(), 1900);
   if (document.hidden) {
     const old = document.title;

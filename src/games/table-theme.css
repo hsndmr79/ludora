@@ -454,10 +454,28 @@
 }
 
 /* ===== Tahtaya atilan zarlar ===== */
-.tthrow { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
-.tthrow__die { position: absolute; margin: -21px 0 0 -21px; animation: dice-throw 2.1s cubic-bezier(.2, .7, .3, 1) both; }
-.tthrow__die .tdie { animation: none !important; width: 42px; height: 42px; padding: 6px; }
-.tthrow__die .tdie i { width: 7px; height: 7px; }
+/* Zar katmani tahtanin kendisiyle ayni olcude (tahta ortalanmis, en-boy orani --ar) */
+.tboard-wrap { container-type: size; }
+.tthrow {
+  position: absolute; left: 50%; top: 50%; z-index: 6; pointer-events: none;
+  width: min(100cqw, 100cqh * var(--ar, 1.6)); height: min(100cqh, 100cqw / var(--ar, 1.6));
+  transform: translate(-50%, -50%);
+}
+.tthrow__die {
+  --dz: clamp(30px, calc(var(--gh) * 0.095), 54px);
+  position: absolute; margin: calc(var(--dz) / -2) 0 0 calc(var(--dz) / -2);
+  animation: dice-throw 1.3s cubic-bezier(.2, .7, .3, 1) both;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+  transition: opacity 250ms ease;
+}
+.tthrow__die.is-used { opacity: 0.38; }
+.tthrow__die .tdie { animation: none !important; width: var(--dz); height: var(--dz); padding: calc(var(--dz) * 0.15); border-radius: 22%; }
+.tthrow__die .tdie i { width: calc(var(--dz) * 0.17); height: calc(var(--dz) * 0.17); }
+.tthrow__x2 {
+  position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 999px;
+  font: 900 13px/1.2 system-ui, sans-serif; color: #2a1a08; background: linear-gradient(180deg, #ffe39a, #e2b85a);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); animation: fade-in 300ms 1.2s both;
+}
 @keyframes dice-throw {
   0% { transform: translate(-40px, 260px) rotate(0) scale(1.35); opacity: 0; }
   8% { opacity: 1; }
@@ -466,8 +484,7 @@
   40% { transform: translate(-6px, 6px) rotate(calc(var(--spin) * .85)) scale(.96, 1.04); }
   50% { transform: translate(2px, -6px) rotate(calc(var(--spin) * .95 + var(--r))) scale(1.02); }
   60% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(1); }
-  85% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(1); opacity: 1; }
-  100% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(.9); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(1); opacity: 1; }
 }
 .tthrow__die.is-top { animation-name: dice-throw-top; }
 @keyframes dice-throw-top {
@@ -477,10 +494,9 @@
   40% { transform: translate(6px, -6px) rotate(calc(var(--spin) * .85)) scale(.96, 1.04); }
   50% { transform: translate(-2px, 6px) rotate(calc(var(--spin) * .95 + var(--r))) scale(1.02); }
   60% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(1); }
-  85% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(1); opacity: 1; }
-  100% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(.9); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(calc(var(--spin) + var(--r))) scale(1); opacity: 1; }
 }
-.reduce-motion .tthrow { display: none; }
+.reduce-motion .tthrow__die { animation: none; transform: rotate(var(--r)); }
 
 /* Fildisi zar: koselerde hafif asinma, oyuk noktalar */
 .tdie:not(.tdie--dark) {
@@ -581,7 +597,7 @@ html[data-back]:not([data-back='']) .pcard__backimg { display: none; }
 /* Kagit oyunlari (Pisti, Batak, Poker): salon arka plani (bulanik, koyu); kenarlar karartilir */
 .pisti {
   background:
-    radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.15), rgba(10, 6, 3, 0.7) 100%),
+    radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.08), rgba(10, 6, 3, 0.55) 100%),
     url('/tex/lounge.webp') center / cover no-repeat,
     #120b06 !important;
 }
@@ -589,8 +605,8 @@ html[data-back]:not([data-back='']) .pcard__backimg { display: none; }
 html:not([data-table]) .pisti .ptable__felt,
 html[data-table=''] .pisti .ptable__felt {
   background:
-    radial-gradient(50% 38% at 50% 42%, rgba(255, 240, 200, 0.18), transparent 72%),
-    radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(0, 20, 8, 0.55) 100%),
+    radial-gradient(56% 46% at 50% 42%, rgba(255, 246, 215, 0.28), transparent 74%),
+    radial-gradient(95% 85% at 50% 45%, transparent 55%, rgba(0, 20, 8, 0.38) 100%),
     url('/tex/felt.webp') center / 320px repeat,
     #1a6e3a !important;
 }
@@ -607,8 +623,8 @@ html[data-table=''] .pisti .ptable__felt {
 html:not([data-table]) .poker .ptable__felt,
 html[data-table=''] .poker .ptable__felt {
   background:
-    radial-gradient(50% 36% at 50% 46%, rgba(255, 228, 200, 0.16), transparent 72%),
-    radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(20, 0, 5, 0.6) 100%),
+    radial-gradient(56% 44% at 50% 46%, rgba(255, 232, 205, 0.24), transparent 74%),
+    radial-gradient(95% 85% at 50% 45%, transparent 55%, rgba(20, 0, 5, 0.42) 100%),
     url('/tex/felt-burgundy.webp') center / 320px repeat,
     #5e1424 !important;
 }
@@ -624,8 +640,8 @@ html[data-table=''] .poker .ptable__felt {
 html:not([data-table]) .batak .ptable__felt,
 html[data-table=''] .batak .ptable__felt {
   background:
-    radial-gradient(50% 38% at 50% 42%, rgba(220, 230, 255, 0.14), transparent 72%),
-    radial-gradient(85% 75% at 50% 45%, transparent 45%, rgba(0, 4, 20, 0.6) 100%),
+    radial-gradient(56% 46% at 50% 42%, rgba(225, 235, 255, 0.24), transparent 74%),
+    radial-gradient(95% 85% at 50% 45%, transparent 55%, rgba(0, 4, 20, 0.42) 100%),
     url('/tex/felt-navy.webp') center / 320px repeat,
     #15306e !important;
 }
@@ -633,7 +649,7 @@ html[data-table=''] .batak .ptable__felt {
 /* ===== Okey ailesi (Okey, Canak, 101): Gemini taslari, ıstaka, turkuaz cuha ===== */
 .okey, .tavla {
   background:
-    radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.15), rgba(10, 6, 3, 0.7) 100%),
+    radial-gradient(120% 80% at 50% 45%, rgba(10, 6, 3, 0.08), rgba(10, 6, 3, 0.55) 100%),
     url('/tex/lounge.webp') center / cover no-repeat,
     #120b06 !important;
 }
@@ -650,8 +666,9 @@ html[data-table=''] .batak .ptable__felt {
 html:not([data-table]) .ofelt,
 html[data-table=''] .ofelt {
   background:
-    radial-gradient(60% 50% at 50% 42%, rgba(255, 240, 210, 0.16), transparent 70%) padding-box,
-    radial-gradient(95% 85% at 50% 45%, transparent 45%, rgba(0, 18, 16, 0.55) 100%) padding-box,
+    /* canli masa: ortada lamba isigi daha parlak, kenar kararmasi daha hafif */
+    radial-gradient(55% 48% at 50% 42%, rgba(255, 246, 220, 0.26), transparent 72%) padding-box,
+    radial-gradient(100% 90% at 50% 45%, transparent 55%, rgba(0, 18, 16, 0.38) 100%) padding-box,
     url('/tex/felt-teal.webp') center / 320px repeat padding-box,
     linear-gradient(180deg, rgba(255, 236, 205, 0.25), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.35)) border-box,
     url('/tex/walnut.webp') center / 260px repeat border-box,

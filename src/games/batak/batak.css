@@ -338,11 +338,13 @@
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
   .batak {
-    --bcw: clamp(32px, 7.5vh, 52px);
+    /* Ortadaki el kartlari ve 13 kartlik el ekran yuksekligiyle orantili (onceden 52px'te kaliyordu) */
+    --bcw: clamp(42px, calc(var(--gh) * 0.15), 92px);
   }
-  .batak .bhand {
-    --hcw: clamp(34px, 8vh, 52px);
-    height: calc(var(--hcw) * 1.4 + 8px);
+  .pisti.batak .bhand.hand {
+    --hcw: clamp(52px, calc(var(--gh) * 0.19), 112px);
+    /* yelpaze egimiyle uctaki kartlar asagi iner: alt pay birakilir, kartlar kesilmez */
+    height: calc(var(--hcw) * 1.4 + var(--hcw) * 0.32 + 10px);
     padding-top: 8px;
   }
   .batak .bpanel {

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isMobileGameDevice } from '../net/gameAccess';
 
 interface GameOrientationProps {
   active: boolean;
@@ -34,9 +35,12 @@ export function GameOrientation({ active }: GameOrientationProps) {
       pending = true;
       try {
         if (!orientation || typeof orientation.lock !== 'function') {
+          await enterFullscreen();
           retryNeeded = false;
           return;
         }
+        // Telefonda tam ekran: adres cubugu gizlenir; Android'de yon kilidi de ancak tam ekranda calisir.
+        await enterFullscreen();
         await orientation.lock('landscape');
         if (cancelled) {
           orientation.unlock?.();
@@ -52,6 +56,7 @@ export function GameOrientation({ active }: GameOrientationProps) {
     };
     const retryOnGesture = () => {
       if (retryNeeded) void requestLock();
+      else if (!document.fullscreenElement) void enterFullscreen();
     };
 
     syncFallback();
@@ -68,9 +73,30 @@ export function GameOrientation({ active }: GameOrientationProps) {
       orientation?.removeEventListener('change', syncFallback);
       window.removeEventListener('pointerdown', retryOnGesture, true);
       if (locked) orientation.unlock?.();
+      exitFullscreen();
       root.classList.remove('game-landscape-fallback');
     };
   }, [active]);
 
   return null;
+}
+
+/** Oyun masasinda tam ekran (adres cubugu gizli). Yalnizca telefon/tablette; masaustunde dokunulmaz. */
+async function enterFullscreen() {
+  if (typeof document === 'undefined' || document.fullscreenElement || !isMobileGameDevice()) return;
+  const el = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+  try {
+    if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+    else await el.webkitRequestFullscreen?.();
+  } catch {
+    /* tarayici izin vermedi (dokunus gerekir): bir sonraki dokunusta tekrar denenir */
+  }
+}
+
+function exitFullscreen() {
+  try {
+    if (document.fullscreenElement) void document.exitFullscreen();
+  } catch {
+    /* yok say */
+  }
 }

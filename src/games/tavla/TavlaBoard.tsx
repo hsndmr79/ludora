@@ -187,8 +187,13 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   // Zar sadece gercekten yeni atis olunca atilir (sunucudan ayni durumun yeni kopyasi gelince degil)
   const rollId = `${state.gameNo}:${state.rollNo ?? state.rolled.join('-') + ':' + state.turn}`;
   const lastRolled = useRef(rollId);
+  // Masadaki zarlar yeni zar atilana kadar sabit durur (sira degisince de kaybolmaz)
+  const [shownDice, setShownDice] = useState<{ v: [number, number]; dark: boolean; fromTop: boolean } | null>(null);
   useEffect(() => {
-    if (rollId !== lastRolled.current && state.rolled.length) setRollKey((k) => k + 1);
+    if (rollId !== lastRolled.current && state.rolled.length === 2) {
+      setShownDice({ v: [state.rolled[0], state.rolled[1]], dark: state.turn === opp, fromTop: state.turn === opp });
+      setRollKey((k) => k + 1);
+    } else if (rollId !== lastRolled.current && state.rolled.length) setRollKey((k) => k + 1);
     lastRolled.current = rollId;
   }, [rollId, state.rolled.length]);
   const lastPassed = useRef(state.passed);
@@ -361,7 +366,18 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </div>
 
       <section className="tboard-wrap">
-        {rollKey > 0 && state.rolled.length === 2 && <ThrownDice key={rollKey} values={[state.rolled[0], state.rolled[1]]} fromTop={state.turn === opp} dark={state.turn === opp} />}
+        {rollKey > 0 && shownDice && (
+          <ThrownDice
+            key={rollKey}
+            values={shownDice.v}
+            fromTop={shownDice.fromTop}
+            dark={shownDice.dark}
+            land={land}
+            ratio={vbW / vbH}
+            used={state.rolled.length === 2 ? diceUsedPair(diceView) : [false, false]}
+            double={shownDice.v[0] === shownDice.v[1]}
+          />
+        )}
         <svg ref={svgRef} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={() => setPdrag(null)} className={`tboard ${pdrag?.moved ? 'is-dragging' : ''}`} viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
           <defs>
             <linearGradient id="tv-wood" x1="0" y1="0" x2="1" y2="1">
@@ -524,6 +540,14 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </section>
 
       <div className={`tplate tplate--me ${state.turn === me ? 'tplate--active' : ''}`}>
+        {state.turn === me && state.phase === 'rolling' && (
+          <button className="tbtn-dice" onClick={onRoll} disabled={busy} aria-label={t('tavla.roll')}>
+            <span className="tbtn-dice__ico" aria-hidden="true">
+              <Die value={5} used={false} dark={false} />
+            </span>
+            <span className="tbtn-dice__txt">{t('tavla.roll')}</span>
+          </button>
+        )}
         <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}><SeatFace name={names[me]} me /></span>
         <span className="tplate__name">{t('tavla.you')}</span>
         {autopilot && <AutoPilot {...autopilot} />}
@@ -535,17 +559,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       </div>
 
       <footer className="tcontrols">
-        <div className="tdice" key={rollKey}>
-          {diceView.map((d, i) => (
-            <Die key={i} value={d.v} used={d.used} dark={state.turn === opp} />
-          ))}
-        </div>
         <div className="tcontrols__btns">
-          {state.turn === me && state.phase === 'rolling' && (
-            <button className="btn tbtn-roll" onClick={onRoll} disabled={busy}>
-              {t('tavla.roll')}
-            </button>
-          )}
           {myTurn && onUndo && (
             <button className="btn btn--ghost" onClick={onUndo} disabled={!canUndo}>
               {t('tavla.undo')}
@@ -653,18 +667,22 @@ function Die({ value, used, dark }: { value: number; used: boolean; dark: boolea
  * Atilan zarlar tahtanin ustunde: atan oyuncunun tarafindan firlar, kenara carpip seker, donerek
  * rastgele bir acida durur (havadayken yuzleri degisir), sonra solar. Sadece CSS donusumu: telefon icin hafif.
  */
-function ThrownDice({ values, fromTop, dark }: { values: [number, number]; fromTop: boolean; dark: boolean }) {
+function ThrownDice({ values, fromTop, dark, land, ratio, used, double }: { values: [number, number]; fromTop: boolean; dark: boolean; land: boolean; ratio: number; used: [boolean, boolean]; double: boolean }) {
   const [faces, setFaces] = useState<[number, number]>(() => [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]);
-  const [gone, setGone] = useState(false);
+  // Zarlar tahtanin sag yarisinin ortasina (iki sira hane arasindaki bosluga) duser ve orada kalir
   const spots = useMemo(
     () =>
-      [0, 1].map((i) => ({
-        x: 52 + i * 14 + Math.random() * 8,
-        y: 42 + (Math.random() * 16 - 8) + i * 6,
-        r: Math.round(Math.random() * 70 - 35),
-        spin: (Math.random() < 0.5 ? -1 : 1) * (540 + Math.round(Math.random() * 360)),
-      })),
-    [],
+      [0, 1].map((i) => {
+        const along = 63 + i * 12 + Math.random() * 3; // sag yari boyunca
+        const across = 50 + (Math.random() * 6 - 3) + (i ? 3 : -3);
+        return {
+          x: land ? along : across,
+          y: land ? across : along,
+          r: Math.round(Math.random() * 50 - 25),
+          spin: (Math.random() < 0.5 ? -1 : 1) * (540 + Math.round(Math.random() * 360)),
+        };
+      }),
+    [land],
   );
   useEffect(() => {
     const flick = window.setInterval(() => setFaces([1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]), 70);
@@ -672,20 +690,17 @@ function ThrownDice({ values, fromTop, dark }: { values: [number, number]; fromT
       window.clearInterval(flick);
       setFaces(values);
     }, 620);
-    const hide = window.setTimeout(() => setGone(true), 2100);
     return () => {
       window.clearInterval(flick);
       window.clearTimeout(stop);
-      window.clearTimeout(hide);
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  if (gone) return null;
   return (
-    <div className="tthrow" aria-hidden="true">
+    <div className="tthrow" aria-hidden="true" style={{ ['--ar' as string]: ratio }}>
       {spots.map((sp, i) => (
         <span
           key={i}
-          className={`tthrow__die ${fromTop ? 'is-top' : ''}`}
+          className={`tthrow__die ${fromTop ? 'is-top' : ''} ${used[i] ? 'is-used' : ''}`}
           style={{
             left: `${sp.x}%`,
             top: `${sp.y}%`,
@@ -697,8 +712,15 @@ function ThrownDice({ values, fromTop, dark }: { values: [number, number]; fromT
           <Die value={faces[i]} used={false} dark={dark} />
         </span>
       ))}
+      {double && <span className="tthrow__x2" style={{ left: `${spots[1].x + (land ? 7 : 0)}%`, top: `${spots[1].y + (land ? 0 : 7)}%` }}>×2</span>}
     </div>
   );
+}
+
+/** Zar kullanimi (masadaki iki zar icin): ciftte her zar iki hamle sayilir. */
+function diceUsedPair(view: { v: number; used: boolean }[]): [boolean, boolean] {
+  if (view.length === 4) return [view[0].used && view[1].used, view[2].used && view[3].used];
+  return [view[0]?.used ?? false, view[1]?.used ?? false];
 }
 
 /** Sedef kakma (magazadaki "Sedef tavla" temasi): cercevede ve ortadaki cubukta sedef desenler. */

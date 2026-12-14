@@ -11,7 +11,10 @@
   overflow: hidden;
   overscroll-behavior: none;
   color: #f6ebd9;
-  background: radial-gradient(120% 80% at 50% 30%, #3a2414 0%, #1d120a 60%, #0d0805 100%);
+  /* sicak lamba isigi altinda ahsap oda (masa one ciksin) */
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgba(255, 214, 150, 0.16), transparent 75%),
+    radial-gradient(120% 80% at 50% 40%, #4a2e18 0%, #24160c 60%, #0d0805 100%);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -217,61 +220,83 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
 
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
+  /* Yatay: solda oyuncular + durum, ortada ekran yuksekligini dolduran tahta, sagda hamleler ve dugmeler */
   .ch {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    --bs: min(calc(var(--gh) - 54px - var(--game-safe-top) - var(--game-safe-bottom)), calc(var(--gw) - 340px), 780px);
+    --side: calc((var(--gw) - var(--bs)) / 2 - 22px);
   }
   .ch-bar {
     padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
   }
+  .ch-bar .iconbtn { width: 34px; height: 34px; }
   .ch-main {
     flex: none;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(140px, 24vw);
+    grid-template-columns: minmax(0, 1fr) var(--bs) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'opponent status' 'board moves' 'player moves';
-    gap: 3px 8px;
-    padding: 3px calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
-    --bs: min(76vw, calc(100dvh - 150px), 560px);
+    grid-template-areas:
+      'opponent board moves'
+      'status   board moves'
+      'player   board moves';
+    align-items: start;
+    gap: 6px 12px;
+    padding: 4px calc(8px + var(--game-safe-right)) calc(6px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
+    --bs: inherit;
   }
-  .ch-main > .ch-player:first-child {
-    grid-area: opponent;
+  .ch-main > .ch-player:first-child { grid-area: opponent; }
+  .ch-main > .ch-player:nth-child(3) { grid-area: player; align-self: end; }
+  .ch-main > .ch-player {
     width: 100%;
-    min-height: 25px;
-    padding: 1px 6px;
+    min-height: 44px;
+    padding: 6px 10px;
+    flex-wrap: wrap;
   }
   .ch-boardwrap {
     grid-area: board;
     justify-self: center;
+    align-self: center;
     width: var(--bs);
     height: var(--bs);
-  }
-  .ch-main > .ch-player:nth-child(3) {
-    grid-area: player;
-    width: 100%;
-    min-height: 25px;
-    padding: 1px 6px;
+    border-radius: 6px;
+    /* ahsap cerceve + masa golgesi */
+    box-shadow: 0 0 0 5px #5a3417, 0 0 0 7px #2c180a, 0 0 0 8px rgba(232, 194, 106, 0.55), 0 18px 34px rgba(0, 0, 0, 0.6);
   }
   .ch-status {
     grid-area: status;
     align-self: center;
     margin: 0;
     min-height: 0;
-    font-size: 12px;
+    font-size: 14px;
+    text-align: center;
   }
   .ch-moves {
     grid-area: moves;
     width: 100%;
     height: 100%;
+    max-height: calc(var(--bs) - 104px);
     min-height: 0;
     flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: nowrap;
+    align-items: stretch;
     overflow: auto;
-    padding: 4px 6px;
+    padding: 6px 8px;
     white-space: normal;
   }
+  /* Dugmeler sag sutunun altinda 2x2 */
   .ch-foot {
-    padding: 3px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
+    position: absolute;
+    right: calc(8px + var(--game-safe-right));
+    bottom: calc(6px + var(--game-safe-bottom));
+    width: var(--side);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
   }
+  .ch-foot .btn { max-width: none; padding: 9px 4px; font-size: 12px; }
 }

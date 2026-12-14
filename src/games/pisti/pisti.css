@@ -613,8 +613,10 @@
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
   .pisti:not(.poker) {
-    --pcw: clamp(30px, 6vh, 50px);
-    --hcw: clamp(32px, 7vh, 50px);
+    /* Kartlar ekran yuksekligiyle orantili: telefonda (390px) el kartlari ~80px, masaustunde 120px'e kadar.
+       (--gh: dondurulmus dikey modda da gercek yatay yukseklik) */
+    --pcw: clamp(44px, calc(var(--gh) * 0.155), 96px);
+    --hcw: clamp(56px, calc(var(--gh) * 0.205), 122px);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: 'header' 'table' 'controls';
@@ -677,8 +679,15 @@
     height: 30px;
   }
   .pisti:not(.poker) .hand {
-    height: calc(var(--hcw) * 1.4 + 10px);
+    height: calc(var(--hcw) * 1.4 + 14px);
     padding-top: 8px;
+  }
+  /* El, masanin alt kenarina hafifce biner (gercek masadaki gibi); masaya daha cok yer kalir */
+  .pisti:not(.poker) > .me {
+    margin-top: calc(var(--hcw) * -0.42);
+  }
+  .pisti:not(.poker) .hand__card .pcard {
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35), 0 6px 10px rgba(0, 0, 0, 0.45), 0 14px 22px rgba(0, 0, 0, 0.3);
   }
   .pisti:not(.poker) .hand__card {
     touch-action: manipulation;

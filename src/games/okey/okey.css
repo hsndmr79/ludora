@@ -451,7 +451,7 @@
   border: 1px solid rgba(242, 121, 91, 0.55);
 }
 .orack {
-  --rw: min(100%, calc(13 * 0.105 * 100dvh), 680px);
+  --rw: min(100%, calc(13 * 0.105 * var(--gh)), 680px);
   width: var(--rw);
   margin: 0 auto;
   display: grid;
@@ -592,7 +592,8 @@
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
   .okey {
-    --ttw: clamp(26px, 9vh, 42px);
+    /* tas olculeri gercek yatay yukseklige gore (--gh) */
+    --ttw: clamp(28px, calc(var(--gh) * 0.1), 52px);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: 'header' 'table' 'me';
@@ -651,7 +652,8 @@
   .o101-warn { grid-area: warn; margin: 0 auto; }
   .orack {
     grid-area: rack;
-    --rw: min(calc(100% - 200px), 620px);
+    /* Istaka ekranin altini kaplar: taslar iri ve okunakli */
+    --rw: min(calc(100% - 200px), calc(13 * 0.112 * var(--gh)), 900px);
     align-self: center;
   }
   .ome__status {
@@ -682,7 +684,10 @@
     min-width: 0;
     min-height: 40px;
     padding: 3px;
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    border-radius: 12px;
     line-height: 1.05;
     white-space: normal;
     overflow-wrap: anywhere;

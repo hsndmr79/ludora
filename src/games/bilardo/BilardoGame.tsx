@@ -561,7 +561,10 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
   const barRef = useRef<HTMLDivElement>(null);
   const setPw = (e: RPointerEvent) => {
     const bar = barRef.current!;
-    const p = Math.max(0, Math.min(1, localGamePoint(bar, e.clientX, e.clientY).x / bar.clientWidth));
+    // Yatay ekranda cubuk dikey durur (asagi cektikce guc artar), dikeyde yatay
+    const pt = localGamePoint(bar, e.clientX, e.clientY);
+    const vertical = bar.clientHeight > bar.clientWidth;
+    const p = Math.max(0, Math.min(1, vertical ? pt.y / bar.clientHeight : pt.x / bar.clientWidth));
     powerRef.current = p;
     setPower(p);
     draw();
@@ -703,10 +706,11 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(power * 100)}
+            style={{ ['--pw' as string]: power }}
           >
-            <i className="pool-power__fill" style={{ transform: `scaleX(${power})` }} />
+            <i className="pool-power__fill" />
             <span className="pool-power__label">{pulling ? `${Math.round(power * 100)}%` : t('bilardo.pullToShoot')}</span>
-            <b className="pool-power__knob" style={{ left: `${power * 100}%` }} />
+            <b className="pool-power__knob" />
           </div>
           <button className="pool-nudge" disabled={!myTurn} onPointerDown={() => nudge(1)} onPointerUp={stopNudge} onPointerLeave={stopNudge} onPointerCancel={stopNudge} aria-label={t('bilardo.right')}>
             ▶
