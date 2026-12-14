@@ -20,3 +20,9 @@ onizleme/
 # Sunucu paketi (npm run build:server ile uretilir)
 supabase/functions/_shared/games.js
 supabase/.temp/
+
+# Buyuk medya ve calisma klasorleri (GitHub 100 MB siniri; depoya girmez)
+*.mp4
+*.mov
+onizleme-*/
+pi-datalab-video/

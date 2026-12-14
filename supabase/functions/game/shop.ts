@@ -288,33 +288,48 @@ export const SHOP_OPS: Record<string, (user: any, p: any, body: any) => Promise<
   async piApprove(user, p, body) {
     const cfg = await getConfig();
     if (!cfg.flags.piPayments) throw new HttpError(503, 'pi:disabled');
+    // Odeme yalnizca Pi hesabina bagli oyuncu tarafindan ve kendi odemesi icin onaylanabilir
+    if (!p.pi_uid) throw new HttpError(403, 'pi:notLinked');
     const id = String(body.paymentId ?? '');
+    if (!id) throw new HttpError(422, 'pi:id');
     const pay = await piFetch(`/payments/${encodeURIComponent(id)}`);
+    if (!pay || pay.user_uid !== p.pi_uid) throw new HttpError(403, 'pi:user');
     const pack = cfg.shop.gemPacks.find((x) => x.id === pay?.metadata?.pack);
     if (!pack || Number(pay.amount) !== pack.pi) throw new HttpError(422, 'pi:pack');
-    if (p.pi_uid && pay.user_uid !== p.pi_uid) throw new HttpError(403, 'pi:user');
-    await admin.from('purchases').upsert({ user_id: user.id, pi_payment_id: id, pack: pack.id, pi_amount: pack.pi, gems: pack.gems, status: 'approved' }, { onConflict: 'pi_payment_id' });
-    await piFetch(`/payments/${encodeURIComponent(id)}/approve`, { method: 'POST' });
+    // Daha once kaydedilmis odeme tekrar "onaylandi"ya cekilemez (tamamlanmis odemeyi yeniden
+    // tamamlayip ikinci kez elmas almayi engeller). Kayit yoksa olusturulur, varsa dokunulmaz.
+    const { data: existing } = await admin.from('purchases').select('user_id,status').eq('pi_payment_id', id).maybeSingle();
+    if (existing) {
+      if (existing.user_id !== user.id) throw new HttpError(403, 'pi:user');
+      if (existing.status !== 'created' && existing.status !== 'approved') throw new HttpError(409, 'pi:done');
+    } else {
+      const { error } = await admin.from('purchases').insert({ user_id: user.id, pi_payment_id: id, pack: pack.id, pi_amount: pack.pi, gems: pack.gems, status: 'approved' });
+      if (error) throw new HttpError(409, 'pi:done');
+    }
+    if (!pay.status?.developer_approved) await piFetch(`/payments/${encodeURIComponent(id)}/approve`, { method: 'POST' });
     return { ok: true };
   },
 
   /** Odeme tamamlama (onReadyForServerCompletion) ve yarim kalan odemeler (onIncompletePaymentFound). Elmas sadece burada verilir. */
   async piComplete(user, p, body) {
+    if (!p.pi_uid) throw new HttpError(403, 'pi:notLinked');
     const id = String(body.paymentId ?? '');
     const txid = String(body.txid ?? '');
     const pay = await piFetch(`/payments/${encodeURIComponent(id)}`);
-    if (p.pi_uid && pay.user_uid !== p.pi_uid) throw new HttpError(403, 'pi:user');
+    if (!pay || pay.user_uid !== p.pi_uid) throw new HttpError(403, 'pi:user');
     if (pay.status?.cancelled || pay.status?.user_cancelled) {
-      await admin.from('purchases').update({ status: 'cancelled' }).eq('pi_payment_id', id);
+      await admin.from('purchases').update({ status: 'cancelled' }).eq('pi_payment_id', id).neq('status', 'completed');
       return { ok: false, cancelled: true };
     }
     const { data: row } = await admin.from('purchases').select('*').eq('pi_payment_id', id).maybeSingle();
     if (!row) throw new HttpError(404, 'pi:unknown');
+    if (row.user_id !== user.id) throw new HttpError(403, 'pi:user');
     if (row.status === 'completed') return { ok: true, already: true, profile: await fresh(user.id) };
+    if (Number(pay.amount) !== Number(row.pi_amount)) throw new HttpError(422, 'pi:amount');
     const tx = txid || pay.transaction?.txid;
     if (!tx) throw new HttpError(409, 'pi:notx');
     if (!pay.status?.developer_completed) await piFetch(`/payments/${encodeURIComponent(id)}/complete`, { method: 'POST', body: JSON.stringify({ txid: tx }) });
-    const { data: claimed } = await admin.from('purchases').update({ status: 'completed', txid: tx, completed_at: new Date().toISOString() }).eq('pi_payment_id', id).neq('status', 'completed').select('id');
+    const { data: claimed } = await admin.from('purchases').update({ status: 'completed', txid: tx, completed_at: new Date().toISOString() }).eq('pi_payment_id', id).in('status', ['created', 'approved']).select('id');
     if (claimed?.length) {
       await admin.rpc('wallet_apply', { p_user: row.user_id, p_chips: 0, p_gems: row.gems, p_reason: 'purchase', p_ref: id });
       await track(row.user_id, 'purchase', { pack: row.pack, pi: row.pi_amount, gems: row.gems });
