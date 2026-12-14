@@ -24,6 +24,9 @@ import {
   checkDaily,
   claimDaily,
   clampTz,
+  chestFor,
+  openChest,
+  chestView,
   cleanName,
   cryptoRng,
   emptyDaily,
@@ -458,7 +461,7 @@ async function setPhoto(user: any, _p: any, body: any) {
 }
 
 /** Masa acildiktan sonra oyuncu bekleme suresi; dolmazsa bos sandalyelere bot oturur. */
-const TABLE_WAIT_MS = 120_000;
+const TABLE_WAIT_MS = 15_000;
 
 /** Bos sandalyelere bot oturtur; masa dolarsa geri sayim baslar. */
 async function fillBots(room: any) {
@@ -695,6 +698,32 @@ Deno.serve(async (req) => {
       // Kapatilan hesap itiraz formunu yine de gonderebilir
       if (!(op === 'support' && body.topic === 'appeal')) gate(p);
       return json(req, await SOCIAL_OPS[op](user, p, body));
+    }
+
+    // Masa sandiklari: 10/15/20/30 dk oynayinca az miktarda cip (satin alinamaz)
+    if (op === 'chestStatus' || op === 'chestOpen') {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      const now = Date.now();
+      const day = localDate(now, clampTz(body.tz));
+      const cur = chestFor(p.play_chest, day, now);
+      if (op === 'chestStatus') {
+        if (!p.play_chest || p.play_chest.day !== day) await admin.from('profiles').update({ play_chest: cur }).eq('id', user.id);
+        return json(req, chestView(cur, now));
+      }
+      const res = openChest(cur, now);
+      if (!res) throw new HttpError(409, 'chest:notReady');
+      // Ayni anda iki istek gelirse sadece biri gecer
+      const { data: ok } = await admin
+        .from('profiles')
+        .update({ play_chest: res.state })
+        .eq('id', user.id)
+        .eq('play_chest->>day', cur.day)
+        .eq('play_chest->>idx', String(cur.idx))
+        .select('id');
+      if (!ok?.length) throw new HttpError(409, 'chest:notReady');
+      await admin.rpc('wallet_apply', { p_user: user.id, p_chips: res.chips, p_gems: 0, p_reason: 'chest', p_ref: `${cur.day}:${cur.idx}` });
+      return json(req, { chips: res.chips, ...chestView(res.state, now) });
     }
 
     if (op === 'claimDaily') {
