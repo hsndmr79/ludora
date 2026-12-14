@@ -1449,3 +1449,13 @@ html.game-landscape-fallback .tablehud { position: absolute; }
   }
   html:has(#root .okey) .hintbtn { top: calc(58px + var(--game-safe-top)) !important; }
 }
+/* Cip simgesi: emoji her telefonda cikmiyor (kare kutu gorunuyordu) -> CSS ile cizilmis altin jeton */
+.tablehud__coin {
+  font-size: 0 !important;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0 18%, #f6c445 40%, #c98a14 75%, #8a5a08 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 160, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.5);
+}

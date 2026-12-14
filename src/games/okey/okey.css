@@ -1338,3 +1338,55 @@
   .okey:not(.o101) .odiscard--br { top: 42%; right: calc(var(--seatw) + 40px); left: auto; bottom: auto; }
   .okey:not(.o101) .ocenter { inset: 30% 32% 40%; }
 }
+/* Benim attigim tas ("Buraya at"): sagdakinin yuvasinin altinda, araya bosluk; ust uste binmez */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .okey:not(.o101) .odiscard--br { top: calc(31% + (var(--ttw) + 20px) / 0.8 + 22px); }
+}
+
+/* =====================================================================
+   Gemini'nin cizdigi bos masa resmi (yesil cuha + ahsap cerceve) dogrudan
+   masanin zemini: canlilik Gemini resmiyle birebir ayni.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  html:not([data-table]) .okey.okey .ofelt,
+  html[data-table=''] .okey.okey .ofelt {
+    background: url('/tex/masa-okey.webp') center / 100% 100% no-repeat, #0b4d35 !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    inset: 0 !important;
+  }
+}
+
+/* =====================================================================
+   Istaka: Gemini'nin cizdigi ceviz ıstaka resmi. Ust sira tasi ust rafa,
+   alt sira alt rafa oturur (resim ıstakanin arkasinda, taslar onde).
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .okey .ome .orack {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-left: 3.4% !important;
+    padding-right: 3.4% !important;
+    margin-bottom: 16px;
+  }
+  .okey .ome .orack::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 1%;
+    bottom: -29%;
+    background: url('/tex/istaka.webp') center / 100% 100% no-repeat;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+  }
+  .okey .ome .orack .oslot { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+}

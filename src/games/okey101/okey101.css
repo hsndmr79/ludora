@@ -433,3 +433,5 @@
   .okey.o101 .o101-top .oindicator .otile,
   .okey.o101 .o101-top .opile .otile { --ttw: clamp(24px, calc(var(--gh) * 0.085), 44px); }
 }
+/* El puani kutusu oyuncu kartinin saginda (Gemini) */
+.ome__bar .o101-pts { order: 3; }
