@@ -453,31 +453,40 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
             })}
 
             <div className="o101-top">
-              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => !pullClick.current && canDraw && tap('pile', () => onAction({ type: 'draw' }), () => say(t('okey.dblDraw')))} onPointerDown={(e) => canDraw && startPull(e, 'pile')} disabled={!canDraw}>
-                {state.pile.length > 0 && <TileView faceDown okey={state.okey} />}
-                <span className="opile__count">{state.pile.length}</span>
-              </button>
               <div className="oindicator">
                 <TileView tile={state.indicator} okey={{ color: state.indicator.color, num: -1 }} />
                 <span className="oindicator__label">{t('okey.indicator')}</span>
               </div>
+              <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => !pullClick.current && canDraw && tap('pile', () => onAction({ type: 'draw' }), () => say(t('okey.dblDraw')))} onPointerDown={(e) => canDraw && startPull(e, 'pile')} disabled={!canDraw}>
+                {state.pile.length > 0 && <TileView faceDown okey={state.okey} />}
+                <span className="opile__count">{state.pile.length}</span>
+              </button>
             </div>
 
-            <div className="o101-melds">
-              {state.table.length === 0 && <span className="o101-melds__empty">{t('o101.noMelds')}</span>}
-              {state.table.map((m) => (
-                <div
-                  key={m.id}
-                  className={`o101-meld o101-meld--s${disp(m.owner)} ${assist && attachTargets.has(m.id) ? 'is-target' : ''}`}
-                  data-drop={`meld:${m.id}`}
-                  onClick={() => tapMeld(m.id)}
-                >
-                  {m.tiles.map((tile) => (
-                    <TileView key={tile.id} tile={tile} okey={state.okey} />
-                  ))}
-                </div>
-              ))}
-            </div>
+            {(
+              [
+                { cls: 'seri', list: state.table.filter((m) => m.kind !== 'pair') },
+                // Ciftler sagdaki panoda tek sutun acilir (sahibi renk cizgisiyle belli)
+                { cls: 'cift', list: state.table.filter((m) => m.kind === 'pair') },
+              ] as const
+            ).map((z) => (
+              <div key={z.cls} className={`o101-zone o101-zone--${z.cls} ${z.list.length ? 'has-melds' : ''}`}>
+                {z.cls === 'seri' && state.table.length === 0 && <span className="o101-melds__empty">{t('o101.noMelds')}</span>}
+                {z.list.map((m) => (
+                  <div
+                    key={m.id}
+                    className={`o101-meld o101-meld--s${disp(m.owner)} ${assist && attachTargets.has(m.id) ? 'is-target' : ''}`}
+                    data-drop={`meld:${m.id}`}
+                    onClick={() => tapMeld(m.id)}
+                    style={{ ['--mx' as string]: m.tiles.length }}
+                  >
+                    {m.tiles.map((tile) => (
+                      <TileView key={tile.id} tile={tile} okey={state.okey} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
         {toast && (

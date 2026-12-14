@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { isMobileGameDevice } from '../net/gameAccess';
 
 interface GameOrientationProps {
   active: boolean;
@@ -8,9 +7,8 @@ interface GameOrientationProps {
 export function GameOrientation({ active }: GameOrientationProps) {
   useEffect(() => {
     const root = document.documentElement;
-    const mobile = isMobileGameDevice();
     const orientation = window.screen.orientation;
-    if (!active || !mobile) {
+    if (!active) {
       root.classList.remove('game-landscape-fallback');
       return;
     }
@@ -20,7 +18,13 @@ export function GameOrientation({ active }: GameOrientationProps) {
     let pending = false;
     let retryNeeded = true;
     const syncFallback = () => {
-      const fallback = window.matchMedia('(orientation: portrait)').matches;
+      // Oyun acilir acilmaz yatay: cihaz modeli / isletim sistemine bakilmaz.
+      // Dikey ekranda CSS dondurme (yedek yol) uygulanir; cok genis masaustu
+      // penceresi (kisa kenar > 1100px ve dokunma yok) haric tutulur, orada
+      // dikey duzen zaten sorunsuz calisir.
+      const portrait = window.matchMedia('(orientation: portrait)').matches;
+      const shortSide = Math.min(window.innerWidth, window.innerHeight);
+      const fallback = portrait && (shortSide <= 1100 || navigator.maxTouchPoints > 0);
       const changed = root.classList.contains('game-landscape-fallback') !== fallback;
       root.classList.toggle('game-landscape-fallback', fallback);
       if (changed) window.dispatchEvent(new Event('ludora:gameorientationchange'));

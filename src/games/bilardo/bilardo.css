@@ -339,7 +339,7 @@
     padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
   }
   .pool-stage {
-    margin: 3px calc(8px + var(--game-safe-right)) 0 calc(8px + var(--game-safe-left));
+    margin: 2px calc(4px + var(--game-safe-right)) 0 calc(4px + var(--game-safe-left));
   }
   .pool-foot {
     padding-right: calc(8px + var(--game-safe-right));

@@ -905,6 +905,8 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
 
   if (live.gone || joinErr) {
     return (
+      <>
+      <GameOrientation active />
       <AutoBack onBack={onLeave}>
       <main className="home">
         <p className="home__note">{joinErr ?? t('online.roomGone')}</p>
@@ -913,9 +915,16 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
         </button>
       </main>
       </AutoBack>
+      </>
     );
   }
-  if (!live.room) return <main className="home"><p className="field__hint">{t('online.loading')}</p></main>;
+  if (!live.room)
+    return (
+      <>
+        <GameOrientation active />
+        <main className="home"><p className="field__hint">{t('online.loading')}</p></main>
+      </>
+    );
 
   if ((live.room.status === 'playing' || live.room.status === 'finished') && live.pub) {
     return (
@@ -945,6 +954,8 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
   };
 
   return (
+    <>
+      <GameOrientation active />
     <main className="home lobby">
       <header className="home__top">
         <div className="home__brand">
@@ -985,6 +996,7 @@ function RoomScreen({ game, roomId, onLeave: leaveTo, onRematch, spectator = fal
         <InviteSalon roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />
       )}
     </main>
+    </>
   );
 }
 

@@ -490,9 +490,9 @@
 }
 
 @media (min-width: 700px) {
-  .poker .pk-table { inset: 70px 16% 50px; }
-  .pk-seat--rt, .pk-seat--rb, .pk-seat--r { right: 6%; }
-  .pk-seat--lt, .pk-seat--lb, .pk-seat--l { left: 6%; }
+  .poker .pk-table { inset: 60px 10% 42px; }
+  .pk-seat--rt, .pk-seat--rb, .pk-seat--r { right: 1.5%; }
+  .pk-seat--lt, .pk-seat--lb, .pk-seat--l { left: 1.5%; }
 }
 
 @media (orientation: landscape),
@@ -525,8 +525,9 @@
     padding: 3px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
   }
   .pisti.poker .pk-table {
-    inset: 48px 8px 4px;
+    inset: 34px 10px 10px;
   }
+  .pisti.poker .pk-center { top: 54%; }
   .pisti.poker .pk-me .me__info {
     grid-area: info;
     display: flex;

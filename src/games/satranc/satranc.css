@@ -233,13 +233,13 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
     grid-template-areas: 'opponent status' 'board moves' 'player moves';
     gap: 3px 8px;
     padding: 3px calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
-    --bs: min(74vw, calc(100dvh - 112px), 540px);
+    --bs: min(76vw, calc(100dvh - 150px), 560px);
   }
   .ch-main > .ch-player:first-child {
     grid-area: opponent;
     width: 100%;
-    min-height: 28px;
-    padding: 2px 6px;
+    min-height: 25px;
+    padding: 1px 6px;
   }
   .ch-boardwrap {
     grid-area: board;
@@ -250,8 +250,8 @@ img.ch-pc.is-moving { animation-name: ch-slide-img; }
   .ch-main > .ch-player:nth-child(3) {
     grid-area: player;
     width: 100%;
-    min-height: 28px;
-    padding: 2px 6px;
+    min-height: 25px;
+    padding: 1px 6px;
   }
   .ch-status {
     grid-area: status;

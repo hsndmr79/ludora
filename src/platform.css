@@ -79,6 +79,8 @@ html.game-landscape-fallback #root {
   transform-origin: top left;
 }
 html.game-landscape-fallback #root .pisti,
+html.game-landscape-fallback #root .batak,
+html.game-landscape-fallback #root .poker,
 html.game-landscape-fallback #root .tavla,
 html.game-landscape-fallback #root .okey,
 html.game-landscape-fallback #root .pool,

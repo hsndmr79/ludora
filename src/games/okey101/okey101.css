@@ -5,35 +5,85 @@
   --corner-h: calc((var(--ttw) + 14px) / 0.8 + 14px);
 }
 
-/* Ust orta: deste + gosterge (koseler arasinda) */
+/* Koselerdeki iskarta kareleri: dortu de ayni olcude, tamamen cuha icinde */
+.o101 .odiscard--tl { top: 24px; left: 24px; }
+.o101 .odiscard--tr { top: 24px; right: 24px; }
+.o101 .odiscard--bl { bottom: 24px; left: 24px; }
+.o101 .odiscard--br { bottom: 24px; right: 24px; }
+
+/* Orta sag: deste + gosterge dikey sutun (gorsel 2'deki gibi panolarin arasinda) */
 .o101-top {
   position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 49.2%;
+  left: 68.7%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 7px;
+  border-radius: 16px;
+  background: rgba(4, 20, 16, 0.82);
+  border: 1.5px solid rgba(226, 184, 90, 0.5);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
   --ttw: clamp(20px, 6.6vw, 34px);
 }
 .o101-top .otile {
   font-size: calc(var(--ttw) * 0.62);
 }
 
-/* Acilan perler */
-.o101-melds {
+/* Acilan perler: oyuncu onune degil ortaya acilir; seriler ortada, ciftler sagda tek sutunda */
+.o101-zone {
   position: absolute;
-  inset: calc(var(--corner-h) + 4px) 6px var(--corner-h);
+  container-type: inline-size;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  justify-content: center;
-  gap: 6px 6px;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(246, 235, 217, 0.28);
+  background-color: rgba(3, 18, 14, 0.38);
+  background-image:
+    linear-gradient(rgba(246, 235, 217, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 235, 217, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
   overflow-y: auto;
-  padding: 4px;
-  --ttw: clamp(15px, 4.6vw, 26px);
   scrollbar-width: thin;
+  --ttw: clamp(15px, 4.6vw, 26px);
 }
+.o101-zone.has-melds {
+  border-style: solid;
+  border-color: rgba(246, 235, 217, 0.30);
+  background: rgba(3, 18, 14, 0.48);
+}
+/* Acan ortaya acar: seriler ortadaki buyuk alanda, ciftler sagdaki dar alanda */
+.o101-zone--seri {
+  left: 10.9%;
+  top: max(54px, 9.9%);
+  height: 70.6%;
+  width: 52.6%;
+  justify-content: center;
+  --ttw: clamp(12px, 3.8vw, 20px);
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(246, 235, 217, 0.35) 50%, transparent calc(50% + 1px)),
+    linear-gradient(rgba(246, 235, 217, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 235, 217, 0.05) 1px, transparent 1px);
+}
+.o101-zone--cift {
+  left: 73.5%;
+  top: max(54px, 8.9%);
+  height: 71.1%;
+  width: 14.7%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-content: flex-start;
+  align-items: center;
+  --ttw: clamp(12px, 3.8vw, 20px);
+}
+.is-dragging .o101-zone { border-color: rgba(255, 210, 122, 0.55); }
 .o101-melds__empty {
   margin: auto;
   font-size: 12px;
@@ -48,9 +98,11 @@
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.18);
   border-left: 3px solid var(--owner, #d9ae4f);
+  max-width: 100%;
 }
 .o101-meld .otile {
-  width: var(--ttw);
+  /* Uzun seriler panoya sigmasi icin taslar kuculebilir (pano genisligine bagli) */
+  width: min(var(--ttw), calc(94cqw / var(--mx, 7)));
   font-size: calc(var(--ttw) * 0.62);
 }
 .o101-meld--s0 { --owner: #f2795b; }
@@ -94,13 +146,13 @@
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
   .o101 .ofelt {
-    inset: 18px 66px 6px;
+    inset: 12px 52px 6px;
   }
-  .o101-melds {
-    --ttw: clamp(14px, 5.4vh, 22px);
+  .o101-zone--seri, .o101-zone--cift {
+    --ttw: clamp(10px, 3.6vh, 15px);
   }
   .o101-top {
-    --ttw: clamp(18px, 7vh, 28px);
+    --ttw: clamp(22px, 8vh, 36px);
   }
   .o101-rack {
     --rw: min(calc(100% - 176px), 660px);
@@ -128,6 +180,13 @@
   .o101 .obtns .btn {
     min-height: 40px;
     padding: 0 8px;
+  }
+}
+
+/* Kisa yatay ekran (telefon): panolar sigmasi icin yukseklikleri artir, taslari kucult */
+@media (max-height: 480px) {
+  .o101-zone--seri, .o101-zone--cift {
+    --ttw: clamp(9px, 3vh, 13px);
   }
 }
 

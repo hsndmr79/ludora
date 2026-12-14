@@ -26,7 +26,6 @@ import { BugButton } from './debug/BugButton';
 import { ErrorBoundary } from './debug/ErrorBoundary';
 import { setScreen } from './debug/trail';
 import { GameOrientation } from './ui/GameOrientation';
-import { isMobileGameDevice } from './net/gameAccess';
 
 // Her oyun ve buyuk ekran ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
@@ -185,17 +184,6 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   const tab = TAB_OF[route.name];
   const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'rulet', 'satranc', 'online'].includes(route.name);
   const inGameBoard = inGame && route.name !== 'online';
-
-  if (inGame && !isMobileGameDevice()) {
-    return (
-      <main className="home gate">
-        <img src="/ludora-logo.webp" alt="Ludora" width={120} height={120} className="gate__logo" />
-        <h1 className="gate__title">{t('gameAccess.title')}</h1>
-        <p className="gate__text">{t('gameAccess.message')}</p>
-        <button className="btn" onClick={home}>{t('common.backToMenu')}</button>
-      </main>
-    );
-  }
 
   return (
     <>

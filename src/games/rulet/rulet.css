@@ -452,15 +452,15 @@
     gap: 8px;
     min-width: 0;
     min-height: 0;
-    max-height: 70px;
+    max-height: 60px;
     padding: 3px 8px;
     overflow: hidden;
   }
   .rl-wheel {
     position: relative;
     inset: auto;
-    width: clamp(42px, 11vh, 64px);
-    height: clamp(42px, 11vh, 64px);
+    width: clamp(40px, 10vh, 58px);
+    height: clamp(40px, 10vh, 58px);
     margin: 0;
     flex: none;
   }
@@ -506,7 +506,7 @@
     grid-area: board;
     min-width: 0;
     min-height: 0;
-    padding: 3px 8px;
+    padding: 2px 6px;
   }
   .rl-board {
     width: 100%;

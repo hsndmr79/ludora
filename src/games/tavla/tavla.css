@@ -348,8 +348,8 @@
 /* Yatay ekran: tahta merkezde, oyuncu bilgileri ve zarlar alt kenarda */
 .tavla--land {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-  grid-template-areas: 'header' 'opp' 'board' 'me' 'controls';
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'header' 'board' 'controls';
 }
 .tavla--land .tboard-wrap {
   min-width: 0;
@@ -363,14 +363,25 @@
   height: 38px;
 }
 .tavla--land .tplate {
-  justify-self: center;
-  width: min(100% - 16px, 520px);
+  position: absolute;
+  z-index: 7;
+  top: calc(4px + var(--game-safe-top));
+  width: min(235px, 28vw);
   min-width: 0;
-  margin: 2px 8px;
+  margin: 0;
   padding: 2px 8px 2px 3px;
+  gap: 6px;
 }
+.tavla--land .tplate--opp { left: calc(52px + var(--game-safe-left)); }
+.tavla--land .tplate--me { right: calc(52px + var(--game-safe-right)); }
+.tavla--land .tplate .avatar { width: 26px; height: 26px; }
 .tavla--land .tplate__name {
-  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
 }
 .tavla--land .tplate__pip {
   font-size: 11px;
@@ -387,9 +398,13 @@
   justify-content: center;
 }
 .tavla--land .tdie {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 5px;
+}
+@media (max-width: 760px) {
+  .tavla--land .tplate__pip { display: none; }
+  .tavla--land .tplate { width: 24vw; }
 }
 .tavla--land .tcontrols__btns {
   justify-content: stretch;

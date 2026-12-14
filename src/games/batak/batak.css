@@ -338,13 +338,19 @@
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
   .batak {
-    --bcw: clamp(28px, 6vh, 44px);
+    --bcw: clamp(32px, 7.5vh, 52px);
   }
   .batak .bhand {
-    --hcw: clamp(40px, 8.5vh, 58px);
-    height: calc(var(--hcw) * 1.4 + 14px);
+    --hcw: clamp(34px, 8vh, 52px);
+    height: calc(var(--hcw) * 1.4 + 8px);
     padding-top: 8px;
   }
+  .batak .bpanel {
+    width: min(88vw, 360px);
+    padding: 8px 10px;
+  }
+  .batak .bpanel__title { margin-bottom: 6px; }
+  .batak .bpanel__num, .batak .bpanel__pass { height: 36px; }
   .batak .hand__card {
     margin: 0 calc(var(--hcw) * -0.21);
   }

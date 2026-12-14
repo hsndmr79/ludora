@@ -604,17 +604,17 @@
 /* ---------- Genis ekran (tablet / yatay) ---------- */
 @media (min-width: 700px) {
   .pisti { --pcw: 100px; --hcw: 112px; }
-  .ptable { inset: 104px 14% 18px; }
-  .pisti--p4 .ptable { inset: 104px 16% 18px; }
-  .seat--left { left: 4%; }
-  .seat--right { right: 4%; }
+  .ptable { inset: 84px 8% 14px; }
+  .pisti--p4 .ptable { inset: 84px 12% 14px; }
+  .seat--left { left: 1%; }
+  .seat--right { right: 1%; }
 }
 
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
   .pisti:not(.poker) {
     --pcw: clamp(30px, 6vh, 50px);
-    --hcw: clamp(36px, 8vh, 56px);
+    --hcw: clamp(32px, 7vh, 50px);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: 'header' 'table' 'controls';
@@ -635,10 +635,10 @@
     padding: 2px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
   }
   .pisti:not(.poker) .ptable {
-    inset: 54px 8px 4px;
+    inset: 34px 12px 10px;
   }
   .pisti--p4:not(.poker) .ptable {
-    inset: 54px 38px 4px;
+    inset: 34px 44px 10px;
   }
   .pisti:not(.poker) .seat--top {
     top: 0;
@@ -658,16 +658,26 @@
     height: 28px;
   }
   .pisti:not(.poker) .me__info {
-    min-height: 32px;
+    position: absolute;
+    z-index: 7;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 96%;
+    min-height: 0;
     gap: 8px;
-    margin: 0 2px;
+    margin: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(10, 22, 18, 0.55);
   }
   .pisti:not(.poker) .me__info .avatar {
     width: 30px;
     height: 30px;
   }
   .pisti:not(.poker) .hand {
-    height: calc(var(--hcw) * 1.4 + 16px);
+    height: calc(var(--hcw) * 1.4 + 10px);
     padding-top: 8px;
   }
   .pisti:not(.poker) .hand__card {
