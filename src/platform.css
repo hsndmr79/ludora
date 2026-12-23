@@ -1217,22 +1217,35 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
     border-inline-end: 1px solid var(--line);
   }
   .appview--tabs { padding-inline-start: calc(76px + var(--game-safe-left)); }
-  .home--tabs { padding-bottom: calc(16px + var(--game-safe-bottom)); }
   .home {
     max-width: none;
     padding: calc(8px + var(--game-safe-top)) calc(14px + var(--game-safe-right)) calc(16px + var(--game-safe-bottom)) 14px;
   }
   .pilogin { padding-block: 6px; }
-  /* Oyun salonu resmi: ekran yuksekliginin ~%30'u, ortada; cercevesi resme sarili */
-  .lobbybanner {
-    height: calc(var(--gh) * 0.3);
-    width: max-content;
-    max-width: 100%;
-    margin: 6px auto 10px;
+  /* Ilk ekran tam sigar: baslik + oyun seridi + kisayol satiri; hicbir sey yarim kesilmez.
+     Buyuk resim burada yok (logo baslikta, oyun adlari kartlarda). Yasal metinler ve telif satiri Ayarlar'da.
+     Gorev, sezon, fal gibi kartlar kisayollarin altinda, asagi kaydirinca gelir. */
+  .home.home--tabs { --quickh: 0px; --pih: 0px; display: flex; flex-direction: column; padding-bottom: calc(10px + var(--game-safe-bottom)); }
+  .home--tabs > * { flex: none; }
+  .home--tabs:has(> .quick) { --quickh: 58px; }
+  .home--tabs:has(> .pilogin) { --pih: 62px; }
+  .home--tabs > .lobbybanner,
+  .home--tabs > .home__credits { display: none; }
+  .home--tabs > .home__top { height: 48px; margin: 0; order: -4; }
+  .home--tabs > .pilogin { height: 52px; margin: 10px 0 0; justify-content: center; order: -3; }
+  .home--tabs > .gamegrid { margin-top: 10px; order: -2; }
+  .home--tabs > .quick {
+    order: -1;
     display: flex;
-    justify-content: center;
+    gap: 8px;
+    height: 54px;
+    margin: 4px 0 0;
   }
-  .lobbybanner img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+  .home--tabs > .quick .quick__btn { position: relative; flex: 1 1 0; justify-content: center; gap: 1px; padding: 2px 3px; font-size: 10.5px; line-height: 1.05; }
+  .home--tabs > .quick .quick__btn > span:not(.quick__icon) { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+  .home--tabs > .quick .quick__icon { display: flex; line-height: 1; }
+  .home--tabs > .quick .gicon.gicon { width: 25px; height: 25px; }
+  .home--tabs > .quick .quick__btn em { position: absolute; top: 3px; inset-inline-end: 6px; font-size: 10px; }
   /* Oyunlar: yana kayan tek serit. Sondaki kart yarim gorunur (devami oldugu anlasilsin).
      Iki eksen de auto kalmali: overflow-y: hidden, dondurulmus ekranda yana kaydirmayi kilitler. */
   .gamegrid {
@@ -1247,7 +1260,7 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
     scroll-snap-type: inline proximity;
     scrollbar-width: none;
   }
-  .gametile.gametile { height: calc(var(--gh) * 0.66 - 104px); min-height: 124px; padding: 10px; scroll-snap-align: start; }
+  .gametile.gametile { height: calc(var(--gh) - 82px - var(--quickh) - var(--pih) - var(--game-safe-top) - var(--game-safe-bottom)); min-height: 124px; padding: 10px; scroll-snap-align: start; }
   .home__title { margin: 12px 0 8px; }
 }
 /* Fareyle kullanilan kisa pencerede serit icin ince kaydirma cubugu */
