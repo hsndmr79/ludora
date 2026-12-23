@@ -491,7 +491,7 @@
     "photoUnreadable": "No se pudo abrir esta imagen (p. ej. HEIC). Haz una foto en JPG o sube una captura de pantalla."
   },
   "daily": {
-    "title": "Recompensa mensual por conectarte",
+    "title": "Recompensa diaria por conectarte",
     "subtitle": "Recoge tu recompensa cada día que juegues. Saltarte un día no reinicia tu progreso; ¡los días 🎁 tienen cofres!",
     "claim": "Recoger la recompensa del día {{day}}",
     "got": "¡+{{n}} fichas!",

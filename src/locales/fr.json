@@ -491,7 +491,7 @@
     "photoUnreadable": "Impossible d'ouvrir cette image (ex. HEIC). Prends une photo au format JPG ou téléerge une capture d'écran."
   },
   "daily": {
-    "title": "Récompense de connexion mensuelle",
+    "title": "Récompense de connexion quotidienne",
     "subtitle": "Récupère ta récompense chaque jour où tu joues. Manquer un jour ne remet rien à zéro ; les jours 🎁 ont des coffres !",
     "claim": "Récupérer la récompense du jour {{day}}",
     "got": "+{{n}} jetons !",

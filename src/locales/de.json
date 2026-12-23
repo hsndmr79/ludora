@@ -491,7 +491,7 @@
     "photoUnreadable": "Dieses Bild konnte nicht geöffnet werden (z. B. HEIC). Nimm ein JPG-Foto auf oder lade einen Screenshot hoch."
   },
   "daily": {
-    "title": "Monatliche Login-Belohnung",
+    "title": "Tägliche Login-Belohnung",
     "subtitle": "Hol dir an jedem Spieltag deine Belohnung. Ein verpasster Tag setzt nichts zurück; an 🎁-Tagen gibt es Truhen!",
     "claim": "Belohnung für Tag {{day}} abholen",
     "got": "+{{n}} Chips!",

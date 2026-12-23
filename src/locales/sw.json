@@ -491,7 +491,7 @@
     "photoUnreadable": "Picha hii haikuweza kufunguliwa (k.m. HEIC). Piga picha ya JPG au pakia picha ya skrini."
   },
   "daily": {
-    "title": "Zawadi ya kila mwezi ya kuingia",
+    "title": "Zawadi ya kila siku ya kuingia",
     "subtitle": "Chukua zawadi kila siku unayocheza. Kukosa siku hakufuti maendeleo; siku za 🎁 zina masanduku!",
     "claim": "Chukua zawadi ya siku {{day}}",
     "got": "Chipu +{{n}}!",

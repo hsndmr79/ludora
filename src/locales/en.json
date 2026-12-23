@@ -491,7 +491,7 @@
     "photoUnreadable": "This image could not be opened (e.g. HEIC). Take a JPG photo or upload a screenshot."
   },
   "daily": {
-    "title": "Monthly login reward",
+    "title": "Daily login reward",
     "subtitle": "Claim your reward each day you play. Missing a day does not reset your progress; 🎁 days have chests!",
     "claim": "Claim day {{day}} reward",
     "got": "+{{n}} chips!",
