@@ -1188,8 +1188,9 @@ html.game-landscape-fallback .chatfab { position: absolute; }
 html.game-landscape-fallback .appview {
   position: absolute;
   inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  /* Iki eksen de auto: Chrome, dondurulmus ekranda parmagin yonunu dondurmeden onceki eksene gore
+     denetler; overflow-x: hidden olunca sayfa parmakla hic kaymiyordu. */
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
@@ -1199,7 +1200,7 @@ html.game-landscape-fallback .toast { position: absolute; }
 html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); overflow-y: auto; }
 
 /* Telefon (yatay, ya da dik tutulup dondurulmus): alt menu sol kenarda dikey serit,
-   ana sayfada oyunlar 4-5 sutun, baslik ve banner kisaltilmis */
+   ana sayfada oyunlar yana kayan tek serit, baslik ve banner kisaltilmis */
 @media (orientation: landscape) and (max-height: 600px),
        (orientation: portrait) and (max-width: 600px) {
   .tabbar {
@@ -1222,9 +1223,9 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
     padding: calc(8px + var(--game-safe-top)) calc(14px + var(--game-safe-right)) calc(16px + var(--game-safe-bottom)) 14px;
   }
   .pilogin { padding-block: 6px; }
-  /* Oyun salonu resmi: ekran yuksekliginin ~%42'si, ortada; cercevesi resme sarili */
+  /* Oyun salonu resmi: ekran yuksekliginin ~%30'u, ortada; cercevesi resme sarili */
   .lobbybanner {
-    height: calc(var(--gh) * 0.42);
+    height: calc(var(--gh) * 0.3);
     width: max-content;
     max-width: 100%;
     margin: 6px auto 10px;
@@ -1232,10 +1233,26 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
     justify-content: center;
   }
   .lobbybanner img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-  /* Oyunlar: yatay ekranda 4 sutun (8 oyun = 2 sira) */
-  .gamegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .gametile { min-height: 112px; padding: 10px; }
+  /* Oyunlar: yana kayan tek serit. Sondaki kart yarim gorunur (devami oldugu anlasilsin).
+     Iki eksen de auto kalmali: overflow-y: hidden, dondurulmus ekranda yana kaydirmayi kilitler. */
+  .gamegrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(146px, calc((var(--gw) - 104px) / 4.4), 210px);
+    gap: 10px;
+    margin-inline-end: calc(-14px - var(--game-safe-right));
+    padding-inline-end: calc(14px + var(--game-safe-right));
+    padding-bottom: 6px;
+    overflow: auto;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+  }
+  .gametile.gametile { height: calc(var(--gh) * 0.66 - 104px); min-height: 124px; padding: 10px; scroll-snap-align: start; }
   .home__title { margin: 12px 0 8px; }
+}
+/* Fareyle kullanilan kisa pencerede serit icin ince kaydirma cubugu */
+@media (hover: hover) and (orientation: landscape) and (max-height: 600px) {
+  .gamegrid { scrollbar-width: thin; scrollbar-color: rgba(226, 196, 120, 0.6) transparent; }
 }
 
 /* =====================================================================
