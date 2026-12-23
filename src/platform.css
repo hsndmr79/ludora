@@ -1411,6 +1411,8 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
 }
 .tablehud > * { pointer-events: auto; }
 html.game-landscape-fallback .tablehud { position: absolute; }
+/* Dondurulmus ekranda sandik seridin icinde kalsin (cip sayisinin ustune biniyordu) */
+html.game-landscape-fallback .tablehud .playchest { position: static; }
 .tablehud__chips {
   display: inline-flex;
   align-items: center;
@@ -1458,4 +1460,27 @@ html.game-landscape-fallback .tablehud { position: absolute; }
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff3b0 0 18%, #f6c445 40%, #c98a14 75%, #8a5a08 100%);
   box-shadow: inset 0 0 0 2px rgba(255, 236, 160, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Kagit masalari (Pisti, Batak, Poker): Okey'deki gibi cip + sandik sol ustte yan yana;
+   ipucu dugmesi (bota karsi) sohbet dugmesinin yerinde. Butun koseler sabit yonde:
+   sagdan sola dillerde sag ust dugmeler cip seridinin ustune gelmesin. */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  html:has(#root .pisti) .tablehud {
+    top: calc(10px + var(--game-safe-top));
+    left: calc(16px + var(--game-safe-left));
+    transform: none;
+    flex-direction: row;
+  }
+  html:has(#root .pisti) #root :is(.chatfab, .roomplayers, .qreact__btn, .hintbtn) { left: auto; }
+  html:has(#root .pisti) #root .chatfab { right: calc(112px + var(--game-safe-right)); }
+  html:has(#root .pisti) #root .roomplayers { right: calc(158px + var(--game-safe-right)); }
+  html:has(#root .pisti) #root .qreact__btn { right: calc(204px + var(--game-safe-right)); }
+  html:has(#root .pisti) #root .hintbtn {
+    top: calc(10px + var(--game-safe-top));
+    right: calc(112px + var(--game-safe-right));
+    width: 40px;
+    height: 40px;
+  }
 }
