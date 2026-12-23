@@ -134,6 +134,13 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
               {t('help.title')}
             </button>
           </li>
+          {p?.role === 'admin' && (
+            <li>
+              <button className="linkbtn" onClick={() => nav({ name: 'admin' })}>
+                {t('admin.title')}
+              </button>
+            </li>
+          )}
         </ul>
         <p className="field__hint">{t('settings.publicLinks')} {location.origin}/#/legal/privacy</p>
         <p className="field__hint">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
