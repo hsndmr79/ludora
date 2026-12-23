@@ -11,11 +11,12 @@ import { SEASON_PRIZES } from '../server/progress';
 import { formatNumber } from '../ui/format';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
+import { WatchMasters } from './WatchMasters';
 
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'] as const;
 type Kind = 'season' | 'week' | 'all';
 
-export default function LeaderboardScreen({ onExit, game: g0 }: { onExit: () => void; game?: string; nav: Nav }) {
+export default function LeaderboardScreen({ onExit, game: g0, nav }: { onExit: () => void; game?: string; nav: Nav }) {
   const { t, i18n } = useTranslation();
   const social = useSocial();
   const [game, setGame] = useState<string>(g0 ?? 'okey');
@@ -31,7 +32,7 @@ export default function LeaderboardScreen({ onExit, game: g0 }: { onExit: () => 
   const ends = data?.endsIn ? Math.ceil(data.endsIn / 86400_000) : null;
   return (
     <main className="home lb">
-      <ScreenHeader title={t('lb.title')} onBack={onExit} />
+      <ScreenHeader title={t('lb.title')} onBack={onExit} right={onlineAvailable && <WatchMasters nav={nav} />} />
       <div className="seg seg--scroll">
         {GAMES.map((x) => (
           <button key={x} className={game === x ? 'is-on' : ''} onClick={() => setGame(x)}>

@@ -1,13 +1,15 @@
-// Ana sayfa ek bolumleri: gunluk gorevler, hizli erisim, sezon geri sayimi, bugun dogum gunu olanlar, ustalari izle.
+// Gorevler sayfasi: gunluk gorevler, lig, sezon, gunun turnuvasi, fal, bugun dogum gunu olanlar.
+// Ana sayfanin ust menusunden acilir (shell/TopMenu).
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame, onlineAvailable, supabase } from '../net/supabase';
 import { useProfile } from '../net/profile';
 import { useSocial } from '../net/social';
 import { Modal } from '../ui/Modal';
+import { ScreenHeader } from '../ui/ScreenHeader';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatNumber } from '../ui/format';
-import { ACHIEVEMENTS, seasonEndsIn, type LeagueId, type TaskDef } from '../server/progress';
+import { ACHIEVEMENTS, type LeagueId, type TaskDef } from '../server/progress';
 import { currentEvent } from '../shop/cosmetics';
 import { play } from '../ui/sfx';
 import type { Nav } from '../App';
@@ -16,37 +18,23 @@ import { SeasonPassCard } from './SeasonPass';
 import { GIcon } from '../ui/GIcon';
 
 import { Emo } from '../ui/Emoji';
-interface TasksResp {
+export interface TasksResp {
   tasks: { date: string; ids: string[]; progress: number[]; claimed: boolean[]; bonus: boolean };
   defs: TaskDef[];
   bonusGems: number;
 }
 
-export function HomeExtras({ nav }: { nav: Nav }) {
+export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
   const { t, i18n } = useTranslation();
   const prof = useProfile();
   const social = useSocial();
   const [tasks, setTasks] = useState<TasksResp | null>(null);
   const [openTasks, setOpenTasks] = useState(false);
-  const [live, setLive] = useState<any[] | null>(null);
   const [bdays, setBdays] = useState<any[]>([]);
-  const days = Math.ceil(seasonEndsIn(Date.now()) / 86400_000);
   const ev = currentEvent();
 
   useEffect(() => {
     if (!onlineAvailable || !prof?.profile) return;
-    // Davet baglantisiyla gelen yeni oyuncu: kod otomatik kaydedilir (bir kez)
-    try {
-      const code = new URLSearchParams(location.search).get('invite') ?? localStorage.getItem('ludora.invite');
-      if (code && !prof.profile.invitedBy) {
-        localStorage.setItem('ludora.invite', code);
-        callGame('redeemInvite', { code })
-          .then(() => localStorage.removeItem('ludora.invite'))
-          .catch((e) => String(e?.message ?? '').match(/done|late|self|code/) && localStorage.removeItem('ludora.invite'));
-      }
-    } catch {
-      /* yok say */
-    }
     callGame<TasksResp>('tasks', {}).then(setTasks).catch(() => {});
     const d = new Date();
     const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -59,56 +47,22 @@ export function HomeExtras({ nav }: { nav: Nav }) {
       .then(({ data }) => setBdays(data ?? []));
   }, [prof?.profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!onlineAvailable) return null;
-  const done = tasks ? tasks.tasks.ids.filter((_, i) => tasks.tasks.progress[i] >= (tasks.defs[i]?.goal ?? 1)).length : 0;
+  if (!onlineAvailable) return <main className="home"><ScreenHeader title={t('tasks.title')} onBack={onExit} /><p className="home__note">{t('online.unavailable')}</p></main>;
 
   return (
-    <>
+    <main className="home hub">
+      <ScreenHeader title={t('tasks.title')} onBack={onExit} />
       {ev && (
         <div className={`eventbar eventbar--${ev.theme}`}>
           <Emo e="🎉" /> {ev.name[i18n.language] ?? ev.name.en ?? ev.name.tr}
         </div>
       )}
-
-      {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
-      {prof?.flags?.league && <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />}
-      {prof?.flags?.seasonPass && <SeasonPassCard />}
-      {prof?.flags?.dailyCup && <DailyCup onOpen={() => nav({ name: 'tournaments' })} />}
-      {prof?.flags?.fortune && <CoffeeFortune nav={nav} />}
-
-      <div className="quick">
-        <button className="quick__btn" onClick={() => setOpenTasks(true)}>
-          <span className="quick__icon"><GIcon name="tasks" className="gicon--lg" /></span>
-          <span>{t('tasks.title')}</span>
-          {tasks && <em>{done}/{tasks.tasks.ids.length}</em>}
-        </button>
-        <button className="quick__btn" onClick={() => nav({ name: 'leaderboard' })}>
-          <span className="quick__icon"><GIcon name="podium" className="gicon--lg" /></span>
-          <span>{t('lb.title')}</span>
-          <em>{t('lb.daysLeft', { n: days })}</em>
-        </button>
-        <button className="quick__btn" onClick={() => nav({ name: 'tournaments' })}>
-          <span className="quick__icon"><GIcon name="trophy" className="gicon--lg" /></span>
-          <span>{t('tour.title')}</span>
-        </button>
-        <button className="quick__btn" onClick={() => nav({ name: 'clubs' })}>
-          <span className="quick__icon"><GIcon name="club" className="gicon--lg" /></span>
-          <span>{t('club.title')}</span>
-        </button>
-        <button className="quick__btn" onClick={() => callGame<{ list: any[] }>('liveTables', {}).then((r) => setLive(r.list)).catch(() => setLive([]))}>
-          <span className="quick__icon"><GIcon name="binoculars" className="gicon--lg" /></span>
-          <span>{t('spec.masters')}</span>
-        </button>
-        <button className="quick__btn" onClick={() => nav({ name: 'help' })}>
-          <span className="quick__icon"><GIcon name="help" className="gicon--lg" /></span>
-          <span>{t('help.title')}</span>
-        </button>
-        {prof?.profile?.role === 'admin' && (
-          <button className="quick__btn quick__btn--admin" onClick={() => nav({ name: 'admin' })}>
-            <span className="quick__icon"><GIcon name="tools" className="gicon--lg" /></span>
-            <span>{t('admin.title')}</span>
-          </button>
-        )}
+      <div className="hub__cards">
+        {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
+        {prof?.flags?.league && <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />}
+        {prof?.flags?.seasonPass && <SeasonPassCard />}
+        {prof?.flags?.dailyCup && <DailyCup onOpen={() => nav({ name: 'tournaments' })} />}
+        {prof?.flags?.fortune && <CoffeeFortune nav={nav} />}
       </div>
 
       {bdays.length > 0 && (
@@ -126,34 +80,7 @@ export function HomeExtras({ nav }: { nav: Nav }) {
       )}
 
       {openTasks && tasks && <TasksModal data={tasks} onClose={() => setOpenTasks(false)} onChange={setTasks} />}
-
-      {live && (
-        <Modal title={t('spec.masters')} onClose={() => setLive(null)}>
-          {live.length === 0 && <p className="lobby__empty">{t('spec.none')}</p>}
-          <ul className="roomlist">
-            {live.slice(0, 20).map((r) => (
-              <li key={r.id} className="roomlist__item">
-                <div>
-                  <strong>
-                    {t(`games.${r.game}.name`)} · {t(`salon.${r.salon}`)}
-                    {r.friend && <> · <Emo e="🤝" /></>}
-                    {r.tournament && <> · <GIcon name="trophy" /></>}
-                  </strong>
-                  <span>{r.players.map((p: any) => (p.bot ? `${p.name} (${t('common.bot')})` : p.name)).join(', ')}</span>
-                  {r.sponsor?.name && <span className="sponsor">★ {r.sponsor.name}</span>}
-                </div>
-                <span className="roomlist__seats">
-                  <i className="chipicon" /> {formatNumber(r.stake, i18n.language)}
-                </span>
-                <button className="btn btn--sm" onClick={() => (setLive(null), nav({ name: 'online', game: r.game, spectate: { roomId: r.id } }))}>
-                  {t('spec.watch')}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Modal>
-      )}
-    </>
+    </main>
   );
 }
 

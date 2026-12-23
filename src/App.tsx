@@ -43,6 +43,7 @@ const MessagesScreen = lazy(() => import('./screens/MessagesScreen'));
 const ShopScreen = lazy(() => import('./screens/ShopScreen'));
 const SettingsScreen = lazy(() => import('./screens/SettingsScreen'));
 const HelpScreen = lazy(() => import('./screens/HelpScreen'));
+const TasksScreen = lazy(() => import('./screens/TasksScreen'));
 const LeaderboardScreen = lazy(() => import('./screens/LeaderboardScreen'));
 const ClubsScreen = lazy(() => import('./screens/ClubsScreen'));
 const TournamentsScreen = lazy(() => import('./screens/TournamentsScreen'));
@@ -58,6 +59,7 @@ export type Route =
   | { name: 'settings' }
   | { name: 'help'; game?: string; section?: string }
   | { name: 'legal'; page: LegalPage }
+  | { name: 'tasks' }
   | { name: 'leaderboard'; game?: string }
   | { name: 'clubs'; id?: string }
   | { name: 'tournaments'; id?: string }
@@ -256,6 +258,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'settings' && <SettingsScreen onExit={back} nav={nav} />}
         {route.name === 'help' && <HelpScreen onExit={back} game={route.game} section={route.section} />}
         {route.name === 'legal' && <LegalScreen page={route.page} onExit={back} />}
+        {route.name === 'tasks' && <TasksScreen onExit={back} nav={nav} />}
         {route.name === 'leaderboard' && <LeaderboardScreen onExit={back} game={route.game} nav={nav} />}
         {route.name === 'clubs' && <ClubsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'tournaments' && <TournamentsScreen onExit={back} id={route.id} nav={nav} />}

@@ -610,184 +610,260 @@
   .seat--right { right: 1%; }
 }
 
-@media (orientation: landscape),
-       (orientation: portrait) and (max-width: 1024px) {
-  .pisti:not(.poker) {
-    /* Kartlar ekran yuksekligiyle orantili: telefonda (390px) el kartlari ~80px, masaustunde 120px'e kadar.
-       (--gh: dondurulmus dikey modda da gercek yatay yukseklik) */
-    --pcw: clamp(44px, calc(var(--gh) * 0.155), 96px);
-    --hcw: clamp(56px, calc(var(--gh) * 0.19), 112px);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'header' 'table' 'controls';
-  }
-  .pisti:not(.poker) > .gbar {
-    grid-area: header;
-    padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
-  }
-  .pisti:not(.poker) > .ptable-wrap {
-    grid-area: table;
-    min-width: 0;
-    padding-right: var(--game-safe-right);
-    padding-left: var(--game-safe-left);
-  }
-  .pisti:not(.poker) > .me {
-    grid-area: controls;
-    min-width: 0;
-    padding: 2px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
-  }
-  .pisti:not(.poker) .ptable {
-    inset: 34px 12px 10px;
-  }
-  .pisti--p4:not(.poker) .ptable {
-    inset: 34px 44px 10px;
-  }
-  .pisti:not(.poker) .seat--top {
-    top: 0;
-  }
-  .pisti:not(.poker) .seat--left,
-  .pisti:not(.poker) .seat--right {
-    width: 56px;
-  }
-  .pisti:not(.poker) .seat--left {
-    left: 0;
-  }
-  .pisti:not(.poker) .seat--right {
-    right: 0;
-  }
-  .pisti:not(.poker) .seat .avatar {
-    width: 28px;
-    height: 28px;
-  }
-  .pisti:not(.poker) .me__info {
-    position: absolute;
-    z-index: 7;
-    top: -34px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 96%;
-    min-height: 0;
-    gap: 8px;
-    margin: 0;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(10, 22, 18, 0.55);
-  }
-  .pisti:not(.poker) .me__info .avatar {
-    width: 30px;
-    height: 30px;
-  }
-  .pisti:not(.poker) .hand {
-    height: calc(var(--hcw) * 1.4 + 14px);
-    padding-top: 8px;
-  }
-  /* El, masanin alt kenarina hafifce biner (gercek masadaki gibi); masaya daha cok yer kalir */
-  .pisti:not(.poker) > .me {
-    margin-top: calc(var(--hcw) * -0.42);
-  }
-  .pisti:not(.poker) .hand__card .pcard {
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35), 0 6px 10px rgba(0, 0, 0, 0.45), 0 14px 22px rgba(0, 0, 0, 0.3);
-  }
-  .pisti:not(.poker) .hand__card {
-    touch-action: manipulation;
-  }
-}
-
 /* =====================================================================
-   Pisti - Gemini ornegi (yatay): koyu zumrut cuha, ortada ince altin
-   cerceveli oyun alani, koyu cam oyuncu kartlari, ust cubuk sade.
-   Satin al dugmesi yok; cip masa sandigindan kazanilir.
+   Kagit masalari (Pisti, Batak, Poker) - Okey / 101 ile ayni masa dili (yatay):
+   Gemini'nin cizdigi yesil cuha + ahsap cerceve butun ekrani kaplar; sol ustte cip
+   ve sandik seridi (platform.css .tablehud), altinda bilgi rozetleri; sag ustte
+   tepki / oyuncular / sohbet / geri / yardim; koyu cam oyuncu kartlari.
+   Olculer --gh (gercek yatay yukseklik) uzerinden; masadaki orta alan ust koltuk ile
+   benim satirim arasinda kalir (--midy), boylece ogeler ust uste binmez.
    ===================================================================== */
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
-  .pisti:not(.poker):not(.batak) {
+  .pisti.pisti {
     --glass: rgba(16, 38, 30, 0.82);
     --glass-line: rgba(226, 196, 120, 0.5);
+    --edge: 16px;
+    --rim: 12px; /* magazadan alinan masalarda ceviz kenar kalinligi */
+    --pcw: clamp(42px, calc(var(--gh) * 0.15), 104px);
+    --hcw: clamp(52px, calc(var(--gh) * 0.19), 116px);
+    --handh: calc(var(--hcw) * 1.4 + 22px);
+    --topc: 100px; /* ust koltugun bittigi yer */
+    --foot: calc(var(--handh) + 50px + var(--game-safe-bottom)); /* benim satirim + elim */
+    --midy: calc((var(--topc) + var(--game-safe-top) + var(--gh) - var(--foot)) / 2 - var(--rim));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: none;
   }
-  html:not([data-table]) .pisti:not(.poker):not(.batak) .ptable__felt,
-  html[data-table=''] .pisti:not(.poker):not(.batak) .ptable__felt {
-    background:
-      radial-gradient(55% 55% at 50% 45%, rgba(110, 210, 150, 0.2), transparent 72%),
-      radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 16, 8, 0.55) 100%),
-      url('/tex/felt.webp') center / 300px repeat,
-      linear-gradient(180deg, rgba(8, 80, 50, 0.85), rgba(5, 58, 36, 0.9)),
-      #0b5133 !important;
-  }
-  /* Ortadaki oyun alani: ince altin cerceveli yuvarlak dikdortgen */
-  .pisti:not(.poker):not(.batak) .ptable__felt::after {
-    content: '';
-    position: absolute;
-    inset: 14% 20% 16%;
-    border: 1.5px solid rgba(226, 196, 120, 0.55);
-    border-radius: 26px;
-    box-shadow: inset 0 0 0 5px rgba(226, 196, 120, 0.08), inset 0 0 40px rgba(0, 0, 0, 0.18);
-    pointer-events: none;
-  }
-  .pisti:not(.poker):not(.batak) .felt-emblem { opacity: 0.12; }
+  html:not([data-table]) .pisti.pisti,
+  html[data-table=''] .pisti.pisti { --rim: 0px; }
 
-  /* Ust cubuk: skorlar sol ustte cam rozetler, geri ve yardim sag ustte */
-  .pisti:not(.poker):not(.batak) .gbar {
+  /* Zemin: masa butun ekran */
+  .pisti.pisti > .ptable-wrap {
+    grid-area: 1 / 1 / -1 / 2;
     position: relative;
-    z-index: 8;
-    background: none !important;
-    border: 0 !important;
+    z-index: 0;
+    padding: 0;
+  }
+  .pisti.pisti .ptable {
+    inset: 0;
+    padding: var(--rim);
+    border-radius: 0;
+  }
+  .pisti.pisti .ptable__felt { border-radius: 10px; }
+  html:not([data-table]) .pisti.pisti .ptable__felt,
+  html[data-table=''] .pisti.pisti .ptable__felt {
+    background: url('/tex/masa-okey.webp') center / 100% 100% no-repeat, #0b4d35 !important;
+    border-radius: 0;
+    outline: 0;
     box-shadow: none !important;
   }
-  .pisti:not(.poker):not(.batak) .gbar__scores { justify-content: flex-start; padding-left: 6px; }
-  .pisti:not(.poker):not(.batak) .gbar .iconbtn,
-  .pisti:not(.poker):not(.batak) .scorechip,
-  .pisti:not(.poker):not(.batak) .gbar__target {
-    background: var(--glass) !important;
-    border: 1.5px solid var(--glass-line) !important;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+  .pisti.pisti .felt-emblem {
+    top: var(--midy);
+    width: calc(var(--gh) * 0.5);
+    opacity: 0.12 !important;
+  }
+
+  /* Ust cubuk: geri ve yardim sag ustte cam kare; bilgi rozetleri cip seridinin altinda */
+  .pisti.pisti > .gbar { display: contents; }
+  .pisti.pisti > .gbar .iconbtn {
+    position: absolute;
+    z-index: 8;
+    top: calc(10px + var(--game-safe-top));
+    right: calc(var(--edge) + var(--game-safe-right));
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--glass);
+    border: 1.5px solid var(--glass-line);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
     color: #f5f1e4;
   }
-  .pisti:not(.poker):not(.batak) .gbar .iconbtn { order: 3; border-radius: 10px; }
-  .pisti:not(.poker):not(.batak) .gbar .iconbtn:first-child { order: 2; margin-left: auto; }
-  .pisti:not(.poker):not(.batak) .scorechip--me { border-color: #8fe36b !important; }
+  .pisti.pisti > .gbar .iconbtn:first-child { right: calc(var(--edge) + 48px + var(--game-safe-right)); }
+  .pisti.pisti .gbar__scores {
+    position: absolute;
+    z-index: 5;
+    top: calc(53px + var(--game-safe-top));
+    left: calc(var(--edge) + var(--game-safe-left));
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .pisti.pisti .gbar__target,
+  .pisti.pisti .scorechip,
+  .pisti.pisti .bcontract {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 7px;
+    background: rgba(30, 60, 48, 0.9);
+    border: 1px solid rgba(200, 235, 210, 0.3);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    color: #e8f2ea;
+    font: 700 11px/1 system-ui, sans-serif;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
 
   /* Oyuncu kartlari: koyu cam, ince altin cerceve; sirasi gelen yesil parlar */
-  .pisti:not(.poker):not(.batak) .plate {
+  .pisti.pisti .plate {
+    max-width: 176px;
+    padding: 4px 12px 4px 4px;
+    gap: 9px;
+    border-radius: 14px;
     background: var(--glass) !important;
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     border: 1.5px solid var(--glass-line) !important;
-    border-radius: 14px;
-    padding: 4px 14px 4px 4px;
-    gap: 10px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
   }
-  .pisti:not(.poker):not(.batak) .plate .avatar { width: 38px; height: 38px; }
-  .pisti:not(.poker):not(.batak) .plate--active {
+  .pisti.pisti .plate--active {
     border-color: #8fe36b !important;
     box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
   }
-  /* Kendi bilgi satirim: koyu cam serit icinde ortada */
-  .pisti:not(.poker):not(.batak) .me__info {
-    padding: 4px 8px;
-    border-radius: 16px;
-    background: rgba(8, 24, 18, 0.55);
-    border: 1px solid rgba(226, 196, 120, 0.3);
+  .pisti.pisti .plate .avatar { width: 38px; height: 38px; }
+  .pisti.pisti .plate__name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #f5f1e4;
   }
-  .pisti:not(.poker):not(.batak) .me__hint--on {
-    background: rgba(143, 227, 107, 0.16);
-    border: 1.5px solid #8fe36b;
-    color: #d9ffc8;
-    border-radius: 999px;
+  .pisti.pisti .plate__name .botbadge { margin-inline-start: 5px; }
+  .pisti.pisti .plate__stat { color: #cfe0d4; font-variant-numeric: tabular-nums; }
+
+  /* Koltuklar */
+  .pisti.pisti .seat--top { top: calc(8px + var(--game-safe-top)); gap: 5px; }
+  /* Dar telefonda (640-700px) ust koltuk cip seridi ile sag ust dugmeler arasina sigar */
+  .pisti.pisti :is(.seat--top, .pk-seat--t) .plate { max-width: min(176px, calc(var(--gw) - 492px)); }
+  .pisti.pisti .seat--left,
+  .pisti.pisti .seat--right {
+    top: calc(max(92px, var(--gh) * 0.235) + var(--game-safe-top));
+    width: clamp(88px, calc(var(--gh) * 0.24), 120px);
+    transform: none;
   }
-  /* Deste ve sayac */
-  .pisti:not(.poker):not(.batak) .deck__count {
+  .pisti.pisti .seat--left { left: calc(var(--edge) + var(--game-safe-left)); }
+  .pisti.pisti .seat--right { right: calc(var(--edge) + var(--game-safe-right)); }
+  .pisti.pisti .seat--left .plate,
+  .pisti.pisti .seat--right .plate {
+    width: 100%;
+    gap: 4px;
+    padding: 7px 5px 6px;
+  }
+  .pisti.pisti .seat--left .plate__meta,
+  .pisti.pisti .seat--right .plate__meta { width: 100%; }
+
+  /* Benim satirim: elin hemen ustunde ortada (bot, kartim, cay, durum yazisi) */
+  .pisti.pisti:not(.poker) > .me {
+    grid-area: 2 / 1;
+    margin: 0;
+    min-width: 0;
+    padding: 0 0 calc(4px + var(--game-safe-bottom));
+    pointer-events: none;
+  }
+  .pisti.pisti > .me > * { pointer-events: auto; }
+  .pisti.pisti:not(.poker) .me__info {
+    position: relative;
+    z-index: 7;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--edge));
+    height: 46px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    gap: 9px;
+    background: none;
+    border: 0;
+  }
+  .pisti.pisti .me__info .plate .avatar { width: 34px; height: 34px; }
+  .pisti.pisti .me__info .autopilot { order: -1; }
+  .pisti.pisti .me__info .autopilot__btn {
     background: var(--glass);
+    border: 1.5px solid var(--glass-line);
+  }
+  .pisti.pisti .me__info .autopilot__btn.is-on { background: linear-gradient(180deg, #1f9d55, #11633a); border-color: #3ddc84; }
+  .pisti.pisti:not(.poker) .me__hint {
+    min-width: 0;
+    margin: 0;
+    padding: 7px 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: rgba(8, 24, 18, 0.72);
+    border: 1.5px solid rgba(226, 196, 120, 0.3);
+    color: #e8f2ea;
+    font-size: 12.5px;
+  }
+  .pisti.pisti:not(.poker) .me__hint:empty { display: none; }
+  .pisti.pisti:not(.poker) .me__hint--on { border-color: #8fe36b; background: rgba(24, 66, 34, 0.85); color: #d9ffc8; }
+  .pisti.pisti:not(.poker) .hand {
+    height: var(--handh);
+    padding-top: 6px;
+    pointer-events: none;
+  }
+  .pisti.pisti .hand__card { pointer-events: auto; touch-action: manipulation; }
+
+  /* Orta: yigin ve deste, Okey'deki tas yuvalari gibi koyu yuvalarda */
+  .pisti.pisti .pile { top: var(--midy); }
+  .pisti.pisti .deck {
+    top: var(--midy);
+    left: calc(50% - var(--pcw) * 2.5);
+    width: var(--pcw);
+    aspect-ratio: 5 / 7;
+    transform: translateY(-50%);
+  }
+  .pisti.pisti .pile::before,
+  .pisti.pisti .deck::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border: 1.5px solid rgba(180, 230, 200, 0.25);
+    border-radius: 12px;
+    background: rgba(0, 30, 16, 0.25);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+  .pisti.pisti .deck__count { top: -11px; bottom: auto; } /* altta benim SIRA etiketim var */
+  .pisti.pisti .pile__empty { border: 0; }
+  .pisti.pisti .deck__count,
+  .pisti.pisti .won__count {
+    background: #12291f;
     border: 1px solid var(--glass-line);
     color: #f5f1e4;
   }
-  /* Masa butun ekrani kaplar (kenarlarda ahsap cerceve), ortadaki amblem yerine cerceveli oyun alani */
-  .pisti:not(.poker):not(.batak) > .ptable-wrap { grid-row: 1 / -1; grid-column: 1; position: relative; z-index: 0; }
-  .pisti:not(.poker):not(.batak) > .gbar { grid-row: 1; }
-  .pisti:not(.poker):not(.batak) > .me { position: relative; z-index: 6; }
-  .pisti:not(.poker):not(.batak) .ptable { inset: 3px !important; border-radius: 18% / 30% !important; }
-  .pisti:not(.poker):not(.batak) .felt-emblem { display: none !important; }
-  .pisti:not(.poker):not(.batak) .seat--top { top: 10px !important; }
-  .pisti:not(.poker):not(.batak) .deck { left: 24% !important; }
+
+  /* Pisti puanlari: sol altta koyu cam puan kutusu (el ortada, kose bos) */
+  .pisti.pisti:not(.batak):not(.poker) .gbar__scores {
+    top: auto;
+    bottom: calc(14px + var(--game-safe-bottom));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: clamp(124px, calc(var(--gw) * 0.2), 190px);
+    padding: 3px 10px;
+    border-radius: 14px;
+    background: var(--glass);
+    border: 1.5px solid var(--glass-line);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+  .pisti.pisti .gbar__scores .scorechip,
+  .pisti.pisti:not(.batak):not(.poker) .gbar__target {
+    height: clamp(19px, calc(var(--gh) * 0.055), 30px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .pisti.pisti .scorechip + * { border-top: 1px solid rgba(226, 196, 120, 0.22) !important; }
+  .pisti.pisti .scorechip::before { flex: none; }
+  .pisti.pisti .scorechip--me::before { background: #8fe36b; box-shadow: 0 0 8px #8fe36b; }
+  .pisti.pisti .scorechip__name { flex: 1; min-width: 0; max-width: none; color: #e8f2ea; }
+  .pisti.pisti .scorechip__val { font: 900 15px/1 system-ui, sans-serif; color: #ffe08a; }
+  .pisti.pisti:not(.batak):not(.poker) .gbar__target { justify-content: center; color: #cfe0d4; }
 }

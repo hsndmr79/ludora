@@ -32,6 +32,15 @@
 .dot--on { background: #4ee07f; box-shadow: 0 0 0 3px rgba(78, 224, 127, 0.18); }
 .home__right { margin-inline-start: auto; display: flex; gap: 8px; }
 .mepill { margin-inline-start: auto; }
+.home--main .home__brand { margin-inline-end: auto; }
+.home--main .mepill { margin-inline-start: 0; }
+/* Ana sayfanin ust menusu. Genis ekranda basligin altinda tek sira, yatay telefonda basligin icinde. */
+.home--main .home__top { flex-wrap: wrap; }
+.topmenu { order: 1; flex: 1 0 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.topmenu__btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 44px; padding: 4px 8px; border: 1px solid rgba(243, 201, 105, 0.4); border-radius: 14px; background: rgba(10, 40, 35, 0.7); color: var(--cream); font: inherit; font-size: 13px; font-weight: 800; line-height: 1.1; cursor: pointer; }
+.topmenu__btn > span { min-width: 0; overflow-wrap: break-word; }
+.topmenu__btn .gicon { flex: none; width: 24px; height: 24px; }
+.topmenu .topmenu__badge { top: -5px; inset-inline-end: -4px; }
 .mepill__gems { font-weight: 800; font-size: 13px; white-space: nowrap; }
 .mepill { white-space: nowrap; }
 .home--tabs { padding-bottom: calc(var(--tabbar-h) + 24px + var(--game-safe-bottom)); }
@@ -1188,8 +1197,9 @@ html.game-landscape-fallback .chatfab { position: absolute; }
 html.game-landscape-fallback .appview {
   position: absolute;
   inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  /* Iki eksen de auto: Chrome, dondurulmus ekranda parmagin yonunu dondurmeden onceki eksene gore
+     denetler; overflow-x: hidden olunca sayfa parmakla hic kaymiyordu. */
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
@@ -1198,44 +1208,66 @@ html.game-landscape-fallback .modal,
 html.game-landscape-fallback .toast { position: absolute; }
 html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); overflow-y: auto; }
 
-/* Telefon (yatay, ya da dik tutulup dondurulmus): alt menu sol kenarda dikey serit,
-   ana sayfada oyunlar 4-5 sutun, baslik ve banner kisaltilmis */
+/* Telefon (yatay, ya da dik tutulup dondurulmus): ince alt menu,
+   ana sayfada oyunlar yana kayan tek serit, baslik ve banner kisaltilmis */
 @media (orientation: landscape) and (max-height: 600px),
        (orientation: portrait) and (max-width: 600px) {
-  .tabbar {
-    top: 0;
-    bottom: 0;
-    inset-inline-start: 0;
-    inset-inline-end: auto;
-    width: calc(76px + var(--game-safe-left));
-    height: auto;
-    padding: calc(6px + var(--game-safe-top)) 0 calc(6px + var(--game-safe-bottom)) var(--game-safe-left);
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(5, minmax(0, 1fr));
-    border-top: 0;
-    border-inline-end: 1px solid var(--line);
-  }
-  .appview--tabs { padding-inline-start: calc(76px + var(--game-safe-left)); }
-  .home--tabs { padding-bottom: calc(16px + var(--game-safe-bottom)); }
+  :root { --tabbar-h: 48px; }
+  .tabbar { padding-inline: var(--game-safe-left) var(--game-safe-right); }
+  .tabbar__btn { gap: 1px; }
+  .tabbar__ico { width: 24px; height: 24px; }
+  .tabbar__badge { top: 2px; }
   .home {
     max-width: none;
     padding: calc(8px + var(--game-safe-top)) calc(14px + var(--game-safe-right)) calc(16px + var(--game-safe-bottom)) 14px;
   }
   .pilogin { padding-block: 6px; }
-  /* Oyun salonu resmi: ekran yuksekliginin ~%42'si, ortada; cercevesi resme sarili */
-  .lobbybanner {
-    height: calc(var(--gh) * 0.42);
-    width: max-content;
-    max-width: 100%;
-    margin: 6px auto 10px;
-    display: flex;
-    justify-content: center;
+  /* Ilk ekran tam sigar: ust menu + oyun seridi + alt menu. Buyuk resim gizli (logo baslikta, oyun
+     adlari kartlarda); yasal metinler ve telif satiri Ayarlar'da. */
+  .home.home--tabs { padding-bottom: calc(var(--tabbar-h) + 16px + var(--game-safe-bottom)); }
+  .home.home--main { --pih: 0px; padding-bottom: calc(var(--tabbar-h) + 8px + var(--game-safe-bottom)); }
+  .home--main:has(> .pilogin) { --pih: 62px; }
+  .home--main > .lobbybanner,
+  .home--main > .home__credits,
+  .home--main .gametile__desc { display: none; }
+  .home--main > .home__top { height: 48px; margin: 0; flex-wrap: nowrap; }
+  .home--main .home__brand { display: none; }
+  .topmenu { order: 0; flex: 1 1 0; min-width: 0; gap: 6px; }
+  .topmenu__btn { height: 44px; padding: 2px 6px; gap: 6px; font-size: 12px; }
+  .home--main > .pilogin { height: 52px; margin: 10px 0 0; justify-content: center; }
+  .home--main > .gamegrid { margin-top: 10px; }
+  /* Aciklama yazisi yok: karartma yalnizca oyun adinin arkasinda */
+  .home--main .gametile--photo::before { background: linear-gradient(180deg, rgba(4, 12, 9, 0) 62%, rgba(4, 12, 9, 0.85) 100%), var(--art) center / cover no-repeat; }
+  /* Gorevler sayfasi: kartlar iki sutun */
+  .hub__cards { columns: 2; column-gap: 14px; margin-top: 12px; }
+  .hub__cards > * { break-inside: avoid; margin-top: 0; }
+  /* Oyunlar: yana kayan tek serit. Sondaki kart yarim gorunur (devami oldugu anlasilsin).
+     Iki eksen de auto kalmali: overflow-y: hidden, dondurulmus ekranda yana kaydirmayi kilitler. */
+  .gamegrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(146px, calc((var(--gw) - 28px) / 4.4), 230px);
+    gap: 10px;
+    margin-inline-end: calc(-14px - var(--game-safe-right));
+    padding-inline-end: calc(14px + var(--game-safe-right));
+    padding-bottom: 6px;
+    overflow: auto;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
   }
-  .lobbybanner img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-  /* Oyunlar: yatay ekranda 4 sutun (8 oyun = 2 sira) */
-  .gamegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .gametile { min-height: 112px; padding: 10px; }
+  .gametile.gametile { height: calc(var(--gh) - 80px - var(--tabbar-h) - var(--pih) - var(--game-safe-top) - var(--game-safe-bottom)); min-height: 124px; padding: 10px; scroll-snap-align: start; }
   .home__title { margin: 12px 0 8px; }
+}
+/* Dar telefon: ust menude simge ustte, yazi altta */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 760px),
+       (orientation: portrait) and (max-width: 600px) and (max-height: 760px) {
+  .topmenu__btn { flex-direction: column; gap: 1px; padding: 1px 2px; font-size: 10.5px; line-height: 1; text-align: center; }
+  .topmenu__btn > span { max-width: 100%; }
+  .topmenu__btn .gicon { width: 20px; height: 20px; }
+}
+/* Fareyle kullanilan kisa pencerede serit icin ince kaydirma cubugu */
+@media (hover: hover) and (orientation: landscape) and (max-height: 600px) {
+  .gamegrid { scrollbar-width: thin; scrollbar-color: rgba(226, 196, 120, 0.6) transparent; }
 }
 
 /* =====================================================================
@@ -1411,6 +1443,8 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
 }
 .tablehud > * { pointer-events: auto; }
 html.game-landscape-fallback .tablehud { position: absolute; }
+/* Dondurulmus ekranda sandik seridin icinde kalsin (cip sayisinin ustune biniyordu) */
+html.game-landscape-fallback .tablehud .playchest { position: static; }
 .tablehud__chips {
   display: inline-flex;
   align-items: center;
@@ -1458,4 +1492,27 @@ html.game-landscape-fallback .tablehud { position: absolute; }
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff3b0 0 18%, #f6c445 40%, #c98a14 75%, #8a5a08 100%);
   box-shadow: inset 0 0 0 2px rgba(255, 236, 160, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Kagit masalari (Pisti, Batak, Poker): Okey'deki gibi cip + sandik sol ustte yan yana;
+   ipucu dugmesi (bota karsi) sohbet dugmesinin yerinde. Butun koseler sabit yonde:
+   sagdan sola dillerde sag ust dugmeler cip seridinin ustune gelmesin. */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  html:has(#root .pisti) .tablehud {
+    top: calc(10px + var(--game-safe-top));
+    left: calc(16px + var(--game-safe-left));
+    transform: none;
+    flex-direction: row;
+  }
+  html:has(#root .pisti) #root :is(.chatfab, .roomplayers, .qreact__btn, .hintbtn) { left: auto; }
+  html:has(#root .pisti) #root .chatfab { right: calc(112px + var(--game-safe-right)); }
+  html:has(#root .pisti) #root .roomplayers { right: calc(158px + var(--game-safe-right)); }
+  html:has(#root .pisti) #root .qreact__btn { right: calc(204px + var(--game-safe-right)); }
+  html:has(#root .pisti) #root .hintbtn {
+    top: calc(10px + var(--game-safe-top));
+    right: calc(112px + var(--game-safe-right));
+    width: 40px;
+    height: 40px;
+  }
 }

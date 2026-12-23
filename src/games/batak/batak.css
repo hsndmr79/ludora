@@ -335,29 +335,6 @@
   }
 }
 
-@media (orientation: landscape),
-       (orientation: portrait) and (max-width: 1024px) {
-  .batak {
-    /* Ortadaki el kartlari ve 13 kartlik el ekran yuksekligiyle orantili (onceden 52px'te kaliyordu) */
-    --bcw: clamp(42px, calc(var(--gh) * 0.15), 92px);
-  }
-  .pisti.batak .bhand.hand {
-    --hcw: clamp(52px, calc(var(--gh) * 0.19), 112px);
-    /* yelpaze egimiyle uctaki kartlar asagi iner: alt pay birakilir, kartlar kesilmez */
-    height: calc(var(--hcw) * 1.4 + var(--hcw) * 0.32 + 10px);
-    padding-top: 8px;
-  }
-  .batak .bpanel {
-    width: min(88vw, 360px);
-    padding: 8px 10px;
-  }
-  .batak .bpanel__title { margin-bottom: 6px; }
-  .batak .bpanel__num, .batak .bpanel__pass { height: 36px; }
-  .batak .hand__card {
-    margin: 0 calc(var(--hcw) * -0.21);
-  }
-}
-
 /* Koltuk: puan ve alinan el ayri satirda (yan koltuklar dar) */
 .bstat {
   display: inline-flex;
@@ -373,4 +350,94 @@
 .bstat__tricks {
   color: #ffe6a6;
   font-weight: 800;
+}
+
+/* =====================================================================
+   Batak - yeni masa dili (ortak kurallar pisti.css'in sonunda). Burada sadece
+   Batak'a ozel yerler: ihale rozeti, koz yuvasi, ortadaki el, ihale/koz paneli.
+   ===================================================================== */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pisti.batak.batak {
+    --bcw: clamp(40px, calc(var(--gh) * 0.135), 100px);
+    --hcw: clamp(50px, calc(var(--gh) * 0.19), 116px);
+    --handh: calc(var(--hcw) * 1.72 + 6px); /* yelpaze egimi: uctaki kartlar asagi iner */
+    --topc: 58px;
+  }
+  .pisti.batak .bhand.hand { --hcw: inherit; }
+  /* Uzun dillerde durum yazisi kisalir; yan koltuklarin teklif balonuna degmez */
+  .pisti.pisti.batak .me__info { max-width: calc(100% - 180px); }
+  .pisti.batak .seat--top .seat__row { display: none; }
+  /* Ustteki oyuncunun teklifi kartinin icinde sagda: ihale panelinin altinda kalmaz */
+  .pisti.pisti.batak .seat--top:has(.bbubble:not(.is-bidder)) .plate { max-width: min(200px, calc(var(--gw) - 492px)); padding-inline-end: 52px; }
+  .pisti.batak .seat--top:has(.bbubble:not(.is-bidder)) .bstat__tricks { display: none; } /* ihalede el sayisi hep 0 */
+  .pisti.batak .seat--top .bbubble.is-bidder { display: none; } /* ihale sol ustteki rozette yaziyor */
+  .pisti.batak .seat--top .bbubble {
+    position: absolute;
+    inset-inline-end: 8px;
+    top: 50%;
+    margin-top: -12px;
+    height: 24px;
+    padding: 0 7px;
+  }
+
+  .pisti.batak .bhand .hand__card.is-selected { transform: translateY(calc(var(--lift) - 14px)) rotate(var(--rot)); }
+
+  .pisti.batak.batak .bcontract { max-width: 190px; padding-inline-end: 5px; }
+  .pisti.batak .bcontract b { padding: 2px 6px; font-size: 12px; }
+
+  /* Koz: Okey'deki gosterge gibi, elin solunda kucuk yuva */
+  .pisti.batak .btrump {
+    top: var(--midy);
+    left: calc(50% - var(--bcw) * 2.7);
+    transform: translate(-50%, -50%);
+    gap: 5px;
+    padding: 9px 9px 6px;
+    border: 1.5px solid rgba(180, 230, 200, 0.25);
+    border-radius: 12px;
+    background: rgba(0, 30, 16, 0.35);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+  .pisti.batak .btrump small { color: #cfe0d4; }
+
+  .pisti.batak .btrick { top: var(--midy); }
+  .pisti.batak .btrick__card--bottom { transform: translate(0, calc(var(--bcw) * 0.5)) rotate(-3deg); }
+  .pisti.batak .btrick__card--top { transform: translate(0, calc(var(--bcw) * -0.5)) rotate(4deg); }
+  .pisti.batak .btrick__card--left { transform: translate(calc(var(--bcw) * -0.8), 0) rotate(-8deg); }
+  .pisti.batak .btrick__card--right { transform: translate(calc(var(--bcw) * 0.8), 0) rotate(7deg); }
+
+  .pisti.batak .bbids {
+    top: var(--midy);
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    padding: 8px 18px;
+    font-size: 14px;
+    color: #f5f1e4;
+    background: var(--glass);
+    border: 1.5px solid var(--glass-line);
+  }
+  .pisti.batak:has(.bpanel) .bbids { display: none; }
+
+  /* Ihale / koz paneli: koyu cam; satirimin ustunde, ust koltuga degmez */
+  .pisti.batak .bpanel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px 10px;
+    bottom: calc(100% + 10px); /* SIRA etiketi acikta kalsin */
+    width: min(calc(var(--gw) - 290px), 380px);
+    padding: 7px 10px 11px;
+    border-radius: 16px;
+    background: rgba(12, 32, 25, 0.95);
+    border: 1.5px solid var(--glass-line);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .pisti.batak .bpanel__title { margin: 0; font-size: 14px; }
+  .pisti.batak .bpanel__note { order: 1; margin: 0; font-size: 11px; }
+  .pisti.batak .bpanel__grid,
+  .pisti.batak .bpanel__suits { order: 2; width: 100%; }
+  .pisti.batak .bpanel__num,
+  .pisti.batak .bpanel__pass { height: clamp(32px, calc(var(--gh) * 0.095), 46px); }
+  .pisti.batak .bpanel__suit { padding: 6px 2px 5px; }
 }
