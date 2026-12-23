@@ -840,12 +840,13 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 1px;
-  padding: 5px 2px;
+  padding: 3px 2px;
   border-radius: 9px;
   background: rgba(4, 16, 14, 0.45);
   border: 1px solid rgba(246, 235, 217, 0.1);
-  min-height: 54px;
+  min-height: 48px;
 }
 .dailycell__day {
   font-size: 10px;
@@ -857,10 +858,6 @@ body {
   text-align: center;
   line-height: 1.15;
 }
-.dailycell__chest {
-  font-size: 14px;
-  line-height: 1;
-}
 .dailycell.is-special {
   border-color: rgba(217, 174, 79, 0.6);
   background: linear-gradient(180deg, rgba(217, 174, 79, 0.18), rgba(4, 16, 14, 0.45));
@@ -870,10 +867,10 @@ body {
 }
 .dailycell__check {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
+  top: 1px;
+  inset-inline-end: 4px;
+  font-size: 13px;
+  line-height: 1.2;
   color: #8fe0b8;
   font-weight: 900;
 }
@@ -894,6 +891,9 @@ body {
   border: 1px solid rgba(217, 174, 79, 0.6);
   animation: rise 300ms ease;
 }
+.daily .dailygot { margin-top: 10px; }
+.daily__close { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 1; }
+.modal__box:has(> .daily) { position: relative; }
 .dailygot strong {
   font-size: 20px;
   color: #ffe39a;
