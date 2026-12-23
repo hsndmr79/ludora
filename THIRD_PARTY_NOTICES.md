@@ -15,3 +15,10 @@ Ludora logosu, Ludora kart destesi ve kart arkasi Ludora'ya aittir.
 
 Kenney Vleugels (www.kenney.nl) — "Casino Audio" ve "Impact Sounds" paketlerinden secilip kisaltilmis kayitlar.
 Lisans: Creative Commons Zero (CC0) — http://creativecommons.org/publicdomain/zero/1.0/
+
+## Logo yazi tipi (Logo typeface)
+
+- Dosyalar / Files: `brand/ludora-logo.svg`, `brand/png/ludora-logo-1200x400.png`
+- Yazi tipi / Typeface: Poppins (Bold, SemiBold) - Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+- Lisans / License: SIL Open Font License 1.1 - https://openfontlicense.org
+- Yalnizca harf cizimleri (path) kullanilir; font dosyasi depoda yoktur / Only the letter outlines are used; the font file is not in this repository.

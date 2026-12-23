@@ -35,4 +35,6 @@ Kaynak: https://pi-apps.github.io/community-developer-guide/docs/gettingStarted/
 ## Yayından önce yapılacaklar
 - TÜRKPATENT ve WIPO marka aramaları
 - Alan adı kontrolü (ör. ludora.app, playludora.com) — alan adı "pi" ile başlamamalı
-- Yazı tipi: logo yazısı şu an sistem fontuyla çiziliyor; nihai sürümde yazı vektöre (path) çevrilecek
+
+## Yazı tipi
+Logo yazısı **Poppins** (Ludora: Bold, slogan: SemiBold). `ludora-logo.svg` içinde yazılar vektöre (path) çevrildi; dosya her cihazda aynı görünür, font kurmak gerekmez. Lisans: SIL Open Font License 1.1 (bkz. `THIRD_PARTY_NOTICES.md`).
