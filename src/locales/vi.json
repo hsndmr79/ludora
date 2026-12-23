@@ -491,7 +491,7 @@
     "photoUnreadable": "Không thể mở hình ảnh này (ví dụ: HEIC). Hãy chụp ảnh JPG hoặc tải lên ảnh chụp màn hình."
   },
   "daily": {
-    "title": "Thưởng đăng nhập hằng tháng",
+    "title": "Thưởng đăng nhập hằng ngày",
     "subtitle": "Nhận thưởng mỗi ngày bạn chơi. Lỡ một ngày không bị mất tiến độ; ngày 🎁 có rương!",
     "claim": "Nhận thưởng ngày {{day}}",
     "got": "+{{n}} chip!",

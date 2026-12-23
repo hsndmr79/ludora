@@ -491,7 +491,7 @@
     "photoUnreadable": "Bu resim açılamadı (ör. HEIC). Telefon ayarlarından JPG çek veya ekran görüntüsünü yükle."
   },
   "daily": {
-    "title": "Aylık giriş ödülü",
+    "title": "Günlük giriş ödülü",
     "subtitle": "Her gün oyuna girdiğinde ödülünü al. Gün kaçırırsan ilerlemen sıfırlanmaz; 🎁 günlerinde sandık var!",
     "claim": "{{day}}. gün ödülünü al",
     "got": "+{{n}} çip!",
@@ -1281,7 +1281,7 @@
       "a": "Günlük 3.000 çip giriş ödülü, VIP rozeti ve parlayan isim, VIP salonuna seviye şartı olmadan giriş, aylık özel kozmetik ve dördüncü günlük görev. Oyunda üstünlük sağlamaz."
     },
     "calendar": {
-      "q": "Aylık giriş takvimi nasıl çalışır?",
+      "q": "Günlük giriş ödülü nasıl çalışır?",
       "a": "O ay giriş yaptığın her gün takvimde bir gün ilerlersin; gün kaçırırsan sıfırlanmaz. 7, 14, 21 ve 28. günlerde sandıklar var. Ayda 3 kez kaçırdığın günü reklamla doldurabilirsin."
     },
     "titles": {

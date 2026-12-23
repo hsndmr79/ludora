@@ -491,7 +491,7 @@
     "photoUnreadable": "Impossibile aprire questa immagine (es. HEIC). Scatta una foto in JPG o carica uno screenshot."
   },
   "daily": {
-    "title": "Premio mensile di accesso",
+    "title": "Premio giornaliero di accesso",
     "subtitle": "Ritira il premio ogni giorno che giochi. Saltare un giorno non azzera i progressi; nei giorni 🎁 ci sono forzieri!",
     "claim": "Ritira il premio del giorno {{day}}",
     "got": "+{{n}} gettoni!",

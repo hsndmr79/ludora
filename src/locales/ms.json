@@ -491,7 +491,7 @@
     "photoUnreadable": "Imej ini tidak dapat dibuka (cth. HEIC). Ambil foto JPG atau muat naik tangkapan skrin."
   },
   "daily": {
-    "title": "Ganjaran log masuk bulanan",
+    "title": "Ganjaran log masuk harian",
     "subtitle": "Tuntut ganjaran setiap hari anda bermain. Terlepas sehari tidak menetapkan semula kemajuan; hari 🎁 ada peti!",
     "claim": "Tuntut ganjaran hari ke-{{day}}",
     "got": "+{{n}} cip!",

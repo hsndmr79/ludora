@@ -491,7 +491,7 @@
     "photoUnreadable": "Gambar ini tidak dapat dibuka (mis. HEIC). Ambil foto JPG atau unggah tangkapan layar."
   },
   "daily": {
-    "title": "Hadiah login bulanan",
+    "title": "Hadiah login harian",
     "subtitle": "Ambil hadiahmu setiap hari bermain. Melewatkan sehari tidak mengatur ulang kemajuan; hari 🎁 ada peti!",
     "claim": "Ambil hadiah hari ke-{{day}}",
     "got": "+{{n}} chip!",
