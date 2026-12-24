@@ -10,10 +10,11 @@ import { preloadClassic } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
-import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
-import { formatCompact, formatNumber } from '../../ui/format';
-import { bestHand } from './hand';
+import { formatNumber } from '../../ui/format';
+import { bestHand, type HandName } from './hand';
+import { payoutOf } from './payout';
 import { legalOf, pot, type PokerActionType, type PokerState } from './engine';
 import '../pisti/pisti.css';
 import './poker.css';
@@ -44,6 +45,46 @@ interface Props {
   endNote?: React.ReactNode;
   leaveText?: string;
   busy?: boolean;
+}
+
+/** All-in sonrasi kalan ortak kartlar sirayla acilir: bir sokak bu kadar bekler (ms). */
+const STREET_MS = 900;
+
+/** Bir anda kac ms'lik kart acilisi var? Bahis turu normal ilerlediyse 0. */
+export function runoutMs(before: number, after: number): number {
+  const streets = [3, 4, 5].filter((k) => k > before && k <= after).length;
+  return streets === 0 || (streets === 1 && after < 5) ? 0 : streets * STREET_MS + 500;
+}
+
+/** Kurallardaki el siralamasi: her el icin ornek bes kart (eli kuran kartlar one cikar). */
+const RANKS: { hand: HandName; cards: string; key: number }[] = [
+  { hand: 'royal', cards: 'AS KS QS JS 10S', key: 5 },
+  { hand: 'straightFlush', cards: '9H 8H 7H 6H 5H', key: 5 },
+  { hand: 'quads', cards: 'QS QH QD QC 4D', key: 4 },
+  { hand: 'full', cards: 'KS KH KD 7C 7S', key: 5 },
+  { hand: 'flush', cards: 'AD 10D 8D 6D 3D', key: 5 },
+  { hand: 'straight', cards: '9C 8D 7S 6H 5C', key: 5 },
+  { hand: 'trips', cards: '8S 8H 8D KC 3S', key: 3 },
+  { hand: 'twoPair', cards: 'JS JD 5H 5C AS', key: 4 },
+  { hand: 'pair', cards: '10S 10H KD 6C 2S', key: 2 },
+  { hand: 'high', cards: 'AH QC 9S 6D 3C', key: 1 },
+];
+const SUIT_SIGN: Record<string, string> = { S: '♠', H: '♥', D: '♦', C: '♣' };
+
+function MiniHand({ cards, k }: { cards: string; k: number }) {
+  return (
+    <span className="pk-mini" aria-hidden="true">
+      {cards.split(' ').map((c, i) => {
+        const suit = c.slice(-1);
+        return (
+          <i key={c} className={`${suit === 'H' || suit === 'D' ? 'is-red' : ''} ${i < k ? '' : 'is-rest'}`}>
+            {c.slice(0, -1)}
+            {SUIT_SIGN[suit]}
+          </i>
+        );
+      })}
+    </span>
+  );
 }
 
 /** Miktari renkli jeton yiginina cevirir (en fazla 6 jeton). */
@@ -82,7 +123,8 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
   const [raising, setRaising] = useState(false);
   const [raiseTo, setRaiseTo] = useState(0);
   const [now, setNow] = useState(() => Date.now());
-  const [moment, setMoment] = useState<{ k: number; text: string; tone: 'gold' | 'red' | 'green' } | null>(null);
+  const [askAllIn, setAskAllIn] = useState(false);
+  const [shout, setShout] = useState<{ seat: number; n: number } | null>(null);
 
   useEffect(() => {
     preloadClassic();
@@ -99,22 +141,43 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
   const L = useMemo(() => legalOf(state, mySeat), [state, mySeat]);
   useEffect(() => {
     setRaising(false);
+    setAskAllIn(false);
     setRaiseTo(L.minTo);
   }, [state.moves]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Buyuk anlar: all-in, buyuk el
+  // Biri all-in olunca yonlendirme satirinda kisa sure yazar (potu ve kartlari ortmez)
   const seen = useRef(state.moves);
   useEffect(() => {
     if (state.moves === seen.current) return;
     seen.current = state.moves;
     const ev = state.lastEvent;
-    if (ev?.type === 'allin') setMoment({ k: state.moves, text: `${names[ev.seat]}: ALL-IN!`, tone: 'red' });
-    if (ev?.type === 'win' && state.result?.showdown) {
-      const top = state.result.pots[0];
-      const h = top?.hand;
-      if (h && ['full', 'quads', 'straightFlush', 'royal'].includes(h)) setMoment({ k: state.moves, text: t(`poker.hand.${h}`), tone: 'gold' });
-    }
+    if (ev?.type !== 'allin' || ev.seat === mySeat) return setShout(null);
+    setShout({ seat: ev.seat, n: state.bets[ev.seat] });
+    const id = window.setTimeout(() => setShout(null), 1800);
+    return () => window.clearTimeout(id);
   }, [state.moves]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // All-in sonrasi: kalan ortak kartlar tek tek acilir, sonuc ancak ondan sonra gorunur
+  const prevBoard = useRef({ hand: state.handNo, n: state.board.length });
+  const [runout, setRunout] = useState<{ hand: number; from: number } | null>(null);
+  const before = prevBoard.current.hand === state.handNo ? prevBoard.current.n : 0;
+  const fresh = state.phase !== 'betting' && !!state.result?.showdown && runoutMs(before, state.board.length) > 0;
+  useEffect(() => {
+    const p = prevBoard.current;
+    const from = p.hand === state.handNo ? p.n : 0;
+    prevBoard.current = { hand: state.handNo, n: state.board.length };
+    const ms = state.phase !== 'betting' && state.result?.showdown ? runoutMs(from, state.board.length) : 0;
+    if (!ms) return setRunout(null);
+    setRunout({ hand: state.handNo, from });
+    const id = window.setTimeout(() => setRunout(null), ms);
+    return () => window.clearTimeout(id);
+  }, [state.handNo, state.board.length, state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
+  const hold = fresh || runout?.hand === state.handNo;
+  const openFrom = fresh ? before : (runout?.from ?? 0);
+  const ended = state.phase !== 'betting' && !hold;
+  /** Sonuc gorunmeden once cipler eski halinde durur (kazanan onceden belli olmasin). */
+  const stackOf = (seat: number) => state.stacks[seat] - (hold && state.result ? state.result.net[seat] + state.committed[seat] : 0);
+  const slotDelay = (i: number) => (hold ? (i < 3 ? (openFrom === 0 ? i * 120 : 0) : ([3, 4, 5].filter((k) => k > openFrom && k <= i + 1).length - 1) * STREET_MS) : i < 3 ? i * 120 : 0);
 
   const holeOf = (seat: number): Card[] | null => {
     if (seat === mySeat) return state.hole[seat];
@@ -123,32 +186,39 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
     return null;
   };
   const myCards = state.hole[mySeat] ?? [];
-  const myHandName = myCards.length === 2 && !state.out[mySeat] ? bestName([...myCards, ...state.board]) : null;
-  const winners = new Set(state.phase !== 'betting' ? (state.result?.pots.flatMap((p) => p.winners) ?? []) : []);
-  const bestIds = new Set(state.phase !== 'betting' ? (state.result?.shown.filter((x) => winners.has(x.seat)).flatMap((x) => x.best) ?? []) : []);
-  const totalPot = state.phase === 'betting' ? pot(state) : (state.result?.pots.reduce((a, p) => a + p.amount, 0) ?? 0);
+  const canStillAct = state.phase === 'betting' && !state.out[mySeat] && !state.folded[mySeat] && !state.allIn[mySeat] && !autopilot?.on;
+  // El oncesi sadece cift varsa yazar: "Yuksek Kart" orada bir sey anlatmiyor
+  const myHandName = myCards.length === 2 && !state.out[mySeat] && !state.folded[mySeat] && !hold ? bestName([...myCards, ...state.board]) : null;
+  const payout = ended ? payoutOf(state) : null;
+  const winners = new Set(payout?.pots.flatMap((p) => p.winners) ?? []);
+  const shownBy = new Map(ended ? (state.result?.shown.map((x) => [x.seat, x]) ?? []) : []);
+  const bestIds = new Set((payout?.pots[0]?.winners ?? []).flatMap((w) => shownBy.get(w)?.best ?? []));
+  const totalPot = payout ? payout.total : pot(state);
   const potBeforeBets = totalPot - (state.phase === 'betting' ? state.bets.reduce((a, b) => a + b, 0) : 0);
   const step = state.sb;
   const potRaise = (frac: number) => Math.max(L.minTo, Math.min(L.maxTo, Math.round((state.currentBet + (pot(state) + L.toCall) * frac) / step) * step));
 
+  const num = (v: number) => formatNumber(v, lang);
   const status = (() => {
-    if (state.phase === 'gameOver') return '';
-    if (state.phase === 'handOver') return winLine();
+    if (hold) return t('poker.opening');
+    if (state.phase !== 'betting') return '';
+    if (shout) return `${names[shout.seat]}: ALL-IN! ${num(shout.n)}`;
+    const wait = state.turn === mySeat ? '' : t('poker.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
     if (state.out[mySeat]) return t('poker.busted');
-    if (state.turn !== mySeat) return t('poker.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
+    if (state.folded[mySeat]) return `${t('poker.foldedMe')} · ${wait}`;
+    if (state.allIn[mySeat]) return `${t('poker.allInMe')} · ${wait}`;
+    if (autopilot?.on) return t('autopilot.playing');
+    if (wait) return wait;
     return t('pisti.yourTurn') + (secondsLeft !== null ? ` · ${secondsLeft} ${t('online.sec')}` : '');
   })();
-  function winLine() {
-    const r = state.result;
-    if (!r) return '';
-    const p = r.pots[0];
-    if (!p) return '';
-    const who = p.winners.map((w) => names[w]).join(' & ');
-    return p.hand ? t('poker.wonWith', { name: who, hand: t(`poker.hand.${p.hand}`), n: formatNumber(p.amount, lang) }) : t('poker.wonPot', { name: who, n: formatNumber(p.amount, lang) });
-  }
+  const main = payout?.pots[0];
+  const iWon = !!main?.winners.includes(mySeat);
+  const title = !main ? '' : main.winners.length > 1 ? t('poker.split', { names: main.winners.map((w) => names[w]).join(', ') }) : iWon ? t('poker.youTook') : t('poker.took', { name: names[main.winners[0]] });
+  const myNet = state.result?.net[mySeat] ?? 0;
+  const goAllIn = () => (setAskAllIn(false), onAction(L.toCall >= state.stacks[mySeat] ? 'call' : 'allin'));
 
   return (
-    <div className={`pisti poker poker--p${P}`}>
+    <div className={`pisti poker poker--p${P} poker--duz ${hold ? 'is-opening' : ''} ${ended && state.result?.showdown ? 'is-show' : ''}`}>
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -172,13 +242,13 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
               <div className="pk-pot">
                 <ChipStack amount={potBeforeBets} className="chips--pot" />
                 <span className="pk-pot__label">{t('poker.pot')}</span>
-                <b className="pk-pot__val">{formatNumber(totalPot, lang)}</b>
+                <b className="pk-pot__val">{num(totalPot)}</b>
               </div>
               <div className="pk-board">
                 {Array.from({ length: 5 }, (_, i) => {
                   const c = state.board[i];
                   return (
-                    <div key={i} className={`pk-board__slot ${c ? 'is-on' : ''} ${c && bestIds.has(c.id) ? 'is-best' : ''}`} style={{ ['--d' as string]: `${(i < 3 ? i : 0) * 120}ms` }}>
+                    <div key={i} className={`pk-board__slot ${c ? 'is-on' : ''} ${c && bestIds.has(c.id) ? 'is-best' : ''}`} style={{ ['--d' as string]: `${slotDelay(i)}ms` }}>
                       {c && <PlayingCard key={c.id} card={c} />}
                     </div>
                   );
@@ -197,36 +267,29 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
               name={names[seat]}
               bot={bots[seat]}
               state={state}
+              stack={stackOf(seat)}
+              hand={shownBy.get(seat)?.hand ?? null}
               cards={holeOf(seat)}
               win={winners.has(seat)}
               bestIds={bestIds}
               lang={lang}
             />
           ))}
-        {/* Benim bahsim ve D dugmem masada */}
-        <div className="pk-mybet">
-          {state.dealer === mySeat && <span className="pk-dealer">D</span>}
-          {state.bets[mySeat] > 0 && (
-            <span className="pk-bet">
-              <ChipStack amount={state.bets[mySeat]} />
-              <b>{formatNumber(state.bets[mySeat], lang)}</b>
-            </span>
-          )}
-        </div>
       </section>
 
       <section className={`me pk-me ${myTurn ? 'me--turn' : ''}`}>
         <div className="me__info">
-          <div className={`plate ${myTurn ? 'plate--active' : ''} ${winners.has(mySeat) ? 'plate--win' : ''}`}>
+          <div className={`plate ${state.out[mySeat] ? 'is-out' : ''} ${myTurn ? 'plate--active' : ''} ${winners.has(mySeat) ? 'plate--win' : ''}`}>
             <span data-seat={mySeat} className={`avatar ${state.turn === mySeat && state.phase === 'betting' ? 'avatar--turn' : ''}`}>
               <SeatFace name={names[mySeat]} me />
             </span>
             <span className="plate__meta">
               <span className="plate__name">{names[mySeat]}</span>
               <span className="plate__stat pk-stack">
-                <i className="chip3d chip3d--100 chip3d--mini" aria-hidden="true" /> {formatNumber(state.stacks[mySeat], lang)}
+                <i className="chip3d chip3d--100 chip3d--mini" aria-hidden="true" /> {num(stackOf(mySeat))}
               </span>
             </span>
+            {state.dealer === mySeat && <span className="pk-dealer">D</span>}
           </div>
           <div className={`pk-hole ${state.folded[mySeat] ? 'is-folded' : ''}`}>
             {myCards.map((c, i) => (
@@ -234,14 +297,49 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
                 <PlayingCard card={c} />
               </div>
             ))}
-            {myHandName && !state.folded[mySeat] && <span className="pk-handname">{t(`poker.hand.${myHandName}`)}</span>}
           </div>
           {autopilot && <AutoPilot {...autopilot} />}
         </div>
-        <p className={`pk-status ${myTurn ? 'is-on' : ''}`}>{status}</p>
-        {state.phase === 'betting' && !state.out[mySeat] && !state.folded[mySeat] && (
+        {ended && main ? (
+          <div key={`r${state.handNo}`} className={`pk-result ${iWon ? 'is-me' : ''}`} role="status">
+            <b>
+              {title}
+              <em>+{num(main.winners.length > 1 ? Math.floor(main.amount / main.winners.length) : main.amount)}</em>
+            </b>
+            <span>
+              {main.hand && <i className="pk-handname">{t(`poker.hand.${main.hand}`)}</i>}
+              {payout!.pots.slice(1).map((p, i) => (
+                <small key={i}>{t('poker.sidePot', { name: p.winners.map((w) => names[w]).join(', '), n: num(p.amount) })}</small>
+              ))}
+              {myNet < 0 && <small>{t('poker.lostHand', { n: num(-myNet) })}</small>}
+            </span>
+          </div>
+        ) : (
+          <div className="pk-line">
+            {state.bets[mySeat] > 0 && (
+              <span className="pk-bet">
+                <ChipStack amount={state.bets[mySeat]} />
+                <b>{num(state.bets[mySeat])}</b>
+              </span>
+            )}
+            {myHandName && (state.board.length > 0 || myHandName === 'pair') && <span className="pk-handname">{t(`poker.hand.${myHandName}`)}</span>}
+            {status && <p className={`pk-status ${myTurn && !autopilot?.on ? 'is-on' : ''} ${shout ? 'is-shout' : ''}`}>{status}</p>}
+          </div>
+        )}
+        {canStillAct && (
           <div className={`pk-actions ${myTurn ? '' : 'is-wait'}`}>
-            {raising && myTurn && L.canRaise ? (
+            {askAllIn && myTurn ? (
+              <div className="pk-ask" role="alertdialog">
+                <p>{t('poker.allInAsk', { n: num(state.stacks[mySeat]) })}</p>
+                <button className="pkbtn pkbtn--ghost" onClick={() => setAskAllIn(false)}>
+                  {t('common.cancel')}
+                </button>
+                <button className="pkbtn pkbtn--allin" onClick={goAllIn}>
+                  All-In
+                  <small>{num(state.stacks[mySeat])}</small>
+                </button>
+              </div>
+            ) : raising && myTurn && L.canRaise ? (
               <div className="pk-raise">
                 <div className="pk-raise__top">
                   <button className="pk-quick" onClick={() => setRaiseTo(potRaise(0.5))}>
@@ -253,7 +351,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
                   <button className="pk-quick" onClick={() => setRaiseTo(Math.max(L.minTo, Math.min(L.maxTo, state.bb * 3 + state.currentBet)))}>
                     3×BB
                   </button>
-                  <b className="pk-raise__val">{formatNumber(raiseTo, lang)}</b>
+                  <b className="pk-raise__val">{num(raiseTo)}</b>
                 </div>
                 <input
                   className="pk-slider"
@@ -262,7 +360,10 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
                   max={L.maxTo}
                   step={step}
                   value={raiseTo}
-                  onChange={(e) => setRaiseTo(Math.min(L.maxTo, Math.max(L.minTo, Number(e.target.value))))}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setRaiseTo(v > L.maxTo - step ? L.maxTo : Math.max(L.minTo, v)); // sona gelince tam All-In
+                  }}
                   aria-label={t('poker.raise')}
                   style={{ ['--p' as string]: `${((raiseTo - L.minTo) / Math.max(1, L.maxTo - L.minTo)) * 100}%` }}
                 />
@@ -270,8 +371,8 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
                   <button className="pkbtn pkbtn--ghost" onClick={() => setRaising(false)}>
                     {t('common.cancel')}
                   </button>
-                  <button className="pkbtn pkbtn--raise" onClick={() => onAction(raiseTo >= L.maxTo ? 'allin' : 'raise', raiseTo)}>
-                    {t('poker.raiseTo', { n: formatCompact(raiseTo, lang) })}
+                  <button className={`pkbtn ${raiseTo >= L.maxTo ? 'pkbtn--allin' : 'pkbtn--raise'}`} onClick={() => onAction(raiseTo >= L.maxTo ? 'allin' : 'raise', raiseTo)}>
+                    {raiseTo >= L.maxTo ? `All-In ${num(raiseTo)}` : t('poker.raiseTo', { n: num(raiseTo) })}
                   </button>
                 </div>
               </div>
@@ -285,22 +386,29 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
                     {t('poker.check')}
                   </button>
                 ) : (
-                  <button className="pkbtn pkbtn--call" disabled={!myTurn} onClick={() => onAction('call')}>
-                    {t('poker.call')}
-                    <small>{formatCompact(L.toCall, lang)}</small>
+                  L.toCall < state.stacks[mySeat] && (
+                    <button className="pkbtn pkbtn--call" disabled={!myTurn} onClick={() => onAction('call')}>
+                      {t('poker.call')}
+                      <small>{num(L.toCall)}</small>
+                    </button>
+                  )
+                )}
+                {L.canRaise && L.minTo < L.maxTo && (
+                  <button className="pkbtn pkbtn--raise" disabled={!myTurn} onClick={() => (setRaiseTo(L.minTo), setRaising(true))}>
+                    {L.canCheck ? t('poker.bet') : t('poker.raise')}
                   </button>
                 )}
-                <button className="pkbtn pkbtn--raise" disabled={!myTurn || !L.canRaise || L.minTo >= L.maxTo} onClick={() => (setRaiseTo(L.minTo), setRaising(true))}>
-                  {L.canCheck ? t('poker.bet') : t('poker.raise')}
-                </button>
-                <button className="pkbtn pkbtn--allin" disabled={!myTurn} onClick={() => onAction('allin')}>
-                  All-In
-                </button>
+                {(L.canRaise || L.toCall >= state.stacks[mySeat]) && (
+                  <button className="pkbtn pkbtn--allin" disabled={!myTurn} onClick={() => setAskAllIn(true)}>
+                    All-In
+                    <small>{num(state.stacks[mySeat])}</small>
+                  </button>
+                )}
               </>
             )}
           </div>
         )}
-        {state.phase === 'handOver' && onNextHand && (
+        {state.phase === 'handOver' && !hold && onNextHand && (
           <div className="pk-actions">
             <button className="pkbtn pkbtn--raise pkbtn--wide" onClick={onNextHand}>
               {t('pisti.nextHand')}
@@ -309,9 +417,8 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
         )}
       </section>
 
-      {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
-      {state.phase === 'gameOver' && state.winner !== null && <WinFx win={state.winner === mySeat} />}
-      {state.phase === 'gameOver' && (
+      {state.phase === 'gameOver' && !hold && state.winner !== null && <WinFx win={state.winner === mySeat} />}
+      {state.phase === 'gameOver' && !hold && (
         <Modal title={t('pisti.gameOver')}>
           <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner ?? 0] })}</p>
           <table className="scoretable">
@@ -322,9 +429,10 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
                 .map((r, k) => (
                   <tr key={r.i} className={k === 0 ? 'scoretable__total' : ''}>
                     <td>
-                      {k + 1}. {r.n}
+                      {r.v > 0 ? `${k + 1}. ` : ''}
+                      {r.n}
                     </td>
-                    <td>{formatNumber(r.v, lang)}</td>
+                    <td>{r.v > 0 ? num(r.v) : <span className="pk-gone">{t('poker.out')}</span>}</td>
                   </tr>
                 ))}
             </tbody>
@@ -334,7 +442,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
             <button className="btn btn--ghost" onClick={onExit}>
               {onRestart ? t('common.backToMenu') : t('online.backToLobby')}
             </button>
-            {state.winner === mySeat && <ShareMoment info={{ game: 'poker', won: true, headline: t('share.iWon'), detail: formatNumber(state.stacks[mySeat], lang) }} />}
+            {state.winner === mySeat && <ShareMoment info={{ game: 'poker', won: true, headline: t('share.iWon'), detail: num(state.stacks[mySeat]) }} />}
             {onRestart && (
               <button className="btn" onClick={onRestart}>
                 {t('pisti.playAgain')}
@@ -346,19 +454,23 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
 
       {showHelp && (
         <Modal title={t('poker.rulesTitle')} onClose={() => setShowHelp(false)}>
+          <h4 className="pk-ranks__title">{t('poker.ranksTitle')}</h4>
+          <ol className="pk-ranks">
+            {RANKS.map((r) => (
+              <li key={r.hand}>
+                <MiniHand cards={r.cards} k={r.key} />
+                <span>
+                  <b>{t(`poker.hand.${r.hand}`)}</b>
+                  <small>{t(`poker.handDesc.${r.hand}`)}</small>
+                </span>
+              </li>
+            ))}
+          </ol>
           <ul className="rules">
             {(t('poker.rules', { returnObjects: true }) as string[]).map((r, i) => (
               <li key={i}>{r}</li>
             ))}
           </ul>
-          <h4 className="pk-ranks__title">{t('poker.ranksTitle')}</h4>
-          <ol className="pk-ranks">
-            {(['royal', 'straightFlush', 'quads', 'full', 'flush', 'straight', 'trips', 'twoPair', 'pair', 'high'] as const).map((h) => (
-              <li key={h}>
-                <b>{t(`poker.hand.${h}`)}</b> <span>{t(`poker.handDesc.${h}`)}</span>
-              </li>
-            ))}
-          </ol>
           <div className="modal__actions">
             <button className="btn" onClick={() => setShowHelp(false)}>
               {t('common.gotIt')}
@@ -392,14 +504,14 @@ function bestName(cards: Card[]) {
   return bestHand(cards).name;
 }
 
-function PSeat({ seat, at, name, bot, state, cards, win, bestIds, lang }: { seat: number; at: string; name: string; bot: boolean; state: PokerState; cards: Card[] | null; win: boolean; bestIds: Set<string>; lang: string }) {
+function PSeat({ seat, at, name, bot, state, stack, hand, cards, win, bestIds, lang }: { seat: number; at: string; name: string; bot: boolean; state: PokerState; stack: number; hand: HandName | null; cards: Card[] | null; win: boolean; bestIds: Set<string>; lang: string }) {
   const { t } = useTranslation();
   const active = state.phase === 'betting' && state.turn === seat;
-  const act = state.lastAction[seat];
+  const act = state.out[seat] ? null : state.folded[seat] ? 'fold' : state.phase === 'betting' ? state.lastAction[seat] : null;
   const out = state.out[seat];
   const n = state.hole[seat]?.length ?? 0;
   return (
-    <div className={`pk-seat pk-seat--${at} ${state.folded[seat] ? 'is-folded' : ''} ${out ? 'is-out' : ''} ${win ? 'is-win' : ''}`}>
+    <div className={`pk-seat pk-seat--${at} ${state.folded[seat] ? 'is-folded' : ''} ${out ? 'is-out' : ''} ${win ? 'is-win' : ''} ${cards ? 'is-shown' : ''}`}>
       <div className="pk-seat__cards">
         {!out &&
           !state.folded[seat] &&
@@ -422,14 +534,17 @@ function PSeat({ seat, at, name, bot, state, cards, win, bestIds, lang }: { seat
         <span className="plate__meta">
           <span className="plate__name">
             {name}
+          </span>
+          <span className="plate__stat pk-stack">
+            <span>{out ? t('poker.out') : formatNumber(stack, lang)}</span>
             {bot && <em className="botbadge">{t('common.bot')}</em>}
           </span>
-          <span className="plate__stat pk-stack">{out ? t('poker.out') : formatNumber(state.stacks[seat], lang)}</span>
         </span>
-      </div>
-      {act && state.phase === 'betting' && <span className={`pk-act pk-act--${act}`}>{t(`poker.act.${act}`)}</span>}
-      <div className="pk-seat__bet">
         {state.dealer === seat && <span className="pk-dealer">D</span>}
+      </div>
+      {act && <span className={`pk-act pk-act--${act}`}>{t(`poker.act.${act}`)}</span>}
+      {hand && <span className={`pk-act pk-act--hand ${win ? 'is-win' : ''}`}>{t(`poker.hand.${hand}`)}</span>}
+      <div className="pk-seat__bet">
         {state.bets[seat] > 0 && (
           <span className="pk-bet">
             <ChipStack amount={state.bets[seat]} />
