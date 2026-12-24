@@ -4,27 +4,25 @@
 **Ludora** — Latince *ludus* ("oyun") kökünden. Her dilde aynı okunur: **lu-DO-ra**.
 Slogan: **Play Together** (Türkçe: *Birlikte Oyna*).
 
-## Logo fikri
-Yeşil çuha zemin üzerinde iki iskambil kartı ve bir zar.
-Öndeki krem kartın "değeri" Ludora'nın **L** harfidir (ortada büyük L, köşelerde küçük L + karo).
-Arkada mercan renkli desenli kart sırtı, önde beşli zar.
-Mesaj: kart ve masa oyunlarının buluştuğu sosyal oyun salonu.
+## Logo
+Lacivert ve altın tonlarında yuvarlak amblem: ortada kalkan içinde zar ve as kartı, altında **LUDORA** yazısı.
 
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `ludora-icon.svg` | Ana uygulama ikonu (kare, köşesiz; mağaza kendi köşe yuvarlamasını uygular) |
-| `ludora-logo.svg` | Yatay logo (ikon + yazı) |
-| `png/ludora-icon-512.png` | Pi Developer Portal'a yüklenecek ikon |
-| `png/ludora-icon-1024.png` | Yüksek çözünürlüklü ikon |
-| `png/ludora-logo-1200x400.png` | Tanıtım görselleri, sunum, hackathon başvurusu |
+| `public/ludora-logo.png`, `.webp` | Ana amblem, şeffaf zemin (uygulama içi) |
+| `public/ludora-share-logo.png` | Bağlantı paylaşım görseli |
+| `public/ludora-icon-192.png`, `ludora-icon-512.png` | Telefon ana ekran ikonu |
+| `public/ludora-icon-maskable.png` | Android yuvarlak/kırpılan ikon |
+| `public/ludora-favicon.png` | Tarayıcı sekmesi ikonu |
+| `design-src/pi/logo-1024.png` | Pi Developer Portal'a yüklenecek logo |
 
 ## Renkler
 | Ad | Kod | Kullanım |
 |---|---|---|
 | Çuha Yeşili | `#1F7A64` | Ana renk, arka plan geçişi |
 | Gece Yeşili | `#0D3B34` | Koyu zemin |
-| Krem | `#F6EBD9` | Logo yazısı, masa kenarı |
+| Krem | `#F6EBD9` | Masa kenarı |
 | Mercan | `#F2795B` | Vurgu rengi, butonlar |
 
 ## Pi kuralı (önemli)
@@ -35,4 +33,3 @@ Kaynak: https://pi-apps.github.io/community-developer-guide/docs/gettingStarted/
 ## Yayından önce yapılacaklar
 - TÜRKPATENT ve WIPO marka aramaları
 - Alan adı kontrolü (ör. ludora.app, playludora.com) — alan adı "pi" ile başlamamalı
-- Yazı tipi: logo yazısı şu an sistem fontuyla çiziliyor; nihai sürümde yazı vektöre (path) çevrilecek

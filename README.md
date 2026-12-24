@@ -146,4 +146,4 @@ Hazırlık: Telefon A ve Telefon B'de uygulamayı açın, iki farklı takma ad s
 - `supabase/functions/game/` — sunucu: `index.ts` (masalar), `social.ts`, `progress.ts`, `shop.ts` (Pi, hediye, VIP, reklam), `community.ts` (kulüp, turnuva), `admin.ts`, `ai.ts`
 - `src/screens/`, `src/social/`, `src/shop/`, `src/progress/`, `src/online/`, `src/shell/` — ekranlar
 - `scripts/` — kurulum, göç, test ve çeviri betikleri
-- `brand/` — logo ve marka rehberi
+- `brand/` — marka rehberi
