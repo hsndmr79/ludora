@@ -12,10 +12,10 @@ import { preloadClassic } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
-import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useTurnClock, WinFx } from '../../ui/Celebrate';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
-import { canPass, highestBid, legalCards, MAX_BID, minBid, PLAYERS, type BatakState, type TrickCard } from './engine';
+import { canPass, highestBid, legalCards, MAX_BID, minBid, PLAYERS, trickWinner, type BatakState, type TrickCard } from './engine';
 import '../pisti/pisti.css';
 import './batak.css';
 
@@ -50,7 +50,10 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
   const [now, setNow] = useState(() => Date.now());
   /** Masada gosterimi biten (kazanana kaymis) elin hamle numarasi. */
   const [doneTrick, setDoneTrick] = useState<number | null>(null);
-  const [moment, setMoment] = useState<{ k: number; text: string; tone: 'gold' | 'red' | 'green' } | null>(null);
+  /** Koz yeni secildi: kisa not (kartlari ortmeyen yerde). */
+  const [trumpNote, setTrumpNote] = useState(false);
+  /** Atilamayan karta dokununca yonlendirme satiri sallanir. */
+  const [nudge, setNudge] = useState(0);
   const disp = (seat: number) => (seat - mySeat + PLAYERS) % PLAYERS;
   const pos = (seat: number) => POS[disp(seat)];
 
@@ -72,8 +75,13 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
     seen.current = state.moves;
     setSelected(null);
     const ev = state.lastEvent;
-    if (ev?.type === 'trump' && ev.suit) setMoment({ k: state.moves, text: `${t('batak.trump')}: ${t(`batak.suit.${ev.suit}`)}`, tone: 'gold' });
+    if (ev?.type === 'trump' && ev.suit) setTrumpNote(true);
   }, [state.moves]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!trumpNote) return;
+    const id = window.setTimeout(() => setTrumpNote(false), 2600);
+    return () => window.clearTimeout(id);
+  }, [trumpNote]);
   // Biten el ayni cizimde dogrudan durumdan okunur (arada bos kare olmasin: yoksa kartlar bastan canlanir).
   // Kartlar kisa sure masada kalir, sonra kazanana kayar; yeni el baslayinca zaten kalkar.
   const shownTrick: { cards: TrickCard[]; winner: number; key: number } | null =
@@ -90,32 +98,47 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
   const legal = useMemo(() => new Set(playing && myTurn ? legalCards(state, mySeat).map((c) => c.id) : []), [state, mySeat, myTurn, playing]);
   const myHand = state.hands[mySeat] ?? [];
   const onCardTap = (c: Card) => {
-    if (!playing || !myTurn || !legal.has(c.id)) return;
+    if (!playing || !myTurn) return;
+    if (!legal.has(c.id)) {
+      setNudge((n) => n + 1);
+      return;
+    }
     if (selected === c.id) {
       setSelected(null);
       onPlay(c.id);
     } else setSelected(c.id);
   };
 
-  const bidderName = state.bidder !== null ? names[state.bidder] : null;
-  const sec = secondsLeft !== null ? ` · ${secondsLeft} ${t('online.sec')}` : '';
+  const suitName = (x: Suit) => t(`batak.suit.${x}`);
+  /** Elimdeki bazi kartlar atilamiyorsa nedeni. */
+  const why = (() => {
+    if (!playing || !myTurn || legal.size === myHand.length) return null;
+    if (!state.trick.length) return t('batak.locked');
+    const led = state.trick[0].card.suit;
+    const trump = state.trump;
+    if (myHand.some((c) => c.suit === led)) {
+      const top = trickWinner(state.trick, trump)!.card;
+      const all = myHand.filter((c) => c.suit === led).length;
+      return t(top.suit === led && legal.size < all ? 'batak.beat' : 'batak.follow', { suit: suitName(led) });
+    }
+    return trump ? t('batak.cut', { led: suitName(led), suit: suitName(trump) }) : null;
+  })();
   const hint = (() => {
     if (state.phase === 'handOver' || state.phase === 'gameOver') return '';
-    if (state.turn !== mySeat) {
-      const w = state.phase === 'bid' ? 'batak.waitBid' : state.phase === 'trump' ? 'batak.waitTrump' : 'batak.waiting';
-      return t(w, { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
-    }
-    if (state.phase === 'bid') return t('batak.yourBid') + sec;
-    if (state.phase === 'trump') return t('batak.pickTrump') + sec;
-    return (selected ? t('pisti.tapAgain') : t('pisti.yourTurn')) + sec;
+    if (autopilot?.on) return t('autopilot.playing');
+    if (state.turn !== mySeat) return t(state.phase === 'bid' ? 'batak.waitBid' : state.phase === 'trump' ? 'batak.waitTrump' : 'batak.waiting', { name: names[state.turn] });
+    // Ihale ve koz panelinin kendi basligi var
+    if (state.phase !== 'play') return '';
+    return selected ? t('pisti.tapAgain') : (why ?? t('pisti.yourTurn'));
   })();
 
   const trick = state.trick.length ? state.trick : (shownTrick?.cards ?? []);
   const sweepTo = !state.trick.length && shownTrick ? pos(shownTrick.winner) : null;
   const last = state.lastHand;
+  const lead = highestBid(state);
 
   return (
-    <div className="pisti pisti--p4 batak">
+    <div className="pisti pisti--p4 batak batak--duz">
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -124,13 +147,6 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
         </button>
         <div className="gbar__scores">
           <div className="gbar__target">{t('batak.handOf', { n: state.handNo, total: state.config.hands })}</div>
-          {state.bidder !== null && (
-            <div className="bcontract">
-              <span>{bidderName}</span>
-              <b>{state.bid}</b>
-              {state.trump && <SuitMark suit={state.trump} size={16} />}
-            </div>
-          )}
         </div>
         <button className="iconbtn" onClick={() => setShowHelp(true)} aria-label={t('common.howToPlay')}>
           ?
@@ -149,6 +165,11 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
               <div className="btrump" title={t('batak.trump')}>
                 <SuitMark suit={state.trump} size={26} />
                 <small>{t('batak.trump')}</small>
+                {state.bidder !== null && (
+                  <span className="btrump__bid">
+                    <span>{names[state.bidder]}</span> <b>{state.bid}</b>
+                  </span>
+                )}
               </div>
             )}
             {/* Ayni kutu kalir (yeniden olusturulmaz): onceki 3 kart tekrar "atilmis" gibi canlanmasin; sadece toplanma eklenir */}
@@ -161,8 +182,22 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
             </div>
             {state.phase === 'bid' && (
               <div className="bbids" aria-live="polite">
-                {highestBid(state) > 0 ? t('batak.highBid', { n: highestBid(state) }) : t('batak.noBidYet')}
+                {lead > 0 ? t('batak.highBid', { n: lead }) : t('batak.noBidYet')}
               </div>
+            )}
+            {/* Kisa notlar: ortadaki kartlarin saginda, hicbir karti ortmez */}
+            {sweepTo && shownTrick ? (
+              <div key={`t${shownTrick.key}`} className={`bnote ${shownTrick.winner === mySeat ? 'bnote--me' : ''}`} role="status">
+                {shownTrick.winner === mySeat ? t('batak.tookMe') : t('batak.took', { name: names[shownTrick.winner] })}
+              </div>
+            ) : (
+              trumpNote &&
+              state.trump && (
+                <div className="bnote" role="status">
+                  <SuitMark suit={state.trump} size={20} />
+                  {t('batak.trump')}: {suitName(state.trump)}
+                </div>
+              )
             )}
           </div>
         </div>
@@ -178,17 +213,14 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
             </span>
             <span className="plate__meta">
               <span className="plate__name">{names[mySeat]}</span>
-              <span className="plate__stat">
-                {t('batak.pts', { n: state.scores[mySeat] })} · {t('batak.tricksN', { n: state.tricks[mySeat] })}
-                {state.bidder === mySeat ? ` / ${state.bid}` : ''}
-              </span>
+              <Stats state={state} seat={mySeat} t={t} />
             </span>
           </div>
           {autopilot && <AutoPilot {...autopilot} />}
           <TeaGlass />
-          <span className={`me__hint ${myTurn && state.phase !== 'handOver' && state.phase !== 'gameOver' ? 'me__hint--on' : ''}`}>{hint}</span>
+          <span key={nudge} className={`me__hint ${nudge ? 'is-nudge' : ''} ${myTurn && !autopilot?.on && state.phase !== 'handOver' && state.phase !== 'gameOver' ? 'me__hint--on' : ''}`}>{hint}</span>
         </div>
-        <div className="hand bhand" style={{ ['--n' as string]: myHand.length }}>
+        <div className={`hand bhand ${state.phase === 'bid' ? 'is-deal' : ''}`} style={{ ['--n' as string]: myHand.length }}>
           {myHand.map((c, i) => {
             const mid = (myHand.length - 1) / 2;
             const ok = legal.has(c.id);
@@ -208,12 +240,13 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
         </div>
       </section>
 
-      {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
       {state.phase === 'gameOver' && state.winner !== null && <WinFx win={state.winner === mySeat} />}
       {(state.phase === 'handOver' || state.phase === 'gameOver') && last && (
         <Modal title={state.phase === 'gameOver' ? t('pisti.gameOver') : t('pisti.handOver', { n: state.handNo })}>
           <p className={`result ${last.made ? 'result--win' : 'result--lose'}`}>
-            {last.made ? t('batak.made', { name: names[last.bidder], n: last.bid }) : t('batak.sank', { name: names[last.bidder], n: last.bid })}
+            {last.bidder === mySeat
+              ? t(last.made ? 'batak.madeMe' : 'batak.sankMe', { n: last.bid })
+              : t(last.made ? 'batak.made' : 'batak.sank', { name: names[last.bidder], n: last.bid })}
           </p>
           <table className="scoretable btable">
             <thead>
@@ -322,19 +355,10 @@ function BSeat({ seat, pos, state, name, bot, t }: { seat: number; pos: Pos; sta
             {name}
             {bot && <em className="botbadge">{t('common.bot')}</em>}
           </span>
-          <span className="plate__stat bstat">
-            <span>{t('batak.pts', { n: state.scores[seat] })}</span>
-            <span className="bstat__tricks">{t('batak.tricksN', { n: state.tricks[seat] })}</span>
-          </span>
+          <Stats state={state} seat={seat} t={t} />
         </span>
       </div>
       {state.phase === 'bid' && bid !== null && <span className={`bbubble ${bid === 0 ? 'is-pass' : ''}`}>{bid === 0 ? t('batak.pass') : bid}</span>}
-      {state.bidder === seat && state.phase !== 'bid' && (
-        <span className="bbubble is-bidder">
-          {state.bid}
-          {state.trump && <SuitMark suit={state.trump} size={12} />}
-        </span>
-      )}
       <div className="seat__row">
         <div className="seat__hand">
           {Array.from({ length: Math.min(cards, 13) }, (_, i) => (
@@ -346,12 +370,32 @@ function BSeat({ seat, pos, state, name, bot, t }: { seat: number; pos: Pos; sta
   );
 }
 
+/** Puan ve alinan el; ihaleyi alanda hedefle birlikte (3/5). */
+function Stats({ state, seat, t }: { state: BatakState; seat: number; t: T }) {
+  const owner = state.bidder === seat;
+  return (
+    <span className="plate__stat bstat">
+      <span>{t('batak.pts', { n: state.scores[seat] })}</span>
+      {state.phase !== 'bid' && (
+        <span className={`bstat__tricks ${owner ? 'is-bidder' : ''}`}>
+          <small>{t('batak.colTricks')}</small>
+          <b>
+            {state.tricks[seat]}
+            {owner ? `/${state.bid}` : ''}
+          </b>
+        </span>
+      )}
+    </span>
+  );
+}
+
 function BidPanel({ state, seat, onBid, t }: { state: BatakState; seat: number; onBid: (n: number) => void; t: T }) {
   const min = minBid(state);
   const opts = Array.from({ length: MAX_BID - 4 }, (_, i) => i + 5);
   return (
     <div className="bpanel" role="dialog" aria-label={t('batak.bidTitle')}>
       <strong className="bpanel__title">{t('batak.bidTitle')}</strong>
+      {canPass(state, seat) && <small className="bpanel__note">{highestBid(state) > 0 ? t('batak.highBid', { n: highestBid(state) }) : t('batak.noBidYet')}</small>}
       <div className="bpanel__grid">
         {opts.map((n) => (
           <button key={n} className="bpanel__num" disabled={n < min} onClick={() => onBid(n)}>
