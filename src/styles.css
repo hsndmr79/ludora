@@ -71,7 +71,7 @@ body {
   position: relative;
   width: min(300px, 70vw);
   height: 6px;
-  margin-top: 74px;
+  margin-top: 92px;
   border-radius: 99px;
   background: rgba(246, 235, 217, 0.15);
   direction: ltr;
@@ -117,6 +117,21 @@ body {
   background: rgba(10, 40, 35, 0.7);
   color: var(--cream);
   font: inherit;
+}
+
+/* Cizginin ucunda kosan cocuk: 16 kare yan yana (design-src/kosan-cocuk ile cizildi) */
+.splash__kid {
+  position: absolute;
+  right: -36px;
+  bottom: 2px;
+  width: 72px;
+  height: 90px;
+  background: url('/kosan-cocuk.webp') 0 0 / 1600% 100% no-repeat;
+  animation: splash-run 0.62s steps(16) infinite;
+}
+
+@keyframes splash-run {
+  to { background-position: 106.6667% 0; }
 }
 
 @keyframes splash-fill {
@@ -960,7 +975,7 @@ body {
 
 /* Yeni amblem: acilis ekrani ve ust kosedeki kucuk logo */
 .splash__name:has(.splash__logo) { margin: 0 0 10px; line-height: 0; }
-.splash__logo { display: block; width: min(64vw, 260px, max(96px, calc(var(--gh) - 196px))); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.splash__logo { display: block; width: min(64vw, 260px, max(96px, calc(var(--gh) - 212px))); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .home__logo { border-radius: 0; box-shadow: none; flex: none; object-fit: contain; }
 
 /* Gemini arayuz simgeleri */

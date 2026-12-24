@@ -27,7 +27,6 @@ import { BugButton } from './debug/BugButton';
 import { ErrorBoundary } from './debug/ErrorBoundary';
 import { setScreen } from './debug/trail';
 import { GameOrientation } from './ui/GameOrientation';
-import { RunningKid } from './ui/RunningKid';
 
 // Her oyun ve buyuk ekran ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
@@ -300,7 +299,7 @@ function Splash() {
       <p className="splash__tagline">{t('app.tagline')}</p>
       <div className="splash__loader" role="progressbar" aria-label={t('app.preparing')}>
         <div className="splash__fill">
-          <RunningKid />
+          <i className="splash__kid" />
         </div>
       </div>
       <p className="splash__status">{t('app.preparing')}</p>
