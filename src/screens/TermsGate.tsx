@@ -1,11 +1,13 @@
 // Ilk giris: Kullanim Sartlari ve Gizlilik Politikasi onaylanmadan oynanamaz. 18+ bilgisi.
 import { BrandLogo } from '../ui/BrandLogo';
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../net/supabase';
 import { useProfile } from '../net/profile';
-import { LegalScreen, type LegalPage } from './LegalScreen';
+import type { LegalPage } from '../legal/titles';
 import type { Route } from '../App';
+
+const LegalScreen = lazy(() => import('./LegalScreen'));
 
 export function TermsGate({ onOpen, legalRoute, onBack }: { onOpen: (p: LegalPage) => void; legalRoute: Extract<Route, { name: 'legal' }> | null; onBack: () => void }) {
   const { t } = useTranslation();

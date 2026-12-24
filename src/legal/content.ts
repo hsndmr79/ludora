@@ -2,7 +2,9 @@
 // Koseli parantezli alanlar ([...]) proje sahibi tarafindan doldurulmalidir.
 // Turkce ve Ingilizce tam metin; diger dillerde Ingilizce metin gosterilir (cevirisi eklenebilir: LEGAL[lang]).
 
-export type LegalPage = 'privacy' | 'terms' | 'kvkk' | 'community' | 'deletion';
+import { LEGAL_TITLES, type LegalPage } from './titles';
+
+export type { LegalPage };
 export interface LegalDoc {
   title: string;
   updated: string;
@@ -13,7 +15,7 @@ const UPDATED = '2026-12-02';
 
 const tr: Record<LegalPage, LegalDoc> = {
   privacy: {
-    title: 'Gizlilik Politikası',
+    title: LEGAL_TITLES.tr.privacy,
     updated: UPDATED,
     sections: [
       { h: 'Kapsam', p: ['Bu politika Ludora oyun salonunu (Pi Browser ve web) kullanırken hangi verilerin toplandığını, neden toplandığını, nerede ve ne kadar süre saklandığını ve haklarınızı açıklar. Ludora yalnızca 18 yaş ve üzeri kullanıcılar içindir.'] },
@@ -45,7 +47,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   terms: {
-    title: 'Kullanım Şartları',
+    title: LEGAL_TITLES.tr.terms,
     updated: UPDATED,
     sections: [
       { h: 'Kabul ve yaş sınırı', p: ['Ludora’yı kullanarak bu şartları kabul edersiniz. Uygulama yalnızca 18 yaş ve üzeri kullanıcılar içindir. Giriş Pi Network hesabı ile yapılır; yaş doğrulaması Pi Network’ün kendi süreçlerine bağlıdır. 18 yaşından küçük olduğu somut delille anlaşılan hesaplar kapatılır.'] },
@@ -67,7 +69,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   kvkk: {
-    title: 'KVKK Aydınlatma Metni',
+    title: LEGAL_TITLES.tr.kvkk,
     updated: UPDATED,
     sections: [
       { h: 'Veri sorumlusu', p: ['6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, seyirevihasan@gmail.com.'] },
@@ -80,7 +82,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   community: {
-    title: 'Topluluk Kuralları',
+    title: LEGAL_TITLES.tr.community,
     updated: UPDATED,
     sections: [
       { h: 'Temel ilke', p: ['Ludora dünyanın her yerinden yetişkin Pi kullanıcılarının birlikte oynadığı saygılı bir salondur. Yalnızca 18 yaş ve üzeri kullanıcılar katılabilir.'] },
@@ -93,7 +95,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   deletion: {
-    title: 'Hesap ve Veri Silme',
+    title: LEGAL_TITLES.tr.deletion,
     updated: UPDATED,
     sections: [
       { h: 'Nasıl silinir?', p: ['Ayarlar > Hesap > “Hesabımı sil” ile silme talebi oluşturabilirsiniz. Talep 30 gün içinde işleme alınır; bu süre içinde vazgeçebilirsiniz.'] },
@@ -106,7 +108,7 @@ const tr: Record<LegalPage, LegalDoc> = {
 
 const en: Record<LegalPage, LegalDoc> = {
   privacy: {
-    title: 'Privacy Policy',
+    title: LEGAL_TITLES.en.privacy,
     updated: UPDATED,
     sections: [
       { h: 'Scope', p: ['This policy explains what data the Ludora game hall (Pi Browser and web) collects, why, where and for how long it is stored, and your rights. Ludora is for users aged 18 and over only.'] },
@@ -132,7 +134,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   terms: {
-    title: 'Terms of Use',
+    title: LEGAL_TITLES.en.terms,
     updated: UPDATED,
     sections: [
       { h: 'Acceptance and age limit', p: ['By using Ludora you accept these terms. The app is for users aged 18 and over only. Sign-in is with a Pi Network account; age verification relies on Pi Network’s own processes. Accounts shown by concrete evidence to belong to minors are closed.'] },
@@ -154,7 +156,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   kvkk: {
-    title: 'KVKK Information Notice (Türkiye)',
+    title: LEGAL_TITLES.en.kvkk,
     updated: UPDATED,
     sections: [
       { h: 'Data controller', p: ['Under Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, Türkiye, seyirevihasan@gmail.com.'] },
@@ -167,7 +169,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   community: {
-    title: 'Community Guidelines',
+    title: LEGAL_TITLES.en.community,
     updated: UPDATED,
     sections: [
       { h: 'Core principle', p: ['Ludora is a respectful hall where adult Pi users from all over the world play together. Only users aged 18+ may join.'] },
@@ -180,7 +182,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   deletion: {
-    title: 'Account and Data Deletion',
+    title: LEGAL_TITLES.en.deletion,
     updated: UPDATED,
     sections: [
       { h: 'How to delete', p: ['Go to Settings > Account > “Delete my account” to submit a request. It is processed within 30 days and you can cancel it during that time.'] },

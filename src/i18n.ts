@@ -1,10 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import tr from './locales/tr.json';
-import en from './locales/en.json';
 
 // Yeni dil eklemek: src/locales altina <kod>.json ekle ve LANGS listesine yaz. Baska bir sey gerekmez.
-// Turkce ve Ingilizce hemen yuklenir; diger diller secildiginde ayri dosya olarak indirilir (ilk acilis hizli).
+// Acilista yalnizca oyuncunun dili indirilir; diger diller secilince ayri dosya olarak gelir (ilk acilis hizli).
 export const LANGS = [
   { code: 'tr', native: 'Türkçe', flag: 'TR' },
   { code: 'en', native: 'English', flag: 'GB' },
@@ -35,7 +33,6 @@ export const LANGS = [
 ] as const;
 export type LangCode = (typeof LANGS)[number]['code'];
 
-export const resources = { tr: { translation: tr }, en: { translation: en } } as const;
 const LAZY = import.meta.glob('./locales/*.json', { import: 'default' }) as Record<string, () => Promise<Record<string, unknown>>>;
 
 // Sagdan sola yazilan diller
@@ -92,14 +89,18 @@ export async function setLanguage(lng: string) {
 
 const initial = detectLang();
 i18n.use(initReactI18next).init({
-  resources,
-  lng: initial in resources ? initial : 'en',
+  resources: {},
+  lng: initial,
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
 });
-if (!(initial in resources)) setLanguage(initial);
 
-applyDocumentLang(i18n.language);
+/** Ilk dil hazir: uygulama bundan sonra cizilir. Dosya indirilemezse Ingilizce denenir. */
+export const i18nReady = ensureBundle(initial)
+  .catch(() => ensureBundle('en').then(() => i18n.changeLanguage('en')))
+  .catch(() => {})
+  .then(() => applyDocumentLang(i18n.language));
+
 i18n.on('languageChanged', (lng) => {
   applyDocumentLang(lng);
   try {

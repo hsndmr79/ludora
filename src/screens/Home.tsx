@@ -11,7 +11,7 @@ import { HomeNotice } from './HomeNotice';
 import { TopMenu } from '../shell/TopMenu';
 import { piSignIn } from '../net/pi';
 import type { Nav } from '../App';
-import { legalFor } from '../legal/content';
+import { legalTitle } from '../legal/titles';
 import { findMyTable, type MyTable } from '../online/resume';
 
 let dailyShownThisSession = false;
@@ -102,7 +102,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   return (
     <main className="home home--tabs home--main">
       <header className="home__top">
-        <img src="/ludora-logo.webp" alt="" width={48} height={48} className="home__logo" />
+        <img src="/ludora-logo-144.webp" alt="" width={48} height={48} className="home__logo" />
         <div className="home__brand">
           <strong>Ludora</strong>
           <span>{t('app.tagline')}</span>
@@ -159,7 +159,8 @@ export function Home({ deck, onDeckChange, nav }: Props) {
           height={608}
           alt={t('home.bannerAlt')}
           decoding="async"
-          fetchPriority="high"
+          /* Yatay telefonda bu resim gizli: 'lazy' olunca hic indirilmez */
+          loading="lazy"
         />
       </figure>
 
@@ -192,10 +193,10 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       )}
 
       <footer className="home__credits">
-        <nav className="home__legal" aria-label={`${legalFor(i18n.language).privacy.title} · ${legalFor(i18n.language).terms.title}`}>
+        <nav className="home__legal" aria-label={`${legalTitle(i18n.language, 'privacy')} · ${legalTitle(i18n.language, 'terms')}`}>
           {(['kvkk', 'privacy', 'terms'] as const).map((pg) => (
             <button key={pg} className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
-              {legalFor(i18n.language)[pg].title}
+              {legalTitle(i18n.language, pg)}
             </button>
           ))}
         </nav>
