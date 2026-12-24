@@ -176,7 +176,7 @@
     "matchTo": "{{n}} sayılık maç",
     "roll": "Zar at",
     "undo": "Geri al",
-    "pickChecker": "Pula dokun, sonra gideceği yere dokun. İki kez dokunursan büyük zarla oynar.",
+    "pickShort": "Pula dokun, sonra gideceği yere dokun",
     "pickTarget": "Gideceği haneye dokun",
     "botThinking": "Bot oynuyor…",
     "opening": "Açılış zarı: Sen {{me}} – Bot {{bot}}. {{who}} başlıyor!",
@@ -193,15 +193,15 @@
     "nextGame": "Sonraki oyun",
     "rulesTitle": "Tavla nasıl oynanır?",
     "rules": [
-      "Her oyuncunun 15 pulu vardır. Amaç, bütün pullarını kendi evine getirip tahtadan toplamaktır. Senin evin sağ alttaki 6 hanedir (dikey ekranda sol alt).",
+      "Her oyuncunun 15 pulu vardır. Amaç, bütün pullarını kendi evine getirip tahtadan toplamaktır. Senin evin sağ alttaki 6 hanedir.",
       "Sıran gelince zar at. Pullarını zarlardaki sayılar kadar ilerletirsin. Çift atarsan (örneğin 4-4) dört kez oynarsın.",
       "Rakibin 2 veya daha fazla pulu olan haneye (kapıya) gidemezsin.",
       "Rakibin tek pulu olan haneye gelirsen o pulu kırarsın; kırılan pul ortadaki bara gider ve tekrar oyuna girmeden sahibi başka pul oynayamaz.",
       "Zarların mümkün olduğunca hepsini kullanmak zorundasın. Sadece biri oynanabiliyorsa büyük olan oynanır.",
       "Bütün pulların evdeyken toplamaya başlarsın.",
       "Rakip hiç pul toplamadan bütün pullarını toplarsan MARS olur ve 2 sayı kazanırsın.",
-      "Seçilen sayıya (3, 5 veya 7) ilk ulaşan maçı kazanır.",
-      "Nasıl oynanır: önce oynatmak istediğin pula, sonra parlayan hedef haneye dokun. Yanlış oynadıysan \"Geri al\"a bas."
+      "Seçilen sayıya ilk ulaşan maçı kazanır.",
+      "Nasıl oynanır: önce oynatmak istediğin pula, sonra parlayan hedef haneye dokun. İki kez dokunursan büyük zarla oynar."
     ],
     "openingVs": "Açılış zarı: Sen {{me}} – {{oppName}} {{opp}}. {{who}} başlıyor!",
     "oppPass": "{{name}} oynayacak hamle bulamadı, sıra sende.",

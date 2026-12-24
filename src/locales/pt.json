@@ -176,7 +176,7 @@
     "matchTo": "Melhor de {{n}}",
     "roll": "Rolar dados",
     "undo": "Desfazer",
-    "pickChecker": "Toque em um checker, depois no alvo dele. Toque duas vezes para movê-lo com o dado maior.",
+    "pickShort": "Toque em um checker, depois no alvo dele",
     "pickTarget": "Toque no ponto para onde deseja mover",
     "botThinking": "O bot está jogando…",
     "opening": "Rolagem inicial: Você {{me}} – Bot {{bot}}. {{who}} começa!",
@@ -193,15 +193,15 @@
     "nextGame": "Próximo jogo",
     "rulesTitle": "Como jogar Tavla (backgammon)",
     "rules": [
-      "Cada jogador tem 15 checkers. Leve todos eles para o seu tabuleiro de casa e retire-os. Sua casa são os 6 pontos no canto inferior direito (canto inferior esquerdo no modo retrato).",
+      "Cada jogador tem 15 checkers. Leve todos eles para o seu tabuleiro de casa e retire-os. Sua casa são os 6 pontos no canto inferior direito.",
       "Role os dados no seu turno e mova os checkers de acordo com os números mostrados. Duplas (ex: 4-4) são jogadas quatro vezes.",
       "Você não pode pousar em um ponto com 2 ou mais checkers oponentes.",
       "Pousar em um único checker oponente o captura; ele vai para a barra e deve reentrar antes que seu dono possa mover qualquer outra coisa.",
       "Você deve usar o máximo de dados possível. Se apenas um puder ser jogado, o maior deve ser usado.",
       "Assim que todos os seus checkers estiverem em casa, você pode começar a tirá-los.",
       "Retirar todos os checkers antes que o oponente retire qualquer um é um gammon (MARS) que vale 2 pontos.",
-      "O primeiro a atingir a pontuação escolhida (3, 5 ou 7) vence a partida.",
-      "Como mover: toque em um checker e depois em um ponto de destino brilhante. Cometeu um erro? Pressione \"Desfazer\"."
+      "O primeiro a atingir a pontuação escolhida vence a partida.",
+      "Como mover: toque em um checker e depois em um ponto de destino brilhante. Toque duas vezes para movê-lo com o dado maior."
     ],
     "openingVs": "Rolagem inicial: Você {{me}} – {{oppName}} {{opp}}. {{who}} começa!",
     "oppPass": "{{name}} não tem movimentos válidos, sua vez.",

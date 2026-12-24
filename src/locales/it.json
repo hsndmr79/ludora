@@ -176,7 +176,7 @@
     "matchTo": "Partita ai {{n}}",
     "roll": "Tira i dadi",
     "undo": "Annulla",
-    "pickChecker": "Tocca un checker, poi la sua destinazione. Tocca due volte per muoverlo con il dado più grande.",
+    "pickShort": "Tocca un checker, poi la sua destinazione",
     "pickTarget": "Tocca il punto in cui muovere",
     "botThinking": "Il bot sta giocando…",
     "opening": "Tiro di apertura: Tu {{me}} – Bot {{bot}}. Inizia {{who}}!",
@@ -193,15 +193,15 @@
     "nextGame": "Prossima partita",
     "rulesTitle": "Come giocare a Tavla (backgammon)",
     "rules": [
-      "Ogni giocatore ha 15 checker. Portali tutti nella tua tavola di casa e rimuovili. La tua casa sono i 6 punti in basso a destra (in basso a sinistra in verticale).",
+      "Ogni giocatore ha 15 checker. Portali tutti nella tua tavola di casa e rimuovili. La tua casa sono i 6 punti in basso a destra.",
       "Tira i dadi nel tuo turno e muovi i checker dei numeri mostrati. I doppi (es. 4-4) si giocano quattro volte.",
       "Non puoi fermarti su un punto con 2 o più checker avversari.",
       "Fermarsi su un singolo checker avversario lo colpisce; va sulla barra e deve rientrare prima che il suo proprietario possa muovere qualsiasi altra cosa.",
       "Devi usare quanti più dadi possibile. Se se ne può giocare solo uno, bisogna usare quello più alto.",
       "Una volta che tutti i tuoi checker sono a casa, puoi iniziare a rimuoverli.",
       "Rimuovere tutti i checker prima che l'avversario ne rimuova alcuno è un gammon (MARS) che vale 2 punti.",
-      "Il primo a raggiungere il punteggio scelto (3, 5 o 7) vince l'incontro.",
-      "Come muovere: tocca un checker, poi tocca un punto bersaglio luminoso. Hai fatto un errore? Premi \"Annulla\"."
+      "Il primo a raggiungere il punteggio scelto vince l'incontro.",
+      "Come muovere: tocca un checker, poi tocca un punto bersaglio luminoso. Tocca due volte per muoverlo con il dado più grande."
     ],
     "openingVs": "Tiro di apertura: Tu {{me}} – {{oppName}} {{opp}}. Inizia {{who}}!",
     "oppPass": "{{name}} non ha mosse legali, tocca a te.",

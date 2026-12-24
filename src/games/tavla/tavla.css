@@ -23,39 +23,10 @@
   gap: 8px;
   padding: calc(8px + var(--game-safe-top)) 10px 4px;
 }
-.tavla .gbar__scores {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-}
 .tavla .gbar .iconbtn {
   background: linear-gradient(180deg, rgba(40, 30, 22, 0.9), rgba(18, 13, 10, 0.9));
   border-color: rgba(217, 174, 79, 0.35);
   color: #f3dfb4;
-}
-.tavla .scorechip {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, rgba(40, 30, 22, 0.92), rgba(16, 12, 9, 0.92));
-  border: 1px solid rgba(246, 235, 217, 0.14);
-  font-size: 13px;
-}
-.tavla .scorechip--me {
-  border-color: rgba(242, 121, 91, 0.65);
-}
-.tavla .scorechip__name {
-  color: var(--cream-dim);
-}
-.tavla .scorechip__val {
-  font-weight: 900;
-  font-size: 15px;
-  color: #fff6e6;
 }
 .tavla .gbar__target {
   padding: 3px 9px;
@@ -170,17 +141,32 @@
   cursor: pointer;
 }
 .tv-target {
-  fill: rgba(242, 121, 91, 0.42);
-  stroke: #ffb39c;
-  stroke-width: 3;
+  fill: rgba(46, 204, 113, 0.82);
+  stroke: #eafff2;
+  stroke-width: 4;
   animation: tv-blink 1s ease-in-out infinite;
   pointer-events: none;
+}
+/* Pulun konacagi yer */
+.tv-target circle {
+  fill: rgba(8, 60, 32, 0.55);
+  stroke: #ffffff;
+  stroke-width: 5;
+}
+.tv-ring {
+  fill: none;
+  stroke: #ffc93c;
+  stroke-width: 6;
+}
+.tv-ring--sel {
+  stroke: #2ecc71;
+  stroke-width: 9;
 }
 .tv-pulse {
   animation: tv-blink 1s ease-in-out infinite;
 }
 @keyframes tv-blink {
-  50% { opacity: 0.45; }
+  50% { opacity: 0.62; }
 }
 .tv-count {
   font: 900 26px system-ui, 'Segoe UI', sans-serif;
@@ -189,44 +175,54 @@
 .tv-count--0 { fill: #5a3a1c; }
 .tv-count--1 { fill: #f6ebd9; }
 
-/* Bilgi baloncugu */
-.ttoast {
+/* Bilgi satiri: tahtayla ayni olcude (en-boy --ar), sol yari, iki sira hane arasindaki bosluk */
+.tinfo {
+  --bh: min(100cqh, 100cqw / var(--ar, 1.6));
+  --bw: min(100cqw, 100cqh * var(--ar, 1.6));
   position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 10;
-  max-width: 86%;
-  padding: 10px 16px;
-  border-radius: 14px;
-  background: rgba(16, 12, 9, 0.92);
-  border: 1px solid rgba(217, 174, 79, 0.5);
-  color: #fff6e6;
-  font-weight: 700;
-  font-size: 14px;
-  text-align: center;
-  transform: translate(-50%, -50%);
-  animation: tv-toast 2.2s ease forwards;
+  left: calc(50% - var(--bw) * 0.476);
+  top: calc(50% - var(--bh) * 0.056);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: calc(var(--bw) * 0.416);
+  height: calc(var(--bh) * 0.112);
   pointer-events: none;
 }
-@keyframes tv-toast {
-  0% { opacity: 0; transform: translate(-50%, -40%); }
-  10% { opacity: 1; transform: translate(-50%, -50%); }
-  85% { opacity: 1; }
-  100% { opacity: 0; }
+.tinfo__text {
+  max-width: 100%;
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: rgba(10, 24, 18, 0.86);
+  color: #fff6e6;
+  font-size: clamp(11px, calc(var(--bh) * 0.035), 20px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  animation: tinfo-in 220ms ease;
+}
+.tinfo__text--news { background: #12291f; box-shadow: 0 0 0 1.5px #ffe08a; color: #ffe9b0; }
+.tinfo__text--turn { background: linear-gradient(180deg, #ffe39a, #e2b85a); color: #2a1a08; font-weight: 900; }
+@keyframes tinfo-in { from { opacity: 0; transform: scale(0.9); } }
+/* Oynanan zar: soluk, ustunde tik */
+.tthrow__die.is-used .tdie { opacity: 0.4; }
+/* Biten turun zarlari yeni zar atilana kadar soluk kalir */
+.tthrow.is-old .tdie { opacity: 0.55; }
+.tthrow__die.is-used::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #7dffa8;
+  font: 900 calc(var(--dz) * 0.8) / 1 system-ui, sans-serif;
+  rotate: calc(var(--spin) * -1 - var(--r));
 }
 
-/* Alt kontroller: zarlar + butonlar */
-.tcontrols {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 12px calc(10px + var(--game-safe-bottom));
-  min-height: 72px;
-}
-.tdice {
-  display: flex;
-  gap: 8px;
-}
+/* Zar */
 .tdie {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -256,40 +252,6 @@
 .tdie--dark i.on {
   background: radial-gradient(circle at 40% 35%, #fff, #e8dcc6);
 }
-.tdie--used {
-  opacity: 0.3;
-}
-@keyframes tv-roll {
-  0% { transform: translateY(-30px) rotate(-200deg) scale(0.6); opacity: 0; }
-  60% { transform: translateY(4px) rotate(15deg) scale(1.05); opacity: 1; }
-  100% { transform: none; }
-}
-.tcontrols__btns {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.tcontrols .btn {
-  min-height: 46px;
-}
-.tcontrols .btn:disabled {
-  opacity: 0.4;
-}
-.tbtn-roll {
-  padding: 0 26px;
-  font-size: 17px;
-  animation: tv-blink 1.4s ease-in-out infinite;
-}
-.tstatus {
-  width: 100%;
-  text-align: end;
-  font-size: 12px;
-  color: var(--cream-dim);
-}
-
 .trotate {
   position: absolute;
   left: 50%;
@@ -340,90 +302,14 @@
 .tplate--opp { grid-area: opp; }
 .tboard-wrap { grid-area: board; }
 .tplate--me { grid-area: me; }
-.tcontrols { grid-area: controls; }
+.tavla > :is(.tbtn-dice, .tbtn-undo, .autopilot) { grid-area: controls; justify-self: center; margin: 8px; }
+.tavla > .autopilot { justify-self: start; }
+.tavla > .tbtn-undo { justify-self: end; }
 .tavla--port {
   grid-template-areas: 'header' 'opp' 'board' 'me' 'controls';
 }
 
-/* Yatay ekran: tahta merkezde, oyuncu bilgileri ve zarlar alt kenarda */
-.tavla--land {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: 'header' 'board' 'controls';
-}
-.tavla--land .tboard-wrap {
-  min-width: 0;
-  padding: 2px calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
-}
-.tavla--land .gbar {
-  padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
-}
-.tavla--land .gbar .iconbtn {
-  width: 38px;
-  height: 38px;
-}
-.tavla--land .tplate {
-  position: absolute;
-  z-index: 7;
-  top: calc(4px + var(--game-safe-top));
-  width: min(235px, 28vw);
-  min-width: 0;
-  margin: 0;
-  padding: 2px 8px 2px 3px;
-  gap: 6px;
-}
-.tavla--land .tplate--opp { left: calc(52px + var(--game-safe-left)); }
-.tavla--land .tplate--me { right: calc(52px + var(--game-safe-right)); }
-.tavla--land .tplate .avatar { width: 26px; height: 26px; }
-.tavla--land .tplate__name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-}
-.tavla--land .tplate__pip {
-  font-size: 11px;
-}
-.tavla--land .tcontrols {
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 0;
-  padding: 3px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
-}
-.tavla--land .tdice {
-  justify-content: center;
-}
-.tavla--land .tdie {
-  width: 34px;
-  height: 34px;
-  padding: 5px;
-}
-@media (max-width: 760px) {
-  .tavla--land .tplate__pip { display: none; }
-  .tavla--land .tplate { width: 24vw; }
-}
-.tavla--land .tcontrols__btns {
-  justify-content: stretch;
-  flex: 0 1 540px;
-}
-.tavla--land .tcontrols__btns .btn {
-  flex: 1;
-  min-height: 40px;
-}
-.tavla--land .tstatus {
-  text-align: center;
-}
-
-/* Yan cevir uyarisi ekrandayken diger bilgi balonu asagida gorunsun */
-.trotate ~ .ttoast {
-  top: 84%;
-}
-
-/* Zar At: oyuncu plakasinin solunda yuvarlak, parlayan dugme (alttaki uzun cubuk kaldirildi) */
+/* Zar At: parlayan dugme */
 .tbtn-dice {
   flex: none;
   display: inline-flex;
@@ -448,16 +334,12 @@
 .tbtn-dice:disabled { opacity: 0.5; animation: none; }
 .tbtn-dice__ico .tdie { width: 30px; height: 30px; padding: 4px; animation: none; border-radius: 22%; }
 .tbtn-dice__ico .tdie i { width: 5px; height: 5px; }
-.tavla--land .tplate--me:has(.tbtn-dice) { width: auto; max-width: 46vw; }
-/* Alt kontrol: yalnizca Geri al + durum yazisi (ince) */
-.tavla--land .tcontrols { min-height: 0; padding-top: 1px; }
-.tavla--land .tcontrols__btns { flex: 0 1 420px; }
-.tavla--land .tcontrols__btns .btn { min-height: 34px; }
 
 /* =====================================================================
    Tavla - Gemini ornegi (yatay): zumrut cuha zemin, koyu ceviz tahta,
-   fildisi ve koyu ceviz ucgenler, koyu cam oyuncu kartlari (rakip ustte
-   ortada, ben altta ortada), sag altta yuvarlak altin ZAR AT, sol altta Geri al.
+   fildisi ve koyu ceviz ucgenler. Tahta ortada butun yuksekligi kaplar; bilgiler yanlarda:
+   sol kolon: geri + yardim, kac sayilik mac, cipler, oyun botu, ben
+   sag kolon: rakip, sohbet + oyuncular + tepki, ZAR AT
    ===================================================================== */
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
@@ -485,16 +367,52 @@
   html[data-table=''] .tavla #tv-dark stop:last-child { stop-color: #2e1407; }
   .tavla .tboard { filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)); }
 
-  /* Ust cubuk: skorlar sol ustte, geri ve yardim sag ustte; arka plan yok */
-  .tavla .gbar {
-    position: relative;
-    z-index: 8;
+  /* Kolon olculeri: masa ustu ortak dugmeler (cip, sohbet...) #root'un kardesi, o yuzden html'de */
+  html:has(#root .tavla) {
+    --tv-col: clamp(88px, calc(var(--gw) * 0.13), 132px);
+    --tv-edge: clamp(4px, calc(var(--gw) * 0.01), 14px);
+    --tv-left: calc(var(--tv-edge) + var(--game-safe-left));
+    --tv-right: calc(var(--tv-edge) + var(--game-safe-right));
+    --tv-btn: clamp(36px, calc(var(--gh) * 0.115), 48px);
+    --tv-roll: clamp(76px, calc(var(--gh) * 0.24), 104px);
+  }
+  .tavla.tavla--land { display: block; }
+  .tavla--land .tboard-wrap {
+    position: absolute;
+    top: calc(5px + var(--game-safe-top));
+    bottom: calc(5px + var(--game-safe-bottom));
+    left: calc(var(--tv-left) + var(--tv-col) + 6px);
+    right: calc(var(--tv-right) + var(--tv-col) + 6px);
+    padding: 0;
+  }
+
+  /* Sol ust: geri, yardim, altinda kac sayilik mac */
+  .tavla.tavla--land .gbar {
+    position: absolute;
+    z-index: 33;
+    top: calc(6px + var(--game-safe-top));
+    left: var(--tv-left);
+    width: var(--tv-col);
+    display: grid;
+    grid-template-columns: 38px 38px;
+    justify-content: space-between;
+    gap: 5px 0;
+    padding: 0;
     background: none !important;
     border: 0 !important;
     box-shadow: none !important;
   }
+  .tavla--land .gbar .iconbtn { width: 38px; height: 38px; border-radius: 10px; }
+  .tavla--land .gbar__target {
+    order: 3;
+    grid-column: 1 / -1;
+    padding: 3px 4px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+  }
   .tavla .gbar .iconbtn,
-  .tavla .scorechip,
   .tavla .gbar__target {
     background: var(--glass) !important;
     border: 1.5px solid var(--glass-line) !important;
@@ -502,11 +420,9 @@
     color: #f5f1e4;
   }
 
-  /* Oyuncu kartlari: koyu cam; rakip ustte ortada, ben altta ortada */
+  /* Oyuncu kartlari: resim + sayi, altinda isim ve kalan adim */
   .tavla .tplate {
     background: var(--glass) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
     border: 1.5px solid var(--glass-line) !important;
     border-radius: 14px !important;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
@@ -515,51 +431,96 @@
     border-color: #8fe36b !important;
     box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
   }
-  /* Oyuncu kartlari ust cubukta kalir (tahtanin ve pullarin ustune binmez).
-     ZAR AT kartin icinde ama ekrana gore konumlanir: kartta transform/filtre yok. */
-  .tavla .gbar .iconbtn { border-radius: 10px; }
-  .tavla .tplate--me { transform: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; filter: none; }
+  .tavla--land .tplate {
+    position: absolute;
+    z-index: 7;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 8px;
+    width: var(--tv-col);
+    min-width: 0;
+    margin: 0;
+    padding: 6px clamp(4px, calc(var(--tv-col) * 0.07), 8px) 5px;
+  }
+  .tavla--land .tplate--opp { top: calc(16px + var(--game-safe-top)); right: var(--tv-right); }
+  .tavla--land .tplate--me { bottom: calc(26px + var(--game-safe-bottom)); left: var(--tv-left); }
+  .tavla--land .tplate .avatar { grid-area: 1 / 1; width: 34px; height: 34px; margin-bottom: 4px; }
+  .tavla--land .tplate .avatar--turn::before { left: auto; inset-inline-start: -5px; transform: none; animation: none; } /* uzun etiket ekrandan tasmaz */
+  .tavla--land .tplate .tchip { grid-area: 1 / 1; place-self: end; z-index: 4; width: 15px; height: 15px; margin: 0 -3px -2px 0; border: 1.5px solid #e2b85a; }
+  .tplate__score { grid-area: 1 / 2; justify-self: center; font-size: 26px; font-weight: 900; line-height: 1; color: #ffe9b0; }
+  .tavla--land :is(.tplate__name, .tplate__pip) { grid-column: 1 / -1; min-width: 0; }
+  .tavla--land .tplate__name { display: block; overflow: hidden; font-size: 13px; line-height: 1.2; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
+  .tavla--land .tplate__pip { display: flex; justify-content: space-between; gap: 3px; margin: 0; font-size: clamp(9.5px, calc(var(--tv-col) * 0.103), 13px); line-height: 1.2; }
+  .tplate__pip small { min-width: 0; overflow: hidden; font-size: inherit; text-overflow: ellipsis; white-space: nowrap; }
+  .tplate__pip b { color: #fff6e6; }
+
+  /* Oyun botu: kendi kartimin ustunde, yazisiyla */
+  .tavla.tavla--land > .autopilot { position: absolute; left: var(--tv-left); bottom: calc(26px + 74px + 18px + var(--game-safe-bottom)); margin: 0; }
+  .tavla--land .autopilot__btn { grid-auto-flow: column; align-items: center; justify-content: center; gap: 5px; width: var(--tv-col); min-height: 36px; padding: 2px 5px; }
+  .tavla--land .autopilot__face { font-size: 18px; }
+  .tavla--land .autopilot__btn small { min-width: 0; font-size: 10.5px; line-height: 1.1; white-space: normal; }
+  .tavla--land .autopilot__menu { inset: auto auto 0 calc(100% + 6px); } /* yaninda acilir: cip ve sandik ustte kalir */
 
   /* ZAR AT: sag altta yuvarlak altin dugme */
-  .tavla .tbtn-dice {
-    position: fixed !important;
-    right: calc(22px + var(--game-safe-right));
-    bottom: calc(16px + var(--game-safe-bottom));
-    width: 92px;
-    height: 92px;
-    padding: 0;
-    border-radius: 50% !important;
+  .tavla--land > .tbtn-dice {
+    position: absolute;
+    right: calc(var(--tv-right) + (var(--tv-col) - var(--tv-roll)) / 2);
+    bottom: calc(10px + var(--game-safe-bottom));
+    z-index: 20;
     flex-direction: column;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
+    width: var(--tv-roll);
+    height: var(--tv-roll);
+    margin: 0;
+    padding: 0;
     border: 3px solid #f3d58a !important;
+    border-radius: 50% !important;
     background: radial-gradient(circle at 50% 35%, #5a3a1c, #2a1709 75%) !important;
     color: #fff4d6 !important;
-    font: 900 15px/1 system-ui, sans-serif;
-    box-shadow: 0 0 0 4px rgba(243, 213, 138, 0.25), 0 10px 22px rgba(0, 0, 0, 0.55) !important;
-    z-index: 20;
+    font: 900 14px/1.05 system-ui, sans-serif;
   }
-  .tavla .tbtn-dice__ico { font-size: 30px; }
-  html.game-landscape-fallback .tavla .tbtn-dice { position: absolute !important; }
-
-  /* Geri al: sol altta kucuk cam dugme */
-  .tavla .tcontrols { background: none !important; border: 0 !important; box-shadow: none !important; }
-  .tavla .tcontrols__btns > .btn {
-    position: fixed;
-    left: calc(22px + var(--game-safe-left));
-    bottom: calc(16px + var(--game-safe-bottom));
-    width: auto !important;
-    min-width: 120px;
-    padding: 0 16px;
+  .tavla--land .tbtn-dice__txt { max-width: 90%; }
+  /* Geri al (bota karsi): ayni kosede, pul oynarken */
+  .tavla--land > .tbtn-undo {
+    position: absolute;
+    right: var(--tv-right);
+    bottom: calc(12px + var(--game-safe-bottom));
+    z-index: 9;
+    width: var(--tv-col);
+    min-height: 40px;
+    margin: 0;
+    padding: 0 6px;
     background: var(--glass) !important;
     border: 1.5px solid var(--glass-line) !important;
     color: #f5f1e4 !important;
     border-radius: 12px;
-    z-index: 9;
   }
-  html.game-landscape-fallback .tavla .tcontrols__btns > .btn { position: absolute; }
-  /* Durum yazisi gizli (kartlar ve "Sira" rozeti yeterli); cerceve koyu ceviz */
-  .tavla .tstatus { display: none; }
+
+  /* Masa ustu ortak dugmeler: yan kolonlarda, tahtaya binmez */
+  html:has(#root .tavla) #root .tablehud { top: calc(76px + var(--game-safe-top)); left: var(--tv-left); transform: none; gap: 4px; width: var(--tv-col); }
+  html:has(#root .tavla) :is(.tablehud__chips, .tablehud .playchest) { box-sizing: border-box; justify-content: flex-start; width: 100%; height: 30px; gap: 5px; padding: 0 6px 0 4px; font-size: 13px; }
+  html:has(#root .tavla) #root :is(.chatfab, .roomplayers, .qreact__btn) {
+    left: auto;
+    right: calc(var(--tv-right) + (var(--tv-col) - var(--tv-btn)) / 2);
+    top: calc(100px + var(--tv-n, 0) * (var(--tv-btn) + 4px) + var(--game-safe-top));
+    width: var(--tv-btn);
+    height: var(--tv-btn);
+    font-size: 18px;
+  }
+  html:has(#root .tavla) .roomplayers { --tv-n: 1; }
+  html:has(#root .tavla) .qreact__btn { --tv-n: 2; }
+  html:has(#root .tavla) .signal { bottom: calc(4px + var(--game-safe-bottom)); left: var(--tv-left); right: auto; padding: 2px 5px; }
+  /* "Sira sende" tahtadaki bilgi satirinda yaziyor */
+  html:has(#root .tavla) .turntoast { display: none; }
+
+  /* "DUSES!": bilgi satirinin yerinde, zarlari ortmez */
+  .tavla--land .bigmoment--green { position: absolute; inset: 0 auto 0 calc(var(--tv-left) + var(--tv-col)); width: calc((var(--gw) - var(--tv-left) - var(--tv-right) - 2 * var(--tv-col)) * 0.47); }
+  .tavla--land .bigmoment--green span { padding: 5px 18px; border-radius: 12px; font-size: clamp(22px, calc(var(--gh) * 0.075), 44px); }
+
+  /* Zarlar iki sira hane arasindaki bosluga sigar */
+  .tavla .tthrow__die { --dz: clamp(26px, 10cqh, 60px); }
   html:not([data-table]) .tavla,
   html[data-table=''] .tavla { --wood-1: #7a4724; --wood-2: #4f2a12; --wood-3: #2e170a; }
 }

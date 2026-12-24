@@ -176,7 +176,7 @@
     "matchTo": "Partida a {{n}} puntos",
     "roll": "Lanzar dados",
     "undo": "Deshacer",
-    "pickChecker": "Toca una ficha y luego su destino. Toca dos veces para moverla con el dado mayor.",
+    "pickShort": "Toca una ficha y luego su destino",
     "pickTarget": "Toca la casilla a la que quieres mover",
     "botThinking": "El bot está pensando...",
     "opening": "Tirada inicial: Tú {{me}} – Bot {{bot}}. ¡{{who}} empieza!",
@@ -193,15 +193,15 @@
     "nextGame": "Siguiente juego",
     "rulesTitle": "Cómo jugar Tavla (backgammon)",
     "rules": [
-      "Cada jugador tiene 15 fichas. Llévalas todas a tu casa y retíralas del tablero. Tu casa son las 6 casillas de abajo a la derecha (abajo a la izquierda en vertical).",
+      "Cada jugador tiene 15 fichas. Llévalas todas a tu casa y retíralas del tablero. Tu casa son las 6 casillas de abajo a la derecha.",
       "Lanza los dados en tu turno y mueve las fichas según los números que salgan. Los dobles (ej. 4-4) se juegan cuatro veces.",
       "No puedes aterrizar en una casilla con 2 o más fichas del oponente.",
       "Aterrizar en una sola ficha del oponente la golpea; va a la barra y debe reingresar antes de que su dueño pueda mover otra cosa.",
       "Debes usar tantos dados como sea posible. Si solo se puede jugar uno, debes usar el mayor.",
       "Una vez que todas tus fichas estén en casa, puedes empezar a retirarlas.",
       "Retirar todas las fichas antes de que el oponente retire alguna es un mars (MARS) que vale 2 puntos.",
-      "El primero en alcanzar la puntuación elegida (3, 5 o 7) gana la partida.",
-      "Cómo mover: toca una ficha y luego toca una casilla de destino brillante. ¿Te equivocaste? Presiona \"Deshacer\"."
+      "El primero en alcanzar la puntuación elegida gana la partida.",
+      "Cómo mover: toca una ficha y luego toca una casilla de destino brillante. Toca dos veces para moverla con el dado mayor."
     ],
     "openingVs": "Tirada inicial: Tú {{me}} – {{oppName}} {{opp}}. ¡{{who}} empieza!",
     "oppPass": "{{name}} no tiene movimientos válidos, es tu turno.",

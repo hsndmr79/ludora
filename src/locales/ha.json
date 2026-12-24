@@ -176,7 +176,7 @@
     "matchTo": "Wasa zuwa wasa {{n}}",
     "roll": "Jefa zar",
     "undo": "Koma baya",
-    "pickChecker": "Taɓa wani pul, sannan wurin da kake son kai shi. Taɓa sau biyu domin motsa shi da babban zar.",
+    "pickShort": "Taɓa wani pul, sannan wurin da kake son kai shi",
     "pickTarget": "Taɓa wurin da zaka je",
     "botThinking": "Bot yana tunani…",
     "opening": "Zarin farko: Kai {{me}} – Bot {{bot}}. {{who}} suka fara!",
@@ -193,15 +193,15 @@
     "nextGame": "Wasa na gaba",
     "rulesTitle": "Yadda ake buga Tavla (backgammon)",
     "rules": [
-      "Kowane ɗan wasa yana da pul 15. Kawo dukansu gidan ka ka kuma cire su. Gidanka shi ne wurare 6 da ke gefen dama a ƙasa (a gefen hagu idan wayar tana tsaye).",
+      "Kowane ɗan wasa yana da pul 15. Kawo dukansu gidan ka ka kuma cire su. Gidanka shi ne wurare 6 da ke gefen dama a ƙasa.",
       "Jefa zar a lokacin ka kuma motsa pul ɗinka gwargwadon lambobin da suka fito. Idan zar iri ɗaya ta fito (misali 4-4) za ka buga sau huɗu.",
       "Ba za ka iya sauka a wurin da abokin hamayyarka ke da pul 2 ko fiye ba.",
       "Sauka a kan guda ɗaya na abokin hamayya yana fitar da shi; yana zuwa tsakiya kuma dole ne ya sake shiga kafin mai shi ya iya motsa wani abu.",
       "Dole ne ka yi amfani da zar da yawa gwargwadon yiwuwa. Idan za a iya buga ɗaya ne kaɗai, dole ne a yi amfani da wadda ta fi girma.",
       "Da zaran duk pul ɗinka sun shiga gida za ka iya fara cire su.",
       "Cire duk pul ɗinka kafin abokin hamayya ya cire ko guda ɗaya shi ne MARS wanda ya kai maki 2.",
-      "Wanda ya fara kaiwa ga maki da aka zaɓa (3, 5 ko 7) shi ne zai ci wasan.",
-      "Yadda ake motsawa: taɓa pul, sannan taɓa wurin da kake son zuwa wanda ke haske. Ka yi kuskure? Danna \"Koma baya\"."
+      "Wanda ya fara kaiwa ga maki da aka zaɓa shi ne zai ci wasan.",
+      "Yadda ake motsawa: taɓa pul, sannan taɓa wurin da kake son zuwa wanda ke haske. Taɓa sau biyu domin motsa shi da babban zar."
     ],
     "openingVs": "Zarin farko: Kai {{me}} – {{oppName}} {{opp}}. {{who}} suka fara!",
     "oppPass": "{{name}} ba shi da wurिन motsawa, yanzu dama ce taka.",

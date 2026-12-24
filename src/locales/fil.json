@@ -176,7 +176,7 @@
     "matchTo": "Labanan ang {{n}}",
     "roll": "I-roll ang zar",
     "undo": "I-undo",
-    "pickChecker": "Pindutin ang isang pul, pagkatapos ang destinasyon nito. I-tap nang dalawang beses para igalaw gamit ang mas malaking zar.",
+    "pickShort": "Pindutin ang isang pul, pagkatapos ang destinasyon nito",
     "pickTarget": "Pindutin ang puntong paglilipatan",
     "botThinking": "Nag-iisip ang bot…",
     "opening": "Pambungad na zar: Ikaw {{me}} – Bot {{bot}}. Si {{who}} ang magsisimula!",
@@ -193,15 +193,15 @@
     "nextGame": "Susunod na laro",
     "rulesTitle": "Paano maglaro ng Tavla (backgammon)",
     "rules": [
-      "Ang bawat manlalaro ay may 15 pul. Dalhin silang lahat sa iyong bahay at alisin sa board. Ang iyong bahay ay ang 6 na punto sa kanang ibaba (kaliwang ibaba kung patayo).",
+      "Ang bawat manlalaro ay may 15 pul. Dalhin silang lahat sa iyong bahay at alisin sa board. Ang iyong bahay ay ang 6 na punto sa kanang ibaba.",
       "I-roll ang zar sa iyong turn at igalaw ang mga pul ayon sa ipinapakitang numero. Ang magkapareho (hal. 4-4) ay nilalaro nang apat na beses.",
       "Hindi ka maaaring lumapag sa isang punto na may 2 o higit pang pul ng kalaban.",
       "Ang paglapag sa nag-iisang pul ng kalaban ay tatama dito; pupunta ito sa bar at kailangang bumalik bago makagalaw ng iba ang may-ari nito.",
       "Kailangan mong gamitin ang pinakamaraming zar hangga't maaari. Kung isa lang ang pwedeng laruin, ang mas mataas ang dapat gamitin.",
       "Kapag nasa bahay na ang lahat ng iyong pul, maaari mo nang simulan ang pag-aalis sa kanila.",
       "Ang pag-aalis ng lahat ng pul bago makapag-alis ang kalaban ay isang gammon (MARS) na nagkakahalaga ng 2 puntos.",
-      "Ang unang umabot sa napiling puntos (3, 5 o 7) ang mananalo sa laban.",
-      "Paano gumalaw: pindutin ang isang pul, pagkatapos ay i-tap ang umiilaw na puntong paglalagyan. Nagkamali? Pindutin ang \"I-undo\"."
+      "Ang unang umabot sa napiling puntos ang mananalo sa laban.",
+      "Paano gumalaw: pindutin ang isang pul, pagkatapos ay i-tap ang umiilaw na puntong paglalagyan. I-tap nang dalawang beses para igalaw gamit ang mas malaking zar."
     ],
     "openingVs": "Pambungad na zar: Ikaw {{me}} – {{oppName}} {{opp}}. Si {{who}} ang magsisimula!",
     "oppPass": "Si {{name}} ay walang wastong galaw, turn mo na.",
