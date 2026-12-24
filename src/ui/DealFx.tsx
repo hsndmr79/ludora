@@ -1,6 +1,7 @@
 // El basi toreni (Okey/101): ortada yuzu kapali taslar karisir, sonra dorder dorder oyunculara kayar.
 // Oyunu engellemez (dokunuslara kapali katman), ~1,8 sn surer. Konumlar ekrandaki simgelerden (data-seat) alinir.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { gamePointFromClient } from './gameCoordinates';
 
 interface Props {
   seats: number[];
@@ -10,15 +11,19 @@ interface Props {
 
 export function DealFx({ seats, centerSelector = '.ofelt' }: Props) {
   const [phase, setPhase] = useState<'mix' | 'deal' | 'done'>('mix');
-  const geo = useMemo(() => {
+  const [geo, setGeo] = useState<{ cx: number; cy: number; to: { x: number; y: number }[] } | null>(null);
+  // Olcum masa cizildikten sonra yapilir: ilk elde koltuklar henuz ekranda yoktu, taslar hep asagi dusuyordu
+  useLayoutEffect(() => {
+    const mid = (r: DOMRect) => gamePointFromClient(r.left + r.width / 2, r.top + r.height / 2);
     const c = document.querySelector(centerSelector)?.getBoundingClientRect();
-    const cx = c ? c.left + c.width / 2 : window.innerWidth / 2;
-    const cy = c ? c.top + c.height / 2 : window.innerHeight / 2;
+    const { x: cx, y: cy } = c ? mid(c) : gamePointFromClient(window.innerWidth / 2, window.innerHeight / 2);
     const to = seats.map((s) => {
       const r = document.querySelector(`[data-seat="${s}"]`)?.getBoundingClientRect();
-      return r ? { x: r.left + r.width / 2 - cx, y: r.top + r.height / 2 - cy } : { x: 0, y: 200 };
+      if (!r) return { x: 0, y: 200 };
+      const p = mid(r);
+      return { x: p.x - cx, y: p.y - cy };
     });
-    return { cx, cy, to };
+    setGeo({ cx, cy, to });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const tiles = useMemo(
     () =>
@@ -39,7 +44,7 @@ export function DealFx({ seats, centerSelector = '.ofelt' }: Props) {
       window.clearTimeout(b);
     };
   }, []);
-  if (phase === 'done') return null;
+  if (phase === 'done' || !geo) return null;
   return (
     <div className={`dealfx is-${phase}`} style={{ left: geo.cx, top: geo.cy }} aria-hidden="true">
       {tiles.map((t, i) => {

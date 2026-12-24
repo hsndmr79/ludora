@@ -556,40 +556,6 @@
   }
 }
 
-/* ---------- El sonu tablosu ---------- */
-.scoretable {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.scoretable th,
-.scoretable td {
-  padding: 6px 8px;
-  text-align: center;
-  border-bottom: 1px solid rgba(246, 235, 217, 0.1);
-}
-.scoretable th:first-child,
-.scoretable td:first-child {
-  text-align: start;
-  color: var(--cream-dim);
-}
-.scoretable__sum td {
-  font-weight: 800;
-}
-.scoretable__total td {
-  font-weight: 900;
-  color: var(--coral);
-  border-bottom: 0;
-}
-.result {
-  margin: 0 0 12px;
-  font-size: 20px;
-  font-weight: 800;
-  text-align: center;
-}
-.result--win { color: #8fe0b8; }
-.result--lose { color: var(--cream); }
 
 .rules {
   margin: 0;

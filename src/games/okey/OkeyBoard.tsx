@@ -223,7 +223,9 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   const [resultShown, setResultShown] = useState<number | null>(null);
   useEffect(() => {
     if (!ended) return setResultShown(null);
-    const id = window.setTimeout(() => setResultShown(state.handNo), broke ? 2300 : 0);
+    // Ozel bitiste once buyuk yazi ("Cifte + okey!") gorunur, sonra tablo acilir
+    const special = !!result && !['normal', 'draw'].includes(result.kind);
+    const id = window.setTimeout(() => setResultShown(state.handNo), broke ? 2300 : special ? 1700 : 0);
     return () => window.clearTimeout(id);
   }, [ended, state.handNo, !!broke]); // eslint-disable-line react-hooks/exhaustive-deps
   const dragTile = drag?.moved ? tileById.get(drag.id) : null;
@@ -250,7 +252,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
   };
 
   return (
-    <div className={`okey ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={(e) => (pull ? movePull(e) : onMove(e))} onPointerUp={(e) => (pull ? endPull(e) : onUp(e))} onPointerCancel={() => (setDrag(null), setPull(null))}>
+    <div className={`okey okey--duz ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={(e) => (pull ? movePull(e) : onMove(e))} onPointerUp={(e) => (pull ? endPull(e) : onUp(e))} onPointerCancel={() => (setDrag(null), setPull(null))}>
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -328,6 +330,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
 
             {/* Orta: deste + gosterge (+ canak) */}
             <div className="ocenter" data-drop="finish">
+              <span className="ohand">{state.config.hands ? t('o101.handOf', { n: state.handNo, total: state.config.hands }) : t('okey.handNo', { n: state.handNo })}</span>
               <button className={`opile ${canDraw ? 'is-active' : ''}`} onClick={() => !pullClick.current && tap('pile', () => doDraw('pile'), () => say(t('okey.dblDraw')))} onPointerDown={(e) => canDraw && startPull(e, 'pile')} disabled={!canDraw} aria-label={t('okey.pile')}>
                 {state.pile.length > 0 && (
                   <>
@@ -343,7 +346,6 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
                 <span className="oindicator__label">{t('okey.indicator')}</span>
               </div>
               {canak && <CanakPot pot={broke ? result!.potWon : state.pot} mult={broke ? (result!.mult ?? 1) : potMultOf(state)} broke={broke} />}
-              {canDiscard && anyFinish && <span className="ofinish-hint">{t('okey.dropToFinish')}</span>}
             </div>
           </div>
         </div>
@@ -387,19 +389,19 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
           })}
         </div>
         <div className="obtns">
-          <button className="btn btn--ghost" onClick={() => setRack(arrangeRuns(myHand, state.okey))}>
+          <button className="btn btn--ghost obtn--runs" onClick={() => setRack(arrangeRuns(myHand, state.okey))}>
             {t('okey.arrangeRuns')}
           </button>
-          <button className="btn btn--ghost" onClick={() => setRack(arrangePairs(myHand, state.okey))}>
+          <button className="btn btn--ghost obtn--pairs" onClick={() => setRack(arrangePairs(myHand, state.okey))}>
             {t('okey.arrangePairs')}
           </button>
           {canShowIndicator(state, ME) && (
-            <button className="btn btn--gold" onClick={onShow}>
+            <button className="btn btn--gold obtn--act obtn--show" onClick={onShow}>
               {t('okey.show')}
             </button>
           )}
           {canDiscard && selected && (
-            <button className={`btn ${finishKind ? 'btn--gold' : ''}`} onClick={() => (finishKind ? doFinish(selected) : doDiscard(selected))}>
+            <button className={`btn obtn--act ${finishKind ? 'btn--gold' : ''}`} onClick={() => (finishKind ? doFinish(selected) : doDiscard(selected))}>
               {finishKind ? t('okey.finish') : t('okey.discard')}
             </button>
           )}
@@ -434,7 +436,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
               {names.map((n, i) => (
                 <tr key={i}>
                   <td>{n}</td>
-                  <td>{result.pointDeltas[i] ? result.pointDeltas[i] : '–'}</td>
+                  <td className={result.pointDeltas[i] < 0 ? 'is-minus' : ''}>{result.pointDeltas[i] ? String(result.pointDeltas[i]).replace('-', '−') : '–'}</td>
                   <td>{t('okey.pointsN', { n: state.points[i] })}</td>
                   {canak && (
                     <td className={(result.chipDeltas?.[i] ?? 0) > 0 ? 'is-plus' : (result.chipDeltas?.[i] ?? 0) < 0 ? 'is-minus' : ''}>
