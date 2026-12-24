@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
 import { act, newGame, nextHand, type PokerActionType, type PokerConfig, type PokerState } from './engine';
 import { chooseAction, equity } from './bot';
-import { PokerBoard } from './PokerBoard';
+import { PokerBoard, runoutMs } from './PokerBoard';
 import { BotTalk, personaName } from '../../ui/BotTalk';
 import { CoachNote } from '../../ui/CoachNote';
 import { Coach, type Hint } from '../../progress/Coach';
@@ -42,12 +42,18 @@ export default function PokerGame({ config, onExit }: { config: PokerConfig; onE
     }
   };
 
+  // All-in sonrasi kartlar tek tek acilir: yeni el o kadar gec baslar
+  const boardBefore = useRef(0);
+  useEffect(() => {
+    if (state.phase === 'betting') boardBefore.current = state.board.length;
+  }, [state]);
+
   // Bot hamleleri; el bitince 4 sn sonra yeni el (ben oyundan dustuysem de devam eder)
   useEffect(() => {
     const s = state;
     if (s.phase === 'gameOver') return;
     if (s.phase === 'handOver') {
-      const id = window.setTimeout(() => apply((x) => (x.phase === 'handOver' ? nextHand(x, cryptoRng) : x)), 4200);
+      const id = window.setTimeout(() => apply((x) => (x.phase === 'handOver' ? nextHand(x, cryptoRng) : x)), 4200 + (s.result?.showdown ? runoutMs(boardBefore.current, s.board.length) : 0));
       return () => window.clearTimeout(id);
     }
     if (s.turn === ME && !ROBOT && !auto) return;
