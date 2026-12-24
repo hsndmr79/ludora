@@ -18,7 +18,8 @@ export function useSummary(room: RoomRow, seat: number): Summary {
   const stats: Summary['stats'] = [];
   if (pts != null) stats.push({ label: t('sum.points'), value: formatNumber(pts, i18n.language) });
   const elo = room.result?.elo?.[String(seat)];
-  if (elo) stats.push({ label: t('skill.title'), value: `${elo.r} (${elo.d >= 0 ? '+' : ''}${elo.d})` });
+  // Paylasim resminde dusen puan yazilmaz
+  if (elo) stats.push({ label: t('skill.title'), value: elo.d > 0 ? `${elo.r} (+${elo.d})` : String(elo.r) });
   return { best, stats };
 }
 

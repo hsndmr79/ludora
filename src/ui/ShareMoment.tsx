@@ -78,7 +78,7 @@ export async function drawMoment(m: MomentInfo, name: string, gameName: string, 
     ctx.beginPath();
     ctx.rect(56, 56, W - 112, H - 112);
     ctx.clip();
-    ctx.translate(W / 2, 400);
+    ctx.translate(W / 2, 375 + (m.best ? 0 : m.detail ? 60 : 95));
     ctx.fillStyle = 'rgba(246,211,107,0.10)';
     for (let i = 0; i < 16; i++) {
       ctx.rotate((Math.PI * 2) / 16);
@@ -100,14 +100,16 @@ export async function drawMoment(m: MomentInfo, name: string, gameName: string, 
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
   fit(ctx, gameName, W / 2, 200, W - 200, 40, 600);
 
-  await drawIcon(ctx, m.won ? '/icons/trophy.webp' : `/icons/game-${m.game}.webp`, W / 2, 375, 270);
+  // En iyi hamle kutusu yoksa ust kisim asagi kayar, ortada bosluk kalmaz
+  const dy = m.best ? 0 : m.detail ? 60 : 95;
+  await drawIcon(ctx, m.won ? '/icons/trophy.webp' : `/icons/game-${m.game}.webp`, W / 2, 375 + dy, 270);
 
   ctx.fillStyle = m.won ? '#f6d36b' : '#ffffff';
-  fit(ctx, m.headline, W / 2, 600, W - 160, 110, 900);
+  fit(ctx, m.headline, W / 2, 600 + dy, W - 160, 110, 900);
   if (m.detail) {
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 54px system-ui, sans-serif';
-    await fillEmojiLine(ctx, m.detail, W / 2, 700, 54);
+    await fillEmojiLine(ctx, m.detail, W / 2, 700 + dy, 54);
   }
 
   const box = (x: number, y: number, w: number, h: number) => {
