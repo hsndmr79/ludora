@@ -1,6 +1,7 @@
 # Oyun sunucusunu ("game" Supabase fonksiyonu) GitHub'dan yukler. Yalnizca elle baslatilir.
-# Istenirse yalnizca 0023 gizlilik gocunu de uygular; giris ayarlarina ve gizli degiskenlere dokunmaz.
+# Veritabanini degistirmez (gocler ayrica uygulanir); giris ayarlarina ve gizli degiskenlere dokunmaz.
 # Gereken: depo ayarlarinda SUPABASE_ACCESS_TOKEN gizli anahtari (Settings > Secrets and variables > Actions).
+# Anahtarin izinleri: Edge Functions okuma+yazma, Database okuma, Project settings okuma.
 name: Oyun sunucusunu yükle
 
 on:
@@ -12,10 +13,6 @@ on:
         default: false
       silmeye_izin:
         description: Silme talebi 30 günü geçmiş hesap varsa da yükle (sunucu onları kalıcı siler)
-        type: boolean
-        default: false
-      gizlilik_0023:
-        description: Yükledikten sonra 0023 gizlilik göçünü de uygula
         type: boolean
         default: false
 
@@ -71,9 +68,9 @@ jobs:
           SILMEYE_IZIN: ${{ inputs.silmeye_izin }}
         run: |
           SQL="select count(*)::int as n from public.profiles where role <> 'admin' and delete_requested_at < now() - interval '30 days'"
-          N=$(curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
+          N=$(curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$REF/database/query/read-only" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'content-type: application/json' \
-            -d "$(jq -n --arg q "$SQL" '{query: $q, read_only: true}')" | jq -er '.[0].n')
+            -d "$(jq -n --arg q "$SQL" '{query: $q}')" | jq -er '.[0].n')
           echo "Silme talebi 30 günü geçmiş hesap: $N"
           if [ "$N" != "0" ] && [ "$SILMEYE_IZIN" != "true" ]; then echo "::error::$N hesap kalıcı silinecek. Onaylıyorsan silmeye izin kutusunu işaretleyip yeniden çalıştır"; exit 1; fi
       - name: Yükle
@@ -90,12 +87,3 @@ jobs:
             sleep 5
           done
           echo "::error::Sunucu beklenen yanıtı vermiyor"; exit 1
-      - name: 0023 gizlilik göçü
-        if: inputs.gizlilik_0023
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: |
-          curl -sS --fail-with-body -o /dev/null -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
-            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'content-type: application/json' \
-            -d "$(jq -n --rawfile q supabase/migrations/0023_profile_privacy.sql '{query: $q}')"
-          echo "Uygulandı"
