@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { RoomHighlights } from '../server/highlight';
 import { actListeners, callGame, ensureSession, supabase, type ActResult } from './supabase';
 
 export interface RoomRow {
@@ -20,6 +21,8 @@ export interface RoomRow {
   ready_at?: string | null;
   ready_seats?: number[];
   tournament_id?: string | null;
+  /** Oyun sonu ozeti: koltuk basina en iyi hamle ve oyun puani. */
+  highlights?: RoomHighlights | null;
   /** Oyun bitti: "Devam Et" diyenlerin gectigi ayni numarali masa. */
   next_room?: string | null;
   /** Masa sahibine: daveti reddedenler. */

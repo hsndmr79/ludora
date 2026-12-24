@@ -51,7 +51,7 @@
     "handsN": "{{n}} 局",
     "note101": "你将与 3 名电脑玩家（“机器人”）对战。组队模式中对面的玩家是你的队友。总分最低者获胜。",
     "practiceVsBot": "和机器人练习",
-    "practiceVsBotDesc": "与电脑对战，无需联网。",
+    "practiceVsBotDesc": "和电脑对战，不会消耗筹码。",
     "playOnline": "在线对战",
     "playOnlineDesc": "真人同桌。15 秒后空位由机器人补上。",
     "learn": "玩法教学",
@@ -775,7 +775,8 @@
     "whereHome": "在主界面",
     "seenMin": "{{n}}分钟前在线",
     "seenHour": "{{n}}小时前在线",
-    "seenDay": "{{n}}天前在线"
+    "seenDay": "{{n}}天前在线",
+    "atTables": "好友正在牌桌上"
   },
   "dm": {
     "blocked": "你无法向此人发送消息。"
@@ -1693,7 +1694,8 @@
     "button": "分享",
     "iWon": "我赢了！",
     "text": "在 {{game}} 桌上 {{headline}}。快来和我一起玩：{{link}}",
-    "saved": "图片已保存，消息已复制。"
+    "saved": "图片已保存，消息已复制。",
+    "goodGame": "打得不错！"
   },
   "bug": {
     "button": "报告问题",
@@ -2340,5 +2342,49 @@
       "走法列表中棋子显示为符号（♘马，♗象，♖车，♕后，♔王），“x”表示吃子，“+”表示将军，“#”表示将死。“复制走法”会把棋局复制为文本（PGN），可在其他国际象棋软件中打开。"
     ],
     "oppTurn": "{{name}} 思考中"
+  },
+  "relief": {
+    "title": "筹码不够了？",
+    "text": "每天一次，赠送 {{n}} 筹码。",
+    "wait": "下次领取：{{time}}",
+    "claim": "领取 {{n}} 筹码",
+    "playing": "当前游戏结束后即可领取。"
+  },
+  "push": {
+    "title": "通知",
+    "hint": "轮到你或收到邀请时提醒你。",
+    "later": "稍后",
+    "allow": "开启",
+    "denied": "通知已被阻止，可在浏览器设置中允许。",
+    "install": "要接收通知，请先将 Ludora 添加到主屏幕。",
+    "msg": {
+      "turn": "{game}：轮到你了！",
+      "invite": "{name} 邀请你加入 {game} 牌桌。",
+      "match": "{name}（{game}）：你的比赛开始了！"
+    }
+  },
+  "sum": {
+    "best": "你的最佳一手",
+    "points": "游戏得分",
+    "pisti": "打出 Pişti（+{{n}}）",
+    "bigTake": "一次收走的牌：{{n}}",
+    "mars": "你完胜对手",
+    "hits": "一回合击中棋子：{{n}}",
+    "double": "掷出对子 {{n}}",
+    "okeyFinish": "用 okey 结束",
+    "pairsFinish": "以对子结束",
+    "pairsOkeyFinish": "以对子加 okey 结束",
+    "handWin": "你赢下这一局",
+    "elden": "直接从手牌结束",
+    "opened": "以 101 开牌",
+    "bidMade": "完成叫牌：{{n}}",
+    "tricks": "一局赢得墩数：{{n}}",
+    "pot": "赢得底池：{{n}}",
+    "eightWin": "打进 8 号球获胜",
+    "balls": "一杆进球：{{n}}",
+    "mate": "第 {{n}} 步将死",
+    "promote": "兵成功升变",
+    "capture": "吃掉的棋子：{{x}}",
+    "wheelWin": "单轮得分：{{n}}"
   }
 }

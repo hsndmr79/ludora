@@ -51,7 +51,7 @@
     "handsN": "{{n}} ván",
     "note101": "Bạn chơi cùng 3 người chơi máy (“Bot”). Chơi theo cặp thì người đối diện là đồng đội. Tổng điểm thấp nhất thắng.",
     "practiceVsBot": "Luyện với bot",
-    "practiceVsBotDesc": "Chơi với máy, không cần internet.",
+    "practiceVsBotDesc": "Chơi với máy, không mất chip.",
     "playOnline": "Chơi trực tuyến",
     "playOnlineDesc": "Người chơi thật cùng bàn. Sau 15 giây ghế trống sẽ có bot.",
     "learn": "Cách chơi",
@@ -775,7 +775,8 @@
     "whereHome": "Trên màn hình chính",
     "seenMin": "đã xem {{n}} phút trước",
     "seenHour": "đã xem {{n}} giờ trước",
-    "seenDay": "đã xem {{n}} ngày trước"
+    "seenDay": "đã xem {{n}} ngày trước",
+    "atTables": "Bạn bè đang ở bàn"
   },
   "dm": {
     "blocked": "Bạn không thể nhắn tin cho người này."
@@ -1693,7 +1694,8 @@
     "button": "Chia sẻ",
     "iWon": "TÔI THẮNG RỒI!",
     "text": "{{headline}} tại bàn {{game}}. Cùng vào chơi với tôi nào: {{link}}",
-    "saved": "Đã lưu ảnh, đã sao chép tin nhắn."
+    "saved": "Đã lưu ảnh, đã sao chép tin nhắn.",
+    "goodGame": "Ván hay lắm!"
   },
   "bug": {
     "button": "Báo cáo sự cố",
@@ -2340,5 +2342,49 @@
       "Trong danh sách nước đi, các quân được ký hiệu bằng biểu tượng (♘ mã, ♗ tượng, ♖ xe, ♕ hậu, ♔ vua), \"x\" là ăn quân, \"+\" là chiếu, \"#\" là chiếu bí. \"Chép nước đi\" sao chép ván đấu dưới dạng văn bản (PGN), mở được bằng ứng dụng cờ vua khác."
     ],
     "oppTurn": "{{name}} đang suy nghĩ"
+  },
+  "relief": {
+    "title": "Sắp hết chip?",
+    "text": "Mỗi ngày một lần, tặng bạn {{n}} chip.",
+    "wait": "Lần hỗ trợ tới: {{time}}",
+    "claim": "Nhận {{n}} chip",
+    "playing": "Bạn nhận được khi ván đang chơi kết thúc."
+  },
+  "push": {
+    "title": "Thông báo",
+    "hint": "Báo cho bạn khi đến lượt hoặc được mời.",
+    "later": "Để sau",
+    "allow": "Bật",
+    "denied": "Thông báo đang bị chặn. Hãy cho phép trong cài đặt trình duyệt.",
+    "install": "Để nhận thông báo, hãy thêm Ludora vào màn hình chính trước.",
+    "msg": {
+      "turn": "{game}: đến lượt bạn!",
+      "invite": "{name} mời bạn vào bàn {game}.",
+      "match": "{name} ({game}): trận của bạn đã bắt đầu!"
+    }
+  },
+  "sum": {
+    "best": "Nước hay nhất của bạn",
+    "points": "Điểm ván chơi",
+    "pisti": "Bạn làm Pişti (+{{n}})",
+    "bigTake": "Số lá lấy một lần: {{n}}",
+    "mars": "Bạn thắng trắng",
+    "hits": "Quân đánh trúng trong một lượt: {{n}}",
+    "double": "Đổ đôi {{n}}",
+    "okeyFinish": "Kết thúc bằng okey",
+    "pairsFinish": "Kết thúc bằng đôi",
+    "pairsOkeyFinish": "Kết thúc bằng đôi và okey",
+    "handWin": "Bạn thắng ván này",
+    "elden": "Kết thúc thẳng từ trên tay",
+    "opened": "Mở bài với 101",
+    "bidMade": "Hoàn thành mức thầu: {{n}}",
+    "tricks": "Số trick trong một ván: {{n}}",
+    "pot": "Pot bạn thắng: {{n}}",
+    "eightWin": "Đưa bi 8 vào lỗ và thắng",
+    "balls": "Số bi vào trong một cú: {{n}}",
+    "mate": "Chiếu hết ở nước {{n}}",
+    "promote": "Phong cấp cho tốt",
+    "capture": "Quân bạn đã ăn: {{x}}",
+    "wheelWin": "Điểm trong một vòng: {{n}}"
   }
 }

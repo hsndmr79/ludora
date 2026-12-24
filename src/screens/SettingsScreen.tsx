@@ -7,6 +7,7 @@ import { useSettings, type Settings } from '../net/settings';
 import { useProfile } from '../net/profile';
 import { callGame, onlineAvailable } from '../net/supabase';
 import { piSignIn } from '../net/pi';
+import { PushToggle } from '../ui/PushToggle';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Flag } from '../ui/Flag';
 import { Modal } from '../ui/Modal';
@@ -60,7 +61,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
           <button className="langbtn" onClick={() => setLangOpen(true)}>
             <Flag code={cur.flag} size={22} /> <strong>{cur.native}</strong> <span>›</span>
           </button>
-          <div className="switchgrid">{(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}</div>
+          <div className="switchgrid">{(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}<PushToggle /></div>
         </section>
       )}
 

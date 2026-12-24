@@ -51,7 +51,7 @@
     "handsN": "{{n}} hands",
     "note101": "You play with 3 computer players labelled \"Bot\". In partners mode the player opposite you is your teammate. Lowest total score wins.",
     "practiceVsBot": "Practice vs bots",
-    "practiceVsBotDesc": "With computer players, no internet needed.",
+    "practiceVsBotDesc": "Play the computer, your chips stay safe.",
     "playOnline": "Play online",
     "playOnlineDesc": "Real players at the same table. Empty seats are filled by bots after 15 seconds.",
     "learn": "How to play",
@@ -775,7 +775,8 @@
     "whereHome": "On the home screen",
     "seenMin": "seen {{n}} min ago",
     "seenHour": "seen {{n}} h ago",
-    "seenDay": "seen {{n}} d ago"
+    "seenDay": "seen {{n}} d ago",
+    "atTables": "Friends at tables"
   },
   "dm": {
     "blocked": "You can’t message this person."
@@ -1693,7 +1694,8 @@
     "button": "Share",
     "iWon": "I WON!",
     "text": "{{headline}} at the {{game}} table. Come play with me: {{link}}",
-    "saved": "Image saved, message copied."
+    "saved": "Image saved, message copied.",
+    "goodGame": "Good game!"
   },
   "bug": {
     "button": "Report a problem",
@@ -2340,5 +2342,49 @@
       "In the move list pieces are shown as symbols (♘ knight, ♗ bishop, ♖ rook, ♕ queen, ♔ king), \"x\" is a capture, \"+\" check, \"#\" mate. \"Copy moves\" copies the game as text (PGN) that other chess apps can open."
     ],
     "oppTurn": "{{name}} is thinking"
+  },
+  "relief": {
+    "title": "Running low on chips?",
+    "text": "Once a day, {{n}} chips on us.",
+    "wait": "Next help: {{time}}",
+    "claim": "Get {{n}} chips",
+    "playing": "You can get it when your current game ends."
+  },
+  "push": {
+    "title": "Notifications",
+    "hint": "Get a message when it's your turn or you're invited.",
+    "later": "Later",
+    "allow": "Turn on",
+    "denied": "Notifications are blocked. You can allow them in browser settings.",
+    "install": "To get notifications, first add Ludora to your home screen.",
+    "msg": {
+      "turn": "{game}: it's your turn!",
+      "invite": "{name} invites you to a {game} table.",
+      "match": "{name} ({game}): your match has started!"
+    }
+  },
+  "sum": {
+    "best": "Your best move",
+    "points": "Game score",
+    "pisti": "You made a Pişti (+{{n}})",
+    "bigTake": "Cards taken at once: {{n}}",
+    "mars": "You won a gammon",
+    "hits": "Checkers hit in one turn: {{n}}",
+    "double": "You rolled double {{n}}",
+    "okeyFinish": "You finished with the okey",
+    "pairsFinish": "You finished with pairs",
+    "pairsOkeyFinish": "You finished with pairs and the okey",
+    "handWin": "You won the hand",
+    "elden": "You finished straight from hand",
+    "opened": "You opened with 101",
+    "bidMade": "You made your bid of {{n}}",
+    "tricks": "Tricks taken in one hand: {{n}}",
+    "pot": "Pot you won: {{n}}",
+    "eightWin": "You potted the 8 to win",
+    "balls": "Balls potted in one shot: {{n}}",
+    "mate": "Checkmate on move {{n}}",
+    "promote": "You promoted your pawn",
+    "capture": "Piece you captured: {{x}}",
+    "wheelWin": "Points won in one round: {{n}}"
   }
 }

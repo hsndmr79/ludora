@@ -51,7 +51,7 @@
     "handsN": "{{n}} el",
     "note101": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Eşli oyunda karşındaki oyuncu takım arkadaşındır. Toplam puanı en düşük olan kazanır.",
     "practiceVsBot": "Bota karşı pratik",
-    "practiceVsBotDesc": "Bilgisayar oyuncularıyla, internet gerekmeden.",
+    "practiceVsBotDesc": "Bilgisayara karşı oyna, çipin azalmaz.",
     "playOnline": "Çevrimiçi oyna",
     "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 15 saniye sonra bot oturur.",
     "learn": "Nasıl oynanır?",
@@ -775,7 +775,8 @@
     "whereHome": "Ana ekranda",
     "seenMin": "{{n}} dk önce görüldü",
     "seenHour": "{{n}} saat önce görüldü",
-    "seenDay": "{{n}} gün önce görüldü"
+    "seenDay": "{{n}} gün önce görüldü",
+    "atTables": "Arkadaşların masada"
   },
   "dm": {
     "blocked": "Bu kişiye mesaj gönderemezsin."
@@ -1693,7 +1694,8 @@
     "button": "Paylaş",
     "iWon": "KAZANDIM!",
     "text": "{{game}} masasında {{headline}} Sen de gel, beraber oynayalım: {{link}}",
-    "saved": "Resim kaydedildi, mesaj kopyalandı."
+    "saved": "Resim kaydedildi, mesaj kopyalandı.",
+    "goodGame": "Güzel oyundu!"
   },
   "bug": {
     "button": "Sorun bildir",
@@ -2340,5 +2342,49 @@
       "Hamle listesinde taşlar simgeyle (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" alma, \"+\" şah, \"#\" mat demektir. \"Hamleleri kopyala\" düğmesi oyunu metin olarak kopyalar; başka satranç programlarında açabilirsin."
     ],
     "oppTurn": "{{name}} düşünüyor"
+  },
+  "relief": {
+    "title": "Çipin azaldı mı?",
+    "text": "Günde bir kez {{n}} çip bizden.",
+    "wait": "Yeni destek: {{time}}",
+    "claim": "{{n}} çip al",
+    "playing": "Masadaki oyunun bitince alabilirsin."
+  },
+  "push": {
+    "title": "Bildirimler",
+    "hint": "Sıra sana gelince ya da davet edilince haber verelim.",
+    "later": "Sonra",
+    "allow": "Aç",
+    "denied": "Bildirim izni kapalı. Tarayıcı ayarlarından açabilirsin.",
+    "install": "Bildirim için önce Ludora'yı ana ekranına ekle.",
+    "msg": {
+      "turn": "{game}: sıra sende!",
+      "invite": "{name} seni {game} masasına çağırıyor.",
+      "match": "{name} ({game}): maçın başladı!"
+    }
+  },
+  "sum": {
+    "best": "En iyi hamlen",
+    "points": "Oyun puanı",
+    "pisti": "Pişti yaptın (+{{n}})",
+    "bigTake": "Tek seferde {{n}} kart topladın",
+    "mars": "Mars ettin",
+    "hits": "Bir turda kırdığın pul: {{n}}",
+    "double": "Çift {{n}} attın",
+    "okeyFinish": "Okey atarak bitirdin",
+    "pairsFinish": "Çifte bitirdin",
+    "pairsOkeyFinish": "Çifte gidip okeyle bitirdin",
+    "handWin": "Eli kazandın",
+    "elden": "Elden bitirdin",
+    "opened": "101'i açtın",
+    "bidMade": "{{n}} ihalesini tutturdun",
+    "tricks": "Bir elde {{n}} el aldın",
+    "pot": "Kazandığın pot: {{n}}",
+    "eightWin": "8 numarayı sokup kazandın",
+    "balls": "Bir vuruşta soktuğun top: {{n}}",
+    "mate": "{{n}}. hamlede mat ettin",
+    "promote": "Piyonunu terfi ettirdin",
+    "capture": "Rakibinden aldığın taş: {{x}}",
+    "wheelWin": "Tek turda kazandığın puan: {{n}}"
   }
 }

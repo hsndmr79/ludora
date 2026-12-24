@@ -51,7 +51,7 @@
     "handsN": "{{n}} manches",
     "note101": "Tu joues avec 3 joueurs ordinateur (« Bot »). En équipes, le joueur en face est ton partenaire. Le score total le plus bas gagne.",
     "practiceVsBot": "S’entraîner contre des bots",
-    "practiceVsBotDesc": "Avec des joueurs ordinateur, sans internet.",
+    "practiceVsBotDesc": "Contre l'ordinateur, sans perdre de jetons.",
     "playOnline": "Jouer en ligne",
     "playOnlineDesc": "De vrais joueurs à la même table. Les places libres sont prises par des bots après 15 secondes.",
     "learn": "Comment jouer",
@@ -775,7 +775,8 @@
     "whereHome": "Sur l'écran d'accueil",
     "seenMin": "vu il y a {{n}} min",
     "seenHour": "vu il y a {{n}} h",
-    "seenDay": "vu il y a {{n}} j"
+    "seenDay": "vu il y a {{n}} j",
+    "atTables": "Amis à table"
   },
   "dm": {
     "blocked": "Tu ne peux pas envoyer de message à cette personne."
@@ -1693,7 +1694,8 @@
     "button": "Partager",
     "iWon": "J'AI GAGNÉ !",
     "text": "{{headline}} à la table {{game}}. Viens jouer avec moi : {{link}}",
-    "saved": "Image enregistrée, message copié."
+    "saved": "Image enregistrée, message copié.",
+    "goodGame": "Belle partie !"
   },
   "bug": {
     "button": "Signaler un problème",
@@ -2340,5 +2342,49 @@
       "Dans la liste des coups, les pièces sont affichées par des symboles (♘ cavalier, ♗ fou, ♖ tour, ♕ dame, ♔ roi), \"x\" est une capture, \"+\" un échec, \"#\" un mat. « Copier les coups » copie la partie en texte (PGN), lisible par d'autres logiciels d'échecs."
     ],
     "oppTurn": "{{name}} réfléchit"
+  },
+  "relief": {
+    "title": "Presque plus de jetons ?",
+    "text": "Une fois par jour, {{n}} jetons offerts.",
+    "wait": "Prochaine aide : {{time}}",
+    "claim": "Prendre {{n}} jetons",
+    "playing": "Disponible quand ta partie en cours sera finie."
+  },
+  "push": {
+    "title": "Notifications",
+    "hint": "On te prévient quand c'est ton tour ou qu'on t'invite.",
+    "later": "Plus tard",
+    "allow": "Activer",
+    "denied": "Notifications bloquées. Autorise-les dans les réglages du navigateur.",
+    "install": "Pour les notifications, ajoute d'abord Ludora à l'écran d'accueil.",
+    "msg": {
+      "turn": "{game} : c'est ton tour !",
+      "invite": "{name} t'invite à une table de {game}.",
+      "match": "{name} ({game}) : ton match a commencé !"
+    }
+  },
+  "sum": {
+    "best": "Ton meilleur coup",
+    "points": "Score de la partie",
+    "pisti": "Pişti réussi (+{{n}})",
+    "bigTake": "Cartes prises d'un coup : {{n}}",
+    "mars": "Victoire par mars",
+    "hits": "Pions frappés en un tour : {{n}}",
+    "double": "Double {{n}} aux dés",
+    "okeyFinish": "Terminé avec l'okey",
+    "pairsFinish": "Terminé en paires",
+    "pairsOkeyFinish": "Terminé en paires avec l'okey",
+    "handWin": "Manche gagnée",
+    "elden": "Terminé directement de la main",
+    "opened": "Ouverture à 101",
+    "bidMade": "Contrat rempli : {{n}}",
+    "tricks": "Plis dans une manche : {{n}}",
+    "pot": "Pot gagné : {{n}}",
+    "eightWin": "La 8 empochée pour gagner",
+    "balls": "Billes empochées en un coup : {{n}}",
+    "mate": "Échec et mat au coup {{n}}",
+    "promote": "Pion promu",
+    "capture": "Pièce capturée : {{x}}",
+    "wheelWin": "Points en un tour : {{n}}"
   }
 }

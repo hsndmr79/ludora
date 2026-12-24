@@ -51,7 +51,7 @@
     "handsN": "{{n}} Runden",
     "note101": "Du spielst mit 3 Computerspielern („Bot“). Im Partnermodus ist der Spieler gegenüber dein Partner. Die niedrigste Gesamtpunktzahl gewinnt.",
     "practiceVsBot": "Gegen Bots üben",
-    "practiceVsBotDesc": "Mit Computerspielern, ohne Internet.",
+    "practiceVsBotDesc": "Gegen den Computer, deine Chips bleiben.",
     "playOnline": "Online spielen",
     "playOnlineDesc": "Echte Spieler am selben Tisch. Freie Plätze werden nach 15 Sekunden mit Bots besetzt.",
     "learn": "Spielanleitung",
@@ -775,7 +775,8 @@
     "whereHome": "Auf dem Startbildschirm",
     "seenMin": "vor {{n}} Min. gesehen",
     "seenHour": "vor {{n}} Std. gesehen",
-    "seenDay": "vor {{n}} T. gesehen"
+    "seenDay": "vor {{n}} T. gesehen",
+    "atTables": "Freunde an Tischen"
   },
   "dm": {
     "blocked": "Du kannst dieser Person keine Nachrichten senden."
@@ -1693,7 +1694,8 @@
     "button": "Teilen",
     "iWon": "ICH HABE GEWONNEN!",
     "text": "{{headline}} am {{game}}-Tisch. Komm und spiel mit mir: {{link}}",
-    "saved": "Bild gespeichert, Nachricht kopiert."
+    "saved": "Bild gespeichert, Nachricht kopiert.",
+    "goodGame": "Gutes Spiel!"
   },
   "bug": {
     "button": "Problem melden",
@@ -2340,5 +2342,49 @@
       "In der Zugliste werden Figuren als Symbole angezeigt (♘ Springer, ♗ Läufer, ♖ Turm, ♕ Dame, ♔ König), „x“ bedeutet Schlagen, „+“ Schach, „#“ Matt. „Züge kopieren“ kopiert die Partie als Text (PGN), den andere Schachprogramme öffnen können."
     ],
     "oppTurn": "{{name}} denkt nach"
+  },
+  "relief": {
+    "title": "Chips fast leer?",
+    "text": "Einmal am Tag {{n}} Chips von uns.",
+    "wait": "Nächste Hilfe: {{time}}",
+    "claim": "{{n}} Chips holen",
+    "playing": "Verfügbar, sobald dein laufendes Spiel endet."
+  },
+  "push": {
+    "title": "Benachrichtigungen",
+    "hint": "Wir melden uns, wenn du dran bist oder eingeladen wirst.",
+    "later": "Später",
+    "allow": "Einschalten",
+    "denied": "Benachrichtigungen sind blockiert. Erlaube sie in den Browsereinstellungen.",
+    "install": "Füge Ludora zuerst zum Startbildschirm hinzu, um Benachrichtigungen zu erhalten.",
+    "msg": {
+      "turn": "{game}: Du bist dran!",
+      "invite": "{name} lädt dich an einen {game}-Tisch ein.",
+      "match": "{name} ({game}): Dein Match hat begonnen!"
+    }
+  },
+  "sum": {
+    "best": "Dein bester Zug",
+    "points": "Spielstand",
+    "pisti": "Pişti geschafft (+{{n}})",
+    "bigTake": "Karten auf einmal: {{n}}",
+    "mars": "Mars gewonnen",
+    "hits": "Steine in einem Zug geschlagen: {{n}}",
+    "double": "Pasch {{n}} gewürfelt",
+    "okeyFinish": "Mit dem Okey beendet",
+    "pairsFinish": "Mit Paaren beendet",
+    "pairsOkeyFinish": "Mit Paaren und Okey beendet",
+    "handWin": "Runde gewonnen",
+    "elden": "Direkt aus der Hand beendet",
+    "opened": "Mit 101 eröffnet",
+    "bidMade": "Gebot erfüllt: {{n}}",
+    "tricks": "Stiche in einer Runde: {{n}}",
+    "pot": "Gewonnener Pot: {{n}}",
+    "eightWin": "Die 8 versenkt und gewonnen",
+    "balls": "Kugeln mit einem Stoß: {{n}}",
+    "mate": "Schachmatt in Zug {{n}}",
+    "promote": "Bauer umgewandelt",
+    "capture": "Geschlagene Figur: {{x}}",
+    "wheelWin": "Punkte in einer Runde: {{n}}"
   }
 }

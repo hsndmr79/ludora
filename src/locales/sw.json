@@ -51,7 +51,7 @@
     "handsN": "Mizunguko {{n}}",
     "note101": "Unacheza na wachezaji 3 wa kompyuta (“Roboti”). Katika hali ya wawili, aliye mbele yako ni mwenzako. Jumla ndogo zaidi ya alama hushinda.",
     "practiceVsBot": "Fanya mazoezi na roboti",
-    "practiceVsBotDesc": "Na wachezaji wa kompyuta, bila intaneti.",
+    "practiceVsBotDesc": "Cheza na kompyuta, chipsi hazipungui.",
     "playOnline": "Cheza mtandaoni",
     "playOnlineDesc": "Wachezaji halisi mezani moja. Baada ya sekunde 15 roboti hukalia viti wazi.",
     "learn": "Jinsi ya kucheza",
@@ -775,7 +775,8 @@
     "whereHome": "Kwenye skrini ya nyumbani",
     "seenMin": "alionekana dakika {{n}} zilizopita",
     "seenHour": "alionekana saa {{n}} zilizopita",
-    "seenDay": "alionekana siku {{n}} zilizopita"
+    "seenDay": "alionekana siku {{n}} zilizopita",
+    "atTables": "Marafiki mezani"
   },
   "dm": {
     "blocked": "Huwezi kumtumia ujumbe mtu huyu."
@@ -1693,7 +1694,8 @@
     "button": "Shiriki",
     "iWon": "NIMEHESHIMU! / NIMEHESHIMU SHINDANO! (NIMEUSHINDA!)",
     "text": "{{headline}} kwenye meza ya {{game}}. Njoo ucheze na mimi: {{link}}",
-    "saved": "Picha imehifadhiwa, ujumbe umekopwa."
+    "saved": "Picha imehifadhiwa, ujumbe umekopwa.",
+    "goodGame": "Mchezo mzuri!"
   },
   "bug": {
     "button": "Ripoti tatizo",
@@ -2340,5 +2342,49 @@
       "Katika orodha ya hatua, vipande vinaonyeshwa kama alama (♘ farasi, ♗ askofu, ♖ mnara, ♕ malkia, ♔ mfalme), \"x\" ni kukamata, \"+\" sheh, \"#\" mati. \"Nakili hatua\" hunakili mchezo kama maandishi (PGN) yanayofunguka kwenye programu nyingine za chesi."
     ],
     "oppTurn": "{{name}} anafikiria"
+  },
+  "relief": {
+    "title": "Chipsi zinaisha?",
+    "text": "Mara moja kwa siku, chipsi {{n}} kutoka kwetu.",
+    "wait": "Msaada ujao: {{time}}",
+    "claim": "Chukua chipsi {{n}}",
+    "playing": "Utazipata mchezo wako wa sasa ukiisha."
+  },
+  "push": {
+    "title": "Arifa",
+    "hint": "Tutakujulisha zamu yako ikifika au ukialikwa.",
+    "later": "Baadaye",
+    "allow": "Washa",
+    "denied": "Arifa zimezuiwa. Ziruhusu kwenye mipangilio ya kivinjari.",
+    "install": "Ili kupata arifa, kwanza ongeza Ludora kwenye skrini ya mwanzo.",
+    "msg": {
+      "turn": "{game}: ni zamu yako!",
+      "invite": "{name} anakualika kwenye meza ya {game}.",
+      "match": "{name} ({game}): mechi yako imeanza!"
+    }
+  },
+  "sum": {
+    "best": "Hatua yako bora",
+    "points": "Alama za mchezo",
+    "pisti": "Umefanya Pişti (+{{n}})",
+    "bigTake": "Karata ulizochukua kwa mara moja: {{n}}",
+    "mars": "Umeshinda kwa marsi",
+    "hits": "Kete ulizopiga kwa zamu moja: {{n}}",
+    "double": "Dadu mbili za {{n}}",
+    "okeyFinish": "Umemaliza kwa okey",
+    "pairsFinish": "Umemaliza kwa jozi",
+    "pairsOkeyFinish": "Umemaliza kwa jozi na okey",
+    "handWin": "Umeshinda raundi",
+    "elden": "Umemaliza moja kwa moja kutoka mkononi",
+    "opened": "Umefungua kwa 101",
+    "bidMade": "Umetimiza zabuni: {{n}}",
+    "tricks": "Mbinu katika raundi moja: {{n}}",
+    "pot": "Diko uliloshinda: {{n}}",
+    "eightWin": "Umeingiza mpira wa 8 na kushinda",
+    "balls": "Mipira kwa pigo moja: {{n}}",
+    "mate": "Shahi mati kwenye hatua ya {{n}}",
+    "promote": "Umepandisha cheo pawn yako",
+    "capture": "Kete uliyochukua: {{x}}",
+    "wheelWin": "Alama kwa raundi moja: {{n}}"
   }
 }

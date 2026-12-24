@@ -51,7 +51,7 @@
     "handsN": "{{n}} rodadas",
     "note101": "Você joga com 3 jogadores do computador (“Bot”). Em duplas, o jogador à sua frente é seu parceiro. Vence a menor pontuação total.",
     "practiceVsBot": "Treinar contra bots",
-    "practiceVsBotDesc": "Com jogadores do computador, sem internet.",
+    "practiceVsBotDesc": "Contra o computador, sem gastar fichas.",
     "playOnline": "Jogar online",
     "playOnlineDesc": "Jogadores reais na mesma mesa. Lugares vazios recebem bots após 15 segundos.",
     "learn": "Como jogar",
@@ -775,7 +775,8 @@
     "whereHome": "Na tela inicial",
     "seenMin": "visto há {{n}} min",
     "seenHour": "visto há {{n}} h",
-    "seenDay": "visto há {{n}} d"
+    "seenDay": "visto há {{n}} d",
+    "atTables": "Amigos nas mesas"
   },
   "dm": {
     "blocked": "Você não pode enviar mensagens para esta pessoa."
@@ -1693,7 +1694,8 @@
     "button": "Compartilhar",
     "iWon": "EU VICI!",
     "text": "{{headline}} na mesa de {{game}}. Venha jogar comigo: {{link}}",
-    "saved": "Imagem salva, mensagem copiada."
+    "saved": "Imagem salva, mensagem copiada.",
+    "goodGame": "Boa partida!"
   },
   "bug": {
     "button": "Relatar um problema",
@@ -2340,5 +2342,49 @@
       "Na lista de jogadas, as peças aparecem como símbolos (♘ cavalo, ♗ bispo, ♖ torre, ♕ dama, ♔ rei), \"x\" é captura, \"+\" xeque, \"#\" mate. \"Copiar jogadas\" copia a partida como texto (PGN), que outros programas de xadrez abrem."
     ],
     "oppTurn": "{{name}} está pensando"
+  },
+  "relief": {
+    "title": "Poucas fichas?",
+    "text": "Uma vez por dia, {{n}} fichas por nossa conta.",
+    "wait": "Próxima ajuda: {{time}}",
+    "claim": "Pegar {{n}} fichas",
+    "playing": "Você pode pegar quando sua partida terminar."
+  },
+  "push": {
+    "title": "Notificações",
+    "hint": "Avisamos quando for sua vez ou você for convidado.",
+    "later": "Depois",
+    "allow": "Ativar",
+    "denied": "As notificações estão bloqueadas. Permita nas configurações do navegador.",
+    "install": "Para receber avisos, primeiro adicione o Ludora à tela inicial.",
+    "msg": {
+      "turn": "{game}: é a sua vez!",
+      "invite": "{name} convida você para uma mesa de {game}.",
+      "match": "{name} ({game}): sua partida começou!"
+    }
+  },
+  "sum": {
+    "best": "Sua melhor jogada",
+    "points": "Pontos da partida",
+    "pisti": "Você fez Pişti (+{{n}})",
+    "bigTake": "Cartas pegas de uma vez: {{n}}",
+    "mars": "Você venceu com mars",
+    "hits": "Peças batidas em um turno: {{n}}",
+    "double": "Dupla de {{n}} nos dados",
+    "okeyFinish": "Você bateu com o okey",
+    "pairsFinish": "Você bateu em duplas",
+    "pairsOkeyFinish": "Você bateu em duplas com o okey",
+    "handWin": "Você ganhou a mão",
+    "elden": "Você bateu direto da mão",
+    "opened": "Você abriu com 101",
+    "bidMade": "Lance cumprido: {{n}}",
+    "tricks": "Vazas em uma mão: {{n}}",
+    "pot": "Pot ganho: {{n}}",
+    "eightWin": "Você encaçapou a 8 e venceu",
+    "balls": "Bolas em uma tacada: {{n}}",
+    "mate": "Xeque-mate no lance {{n}}",
+    "promote": "Seu peão foi promovido",
+    "capture": "Peça capturada: {{x}}",
+    "wheelWin": "Pontos em uma rodada: {{n}}"
   }
 }

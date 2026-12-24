@@ -20,7 +20,7 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // Ana ekrana eklenebilir uygulama (PWA): Pi Browser disindaki tarayicilarda servis calisanini kaydet.
-if ('serviceWorker' in navigator && !/PiBrowser/i.test(navigator.userAgent) && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && !/PiBrowser/i.test(navigator.userAgent) && window.isSecureContext) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });

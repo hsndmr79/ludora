@@ -51,7 +51,7 @@
     "handsN": "Zagaye {{n}}",
     "note101": "Kana wasa da ’yan wasan kwamfuta 3 (“Bot”). A yanayin biyu-biyu, wanda ke gabanka abokin tafiyarka ne. Mafi ƙarancin jimillar maki yana cin nasara.",
     "practiceVsBot": "Atisaye da bot",
-    "practiceVsBotDesc": "Da ’yan wasan kwamfuta, ba tare da intanet ba.",
+    "practiceVsBotDesc": "Yi wasa da kwamfuta, tsabarka ba za ta ragu ba.",
     "playOnline": "Yi wasa a intanet",
     "playOnlineDesc": "’Yan wasa na gaske a teburi ɗaya. Bayan daƙiƙa 15 bot suna cike kujerun da babu kowa.",
     "learn": "Yadda ake wasa",
@@ -775,7 +775,8 @@
     "whereHome": "A babban shafin gida",
     "seenMin": "an ga {{n}} minti da suka wuce",
     "seenHour": "an ga {{n}} awa da suka wuce",
-    "seenDay": "an ga {{n}} rana da suka wuce"
+    "seenDay": "an ga {{n}} rana da suka wuce",
+    "atTables": "Abokai a teburi"
   },
   "dm": {
     "blocked": "Ba za ka iya tura wa wannan mutumin saƙo ba."
@@ -1693,7 +1694,8 @@
     "button": "Raba",
     "iWon": "NA CI!",
     "text": "{{headline}} a teburin {{game}}. Zo mu yi wasa tare: {{link}}",
-    "saved": "An adana hoton, an kwafi saƙon."
+    "saved": "An adana hoton, an kwafi saƙon.",
+    "goodGame": "Wasa mai kyau!"
   },
   "bug": {
     "button": "Bayar da rahoton matsala",
@@ -2340,5 +2342,49 @@
       "A cikin jerin motsi ana nuna guntuwa a matsayin alamomi (♘ doki, ♗ Bishop, ♖ hasumiya, ♕ sarauniya, ♔ sarki), \"x\" shine kamawa, \"+\" check, \"#\" checkmate. \"Kwafi motsi\" yana kwafin wasan a matsayin rubutu (PGN) da sauran manhajojin chess za su iya buɗewa."
     ],
     "oppTurn": "{{name}} yana tunani"
+  },
+  "relief": {
+    "title": "Tsabar wasa ta ragu?",
+    "text": "Sau ɗaya a rana, tsaba {{n}} daga gare mu.",
+    "wait": "Taimako na gaba: {{time}}",
+    "claim": "Karɓi tsaba {{n}}",
+    "playing": "Za ka iya karɓa idan wasanka ya ƙare."
+  },
+  "push": {
+    "title": "Sanarwa",
+    "hint": "Za mu sanar da kai idan lokacinka ya yi ko an gayyace ka.",
+    "later": "Daga baya",
+    "allow": "Kunna",
+    "denied": "An toshe sanarwa. Ka ba da izini a saitunan burauza.",
+    "install": "Don samun sanarwa, fara ƙara Ludora zuwa allon farko.",
+    "msg": {
+      "turn": "{game}: lokacinka ne!",
+      "invite": "{name} yana gayyatarka teburin {game}.",
+      "match": "{name} ({game}): wasanka ya fara!"
+    }
+  },
+  "sum": {
+    "best": "Mafi kyawun motsinka",
+    "points": "Makin wasa",
+    "pisti": "Ka yi Pişti (+{{n}})",
+    "bigTake": "Katunan da ka ɗauka lokaci ɗaya: {{n}}",
+    "mars": "Ka ci da mars",
+    "hits": "Dutsen da ka buga a zagaye ɗaya: {{n}}",
+    "double": "Dais biyu na {{n}}",
+    "okeyFinish": "Ka gama da okey",
+    "pairsFinish": "Ka gama da ma'aurata",
+    "pairsOkeyFinish": "Ka gama da ma'aurata da okey",
+    "handWin": "Ka ci hannun",
+    "elden": "Ka gama kai tsaye daga hannu",
+    "opened": "Ka buɗe da 101",
+    "bidMade": "Ka cika bid ɗinka: {{n}}",
+    "tricks": "Hannaye a zagaye ɗaya: {{n}}",
+    "pot": "Tukunyar da ka ci: {{n}}",
+    "eightWin": "Ka saka ƙwallo 8 ka ci",
+    "balls": "Ƙwallaye a bugu ɗaya: {{n}}",
+    "mate": "Sheƙe a motsi na {{n}}",
+    "promote": "Ka ɗaga matsayin soja",
+    "capture": "Dutsen da ka ci: {{x}}",
+    "wheelWin": "Maki a zagaye ɗaya: {{n}}"
   }
 }

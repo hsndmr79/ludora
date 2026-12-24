@@ -9,6 +9,7 @@ import { ProfileProvider, useProfile } from './net/profile';
 import { SocialProvider } from './net/social';
 import { SettingsProvider } from './net/settings';
 import { onlineAvailable } from './net/supabase';
+import { keepPushFresh, onPushOpen } from './net/push';
 import { PlayChest } from './ui/PlayChest';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
@@ -191,6 +192,9 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     // geri tusu bu adimlari atlamaz; geri tusu uygulamayi kapatmak yerine bir onceki ekrana doner.
     if (r.name !== 'home') history.pushState({ ludora: true }, '');
   }, []);
+  // Bildirime dokununca masaya git; bildirim aciksa kaydi guncel tut
+  useEffect(() => onPushOpen((x) => nav({ name: 'online', game: x.game as OnlineGameId, roomId: x.roomId })), [nav]);
+  useEffect(() => (prof?.pushReady && prof.profile?.id ? keepPushFresh() : undefined), [prof?.pushReady, prof?.profile?.id]);
   const back = useCallback(() => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)), []);
   const home = useCallback(() => setStack([{ name: 'home' }]), []);
   const stackRef = useRef(stack);
