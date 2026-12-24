@@ -91,6 +91,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
         <button className="endcard__x" onClick={() => setHide(true)} aria-label={t('common.close')}>
           ✕
         </button>
+        <div className="endcard__main">
         <div className="endcard__trophy" aria-hidden="true">
           {won ? <GIcon name="trophy" className="gicon--lg" /> : <Emo e="🎲" className="gicon--lg" />}
         </div>
@@ -126,6 +127,8 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           )}
         </div>
 
+        </div>
+        <div className="endcard__side">
         {strangers.length > 0 && (
           <div className="endcard__friends">
             <small>{t('fx.addFriendHint')}</small>
@@ -153,6 +156,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
           <button className="btn btn--ghost btn--sm" onClick={() => setHide(true)}>
             <Emo e="📊" /> {t('fx.seeScores')}
           </button>
+        </div>
         </div>
       </section>
     </>

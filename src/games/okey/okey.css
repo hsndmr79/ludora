@@ -1390,3 +1390,126 @@
   }
   .okey .ome .orack .oslot { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 }
+
+/* =====================================================================
+   Okey / Canak Okey duzeni (101 haric): ust uste binen hicbir sey yok.
+   - 1. sira: ustteki ve sagdaki oyuncunun attigi tas
+   - 2. sira: soldakinin attigi (alacagim), el no + deste + gosterge (+ canak), "Buraya at"
+   - ıstakanin hemen ustunde tek satir yonlendirme
+   - solda kendi kartim + bot + cay, sagda dugmeler
+   ===================================================================== */
+.ohand { display: none; }
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .okey--duz {
+    --dw: calc(var(--ttw) + 8px);
+    /* 18px: cuhanin gorunmez cerceve payi */
+    --row1: calc(29px + var(--gh) * 0.062 + var(--game-safe-top));
+    --row2: max(calc(var(--row1) + var(--dw) / 0.8 + 2px), calc(var(--gh) * 0.42 - 34px));
+    --edge: 18px;
+  }
+  .okey--duz.okey--duz.okey--duz .odiscard { width: var(--dw); }
+  .okey--duz.okey--duz.okey--duz :is(.odiscard--tl, .odiscard--tr) { top: var(--row1); }
+  .okey--duz.okey--duz.okey--duz :is(.odiscard--bl, .odiscard--br) { top: var(--row2); }
+  .okey--duz .odiscard__count { top: -7px; right: -9px; bottom: auto; }
+  .okey--duz .odiscard--tl .odiscard__count { top: 12px; right: -20px; }
+  .okey--duz .odiscard__empty { font-size: 11px; font-weight: 700; color: rgba(246, 235, 217, 0.8); }
+  .okey--duz.okey--duz.okey--duz .ocenter {
+    top: var(--row1);
+    bottom: auto;
+    left: 24%;
+    right: 24%;
+    height: calc(var(--row2) - var(--row1) + var(--dw) / 0.8);
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .okey--duz .ohand { display: block; align-self: flex-end; margin-bottom: 16px; padding: 3px 9px; border-radius: 99px; background: rgba(0, 24, 14, 0.5); color: #f3dfb4; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .okey--duz .opile__count { top: -8px; right: -10px; bottom: auto; }
+  .okey--duz .oindicator { flex-direction: row; gap: 8px; }
+  .okey--duz .oindicator__label { font-size: 11px; }
+  .okey--duz .canak { flex: none; }
+
+  /* Yonlendirme: ıstakanin ustunde tek satir */
+  .okey--duz .ome__bar { display: contents; }
+  .okey--duz.okey--duz .ome__status {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 3px);
+    transform: translateX(-50%);
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100% - 200px);
+    min-height: 0;
+    margin: 0;
+    padding: 3px 12px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  /* Kendi kartim: solda, rakiplerle ayni bicimde */
+  .okey--duz.okey--duz .ome__bar .plate {
+    position: absolute;
+    left: calc(var(--edge) + var(--game-safe-left));
+    bottom: calc(76px + var(--game-safe-bottom));
+    flex-direction: column;
+    gap: 7px;
+    width: var(--seatw);
+    padding: 5px 4px 4px;
+    text-align: center;
+  }
+  .okey--duz .ome__bar .plate__meta { align-items: center; max-width: 100%; }
+  .okey--duz .ome__bar .plate__name { font-size: 13px; }
+  .okey--duz .ome__bar .plate__stat { font-size: 11px; }
+  .okey--duz.okey--duz .autopilot { position: absolute; left: calc(var(--edge) + var(--game-safe-left)); bottom: calc(35px + var(--game-safe-bottom)); }
+  .okey--duz .autopilot__btn.is-on.is-on { width: 78px; }
+  .okey--duz .autopilot:has(.is-on) ~ .tea { display: none; }
+  .okey--duz .autopilot__btn { width: 56px; height: 38px; padding: 2px; align-content: center; }
+  .okey--duz .autopilot__face { font-size: 18px; }
+  .okey--duz .autopilot__btn small { max-width: 100%; overflow: hidden; font-size: 9.5px; }
+  html:has(#root .okey--duz) .signal { bottom: calc(5px + var(--game-safe-bottom)); padding: 3px 6px; left: calc(18px + var(--game-safe-left)); right: auto; }
+  .okey--duz.okey--duz .tea { position: absolute; left: calc(var(--edge) + 57px + var(--game-safe-left)); bottom: calc(33px + var(--game-safe-bottom)); width: 24px; }
+
+  /* Dugmeler: sagda alt alta, parmakla rahat basilir */
+  .okey--duz.okey--duz.okey--duz .ome .obtns {
+    top: auto;
+    left: auto;
+    right: calc(10px + var(--game-safe-right));
+    bottom: calc(10px + var(--game-safe-bottom));
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
+    width: 86px;
+  }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .btn {
+    width: 100%;
+    height: clamp(38px, calc(var(--gh) * 0.12), 54px) !important;
+    max-height: none;
+    padding: 2px 4px;
+    font-size: 11px !important;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+  }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .btn::before { content: none; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns :is(.obtn--runs, .obtn--pairs)::before { font-size: 11px; margin-bottom: 3px; padding: 1px 4px; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .obtn--runs::before { content: '1 2 3'; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .obtn--pairs::before { content: '5 5'; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act { font-size: 15px !important; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act.btn--gold { background: linear-gradient(180deg, #ffe39a, #d9ae4f 60%, #b4862f) !important; color: #3a2706 !important; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .obtn--show { font-size: 11px !important; }
+}
+/* Dar telefon: canakli masada "Gosterge" yazisi yerine canak */
+@media (orientation: landscape) and (max-width: 760px),
+       (orientation: portrait) and (max-width: 1024px) and (max-height: 760px) {
+  .okey--duz .ocenter:has(.canak) .oindicator__label { display: none; }
+  .okey--duz.okey--duz .ome__bar .avatar { width: 30px; height: 30px; }
+  /* Uzun sozcuklu diller */
+  .okey--duz.okey--duz .ome__status:not(:lang(tr)) { font-size: 11px; line-height: 1.1; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .btn:not(:lang(tr)) { font-size: 10px !important; line-height: 1.05; }
+  .okey--duz.okey--duz.okey--duz .ome .obtns .btn:not(:lang(tr))::before { content: none; }
+}
+.okey--duz .ome__status:empty { display: none !important; }

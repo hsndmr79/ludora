@@ -1684,3 +1684,46 @@ html.game-landscape-fallback .tablehud .playchest { position: static; }
 /* Uzun "tur" sozcugu olan dillerde bes secenek yan yana sigsin (or. Almanca "13 Runden") */
 .twocol .seg button { min-width: 0; }
 .twocol .seg:has(> :nth-child(5)):not(:lang(tr)) button { padding-inline: 2px; font-size: 11.5px; line-height: 1.15; }
+
+/* =====================================================================
+   Butun oyunlar: oyun sonu karti, tepki paneli ve oda dugmeleri kisa yatay ekranda
+   ===================================================================== */
+@media (orientation: landscape) and (max-height: 600px),
+       (orientation: portrait) and (max-width: 600px) {
+  /* Oyun sonu: solda sonuc, sagda dugmeler; hepsi ekrana sigar */
+  .endcard.endcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; align-items: center; width: min(620px, calc(var(--gw) - 24px)); max-height: calc(var(--gh) - 16px); padding: 14px 18px; overflow-y: auto; }
+  .endcard .endcard__x { z-index: 1; width: 40px; height: 40px; top: 4px; inset-inline-end: 4px; }
+  .endcard .endcard__trophy { margin: 0 0 2px; font-size: 40px; }
+  .endcard .endcard__trophy .gicon--lg { width: 84px; height: 84px; }
+  .endcard h2 { font-size: 24px; margin-bottom: 2px; }
+  .endcard .endcard__chips { margin: 2px 0; font-size: 26px; }
+  .endcard .endcard__xp { margin: 4px 0 0; }
+  .endcard .endcard__side { padding-top: 26px; }
+  .endcard .endcard__friends { margin: 0 0 8px; }
+  .endcard .endcard__friends .btn { min-height: 32px; padding: 0 9px; font-size: 12px; }
+  .endcard .endcard__actions { gap: 6px; }
+  .endcard .endcard__actions .btn { min-height: 40px; }
+  /* Tepkiler: iki sutun, altta kalan yok */
+  .qreact__bar { top: calc(56px + var(--game-safe-top)); right: calc(12px + var(--game-safe-right)); left: auto; max-height: calc(var(--gh) - 64px); overflow-y: auto; }
+  .qreact__bar:has(.qreact__stickers) { display: block; width: min(468px, calc(var(--gw) - 24px)); columns: 2; column-gap: 12px; }
+  .qreact__bar:has(.qreact__stickers) > * { break-inside: avoid; }
+  .qreact__stickers { margin: 6px 0 0; }
+  .qreact__says { break-before: column; }
+  .qreact__says button { min-height: 32px; }
+  .qreact__label { display: block; margin: 8px 0 4px; }
+  .qreact__grid--throw { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .qreact__grid--throw button { min-width: 0; padding: 0; }
+  /* El sonu tablosu */
+  .modal .result { margin-bottom: 4px; font-size: 18px; }
+  .modal .okind { margin: 0 0 4px; }
+  .modal .scoretable :is(th, td) { padding-block: 4px; }
+}
+/* Sagdan sola dillerde sag ust dugmeler cip seridinin ustune gelmesin */
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  html:has(#root .okey) #root :is(.chatfab, .roomplayers, .qreact__btn) { left: auto; }
+  html:has(#root .okey) #root .chatfab { right: calc(112px + var(--game-safe-right)); }
+  html:has(#root .okey) #root .roomplayers { right: calc(158px + var(--game-safe-right)); }
+  html:has(#root .okey) #root .qreact__btn { right: calc(204px + var(--game-safe-right)); }
+}
+.modal__head { min-height: 40px; }
