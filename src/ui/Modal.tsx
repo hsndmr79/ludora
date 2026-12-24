@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface Props {
-  title: string;
+  title: ReactNode;
   children: ReactNode;
   /** Verilirse carpi dugmesi, arka plana dokunma veya Esc ile kapanir. */
   onClose?: () => void;
@@ -22,7 +22,7 @@ export function Modal({ title, children, onClose, wide, hideX }: Props) {
   }, [onClose]);
 
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined} onClick={onClose}>
       <div className={`modal__box ${wide ? 'modal__box--wide' : ''}`} onClick={(e) => e.stopPropagation()}>
         {title && (
           <header className="modal__head">
