@@ -766,6 +766,8 @@ Deno.serve(async (req) => {
         counts: { inbox: unreadInbox ?? 0, dm: unreadDm ?? 0, requests: requests ?? 0 },
         birthday: bday,
         relief: await reliefOf(p),
+        // Istemci bu alan yoksa seri ve mac tekrari dugmelerini gostermez (eski sunucu)
+        matchExtras: true,
         flags: (await getConfig()).flags,
         blocked: p.age_blocked ? 'age' : p.suspended_until && new Date(p.suspended_until).getTime() > Date.now() ? 'suspended' : null,
       });

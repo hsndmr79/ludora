@@ -192,7 +192,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch, why, nav }: P
               <Emo e="📊" /> {t('fx.seeScores')}
             </button>
             {/* Suren seride rakip sonraki maci bekler: tekrar Maclarim'dan izlenir */}
-            {nav && !nextInSeries && (
+            {nav && prof?.matchExtras && !nextInSeries && (
               <button className="btn btn--ghost btn--sm" onClick={() => nav({ name: 'replay', id: room.id })}>
                 <Emo e="🎬" /> {t('replay.watch')}
               </button>

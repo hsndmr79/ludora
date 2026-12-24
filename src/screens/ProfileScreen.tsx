@@ -156,7 +156,7 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
         }
       />
       <div className="seg seg--scroll seg--fill">
-        {TABS.map((k) => (
+        {TABS.filter((k) => k !== 'matches' || ctx?.matchExtras).map((k) => (
           <button key={k} className={tab === k ? 'is-on' : ''} onClick={() => (setTab(k), setMsg(null))}>
             {t(k === 'account' ? 'settings.account' : k === 'matches' ? 'replay.matches' : `profile.${k === 'profile' ? 'title' : k}`)}
           </button>

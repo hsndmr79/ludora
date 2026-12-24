@@ -211,7 +211,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   };
 
   // Seri yalnizca iki kisilik masada: davet edilen arkadas (ya da sifreyi bilen) oturur
-  const duel = ['tavla', 'bilardo', 'satranc'].includes(game) || (game === 'pisti' && players === 2) || (game === 'rulet' && ruletSeats === 2);
+  const duel = !!prof?.matchExtras && (['tavla', 'bilardo', 'satranc'].includes(game) || (game === 'pisti' && players === 2) || (game === 'rulet' && ruletSeats === 2));
   const isSeries = duel && seriesOf > 1;
   const doCreate = () =>
     run(async () => {
