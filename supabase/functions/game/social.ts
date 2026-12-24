@@ -13,6 +13,7 @@ import {
   displayName,
 } from '../_shared/games.js';
 import { admin, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
+import { notify } from './push.ts';
 
 const ONLINE_MS = 2 * 60_000;
 const SUPPORT_TOPICS = ['payment', 'bug', 'account', 'birthday', 'appeal', 'other'];
@@ -95,6 +96,7 @@ async function sendInvite(user: any, p: any, room: any, targetId: string): Promi
   if ((count ?? 0) >= 3) return 'slow';
   const name = displayName({ ...p, privacy: privacyOf(p) });
   await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, mode: room.config?.mode ?? null, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0 } });
+  notify(t.id, 'invite', { name, game: room.game, mode: room.config?.mode }, { roomId: room.id });
   return 'sent';
 }
 
