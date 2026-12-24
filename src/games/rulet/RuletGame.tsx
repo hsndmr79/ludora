@@ -2,6 +2,7 @@
 // Tur akisi: bahis -> simsek cakmasi -> cark donusu -> odeme ve ozet -> yeni tur.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSpectating } from '../../online/spectating';
 import { cryptoRng } from '../cards';
 import { colorOf, drawLightning, settle, spinNumber, SPOTS, totalOf, WHEEL, type Bets, type Lightning, type RoundResult } from './engine';
 import { Modal } from '../../ui/Modal';
@@ -452,7 +453,8 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
   // Cark ve sonuc sag tarafta buyur; masa daralir ama hep gorunur
   const wide = over || phase !== 'bet';
   const pointsOf = (i: number) => (pub ? (pending && pub.last ? pub.points[i]! - (pub.last.seats[i]?.net ?? 0) : pub.points[i]!) : 0);
-  const nameOf = (i: number) => (online ? (i === online.me ? t('pisti.you') : online.names[i]!) : '');
+  const watching = useSpectating();
+  const nameOf = (i: number) => (online ? (i === online.me && !watching ? t('pisti.you') : online.names[i]!) : '');
   const betting = pub?.phase === 'bet' && phase === 'bet';
   const isReady = (i: number) => !!pub && (pub.bets[i] !== null || (i === online?.me && sent));
   const waitFor = pub && betting ? pub.points.map((_, i) => i).filter((i) => !isReady(i) && i !== online?.me) : [];
@@ -661,7 +663,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
       {modal === 'help' && <Help online={!!online} onClose={() => setModal(null)} />}
       {leaveAsk && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setLeaveAsk(false)}>
-          <p>{t(online?.names.length === 2 ? 'online.leaveDuel' : 'online.leaveText')}</p>
+          {!watching && <p>{t(online?.names.length === 2 ? 'online.leaveDuel' : 'online.leaveText')}</p>}
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setLeaveAsk(false)}>
               {t('common.cancel')}

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Card } from '../cards';
 import { callGame } from '../../net/supabase';
+import { useSpectating } from '../../online/spectating';
 import type { RoomLive } from '../../net/rooms';
 import { batakViewState, type BatakPublic } from '../../server/batakAdapter';
 import { BatakBoard } from './BatakBoard';
@@ -18,6 +19,7 @@ interface Props {
 
 export default function BatakOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
+  const watching = useSpectating();
   const [busy, setBusy] = useState(false);
   useBugSnapshot(() => ({ game: 'batak', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +27,7 @@ export default function BatakOnline({ live, roomId, onExit }: Props) {
   const me = live.mySeat ?? 0;
   useGameSounds('batak', live.pub, me);
   const state = useMemo(() => batakViewState(pub, me, live.hand ?? []), [pub, me, live.hand]);
-  const names = useMemo(() => [0, 1, 2, 3].map((i) => (i === me ? t('pisti.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t]);
+  const names = useMemo(() => [0, 1, 2, 3].map((i) => (i === me && !watching ? t('pisti.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t, watching]);
   const bots = useMemo(() => [0, 1, 2, 3].map((i) => !!live.seats.find((s) => s.seat === i)?.is_bot), [live.seats]);
 
   const send = async (action: unknown) => {

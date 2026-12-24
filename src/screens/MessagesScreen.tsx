@@ -93,6 +93,10 @@ function Inbox({ nav }: { nav: Nav }) {
                         ? `🤝 ${t('invite.reward')}`
                         : d.type === 'tournamentWon'
                           ? `🏆 ${t('celebrate.tournament')}`
+                          : d.type === 'vipItem'
+                            ? `⭐ ${t('inbox.vipItem', { name: t(`cos.${String(d.item).replace(':', '_')}`) })}`
+                            : d.type === 'vipEnding'
+                              ? `⭐ ${t('shop.vipEnding', { n: d.days })}`
                           : t('inbox.system'),
           body: d.chips ? `+${formatNumber(d.chips, i18n.language)} ${t('profile.chips')}` : '',
         };

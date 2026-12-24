@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../../net/supabase';
+import { useSpectating } from '../../online/spectating';
 import type { RoomLive } from '../../net/rooms';
 import { okeyViewState, type OkeyPublic } from '../../server/okeyAdapter';
 import type { Tile } from './tiles';
@@ -18,6 +19,7 @@ interface Props {
 
 export default function OkeyOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
+  const watching = useSpectating();
   const [busy, setBusy] = useState(false);
   // 🐞 test donemi: hata bildiriminde o anki masa durumu
   useBugSnapshot(() => ({ game: 'okey', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
@@ -26,7 +28,7 @@ export default function OkeyOnline({ live, roomId, onExit }: Props) {
   const me = live.mySeat ?? 0;
   useGameSounds('okey', live.pub, me);
   const state = useMemo(() => okeyViewState(pub, me, live.hand?.hand ?? []), [pub, me, live.hand]);
-  const names = useMemo(() => [0, 1, 2, 3].map((i) => (i === me ? t('okey.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t]);
+  const names = useMemo(() => [0, 1, 2, 3].map((i) => (i === me && !watching ? t('okey.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t, watching]);
   const bots = useMemo(() => [0, 1, 2, 3].map((i) => !!live.seats.find((s) => s.seat === i)?.is_bot), [live.seats]);
 
   const send = async (action: unknown) => {

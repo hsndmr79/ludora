@@ -1,19 +1,31 @@
 // Topluluk: kulupler (30 kisi), haftalik kulup siralamasi, turnuvalar (eleme tablosu; odul sadece kupa/rozet/unvan).
 // @ts-nocheck
-import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, displayName, maskProfanity, weekKey } from '../_shared/games.js';
+import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, DAILY_PRIZE, displayName, maskProfanity, weekKey } from '../_shared/games.js';
 import { admin, HttpError, privacyOf, track } from './lib.ts';
 
 const EMBLEMS = ['star', 'crown', 'diamond', 'shield', 'flame', 'leaf', 'wave', 'bolt', 'moon', 'sun', 'heart', 'anchor'];
 const TWO_PLAYER = { pisti: true, tavla: true, okey: false, okey101: false };
 /** Gunun turnuvasi: her oyunda her zaman acik, ucretsiz bir turnuva (dolunca baslar, kazanana cip). */
 const DAILY_TAG = 'daily';
-const DAILY_PRIZE = 5000;
 const DAILY_SIZE = { pisti: 4, tavla: 8, okey: 4, okey101: 4 };
 const T_CONFIG = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 5, teams: false } };
 
 async function myClub(userId: string) {
   const { data } = await admin.from('club_members').select('club_id,role').eq('user_id', userId).maybeSingle();
   return data;
+}
+
+/** Kulupten ayrilma; baskan ayrilirsa kulup siradaki uyeye gecer, kimse kalmazsa kapanir. */
+export async function leaveClub(userId: string) {
+  const mine = await myClub(userId);
+  if (!mine) return;
+  await admin.from('club_members').delete().eq('club_id', mine.club_id).eq('user_id', userId);
+  if (mine.role !== 'owner') return;
+  const { data: next } = await admin.from('club_members').select('user_id,role').eq('club_id', mine.club_id).order('role').order('joined_at').limit(1);
+  if (next?.length) {
+    await admin.from('club_members').update({ role: 'owner' }).eq('club_id', mine.club_id).eq('user_id', next[0].user_id);
+    await admin.from('clubs').update({ owner: next[0].user_id }).eq('id', mine.club_id);
+  } else await admin.from('clubs').delete().eq('id', mine.club_id);
 }
 
 function cleanText(raw: unknown, min: number, max: number) {
@@ -41,7 +53,41 @@ function groupsOf(players: string[], game: string) {
   return out;
 }
 
-async function startMatch(t: any, match: any, ctx: any) {
+/**
+ * Eslesme tablosunu kilitli gunceller: ayni anda biten iki mac birbirinin sonucunu silmez.
+ * change tabloyu yerinde degistirir; false donerse yazilmaz, nesne donerse o alanlar da yazilir.
+ */
+export async function patchBracket(id: string, change: (bracket: any[], t: any) => Record<string, unknown> | void | false) {
+  for (let i = 0; i < 12; i++) {
+    const { data: t } = await admin.from('tournaments').select('*').eq('id', id).single();
+    if (!t || t.status !== 'running' || !t.bracket?.length) return null;
+    const bracket = structuredClone(t.bracket);
+    const extra = change(bracket, t);
+    if (extra === false) return null;
+    const rev = t.bracket[0].rev;
+    bracket[0].rev = (rev ?? 0) + 1;
+    let q = admin.from('tournaments').update({ bracket, ...(extra ?? {}) }).eq('id', id).eq('status', 'running');
+    q = rev == null ? q.is('bracket->0->rev', null) : q.eq('bracket->0->>rev', String(rev));
+    const { data: ok } = await q.select('*');
+    if (ok?.length) return ok[0];
+    await new Promise((r) => setTimeout(r, 30 + Math.random() * 120));
+  }
+  throw new Error(`bracket busy ${id}`);
+}
+
+/** Bir turun masalarini acar ve masa kimliklerini tabloya yazar. */
+async function startRound(t: any, roundNo: number, ctx: any) {
+  const round = t.bracket.find((r) => r.round === roundNo);
+  for (let i = 0; i < round.matches.length; i++) {
+    await startMatch(t, round.matches[i], ctx, (roomId) =>
+      patchBracket(t.id, (b) => {
+        b.find((r) => r.round === roundNo).matches[i].roomId = roomId;
+      }),
+    );
+  }
+}
+
+async function startMatch(t: any, match: any, ctx: any, onRoom: (roomId: string) => Promise<unknown>) {
   const names = new Map((await admin.from('tournament_players').select('user_id,name').eq('tournament_id', t.id)).data?.map((r) => [r.user_id, r.name]) ?? []);
   const config = T_CONFIG[t.game];
   const seatsN = match.players.length;
@@ -53,6 +99,8 @@ async function startMatch(t: any, match: any, ctx: any) {
   const rows = match.players.map((uid, i) => ({ room_id: room.id, seat: i, user_id: uid, name: names.get(uid) ?? 'Oyuncu' }));
   await admin.from('room_seats').insert(rows);
   await admin.from('inbox').insert(match.players.map((uid) => ({ user_id: uid, kind: 'invite', title: 'tournament', body: t.name, data: { tournament: t.id, roomId: room.id, game: t.game } })));
+  // Masa kimligi oyun baslamadan yazilir: hemen biten mac da tabloda bulunur
+  await onRoom(room.id);
   await ctx.startGame(room, rows);
   return room.id;
 }
@@ -64,43 +112,43 @@ async function beginTournament(t: any, ctx: any) {
   const bracket = [{ round: 1, matches }];
   const { data: ok } = await admin.from('tournaments').update({ status: 'running', bracket, starts_at: new Date().toISOString() }).eq('id', t.id).eq('status', 'open').select('*');
   if (!ok?.length) return;
-  for (const m of matches) m.roomId = await startMatch(ok[0], m, ctx);
-  await admin.from('tournaments').update({ bracket }).eq('id', t.id);
+  await startRound(ok[0], 1, ctx);
   await track(null, 'tournament_start', { size: t.size }, t.game);
 }
 
 /** Turnuva masasi bitince cagrilir: kazanan bir sonraki tura gecer; tur bitince yeni masalar acilir. */
 export async function advanceTournament(room: any, winners: number[], seats: any[], ctx: any) {
-  const { data: t } = await admin.from('tournaments').select('*').eq('id', room.tournament_id).single();
-  if (!t || t.status !== 'running') return;
-  const bracket = t.bracket;
-  const round = bracket[bracket.length - 1];
-  const match = round.matches.find((m) => m.roomId === room.id);
-  if (!match || match.winner) return;
-  // Kazanan koltuk bot olduysa (oyuncu cikti) masadaki ilk gercek oyuncu gecer; hic yoksa bos
-  const wSeat = seats.find((s) => winners.includes(s.seat) && s.user_id && !s.is_bot);
-  match.winner = wSeat?.user_id ?? seats.find((s) => s.user_id && !s.is_bot)?.user_id ?? match.players[0];
-  if (round.matches.every((m) => m.winner)) {
+  let step: 'wait' | 'next' | 'done' = 'wait';
+  const t = await patchBracket(room.tournament_id, (bracket, cur) => {
+    step = 'wait';
+    const round = bracket[bracket.length - 1];
+    const match = round.matches.find((m) => m.roomId === room.id);
+    if (!match || match.winner) return false;
+    // Kazanan koltuk bot olduysa (oyuncu cikti) masadaki ilk gercek oyuncu gecer; hic yoksa bos
+    const wSeat = seats.find((s) => winners.includes(s.seat) && s.user_id && !s.is_bot);
+    match.winner = wSeat?.user_id ?? seats.find((s) => s.user_id && !s.is_bot)?.user_id ?? match.players[0];
+    if (!round.matches.every((m) => m.winner)) return;
     const next = round.matches.map((m) => m.winner);
     if (next.length === 1) {
-      await admin.from('tournaments').update({ bracket, status: 'done', winner: next[0] }).eq('id', t.id);
-      const { data: wp } = await admin.from('profiles').select('badges,stats').eq('id', next[0]).single();
-      const stats = { ...(wp?.stats ?? {}) };
-      stats.trophies = [...(stats.trophies ?? []), { id: t.id, name: t.name, game: t.game, at: Date.now() }];
-      await admin.from('profiles').update({ badges: [...(wp?.badges ?? []), { id: `trophy:${t.game}`, at: Date.now(), name: t.name }], stats }).eq('id', next[0]);
-      // Gunun turnuvasi: kazanana cip odulu
-      if (t.community === DAILY_TAG) await admin.rpc('wallet_apply', { p_user: next[0], p_chips: DAILY_PRIZE, p_gems: 0, p_reason: 'tournament_daily', p_ref: t.id });
-      await admin.from('inbox').insert({ user_id: next[0], kind: 'system', title: 'tournamentWon', body: t.name, data: { type: 'tournamentWon', tournament: t.id } });
-      await track(next[0], 'tournament_won', {}, t.game);
-      return;
+      step = 'done';
+      return { status: 'done', winner: next[0] };
     }
+    step = 'next';
     // 4 kisilik oyunlarda 2 kazanan kaldiysa final 2 kisilik olamaz: kalanlar tek masada (botlarla) oynar
-    const matches = groupsOf(next, t.game).map((g) => ({ players: g, roomId: null, winner: null }));
-    bracket.push({ round: round.round + 1, matches });
-    await admin.from('tournaments').update({ bracket }).eq('id', t.id);
-    for (const m of matches) m.roomId = await startMatch(t, m, ctx);
-  }
-  await admin.from('tournaments').update({ bracket }).eq('id', t.id);
+    bracket.push({ round: round.round + 1, matches: groupsOf(next, cur.game).map((g) => ({ players: g, roomId: null, winner: null })) });
+  });
+  if (!t) return;
+  if (step === 'next') return startRound(t, t.bracket[t.bracket.length - 1].round, ctx);
+  if (step !== 'done') return;
+  const champ = t.winner;
+  const { data: wp } = await admin.from('profiles').select('badges,stats').eq('id', champ).single();
+  const stats = { ...(wp?.stats ?? {}) };
+  stats.trophies = [...(stats.trophies ?? []), { id: t.id, name: t.name, game: t.game, at: Date.now() }];
+  await admin.from('profiles').update({ badges: [...(wp?.badges ?? []), { id: `trophy:${t.game}`, at: Date.now(), name: t.name }], stats }).eq('id', champ);
+  // Gunun turnuvasi: kazanana cip odulu
+  if (t.community === DAILY_TAG) await admin.rpc('wallet_apply', { p_user: champ, p_chips: DAILY_PRIZE, p_gems: 0, p_reason: 'tournament_daily', p_ref: t.id });
+  await admin.from('inbox').insert({ user_id: champ, kind: 'system', title: 'tournamentWon', body: t.name, data: { type: 'tournamentWon', tournament: t.id } });
+  await track(champ, 'tournament_won', {}, t.game);
 }
 
 /** Kulup puani (uye galibiyeti) ve haftalik kulup odulu. */
@@ -176,16 +224,7 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
     },
 
     async clubLeave(user) {
-      const mine = await myClub(user.id);
-      if (!mine) return { ok: true };
-      await admin.from('club_members').delete().eq('club_id', mine.club_id).eq('user_id', user.id);
-      if (mine.role === 'owner') {
-        const { data: next } = await admin.from('club_members').select('user_id,role').eq('club_id', mine.club_id).order('role').order('joined_at').limit(1);
-        if (next?.length) {
-          await admin.from('club_members').update({ role: 'owner' }).eq('club_id', mine.club_id).eq('user_id', next[0].user_id);
-          await admin.from('clubs').update({ owner: next[0].user_id }).eq('id', mine.club_id);
-        } else await admin.from('clubs').delete().eq('id', mine.club_id);
-      }
+      await leaveClub(user.id);
       return { ok: true };
     },
 

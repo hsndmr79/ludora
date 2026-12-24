@@ -27,6 +27,7 @@ interface Banner {
 export function Overlays({ nav, inGame }: { nav: Nav; inGame: boolean }) {
   return (
     <>
+      <OfflineBar />
       <PlayerCardHost onMessage={(id) => nav({ name: 'messages', dm: id })} />
       <InboxToast nav={nav} inGame={inGame} />
       <BannerTicker />
@@ -35,18 +36,51 @@ export function Overlays({ nav, inGame }: { nav: Nav; inGame: boolean }) {
   );
 }
 
+/** Internet gidince ekranin ustunde acik bir uyari; baglanti gelince kendiliginden kaybolur. */
+function OfflineBar() {
+  const { t } = useTranslation();
+  const [off, setOff] = useState(!navigator.onLine);
+  useEffect(() => {
+    const set = () => setOff(!navigator.onLine);
+    window.addEventListener('online', set);
+    window.addEventListener('offline', set);
+    return () => {
+      window.removeEventListener('online', set);
+      window.removeEventListener('offline', set);
+    };
+  }, []);
+  return off ? (
+    <div className="offlinebar" role="alert">
+      <Emo e="📶" /> {t('net.offline')}
+    </div>
+  ) : null;
+}
+
 function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
   const { t, i18n } = useTranslation();
   const social = useSocial();
   const prof = useProfile();
   const it = social?.toast;
-  const [celebrate, setCelebrate] = useState<InboxItem | null>(null);
+  // Kutlamalar sirayla gosterilir; masadayken bekler (oyun sonu kartini kapatmasin)
+  const [queue, setQueue] = useState<InboxItem[]>([]);
+  const [atTable, setAtTable] = useState(false);
+  const waiting = queue.length > 0;
+  useEffect(() => {
+    if (!waiting) return;
+    const look = () => setAtTable(inGame && (social?.whereNow() ?? '').startsWith('room:'));
+    look();
+    const id = window.setInterval(look, 700);
+    return () => window.clearInterval(id);
+  }, [waiting, inGame, social]);
+  const celebrate = atTable ? null : (queue[0] ?? null);
+  const closeCelebrate = () => setQueue((q) => q.slice(1));
 
   useEffect(() => {
     if (!it) return;
     play(it.kind === 'gift' ? 'gift' : 'notify');
     if (it.kind === 'system' && ['title', 'achievement', 'levelup', 'tournamentWon', 'season'].includes(it.data?.type)) {
-      setCelebrate(it);
+      setAtTable(inGame && (social?.whereNow() ?? '').startsWith('room:'));
+      setQueue((q) => [...q, it]);
       social?.dismissToast();
       prof?.refresh();
       return;
@@ -123,7 +157,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
         </div>
       )}
       {celebrate && (
-        <div className="celebrate" role="dialog" aria-modal="true" onClick={() => setCelebrate(null)}>
+        <div className="celebrate" role="dialog" aria-modal="true" onClick={() => closeCelebrate()}>
           <div className="celebrate__box">
             <div className="celebrate__confetti" aria-hidden="true">
               {Array.from({ length: 18 }, (_, i) => (
@@ -157,14 +191,14 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
                     headline: (e.currentTarget.closest('.celebrate__box')?.querySelector('h2')?.textContent ?? '').trim(),
                     name: prof?.profile?.name ?? '',
                     emoji: celebrate.data.type === 'title' ? '🏅' : celebrate.data.type === 'tournamentWon' ? '🏆' : celebrate.data.type === 'season' ? '🥇' : '⭐',
-                    footer: t('share.footer'),
+                    footer: t('app.tagline'),
                     inviteText: t('invite.shareText', { code, link: createPiAppUrl(code) }),
                   });
                 }}
               >
                 {t('share.button')}
               </button>
-              <button className="btn btn--gold" onClick={() => setCelebrate(null)}>
+              <button className="btn btn--gold" onClick={() => closeCelebrate()}>
                 {t('daily.great')}
               </button>
             </div>

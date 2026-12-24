@@ -2,6 +2,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame } from '../../net/supabase';
+import { useSpectating } from '../../online/spectating';
 import type { RoomLive } from '../../net/rooms';
 import { move as applyMove, type Move, type Player, type TavlaState } from './engine';
 import { TavlaBoard } from './TavlaBoard';
@@ -17,6 +18,7 @@ interface Props {
 
 export default function TavlaOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
+  const watching = useSpectating();
   const [busy, setBusy] = useState(false);
   // 🐞 test donemi: hata bildiriminde o anki masa durumu
   useBugSnapshot(() => ({ game: 'tavla', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, hand: live.hand, seats: live.seats } }));
@@ -40,8 +42,10 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
   useGameSounds('tavla', live.pub, me);
   const opp = (1 - me) as Player;
   const oppSeat = live.seats.find((s) => s.seat === opp);
-  const names: [string, string] = me === 0 ? [t('tavla.you'), oppSeat?.name ?? '?'] : [oppSeat?.name ?? '?', t('tavla.you')];
-  const bots: [boolean, boolean] = me === 0 ? [false, !!oppSeat?.is_bot] : [!!oppSeat?.is_bot, false];
+  const myName = watching ? (live.seats.find((s) => s.seat === me)?.name ?? '?') : t('tavla.you');
+  const names: [string, string] = me === 0 ? [myName, oppSeat?.name ?? '?'] : [oppSeat?.name ?? '?', myName];
+  const meBot = watching && !!live.seats.find((s) => s.seat === me)?.is_bot;
+  const bots: [boolean, boolean] = me === 0 ? [meBot, !!oppSeat?.is_bot] : [!!oppSeat?.is_bot, meBot];
 
   const send = async (action: unknown) => {
     setBusy(true);

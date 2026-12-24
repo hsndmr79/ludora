@@ -428,7 +428,9 @@
     "invitedMany": "{{n}} oyunçuya dəvət göndərildi",
     "inviteSelected": "Seçilənləri dəvət et ({{n}})",
     "inviteAll": "Hamısını dəvət et ({{n}})",
-    "invitesOff": "dəvətlər bağlıdır"
+    "invitesOff": "dəvətlər bağlıdır",
+    "seated": "Başqa bir masada oyunun davam edir.",
+    "resumeBtn": "Masana qayıt"
   },
   "profile": {
     "title": "Profil",
@@ -792,7 +794,8 @@
     "official": "Rəsmi elan",
     "system": "Bildiriş",
     "supportReply": "Dəstək cavabı: {{topic}}",
-    "noFriends": "Mesajlaşmaq üçün əvvəlcə dost əlavə et."
+    "noFriends": "Mesajlaşmaq üçün əvvəlcə dost əlavə et.",
+    "vipItem": "VIP hədiyyən: {{name}} (31 gün)"
   },
   "invite": {
     "how": "Dəvət kodunu paylaş. Dostun ilk girişdə kodu istifadə edib 5 oyun tamamlayanda sən 2.000 çip + 5 almaz, o isə 2.000 çip qazanır (ayda maksimum 20 dəvət mükafatı).",
@@ -2191,7 +2194,8 @@
     "youEightIn": "8-i saldın!",
     "youEightLost": "8-i səhv qaydada saldın!",
     "youAgain": "Yenidən sən vurursan",
-    "shotCancel": "Ən yuxarıda buraxsan, vuruş olmaz"
+    "shotCancel": "Ən yuxarıda buraxsan, vuruş olmaz",
+    "eightBall": "8 Top"
   },
   "rulet": {
     "balance": "Balans",

@@ -428,7 +428,9 @@
     "invitedMany": "Invites sent to {{n}} players",
     "inviteSelected": "Invite Selected ({{n}})",
     "inviteAll": "Invite All ({{n}})",
-    "invitesOff": "invites off"
+    "invitesOff": "invites off",
+    "seated": "You have a game in progress at another table.",
+    "resumeBtn": "Back to your table"
   },
   "profile": {
     "title": "Profile",
@@ -792,7 +794,8 @@
     "official": "Official announcement",
     "system": "Notification",
     "supportReply": "Support reply: {{topic}}",
-    "noFriends": "Add friends first to send messages."
+    "noFriends": "Add friends first to send messages.",
+    "vipItem": "Your VIP gift: {{name}} (31 days)"
   },
   "invite": {
     "how": "Share your invite code. When your friend uses it at first sign-in and completes 5 games, you get 2,000 chips + 5 gems and they get 2,000 chips (up to 20 invite rewards per month).",
@@ -2191,7 +2194,8 @@
     "youEightIn": "You sank the 8!",
     "youEightLost": "You sank the 8 illegally!",
     "youAgain": "You shoot again",
-    "shotCancel": "Release at the top to cancel"
+    "shotCancel": "Release at the top to cancel",
+    "eightBall": "8-Ball"
   },
   "rulet": {
     "balance": "Balance",

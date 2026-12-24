@@ -132,6 +132,19 @@ export const COSMETICS: Cosmetic[] = [
 ];
 export const cosmeticOf = (id: unknown) => COSMETICS.find((c) => c.id === id) ?? null;
 
+/** VIP uyelere ayda bir verilen kozmetikler (sirayla doner). */
+const VIP_MONTHLY = ['table:gold', 'frame:royal', 'back:gold', 'table:sedef', 'tile:pearl', 'table:burgundy', 'frame:neon', 'back:sunset', 'table:navy', 'tile:marble'];
+/** O ayin VIP kozmetigi; oyuncuda zaten varsa siradaki. Hepsi varsa null. */
+export function vipItemFor(month: string, owned: string[]): string | null {
+  const [y, m] = month.split('-').map(Number) as [number, number];
+  const start = (y * 12 + m) % VIP_MONTHLY.length;
+  for (let i = 0; i < VIP_MONTHLY.length; i++) {
+    const id = VIP_MONTHLY[(start + i) % VIP_MONTHLY.length]!;
+    if (!owned.includes(id)) return id;
+  }
+  return null;
+}
+
 /** Kulup kurma bedeli (elmas) ve uye siniri. */
 export const CLUB_COST_GEMS = 200;
 export const CLUB_MAX_MEMBERS = 30;
