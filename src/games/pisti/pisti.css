@@ -557,15 +557,6 @@
 }
 
 
-.rules {
-  margin: 0;
-  padding-inline-start: 20px;
-  line-height: 1.55;
-  font-size: 15px;
-}
-.rules li + li {
-  margin-top: 6px;
-}
 
 /* ---------- Genis ekran (tablet / yatay) ---------- */
 @media (min-width: 700px) {
