@@ -19,6 +19,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
   const { settings, set } = useSettings();
   const prof = useProfile();
   const p = prof?.profile;
+  const [tab, setTab] = useState<'app' | 'privacy' | 'account' | 'legal'>('app');
   const [langOpen, setLangOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const cur = LANGS.find((l) => l.code === i18n.language) ?? LANGS[1];
@@ -38,67 +39,72 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
         <strong>{t(`privacy.${k}`)}</strong>
         <small>{t(`privacy.${k}Hint`)}</small>
       </span>
-      <input
-        type="checkbox"
-        role="switch"
-        checked={!!p?.privacy?.[k]}
-        onChange={(e) => callGame<{ profile: any }>('setSettings', { privacy: { [k]: e.target.checked } }).then((r) => prof?.setProfile(r.profile))}
-      />
+      <input type="checkbox" role="switch" checked={!!p?.privacy?.[k]} onChange={(e) => callGame<{ profile: any }>('setSettings', { privacy: { [k]: e.target.checked } }).then((r) => prof?.setProfile(r.profile))} />
     </label>
   );
 
   return (
     <main className="home settings">
       <ScreenHeader title={t('settings.title')} onBack={onExit} />
+      <div className="seg">
+        {(['app', ...(onlineAvailable && p ? (['privacy', 'account'] as const) : []), 'legal'] as const).map((k) => (
+          <button key={k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>
+            {t({ app: 'settings.app', privacy: 'privacy.title', account: 'settings.account', legal: 'legal.menu' }[k])}
+          </button>
+        ))}
+      </div>
 
-      <section className="lobby__card">
-        <span className="field__label">{t('settings.language')}</span>
-        <button className="langbtn" onClick={() => setLangOpen(true)}>
-          <Flag code={cur.flag} size={22} /> <strong>{cur.native}</strong> <span>›</span>
-        </button>
-      </section>
-
-      <section className="lobby__card">
-        <span className="field__label">{t('settings.app')}</span>
-        {(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}
-      </section>
-
-      {onlineAvailable && p && (
+      {tab === 'app' && (
         <section className="lobby__card">
-          <span className="field__label">{t('privacy.title')}</span>
-          <label className="field">
-            <span>{t('privacy.friendReq')}</span>
-            <div className="seg">
-              {(['all', 'fof', 'none'] as const).map((v) => (
-                <button key={v} className={p.privacy.friendReq === v ? 'is-on' : ''} onClick={() => callGame<{ profile: any }>('setSettings', { privacy: { friendReq: v } }).then((r) => prof?.setProfile(r.profile))}>
-                  {t(`privacy.req_${v}`)}
-                </button>
-              ))}
-            </div>
-          </label>
-          <label className="field">
-            <span>{t('privacy.invites')}</span>
-            <div className="seg">
-              {(['all', 'friends', 'none'] as const).map((v) => (
-                <button key={v} className={(p.privacy.invites ?? 'all') === v ? 'is-on' : ''} onClick={() => callGame<{ profile: any }>('setSettings', { privacy: { invites: v } }).then((r) => prof?.setProfile(r.profile))}>
-                  {t(`privacy.inv_${v}`)}
-                </button>
-              ))}
-            </div>
-          </label>
-          {(['hideOnline', 'hideChips', 'handWatch', 'nickOnly', 'birthdayBanner'] as const).map(privacy)}
+          <span className="field__label">{t('settings.language')}</span>
+          <button className="langbtn" onClick={() => setLangOpen(true)}>
+            <Flag code={cur.flag} size={22} /> <strong>{cur.native}</strong> <span>›</span>
+          </button>
+          <div className="switchgrid">{(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}</div>
         </section>
       )}
 
-      {onlineAvailable && p && (
+      {tab === 'privacy' && onlineAvailable && p && (
         <section className="lobby__card">
-          <span className="field__label">{t('settings.account')}</span>
+          <div className="twocol">
+            <label className="field">
+              <span>{t('privacy.friendReq')}</span>
+              <div className="seg">
+                {(['all', 'fof', 'none'] as const).map((v) => (
+                  <button key={v} className={p.privacy.friendReq === v ? 'is-on' : ''} onClick={() => callGame<{ profile: any }>('setSettings', { privacy: { friendReq: v } }).then((r) => prof?.setProfile(r.profile))}>
+                    {t(`privacy.req_${v}`)}
+                  </button>
+                ))}
+              </div>
+            </label>
+            <label className="field">
+              <span>{t('privacy.invites')}</span>
+              <div className="seg">
+                {(['all', 'friends', 'none'] as const).map((v) => (
+                  <button key={v} className={(p.privacy.invites ?? 'all') === v ? 'is-on' : ''} onClick={() => callGame<{ profile: any }>('setSettings', { privacy: { invites: v } }).then((r) => prof?.setProfile(r.profile))}>
+                    {t(`privacy.inv_${v}`)}
+                  </button>
+                ))}
+              </div>
+            </label>
+          </div>
+          <div className="switchgrid">{(['hideOnline', 'hideChips', 'handWatch', 'nickOnly', 'birthdayBanner'] as const).map(privacy)}</div>
+        </section>
+      )}
+
+      {tab === 'account' && onlineAvailable && p && (
+        <section className="lobby__card">
           {p.verified ? (
-            <p className="okmsg">
-              ✓ {t('settings.piLinked', { name: p.piUsername ?? '' })}
-            </p>
+            <p className="okmsg">✓ {t('settings.piLinked', { name: p.piUsername ?? '' })}</p>
           ) : prof?.flags?.piLogin ? (
-            <button className="btn" onClick={() => piSignIn().then(() => prof.refresh()).catch(() => alert(t('pi.loginFailed')))}>
+            <button
+              className="btn"
+              onClick={() =>
+                piSignIn()
+                  .then(() => prof.refresh())
+                  .catch(() => alert(t('pi.loginFailed')))
+              }
+            >
               {t('pi.login')}
             </button>
           ) : (
@@ -119,42 +125,45 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
         </section>
       )}
 
-      <section className="lobby__card">
-        <span className="field__label">{t('legal.menu')}</span>
-        <ul className="linklist">
-          {LEGAL_PAGES.map((pg) => (
-            <li key={pg}>
-              <button className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
-                {legalFor(i18n.language)[pg].title}
-              </button>
-            </li>
-          ))}
-          <li>
-            <button className="linkbtn" onClick={() => nav({ name: 'help' })}>
-              {t('help.title')}
-            </button>
-          </li>
-          {p?.role === 'admin' && (
+      {tab === 'legal' && (
+        <section className="lobby__card">
+          <ul className="linklist">
+            {LEGAL_PAGES.map((pg) => (
+              <li key={pg}>
+                <button className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
+                  {legalFor(i18n.language)[pg].title}
+                </button>
+              </li>
+            ))}
             <li>
-              <button className="linkbtn" onClick={() => nav({ name: 'admin' })}>
-                {t('admin.title')}
+              <button className="linkbtn" onClick={() => nav({ name: 'help' })}>
+                {t('help.title')}
               </button>
             </li>
-          )}
-        </ul>
-        <p className="field__hint">{t('settings.publicLinks')} {location.origin}/#/legal/privacy</p>
-        <p className="field__hint">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
-        {/* Klasik deste lisansi (LGPL-3.0) bu bildirimin uygulamada kalmasini ister */}
-        <p className="field__hint">
-          {t('home.credits')}{' '}
-          <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
-            LGPL-3.0
-          </a>
-        </p>
-      </section>
+            {p?.role === 'admin' && (
+              <li>
+                <button className="linkbtn" onClick={() => nav({ name: 'admin' })}>
+                  {t('admin.title')}
+                </button>
+              </li>
+            )}
+          </ul>
+          <p className="field__hint">
+            {t('settings.publicLinks')} {location.origin}/#/legal/privacy
+          </p>
+          <p className="field__hint">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
+          {/* Klasik deste lisansi (LGPL-3.0) bu bildirimin uygulamada kalmasini ister */}
+          <p className="field__hint">
+            {t('home.credits')}{' '}
+            <a className="linkbtn" href="/licenses/classic-cards-LGPL-3.0.txt" target="_blank" rel="noreferrer">
+              LGPL-3.0
+            </a>
+          </p>
+        </section>
+      )}
 
       {langOpen && (
-        <Modal title={t('settings.language')} onClose={() => setLangOpen(false)}>
+        <Modal title={t('settings.language')} onClose={() => setLangOpen(false)} wide>
           <ul className="langlist">
             {LANGS.map((l) => (
               <li key={l.code}>

@@ -33,14 +33,21 @@ export default function ClubsScreen({ onExit, id, nav }: { onExit: () => void; i
       .catch(() => setMine(null));
   }, [view]);
 
-  if (!onlineAvailable) return <main className="home"><p className="home__note">{t('online.unavailable')}</p></main>;
+  if (!onlineAvailable)
+    return (
+      <main className="home">
+        <p className="home__note">{t('online.unavailable')}</p>
+      </main>
+    );
   if (view) return <ClubView id={view} onBack={() => setView(null)} nav={nav} />;
   return (
     <main className="home">
       <ScreenHeader title={t('club.title')} onBack={onExit} />
       {mine && (
         <button className="clubcard clubcard--mine" onClick={() => setView(mine.club.id)}>
-          <span className="clubcard__emblem"><Emblem id={mine.club.emblem} /></span>
+          <span className="clubcard__emblem">
+            <Emblem id={mine.club.emblem} />
+          </span>
           <span>
             <strong>{mine.club.name}</strong>
             <small>{t('club.myClub', { rank: mine.week.rank, pts: mine.week.points })}</small>
@@ -58,23 +65,26 @@ function ClubList({ onOpen, canCreate }: { onOpen: (id: string) => void; canCrea
   const [q, setQ] = useState('');
   const [clubs, setClubs] = useState<any[] | null>(null);
   const [create, setCreate] = useState(false);
-  const load = (query = '') => callGame<{ clubs: any[] }>('clubList', { q: query }).then((r) => setClubs(r.clubs)).catch(() => setClubs([]));
+  const load = (query = '') =>
+    callGame<{ clubs: any[] }>('clubList', { q: query })
+      .then((r) => setClubs(r.clubs))
+      .catch(() => setClubs([]));
   useEffect(() => {
     load();
   }, []);
   return (
     <>
-      <div className="nickrow">
+      <div className="nickrow clubsearch">
         <input className="textin" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('club.search')} />
         <button className="btn" onClick={() => load(q)}>
           {t('friends.search')}
         </button>
+        {canCreate && (
+          <button className="btn btn--gold" onClick={() => setCreate(true)}>
+            <EmojiText text={t('club.create', { n: CLUB_COST_GEMS })} />
+          </button>
+        )}
       </div>
-      {canCreate && (
-        <button className="btn btn--gold" onClick={() => setCreate(true)}>
-          <EmojiText text={t('club.create', { n: CLUB_COST_GEMS })} />
-        </button>
-      )}
       <h2 className="home__title">{t('club.weekly')}</h2>
       {!clubs ? (
         <p className="field__hint">{t('online.loading')}</p>
@@ -84,7 +94,9 @@ function ClubList({ onOpen, canCreate }: { onOpen: (id: string) => void; canCrea
             <li key={c.id} className="lb__row">
               <span className="lb__rank">{i + 1}</span>
               <button className="frow__who" onClick={() => onOpen(c.id)}>
-                <span className="clubcard__emblem"><Emblem id={c.emblem} /></span>
+                <span className="clubcard__emblem">
+                  <Emblem id={c.emblem} />
+                </span>
                 <span className="frow__meta">
                   <strong>{c.name}</strong>
                   <small>
@@ -120,29 +132,35 @@ function CreateClub({ onClose, onDone }: { onClose: () => void; onDone: (id: str
     }
   };
   return (
-    <Modal title={t('club.createTitle')} onClose={onClose}>
-      <label className="field">
-        <span className="field__label">{t('club.name')}</span>
-        <input className="textin" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} />
-      </label>
-      <span className="field__label">{t('club.emblem')}</span>
-      <div className="emblems">
-        {Object.entries(EMBLEMS).map(([k, e]) => (
-          <button key={k} className={emblem === k ? 'is-on' : ''} onClick={() => setEmblem(k)} aria-label={k}>
-            {e}
-          </button>
-        ))}
+    <Modal title={t('club.createTitle')} onClose={onClose} wide>
+      <div className="twocol">
+        <div>
+          <label className="field">
+            <span className="field__label">{t('club.name')}</span>
+            <input className="textin" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <span className="field__label">{t('club.emblem')}</span>
+          <div className="emblems">
+            {Object.keys(EMBLEMS).map((k) => (
+              <button key={k} className={emblem === k ? 'is-on' : ''} onClick={() => setEmblem(k)} aria-label={k}>
+                <Emblem id={k} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label className="field">
+            <span className="field__label">{t('club.desc')}</span>
+            <textarea className="textin textin--area" maxLength={200} rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} />
+          </label>
+          <label className="switchrow">
+            <span>
+              <strong>{t('club.openJoin')}</strong>
+            </span>
+            <input type="checkbox" role="switch" checked={open} onChange={(e) => setOpen(e.target.checked)} />
+          </label>
+        </div>
       </div>
-      <label className="field">
-        <span className="field__label">{t('club.desc')}</span>
-        <textarea className="textin textin--area" maxLength={200} rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} />
-      </label>
-      <label className="switchrow">
-        <span>
-          <strong>{t('club.openJoin')}</strong>
-        </span>
-        <input type="checkbox" role="switch" checked={open} onChange={(e) => setOpen(e.target.checked)} />
-      </label>
       {err && <p className="net-error-inline">{err}</p>}
       <div className="modal__actions">
         <button className="btn btn--ghost" onClick={onClose}>
@@ -162,12 +180,26 @@ function ClubView({ id, onBack, nav }: { id: string; onBack: () => void; nav: Na
   const [info, setInfo] = useState<any | null>(null);
   const [tab, setTab] = useState<'members' | 'chat'>('members');
   const [msg, setMsg] = useState<string | null>(null);
-  const load = () => callGame<any>('clubInfo', { clubId: id }).then(setInfo).catch(() => setInfo({ club: null }));
+  const load = () =>
+    callGame<any>('clubInfo', { clubId: id })
+      .then(setInfo)
+      .catch(() => setInfo({ club: null }));
   useEffect(() => {
     load();
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!info) return <main className="home"><p className="field__hint">{t('online.loading')}</p></main>;
-  if (!info.club) return <main className="home"><ScreenHeader title={t('club.title')} onBack={onBack} /><p className="lobby__empty">{t('club.gone')}</p></main>;
+  if (!info)
+    return (
+      <main className="home">
+        <p className="field__hint">{t('online.loading')}</p>
+      </main>
+    );
+  if (!info.club)
+    return (
+      <main className="home">
+        <ScreenHeader title={t('club.title')} onBack={onBack} />
+        <p className="lobby__empty">{t('club.gone')}</p>
+      </main>
+    );
   const admin = info.myRole === 'owner' || info.myRole === 'admin';
   const act = async (op: string, body: any, ok?: string) => {
     try {
@@ -182,7 +214,16 @@ function ClubView({ id, onBack, nav }: { id: string; onBack: () => void; nav: Na
   };
   return (
     <main className="home">
-      <ScreenHeader title={`${EMBLEMS[info.club.emblem]} ${info.club.name}`} sub={t('club.weekRank', { rank: info.week.rank, pts: info.week.points })} onBack={onBack} />
+      <ScreenHeader
+        icon={
+          <span className="clubcard__emblem">
+            <Emblem id={info.club.emblem} />
+          </span>
+        }
+        title={info.club.name}
+        sub={t('club.weekRank', { rank: info.week.rank, pts: info.week.points })}
+        onBack={onBack}
+      />
       {info.club.description && <p className="field__hint">{info.club.description}</p>}
       {msg && <p className="okmsg">{msg}</p>}
       {!info.mine ? (

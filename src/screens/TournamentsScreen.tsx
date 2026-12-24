@@ -37,13 +37,21 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
   useEffect(() => {
     load();
     if (!supabase) return;
-    const ch = supabase.channel('tournaments').on('postgres_changes', { event: '*', schema: 'public', table: 'tournaments' }, () => load()).subscribe();
+    const ch = supabase
+      .channel('tournaments')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tournaments' }, () => load())
+      .subscribe();
     return () => {
       supabase?.removeChannel(ch);
     };
   }, []);
 
-  if (!onlineAvailable) return <main className="home"><p className="home__note">{t('online.unavailable')}</p></main>;
+  if (!onlineAvailable)
+    return (
+      <main className="home">
+        <p className="home__note">{t('online.unavailable')}</p>
+      </main>
+    );
 
   const act = async (op: string, tid: string) => {
     setMsg(null);
@@ -60,11 +68,16 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
 
   return (
     <main className="home">
-      <ScreenHeader title={t('tour.title')} onBack={onExit} />
+      <ScreenHeader
+        title={t('tour.title')}
+        onBack={onExit}
+        right={
+          <button className="btn btn--sm btn--gold" onClick={() => setCreate(true)}>
+            {t('tour.create')}
+          </button>
+        }
+      />
       <p className="field__hint">{t('tour.prizes')}</p>
-      <button className="btn btn--gold" onClick={() => setCreate(true)}>
-        {t('tour.create')}
-      </button>
       {msg && <p className="net-error-inline">{msg}</p>}
       {!list ? (
         <p className="field__hint">{t('online.loading')}</p>
@@ -85,7 +98,15 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                     </strong>
                     <small>
                       {t(`games.${x.game}.name`)} · {ps.length}/{x.size} · {t(`tour.status.${x.status}`)}
-                      {x.entry_gems ? <> · <GIcon name="gem" />{x.entry_gems}</> : ''}
+                      {x.entry_gems ? (
+                        <>
+                          {' '}
+                          · <GIcon name="gem" />
+                          {x.entry_gems}
+                        </>
+                      ) : (
+                        ''
+                      )}
                       {x.club_id ? ` · ${t('tour.clubTag')}` : ''}
                       {x.community ? ` · ${x.community}` : ''}
                     </small>
@@ -123,20 +144,28 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                         const nm = (players[tour.id] ?? []).find((p) => p.user_id === u)?.name ?? '?';
                         return (
                           <span key={u} className={m.winner === u ? 'is-win' : m.winner ? 'is-out' : ''}>
-                            {m.winner === u ? <><GIcon name="trophy" /> </> : ''}
+                            {m.winner === u ? (
+                              <>
+                                <GIcon name="trophy" />{' '}
+                              </>
+                            ) : (
+                              ''
+                            )}
                             {nm}
                           </span>
                         );
                       })}
-                      {m.roomId && !m.winner && (m.players.includes(me) ? (
-                        <button className="btn btn--sm" onClick={() => nav({ name: 'online', game: tour.game, roomId: m.roomId })}>
-                          {t('tour.goMatch')}
-                        </button>
-                      ) : (
-                        <button className="btn btn--sm btn--ghost" onClick={() => nav({ name: 'online', game: tour.game, spectate: { roomId: m.roomId } })}>
-                          {t('spec.watch')}
-                        </button>
-                      ))}
+                      {m.roomId &&
+                        !m.winner &&
+                        (m.players.includes(me) ? (
+                          <button className="btn btn--sm" onClick={() => nav({ name: 'online', game: tour.game, roomId: m.roomId })}>
+                            {t('tour.goMatch')}
+                          </button>
+                        ) : (
+                          <button className="btn btn--sm btn--ghost" onClick={() => nav({ name: 'online', game: tour.game, spectate: { roomId: m.roomId } })}>
+                            {t('spec.watch')}
+                          </button>
+                        ))}
                     </div>
                   ))}
                 </div>
@@ -177,51 +206,64 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
     }
   };
   return (
-    <Modal title={t('tour.create')} onClose={onClose}>
-      <label className="field">
-        <span className="field__label">{t('tour.name')}</span>
-        <input className="textin" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
-      </label>
-      <div className="seg seg--scroll">
-        {GAMES.map((g) => (
-          <button key={g} className={game === g ? 'is-on' : ''} onClick={() => (setGame(g), setSize(4))}>
-            {t(`games.${g}.name`)}
-          </button>
-        ))}
-      </div>
-      <div className="seg">
-        {SIZES[game].map((n) => (
-          <button key={n} className={size === n ? 'is-on' : ''} onClick={() => setSize(n)}>
-            {t('tour.players', { n })}
-          </button>
-        ))}
-      </div>
-      <label className="field">
-        <span className="field__label">{t('tour.entry')}</span>
-        <div className="seg">
-          {[0, 5, 10, 25].map((n) => (
-            <button key={n} className={entry === n ? 'is-on' : ''} onClick={() => setEntry(n)}>
-              {n ? <><GIcon name="gem" />{n}</> : t('tour.free')}
-            </button>
-          ))}
+    <Modal title={t('tour.create')} onClose={onClose} wide>
+      <div className="twocol">
+        <div>
+          <label className="field">
+            <span className="field__label">{t('tour.name')}</span>
+            <input className="textin" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <div className="seg seg--scroll">
+            {GAMES.map((g) => (
+              <button key={g} className={game === g ? 'is-on' : ''} onClick={() => (setGame(g), setSize(4))}>
+                {t(`games.${g}.name`)}
+              </button>
+            ))}
+          </div>
+          <div className="seg">
+            {SIZES[game].map((n) => (
+              <button key={n} className={size === n ? 'is-on' : ''} onClick={() => setSize(n)}>
+                {t('tour.players', { n })}
+              </button>
+            ))}
+          </div>
         </div>
-      </label>
-      <label className="field">
-        <span className="field__label">{t('tour.community')}</span>
-        <input className="textin" maxLength={40} value={community} onChange={(e) => setCommunity(e.target.value)} placeholder={t('tour.communityPh')} />
-      </label>
-      <label className="switchrow">
-        <span>
-          <strong>{t('tour.clubOnlyOpt')}</strong>
-        </span>
-        <input type="checkbox" role="switch" checked={clubOnly} onChange={(e) => setClubOnly(e.target.checked)} />
-      </label>
-      {isAdmin && (
-        <label className="field">
-          <span className="field__label">{t('tour.sponsor')}</span>
-          <input className="textin" maxLength={40} value={sponsor} onChange={(e) => setSponsor(e.target.value)} />
-        </label>
-      )}
+        <div>
+          <label className="field">
+            <span className="field__label">{t('tour.entry')}</span>
+            <div className="seg">
+              {[0, 5, 10, 25].map((n) => (
+                <button key={n} className={entry === n ? 'is-on' : ''} onClick={() => setEntry(n)}>
+                  {n ? (
+                    <>
+                      <GIcon name="gem" />
+                      {n}
+                    </>
+                  ) : (
+                    t('tour.free')
+                  )}
+                </button>
+              ))}
+            </div>
+          </label>
+          <label className="field">
+            <span className="field__label">{t('tour.community')}</span>
+            <input className="textin" maxLength={40} value={community} onChange={(e) => setCommunity(e.target.value)} placeholder={t('tour.communityPh')} />
+          </label>
+          <label className="switchrow">
+            <span>
+              <strong>{t('tour.clubOnlyOpt')}</strong>
+            </span>
+            <input type="checkbox" role="switch" checked={clubOnly} onChange={(e) => setClubOnly(e.target.checked)} />
+          </label>
+          {isAdmin && (
+            <label className="field">
+              <span className="field__label">{t('tour.sponsor')}</span>
+              <input className="textin" maxLength={40} value={sponsor} onChange={(e) => setSponsor(e.target.value)} />
+            </label>
+          )}
+        </div>
+      </div>
       <p className="field__hint">{t('tour.prizes')}</p>
       {err && <p className="net-error-inline">{err}</p>}
       <div className="modal__actions">

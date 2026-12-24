@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { callGame, onlineAvailable, supabase } from '../net/supabase';
 import { useProfile } from '../net/profile';
 import { useSocial } from '../net/social';
-import { Modal } from '../ui/Modal';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatNumber } from '../ui/format';
@@ -29,13 +28,14 @@ export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: 
   const prof = useProfile();
   const social = useSocial();
   const [tasks, setTasks] = useState<TasksResp | null>(null);
-  const [openTasks, setOpenTasks] = useState(false);
   const [bdays, setBdays] = useState<any[]>([]);
   const ev = currentEvent();
 
   useEffect(() => {
     if (!onlineAvailable || !prof?.profile) return;
-    callGame<TasksResp>('tasks', {}).then(setTasks).catch(() => {});
+    callGame<TasksResp>('tasks', {})
+      .then(setTasks)
+      .catch(() => {});
     const d = new Date();
     const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     supabase
@@ -47,7 +47,13 @@ export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: 
       .then(({ data }) => setBdays(data ?? []));
   }, [prof?.profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!onlineAvailable) return <main className="home"><ScreenHeader title={t('tasks.title')} onBack={onExit} /><p className="home__note">{t('online.unavailable')}</p></main>;
+  if (!onlineAvailable)
+    return (
+      <main className="home">
+        <ScreenHeader title={t('tasks.title')} onBack={onExit} />
+        <p className="home__note">{t('online.unavailable')}</p>
+      </main>
+    );
 
   return (
     <main className="home hub">
@@ -58,16 +64,21 @@ export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: 
         </div>
       )}
       <div className="hub__cards">
-        {tasks && <TasksCard data={tasks} onChange={setTasks} onMore={() => setOpenTasks(true)} />}
-        {prof?.flags?.league && <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />}
-        {prof?.flags?.seasonPass && <SeasonPassCard />}
-        {prof?.flags?.dailyCup && <DailyCup onOpen={() => nav({ name: 'tournaments' })} />}
-        {prof?.flags?.fortune && <CoffeeFortune nav={nav} />}
+        <div className="hub__col">
+          {tasks && <TasksCard data={tasks} onChange={setTasks} />}
+          {prof?.flags?.league && <LeagueCard onOpen={() => nav({ name: 'leaderboard' })} />}
+          {prof?.flags?.seasonPass && <SeasonPassCard />}
+          {prof?.flags?.dailyCup && <DailyCup onOpen={() => nav({ name: 'tournaments' })} />}
+          {prof?.flags?.fortune && <CoffeeFortune nav={nav} />}
+        </div>
+        {prof?.profile && <AchievementsCard />}
       </div>
 
       {bdays.length > 0 && (
         <section className="bdays">
-          <h2 className="home__title"><GIcon name="cake" /> {t('bday.todayList')}</h2>
+          <h2 className="home__title">
+            <GIcon name="cake" /> {t('bday.todayList')}
+          </h2>
           <div className="bdays__row">
             {bdays.map((b) => (
               <button key={b.id} className="bdays__item" onClick={() => social?.openCard(b.id)}>
@@ -78,105 +89,56 @@ export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: 
           </div>
         </section>
       )}
-
-      {openTasks && tasks && <TasksModal data={tasks} onClose={() => setOpenTasks(false)} onChange={setTasks} />}
     </main>
   );
 }
 
-function TasksModal({ data, onClose, onChange }: { data: TasksResp; onClose: () => void; onChange: (d: TasksResp) => void }) {
+/** Basarimlar: kazanilanlar ve kalan ilerleme. */
+function AchievementsCard() {
   const { t, i18n } = useTranslation();
   const prof = useProfile();
-  const [tab, setTab] = useState<'tasks' | 'ach'>('tasks');
-  const [busy, setBusy] = useState(false);
   const ach = prof?.profile?.stats?.ach ?? {};
   const have = new Set((prof?.profile?.badges ?? []).map((b) => b.id));
-
-  const claim = async (i: number) => {
-    setBusy(true);
-    try {
-      const r = await callGame<{ tasks: TasksResp['tasks']; profile: any }>('claimTask', { index: i });
-      onChange({ ...data, tasks: r.tasks });
-      prof?.setProfile(r.profile);
-    } finally {
-      setBusy(false);
-    }
-  };
-
+  const won = ACHIEVEMENTS.filter((a) => have.has(`ach:${a.id}`)).length;
   return (
-    <Modal title={t('tasks.title')} onClose={onClose}>
-      <div className="seg">
-        <button className={tab === 'tasks' ? 'is-on' : ''} onClick={() => setTab('tasks')}>
-          {t('tasks.daily')}
-        </button>
-        <button className={tab === 'ach' ? 'is-on' : ''} onClick={() => setTab('ach')}>
-          {t('ach.title')}
-        </button>
-      </div>
-      {tab === 'tasks' ? (
-        <>
-          <ul className="tasklist">
-            {data.tasks.ids.map((id, i) => {
-              const d = data.defs[i];
-              if (!d) return null;
-              const p = data.tasks.progress[i];
-              const doneT = p >= d.goal;
-              return (
-                <li key={id} className={`task ${doneT ? 'is-done' : ''}`}>
-                  <div className="task__text">
-                    <strong>{t(`task.${d.on}`, { n: d.goal, game: d.game ? t(`games.${d.game}.name`) : t('tasks.anyGame') })}</strong>
-                    <div className="lvlbar">
-                      <i style={{ width: `${Math.round((p / d.goal) * 100)}%` }} />
-                    </div>
-                    <small>
-                      {p}/{d.goal} · <i className="chipicon" /> {formatNumber(d.chips, i18n.language)}
-                    </small>
+    <section className="taskcard hub__ach">
+      <header>
+        <strong>
+          <Emo e="🏅" /> {t('ach.title')}
+        </strong>
+        <small>
+          {won}/{ACHIEVEMENTS.length}
+        </small>
+      </header>
+      <ul className="achlist">
+        {ACHIEVEMENTS.map((a) => {
+          const got = have.has(`ach:${a.id}`);
+          const cur = Math.min(a.goal, ach[a.counter] ?? 0);
+          return (
+            <li key={a.id} className={`ach ${got ? 'is-got' : ''}`}>
+              <span className="ach__icon">{got ? <Emo e="🏅" /> : <GIcon name="lock" />}</span>
+              <div>
+                <strong>{t(`ach.${a.id}.name`)}</strong>
+                <small>{t(`ach.${a.id}.desc`)}</small>
+                {!got && (
+                  <div className="lvlbar">
+                    <i style={{ width: `${Math.round((cur / a.goal) * 100)}%` }} />
                   </div>
-                  {data.tasks.claimed[i] ? (
-                    <span className="pill">✓</span>
-                  ) : (
-                    <button className="btn btn--sm btn--gold" disabled={!doneT || busy} onClick={() => claim(i)}>
-                      {t('tasks.claim')}
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          <p className="field__hint">{t('tasks.bonus', { n: data.bonusGems })}</p>
-          {!prof?.profile?.vip && <p className="field__hint">{t('tasks.vipExtra')}</p>}
-        </>
-      ) : (
-        <ul className="achlist">
-          {ACHIEVEMENTS.map((a) => {
-            const got = have.has(`ach:${a.id}`);
-            const cur = Math.min(a.goal, ach[a.counter] ?? 0);
-            return (
-              <li key={a.id} className={`ach ${got ? 'is-got' : ''}`}>
-                <span className="ach__icon">{got ? <Emo e="🏅" /> : <GIcon name="lock" />}</span>
-                <div>
-                  <strong>{t(`ach.${a.id}.name`)}</strong>
-                  <small>{t(`ach.${a.id}.desc`)}</small>
-                  {!got && (
-                    <div className="lvlbar">
-                      <i style={{ width: `${Math.round((cur / a.goal) * 100)}%` }} />
-                    </div>
-                  )}
-                </div>
-                <small>
-                  <i className="chipicon" /> {formatNumber(a.chips, i18n.language)}
-                </small>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </Modal>
+                )}
+              </div>
+              <small>
+                <i className="chipicon" /> {formatNumber(a.chips, i18n.language)}
+              </small>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
 /** Ana ekranda gunluk gorevler: ilerleme cubuklari, tek dokunusla odul alma, yenilenmeye kalan sure. */
-function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: TasksResp) => void; onMore: () => void }) {
+function TasksCard({ data, onChange }: { data: TasksResp; onChange: (d: TasksResp) => void }) {
   const { t, i18n } = useTranslation();
   const prof = useProfile();
   const [busy, setBusy] = useState(false);
@@ -209,8 +171,12 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
   return (
     <section className="taskcard">
       <header>
-        <strong><GIcon name="tasks" /> {t('tasks.daily')}</strong>
-        <small><GIcon name="hourglass" /> {t('tasks.resetIn', { h: hh, m: mm })}</small>
+        <strong>
+          <GIcon name="tasks" /> {t('tasks.daily')}
+        </strong>
+        <small>
+          <GIcon name="hourglass" /> {t('tasks.resetIn', { h: hh, m: mm })}
+        </small>
       </header>
       <ul>
         {data.tasks.ids.map((id, i) => {
@@ -243,11 +209,19 @@ function TasksCard({ data, onChange, onMore }: { data: TasksResp; onChange: (d: 
         })}
       </ul>
       <footer>
-        <small>{allDone ? <><Emo e="🎉" /> {t('tasks.allDone')}</> : <><GIcon name="gem" /> {t('tasks.bonus', { n: data.bonusGems })}</>}</small>
-        <button className="linkbtn" onClick={onMore}>
-          <Emo e="🏅" /> {t('ach.title')}
-        </button>
+        <small>
+          {allDone ? (
+            <>
+              <Emo e="🎉" /> {t('tasks.allDone')}
+            </>
+          ) : (
+            <>
+              <GIcon name="gem" /> {t('tasks.bonus', { n: data.bonusGems })}
+            </>
+          )}
+        </small>
       </footer>
+      {!prof?.profile?.vip && <p className="field__hint">{t('tasks.vipExtra')}</p>}
     </section>
   );
 }
@@ -259,7 +233,9 @@ function LeagueCard({ onOpen }: { onOpen: () => void }) {
   const [lg, setLg] = useState<{ points: number; wins: number; league: { id: LeagueId; min: number; next: { id: LeagueId; min: number } | null }; endsIn: number } | null>(null);
   useEffect(() => {
     if (!prof?.profile) return;
-    callGame('myLeague', {}).then(setLg).catch(() => {});
+    callGame('myLeague', {})
+      .then(setLg)
+      .catch(() => {});
   }, [prof?.profile?.id, prof?.profile?.xp]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!lg) return null;
   const { league, points } = lg;
@@ -281,7 +257,9 @@ function LeagueCard({ onOpen }: { onOpen: () => void }) {
       <span className="leaguecard__side">
         <b>{points}</b>
         <small>{t('league.points')}</small>
-        <small><GIcon name="hourglass" /> {t('lb.daysLeft', { n: days })}</small>
+        <small>
+          <GIcon name="hourglass" /> {t('lb.daysLeft', { n: days })}
+        </small>
       </span>
     </button>
   );
@@ -293,7 +271,10 @@ function DailyCup({ onOpen }: { onOpen: () => void }) {
   const prof = useProfile();
   const [list, setList] = useState<{ id: string; game: string; size: number; count: number; joined: boolean; prize: number }[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const load = () => callGame<{ list: any[] }>('dailyTournaments', {}).then((r) => setList(r.list)).catch(() => {});
+  const load = () =>
+    callGame<{ list: any[] }>('dailyTournaments', {})
+      .then((r) => setList(r.list))
+      .catch(() => {});
   useEffect(() => {
     if (prof?.profile) load();
   }, [prof?.profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -307,7 +288,9 @@ function DailyCup({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="dailycup">
       <header>
-        <strong><GIcon name="trophy" /> {t('tour.daily')}</strong>
+        <strong>
+          <GIcon name="trophy" /> {t('tour.daily')}
+        </strong>
         <button className="linkbtn" onClick={onOpen}>
           {t('tour.all')}
         </button>

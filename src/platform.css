@@ -201,10 +201,14 @@ html.game-landscape-fallback #root .ch {
 .inbox__item.is-unread { border-color: var(--coral); }
 .inbox__item--announcement { background: rgba(127, 211, 240, 0.08); border-color: rgba(127, 211, 240, 0.4); }
 .inbox__head { grid-column: 2; display: flex; flex-direction: column; gap: 3px; border: 0; background: none; color: inherit; font: inherit; text-align: start; padding: 0; cursor: pointer; }
+.inbox__head .pill { align-self: flex-start; }
 .inbox__head small { color: var(--cream-dim); font-size: 11px; }
 .inbox__body { grid-column: 2; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; white-space: pre-wrap; font-size: 14px; }
 .inbox__tools { display: flex; justify-content: space-between; margin-top: 10px; }
 .dm { display: flex; flex-direction: column; height: 100dvh; }
+/* Yazismada alt menu yok (geri dugmesi var): yazma kutusunun ustune biniyordu */
+#root:has(.dm) .tabbar { display: none; }
+.dm__list > :first-child { margin-top: auto; }
 .dm__list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 10px 0; }
 .dm__msg { align-self: flex-start; max-width: 78%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: rgba(246, 235, 217, 0.1); display: flex; flex-direction: column; gap: 2px; word-break: break-word; }
 .dm__msg.is-me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: rgba(242, 121, 91, 0.28); }
@@ -219,6 +223,12 @@ html.game-landscape-fallback #root .ch {
 .pack__gems { font-size: 22px; font-weight: 800; }
 .pack__name { font-size: 13px; color: var(--cream-dim); }
 .pack__price { font-size: 18px; color: var(--gold); }
+.seg--fill button { flex: 1 0 auto; padding-inline: 10px; }
+label.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.support__row { display: flex; gap: 10px; }
+.taskrow__text > span { display: block; }
+.taskrow__text > span::first-letter { text-transform: uppercase; }
+.clubsearch { margin-top: 8px; }
 .vipperks { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .itemgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 12px 0; }
 .item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); text-align: center; font-size: 13px; }
@@ -282,7 +292,7 @@ html.game-landscape-fallback #root .ch {
 .memories { display: flex; flex-wrap: wrap; gap: 6px; }
 .langbtn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--cream); font: inherit; cursor: pointer; }
 .langbtn span:last-child { margin-inline-start: auto; }
-.langlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; max-height: 60dvh; overflow-y: auto; }
+.langlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .langlist button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--cream); font: inherit; text-align: start; cursor: pointer; }
 .langlist button.is-on { border-color: var(--coral); background: rgba(242, 121, 91, 0.12); }
 
@@ -303,7 +313,7 @@ html.game-landscape-fallback #root .ch {
 .clubcard small { color: var(--cream-dim); }
 .clubcard__emblem { font-size: 30px; }
 .emblems { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
-.emblems button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-size: 22px; cursor: pointer; }
+.emblems button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-size: 22px; cursor: pointer; }
 .emblems button.is-on { border-color: var(--gold); }
 .bracket { display: flex; gap: 12px; overflow-x: auto; }
 .bracket__round { display: flex; flex-direction: column; gap: 8px; min-width: 150px; }
@@ -417,6 +427,7 @@ html.game-landscape-fallback #root .ch {
 .theme-light { --night: #efe7d8; --cream: #1d2b28; --cream-dim: #5a6763; --panel: rgba(255, 255, 255, 0.7); --line: rgba(29, 43, 40, 0.14); color-scheme: light; }
 .theme-light body { background: #efe7d8; }
 .theme-light .tabbar { background: rgba(250, 246, 238, 0.97); }
+.theme-light .modal__head, .theme-light .modal__box > .modal__actions { background: #fbf7ef; }
 .theme-light .modal__box, .theme-light .chat--panel, .theme-light .toast, .theme-light .celebrate__box, .theme-light .tutorial__box { background: #fbf7ef; color: #1d2b28; }
 
 /* Animasyonlari azalt */
@@ -1244,7 +1255,8 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   /* Aylik giris odulu: solda takvim, sagda bugunun odulu ve alma dugmesi; kaydirmadan sigar */
   .modal:has(.daily) { padding: 8px; }
   .modal__box.modal__box:has(> .daily) { width: min(820px, 100%); height: min(400px, calc(var(--gh) - 16px)); max-height: none; padding: 12px 14px; display: flex; flex-direction: column; }
-  .modal__box:has(> .daily) > .modal__title { margin: 0 40px 8px 0; line-height: 1.3; }
+  .modal__box:has(> .daily) > .modal__head { margin: 0 0 6px; padding: 0; background: none; }
+  .modal__box:has(> .daily) .modal__title { line-height: 1.3; }
   .daily { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(170px, 30%, 240px); gap: 14px; }
   .daily .dailygrid { margin: 0; grid-auto-rows: minmax(0, 1fr); min-height: 0; gap: 4px; }
   .daily .dailycell { min-height: 0; padding: 1px 2px; gap: 0; }
@@ -1272,8 +1284,55 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .welcome__dots { justify-content: flex-start; margin: 0; }
   .welcome .modal__actions { margin-top: 12px; }
   /* Gorevler sayfasi: kartlar iki sutun */
-  .hub__cards { columns: 2; column-gap: 14px; margin-top: 12px; }
-  .hub__cards > * { break-inside: avoid; margin-top: 0; }
+  .hub__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; margin-top: 8px; }
+  .hub__col > :first-child, .hub__ach { margin-top: 0; }
+  /* Iki sutunlu sayfalar ve pencereler: yatay ekranin yani bos kalmasin, sayfa kisalsin */
+  .modal__box { --mp-t: 14px; --mp-b: 14px; }
+  .modal__head { padding: 8px 18px 6px; }
+  .modal__box > .modal__actions { padding: 8px 18px 12px; }
+  .modal { padding: 10px 16px; }
+  .modal__box { max-height: calc(var(--gh) - 20px); }
+  .modal__box--wide { width: min(780px, 100%); }
+  .twocol, .switchgrid, .settings .linklist, .langlist, .shop__vip, .profile .titlelist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: start; }
+  .home .twocol > .lobby__card, .home .twocol > div > :first-child { margin-top: 0; }
+  .modal .field { margin-bottom: 10px; }
+  .modal .textin--area { min-height: 60px; }
+  .personcard { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+  .personcard__main { position: sticky; top: 52px; }
+  .personcard .pcard__stats { margin-top: 0; }
+  .personcard .pcard__stats th, .personcard .pcard__stats td { padding-block: 1px; }
+  .lb__cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; align-items: start; margin-top: 8px; }
+  .lb__side { position: sticky; top: 8px; }
+  .lb__side .seg button { font-size: 13px; }
+  .lb__side .lobby__card { margin-top: 8px; padding: 10px 12px; }
+  .lb__cols .lb__list { margin: 0; }
+  .lb__cols .lb__row { padding-block: 4px; }
+  .home .lobby__card { margin-top: 10px; padding: 12px 14px; }
+  .shop__vip .packs { margin-top: 0; }
+  .shop__vip p:first-child { margin-top: 0; }
+  .settings .linklist { margin-top: 0; }
+  .help .textin--area { min-height: 0; height: 84px; }
+  .vipperks { margin: 8px 0; gap: 4px; }
+  .profile .pcardx { padding: 12px; }
+  .profile .skillcard ul { gap: 3px; }
+  .home > .seg { margin-top: 6px; }
+  .home > .twocol { margin-top: 8px; }
+  .twocol > *, .shop__vip > * { min-width: 0; }
+  .twocol .nickrow { flex-wrap: wrap; }
+  .twocol .nickrow .textin { flex: 1 1 120px; min-width: 0; }
+  .twocol .avatarpick { min-width: 0; }
+  .twocol .avatarpick .avatarsvg { width: 100%; max-width: 64px; height: auto; }
+  .personcard .uavatar, .personcard .avatarsvg { width: 68px; height: 68px; }
+  .personcard .pcard__danger { margin-top: 8px; }
+  .shop .home__note { margin: 4px 0; padding-block: 4px; }
+  .pack { padding: 8px; gap: 2px; }
+  .shop .packs { margin-block: 6px; }
+  .shop .pack { padding-block: 4px; line-height: 1.2; }
+  .shop__vip .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Sohbet kutusu: yazma satiri alt menunun ustunde kalir */
+  .home--tabs .chat--inline { height: max(150px, calc(var(--gh) - var(--tabbar-h) - 112px - var(--game-safe-top) - var(--game-safe-bottom))); margin-top: 8px; }
+  /* Yazisma: tam ekran; yazma kutusu hep gorunur */
+  .home.dm { height: var(--gh); padding-bottom: calc(8px + var(--game-safe-bottom)); }
   /* Oyunlar: yana kayan tek serit. Sondaki kart yarim gorunur (devami oldugu anlasilsin).
      Iki eksen de auto kalmali: overflow-y: hidden, dondurulmus ekranda yana kaydirmayi kilitler. */
   .gamegrid {

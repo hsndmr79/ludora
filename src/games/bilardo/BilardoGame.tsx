@@ -722,7 +722,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
       {game.phase === 'gameOver' && (
         <>
           <WinFx win={won} />
-          {!online && <Modal title={won ? t('bilardo.youWon') : t('bilardo.youLost', { name: names[BOT] })} onClose={() => restart()}>
+          {!online && <Modal title={won ? t('bilardo.youWon') : t('bilardo.youLost', { name: names[BOT] })} onClose={() => restart()} hideX>
             <p className="pool-end">{won ? <><GIcon name="trophy" /> </> : <><Emo e="🎱" /> </>}{t(won ? 'bilardo.wonText' : 'bilardo.lostText')}</p>
             <div className="seg">
               {(['easy', 'normal'] as const).map((lv) => (

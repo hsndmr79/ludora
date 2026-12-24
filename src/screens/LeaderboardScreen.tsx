@@ -26,7 +26,9 @@ export default function LeaderboardScreen({ onExit, game: g0, nav }: { onExit: (
   useEffect(() => {
     if (!onlineAvailable) return;
     setData(null);
-    callGame<typeof data>('leaderboard', { game, kind }).then(setData).catch(() => setData({ list: [], me: null, endsIn: null }));
+    callGame<typeof data>('leaderboard', { game, kind })
+      .then(setData)
+      .catch(() => setData({ list: [], me: null, endsIn: null }));
   }, [game, kind]);
 
   const ends = data?.endsIn ? Math.ceil(data.endsIn / 86400_000) : null;
@@ -40,50 +42,56 @@ export default function LeaderboardScreen({ onExit, game: g0, nav }: { onExit: (
           </button>
         ))}
       </div>
-      <div className="seg">
-        {(['season', 'week', 'all'] as Kind[]).map((k) => (
-          <button key={k} className={kind === k ? 'is-on' : ''} onClick={() => setKind(k)}>
-            {t(`lb.${k}`)}
-          </button>
-        ))}
-      </div>
-      {kind === 'season' && (
-        <section className="lobby__card lb__season">
-          {ends !== null && <strong><GIcon name="hourglass" /> {t('lb.seasonEnds', { n: ends })}</strong>}
-          <small>{t('lb.seasonHow')}</small>
-          <small>{SEASON_PRIZES.map((p) => `${p.from === p.to ? p.from : `${p.from}-${p.to}`}. ${formatNumber(p.chips, i18n.language)}`).join(' · ')}</small>
-        </section>
-      )}
-      {data?.me && (
-        <p className="lb__me">
-          {t('lb.myRank', { rank: data.me.rank, n: kind === 'season' ? data.me.points : data.me.wins })}
-        </p>
-      )}
-      {!data ? (
-        <p className="field__hint">{t('online.loading')}</p>
-      ) : data.list.length === 0 ? (
-        <p className="lobby__empty">{t('lb.empty')}</p>
-      ) : (
-        <ol className="lb__list">
-          {data.list.map((r) => (
-            <li key={r.id} className={`lb__row ${r.id === social?.userId ? 'is-me' : ''} ${r.rank <= 3 ? `lb__row--top${r.rank}` : ''}`}>
-              <span className="lb__rank">{r.rank <= 3 ? <GIcon name={(['league-gold', 'league-silver', 'league-bronze'] as const)[r.rank - 1]} className="gicon--lg" /> : r.rank}</span>
-              <button className="frow__who" onClick={() => social?.openCard(r.id)}>
-                <UserAvatar avatar={r.avatar} size={36} />
-                <span className="frow__meta">
-                  <strong>
-                    {r.name} <Flag code={r.country} size={14} />
-                  </strong>
-                  <small>
-                    <TitleIcon title={r.title} game={game as any} size={18} /> {t(`title.${r.title}`)}
-                  </small>
-                </span>
+      <div className="lb__cols">
+        <div className="lb__side">
+          <div className="seg">
+            {(['season', 'week', 'all'] as Kind[]).map((k) => (
+              <button key={k} className={kind === k ? 'is-on' : ''} onClick={() => setKind(k)}>
+                {t(`lb.${k}`)}
               </button>
-              <strong className="lb__pts">{kind === 'season' ? r.points : r.wins}</strong>
-            </li>
-          ))}
-        </ol>
-      )}
+            ))}
+          </div>
+          {kind === 'season' && (
+            <section className="lobby__card lb__season">
+              {ends !== null && (
+                <strong>
+                  <GIcon name="hourglass" /> {t('lb.seasonEnds', { n: ends })}
+                </strong>
+              )}
+              <small>{t('lb.seasonHow')}</small>
+              <small>{SEASON_PRIZES.map((p) => `${p.from === p.to ? p.from : `${p.from}-${p.to}`}. ${formatNumber(p.chips, i18n.language)}`).join(' · ')}</small>
+            </section>
+          )}
+          {data?.me && <p className="lb__me">{t('lb.myRank', { rank: data.me.rank, n: kind === 'season' ? data.me.points : data.me.wins })}</p>}
+        </div>
+        <div>
+          {!data ? (
+            <p className="field__hint">{t('online.loading')}</p>
+          ) : data.list.length === 0 ? (
+            <p className="lobby__empty">{t('lb.empty')}</p>
+          ) : (
+            <ol className="lb__list">
+              {data.list.map((r) => (
+                <li key={r.id} className={`lb__row ${r.id === social?.userId ? 'is-me' : ''} ${r.rank <= 3 ? `lb__row--top${r.rank}` : ''}`}>
+                  <span className="lb__rank">{r.rank <= 3 ? <GIcon name={(['league-gold', 'league-silver', 'league-bronze'] as const)[r.rank - 1]} className="gicon--lg" /> : r.rank}</span>
+                  <button className="frow__who" onClick={() => social?.openCard(r.id)}>
+                    <UserAvatar avatar={r.avatar} size={36} />
+                    <span className="frow__meta">
+                      <strong>
+                        {r.name} <Flag code={r.country} size={14} />
+                      </strong>
+                      <small>
+                        <TitleIcon title={r.title} game={game as any} size={18} /> {t(`title.${r.title}`)}
+                      </small>
+                    </span>
+                  </button>
+                  <strong className="lb__pts">{kind === 'season' ? r.points : r.wins}</strong>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
     </main>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callGame, onlineAvailable } from '../net/supabase';
+import { GIcon } from '../ui/GIcon';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { PlayingCard } from '../ui/cards/PlayingCard';
 import { resetTutorials } from '../progress/tutorial';
@@ -14,6 +15,7 @@ const FAQ_KEYS = ['chips', 'gems', 'noBuyChips', 'vip', 'calendar', 'titles', 'f
 export default function HelpScreen({ onExit, game, section }: { onExit: () => void; game?: string; section?: string }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<'rules' | 'faq' | 'support'>(section === 'support' ? 'support' : section === 'faq' ? 'faq' : 'rules');
+  const [tipsReset, setTipsReset] = useState(false);
   const [g, setG] = useState<string>(game ?? 'pisti');
   return (
     <main className="home help">
@@ -39,11 +41,16 @@ export default function HelpScreen({ onExit, game, section }: { onExit: () => vo
             className="linkbtn"
             onClick={() => {
               resetTutorials();
-              alert(t('help.tutorialReset'));
+              setTipsReset(true);
             }}
           >
             {t('help.replayTutorial')}
           </button>
+          {tipsReset && (
+            <p className="okmsg" role="status">
+              {t('help.tutorialReset')}
+            </p>
+          )}
         </>
       )}
       {tab === 'faq' && <Faq />}
@@ -60,9 +67,7 @@ function Rules({ game }: { game: string }) {
     <article className="rules">
       <p className="rules__intro">{t(`rules.${game}.intro`)}</p>
       <RuleArt game={game} />
-      <ol className="rules__steps">
-        {Array.isArray(steps) && steps.map((s, i) => <li key={i}>{s}</li>)}
-      </ol>
+      <ol className="rules__steps">{Array.isArray(steps) && steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
       {Array.isArray(scoring) && scoring.length > 0 && (
         <>
           <h3>{t('help.scoring')}</h3>
@@ -174,33 +179,37 @@ function Support() {
         ))}
       </div>
       <textarea className="textin textin--area" rows={5} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('support.placeholder')} />
-      <label className="field">
-        <span className="field__label">{t('support.screenshot')}</span>
-        <input
-          type="file"
-          accept="image/*"
-          onChange={async (e) => {
-            const f = e.target.files?.[0];
-            if (f) setShot(await compressImage(f, 900, 0.6));
+      <span className="field__label">{t('support.screenshot')}</span>
+      <div className="support__row">
+        <label className="btn btn--ghost">
+          <GIcon name="frame" /> {t('profile.pickGallery')}
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (f) setShot(await compressImage(f, 900, 0.6));
+            }}
+          />
+        </label>
+        <button
+          className="btn"
+          disabled={text.trim().length < 5}
+          onClick={async () => {
+            try {
+              await callGame('support', { topic, text, screenshot: shot ?? undefined });
+              setDone(true);
+            } catch (e: any) {
+              setErr(String(e?.message ?? '').includes('slow') ? t('support.slow') : t('online.failed'));
+            }
           }}
-        />
-      </label>
+        >
+          {t('support.send')}
+        </button>
+      </div>
       {shot && <img src={shot} alt="" className="support__shot" />}
       {err && <p className="net-error-inline">{err}</p>}
-      <button
-        className="btn"
-        disabled={text.trim().length < 5}
-        onClick={async () => {
-          try {
-            await callGame('support', { topic, text, screenshot: shot ?? undefined });
-            setDone(true);
-          } catch (e: any) {
-            setErr(String(e?.message ?? '').includes('slow') ? t('support.slow') : t('online.failed'));
-          }
-        }}
-      >
-        {t('support.send')}
-      </button>
       <p className="field__hint">{t('support.replyNote')}</p>
     </section>
   );

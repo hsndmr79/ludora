@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { EmojiText } from './Emoji';
 /** Her ekranin ust cubugu: geri donus, baslik, sag tarafta istege bagli dugmeler. */
-export function ScreenHeader({ title, sub, onBack, right }: { title: string; sub?: string; onBack?: () => void; right?: ReactNode }) {
+export function ScreenHeader({ title, sub, icon, onBack, right }: { title: string; icon?: ReactNode; sub?: string; onBack?: () => void; right?: ReactNode }) {
   const { t } = useTranslation();
   return (
     <header className="home__top">
@@ -14,6 +14,7 @@ export function ScreenHeader({ title, sub, onBack, right }: { title: string; sub
           </svg>
         </button>
       )}
+      {icon}
       <div className="home__brand">
         <strong>{title}</strong>
         {sub && <span><EmojiText text={sub} /></span>}
