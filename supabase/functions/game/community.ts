@@ -1,15 +1,20 @@
 // Topluluk: kulupler (30 kisi), haftalik kulup siralamasi, turnuvalar (eleme tablosu; odul sadece kupa/rozet/unvan).
 // @ts-nocheck
-import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, displayName, maskProfanity, weekKey } from '../_shared/games.js';
+import { ADAPTERS, CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, displayName, maskProfanity, weekKey } from '../_shared/games.js';
 import { admin, HttpError, privacyOf, track } from './lib.ts';
+import { notify } from './push.ts';
 
 const EMBLEMS = ['star', 'crown', 'diamond', 'shield', 'flame', 'leaf', 'wave', 'bolt', 'moon', 'sun', 'heart', 'anchor'];
-const TWO_PLAYER = { pisti: true, tavla: true, okey: false, okey101: false };
+const TWO_PLAYER = { pisti: true, tavla: true, okey: false, okey101: false, batak: false, satranc: true, bilardo: true };
+/** Turnuva acilabilen oyunlar (Gunun Turnuvasi da bu sirayla listelenir). */
+const T_GAMES = ['okey', 'tavla', 'okey101', 'pisti', 'batak', 'satranc', 'bilardo'];
+/** Berabere biten eslesme en cok bu kadar kez yeniden oynanir; yine bozulmazsa kura cekilir. */
+const MAX_REPLAYS = 2;
 /** Gunun turnuvasi: her oyunda her zaman acik, ucretsiz bir turnuva (dolunca baslar, kazanana cip). */
 const DAILY_TAG = 'daily';
 const DAILY_PRIZE = 5000;
-const DAILY_SIZE = { pisti: 4, tavla: 8, okey: 4, okey101: 4 };
-const T_CONFIG = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 5, teams: false } };
+const DAILY_SIZE = { pisti: 4, tavla: 8, okey: 4, okey101: 4, batak: 4, satranc: 4, bilardo: 4 };
+const T_CONFIG = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 5, teams: false }, batak: { hands: 5 }, satranc: {}, bilardo: {} };
 
 async function myClub(userId: string) {
   const { data } = await admin.from('club_members').select('club_id,role').eq('user_id', userId).maybeSingle();
@@ -76,21 +81,25 @@ export async function patchBracket(id: string, change: (bracket: any[], t: any) 
   throw new Error(`bracket busy ${id}`);
 }
 
-/** Bir turun masalarini acar ve masa kimliklerini tabloya yazar. */
+/** Turdaki bir eslesmenin masasini acar ve masa kimligini tabloya yazar. */
+function openMatch(t: any, roundNo: number, i: number, ctx: any) {
+  const at = (b: any[]) => b.find((r) => r.round === roundNo).matches[i];
+  return startMatch(t, at(t.bracket), ctx, (roomId) =>
+    patchBracket(t.id, (b) => {
+      at(b).roomId = roomId;
+    }),
+  );
+}
+
+/** Bir turun butun masalarini acar. */
 async function startRound(t: any, roundNo: number, ctx: any) {
   const round = t.bracket.find((r) => r.round === roundNo);
-  for (let i = 0; i < round.matches.length; i++) {
-    await startMatch(t, round.matches[i], ctx, (roomId) =>
-      patchBracket(t.id, (b) => {
-        b.find((r) => r.round === roundNo).matches[i].roomId = roomId;
-      }),
-    );
-  }
+  for (let i = 0; i < round.matches.length; i++) await openMatch(t, roundNo, i, ctx);
 }
 
 async function startMatch(t: any, match: any, ctx: any, onRoom: (roomId: string) => Promise<unknown>) {
   const names = new Map((await admin.from('tournament_players').select('user_id,name').eq('tournament_id', t.id)).data?.map((r) => [r.user_id, r.name]) ?? []);
-  const config = T_CONFIG[t.game];
+  const config = ADAPTERS[t.game].normalizeConfig(T_CONFIG[t.game]);
   const seatsN = match.players.length;
   const { data: room } = await admin
     .from('rooms')
@@ -100,6 +109,7 @@ async function startMatch(t: any, match: any, ctx: any, onRoom: (roomId: string)
   const rows = match.players.map((uid, i) => ({ room_id: room.id, seat: i, user_id: uid, name: names.get(uid) ?? 'Oyuncu' }));
   await admin.from('room_seats').insert(rows);
   await admin.from('inbox').insert(match.players.map((uid) => ({ user_id: uid, kind: 'invite', title: 'tournament', body: t.name, data: { tournament: t.id, roomId: room.id, game: t.game } })));
+  for (const uid of match.players) notify(uid, 'match', { name: t.name, game: t.game }, { roomId: room.id });
   // Masa kimligi oyun baslamadan yazilir: hemen biten mac da tabloda bulunur
   await onRoom(room.id);
   await ctx.startGame(room, rows);
@@ -119,15 +129,28 @@ async function beginTournament(t: any, ctx: any) {
 
 /** Turnuva masasi bitince cagrilir: kazanan bir sonraki tura gecer; tur bitince yeni masalar acilir. */
 export async function advanceTournament(room: any, winners: number[], seats: any[], ctx: any) {
-  let step: 'wait' | 'next' | 'done' = 'wait';
+  let step: 'wait' | 'again' | 'next' | 'done' = 'wait';
+  let at = 0;
   const t = await patchBracket(room.tournament_id, (bracket, cur) => {
     step = 'wait';
     const round = bracket[bracket.length - 1];
     const match = round.matches.find((m) => m.roomId === room.id);
     if (!match || match.winner) return false;
+    const stay = seats.filter((s) => s.user_id && !s.is_bot);
+    // Berabere (satranc): iki oyuncu da masadaysa mac yeniden oynanir, hak bitince kura cekilir
+    if (!winners.length && stay.length > 1) {
+      if ((match.replays ?? 0) < MAX_REPLAYS) {
+        match.replays = (match.replays ?? 0) + 1;
+        match.roomId = null;
+        at = round.matches.indexOf(match);
+        step = 'again';
+        return;
+      }
+      winners = [shuffle(stay)[0].seat];
+    }
     // Kazanan koltuk bot olduysa (oyuncu cikti) masadaki ilk gercek oyuncu gecer; hic yoksa bos
     const wSeat = seats.find((s) => winners.includes(s.seat) && s.user_id && !s.is_bot);
-    match.winner = wSeat?.user_id ?? seats.find((s) => s.user_id && !s.is_bot)?.user_id ?? match.players[0];
+    match.winner = wSeat?.user_id ?? stay[0]?.user_id ?? match.players[0];
     if (!round.matches.every((m) => m.winner)) return;
     const next = round.matches.map((m) => m.winner);
     if (next.length === 1) {
@@ -139,6 +162,7 @@ export async function advanceTournament(room: any, winners: number[], seats: any
     bracket.push({ round: round.round + 1, matches: groupsOf(next, cur.game).map((g) => ({ players: g, roomId: null, winner: null })) });
   });
   if (!t) return;
+  if (step === 'again') return openMatch(t, t.bracket[t.bracket.length - 1].round, at, ctx);
   if (step === 'next') return startRound(t, t.bracket[t.bracket.length - 1].round, ctx);
   if (step !== 'done') return;
   const champ = t.winner;
@@ -299,7 +323,7 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
     /** Ana ekran: her oyunun "Gunun turnuvasi" (yoksa acilir) ve kac kisi kayitli. */
     async dailyTournaments(user) {
       const out = [];
-      for (const game of ['okey', 'tavla', 'okey101', 'pisti']) {
+      for (const game of T_GAMES) {
         let { data: t } = await admin.from('tournaments').select('*').eq('community', DAILY_TAG).eq('game', game).eq('status', 'open').order('created_at').limit(1).maybeSingle();
         if (!t) {
           const ins = await admin.from('tournaments').insert({ name: '★ Günün Turnuvası', game, size: DAILY_SIZE[game], entry_gems: 0, created_by: null, community: DAILY_TAG }).select().single();
@@ -313,7 +337,7 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
     },
 
     async tournamentCreate(user, p, body) {
-      const game = ['pisti', 'tavla', 'okey', 'okey101'].includes(body.game) ? body.game : null;
+      const game = T_GAMES.includes(body.game) ? body.game : null;
       if (!game) throw new HttpError(422, 't:game');
       const size = Number(body.size);
       const allowed = TWO_PLAYER[game] ? [4, 8, 16] : [4, 16];

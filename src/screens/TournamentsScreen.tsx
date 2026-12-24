@@ -10,8 +10,8 @@ import { Modal } from '../ui/Modal';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101'] as const;
-const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16] };
+const GAMES = ['okey', 'tavla', 'okey101', 'pisti', 'batak', 'satranc', 'bilardo'] as const;
+const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16], batak: [4, 16], satranc: [4, 8, 16], bilardo: [4, 8, 16] };
 
 export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => void; id?: string; nav: Nav }) {
   const { t } = useTranslation();
