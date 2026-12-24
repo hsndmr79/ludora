@@ -2196,7 +2196,6 @@
     "bet": "Caca",
     "practice": "Guntun motsa jiki · ba a amfani da ainihin guntuwar ku",
     "noHistory": "Babu zagaye tukuna",
-    "straightPays": "Madaidaici {{n}}:1",
     "spin": "Juya",
     "spinning": "Ana juyawa…",
     "undo": "Sake",
@@ -2263,7 +2262,13 @@
     "roundOf": "Zagaye {{n}}/{{total}}",
     "rounds": "Zagaye",
     "roundsN": "{{n}} zagaye",
-    "maxBet": "Mafi yawan maki {{n}} a kowane zagaye"
+    "maxBet": "Mafi yawan maki {{n}} a kowane zagaye",
+    "points": "Maki",
+    "waitingFor": "Ana jiran {{name}}",
+    "final": "Matsayin ƙarshe",
+    "autoSent": "Lokaci na ƙarewa: an aika cacarka",
+    "ruleReady": "Ka ajiye chips sannan ka danna \"A shirye\", ko \"Wuce wannan zagaye\". Idan lokaci ya ƙare, ana aika chips ɗin da ke kan tebur da kansu. Ana rufe caca idan kowa ya shirya.",
+    "rulePoints": "Kowa yana farawa da maki 1,000 kuma zai iya sa har maki 500 a zagaye. Bayan zagayen sun ƙare, mai mafi yawan maki ne ke nasara."
   },
   "satranc": {
     "setupTitle": "Sabon wasan Satranç",

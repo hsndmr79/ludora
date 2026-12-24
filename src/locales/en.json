@@ -2196,7 +2196,6 @@
     "bet": "Bet",
     "practice": "Practice chips · your real chips are not used",
     "noHistory": "No rounds yet",
-    "straightPays": "Straight {{n}}:1",
     "spin": "Spin",
     "spinning": "Spinning…",
     "undo": "Undo",
@@ -2263,7 +2262,13 @@
     "roundOf": "Round {{n}}/{{total}}",
     "rounds": "Rounds",
     "roundsN": "{{n}} rounds",
-    "maxBet": "At most {{n}} points per round"
+    "maxBet": "At most {{n}} points per round",
+    "points": "Points",
+    "waitingFor": "Waiting for {{name}}",
+    "final": "Final ranking",
+    "autoSent": "Time is running out: your bet was sent",
+    "ruleReady": "Tap \"Ready\" when your chips are down, or \"Skip this round\" to sit out. When time runs out, the chips on the table are sent for you. Bets close once everyone is ready.",
+    "rulePoints": "Everyone starts with 1,000 points and can bet up to 500 points per round. When the rounds end, the highest score wins."
   },
   "satranc": {
     "setupTitle": "New chess game",

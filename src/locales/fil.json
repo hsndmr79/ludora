@@ -2196,7 +2196,6 @@
     "bet": "Taya",
     "practice": "Practice chips · hindi ginagamit ang iyong totoong chips",
     "noHistory": "Wala pang rounds",
-    "straightPays": "Straight {{n}}:1",
     "spin": "Iikot",
     "spinning": "Umiikot…",
     "undo": "I-undo",
@@ -2263,7 +2262,13 @@
     "roundOf": "Round {{n}}/{{total}}",
     "rounds": "Mga round",
     "roundsN": "{{n}} na round",
-    "maxBet": "Hanggang {{n}} na puntos bawat round"
+    "maxBet": "Hanggang {{n}} na puntos bawat round",
+    "points": "Puntos",
+    "waitingFor": "Hinihintay si {{name}}",
+    "final": "Huling ranggo",
+    "autoSent": "Paubos na ang oras: naipadala ang taya mo",
+    "ruleReady": "I-tap ang \"Handa na\" kapag nailagay na ang chips, o \"Laktawan ang round na ito\". Kapag naubos ang oras, kusang ipapadala ang chips sa mesa. Magsasara ang taya kapag handa na ang lahat.",
+    "rulePoints": "Lahat ay nagsisimula sa 1,000 puntos at puwedeng tumaya ng hanggang 500 bawat round. Pagkatapos ng mga round, panalo ang may pinakamataas na puntos."
   },
   "satranc": {
     "setupTitle": "Bagong laro ng Satranç",

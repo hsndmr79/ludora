@@ -2196,7 +2196,6 @@
     "bet": "Taruhan",
     "practice": "Cip latihan · cip aslimu tidak digunakan",
     "noHistory": "Belum ada ronde",
-    "straightPays": "Straight {{n}}:1",
     "spin": "Putar",
     "spinning": "Berputar…",
     "undo": "Urungkan",
@@ -2263,7 +2262,13 @@
     "roundOf": "Putaran {{n}}/{{total}}",
     "rounds": "Putaran",
     "roundsN": "{{n}} putaran",
-    "maxBet": "Maksimal {{n}} poin per putaran"
+    "maxBet": "Maksimal {{n}} poin per putaran",
+    "points": "Poin",
+    "waitingFor": "Menunggu {{name}}",
+    "final": "Peringkat akhir",
+    "autoSent": "Waktu hampir habis: taruhanmu dikirim",
+    "ruleReady": "Ketuk \"Siap\" setelah menaruh chip, atau \"Lewati putaran ini\". Saat waktu habis, chip di meja dikirim otomatis. Taruhan ditutup setelah semua siap.",
+    "rulePoints": "Semua mulai dengan 1.000 poin dan bisa bertaruh hingga 500 poin per putaran. Setelah semua putaran selesai, skor tertinggi menang."
   },
   "satranc": {
     "setupTitle": "Game Satranç baru",

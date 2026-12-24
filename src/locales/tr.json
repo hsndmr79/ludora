@@ -2196,7 +2196,6 @@
     "bet": "Bahis",
     "practice": "Antrenman çipi · gerçek çiplerine dokunmaz",
     "noHistory": "Henüz tur yok",
-    "straightPays": "Tek sayı {{n}}:1",
     "spin": "Çarkı çevir",
     "spinning": "Dönüyor…",
     "undo": "Geri al",
@@ -2263,7 +2262,13 @@
     "roundOf": "Tur {{n}}/{{total}}",
     "rounds": "Tur sayısı",
     "roundsN": "{{n}} tur",
-    "maxBet": "Bir turda en fazla {{n}} puan konabilir"
+    "maxBet": "Bir turda en fazla {{n}} puan konabilir",
+    "points": "Puanın",
+    "waitingFor": "{{name}} bekleniyor",
+    "final": "Son sıralama",
+    "autoSent": "Süre bitiyor, bahsin gönderildi",
+    "ruleReady": "Çiplerini koyunca \"Hazırım\"a bas; bu tur oynamak istemezsen \"Bu tur pas\"a bas. Süre biterken masadaki çiplerin kendiliğinden gönderilir. Herkes hazır olunca bahisler kapanır.",
+    "rulePoints": "Herkes 1.000 puanla başlar ve bir turda en fazla 500 puan koyabilir. Turlar bitince en çok puanı olan kazanır."
   },
   "satranc": {
     "setupTitle": "Yeni satranç oyunu",

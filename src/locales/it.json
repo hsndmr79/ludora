@@ -2196,7 +2196,6 @@
     "bet": "Puntata",
     "practice": "Fiches di prova · le tue fiches reali non vengono usate",
     "noHistory": "Nessun round ancora",
-    "straightPays": "Numero pieno {{n}}:1",
     "spin": "Gira",
     "spinning": "Girando…",
     "undo": "Annulla",
@@ -2263,7 +2262,13 @@
     "roundOf": "Round {{n}}/{{total}}",
     "rounds": "Round",
     "roundsN": "{{n}} round",
-    "maxBet": "Al massimo {{n}} punti per round"
+    "maxBet": "Al massimo {{n}} punti per round",
+    "points": "Punti",
+    "waitingFor": "In attesa di {{name}}",
+    "final": "Classifica finale",
+    "autoSent": "Il tempo sta per scadere: puntata inviata",
+    "ruleReady": "Tocca \"Pronto\" quando hai messo le fiches, oppure \"Salta questo round\". Quando il tempo scade, le fiches sul tavolo vengono inviate da sole. Le puntate si chiudono quando tutti sono pronti.",
+    "rulePoints": "Tutti iniziano con 1.000 punti e possono puntare fino a 500 punti per round. Alla fine dei round vince chi ha più punti."
   },
   "satranc": {
     "setupTitle": "Nuova partita a Satranç",

@@ -2196,7 +2196,6 @@
     "bet": "Dau",
     "practice": "Chipsi za mazoezi · chipsi zako halisi hazitumiki",
     "noHistory": "Hakuna mizunguko bado",
-    "straightPays": "Namba moja {{n}}:1",
     "spin": "Zungusha",
     "spinning": "Inazunguka…",
     "undo": "Tengua",
@@ -2263,7 +2262,13 @@
     "roundOf": "Raundi {{n}}/{{total}}",
     "rounds": "Raundi",
     "roundsN": "Raundi {{n}}",
-    "maxBet": "Angalau pointi {{n}} kwa kila raundi"
+    "maxBet": "Angalau pointi {{n}} kwa kila raundi",
+    "points": "Pointi",
+    "waitingFor": "Inasubiri {{name}}",
+    "final": "Msimamo wa mwisho",
+    "autoSent": "Muda unaisha: dau lako limetumwa",
+    "ruleReady": "Weka chipu kisha bonyeza \"Tayari\", au \"Ruka raundi hii\". Muda ukiisha, chipu zilizo mezani hutumwa zenyewe. Dau hufungwa wote wakiwa tayari.",
+    "rulePoints": "Kila mtu anaanza na pointi 1,000 na anaweza kuweka hadi pointi 500 kwa raundi. Raundi zikiisha, mwenye pointi nyingi zaidi anashinda."
   },
   "satranc": {
     "setupTitle": "Mchezo mpya wa Satranç",

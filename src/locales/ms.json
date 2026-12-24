@@ -2196,7 +2196,6 @@
     "bet": "Taruhan",
     "practice": "Cip latihan · cip sebenar anda tidak digunakan",
     "noHistory": "Tiada pusingan lagi",
-    "straightPays": "Nombor tunggal {{n}}:1",
     "spin": "Putar",
     "spinning": "Sedang berputar…",
     "undo": "Buat asal",
@@ -2263,7 +2262,13 @@
     "roundOf": "Pusingan {{n}}/{{total}}",
     "rounds": "Pusingan",
     "roundsN": "{{n}} pusingan",
-    "maxBet": "Sehingga {{n}} mata setiap pusingan"
+    "maxBet": "Sehingga {{n}} mata setiap pusingan",
+    "points": "Mata",
+    "waitingFor": "Menunggu {{name}}",
+    "final": "Kedudukan akhir",
+    "autoSent": "Masa hampir tamat: taruhan anda dihantar",
+    "ruleReady": "Ketik \"Bersedia\" selepas meletak cip, atau \"Langkau pusingan ini\". Apabila masa tamat, cip di meja dihantar secara automatik. Taruhan ditutup apabila semua bersedia.",
+    "rulePoints": "Semua bermula dengan 1,000 mata dan boleh bertaruh hingga 500 mata setiap pusingan. Selepas semua pusingan, mata tertinggi menang."
   },
   "satranc": {
     "setupTitle": "Permainan Satranç baharu",

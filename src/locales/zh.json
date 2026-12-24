@@ -2196,7 +2196,6 @@
     "bet": "下注",
     "practice": "练习筹码 · 不会使用你的真实筹码",
     "noHistory": "暂无回合",
-    "straightPays": "单数 {{n}}:1",
     "spin": "旋转",
     "spinning": "旋转中…",
     "undo": "撤销",
@@ -2263,7 +2262,13 @@
     "roundOf": "第 {{n}}/{{total}} 轮",
     "rounds": "轮数",
     "roundsN": "{{n}} 轮",
-    "maxBet": "每轮最多下注 {{n}} 点"
+    "maxBet": "每轮最多下注 {{n}} 点",
+    "points": "积分",
+    "waitingFor": "等待 {{name}}",
+    "final": "最终排名",
+    "autoSent": "时间快到了：已发送你的下注",
+    "ruleReady": "放好筹码后点“准备好了”，不想玩就点“本轮跳过”。时间快到时，桌上的筹码会自动发送。所有人准备好后停止下注。",
+    "rulePoints": "每人从 1,000 分开始，每轮最多下注 500 分。所有轮次结束后，积分最高者获胜。"
   },
   "satranc": {
     "setupTitle": "新Satranç游戏",
