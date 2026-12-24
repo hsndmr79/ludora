@@ -54,4 +54,15 @@ describe('Carpan Rulet sunucu adaptoru', () => {
     const best = Math.max(...s.points);
     for (const i of w) expect(s.points[i]).toBe(best);
   });
+
+  it('kimse bahis koymazsa herkes esit biter: berabere, kazanan yok', () => {
+    let s = A.init({ players: 2, rounds: 5 }, seeded(3));
+    for (let i = 0; i < 40 && !A.isOver(s); i++) {
+      if (s.phase === 'bet') s = A.act(A.act(s, 0, { type: 'bet', bets: {} }, seeded(i)), 1, { type: 'bet', bets: {} }, seeded(i));
+      else s = A.autoAdvance(s, seeded(i))!;
+    }
+    expect(A.isOver(s)).toBe(true);
+    expect(A.isDraw!(s)).toBe(true);
+    expect(A.winners(s)).toEqual([]);
+  });
 });

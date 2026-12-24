@@ -11,6 +11,7 @@ import { TopMenu } from '../shell/TopMenu';
 import { piSignIn } from '../net/pi';
 import type { Nav } from '../App';
 import { legalFor } from '../legal/content';
+import { findMyTable, type MyTable } from '../online/resume';
 
 let dailyShownThisSession = false;
 import type { PistiConfig } from '../games/pisti/engine';
@@ -74,6 +75,20 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const [chooser, setChooser] = useState<GameId | null>(null);
   const prof = useProfile();
   const [showDaily, setShowDaily] = useState(false);
+  // Yarim kalan masa (acilista otomatik donulur; oyuncu ana sayfaya cikarsa bu dugmeyle doner)
+  const [table, setTable] = useState<MyTable | null>(null);
+  const myId = prof?.profile?.id;
+  useEffect(() => {
+    if (!onlineAvailable || !myId) return;
+    let stop = false;
+    const look = () => void findMyTable().then((m) => !stop && setTable(m));
+    look();
+    window.addEventListener('focus', look);
+    return () => {
+      stop = true;
+      window.removeEventListener('focus', look);
+    };
+  }, [myId]);
   const [welcome, setWelcome] = useState(() => onlineAvailable && localStorage.getItem('ludora.welcomed') !== '1');
   useEffect(() => {
     if (welcome) return;
@@ -127,6 +142,13 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         </button>
       )}
 
+      {table && (
+        <button className="pilogin" onClick={() => nav({ name: 'online', game: table.game, roomId: table.roomId })}>
+          <strong>▶ {t('online.resumeBtn')}</strong>
+          <span>{t(`games.${table.game}.name`)}</span>
+        </button>
+      )}
+
       <figure className="lobbybanner">
         <img
           src="/lobby-banner.webp"
@@ -169,7 +191,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       )}
 
       <footer className="home__credits">
-        <nav className="home__legal" aria-label={t('settings.legal', { defaultValue: 'Yasal' })}>
+        <nav className="home__legal" aria-label={`${legalFor(i18n.language).privacy.title} · ${legalFor(i18n.language).terms.title}`}>
           {(['kvkk', 'privacy', 'terms'] as const).map((pg) => (
             <button key={pg} className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
               {legalFor(i18n.language)[pg].title}

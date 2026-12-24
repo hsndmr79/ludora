@@ -1,13 +1,12 @@
 // Topluluk: kulupler (30 kisi), haftalik kulup siralamasi, turnuvalar (eleme tablosu; odul sadece kupa/rozet/unvan).
 // @ts-nocheck
-import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, displayName, maskProfanity, weekKey } from '../_shared/games.js';
+import { CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, DAILY_PRIZE, displayName, maskProfanity, weekKey } from '../_shared/games.js';
 import { admin, HttpError, privacyOf, track } from './lib.ts';
 
 const EMBLEMS = ['star', 'crown', 'diamond', 'shield', 'flame', 'leaf', 'wave', 'bolt', 'moon', 'sun', 'heart', 'anchor'];
 const TWO_PLAYER = { pisti: true, tavla: true, okey: false, okey101: false };
 /** Gunun turnuvasi: her oyunda her zaman acik, ucretsiz bir turnuva (dolunca baslar, kazanana cip). */
 const DAILY_TAG = 'daily';
-const DAILY_PRIZE = 5000;
 const DAILY_SIZE = { pisti: 4, tavla: 8, okey: 4, okey101: 4 };
 const T_CONFIG = { pisti: { players: 2, target: 101 }, tavla: { matchLength: 3 }, okey: { mode: 'classic' }, okey101: { hands: 5, teams: false } };
 

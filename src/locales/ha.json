@@ -428,7 +428,9 @@
     "invitedMany": "An tura gayyata ga ƴan wasa {{n}}",
     "inviteSelected": "Gayyaci Waɗanda Aka Zaɓa ({{n}})",
     "inviteAll": "Gayyaci Duka ({{n}})",
-    "invitesOff": "gayyata a rufe"
+    "invitesOff": "gayyata a rufe",
+    "seated": "Kana da wasa da ke gudana a wani tebur.",
+    "resumeBtn": "Koma teburinka"
   },
   "profile": {
     "title": "Bayanan martaba",
@@ -792,7 +794,8 @@
     "official": "Sanarwar hukuma",
     "system": "Sanarwa",
     "supportReply": "Martanin tallafi: {{topic}}",
-    "noFriends": "Ƙara abokai tukun kafin ka tura saƙo."
+    "noFriends": "Ƙara abokai tukun kafin ka tura saƙo.",
+    "vipItem": "Kyautar VIP ɗinka: {{name}} (kwana 31)"
   },
   "invite": {
     "how": "Raba lambar gayyatarka. Lokacin da abokinka ya yi amfani da ita a shiga ta farko kuma ya kammala wasanni 5, za ka sami kwakwalwan kwamfuta 2,000 + lu'u-lu'u 5 kuma za su sami kwakwalwan kwamfuta 2,000 (har zuwa kyaututtukan gayyata 20 a wata).",
@@ -2191,7 +2194,8 @@
     "youEightIn": "Ka saka 8!",
     "youEightLost": "Ka saka 8 ba bisa ka'ida ba!",
     "youAgain": "Kai za ka sake harbi",
-    "shotCancel": "Saki a can sama don sokewa"
+    "shotCancel": "Saki a can sama don sokewa",
+    "eightBall": "Ƙwallo 8"
   },
   "rulet": {
     "balance": "Ma'auni",

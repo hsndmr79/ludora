@@ -375,7 +375,7 @@ label.btn { display: inline-flex; align-items: center; justify-content: center; 
 
 /* Masa ustu katmani */
 .specbar, .sponsorbadge, .sysnote, .bdaynote { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(9, 34, 30, 0.92); border: 1px solid var(--line); white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
-.specbar { top: calc(180px + var(--game-safe-top)); border-color: #7fd3f0; }
+.specbar { bottom: calc(6px + var(--game-safe-bottom)); border-color: #7fd3f0; }
 .sponsorbadge { bottom: calc(6px + var(--game-safe-bottom)); display: flex; align-items: center; gap: 6px; color: var(--gold); }
 .sysnote { top: calc(90px + var(--game-safe-top)); border-color: var(--gold); }
 .bdaynote { top: calc(126px + var(--game-safe-top)); border-color: var(--coral); color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; }
@@ -1717,3 +1717,37 @@ html.game-landscape-fallback .tablehud .playchest { position: static; }
   .modal__box > ul.rules { columns: 2; column-gap: 34px; font-size: 13.5px; line-height: 1.35; }
   .modal__box > ul.rules li { break-inside: avoid; }
 }
+
+/* Internet kesildi seridi: ustte ortada, dokunmayi engellemez */
+.offlinebar {
+  position: fixed;
+  z-index: 125;
+  top: calc(6px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #b3261e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.seatednote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* Izleyici: hamle dugmeleri gorunmez (sadece bakar) */
+html[data-watching] :is(.pk-actions, .rl-foot, .obtns) { visibility: hidden; }
+
+/* Uzun adlar: dar levhalarda tasmaz, sonu "..." olur */
+.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate { min-width: 0; }
+.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate__meta { min-width: 0; max-width: 100%; }
+.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate__name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.okey--duz :is(.oseat--left, .oseat--right) .plate__name .botbadge { display: block; width: max-content; margin: 2px auto 0; }
