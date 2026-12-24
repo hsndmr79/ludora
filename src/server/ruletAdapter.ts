@@ -128,6 +128,8 @@ export const ruletAdapter: GameAdapter<RuletState, RuletAction, RuletConfig> = {
     return startRound(s, s.round + 1);
   },
   isOver: (s) => s.phase === 'over',
+  /** Herkes esit puanla bitirdi: kazanan yok, girisler geri verilir. */
+  isDraw: (s) => s.phase === 'over' && s.points.every((p) => p === s.points[0]),
   winners: (s) => {
     if (s.phase !== 'over') return [];
     const best = Math.max(...s.points);
