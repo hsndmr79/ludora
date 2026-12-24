@@ -1,0 +1,27 @@
+.kid { position: absolute; right: -30px; bottom: 3px; overflow: visible; }
+.kid__body { animation: kid-bob 0.26s ease-in-out infinite alternate; }
+.kid__dim { filter: brightness(0.72); }
+.kid__leg { transform-origin: 30px 50px; animation: kid-thigh 0.52s ease-in-out infinite; }
+.kid__shin { transform-origin: 30px 61px; animation: kid-shin 0.52s ease-in-out infinite; }
+.kid__arm { transform-origin: 31px 36px; animation: kid-arm 0.52s ease-in-out infinite; }
+.kid__leg--far, .kid__leg--far .kid__shin, .kid__arm--near { animation-delay: -0.26s; }
+
+/* Eksi aci = one (saga), arti aci = geriye */
+@keyframes kid-thigh {
+  0%, 100% { transform: rotate(-48deg); }
+  50% { transform: rotate(38deg); }
+}
+@keyframes kid-shin {
+  0%, 100% { transform: rotate(18deg); }
+  25% { transform: rotate(8deg); }
+  50% { transform: rotate(48deg); }
+  75% { transform: rotate(92deg); }
+}
+@keyframes kid-arm {
+  0%, 100% { transform: rotate(-50deg); }
+  50% { transform: rotate(55deg); }
+}
+@keyframes kid-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}

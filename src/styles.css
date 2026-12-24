@@ -69,21 +69,22 @@ body {
 
 .splash__loader {
   position: relative;
-  width: min(220px, 60vw);
+  width: min(300px, 70vw);
   height: 6px;
-  margin-top: 44px;
-  overflow: hidden;
+  margin-top: 74px;
   border-radius: 99px;
   background: rgba(246, 235, 217, 0.15);
+  direction: ltr;
 }
 
-.splash__loader span {
+/* Dolan cizgi: gercek yuzde bilinmedigi icin once hizli, sonra yavaslayarak dolar */
+.splash__fill {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 40%;
+  width: 94%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--coral-dark), var(--coral));
-  animation: slide 1.4s ease-in-out infinite;
+  animation: splash-fill 9s linear both;
 }
 
 .splash__status {
@@ -118,6 +119,13 @@ body {
   font: inherit;
 }
 
+@keyframes splash-fill {
+  0% { width: 6%; }
+  14% { width: 62%; }
+  35% { width: 80%; }
+  100% { width: 94%; }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -126,15 +134,6 @@ body {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(250%);
   }
 }
 
@@ -961,7 +960,7 @@ body {
 
 /* Yeni amblem: acilis ekrani ve ust kosedeki kucuk logo */
 .splash__name:has(.splash__logo) { margin: 0 0 10px; line-height: 0; }
-.splash__logo { display: block; width: min(64vw, 260px); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.splash__logo { display: block; width: min(64vw, 260px, max(96px, calc(var(--gh) - 196px))); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .home__logo { border-radius: 0; box-shadow: none; flex: none; object-fit: contain; }
 
 /* Gemini arayuz simgeleri */
