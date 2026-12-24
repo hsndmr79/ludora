@@ -69,21 +69,22 @@ body {
 
 .splash__loader {
   position: relative;
-  width: min(220px, 60vw);
+  width: min(300px, 70vw);
   height: 6px;
-  margin-top: 44px;
-  overflow: hidden;
+  margin-top: 92px;
   border-radius: 99px;
   background: rgba(246, 235, 217, 0.15);
+  direction: ltr;
 }
 
-.splash__loader span {
+/* Dolan cizgi: gercek yuzde bilinmedigi icin once hizli, sonra yavaslayarak dolar */
+.splash__fill {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 40%;
+  width: 94%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--coral-dark), var(--coral));
-  animation: slide 1.4s ease-in-out infinite;
+  animation: splash-fill 9s linear both;
 }
 
 .splash__status {
@@ -118,6 +119,28 @@ body {
   font: inherit;
 }
 
+/* Cizginin ucunda kosan cocuk: 16 kare yan yana (design-src/kosan-cocuk ile cizildi) */
+.splash__kid {
+  position: absolute;
+  right: -36px;
+  bottom: 2px;
+  width: 72px;
+  height: 90px;
+  background: url('/kosan-cocuk.webp') 0 0 / 1600% 100% no-repeat;
+  animation: splash-run 0.62s steps(16) infinite;
+}
+
+@keyframes splash-run {
+  to { background-position: 106.6667% 0; }
+}
+
+@keyframes splash-fill {
+  0% { width: 6%; }
+  14% { width: 62%; }
+  35% { width: 80%; }
+  100% { width: 94%; }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -126,15 +149,6 @@ body {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(250%);
   }
 }
 
@@ -339,6 +353,7 @@ body {
   margin: 0 0 14px;
   font-size: 20px;
 }
+.modal__title:empty { display: none; }
 .modal__actions {
   display: flex;
   gap: 10px;
@@ -961,7 +976,7 @@ body {
 
 /* Yeni amblem: acilis ekrani ve ust kosedeki kucuk logo */
 .splash__name:has(.splash__logo) { margin: 0 0 10px; line-height: 0; }
-.splash__logo { display: block; width: min(64vw, 260px); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.splash__logo { display: block; width: min(64vw, 260px, max(96px, calc(var(--gh) - 212px))); height: auto; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .home__logo { border-radius: 0; box-shadow: none; flex: none; object-fit: contain; }
 
 /* Gemini arayuz simgeleri */

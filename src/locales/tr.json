@@ -531,7 +531,7 @@
   },
   "gate": {
     "welcome": "Ludora’ya hoş geldin!",
-    "intro": "Pişti, Tavla, Okey ve 101 Okey’i dünyanın dört bir yanından Pioneer’larla oyna.",
+    "intro": "Okey, Tavla, Batak, Satranç ve daha fazlasını dünyanın dört bir yanından Pioneer’larla oyna.",
     "adult": "Ludora yalnızca 18 yaş ve üzeri kullanıcılar içindir.",
     "noGambling": "Kumar yoktur: hiçbir oyunda gerçek para veya Pi kazanılmaz ya da kaybedilmez.",
     "chips": "Çip satın alınamaz, Pi’ye veya paraya çevrilemez, transfer edilemez.",
@@ -1768,9 +1768,9 @@
   },
   "welcome": {
     "s1t": "Ludora'ya hoş geldin!",
-    "s1b": "Hesabında {{n}} çip seni bekliyor. Pişti, Tavla, Okey ve 101 Okey'i gerçek oyuncularla oyna.",
-    "s2t": "Önce lobiye gir",
-    "s2b": "\"☕ Lobiye gir\"e dokun: kimlerin çevrimiçi olduğunu, dolu ve boş masaları gör, salondakilerle sohbet et. Hazır olunca bir masaya otur ya da \"Hızlı oyun\"a bas.",
+    "s1b": "Hesabında {{n}} çip seni bekliyor. Okey, Tavla, Batak, Satranç ve daha fazlasını gerçek oyuncularla oyna.",
+    "s2t": "Önce oyununu seç",
+    "s2b": "Oyununu seç ve \"Çevrimiçi oyna\"ya dokun. Kimlerin çevrimiçi olduğunu, dolu ve boş masaları gör, salondakilerle sohbet et. Hazır olunca bir masaya otur ya da \"Hızlı oyun\"a bas.",
     "s3t": "Görevleri bitir, çip kazan",
     "s3b": "Her gün yeni görevler gelir. Kazandıkça ligin yükselir: Bronz, Gümüş, Altın, Elmas, Usta.",
     "skip": "Geç",

@@ -24,36 +24,40 @@ export function TermsGate({ onOpen, legalRoute, onBack }: { onOpen: (p: LegalPag
     }
   };
   return (
-    <main className="home gate">
-      <BrandLogo width="min(62vw, 240px)" />
-      <h1 className="gate__title">{t('gate.welcome')}</h1>
-      <p className="gate__text">{t('gate.intro')}</p>
-      <ul className="gate__list">
-        <li>{t('gate.adult')}</li>
-        <li>{t('gate.noGambling')}</li>
-        <li>{t('gate.chips')}</li>
-      </ul>
-      <label className="checkrow">
-        <input type="checkbox" checked={a} onChange={(e) => setA(e.target.checked)} />
-        <span>
-          {t('gate.acceptTerms')}{' '}
-          <button className="linkbtn" onClick={() => onOpen('terms')}>
-            {t('legal.terms')}
-          </button>
-        </span>
-      </label>
-      <label className="checkrow">
-        <input type="checkbox" checked={b} onChange={(e) => setB(e.target.checked)} />
-        <span>
-          {t('gate.acceptPrivacy')}{' '}
-          <button className="linkbtn" onClick={() => onOpen('privacy')}>
-            {t('legal.privacy')}
-          </button>
-        </span>
-      </label>
-      <button className="btn btn--gold gate__btn" disabled={!a || !b || busy} onClick={accept}>
-        {t('gate.continue')}
-      </button>
+    <main className="home gate gate--terms">
+      <div className="gate__intro">
+        <BrandLogo className="gate__brand" width="min(62vw, 240px)" />
+        <h1 className="gate__title">{t('gate.welcome')}</h1>
+        <p className="gate__text">{t('gate.intro')}</p>
+      </div>
+      <div className="gate__form">
+        <ul className="gate__list">
+          <li>{t('gate.adult')}</li>
+          <li>{t('gate.noGambling')}</li>
+          <li>{t('gate.chips')}</li>
+        </ul>
+        <label className="checkrow">
+          <input type="checkbox" checked={a} onChange={(e) => setA(e.target.checked)} />
+          <span>
+            {t('gate.acceptTerms')}{' '}
+            <button className="linkbtn" onClick={() => onOpen('terms')}>
+              {t('legal.terms')}
+            </button>
+          </span>
+        </label>
+        <label className="checkrow">
+          <input type="checkbox" checked={b} onChange={(e) => setB(e.target.checked)} />
+          <span>
+            {t('gate.acceptPrivacy')}{' '}
+            <button className="linkbtn" onClick={() => onOpen('privacy')}>
+              {t('legal.privacy')}
+            </button>
+          </span>
+        </label>
+        <button className="btn btn--gold gate__btn" disabled={!a || !b || busy} onClick={accept}>
+          {t('gate.continue')}
+        </button>
+      </div>
     </main>
   );
 }

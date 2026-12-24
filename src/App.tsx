@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
@@ -107,7 +107,15 @@ export default function App() {
     saveDeck(d);
   };
 
-  if (legal) return <LegalScreen page={legal} onExit={() => (location.hash = '')} standalone />;
+  if (legal)
+    return (
+      <>
+        <div className="appview">
+          <LegalScreen page={legal} onExit={() => (location.hash = '')} standalone />
+        </div>
+        <GameOrientation active game={false} />
+      </>
+    );
   if (location.hash === '#rozetler')
     return (
       <Suspense fallback={null}>
@@ -166,6 +174,11 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   const route = stack[stack.length - 1];
   const { t } = useTranslation();
   useEffect(() => setScreen(route.name), [route.name]);
+  // Her ekran en bastan acilir: onceki ekranin kaydirma yeri tasinmaz (yatay dondurulmus modda .appview kayar)
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector('.appview')?.scrollTo(0, 0);
+  }, [route.name]);
 
   useEffect(() => {
     const id = window.setTimeout(() => setSplash(false), 1100);
@@ -224,28 +237,38 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     };
   }, [back, t]);
 
-  if (splash || (onlineAvailable && prof?.loading)) return <Splash />;
+  const tab = TAB_OF[route.name];
+  const inGame = [...GAME_BOARDS, 'online'].includes(route.name);
+  // Acilis ekrani dahil butun uygulama yatay: telefonda yon kilitlenir, kilit yoksa ekran dondurulur
+  const landscape = (view: ReactNode) => (
+    <>
+      {view}
+      <GameOrientation active game={GAME_BOARDS.includes(route.name)} />
+    </>
+  );
+
+  if (splash || (onlineAvailable && prof?.loading)) return landscape(<Splash />);
   const bug = <BugButton testMode={!!prof?.flags?.testMode} />;
   if (prof?.blocked)
-    return (
+    return landscape(
       <>
-        <BlockedScreen kind={prof.blocked} />
+        <div className="appview">
+          <BlockedScreen kind={prof.blocked} />
+        </div>
         {bug}
-      </>
+      </>,
     );
   if (onlineAvailable && prof?.profile && !prof.profile.termsAt)
-    return (
+    return landscape(
       <>
-        <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />
+        <div className="appview">
+          <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />
+        </div>
         {bug}
-      </>
+      </>,
     );
 
-  const tab = TAB_OF[route.name];
-  const inGame = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'rulet', 'satranc', 'online'].includes(route.name);
-  const inGameBoard = inGame && route.name !== 'online';
-
-  return (
+  return landscape(
     <>
       <div className={`appview ${tab && !inGame ? 'appview--tabs' : ''}`}>
       <ErrorBoundary key={route.name} title={t('bug.crashed')} reload={t('bug.reload')}>
@@ -280,9 +303,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
       {bug}
       {tab && !inGame && <TabBar active={tab} nav={nav} />}
       <Overlays nav={nav} inGame={inGame} />
-      {/* Acilis ekranindan sonra butun uygulama yatay: telefonda yon kilitlenir, kilit yoksa ekran dondurulur */}
-      <GameOrientation active game={inGameBoard} />
-    </>
+    </>,
   );
 }
 
@@ -298,7 +319,9 @@ function Splash() {
       </h1>
       <p className="splash__tagline">{t('app.tagline')}</p>
       <div className="splash__loader" role="progressbar" aria-label={t('app.preparing')}>
-        <span />
+        <div className="splash__fill">
+          <i className="splash__kid" />
+        </div>
       </div>
       <p className="splash__status">{t('app.preparing')}</p>
     </main>
