@@ -141,15 +141,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             <span>{t('pi.loginWhy')}</span>
           </button>
         )}
-        {onlineAvailable && <HomeNotice nav={nav} />}
+        {table && (
+          <button className="pilogin" onClick={() => nav({ name: 'online', game: table.game, roomId: table.roomId })}>
+            <strong>▶ {t('online.resumeBtn')}</strong>
+            <span>{t(`games.${table.game}.name`)}</span>
+          </button>
+        )}
+        {onlineAvailable && !table && <HomeNotice nav={nav} />}
       </div>
-
-      {table && (
-        <button className="pilogin" onClick={() => nav({ name: 'online', game: table.game, roomId: table.roomId })}>
-          <strong>▶ {t('online.resumeBtn')}</strong>
-          <span>{t(`games.${table.game}.name`)}</span>
-        </button>
-      )}
 
       <figure className="lobbybanner">
         <img
