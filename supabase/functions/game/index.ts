@@ -2,10 +2,11 @@
 // Tum masa ve hamle islemleri buradan gecer; kurallar sunucuda uygulanir (istemciye guvenilmez).
 // Islemler: create, join, leave, act, tick
 // @ts-nocheck  (Deno ortami; tarayici TypeScript ayarlari burada gecerli degil)
-import { admin, cors, json, HttpError, getOrCreateProfile, isVip, profileOut, requireUser, dailyOf, gate, privacyOf, track, getConfig } from './lib.ts';
+import { admin, cors, json, HttpError, getOrCreateProfile, isVip, profileOut, requireUser, dailyOf, gate, privacyOf, track, getConfig, freeTableNo } from './lib.ts';
 import { SOCIAL_OPS } from './social.ts';
 import { PROGRESS_OPS, settlePlayer, closeSeasonIfNeeded } from './progress.ts';
-import { SHOP_OPS, birthdayCheck } from './shop.ts';
+import { SHOP_OPS, birthdayCheck, vipCheck } from './shop.ts';
+import { purgeDeletedAccounts } from './account.ts';
 import { ADMIN_OPS, translateOp } from './admin.ts';
 import { BUG_OPS, recordServerError, logMove } from './bugs.ts';
 import { communityOps, advanceTournament, addClubPoint, closeClubWeekIfNeeded } from './community.ts';
@@ -50,6 +51,7 @@ async function sha256(text: string) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 let clubWeekChecked = '';
+let purgeChecked = '';
 /** Bu kadar sure "buradayim" demeyen oyuncunun yerine hemen bot gecer (sonuc yine o oyuncuya yazilir). */
 /** Bu kadar sure sinyal gelmeyen oyuncunun yerine bot gecer (telefonda kisa kopmalar olagan: hemen degil). */
 const DISCONNECT_MS = 45_000;
@@ -86,13 +88,11 @@ async function beginReady(room: any, seats: any[]) {
 }
 
 /** Oyun ortasinda masadan cikan oyuncu hukmen kaybeder; iki kisilik masada oyun hemen biter. */
-async function forfeitIfDuel(room: any, leaverSeat: number) {
-  if (room.seats !== 2) return false;
+async function forfeitDuel(room: any, leaver: any) {
   const priv = await loadPrivate(room.id);
   const { data: claimed } = await admin.from('rooms').update({ status: 'finished', updated_at: new Date().toISOString() }).eq('id', room.id).eq('status', 'playing').select('id');
-  if (!claimed?.length) return false;
-  await settle(room.id, priv?.state ?? null, { winners: [1 - leaverSeat], forfeit: leaverSeat });
-  return true;
+  if (!claimed?.length) return;
+  await settle(room.id, priv?.state ?? null, { winners: [1 - leaver.seat], forfeit: leaver.seat, leaver });
 }
 
 async function penalizeFairPlay(userId: string, n: number) {
@@ -216,7 +216,7 @@ async function chargeStakes(room: any, seats: any[]) {
 }
 
 /** Oyun bitince bir kez: pot (eksi kasa payi) kazananlara, XP ve istatistik herkese. */
-async function settle(roomId: string, state: any, override?: { winners: number[]; forfeit?: number }) {
+async function settle(roomId: string, state: any, override?: { winners: number[]; forfeit?: number; leaver?: any }) {
   const { data: rows } = await admin.from('rooms').update({ settled: true }).eq('id', roomId).eq('settled', false).select('*');
   const room = rows?.[0];
   if (!room) return;
@@ -227,6 +227,8 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
   const draw = !override && !!adapter.isDraw?.(state);
   // Baglantisi kopup yerine bot oynayan oyuncu da sonucu alir (bot kazanirsa odul, kaybederse kayip)
   const humans = (seats ?? []).filter((s) => (s.user_id && !s.is_bot) || s.away_user).map((s) => (s.user_id && !s.is_bot ? s : { ...s, user_id: s.away_user }));
+  // Oyunu birakan oyuncunun koltugu bosaldi ama kaybi ve rakibinin galibiyeti gercek oyuncuya karsi sayilir
+  if (override?.leaver) humans.push(override.leaver);
   // Model c: masa girisi yok, galibiyete sabit odul. Model a/b: pot (eksi kasa payi) kazananlara.
   // Berabere: kasa payi alinmaz, herkes kendi girisini geri alir.
   const pay = draw ? { pot: 0, rake: 0, prize: 0 } : cfg.economy.model === 'c' ? { pot: 0, rake: 0, prize: cfg.economy.fixedWinPrize } : payouts(room.stake, room.seats, winners, cfg.economy.rake);
@@ -245,6 +247,7 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
         tally: room.tally?.[String(s.seat)] ?? {},
         roomId,
         stake: room.stake,
+        left: s.seat === override?.forfeit,
       });
     } catch (e) {
       console.error('settlePlayer', e);
@@ -259,8 +262,8 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
   await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, ...(draw ? { draw: true } : {}), model: cfg.economy.model, forfeit: override?.forfeit ?? null, elo } }).eq('id', roomId);
 }
 
-/** ELO guncellemesi; koltuk -> { yeni puan, degisim } dondurur. */
-async function rateGame(room: any, humans: any[], winners: number[], draw = false) {
+/** ELO guncellemesi; koltuk -> { yeni puan, degisim } dondurur. onlySeat: sadece o koltugun puani yazilir (oyunu birakan). */
+async function rateGame(room: any, humans: any[], winners: number[], draw = false, onlySeat: number | null = null) {
   const ids = humans.map((h) => h.user_id);
   const { data } = await admin.from('ratings').select('user_id,rating,games').eq('game', room.game).in('user_id', ids);
   const cur = new Map((data ?? []).map((r) => [r.user_id, r]));
@@ -276,10 +279,11 @@ async function rateGame(room: any, humans: any[], winners: number[], draw = fals
   const out: Record<string, { r: number; d: number }> = {};
   const now = new Date().toISOString();
   await admin.from('ratings').upsert(
-    humans.map((h, i) => {
+    humans.flatMap((h, i) => {
+      if (onlySeat !== null && h.seat !== onlySeat) return [];
       const r = Math.max(100, players[i].rating + deltas[i]);
       out[String(h.seat)] = { r, d: r - players[i].rating };
-      return { user_id: h.user_id, game: room.game, rating: r, games: players[i].games + 1, updated_at: now };
+      return [{ user_id: h.user_id, game: room.game, rating: r, games: players[i].games + 1, updated_at: now }];
     }),
   );
   return out;
@@ -416,7 +420,7 @@ async function spectate(user: any, _prof: any, body: any) {
 async function liveTables(user: any, _p: any, body: any) {
   const { data: rooms } = await admin
     .from('rooms')
-    .select('id,game,salon,stake,seats,spectators,tournament_id,sponsor, room_seats(user_id,name,is_bot,seat)')
+    .select('id,game,salon,stake,seats,spectators,is_private,tournament_id,sponsor, room_seats(user_id,name,is_bot,seat)')
     .eq('status', 'playing')
     .eq('spectators', true)
     .order('updated_at', { ascending: false })
@@ -428,6 +432,8 @@ async function liveTables(user: any, _p: any, body: any) {
   const by = new Map((profs ?? []).map((p) => [p.id, p]));
   const list = (rooms ?? [])
     .filter((r) => !body.game || r.game === body.game)
+    // Sifreli masa yabancilara listelenmez (turnuva masalari haric); masadakinin arkadasi gorur
+    .filter((r) => !r.is_private || r.tournament_id || r.room_seats.some((s) => friends.has(s.user_id)))
     .map((r) => {
       const best = Math.max(0, ...r.room_seats.map((s) => by.get(s.user_id)?.stats?.[r.game]?.tw ?? 0));
       return {
@@ -481,16 +487,6 @@ async function fillBots(room: any) {
   const after = (await loadRoom(room.id)).seats;
   const { data: fresh } = await admin.from('rooms').select('status').eq('id', room.id).single();
   if (fresh?.status === 'waiting' && after.every((s) => s.user_id || s.is_bot)) await beginReady(room, after);
-}
-
-/** Bu oyunda acik/oynanan masalarin kullanmadigi en kucuk masa numarasi (tercih edilen numara bossa o). */
-async function freeTableNo(game: string, prefer?: number | null) {
-  const { data: used } = await admin.from('rooms').select('table_no').eq('game', game).in('status', ['waiting', 'playing']).not('table_no', 'is', null);
-  const taken = new Set((used ?? []).map((r: any) => r.table_no));
-  if (prefer && !taken.has(prefer)) return prefer;
-  let n = 1;
-  while (taken.has(n)) n++;
-  return n;
 }
 
 const ROOM_OPS = {
@@ -607,18 +603,83 @@ const ROOM_OPS = {
     await admin.from('watch_hands').delete().eq('room_id', body.roomId).eq('watcher', user.id);
     return { ok: true };
   },
-  /** "Elimi izle" daveti: masadaki oyuncu bir arkadasini elini izlemeye cagirir. */
-  async inviteWatch(user, p, body) {
-    const { data: seat } = await admin.from('room_seats').select('seat').eq('room_id', body.roomId).eq('user_id', user.id).limit(1);
-    if (!seat?.length) throw new HttpError(403, 'not seated');
-    await admin.from('inbox').insert({ user_id: body.userId, kind: 'invite', title: 'watch', body: displayName({ ...p, privacy: privacyOf(p) }), data: { watch: true, from: user.id, roomId: body.roomId } });
-    return { ok: true };
-  },
 };
 
 function checkSalon(salon: any, p: any, stake: number) {
   const denied = canEnterSalon(salon, { chips: Number(p.chips), xp: p.xp, vip: isVip(p) }, stake);
   if (denied) throw new HttpError(403, `salon:${denied}`);
+}
+
+/** Masadan kalkma: beklerken koltuk bosalir; oyun surerken oyunu kaybetmis sayilir. */
+async function leaveRoom(userId: string, roomId: string) {
+  const { room, seats } = await loadRoom(roomId);
+  // Baglantisi kopmus (yerine bot oynayan) oyuncu da koltugunu birakabilir
+  const seat = seats.find((s) => s.user_id === userId || s.away_user === userId);
+  if (!seat) return;
+  const mine = { ...seat, user_id: userId, is_bot: false, away_user: null };
+  if (room.status === 'waiting') {
+    const humans = seats.filter((s) => s.user_id);
+    if (humans.length <= 1) await admin.from('rooms').delete().eq('id', room.id);
+    else {
+      await admin.from('room_seats').update({ user_id: null, name: null }).eq('room_id', room.id).eq('seat', mine.seat);
+      // Masa sahibi kalktiysa sahiplik masada kalan siradaki oyuncuya gecer
+      if (room.host === userId) {
+        const heir = humans.find((s) => s.user_id !== userId && !s.is_bot);
+        if (heir) await admin.from('rooms').update({ host: heir.user_id }).eq('id', room.id);
+      }
+      // Baslat onayi sirasinda biri kalktiysa onay iptal; masa tekrar oyuncu bekler
+      if (room.ready_at) await admin.from('rooms').update({ ready_at: null, ready_seats: [], bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() }).eq('id', room.id);
+    }
+  } else if (room.status === 'playing') {
+    // Oyundan cikan oyuncunun yerine bot gecer
+    await admin
+      .from('room_seats')
+      .update({ is_bot: true, name: `${BOT_NAMES[mine.seat % BOT_NAMES.length]} (Bot)`, user_id: null, away_user: null, away_name: null })
+      .eq('room_id', room.id)
+      .eq('seat', mine.seat);
+    await admin.from('room_hands').delete().eq('room_id', room.id).eq('user_id', userId);
+    await penalizeFairPlay(userId, 3);
+    await track(userId, 'abandon', { reason: 'leave' }, room.game);
+    // Masadan kendi istegiyle cikan oyunu kaybetmis sayilir; iki kisilik masada rakip hemen kazanir
+    if (room.seats === 2) {
+      await forfeitDuel(room, mine);
+      return;
+    }
+    // Cok kisilik masa: birakanin kaybi hemen yazilir, oyun botla surer
+    await recordLeaver(room, seats, mine);
+    const stay = seats.some((s) => s.seat !== mine.seat && ((s.user_id && !s.is_bot) || s.away_user));
+    // Gercek oyuncu kalmadiysa masa kapanir (botlar kendi kendine oynamasin)
+    if (!stay) await admin.from('rooms').update({ status: 'finished', settled: true, updated_at: new Date().toISOString() }).eq('id', room.id).eq('status', 'playing');
+    else await runBots(room.id);
+  }
+}
+
+/** Oyuncunun oturdugu baska acik masa (10 dakikadir hareketsiz oyunlar terk edilmis sayilir). */
+async function otherTable(userId: string, exceptRoom?: string) {
+  const { data } = await admin.from('room_seats').select('room_id, rooms!inner(id,status,updated_at)').or(`user_id.eq.${userId},away_user.eq.${userId}`).in('rooms.status', ['waiting', 'playing']).limit(20);
+  const live = (data ?? []).map((x) => x.rooms).filter((r) => r.id !== exceptRoom);
+  return {
+    playing: live.find((r) => r.status === 'playing' && Date.now() - new Date(r.updated_at).getTime() < 10 * 60_000) ?? null,
+    waiting: live.filter((r) => r.status === 'waiting'),
+  };
+}
+
+/** Bir oyuncu ayni anda tek masada oturur: suren oyunu varsa once onu bitirir; bekledigi masadan kalkar. */
+async function onlyOneTable(userId: string, exceptRoom?: string) {
+  const { playing, waiting } = await otherTable(userId, exceptRoom);
+  if (playing) throw new HttpError(409, 'table:playing');
+  for (const r of waiting) await leaveRoom(userId, r.id);
+}
+
+/** Cok kisilik oyunu birakan: istatistige kayip, beceri puanina dusus (digerlerinin puani oyun bitince islenir). */
+async function recordLeaver(room: any, seats: any[], mine: any) {
+  const humans = [...seats.filter((s) => s.seat !== mine.seat && s.user_id && !s.is_bot), mine];
+  try {
+    await settlePlayer({ userId: mine.user_id, game: room.game, salon: room.salon, win: false, left: true, humans: humans.length, opponents: [], tally: {}, roomId: room.id, stake: room.stake });
+    if (humans.length >= 2 && !room.tournament_id) await rateGame(room, humans, humans.filter((h) => h.seat !== mine.seat).map((h) => h.seat), false, mine.seat);
+  } catch (e) {
+    console.error('leaver', e);
+  }
 }
 
 Deno.serve(async (req) => {
@@ -638,7 +699,7 @@ Deno.serve(async (req) => {
     if (BUG_OPS[op]) return json(req, await BUG_OPS[op](user, body));
 
     if (op === 'me') {
-      const p = await getOrCreateProfile(user);
+      let p = await getOrCreateProfile(user);
       const mk = new Date().toISOString().slice(0, 7);
       if (seasonChecked !== mk) {
         seasonChecked = mk;
@@ -649,6 +710,12 @@ Deno.serve(async (req) => {
         clubWeekChecked = wk;
         closeClubWeekIfNeeded().catch((e) => console.error('clubweek', e));
       }
+      const today = new Date().toISOString().slice(0, 10);
+      if (purgeChecked !== today) {
+        purgeChecked = today;
+        purgeDeletedAccounts().catch((e) => console.error('purge', e));
+      }
+      if (await vipCheck(p).catch((e) => (console.error('vip', e), false))) p = await getOrCreateProfile(user);
       const tz = clampTz(body.tz);
       const check = checkDaily(dailyOf(p), Date.now(), tz);
       await admin.from('profiles').update({ last_seen: new Date().toISOString(), tz }).eq('id', user.id);
@@ -803,6 +870,7 @@ Deno.serve(async (req) => {
       const salon = salonOf(body.salon, cfg.economy.salons);
       const stake = cfg.economy.model === 'c' ? 0 : clampStake(salon, body.stake ?? salon.min);
       checkSalon(salon, prof, stake);
+      await onlyOneTable(user.id);
       const name = prof.nickname || prof.pi_username ? displayName({ ...prof, privacy: privacyOf(prof) }) : cleanName(body.name);
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       // Masa numarasi: bu oyunda acik/oynanan masalarin kullanmadigi en kucuk numara
@@ -852,6 +920,7 @@ Deno.serve(async (req) => {
           .limit(1);
         if (bl?.length) throw new HttpError(403, 'room:blocked');
       }
+      await onlyOneTable(user.id, room.id);
       const name = prof.nickname || prof.pi_username ? displayName({ ...prof, privacy: privacyOf(prof) }) : cleanName(body.name);
       if (!prof.nickname) await admin.from('profiles').update({ name }).eq('id', user.id);
       const { data: taken } = await admin
@@ -868,35 +937,7 @@ Deno.serve(async (req) => {
     }
 
     if (op === 'leave') {
-      const { room, seats } = await loadRoom(body.roomId);
-      const mine = seats.find((s) => s.user_id === user.id);
-      if (!mine) return json(req, { ok: true });
-      if (room.status === 'waiting') {
-        const humans = seats.filter((s) => s.user_id);
-        if (humans.length <= 1) await admin.from('rooms').delete().eq('id', room.id);
-        else {
-          await admin.from('room_seats').update({ user_id: null, name: null }).eq('room_id', room.id).eq('seat', mine.seat);
-          // Masa sahibi kalktiysa sahiplik masada kalan siradaki oyuncuya gecer
-          if (room.host === user.id) {
-            const heir = humans.find((s) => s.user_id !== user.id && !s.is_bot);
-            if (heir) await admin.from('rooms').update({ host: heir.user_id }).eq('id', room.id);
-          }
-          // Baslat onayi sirasinda biri kalktiysa onay iptal; masa tekrar oyuncu bekler
-          if (room.ready_at) await admin.from('rooms').update({ ready_at: null, ready_seats: [], bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() }).eq('id', room.id);
-        }
-      } else if (room.status === 'playing') {
-        // Oyundan cikan oyuncunun yerine bot gecer
-        await admin
-          .from('room_seats')
-          .update({ is_bot: true, name: `${BOT_NAMES[mine.seat % BOT_NAMES.length]} (Bot)`, user_id: null })
-          .eq('room_id', room.id)
-          .eq('seat', mine.seat);
-        await admin.from('room_hands').delete().eq('room_id', room.id).eq('user_id', user.id);
-        await penalizeFairPlay(user.id, 3);
-        await track(user.id, 'abandon', { reason: 'leave' }, room.game);
-        // Masadan kendi istegiyle cikan oyunu kaybetmis sayilir; iki kisilik masada rakip hemen kazanir
-        if (!(await forfeitIfDuel(room, mine.seat))) await runBots(room.id);
-      }
+      await leaveRoom(user.id, body.roomId);
       return json(req, { ok: true });
     }
 

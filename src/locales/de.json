@@ -428,7 +428,9 @@
     "invitedMany": "Einladungen an {{n}} Spieler gesendet",
     "inviteSelected": "Ausgewählte einladen ({{n}})",
     "inviteAll": "Alle einladen ({{n}})",
-    "invitesOff": "Einladungen aus"
+    "invitesOff": "Einladungen aus",
+    "seated": "Du hast ein laufendes Spiel an einem anderen Tisch.",
+    "resumeBtn": "Zurück zu deinem Tisch"
   },
   "profile": {
     "title": "Profil",
@@ -792,7 +794,8 @@
     "official": "Offizielle Ankündigung",
     "system": "Benachrichtigung",
     "supportReply": "Support-Antwort: {{topic}}",
-    "noFriends": "Füge zuerst Freunde hinzu, um Nachrichten zu senden."
+    "noFriends": "Füge zuerst Freunde hinzu, um Nachrichten zu senden.",
+    "vipItem": "Dein VIP-Geschenk: {{name}} (31 Tage)"
   },
   "invite": {
     "how": "Teile deinen Einladungscode. Wenn dein Freund ihn bei der Erstanmeldung eingibt und 5 Spiele abschließt, erhältst du 2.000 Chips + 5 Edelsteine und er 2.000 Chips (bis zu 20 Einladungsbelohnungen pro Monat).",
@@ -2191,7 +2194,8 @@
     "youEightIn": "Du hast die 8 versenkt!",
     "youEightLost": "Du hast die 8 regelwidrig versenkt!",
     "youAgain": "Du bist noch einmal dran",
-    "shotCancel": "Ganz oben loslassen bricht ab"
+    "shotCancel": "Ganz oben loslassen bricht ab",
+    "eightBall": "8-Ball"
   },
   "rulet": {
     "balance": "Guthaben",

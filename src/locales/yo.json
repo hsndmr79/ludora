@@ -428,7 +428,9 @@
     "invitedMany": "A fi àwọn ìpè ránṣẹ́ sí {{n}} àwọn olòrè",
     "inviteSelected": "Pe Àwọn Tí A Yà Àṣ yà ({{n}})",
     "inviteAll": "Pe Gbogbo ({{n}})",
-    "invitesOff": "àwọn ìpè ti pa"
+    "invitesOff": "àwọn ìpè ti pa",
+    "seated": "O ní eré tó ń lọ lọ́wọ́ ní tábìlì mìíràn.",
+    "resumeBtn": "Padà sí tábìlì rẹ"
   },
   "profile": {
     "title": "Àkósilẹ̀",
@@ -792,7 +794,8 @@
     "official": "Ikede osise",
     "system": "Ifitonileti",
     "supportReply": "Idahun atilẹyin: {{topic}}",
-    "noFriends": "Ṣafikun awọn ọrẹ ni akọkọ lati fi awọn ifiranṣẹ ranṣẹ."
+    "noFriends": "Ṣafikun awọn ọrẹ ni akọkọ lati fi awọn ifiranṣẹ ranṣẹ.",
+    "vipItem": "Ẹ̀bùn VIP rẹ: {{name}} (ọjọ́ 31)"
   },
   "invite": {
     "how": "Pin koodu ifiwepe rẹ. Nigbati ọrẹ rẹ ba lo ni iwọle akọkọ ti o si pari awọn ere 5, o gba 2,000 cips + 5 daimọndì ati pe wọn gba 2,000 cips (to awọn ere ifiwepe 20 fun oṣu kan).",
@@ -2191,7 +2194,8 @@
     "youEightIn": "O lu 8 náà wọlé!",
     "youEightLost": "O lu 8 náà lọ́nà tí kò tọ́!",
     "youAgain": "Ìwọ ni yóò tún lù",
-    "shotCancel": "Tú u sílẹ̀ lókè pátápátá láti fagi lé e"
+    "shotCancel": "Tú u sílẹ̀ lókè pátápátá láti fagi lé e",
+    "eightBall": "Bọ́ọ̀lù 8"
   },
   "rulet": {
     "balance": "Ìwọ̀ntúnwọ̀nsì",

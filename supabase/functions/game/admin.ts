@@ -1,8 +1,8 @@
 // Yonetici paneli islemleri (sadece role = 'admin'). Fiyat/oran degisiklikleri gecmise yazilir ve geri alinabilir.
 // Yapay zeka asla kendi basina ayar degistirmez: oneriler panelde Onayla/Reddet ile uygulanir.
 // @ts-nocheck
-import { displayName, mergeConfig, DEFAULT_CONFIG } from '../_shared/games.js';
-import { admin, getConfig, HttpError, privacyOf } from './lib.ts';
+import { ADAPTERS, displayName, mergeConfig, DEFAULT_CONFIG } from '../_shared/games.js';
+import { admin, freeTableNo, getConfig, HttpError, privacyOf } from './lib.ts';
 import { aiAsk, aiEnabled, aiReport, aiTranslate, aiTranslateMany } from './ai.ts';
 
 const LANGS = ['tr', 'en', 'ar', 'fa', 'ur', 'hi', 'bn', 'id', 'ms', 'vi', 'th', 'fil', 'zh', 'ko', 'ja', 'ru', 'uk', 'de', 'fr', 'es', 'pt', 'it', 'az', 'sw', 'ha', 'yo'];
@@ -285,10 +285,11 @@ export const ADMIN_OPS: Record<string, (user: any, p: any, body: any) => Promise
     requireAdmin(p);
     const game = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'].includes(body.game) ? body.game : 'okey';
     const configs = { pisti: { players: 2, target: 101, hands: 5 }, tavla: { matchLength: 3 }, okey: { mode: 'classic', hands: 5 }, okey101: { hands: 5, teams: false, assist: true }, batak: { hands: 5 }, poker: { players: 6 }, bilardo: {}, satranc: {}, rulet: { players: 4, rounds: 10 } };
-    const seats = game === 'pisti' || game === 'tavla' ? 2 : 4;
+    const config = ADAPTERS[game].normalizeConfig(configs[game]);
+    const seats = ADAPTERS[game].seatsFor(config);
     const sponsor = { name: String(body.name ?? '').slice(0, 40), logo: String(body.logo ?? '').slice(0, 300), url: String(body.url ?? '').slice(0, 200) };
     if (!sponsor.name) throw new HttpError(422, 'sponsor:name');
-    const { data: room } = await admin.from('rooms').insert({ game, config: configs[game], seats, host: user.id, salon: 'acemi', stake: Math.max(0, Number(body.stake) || 100), sponsor, bots_at: new Date(Date.now() + 15 * 60_000).toISOString() }).select().single();
+    const { data: room } = await admin.from('rooms').insert({ game, table_no: await freeTableNo(game), config, seats, host: user.id, salon: 'acemi', stake: Math.max(0, Number(body.stake) || 100), sponsor, bots_at: new Date(Date.now() + 15 * 60_000).toISOString() }).select().single();
     await admin.from('room_seats').insert(Array.from({ length: seats }, (_, i) => ({ room_id: room.id, seat: i })));
     await log(user.id, 'sponsor:table', null, { room: room.id, sponsor });
     return { roomId: room.id };

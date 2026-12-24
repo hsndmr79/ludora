@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Card } from '../cards';
 import { callGame } from '../../net/supabase';
+import { useSpectating } from '../../online/spectating';
 import type { RoomLive } from '../../net/rooms';
 import { pokerViewState, type PokerPublic } from '../../server/pokerAdapter';
 import { PokerBoard } from './PokerBoard';
@@ -18,6 +19,7 @@ interface Props {
 
 export default function PokerOnline({ live, roomId, onExit }: Props) {
   const { t } = useTranslation();
+  const watching = useSpectating();
   const [busy, setBusy] = useState(false);
   useBugSnapshot(() => ({ game: 'poker', mode: 'online', roomId, state: { version: live.version, mySeat: live.mySeat, pub: live.pub, seats: live.seats } }));
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +28,7 @@ export default function PokerOnline({ live, roomId, onExit }: Props) {
   useGameSounds('poker', live.pub, me);
   const state = useMemo(() => pokerViewState(pub, me, live.hand ?? []), [pub, me, live.hand]);
   const P = pub.config.players;
-  const names = useMemo(() => Array.from({ length: P }, (_, i) => (i === me ? t('pisti.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t, P]);
+  const names = useMemo(() => Array.from({ length: P }, (_, i) => (i === me && !watching ? t('pisti.you') : (live.seats.find((s) => s.seat === i)?.name ?? '?'))), [live.seats, me, t, P, watching]);
   const bots = useMemo(() => Array.from({ length: P }, (_, i) => !!live.seats.find((s) => s.seat === i)?.is_bot), [live.seats, P]);
 
   const send = async (action: unknown) => {

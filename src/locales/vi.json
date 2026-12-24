@@ -428,7 +428,9 @@
     "invitedMany": "Đã gửi lời mời cho {{n}} người chơi",
     "inviteSelected": "Mời người đã chọn ({{n}})",
     "inviteAll": "Mời tất cả ({{n}})",
-    "invitesOff": "đã tắt lời mời"
+    "invitesOff": "đã tắt lời mời",
+    "seated": "Bạn đang có ván chơi ở bàn khác.",
+    "resumeBtn": "Về bàn của bạn"
   },
   "profile": {
     "title": "Hồ sơ",
@@ -792,7 +794,8 @@
     "official": "Thông báo chính thức",
     "system": "Thông báo",
     "supportReply": "Phản hồi hỗ trợ: {{topic}}",
-    "noFriends": "Hãy kết bạn trước để gửi tin nhắn."
+    "noFriends": "Hãy kết bạn trước để gửi tin nhắn.",
+    "vipItem": "Quà VIP của bạn: {{name}} (31 ngày)"
   },
   "invite": {
     "how": "Chia sẻ mã mời của bạn. Khi bạn bè của bạn sử dụng mã này trong lần đăng nhập đầu tiên và hoàn thành 5 ván, bạn nhận được 2.000 chip + 5 kim cương và họ nhận được 2.000 chip (tối đa 20 phần thưởng mời mỗi tháng).",
@@ -2191,7 +2194,8 @@
     "youEightIn": "Bạn đã đánh bi 8 xuống lỗ!",
     "youEightLost": "Bạn đã đánh bi 8 phạm luật!",
     "youAgain": "Bạn đánh tiếp",
-    "shotCancel": "Thả ở trên cùng để hủy"
+    "shotCancel": "Thả ở trên cùng để hủy",
+    "eightBall": "Bi số 8"
   },
   "rulet": {
     "balance": "Số dư",

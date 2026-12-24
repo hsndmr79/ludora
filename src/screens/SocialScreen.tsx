@@ -181,6 +181,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
             )}
           </ul>
           <h2 className="home__title">{t('friends.outgoing')}</h2>
+          {lists && !lists.outgoing.length && <p className="field__hint">{t('friends.noRequests')}</p>}
           <ul className="flist">
             {lists?.outgoing.map((p) =>
               row(

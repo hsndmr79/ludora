@@ -79,18 +79,10 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
 
   // Dogum gunu olan oyuncu varsa bildirim
   useEffect(() => {
-    if (!supabase || !humans.length) return;
-    const d = new Date();
-    const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    supabase
-      .from('profiles')
-      .select('id')
-      .in('id', humans.map((h) => h.user_id!))
-      .eq('birthday', mmdd)
-      .then(({ data }) => {
-        const who = data?.[0]?.id;
-        if (who) setBday(nameOf(who));
-      });
+    if (!humans.length) return;
+    callGame<{ players: { id: string }[] }>('birthdaysToday', { ids: humans.map((h) => h.user_id!) })
+      .then((r) => r.players[0] && setBday(nameOf(r.players[0].id)))
+      .catch(() => {});
   }, [humans.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Hamle sesleri (her yeni durum surumunde)
@@ -174,19 +166,30 @@ function InviteWatch({ roomId }: { roomId: string }) {
   const { t } = useTranslation();
   const [friends, setFriends] = useState<any[] | null>(null);
   const [sent, setSent] = useState<Set<string>>(new Set());
+  const [err, setErr] = useState<string | null>(null);
+  const invite = (id: string) => {
+    setErr(null);
+    callGame('inviteWatch', { roomId, userId: id })
+      .then(() => setSent((s) => new Set(s).add(id)))
+      .catch((e) => {
+        const m = String(e?.message ?? '');
+        setErr(t(m === 'invite:slow' ? 'online.inviteSlow' : m === 'invite:blocked' ? 'online.inviteBlocked' : m === 'invite:off' ? 'online.inviteClosed' : 'online.failed'));
+      });
+  };
   return friends === null ? (
-    <button className="btn btn--sm btn--ghost" onClick={() => callGame<{ friends: any[] }>('friendsList', {}).then((r) => setFriends(r.friends.filter((f) => f.online)))}>
+    <button className="btn btn--sm btn--ghost" onClick={() => callGame<{ friends: any[] }>('friendsList', {}).then((r) => setFriends(r.friends.filter((f) => f.online))).catch(() => setErr(t('online.failed')))}>
       <Emo e="👀" /> {t('spec.inviteWatch')}
     </button>
   ) : (
     <ul className="flist">
+      {err && <p className="net-error-inline">{err}</p>}
       {friends.length === 0 && <p className="field__hint">{t('spec.noOnlineFriends')}</p>}
       {friends.map((f) => (
         <li key={f.id} className="frow">
           <span className="frow__meta">
             <strong>{f.name}</strong>
           </span>
-          <button className="btn btn--sm" disabled={sent.has(f.id)} onClick={() => callGame('inviteWatch', { roomId, userId: f.id }).then(() => setSent(new Set([...sent, f.id])))}>
+          <button className="btn btn--sm" disabled={sent.has(f.id)} onClick={() => invite(f.id)}>
             {sent.has(f.id) ? '✓' : t('spec.invite')}
           </button>
         </li>

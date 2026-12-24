@@ -10,6 +10,7 @@ import { legalMoves, pipCount, type Move, type Player, type TavlaState } from '.
 import './tavla.css';
 import { useDoubleTap } from '../okey/doubleTap';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useSpectating } from '../../online/spectating';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 
@@ -134,6 +135,7 @@ export interface TavlaBoardProps {
 }
 
 export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, canUndo, onNextGame, onRestart, onExit, leaveText, deadline, busy, autopilot, endNote }: TavlaBoardProps) {
+  const watching = useSpectating();
   const { t } = useTranslation();
   const land = useLandscape();
   const opp: Player = me === 0 ? 1 : 0;
@@ -176,10 +178,10 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
 
   // Acilis zari
   useEffect(() => {
-    if (!state.opening) return;
+    if (!state.opening || watching) return;
     const mine = state.opening[me];
     const theirs = state.opening[opp];
-    say(t('tavla.openingVs', { me: mine, opp: theirs, oppName: names[opp], who: state.turn === me ? t('tavla.you') : names[opp] }));
+    say(t('tavla.openingVs', { me: mine, opp: theirs, oppName: names[opp], who: names[state.turn] }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.gameNo]);
 
@@ -199,9 +201,9 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   }, [rollId, state.rolled.length]);
   const lastPassed = useRef(state.passed);
   useEffect(() => {
-    if (state.passed !== null && state.passed !== lastPassed.current) say(state.passed === me ? t('tavla.youPass') : t('tavla.oppPass', { name: names[opp] }));
+    if (state.passed !== null && state.passed !== lastPassed.current) say(state.passed === me && !watching ? t('tavla.youPass') : t('tavla.oppPass', { name: names[state.passed] }));
     lastPassed.current = state.passed;
-  }, [state.passed, me, opp, names, say, t]);
+  }, [state.passed, me, watching, names, say, t]);
 
   useEffect(() => {
     setSelected(null);
@@ -241,7 +243,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
     return () => window.clearTimeout(id);
   }, [moment]);
 
-  const myTurn = state.turn === me && state.phase === 'moving' && !busy;
+  const myTurn = !watching && state.turn === me && state.phase === 'moving' && !busy;
   const legal = useMemo(() => (state.turn === me && state.phase === 'moving' ? legalMoves(state) : []), [state, me]);
   const sources = useMemo(() => new Set(legal.map((m) => String(m.from))), [legal]);
   const targets = useMemo(() => (selected === null ? [] : legal.filter((m) => m.from === selected)), [legal, selected]);
@@ -340,9 +342,13 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
     return isTop(di) ? `${x - PW / 2 + 2},${TOP} ${x + PW / 2 - 2},${TOP} ${x},${TOP + TRI}` : `${x - PW / 2 + 2},${BOT} ${x + PW / 2 - 2},${BOT} ${x},${BOT - TRI}`;
   };
 
-  const myRoll = state.turn === me && state.phase === 'rolling';
+  const myRoll = !watching && state.turn === me && state.phase === 'rolling';
   const status = autopilot?.on
     ? t('autopilot.playing')
+    : watching
+      ? state.phase === 'rolling' || state.phase === 'moving'
+        ? t('tavla.oppPlaying', { name: names[state.turn] })
+        : ''
     : myRoll
       ? `${t('fx.yourTurn')} ${t('tavla.roll')}`
       : state.turn === me && state.phase === 'moving'
@@ -570,7 +576,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       <div className={`tplate tplate--me ${state.turn === me ? 'tplate--active' : ''}`}>
         <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}><SeatFace name={names[me]} me /></span>
         <b className="tplate__score">{state.score[me]}</b>
-        <span className="tplate__name">{t('tavla.you')}</span>
+        <span className="tplate__name">{names[me]}</span>
         <TeaGlass />
         <span className="tplate__pip">
           <small>{t('tavla.pip')}</small> <b>{pips[0]}</b>
@@ -598,14 +604,14 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
       {showEnd && (
         <Modal title={state.phase === 'matchOver' ? t('tavla.matchOver') : t('tavla.gameOver', { n: state.gameNo })}>
           <p className={`result ${result!.winner === me ? 'result--win' : 'result--lose'}`}>
-            {result!.winner === me ? t('tavla.youWonGame') : t('tavla.wonGameBy', { name: names[opp] })}
+            {result!.winner === me && !watching ? t('tavla.youWonGame') : t('tavla.wonGameBy', { name: names[result!.winner] })}
             {result!.mars && <span className="mars"> · {t('tavla.mars')}</span>}
           </p>
           <p className="tend-score">
-            +{result!.points} · {t('tavla.you')} {state.score[me]} – {state.score[opp]} {names[opp]}
+            +{result!.points} · {names[me]} {state.score[me]} – {state.score[opp]} {names[opp]}
           </p>
           {state.phase === 'matchOver' && (
-            <p className={`result ${state.matchWinner === me ? 'result--win' : 'result--lose'}`}>{state.matchWinner === me ? <EmojiText text={t('tavla.youWonMatch')} /> : t('tavla.wonMatchBy', { name: names[opp] })}</p>
+            <p className={`result ${state.matchWinner === me ? 'result--win' : 'result--lose'}`}>{state.matchWinner === me && !watching ? <EmojiText text={t('tavla.youWonMatch')} /> : t('tavla.wonMatchBy', { name: names[state.matchWinner ?? opp] })}</p>
           )}
           {state.phase === 'matchOver' && endNote}
           <div className="modal__actions">
@@ -653,7 +659,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
 
       {confirmExit && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setConfirmExit(false)}>
-          <p>{leaveText ?? t('pisti.leaveText')}</p>
+          {!watching && <p>{leaveText ?? t('pisti.leaveText')}</p>}
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setConfirmExit(false)}>
               {t('common.cancel')}

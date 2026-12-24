@@ -103,11 +103,11 @@ export interface DailyTasks {
   bonus: boolean;
 }
 
-/** O gunun gorevleri: tarih + kullanici kimligine gore belirlenimci (herkeste farkli, gun icinde sabit). */
-export function tasksFor(date: string, userId: string, vip: boolean): DailyTasks {
+/** O gunun gorevleri: tarih + kullanici kimligine gore belirlenimci (herkeste farkli, gun icinde sabit). exclude: su an yapilamayan gorevler. */
+export function tasksFor(date: string, userId: string, vip: boolean, exclude: string[] = []): DailyTasks {
   let h = 2166136261;
   for (const ch of `${date}|${userId}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
-  const pool = TASK_POOL.slice();
+  const pool = TASK_POOL.filter((d) => !exclude.includes(d.id));
   const ids: string[] = [];
   const n = vip ? 4 : 3;
   while (ids.length < n && pool.length) {

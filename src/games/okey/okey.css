@@ -541,7 +541,8 @@
 .okey .ttoast {
   position: absolute;
   left: 50%;
-  top: 46%;
+  /* Gostergeyi ve desteyi kapatmasin: masanin ust orta boslugu */
+  top: 27%;
   z-index: 10;
   max-width: 86%;
   padding: 10px 16px;
