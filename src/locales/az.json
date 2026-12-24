@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} 8-i saldı!",
     "eightLost": "{{name}} 8-i səhv qaydada saldı!",
     "foul": {
-      "scratch": "Faul: ağ top cibə girdi — {{opp}} üçün əldə top",
-      "noContact": "Faul: heç bir topa toxunulmadı — {{opp}} üçün əldə top",
-      "wrongFirst": "Faul: əvvəl yanlış topa vuruldu — {{opp}} üçün əldə top"
+      "scratch": "Faul: ağ top cibə girdi",
+      "noContact": "Faul: heç bir topa toxunulmadı",
+      "wrongFirst": "Faul: əvvəl yanlış topa vuruldu",
+      "hand": "{{opp}} üçün əldə top",
+      "handMe": "Ağ top səndədir, istədiyin yerə qoy"
     },
-    "assigned": "{{name}}: {{group}} toplar",
     "respot": "8 açılışda düşdü və yerinə qaytarıldı",
     "again": "{{name}} yenidən vurur",
     "badSpot": "Ağ top ora qoyula bilməz",
@@ -2167,7 +2168,6 @@
     "left": "Nişanı sola çevir",
     "right": "Nişanı sağa çevir",
     "power": "Vuruş gücü",
-    "pullToShoot": "Çək və burax",
     "youWon": "Qazandın!",
     "youLost": "{{name}} qazandı",
     "wonText": "Qrupunu bitirdin və 8-i saldın. Afərin!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Masada ağ top, 1-7 düz, 9-15 zolaqlı toplar və qara 8 top olur.",
       "Nişan: masaya toxun və ya sürükleyin; incə nişan üçün ◀ ▶ saxla. Kesik xətt ağ topun yolunu, dairə ilk təməsi, qızıl xətt isə hədəf topun gedəcəyi yeri göstərir.",
-      "Vuruş: güc çubuğuna bas, sağa çək və burax. Nə qədər çox çəksənsə, bir o qədər sərt vurarsan.",
+      "Vuruş: sağdakı güc çubuğunu aşağı çək və burax. Nə qədər çox çəksən, bir o qədər sərt vurarsan. Ləğv etmək üçün ən yuxarıda burax.",
       "Açılışdan sonra masa açıqdır: cibə saldığın ilk topun qrupu (düz və ya zolaqlı) sənin olur.",
       "Öz qrupunuzdan bir topu cibə salsanız yenidən vursunuz; əks halda növbə rəqibə keçir.",
       "Faullar: ağ topun cibə düşməsi, heç bir topa dəyməməsi və ya yanlış qrupa (və ya 8-ə çox tez) vurulması. Fauldan sonra rəqib əldə top qazanır.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} nişan alır…",
     "legendMine": "Sənin: {{group}}",
-    "legendOpp": "Rəqib: {{group}}",
-    "eightBall": "8 top"
+    "youEightIn": "8-i saldın!",
+    "youEightLost": "8-i səhv qaydada saldın!",
+    "youAgain": "Yenidən sən vurursan",
+    "shotCancel": "Ən yuxarıda buraxsan, vuruş olmaz"
   },
   "rulet": {
     "balance": "Balans",

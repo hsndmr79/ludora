@@ -1544,18 +1544,6 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
   html:has(#root .ch) .chatfab { inset-inline-end: calc(150px + var(--game-safe-right)); }
   html:has(#root .ch) .roomplayers { inset-inline-end: calc(194px + var(--game-safe-right)); }
   html:has(#root .ch) .qreact__btn { inset-inline-end: calc(238px + var(--game-safe-right)); }
-  /* Bilardo: sag kenar guc cubugu; dugmeler sol altta, masanin solunda */
-  html:has(#root .pool) :is(.chatfab, .roomplayers, .qreact__btn) {
-    top: auto;
-    inset-inline-end: auto;
-    inset-inline-start: calc(12px + var(--game-safe-left));
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-  }
-  html:has(#root .pool) .chatfab { bottom: calc(56px + var(--game-safe-bottom)); }
-  html:has(#root .pool) .roomplayers { bottom: calc(102px + var(--game-safe-bottom)); }
-  html:has(#root .pool) .qreact__btn { bottom: calc(148px + var(--game-safe-bottom)); }
   /* Masa sandigi: 101 ve Batak'ta yan oyuncu kartinin ustune binmesin -> sol alt */
   html:has(#root :is(.o101, .batak)) .playchest { top: auto; bottom: calc(10px + var(--game-safe-bottom)); transform: none; }
 }

@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} a empoché le 8 !",
     "eightLost": "{{name}} a empoché le 8 de manière irrégulière !",
     "foul": {
-      "scratch": "Faute : la blanche est rentrée — balle en main pour {{opp}}",
-      "noContact": "Faute : aucune bille touchée — balle en main pour {{opp}}",
-      "wrongFirst": "Faute : mauvaise première bille touchée — balle en main pour {{opp}}"
+      "scratch": "Faute : la blanche est rentrée",
+      "noContact": "Faute : aucune bille touchée",
+      "wrongFirst": "Faute : mauvaise première bille touchée",
+      "hand": "Balle en main pour {{opp}}",
+      "handMe": "Balle en main : placez la blanche où vous voulez"
     },
-    "assigned": "{{name}} : billes {{group}}",
     "respot": "Le 8 est tombé à la casse et a été replacé",
     "again": "{{name}} rejoue",
     "badSpot": "La blanche ne peut pas aller ici",
@@ -2167,7 +2168,6 @@
     "left": "Tourner la visée à gauche",
     "right": "Tourner la visée à droite",
     "power": "Puissance du tir",
-    "pullToShoot": "Tirer et relâcher",
     "youWon": "Vous avez gagné !",
     "youLost": "{{name}} a gagné",
     "wonText": "Vous avez éliminé votre groupe et empoché le 8. Bien joué !",
@@ -2178,7 +2178,7 @@
     "rules": [
       "La table comporte la bille blanche, les pleines 1-7, les rayées 9-15 et la noire 8.",
       "Visée : touchez ou glissez sur la table ; maintenez ◀ ▶ pour un réglage fin. La ligne pointillée montre la trajectoire de la blanche, l'anneau le premier contact, la ligne dorée la direction de la bille cible.",
-      "Tir : appuyez sur la barre de puissance, tirez vers la droite et relâchez. Plus vous tirez, plus le tir est puissant.",
+      "Tir : tirez la barre de puissance à droite vers le bas et relâchez. Plus vous tirez, plus le tir est puissant. Pour annuler, relâchez tout en haut.",
       "Après la casse, la table est ouverte : le groupe de la première bille que vous empochez (pleines ou rayées) devient le vôtre.",
       "Empochez une bille de votre groupe et vous rejouez ; sinon, c'est au tour de votre adversaire.",
       "Fautes : faire entrer la blanche, ne toucher aucune bille, ou toucher le mauvais groupe en premier (ou le 8 trop tôt). Après une faute, l'adversaire obtient la balle en main.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} vise…",
     "legendMine": "Vos billes : {{group}}",
-    "legendOpp": "Adversaire : {{group}}",
-    "eightBall": "8 top"
+    "youEightIn": "Vous avez empoché le 8 !",
+    "youEightLost": "Vous avez empoché le 8 de manière irrégulière !",
+    "youAgain": "Vous rejouez",
+    "shotCancel": "Relâchez tout en haut pour annuler"
   },
   "rulet": {
     "balance": "Solde",

@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} ha imbucato l'8!",
     "eightLost": "{{name}} ha imbucato l'8 in modo irregolare!",
     "foul": {
-      "scratch": "Fallo: la palla bianca è finita in buca — palla in mano per {{opp}}",
-      "noContact": "Fallo: nessuna palla colpita — palla in mano per {{opp}}",
-      "wrongFirst": "Fallo: prima palla colpita errata — palla in mano per {{opp}}"
+      "scratch": "Fallo: la palla bianca è finita in buca",
+      "noContact": "Fallo: nessuna palla colpita",
+      "wrongFirst": "Fallo: prima palla colpita errata",
+      "hand": "Palla in mano per {{opp}}",
+      "handMe": "Palla in mano: metti la bianca dove vuoi"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "L'8 è caduto durante la spaccata ed è stato rimescolato",
     "again": "{{name}} tira di nuovo",
     "badSpot": "La palla bianca non può andare lì",
@@ -2167,7 +2168,6 @@
     "left": "Sposta mira a sinistra",
     "right": "Sposta mira a destra",
     "power": "Potenza del tiro",
-    "pullToShoot": "Tira e rilascia",
     "youWon": "Hai vinto!",
     "youLost": "{{name}} ha vinto",
     "wonText": "Hai completato il tuo gruppo e imbucato l'8. Ottimo lavoro!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Il tavolo ha la palla bianca, i pieni 1–7, i rigati 9–15 e la palla nera 8.",
       "Mira: tocca o trascina sul tavolo; tieni premuto ◀ ▶ per la mira di precisione. La linea tratteggiata mostra la traiettoria della bianca, l'anello il primo contatto, la linea dorata dove andrà la palla bersaglio.",
-      "Tira: premi la barra della potenza, tirala a destra e rilasciala. Più tiri, più forte sarà il tiro.",
+      "Tira: trascina in basso la barra della potenza a destra e rilasciala. Più tiri, più forte sarà il colpo. Per annullare, rilascia in cima.",
       "Dopo la spaccata il tavolo è aperto: il gruppo della prima palla che imbuchi (pieni o rigati) diventa il tuo.",
       "Imbuca una palla del tuo gruppo e tirerai di nuovo; altrimenti è il turno del tuo avversario.",
       "Falli: mandare la bianca in buca, non colpire alcuna palla o colpire prima il gruppo sbagliato (o l'8 troppo presto). Dopo un fallo l'avversario ottiene la palla in mano.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} sta prendendo la mira…",
     "legendMine": "Tuoi: {{group}}",
-    "legendOpp": "Avversario: {{group}}",
-    "eightBall": "Palla 8"
+    "youEightIn": "Hai imbucato l'8!",
+    "youEightLost": "Hai imbucato l'8 in modo irregolare!",
+    "youAgain": "Tiri di nuovo",
+    "shotCancel": "Rilascia in cima per annullare"
   },
   "rulet": {
     "balance": "Saldo",

@@ -1,114 +1,215 @@
-/* ================= Bilardo ================= */
+/* ================= Bilardo =================
+   Tepeden bakis: ustte ince bilgi cubugu (iki oyuncu, ortada sira ve sure), solda cip / hediye /
+   sohbet kolonu, sagda dikey guc cubugu. Masa aradaki alana sigar; ustune hicbir dugme binmez.
+   Yatay kilidi olmayan telefonda #root dondurulur (portrait), yerlesim aynidir. */
+html:has(#root .pool) {
+  --pl-bar: 42px;
+  --pl-left: 92px;
+  --pl-right: 92px;
+  --pl-btn: 40px;
+}
 .pool {
+  --glass: rgba(22, 26, 32, 0.86);
+  --glass-line: rgba(226, 196, 120, 0.5);
+  --mine: #78ffaa;
+  --opp: #ff7a68;
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: calc(var(--pl-left) + var(--game-safe-left)) minmax(0, 1fr) calc(var(--pl-right) + var(--game-safe-right));
+  grid-template-rows: calc(var(--pl-bar) + var(--game-safe-top)) minmax(0, 1fr);
+  grid-template-areas: 'bar bar bar' '. . foot';
+  direction: ltr; /* masa ve kolonlar her dilde ayni yonde; yazilar asagida */
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
   color: #f6ebd9;
   background:
-    radial-gradient(90% 60% at 50% 40%, rgba(255, 196, 120, 0.12), transparent 70%),
-    radial-gradient(140% 100% at 50% 120%, #1a0f08, #0d0805 70%);
+    radial-gradient(70% 60% at 50% 52%, rgba(255, 200, 140, 0.14), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 3px, transparent 3px 7px),
+    radial-gradient(130% 110% at 50% 55%, #4a1616 0%, #2c0c0c 60%, #160505 100%);
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
 }
+html[dir='rtl'] .pool :is(.pool-plate__meta, .pool-status, .pool-toast, .pool-hint, .modal) { direction: rtl; }
 
-/* Ust bar: geri, iki oyuncu plakasi, yeniden baslat, kurallar */
+html[dir='rtl'] .pool-bar .iconbtn svg { transform: none; }
+
+/* ---------- Ust cubuk ---------- */
 .pool-bar {
-  display: flex;
+  grid-area: bar;
+  z-index: 3;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(96px, auto) minmax(0, 1fr);
   align-items: center;
   gap: 6px;
-  padding: calc(6px + var(--game-safe-top)) 8px 6px;
-  background: linear-gradient(180deg, rgba(40, 24, 12, 0.95), rgba(20, 12, 6, 0.7));
-  box-shadow: inset 0 -1px 0 rgba(217, 174, 79, 0.35);
-  z-index: 3;
+  min-width: 0;
+  padding: calc(2px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 2px calc(8px + var(--game-safe-left));
 }
 .pool-bar .iconbtn {
-  flex: none;
   width: 38px;
   height: 38px;
   font-size: 18px;
   font-weight: 900;
-}
-.pool-vs {
-  flex: none;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  color: #d9ae4f;
+  background: var(--glass);
+  border: 1.5px solid var(--glass-line);
+  border-radius: 10px;
 }
 .pool-plate {
-  flex: 1;
-  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 10px 3px 4px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.25));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.4);
-  transition: box-shadow 200ms ease;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 38px;
+  min-width: 0;
+  padding: 2px 10px 2px 4px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(160, 180, 210, 0.35);
+  background: var(--glass);
 }
 .pool-plate.is-turn {
-  box-shadow: 0 0 0 1.5px #e8c470, 0 0 14px rgba(232, 196, 112, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border-color: #f3d58a;
+  box-shadow: 0 0 0 1.5px rgba(243, 213, 138, 0.45), 0 0 14px rgba(243, 213, 138, 0.4);
 }
 .pool-plate .avatar {
-  width: 34px;
-  height: 34px;
   flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
 }
+.pool-plate .avatar--turn::after { border-radius: 50%; }
+.pool-plate .avatar--turn::before { display: none; } /* sira ve sure ortada yaziyor */
 .pool-plate__meta {
   display: grid;
+  flex: 1;
   min-width: 0;
-  gap: 2px;
+  gap: 1px;
 }
 .pool-plate__meta strong {
-  font-size: 13px;
-  white-space: nowrap;
   overflow: hidden;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 .pool-plate__balls {
   display: flex;
   align-items: center;
-  gap: 2px;
-  min-height: 12px;
+  gap: 3px;
+  min-width: 0;
+  height: 15px;
+  overflow: hidden;
 }
 .pool-plate__balls small {
-  font-size: 11px;
+  overflow: hidden;
+  min-width: 0;
+  margin-inline-end: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 15px;
   color: #d8c6a5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-/* Mini toplar: grubun kalanlari (cebe girenler soluk) */
-.mini {
-  width: 11px;
-  height: 11px;
+/* Halka renkleriyle ayni: yesil benim, kirmizi rakibin */
+.pool-plate__balls small.is-mine { color: var(--mine); }
+.pool-plate__balls small.is-opp { color: var(--opp); }
+.pool .mini {
+  box-sizing: border-box;
   flex: none;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 40%), var(--c);
-  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), transparent 38%), var(--c);
 }
-.mini--stripe {
+.pool .mini--stripe {
   background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 40%),
-    linear-gradient(180deg, #f7f3e6 0 28%, var(--c) 28% 72%, #f7f3e6 72%);
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), transparent 38%),
+    linear-gradient(180deg, #f7f3e6 0 26%, var(--c) 26% 74%, #f7f3e6 74%);
 }
-.mini--eight {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 40%), #141414;
-  box-shadow: 0 0 0 1.5px #e8c470;
+.pool .mini--eight {
+  border-color: #f3d58a;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), transparent 38%), #141414;
 }
-.mini.is-gone {
-  opacity: 0.18;
+/* Cebe giren: bos halka */
+.pool .mini.is-gone {
+  border: 1px dashed rgba(255, 255, 255, 0.32);
+  background: none;
 }
 
-/* Masa sahnesi */
+/* Orta: sira kimde + kalan saniye */
+.pool-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 38px;
+  max-width: 230px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--glass-line);
+  background: linear-gradient(180deg, #2a2f3a, #161a22);
+}
+.pool-status {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  color: #e3d6bd;
+}
+.pool-mid.is-on { border-color: #f3d58a; }
+.pool-mid.is-on .pool-status { color: #ffe39a; }
+.pool-clock { display: none; }
+[data-clock] .pool-clock {
+  display: block;
+  flex: none;
+  min-width: 26px;
+  font: 900 20px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #fff3cf;
+}
+[data-clock] .pool-clock::before { content: var(--tsec, ''); }
+[data-hurry] .pool-clock { color: #ff7a68; }
+/* Guc cekilirken: yuzde + nasil vazgecilir (masadaki topu ortmesin diye burada) */
+.pool-mid.is-pull { max-width: 250px; }
+.pool-mid.is-pull .pool-status { font-size: 12px; font-weight: 700; color: #e3d6bd; }
+.pool-pct { flex: none; min-width: 58px; font: 900 22px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-align: center; color: #ffe39a; }
+.pool-mid.is-cancel { border-color: #ff7864; }
+.pool-mid.is-cancel :is(.pool-pct, .pool-status) { color: #ffb3a4; }
+
+/* ---------- Masa ---------- */
 .pool-stage {
+  grid-area: 2 / 1 / 3 / -1;
   position: relative;
-  flex: 1;
+  min-width: 0;
   min-height: 0;
-  margin: 4px 6px 0;
+  margin: 2px 0 max(3px, calc(var(--game-safe-bottom) - 8px));
+}
+/* Masanin sigdigi alan: iki kolonun arasi */
+.pool-fit {
+  position: absolute;
+  inset: 0 calc(var(--pl-right) + 2px + var(--game-safe-right)) 0 calc(var(--pl-left) + 2px + var(--game-safe-left));
+  pointer-events: none;
+}
+/* Cizilen cuha (olculeri fit() yazar) */
+.pool-cloth {
+  position: absolute;
+  z-index: 4;
+  left: var(--cloth-x);
+  top: var(--cloth-y);
+  width: var(--cloth-w);
+  height: var(--cloth-h);
+  pointer-events: none;
 }
 .pool-cv {
   position: absolute;
@@ -119,45 +220,45 @@
   z-index: 1;
   cursor: crosshair;
 }
-.is-shooting .pool-cv--top {
-  cursor: default;
-}
+.is-shooting .pool-cv--top { cursor: default; }
 /* Salon lambasi: ust kisimdan sicak isik (sabit katman, animasyonsuz) */
 .pool-lamp {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 2;
+  pointer-events: none;
   background: radial-gradient(60% 45% at 50% 30%, rgba(255, 230, 170, 0.07), transparent 70%);
 }
+/* Bildirim (faul, grup, tekrar): masanin ust yarisinda, cepleri ortmez */
 .pool-toast {
   position: absolute;
   left: 50%;
-  top: 10px;
+  top: 9%;
   z-index: 4;
+  display: grid;
+  gap: 2px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 84%;
+  padding: 8px 20px;
   transform: translateX(-50%);
-  max-width: 92%;
-  padding: 7px 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 800;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: rgba(14, 9, 5, 0.88);
-  border: 1px solid rgba(217, 174, 79, 0.55);
+  border-radius: 14px;
+  border: 1.5px solid rgba(217, 174, 79, 0.7);
+  background: rgba(14, 9, 5, 0.93);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
   animation: pool-toast 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
   pointer-events: none;
 }
-.pool-toast.is-red {
-  border-color: rgba(255, 120, 100, 0.8);
-  color: #ffd2c8;
-}
+.pool-toast b { font-size: 17px; font-weight: 900; }
+.pool-toast.is-red { border-color: #ff7864; }
+.pool-toast.is-red b { color: #ffb3a4; }
 .pool-toast.is-gold {
   color: #3a2300;
-  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #c99a2e);
+  background: linear-gradient(180deg, #fff1b8, #f0c24f 55%, #d9a93a);
   border-color: #fff5cf;
 }
 @keyframes pool-toast {
@@ -166,366 +267,199 @@
     opacity: 0;
   }
 }
-
-/* Alt bar: durum + ince ayar + guc cubugu */
-.pool-foot {
-  display: grid;
-  gap: 6px;
-  padding: 6px 10px calc(8px + var(--game-safe-bottom));
-  z-index: 3;
-}
-.pool-status {
-  text-align: center;
+/* Ipucu: masaya dokununca kaybolur */
+.pool-hint {
+  position: absolute;
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 50%;
+  padding: 6px 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: rgba(8, 24, 16, 0.8);
   font-size: 13px;
   font-weight: 700;
-  color: #d8c6a5;
-  min-height: 17px;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff3cf;
+  pointer-events: none;
 }
-.pool-status.is-on {
-  color: #ffe6a6;
+/* ---------- Sag kolon: guc cubugu + ince nisan ---------- */
+.pool-foot {
+  grid-area: foot;
+  z-index: 3;
+  min-height: 0;
+  padding: 16px calc(4px + var(--game-safe-right)) calc(8px + var(--game-safe-bottom)) 2px;
 }
 .pool-ctrl {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  max-width: 640px;
-  width: 100%;
-  margin: 0 auto;
+  gap: 18px;
+  height: 100%;
 }
-.pool-nudge {
-  flex: none;
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-radius: 50%;
-  font-size: 16px;
-  color: #3a2300;
-  cursor: pointer;
-  background: linear-gradient(180deg, #fff3c4 0%, #f0c24f 50%, #c78f22 100%);
-  box-shadow: 0 4px 0 #7d5510, 0 6px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  touch-action: none;
-}
-.pool-nudge:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #7d5510, 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.pool-nudge:disabled {
-  opacity: 0.35;
-}
-/* Guc cubugu: bevelli oluk + yesil->sari->kirmizi dolgu + altin topuz */
 .pool-power {
   position: relative;
   flex: 1;
-  height: 46px;
-  border-radius: 999px;
-  overflow: visible;
-  background: linear-gradient(180deg, #120b06, #2a1a0e);
-  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 220, 160, 0.15), 0 0 0 2px #6b4a1a, 0 0 0 3.5px #d9ae4f;
-  touch-action: none;
+  min-height: 90px;
+  width: 46px;
+  border-radius: 14px;
+  border: 1.5px solid var(--glass-line);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(255, 255, 255, 0.12) 9px 10px),
+    linear-gradient(90deg, #11151b, #262c36 50%, #11151b);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
+  opacity: 0.4;
   cursor: pointer;
-  opacity: 0.45;
+  touch-action: none;
 }
-.pool-power.is-on {
-  opacity: 1;
-}
+/* Dokunma alani cubuktan genis */
+.pool-power::before { content: ''; position: absolute; inset: -14px -18px; }
+.pool-power.is-on { opacity: 1; }
+.pool-power.is-on:not(.is-pull) { border-color: #f3d58a; }
 .pool-power__fill {
   position: absolute;
-  inset: 5px;
-  border-radius: 999px;
-  transform-origin: left center;
-  transform: scaleX(var(--pw, 0));
-  background: linear-gradient(90deg, #3ddc84, #f0d24f 55%, #f07a1a 80%, #e0402a);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  inset: 4px;
+  border-radius: 10px;
+  /* renkler sabit durur, cekildikce acilir: yesil hafif, kirmizi sert */
+  background: linear-gradient(180deg, #3ddc84, #f0d24f 50%, #f07a1a 78%, #e0402a);
+  clip-path: inset(0 0 calc((1 - var(--pw, 0)) * 100%) 0 round 10px);
 }
-.pool-power__label {
+/* Asagi cek oklari */
+.pool-power__arrows {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  color: #fff6dc;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 58px;
+  margin: -20px 0 0 -9px;
+  background: #ffe39a;
+  -webkit-mask: linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0);
+  clip-path: polygon(0 0, 50% 16%, 100% 0, 100% 12%, 50% 28%, 0 12%, 0 36%, 50% 52%, 100% 36%, 100% 48%, 50% 64%, 0 48%, 0 72%, 50% 88%, 100% 72%, 100% 84%, 50% 100%, 0 84%);
+  opacity: 0;
   pointer-events: none;
+}
+.pool-power.is-on:not(.is-pull) .pool-power__arrows { opacity: 0.8; animation: pool-arrows 1.6s ease-in-out infinite; }
+@keyframes pool-arrows {
+  0%, 100% { transform: translateY(-5px); opacity: 0.45; }
+  50% { transform: translateY(5px); opacity: 0.95; }
 }
 .pool-power__knob {
   position: absolute;
-  top: 50%;
-  left: calc(var(--pw, 0) * 100%);
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  border-radius: 50%;
+  left: -6px;
+  right: -6px;
+  top: calc(var(--pw, 0) * 100%);
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 4px, rgba(0, 0, 0, 0.28) 4px 5px) center / 22px 14px no-repeat,
+    linear-gradient(180deg, #fff, #b9bec6);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
   pointer-events: none;
-  background: radial-gradient(circle at 38% 32%, #fff8dc, #f0c24f 45%, #9a6a12);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 -2px 3px rgba(90, 50, 0, 0.5);
 }
-.pool-power.is-pull .pool-power__knob {
-  transform: scale(1.12);
+.pool-nudges { display: flex; gap: 4px; }
+.pool-nudge {
+  flex: none;
+  width: var(--pl-btn);
+  height: 42px;
+  padding: 0;
+  border: 1.5px solid var(--glass-line);
+  border-radius: 12px;
+  background: var(--glass);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  font-size: 16px;
+  color: #f5f1e4;
+  cursor: pointer;
+  touch-action: none;
 }
-.pool-end {
-  font-size: 15px;
+.pool-nudge:active:not(:disabled) { transform: translateY(2px); }
+.pool-nudge:disabled { opacity: 0.35; }
+.pool-end { font-size: 15px; }
+
+/* ---------- Ortak dugmeler: sol kolonda ust uste, masaya binmez ---------- */
+html:has(#root .pool) #root .tablehud {
+  top: calc(var(--pl-bar) + 6px + var(--game-safe-top));
+  left: calc(6px + var(--game-safe-left));
+  width: calc(var(--pl-left) - 10px);
+  transform: none;
+  gap: 5px;
+}
+html:has(#root .pool) :is(.tablehud__chips, .tablehud .playchest) {
+  box-sizing: border-box;
+  justify-content: flex-start;
+  width: 100%;
+  height: 32px;
+  gap: 5px;
+  padding: 0 6px 0 4px;
+  font-size: 13px;
+}
+html:has(#root .pool) #root :is(.chatfab, .roomplayers, .qreact__btn) {
+  top: calc(var(--pl-bar) + 82px + var(--pl-n, 0) * (var(--pl-btn) + 6px) + var(--game-safe-top));
+  right: auto;
+  bottom: auto;
+  left: calc(6px + (var(--pl-left) - 10px - var(--pl-btn)) / 2 + var(--game-safe-left));
+  width: var(--pl-btn);
+  height: var(--pl-btn);
+  font-size: 18px;
+}
+html:has(#root .pool) .roomplayers { --pl-n: 1; }
+html:has(#root .pool) .qreact__btn { --pl-n: 2; }
+html:has(#root .pool) #root .signal {
+  right: auto;
+  bottom: calc(8px + var(--game-safe-bottom));
+  left: calc(6px + (var(--pl-left) - 10px) / 2 + var(--game-safe-left));
+  transform: translateX(-50%);
+}
+html:has(#root .pool) .turntoast { display: none; } /* ortada yaziyor */
+
+/* Dar telefon */
+@media (orientation: landscape) and (max-width: 760px),
+       (orientation: portrait) and (max-height: 760px) and (max-width: 760px) {
+  html:has(#root .pool) { --pl-bar: 40px; --pl-left: 80px; --pl-right: 58px; --pl-btn: 36px; }
+  html:has(#root .pool) :is(.tablehud__chips, .tablehud .playchest) { height: 28px; padding: 0 3px; gap: 3px; font-size: 12px; }
+  html:has(#root .pool) :is(.tablehud__coin, .tablehud .playchest__icon) { flex: none; width: 18px; height: 18px; font-size: 16px; line-height: 18px; }
+  html:has(#root .pool) #root :is(.chatfab, .roomplayers, .qreact__btn) { top: calc(var(--pl-bar) + 74px + var(--pl-n, 0) * (var(--pl-btn) + 6px) + var(--game-safe-top)); }
+  html:has(#root .pool) .signal { padding: 3px 6px; }
+  .pool-bar { gap: 4px; }
+  .pool-bar .iconbtn { width: 36px; height: 36px; }
+  .pool-plate { height: 36px; gap: 5px; padding-right: 5px; }
+  .pool-plate .avatar { width: 26px; height: 26px; }
+  .pool-plate__balls { gap: 2px; }
+  .pool-plate__balls small { font-size: 11px; }
+  .pool .mini { width: 12px; height: 12px; }
+  .pool-mid { height: 36px; max-width: 150px; padding: 0 8px; gap: 6px; }
+  .pool-status { font-size: 12px; }
+  .pool-mid.is-pull { max-width: 200px; }
+  .pool-mid.is-pull .pool-status { font-size: 11px; }
+  .pool-power { width: 40px; }
+  .pool-ctrl { gap: 16px; }
+  .pool-nudges { flex-direction: column; }
+  .pool-nudge { height: 34px; }
+  .pool-toast { padding: 6px 14px; font-size: 12.5px; }
+  .pool-toast b { font-size: 15px; }
+  .pool-hint { font-size: 12px; padding: 5px 12px; max-width: 54%; }
 }
 
-/* Yatay telefon: bar ve alt kisim daha ince */
-@media (max-height: 460px) {
-  .pool-bar {
-    padding-top: calc(3px + var(--game-safe-top));
-    padding-bottom: 3px;
-  }
-  .pool-plate .avatar {
-    width: 28px;
-    height: 28px;
-  }
-  .pool-foot {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    padding-top: 3px;
-  }
-  .pool-status {
-    text-align: left;
-    max-width: 30vw;
-  }
-  .pool-nudge,
-  .pool-power {
-    height: 38px;
-  }
-  .pool-nudge {
-    width: 38px;
-  }
+/* Buyuk ekran */
+@media (orientation: landscape) and (min-height: 601px),
+       (orientation: portrait) and (min-width: 601px) {
+  html:has(#root .pool) { --pl-bar: 58px; --pl-left: 118px; --pl-right: 118px; --pl-btn: 48px; }
+  .pool-bar .iconbtn { width: 46px; height: 46px; }
+  .pool-plate, .pool-mid { height: 50px; }
+  .pool-plate .avatar { width: 40px; height: 40px; }
+  .pool-plate__meta strong, .pool-status { font-size: 15px; }
+  .pool-plate__balls { height: 18px; }
+  .pool .mini { width: 17px; height: 17px; }
+  .pool-power { max-height: 460px; }
+  .pool-ctrl { justify-content: center; }
+  .pool-toast b { font-size: 22px; }
+  .pool-toast, .pool-hint { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pool-toast {
-    animation: none;
-  }
-}
-
-/* Top sahipligi aciklamasi: yesil halka benim, kirmizi halka rakibin */
-.pool-legend {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #e8dcc4;
-}
-.pool-legend__dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 2px solid;
-  margin-left: 6px;
-}
-.pool-legend__dot--mine { border-color: #78ffaa; box-shadow: 0 0 6px rgba(120, 255, 170, 0.6); }
-.pool-legend__dot--opp { border-color: #ff6050; }
-@media (max-height: 460px) {
-  .pool-legend { grid-column: 1 / -1; order: -1; justify-content: flex-start; }
-}
-/* Dar ekran: plaka kendi alaninda kalsin (mini toplar kuculur, tasma gizlenir) */
-.pool-plate__meta { overflow: hidden; }
-.pool-plate__balls { flex-wrap: nowrap; overflow: hidden; }
-@media (max-width: 460px) {
-  .pool-plate { gap: 5px; padding-right: 6px; }
-  .pool-plate .avatar { width: 30px; height: 30px; }
-  .pool-plate__balls { gap: 1px; }
-  .mini { width: 8px; height: 8px; }
-  .pool-bar .iconbtn { width: 34px; height: 34px; }
-}
-
-@media (orientation: landscape),
-       (orientation: portrait) and (max-width: 1024px) {
-  .pool-bar {
-    padding: calc(3px + var(--game-safe-top)) calc(8px + var(--game-safe-right)) 3px calc(8px + var(--game-safe-left));
-  }
-  .pool-stage {
-    margin: 2px calc(4px + var(--game-safe-right)) 0 calc(4px + var(--game-safe-left));
-  }
-  .pool-foot {
-    padding-right: calc(8px + var(--game-safe-right));
-    padding-left: calc(8px + var(--game-safe-left));
-  }
-}
-
-/* ---------- Yatay ekran (telefon): masa ekranin neredeyse tamamini kaplar ----------
-   Guc cubugu sag kenarda dikey (gercek istakayi geri ceker gibi: asagi cek, birak), durum yazisi
-   masanin altinda kucuk bir not. Ust bar inceltildi. */
-@media (orientation: landscape) and (max-height: 760px) {
-  .pool {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: 'bar bar' 'stage foot';
-  }
-  .pool-bar { grid-area: bar; padding-top: calc(2px + var(--game-safe-top)); padding-bottom: 2px; }
-  .pool-bar .iconbtn { width: 34px; height: 34px; }
-  .pool-plate .avatar { width: 28px; height: 28px; }
-  .pool-stage { grid-area: stage; margin: 0 0 calc(2px + var(--game-safe-bottom)) calc(2px + var(--game-safe-left)); }
-  .pool-foot {
-    grid-area: foot;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    width: 66px;
-    padding: 4px calc(6px + var(--game-safe-right)) calc(6px + var(--game-safe-bottom)) 4px;
-  }
-  .pool-status {
-    position: absolute;
-    z-index: 4;
-    left: calc((100% - 66px) / 2);
-    bottom: calc(4px + var(--game-safe-bottom));
-    transform: translateX(-50%);
-    max-width: 70%;
-    padding: 2px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    text-align: center;
-    background: rgba(10, 6, 3, 0.62);
-    pointer-events: none;
-  }
-  .pool-legend { display: none; }
-  .pool-ctrl {
-    flex: 1;
-    flex-direction: column;
-    width: auto;
-    max-width: none;
-    margin: 0;
-    gap: 8px;
-    min-height: 0;
-  }
-  .pool-nudge { width: 40px; height: 40px; }
-  .pool-power {
-    flex: 1;
-    width: 40px;
-    height: auto;
-    min-height: 110px;
-  }
-  .pool-power__fill {
-    transform-origin: center top;
-    transform: scaleY(var(--pw, 0));
-    background: linear-gradient(180deg, #3ddc84, #f0d24f 55%, #f07a1a 80%, #e0402a);
-  }
-  .pool-power__knob {
-    left: 50%;
-    top: calc(var(--pw, 0) * 100%);
-    margin: -15px 0 0 -15px;
-  }
-  .pool-power__label {
-    writing-mode: vertical-rl;
-    font-size: 11px;
-  }
-}
-
-/* =====================================================================
-   Bilardo - Gemini ornegi (tepeden bakis): koyu bordo hali ve ahsap
-   duvarli salon, ustte VS karti (koyu cam oyuncu kartlari, ortada altin
-   VS ve 8-BALL), sagda guc gostergesi.
-   ===================================================================== */
-@media (orientation: landscape),
-       (orientation: portrait) and (max-width: 1024px) {
-  .pool {
-    --glass: rgba(22, 26, 32, 0.82);
-    --glass-line: rgba(226, 196, 120, 0.5);
-    background:
-      radial-gradient(70% 60% at 50% 52%, rgba(255, 200, 140, 0.14), transparent 70%),
-      linear-gradient(180deg, #3a1d10 0%, #2a140a 14%, transparent 15%),
-      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 3px, transparent 3px 7px),
-      radial-gradient(130% 110% at 50% 55%, #4a1616 0%, #2c0c0c 60%, #160505 100%) !important;
-  }
-  .pool-bar {
-    background: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    justify-content: center;
-    gap: 0;
-  }
-  .pool-bar .iconbtn {
-    background: var(--glass) !important;
-    border: 1.5px solid var(--glass-line) !important;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-  }
-  .pool-plate {
-    background: var(--glass) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    border: 1.5px solid rgba(160, 180, 210, 0.35) !important;
-    border-radius: 12px !important;
-    padding: 4px 12px 4px 4px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
-  }
-  .pool-plate.is-turn {
-    border-color: #f3d58a !important;
-    box-shadow: 0 0 0 2px rgba(243, 213, 138, 0.45), 0 0 18px rgba(243, 213, 138, 0.45), 0 6px 16px rgba(0, 0, 0, 0.5) !important;
-  }
-  .pool-vs {
-    display: grid;
-    place-items: center;
-    min-width: 74px;
-    margin: 0 -6px;
-    padding: 2px 10px 4px;
-    z-index: 1;
-    border-radius: 0 0 14px 14px;
-    background: linear-gradient(180deg, #2a2f3a, #161a22);
-    border: 1.5px solid var(--glass-line);
-    border-top: 0;
-    color: #f3d58a !important;
-    font: 900 22px/1 system-ui, sans-serif;
-    letter-spacing: 0.04em;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-  }
-  .pool-vs::after {
-    content: '8-BALL';
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: #e8d3a0;
-    opacity: 0.85;
-  }
-  /* Guc gostergesi: koyu cam kanal, olcek cizgileri, altin dolgu */
-  .pool-power {
-    border-radius: 14px !important;
-    background:
-      repeating-linear-gradient(180deg, transparent 0 9px, rgba(255, 255, 255, 0.14) 9px 10px),
-      linear-gradient(90deg, #11151b, #262c36 50%, #11151b) !important;
-    border: 1.5px solid var(--glass-line) !important;
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5) !important;
-  }
-  .pool-power__fill { background: linear-gradient(180deg, #ffe39a, #e0a63c 60%, #b5651d) !important; }
-  .pool-power__knob {
-    background: linear-gradient(180deg, #fafafa, #b9bec6) !important;
-    border-radius: 4px !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6) !important;
-  }
-  .pool-nudge {
-    background: var(--glass) !important;
-    border: 1.5px solid var(--glass-line) !important;
-    border-radius: 50% !important;
-    color: #f5f1e4 !important;
-  }
-  .pool-status {
-    background: var(--glass) !important;
-    border: 1px solid var(--glass-line);
-  }
-  /* Oyuncu kartlari VS'nin iki yaninda kompakt; geri solda, yenile/yardim sagda */
-  .pool-plate { flex: 0 1 300px !important; max-width: 300px; }
-  .pool-bar > .pool-plate:first-of-type { margin-left: auto; }
-  .pool-bar > .pool-plate:last-of-type { margin-right: auto; }
-}
-
-/* Duzeltme: masa ve toplar daha buyuk - ust cubuk masanin ust kenarinin uzerinde durur, masa tum yuksekligi kullanir */
-@media (orientation: landscape) and (max-height: 760px) {
-  .pool { grid-template-rows: minmax(0, 1fr); grid-template-areas: 'stage foot'; }
-  .pool-bar {
-    position: absolute;
-    z-index: 6;
-    top: 0;
-    left: 0;
-    right: 66px;
-    pointer-events: none;
-  }
-  .pool-bar > * { pointer-events: auto; }
-  .pool-stage { margin-top: 0; }
+  .pool-toast, .pool-power.is-on:not(.is-pull) .pool-power__arrows { animation: none; }
 }

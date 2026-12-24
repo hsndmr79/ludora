@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} memasukkan bola 8!",
     "eightLost": "{{name}} memasukkan bola 8 secara ilegal!",
     "foul": {
-      "scratch": "Foul: bola putih masuk lubang — bola di tangan untuk {{opp}}",
-      "noContact": "Foul: tidak mengenai bola apa pun — bola di tangan untuk {{opp}}",
-      "wrongFirst": "Foul: salah memukul bola pertama — bola di tangan untuk {{opp}}"
+      "scratch": "Foul: bola putih masuk lubang",
+      "noContact": "Foul: tidak mengenai bola apa pun",
+      "wrongFirst": "Foul: salah memukul bola pertama",
+      "hand": "Bola di tangan untuk {{opp}}",
+      "handMe": "Bola di tangan: taruh bola putih di mana saja"
     },
-    "assigned": "{{name}}: bola {{group}}",
     "respot": "Bola 8 masuk saat break dan dikembalikan ke posisinya",
     "again": "{{name}} menembak lagi",
     "badSpot": "Bola putih tidak bisa ditaruh di situ",
@@ -2167,7 +2168,6 @@
     "left": "Putar bidikan ke kiri",
     "right": "Putar bidikan ke kanan",
     "power": "Tenaga tembakan",
-    "pullToShoot": "Tarik dan lepaskan",
     "youWon": "Kamu menang!",
     "youLost": "{{name}} menang",
     "wonText": "Kamu telah menghabiskan grupmu dan memasukkan bola 8. Bagus sekali!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Terdapat bola putih, bola solid 1–7, bola strip 9–15, dan bola hitam 8 di atas meja.",
       "Mendidik: sentuh atau seret di atas meja; tahan ◀ ▶ untuk bidikan presisi. Garis putus-putus menunjukkan jalur bola putih, lingkaran adalah titik kontak pertama, dan garis emas menunjukkan arah bola sasaran.",
-      "Menembak: tekan bilah tenaga, tarik ke kanan, lalu lepaskan. Semakin jauh ditarik, semakin keras tembakannya.",
+      "Menembak: tarik bilah tenaga di kanan ke bawah, lalu lepaskan. Semakin jauh ditarik, semakin keras tembakannya. Untuk batal, lepaskan di paling atas.",
       "Setelah break, meja terbuka: grup bola pertama yang kamu masukkan (solid atau strip) akan menjadi grupmu.",
       "Masukkan salah satu bola dari grupmu dan kamu bisa menembak lagi; jika tidak, giliran lawan bermain.",
       "Foul: bola putih masuk lubang, tidak mengenai bola, atau salah mengenai grup bola lain (atau memasukkan bola 8 terlalu cepat) terlebih dahulu. Setelah foul, lawan mendapat \"bola di tangan\": bisa menempatkan bola putih di mana saja.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} sedang membidik…",
     "legendMine": "Punyamu: {{group}}",
-    "legendOpp": "Lawan: {{group}}",
-    "eightBall": "8-ball"
+    "youEightIn": "Kamu memasukkan bola 8!",
+    "youEightLost": "Kamu memasukkan bola 8 secara ilegal!",
+    "youAgain": "Kamu menembak lagi",
+    "shotCancel": "Lepaskan di paling atas untuk batal"
   },
   "rulet": {
     "balance": "Saldo",

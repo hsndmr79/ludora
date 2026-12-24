@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} encaçapou a 8!",
     "eightLost": "{{name}} encaçapou a 8 irregularmente!",
     "foul": {
-      "scratch": "Falta: a bola branca encaçapou — bola na mão para {{opp}}",
-      "noContact": "Falta: nenhuma bola foi atingida — bola na mão para {{opp}}",
-      "wrongFirst": "Falta: primeira bola errada atingida — bola na mão para {{opp}}"
+      "scratch": "Falta: a bola branca encaçapou",
+      "noContact": "Falta: nenhuma bola foi atingida",
+      "wrongFirst": "Falta: primeira bola errada atingida",
+      "hand": "Bola na mão para {{opp}}",
+      "handMe": "Bola na mão: ponha a branca onde quiser"
     },
-    "assigned": "{{name}}: bolas {{group}}",
     "respot": "A bola 8 caiu na quebra e foi reposicionada",
     "again": "{{name}} joga novamente",
     "badSpot": "A bola branca não pode ser colocada aí",
@@ -2167,7 +2168,6 @@
     "left": "Virar mira para a esquerda",
     "right": "Virar mira para a direita",
     "power": "Força da tacada",
-    "pullToShoot": "Puxe e solte",
     "youWon": "Você venceu!",
     "youLost": "{{name}} venceu",
     "wonText": "Você limpou seu grupo e encaçapou a 8. Bom trabalho!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "A mesa tem a bola branca, lisas 1–7, listradas 9–15 e a preta 8.",
       "Mirar: toque ou arraste na mesa; segure ◀ ▶ para ajuste fino. A linha pontilhada mostra a trajetória da bola branca, o anel indica o primeiro contato e a linha dourada para onde a bola alvo irá.",
-      "Tacada: pressione a barra de força, puxe para a direita e solte. Quanto mais puxar, mais forte será a tacada.",
+      "Tacada: puxe para baixo a barra de força à direita e solte. Quanto mais puxar, mais forte será a tacada. Para cancelar, solte no topo.",
       "Após a quebra, a mesa está aberta: o grupo da primeira bola que você encaçapar (lisas ou listradas) será o seu.",
       "Encaçape uma bola do seu grupo para jogar de novo; caso contrário, é a vez do seu oponente.",
       "Faltas: encaçapar a bola branca, não acertar nenhuma bola, ou acertar primeiro o grupo errado (ou a 8 muito cedo). Após uma falta, o oponente ganha bola na mão.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} está mirando…",
     "legendMine": "Suas: {{group}}",
-    "legendOpp": "Oponente: {{group}}",
-    "eightBall": "Sinuca 8-ball"
+    "youEightIn": "Você encaçapou a 8!",
+    "youEightLost": "Você encaçapou a 8 irregularmente!",
+    "youAgain": "Você joga novamente",
+    "shotCancel": "Solte no topo para cancelar"
   },
   "rulet": {
     "balance": "Saldo",
