@@ -121,7 +121,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
   }, [sweep]);
   useEffect(() => {
     if (!banner) return;
-    const id = window.setTimeout(() => setBanner((b) => (b?.key === banner.key ? null : b)), 1500);
+    const id = window.setTimeout(() => setBanner((b) => (b?.key === banner.key ? null : b)), 1900);
     return () => window.clearTimeout(id);
   }, [banner]);
 
@@ -161,7 +161,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
       : '';
 
   return (
-    <div className={`pisti pisti--p${n}`}>
+    <div className={`pisti pisti--duz pisti--p${n}`}>
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -235,6 +235,11 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
                   ))}
                 </div>
               )}
+              {view.pile.length > 1 && (
+                <span className="pile__count" aria-label={`${t('pisti.score.cards')}: ${view.pile.length}`}>
+                  {view.pile.length}
+                </span>
+              )}
               {view.pile.length === 0 && !sweep && <div className="pile__empty">{t('pisti.emptyPile')}</div>}
             </div>
 
@@ -288,12 +293,19 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
 
       {view.phase === 'gameOver' && view.winnerSide !== null && <WinFx win={view.winnerSide === mySide} />}
       {view.phase !== 'playing' && view.lastHandScores && (
-        <Modal title={view.phase === 'gameOver' ? t('pisti.gameOver') : t('pisti.handOver', { n: view.handNo })}>
-          {view.phase === 'gameOver' && view.winnerSide !== null && (
-            <p className={`result ${view.winnerSide === mySide ? 'result--win' : 'result--lose'}`}>
-              {view.winnerSide === mySide ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: sideLabel(view.winnerSide) })}
-            </p>
-          )}
+        <Modal
+          title={
+            view.phase !== 'gameOver' ? (
+              t('pisti.handOver', { n: view.handNo })
+            ) : view.winnerSide === null ? (
+              t('pisti.gameOver')
+            ) : (
+              <span className={`result--${view.winnerSide === mySide ? 'win' : 'lose'}`}>
+                {view.winnerSide === mySide ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: sideLabel(view.winnerSide) })}
+              </span>
+            )
+          }
+        >
           <table className="scoretable">
             <thead>
               <tr>

@@ -824,3 +824,132 @@
   .pisti.pisti .scorechip__val { font: 900 15px/1 system-ui, sans-serif; color: #ffe08a; }
   .pisti.pisti:not(.batak):not(.poker) .gbar__target { justify-content: center; color: #cfe0d4; }
 }
+
+/* Yerdekileri alan kart: yesil isilti */
+.pisti--duz .hand__card.is-capture:not(.is-selected)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9% / 6.4%;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px #a6f57f, 0 0 18px 3px rgba(143, 227, 107, 0.9);
+  animation: capture-glow 1.1s ease-in-out infinite alternate;
+}
+@keyframes capture-glow {
+  from { opacity: 0.55; }
+}
+
+/* =====================================================================
+   Pisti duzeni (Batak ve Poker haric): ust uste binen hicbir sey yok.
+   - ustte rakip, kagitlari kartinin hemen altinda
+   - ortada deste + yerdeki kagitlar, sagda "PISTI" ve "Sira sende" yazilari
+   - elimin ustunde tek satir yonlendirme
+   - solda kendi kartim + bot + cay + aldiklarim, sagda puan kutusu
+   ===================================================================== */
+.pile__count { display: none; }
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .pisti--duz.pisti--duz.pisti--duz {
+    overflow: clip;
+    --pcw: clamp(44px, min(calc(var(--gh) * 0.2), calc((var(--y1) - var(--y0) - 20px) / 1.4)), 150px);
+    --hcw: clamp(62px, calc(var(--gh) * 0.225), 170px);
+    --handh: calc(var(--hcw) * 1.4 + 24px);
+    --opw: clamp(17px, calc(var(--gh) * 0.052), 34px); /* rakibin kapali kagitlari */
+    --y0: calc(56px + var(--opw) * 1.4 + var(--game-safe-top));
+    --y1: calc(var(--gh) - var(--handh) - 30px - var(--game-safe-bottom));
+    --midy: calc((var(--y0) + var(--y1)) / 2 - var(--rim));
+  }
+  .pisti--duz.pisti--duz.pisti--duz .seat--top { top: calc(4px + var(--game-safe-top)); gap: 3px; }
+  .pisti--duz.pisti--duz .seat--top .plate { padding-block: 3px; }
+  .pisti--duz.pisti--duz .seat--top .avatar--turn::before { top: -4px; }
+  .pisti--duz .seat--top .seat__hand { height: calc(var(--opw) * 1.4); }
+  .pisti--duz .seat--top .seat__card { width: var(--opw); margin-left: calc(var(--opw) * -0.3); }
+  .pisti--duz .seat--top .seat__card:first-child { margin-left: 0; }
+  .pisti--duz .seat--top .won { width: var(--opw); height: calc(var(--opw) * 1.4); }
+  .pisti--duz .seat__row { gap: 14px; min-height: 0; }
+  .pisti--duz .won--empty { display: none; }
+
+  /* Orta: deste solda, yerdekiler tam ortada; ustlerinde kac kagit oldugu */
+  .pisti--duz.pisti--duz .deck { left: calc(50% - var(--pcw) * 2); }
+  .pisti--duz .deck:not(:has(.deck__count))::before { content: none; }
+  .pisti--duz .pile__count {
+    position: absolute;
+    z-index: 12;
+    top: 6px;
+    right: -28px;
+    display: block;
+    min-width: 28px;
+    padding: 3px 7px;
+    border-radius: 99px;
+    background: #12291f;
+    border: 1.5px solid #ffe08a;
+    color: #ffe08a;
+    font-size: 13px;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  /* Kutlama ve "Sira sende": yerdeki kagitlarin saginda, kartlari ortmez */
+  .pisti--duz.pisti--duz .banner { top: var(--midy); left: calc(50% + var(--pcw) * 0.75 + 12px); margin-top: -28px; padding: 8px 16px; transform: none; animation-name: banner-side; animation-duration: 1.9s; }
+  .pisti--duz .banner strong { font-size: clamp(20px, calc(var(--gh) * 0.07), 40px); }
+  .pisti--duz .banner__rays { width: 230px; height: 230px; margin: -115px 0 0 -115px; }
+  html:has(#root .pisti--duz) .turntoast { top: calc((var(--gh) - var(--gh) * 0.3) / 2 - 20px); left: calc(50% + var(--gh) * 0.15 + 100px); }
+  html:has(#root .pisti--duz .banner) .turntoast { display: none; }
+
+  /* Benim satirim */
+  .pisti--duz.pisti--duz.pisti--duz > .me { position: relative; padding-bottom: var(--game-safe-bottom); }
+  .pisti--duz.pisti--duz.pisti--duz .me__info { display: contents; }
+  .pisti--duz.pisti--duz .me__info > * { pointer-events: auto; }
+  .pisti--duz.pisti--duz.pisti--duz .me__hint {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    bottom: calc(100% + 2px);
+    transform: translateX(-50%);
+    max-width: 60%;
+    padding: 3px 14px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+  .pisti--duz.pisti--duz .me__info .plate {
+    position: absolute;
+    left: calc(var(--edge) + var(--game-safe-left));
+    bottom: calc(80px + var(--game-safe-bottom));
+    max-width: 150px;
+  }
+  .pisti--duz.pisti--duz .me__info .autopilot { position: absolute; left: calc(var(--edge) + var(--game-safe-left)); bottom: calc(36px + var(--game-safe-bottom)); }
+  .pisti--duz .me__info .autopilot__btn { width: 66px; height: 40px; padding: 2px; align-content: center; }
+  .pisti--duz .me__info .autopilot__btn small { font-size: 9.5px; }
+  .pisti--duz .me__info .tea { position: absolute; left: calc(var(--edge) + 72px + var(--game-safe-left)); bottom: calc(36px + var(--game-safe-bottom)); }
+  .pisti--duz .me__info .won { position: absolute; left: calc(var(--edge) + 112px + var(--game-safe-left)); bottom: calc(38px + var(--game-safe-bottom)); }
+  html:has(#root .pisti--duz) .signal { bottom: calc(10px + var(--game-safe-bottom)); left: calc(18px + var(--game-safe-left)); right: auto; padding: 3px 6px; }
+
+  .pisti--duz.pisti--duz.pisti--duz .hand { padding-top: 4px; }
+  .pisti--duz .hand__card.is-selected { z-index: 3; transform: translateY(calc(var(--lift) - 18px)) rotate(var(--rot)); }
+
+  /* Puan kutusu: sag alt kose */
+  .pisti--duz.pisti--duz.pisti--duz.pisti--duz .gbar__scores { left: auto; right: calc(var(--edge) + var(--game-safe-right)); width: clamp(124px, calc(var(--gw) * 0.18), 190px); }
+  /* Yan oyuncularin aldigi kagitlar: kartlarinin masaya bakan yaninda */
+  .pisti--duz.pisti--duz :is(.seat--left, .seat--right) .seat__row { position: absolute; top: 14px; }
+  .pisti--duz.pisti--duz .seat--left .seat__row { left: calc(100% + 8px); }
+  .pisti--duz.pisti--duz .seat--right .seat__row { right: calc(100% + 14px); }
+
+  /* El sonu tablosu: toplam satiri kaydirmadan gorunur */
+  .pisti--duz .modal .scoretable { margin: 0; font-size: clamp(12px, calc(var(--gh) * 0.036), 15px); }
+  .pisti--duz .modal .scoretable :is(th, td) { padding-block: clamp(1px, calc(var(--gh) * 0.0055), 6px); line-height: 1.2; }
+}
+@keyframes banner-side {
+  0% { transform: scale(0.3); opacity: 0; }
+  12% { transform: scale(1.15); opacity: 1; }
+  22% { transform: scale(1); }
+  85% { opacity: 1; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+/* Telefon: el sonu penceresinin alt dugmesi ince, tablo tam gorunsun */
+@media (orientation: landscape) and (max-height: 600px),
+       (orientation: portrait) and (max-width: 600px) {
+  .pisti--duz .modal:has(.scoretable) .modal__actions .btn { min-height: 38px; padding-block: 6px; }
+  .pisti--duz .modal:has(.scoretable) .modal__box > .modal__actions { margin-top: 4px; padding: 6px 18px 10px; }
+  .pisti--duz .modal:has(.scoretable) .modal__head { padding-block: 6px 2px; min-height: 0; margin-bottom: 0; }
+}
