@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { EmojiText } from './Emoji';
+import { useSpectating } from '../online/spectating';
 const COLORS = ['#f6d36b', '#ff7a59', '#3ddc84', '#5aa2ff', '#c58cff', '#ffffff'];
 
 /** Ekrana yagan konfeti (birkac saniye sonra kendiliginden kaybolur). */
@@ -68,6 +69,7 @@ export function CountUp({ to, ms = 1200, format = (v: number) => String(v) }: { 
 /** Bota karsi oyunlarda: oyun bittiginde konfeti + buyuk yazi (1,8 sn), sonra skor penceresi gorunur. */
 export function WinFx({ win, text }: { win: boolean; text?: string }) {
   const { t } = useTranslation();
+  const watching = useSpectating();
   const [big, setBig] = useState(true);
   useEffect(() => {
     const id = window.setTimeout(() => setBig(false), 1800);
@@ -75,8 +77,8 @@ export function WinFx({ win, text }: { win: boolean; text?: string }) {
   }, []);
   return (
     <>
-      {win && <Confetti />}
-      {big && (
+      {(win || watching) && <Confetti />}
+      {big && !watching && (
         <div className={`bigmoment ${win ? 'is-win' : 'is-lose'}`} aria-hidden="true">
           <span><EmojiText text={text ?? (win ? `🏆 ${t('fx.youWon')}` : t('fx.nextTime'))} /></span>
         </div>

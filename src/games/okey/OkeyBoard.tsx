@@ -13,6 +13,7 @@ import { TileView } from './TileView';
 import { useDoubleTap } from './doubleTap';
 import './okey.css';
 import { BigMoment, useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useSpectating } from '../../online/spectating';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 import { DealFx } from '../../ui/DealFx';
@@ -56,6 +57,7 @@ export interface OkeyBoardProps {
 }
 
 export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDiscard, onFinish, onShow, onNextHand, onRestart, onExit, leaveText, autopilot, endNote }: OkeyBoardProps) {
+  const watching = useSpectating();
   const { t, i18n } = useTranslation();
   const ME = me;
   const config = state.config;
@@ -124,7 +126,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
     setMoment({ k: Date.now(), text: k === 'okey' ? t('fx.okeyFinish') : k === 'pairs' ? t('fx.pairsFinish') : t('fx.pairsOkeyFinish') });
   }, [finishKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const myTurn = state.turn === ME && (state.phase === 'draw' || state.phase === 'discard') && !busy;
+  const myTurn = !watching && state.turn === ME && (state.phase === 'draw' || state.phase === 'discard') && !busy;
   const canDraw = myTurn && state.phase === 'draw';
   const canDiscard = myTurn && state.phase === 'discard';
   const leftTop = takeableDiscard(state, ME);
@@ -210,7 +212,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
 
   const status = (() => {
     if (state.phase === 'handOver' || state.phase === 'gameOver') return '';
-    if (state.turn !== ME) return t('okey.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
+    if (state.turn !== ME || watching) return t('okey.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
     if (state.phase === 'draw') return t('okey.drawHint') + (secondsLeft !== null ? ` · ${secondsLeft} ${t('online.sec')}` : '');
     if (anyFinish) return t('okey.canFinish');
     return selected ? t('okey.discardHint2') : t('okey.discardHint');
@@ -425,7 +427,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
       {ended && result && resultShown === state.handNo && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME ? 'result--win' : 'result--lose'}`}>
-            {result.winner === null ? t('okey.drawHand') : result.winner === ME ? <EmojiText text={t('okey.youFinished')} /> : t('okey.finishedBy', { name: names[result.winner] })}
+            {result.winner === null ? t('okey.drawHand') : result.winner === ME && !watching ? <EmojiText text={t('okey.youFinished')} /> : t('okey.finishedBy', { name: names[result.winner] })}
           </p>
           {result.kind !== 'draw' && <p className="okind">{t(`okey.kind.${result.kind}`)}</p>}
           {canak && result.renk && <p className="okind okind--renk"><Emo e="🌈" /> {t('canak.renk')}</p>}
@@ -449,7 +451,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
             </tbody>
           </table>
           {state.phase === 'gameOver' && state.winner !== null && (
-            <p className={`result ${state.winner === ME ? 'result--win' : 'result--lose'}`}>{state.winner === ME ? <EmojiText text={t('okey.youWonGame')} /> : t('okey.wonGame', { name: names[state.winner] })}</p>
+            <p className={`result ${state.winner === ME ? 'result--win' : 'result--lose'}`}>{state.winner === ME && !watching ? <EmojiText text={t('okey.youWonGame')} /> : t('okey.wonGame', { name: names[state.winner] })}</p>
           )}
           {state.phase === 'gameOver' && endNote}
           <div className="modal__actions">
@@ -501,7 +503,7 @@ export function OkeyBoard({ state, me, names, bots, deadline, busy, onDraw, onDi
 
       {confirmExit && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setConfirmExit(false)}>
-          <p>{leaveText ?? t('pisti.leaveText')}</p>
+          {!watching && <p>{leaveText ?? t('pisti.leaveText')}</p>}
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setConfirmExit(false)}>
               {t('common.cancel')}

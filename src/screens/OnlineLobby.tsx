@@ -14,6 +14,8 @@ import { ChatPanel } from '../social/ChatPanel';
 import { RoomOverlay } from '../online/RoomOverlay';
 import { SpectatorToggle } from '../online/SpectatorToggle';
 import { EndCard } from '../online/EndCard';
+import { SpectatingContext } from '../online/spectating';
+import { findMyTable } from '../online/resume';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Flag } from '../ui/Flag';
 import type { Nav } from '../App';
@@ -85,6 +87,8 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const social = useSocial();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Baska bir masada oyunu suruyor: sunucu ikinci masaya izin vermez, donus dugmesi gosterilir. */
+  const [seated, setSeated] = useState(false);
   const [create, setCreate] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
   const [teams, setTeams] = useState(true);
@@ -167,6 +171,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
     return (
       <RoomScreen
         game={sg}
+        nav={nav}
         roomId={watch.roomId}
         spectator
         handOf={watch.handOf}
@@ -182,6 +187,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
       <RoomScreen
         key={roomId}
         game={sg}
+        nav={nav}
         roomId={roomId}
         joinName={name}
         onRematch={(id) => setRoomId(id)}
@@ -195,11 +201,15 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     setError(null);
+    setSeated(false);
     try {
       await fn();
     } catch (e: any) {
       const m = String(e?.message ?? '');
-      setError(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
+      if (m === 'table:playing') {
+        setCreate(false);
+        setSeated(true);
+      } else setError(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
       if (m.startsWith('salon:')) prof?.refresh();
     } finally {
       setBusy(false);
@@ -339,6 +349,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
                   <strong>{t('online.showTables')}</strong>
                 </button>
               )}
+              {seated && <SeatedNote nav={nav} />}
               {error && <p className="net-error-inline">{error}</p>}
               {salonBlock && <p className="net-error-inline">{t(`salon.denied.${salonBlock}`)}</p>}
               {salonBlock === 'chips' && <ReliefCard />}
@@ -484,7 +495,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
                     <strong>{t('online.private')}</strong>
                     <small>{t('online.privateHint')}</small>
                   </span>
-                  <input type="checkbox" role="switch" checked={priv} onChange={(e) => setPriv(e.target.checked)} />
+                  <input type="checkbox" role="switch" checked={priv} onChange={(e) => (setPriv(e.target.checked), setAllowSpec(!e.target.checked))} />
                 </label>
                 {priv && <input className="textin" required inputMode="numeric" maxLength={8} value={password} onChange={(e) => setPassword(e.target.value.replace(/\D/g, ''))} placeholder={t('online.passwordPh')} />}
                 <label className="switchrow">
@@ -1000,8 +1011,24 @@ function isFull(r: RoomWithSeats) {
   return r.status !== 'waiting' || r.room_seats.filter((s) => s.user_id || s.is_bot).length >= r.seats;
 }
 
+/** "Baska bir masada oyunun suruyor" + o masaya donus dugmesi. */
+function SeatedNote({ nav }: { nav?: Nav }) {
+  const { t } = useTranslation();
+  return (
+    <p className="net-error-inline seatednote">
+      <span>{t('online.seated')}</span>
+      {nav && (
+        <button className="btn btn--sm" onClick={() => findMyTable().then((m) => m && nav({ name: 'online', game: m.game, roomId: m.roomId }))}>
+          {t('online.resumeBtn')}
+        </button>
+      )}
+    </p>
+  );
+}
+
 function RoomScreen({
-  game,
+  game: lobbyGame,
+  nav,
   roomId,
   onLeave: leaveTo,
   onRematch,
@@ -1010,6 +1037,7 @@ function RoomScreen({
   joinName,
 }: {
   game: GameId;
+  nav?: Nav;
   roomId: string;
   onLeave: (salon?: string | null, mode?: string | null) => void;
   onRematch?: (id: string) => void;
@@ -1019,6 +1047,8 @@ function RoomScreen({
 }) {
   const { t, i18n } = useTranslation();
   const live0 = useRoom(roomId);
+  // Davetle acilan masa baska bir oyunun olabilir: oyunu masanin kendisi soyler
+  const game = (live0.room?.game as GameId | undefined) ?? lobbyGame;
   const salonRef = useRef<string | null>(null);
   const modeRef = useRef<string | null>(null);
   if (live0.room?.salon) salonRef.current = live0.room.salon;
@@ -1026,6 +1056,7 @@ function RoomScreen({
   const onLeave = () => leaveTo(salonRef.current, modeRef.current);
   // Davetle (ya da baglantiyla) gelen oyuncu masada degilse otomatik oturur
   const [joinErr, setJoinErr] = useState<string | null>(null);
+  const [seated, setSeated] = useState(false);
   const tried = useRef(false);
   useEffect(() => {
     if (spectator || tried.current || !live0.room || !live0.userId) return;
@@ -1033,13 +1064,22 @@ function RoomScreen({
     tried.current = true;
     callGame('join', { roomId, name: joinName ?? savedName() }).catch((e: any) => {
       const m = String(e?.message ?? '');
-      setJoinErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : m.includes('password') ? t('online.inviteExpired') : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
+      if (m === 'table:playing') setSeated(true);
+      else setJoinErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : m.includes('password') ? t('online.inviteExpired') : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
     });
   }, [live0.room, live0.seats, live0.userId]); // eslint-disable-line react-hooks/exhaustive-deps
   const social = useSocial();
   useEffect(() => {
     social?.setWhere(`room:${roomId}:${game}`);
-  }, [roomId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [roomId, game]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Izleyicide hamle dugmeleri gizlenir (platform.css: html[data-watching])
+  useEffect(() => {
+    if (!spectator) return;
+    document.documentElement.dataset.watching = '1';
+    return () => {
+      delete document.documentElement.dataset.watching;
+    };
+  }, [spectator]);
   // Izleyici: eli izlenen oyuncunun koltugundan (yoksa 0) bakar; hamle yapamaz
   const live = useMemo(() => {
     if (!spectator) return live0;
@@ -1052,6 +1092,18 @@ function RoomScreen({
     return () => window.clearInterval(id);
   }, []);
 
+  if (seated)
+    return (
+      <>
+        <GameOrientation active />
+        <main className="home">
+          <SeatedNote nav={nav} />
+          <button className="btn btn--ghost" onClick={onLeave}>
+            {t('online.backToLobby')}
+          </button>
+        </main>
+      </>
+    );
   if (live.gone || joinErr) {
     return (
       <>
@@ -1079,6 +1131,7 @@ function RoomScreen({
 
   if ((live.room.status === 'playing' || live.room.status === 'finished') && live.pub) {
     return (
+      <SpectatingContext.Provider value={spectator}>
       <Suspense fallback={null}>
         <GameOrientation active />
         <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
@@ -1093,6 +1146,7 @@ function RoomScreen({
         {game === 'satranc' && <SatrancOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'rulet' && <RuletOnline live={live as any} roomId={roomId} onExit={onLeave} />}
       </Suspense>
+      </SpectatingContext.Provider>
     );
   }
 

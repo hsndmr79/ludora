@@ -58,13 +58,20 @@ export function saveName(n: string) {
  * Misafir oturumu: Pi entegrasyonundan once test icin anonim giris.
  * (Pi Browser'a gecince yerini Pi ile giris alacak.)
  */
+let signingIn: Promise<string> | null = null;
 export async function ensureSession(): Promise<string> {
   if (!supabase) throw new Error('online disabled');
   const { data } = await supabase.auth.getSession();
   if (data.session) return data.session.user.id;
-  const { data: d2, error } = await supabase.auth.signInAnonymously();
-  if (error || !d2.user) throw error ?? new Error('auth failed');
-  return d2.user.id;
+  // Ilk acilista birkac istek ayni anda gelir: hepsi tek misafir hesabini beklesin (yoksa her biri ayri hesap acar)
+  signingIn ??= supabase.auth
+    .signInAnonymously()
+    .then(({ data: d2, error }) => {
+      if (error || !d2.user) throw error ?? new Error('auth failed');
+      return d2.user.id;
+    })
+    .finally(() => (signingIn = null));
+  return signingIn;
 }
 
 export class GameApiError extends Error {

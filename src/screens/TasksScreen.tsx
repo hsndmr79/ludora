@@ -2,7 +2,7 @@
 // Ana sayfanin ust menusunden acilir (shell/TopMenu).
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { callGame, onlineAvailable, supabase } from '../net/supabase';
+import { callGame, onlineAvailable } from '../net/supabase';
 import { useProfile } from '../net/profile';
 import { useSocial } from '../net/social';
 import { ScreenHeader } from '../ui/ScreenHeader';
@@ -36,15 +36,9 @@ export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: 
     callGame<TasksResp>('tasks', {})
       .then(setTasks)
       .catch(() => {});
-    const d = new Date();
-    const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    supabase
-      ?.from('profiles')
-      .select('id,name,nickname,avatar,photo_url,photo_ok')
-      .eq('birthday', mmdd)
-      .order('last_seen', { ascending: false })
-      .limit(12)
-      .then(({ data }) => setBdays(data ?? []));
+    callGame<{ players: { id: string; name: string; avatar: string; photoUrl?: string | null }[] }>('birthdaysToday', {})
+      .then((r) => setBdays(r.players))
+      .catch(() => {});
   }, [prof?.profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!onlineAvailable)
@@ -82,8 +76,8 @@ export default function TasksScreen({ onExit, nav }: { onExit: () => void; nav: 
           <div className="bdays__row">
             {bdays.map((b) => (
               <button key={b.id} className="bdays__item" onClick={() => social?.openCard(b.id)}>
-                <UserAvatar avatar={b.avatar} photoUrl={b.photo_ok ? b.photo_url : null} size={48} />
-                <span>{b.nickname ?? b.name}</span>
+                <UserAvatar avatar={b.avatar} photoUrl={b.photoUrl ?? null} size={48} />
+                <span>{b.name}</span>
               </button>
             ))}
           </div>

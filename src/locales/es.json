@@ -428,7 +428,9 @@
     "invitedMany": "Invitaciones enviadas a {{n}} jugadores",
     "inviteSelected": "Invitar seleccionados ({{n}})",
     "inviteAll": "Invitar a todos ({{n}})",
-    "invitesOff": "invitaciones desactivadas"
+    "invitesOff": "invitaciones desactivadas",
+    "seated": "Tienes una partida en curso en otra mesa.",
+    "resumeBtn": "Volver a tu mesa"
   },
   "profile": {
     "title": "Perfil",
@@ -793,7 +795,8 @@
     "official": "Anuncio oficial",
     "system": "Notificación",
     "supportReply": "Respuesta de soporte: {{topic}}",
-    "noFriends": "Añade amigos primero para enviar mensajes."
+    "noFriends": "Añade amigos primero para enviar mensajes.",
+    "vipItem": "Tu regalo VIP: {{name}} (31 días)"
   },
   "invite": {
     "how": "Comparte tu código de invitación. Cuando tu amigo lo use en su primer inicio de sesión y complete 5 partidas, tú recibes 2.000 fichas + 5 gemas y ellos reciben 2.000 fichas (hasta 20 recompensas de invitación al mes).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "¡Metiste la 8!",
     "youEightLost": "¡Metiste la 8 ilegalmente!",
     "youAgain": "Vuelves a tirar",
-    "shotCancel": "Suelta arriba del todo para cancelar"
+    "shotCancel": "Suelta arriba del todo para cancelar",
+    "eightBall": "Bola 8"
   },
   "rulet": {
     "balance": "Saldo",

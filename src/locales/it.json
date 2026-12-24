@@ -428,7 +428,9 @@
     "invitedMany": "Inviti inviati a {{n}} giocatori",
     "inviteSelected": "Invita selezionati ({{n}})",
     "inviteAll": "Invita tutti ({{n}})",
-    "invitesOff": "inviti disattivati"
+    "invitesOff": "inviti disattivati",
+    "seated": "Hai una partita in corso a un altro tavolo.",
+    "resumeBtn": "Torna al tuo tavolo"
   },
   "profile": {
     "title": "Profilo",
@@ -793,7 +795,8 @@
     "official": "Annuncio ufficiale",
     "system": "Notifica",
     "supportReply": "Risposta dell'assistenza: {{topic}}",
-    "noFriends": "Aggiungi prima degli amici per inviare messaggi."
+    "noFriends": "Aggiungi prima degli amici per inviare messaggi.",
+    "vipItem": "Il tuo regalo VIP: {{name}} (31 giorni)"
   },
   "invite": {
     "how": "Condividi il tuo codice d'invito. Quando un tuo amico lo usa al primo accesso e completa 5 partite, tu ricevi 2.000 chip + 5 gemme e lui riceve 2.000 chip (fino a 20 ricompense d'invito al mese).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "Hai imbucato l'8!",
     "youEightLost": "Hai imbucato l'8 in modo irregolare!",
     "youAgain": "Tiri di nuovo",
-    "shotCancel": "Rilascia in cima per annullare"
+    "shotCancel": "Rilascia in cima per annullare",
+    "eightBall": "Palla 8"
   },
   "rulet": {
     "balance": "Saldo",

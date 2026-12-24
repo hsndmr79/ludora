@@ -428,7 +428,9 @@
     "invitedMany": "Jemputan dihantar kepada {{n}} pemain",
     "inviteSelected": "Jemput Dipilih ({{n}})",
     "inviteAll": "Jemput Semua ({{n}})",
-    "invitesOff": "jemputan ditutup"
+    "invitesOff": "jemputan ditutup",
+    "seated": "Permainan anda masih berjalan di meja lain.",
+    "resumeBtn": "Kembali ke meja anda"
   },
   "profile": {
     "title": "Profil",
@@ -793,7 +795,8 @@
     "official": "Pengumuman rasmi",
     "system": "Pemberitahuan",
     "supportReply": "Balasan sokongan: {{topic}}",
-    "noFriends": "Tambah rakan dahulu untuk menghantar mesej."
+    "noFriends": "Tambah rakan dahulu untuk menghantar mesej.",
+    "vipItem": "Hadiah VIP anda: {{name}} (31 hari)"
   },
   "invite": {
     "how": "Kongsi kod jemputan anda. Apabila rakan anda menggunakannya pada log masuk pertama dan melengkapkan 5 permainan, anda mendapat 2,000 cip + 5 permata dan mereka mendapat 2,000 cip (sehingga 20 ganjaran jemputan sebulan).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "Anda memasukkan bola 8!",
     "youEightLost": "Anda memasukkan bola 8 secara salah!",
     "youAgain": "Anda menembak semula",
-    "shotCancel": "Lepaskan di paling atas untuk batal"
+    "shotCancel": "Lepaskan di paling atas untuk batal",
+    "eightBall": "8 Bola"
   },
   "rulet": {
     "balance": "Baki",

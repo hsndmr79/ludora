@@ -428,7 +428,9 @@
     "invitedMany": "Naipadala ang mga imbitasyon sa {{n}} na manlalaro",
     "inviteSelected": "Imbitahan ang mga Napili ({{n}})",
     "inviteAll": "Imbitahan Lahat ({{n}})",
-    "invitesOff": "nakapatay ang imbitasyon"
+    "invitesOff": "nakapatay ang imbitasyon",
+    "seated": "May laro ka pang nagaganap sa ibang mesa.",
+    "resumeBtn": "Bumalik sa mesa mo"
   },
   "profile": {
     "title": "Profile",
@@ -793,7 +795,8 @@
     "official": "Opisyal na anunsyo",
     "system": "Notipikasyon",
     "supportReply": "Sagot ng suporta: {{topic}}",
-    "noFriends": "Magdagdag muna ng mga kaibigan para magpadala ng mga mensahe."
+    "noFriends": "Magdagdag muna ng mga kaibigan para magpadala ng mga mensahe.",
+    "vipItem": "Regalo mo sa VIP: {{name}} (31 araw)"
   },
   "invite": {
     "how": "Ibahagi ang iyong invite code. Kapag ginamit ito ng iyong kaibigan sa unang pag-sign in at nakumpleto ang 5 laro, makakakuha ka ng 2,000 chips + 5 gems at sila ay makakakuha ng 2,000 chips (hanggang sa 20 gantimpala ng pag-imbita bawat buwan).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "Naipasok mo ang 8!",
     "youEightLost": "Iligal mong naipasok ang 8!",
     "youAgain": "Ikaw ulit ang titira",
-    "shotCancel": "Bitawan sa pinakataas para kanselahin"
+    "shotCancel": "Bitawan sa pinakataas para kanselahin",
+    "eightBall": "8-Ball"
   },
   "rulet": {
     "balance": "Balanse",

@@ -428,7 +428,9 @@
     "invitedMany": "Invitations envoyées à {{n}} joueurs",
     "inviteSelected": "Inviter la sélection ({{n}})",
     "inviteAll": "Tout inviter ({{n}})",
-    "invitesOff": "invitations désactivées"
+    "invitesOff": "invitations désactivées",
+    "seated": "Tu as une partie en cours à une autre table.",
+    "resumeBtn": "Retour à ta table"
   },
   "profile": {
     "title": "Profil",
@@ -793,7 +795,8 @@
     "official": "Annonce officielle",
     "system": "Notification",
     "supportReply": "Réponse du support : {{topic}}",
-    "noFriends": "Ajoute d'abord des amis pour envoyer des messages."
+    "noFriends": "Ajoute d'abord des amis pour envoyer des messages.",
+    "vipItem": "Ton cadeau VIP : {{name}} (31 jours)"
   },
   "invite": {
     "how": "Partage ton code d'invitation. Lorsque ton ami l'utilise lors de sa première connexion et termine 5 parties, tu reçois 2 000 jetons + 5 diamants et il reçoit 2 000 jetons (jusqu'à 20 récompenses d'invitation par mois).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "Vous avez empoché le 8 !",
     "youEightLost": "Vous avez empoché le 8 de manière irrégulière !",
     "youAgain": "Vous rejouez",
-    "shotCancel": "Relâchez tout en haut pour annuler"
+    "shotCancel": "Relâchez tout en haut pour annuler",
+    "eightBall": "Jeu de la 8"
   },
   "rulet": {
     "balance": "Solde",

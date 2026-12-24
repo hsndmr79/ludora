@@ -38,8 +38,8 @@ export function EndCard({ room, seats, userId, onLeave, onRematch, why }: Props)
   const [err, setErr] = useState<string | null>(null);
   const [added, setAdded] = useState<Set<string>>(new Set());
   const won = seat >= 0 && result.winners.includes(seat);
-  // Beraberligi olan tek oyun satranc: kazanan yoksa berabere
-  const draw = room.game === 'satranc' && !result.winners.length;
+  // Kazanan yoksa berabere (satranc, esit puanla biten rulet)
+  const draw = !!result.draw || !result.winners.length;
   const title = won ? t('fx.youWon') : draw ? t('satranc.draw') : t('fx.nextTime');
   const forfeit = result.forfeit != null;
   const summary = useSummary(room, seat);

@@ -241,3 +241,6 @@ export function payouts(stake: number, seats: number, winners: number[], rakeRat
   const prize = winners.length ? Math.floor((pot - rake) / winners.length) : 0;
   return { pot, rake, prize };
 }
+
+/** Gunun turnuvasinda sampiyonun kazandigi cip. */
+export const DAILY_PRIZE = 5000;

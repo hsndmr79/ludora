@@ -428,7 +428,9 @@
     "invitedMany": "已向 {{n}} 位玩家发送邀请",
     "inviteSelected": "邀请所选 ({{n}})",
     "inviteAll": "邀请全部 ({{n}})",
-    "invitesOff": "已关闭邀请"
+    "invitesOff": "已关闭邀请",
+    "seated": "你在另一张桌子上还有进行中的对局。",
+    "resumeBtn": "返回你的桌子"
   },
   "profile": {
     "title": "个人资料",
@@ -793,7 +795,8 @@
     "official": "官方公告",
     "system": "系统通知",
     "supportReply": "客服回复：{{topic}}",
-    "noFriends": "请先添加好友才能发送消息。"
+    "noFriends": "请先添加好友才能发送消息。",
+    "vipItem": "你的VIP礼物：{{name}}（31天）"
   },
   "invite": {
     "how": "分享你的邀请码。当好友在首次登录时使用该邀请码并完成 5 场游戏，你将获得 2,000 筹码 + 5 颗钻石，他们也将获得 2,000 筹码（每月最多可获得 20 次邀请奖励）。",
@@ -2193,7 +2196,8 @@
     "youEightIn": "你打进了 8 号球！",
     "youEightLost": "你违规打进了 8 号球！",
     "youAgain": "你再次击球",
-    "shotCancel": "在最上方松开即可取消"
+    "shotCancel": "在最上方松开即可取消",
+    "eightBall": "8号球"
   },
   "rulet": {
     "balance": "余额",

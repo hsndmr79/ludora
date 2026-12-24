@@ -28,6 +28,7 @@ import { BugButton } from './debug/BugButton';
 import { ErrorBoundary } from './debug/ErrorBoundary';
 import { setScreen } from './debug/trail';
 import { GameOrientation } from './ui/GameOrientation';
+import { findMyTable } from './online/resume';
 
 // Her oyun ve buyuk ekran ayri yuklenir (ilk acilis hizli olsun).
 const PistiGame = lazy(() => import('./games/pisti/PistiGame'));
@@ -241,6 +242,17 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     };
   }, [back, t]);
 
+  // Acilista: yarim kalan oyunu varsa (sayfa yenilendi, uygulama kapandi) dogrudan masasina doner
+  const resumed = useRef(false);
+  const canResume = onlineAvailable && !!prof?.profile?.termsAt && !prof.blocked;
+  useEffect(() => {
+    if (!canResume || resumed.current) return;
+    resumed.current = true;
+    void findMyTable().then((m) => {
+      if (m && stackRef.current.length === 1) nav({ name: 'online', game: m.game, roomId: m.roomId });
+    });
+  }, [canResume, nav]);
+
   const tab = TAB_OF[route.name];
   const inGame = [...GAME_BOARDS, 'online'].includes(route.name);
   // Acilis ekrani dahil butun uygulama yatay: telefonda yon kilitlenir, kilit yoksa ekran dondurulur
@@ -290,7 +302,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'clubs' && <ClubsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'tournaments' && <TournamentsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'admin' && <AdminScreen onExit={back} />}
-        {route.name === 'online' && <OnlineLobby game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} quick={route.quick} nav={nav} />}
+        {route.name === 'online' && <OnlineLobby key={`${stack.length}:${route.game}:${route.roomId ?? ''}:${route.spectate?.roomId ?? ''}`} game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} quick={route.quick} nav={nav} />}
         {onlineAvailable && <PlayChest active={inGame} />}
         {route.name === 'okey101' && <Okey101Game config={route.config} onExit={back} />}
         {route.name === 'batak' && <BatakGame config={route.config} onExit={back} />}

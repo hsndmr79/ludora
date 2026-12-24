@@ -428,7 +428,9 @@
     "invitedMany": "Undangan terkirim ke {{n}} pemain",
     "inviteSelected": "Undang yang Dipilih ({{n}})",
     "inviteAll": "Undang Semua ({{n}})",
-    "invitesOff": "undangan mati"
+    "invitesOff": "undangan mati",
+    "seated": "Permainanmu masih berjalan di meja lain.",
+    "resumeBtn": "Kembali ke mejamu"
   },
   "profile": {
     "title": "Profil",
@@ -793,7 +795,8 @@
     "official": "Pengumuman resmi",
     "system": "Notifikasi",
     "supportReply": "Balasan dukungan: {{topic}}",
-    "noFriends": "Tambahkan teman terlebih dahulu untuk mengirim pesan."
+    "noFriends": "Tambahkan teman terlebih dahulu untuk mengirim pesan.",
+    "vipItem": "Hadiah VIP-mu: {{name}} (31 hari)"
   },
   "invite": {
     "how": "Bagikan kode undanganmu. Ketika temanmu menggunakannya saat pertama kali masuk dan menyelesaikan 5 permainan, kamu akan mendapatkan 2.000 cip + 5 permata dan mereka mendapatkan 2.000 cip (hingga 20 hadiah undangan per bulan).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "Kamu memasukkan bola 8!",
     "youEightLost": "Kamu memasukkan bola 8 secara ilegal!",
     "youAgain": "Kamu menembak lagi",
-    "shotCancel": "Lepaskan di paling atas untuk batal"
+    "shotCancel": "Lepaskan di paling atas untuk batal",
+    "eightBall": "8 Bola"
   },
   "rulet": {
     "balance": "Saldo",

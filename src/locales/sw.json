@@ -428,7 +428,9 @@
     "invitedMany": "Mialiko imetumwa kwa wachezaji {{n}}",
     "inviteSelected": "Alika Waliochaguliwa ({{n}})",
     "inviteAll": "Alika Wote ({{n}})",
-    "invitesOff": "mialiko imezimwa"
+    "invitesOff": "mialiko imezimwa",
+    "seated": "Una mchezo unaoendelea kwenye meza nyingine.",
+    "resumeBtn": "Rudi kwenye meza yako"
   },
   "profile": {
     "title": "Wasifu",
@@ -793,7 +795,8 @@
     "official": "Tangazo rasmi",
     "system": "Arifa",
     "supportReply": "Jibu la usaidizi: {{topic}}",
-    "noFriends": "Ongeza marafiki kwanza ili kutuma ujumbe."
+    "noFriends": "Ongeza marafiki kwanza ili kutuma ujumbe.",
+    "vipItem": "Zawadi yako ya VIP: {{name}} (siku 31)"
   },
   "invite": {
     "how": "Shiriki nambari yako ya mwaliko. Rafiki yako anapoitumia wakati wa kuingia kwa mara ya kwanza na kumaliza michezo 5, unapata chipsi 2,000 + vito 5 na wao wanapata chipsi 2,000 (hadi zawadi 20 za mwaliko kwa mwezi).",
@@ -2193,7 +2196,8 @@
     "youEightIn": "Umetumbukiza namba 8!",
     "youEightLost": "Umetumbukiza namba 8 isivyo halali!",
     "youAgain": "Unapiga tena",
-    "shotCancel": "Achia juu kabisa ili kughairi"
+    "shotCancel": "Achia juu kabisa ili kughairi",
+    "eightBall": "Mpira 8"
   },
   "rulet": {
     "balance": "Salio",
