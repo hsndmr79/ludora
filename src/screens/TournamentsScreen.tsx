@@ -217,7 +217,7 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
             <span className="field__label">{t('tour.name')}</span>
             <input className="textin" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
           </label>
-          <div className="seg seg--scroll">
+          <div className="seg tourgames">
             {GAMES.map((g) => (
               <button key={g} className={game === g ? 'is-on' : ''} onClick={() => (setGame(g), setSize(4))}>
                 {t(`games.${g}.name`)}

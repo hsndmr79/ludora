@@ -145,6 +145,9 @@ html.game-landscape-fallback #root .ch {
 .ftable__meta small { font-size: 11.5px; color: var(--cream-dim); }
 .ftable__go { padding: 6px 10px; border-radius: 9px; border: 1px solid rgba(243, 201, 105, 0.6); font-size: 12.5px; font-weight: 800; }
 .ftable__go.is-join { background: linear-gradient(180deg, #ffe08a, #d9a83a); border-color: transparent; color: #2a1a00; }
+/* Turnuva acma: yedi oyun iki satirda, hepsi gorunur */
+.seg.tourgames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 6px; }
+.modal .seg.tourgames button { min-height: 32px; padding: 0 2px; font-size: 12.5px; }
 /* Oyun sonu ozeti */
 .endsum { display: grid; gap: 4px; margin: 8px 0 0; }
 .endsum__best { margin: 0; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 1.3; }

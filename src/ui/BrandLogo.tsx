@@ -55,7 +55,7 @@ export function BrandLogo({ width = 260, className = '', tagline = false }: { wi
   return (
     <div ref={boxRef} className={`brandlogo ${className}`} style={{ width }}>
       <picture>
-        <source srcSet="/ludora-logo.webp" type="image/webp" />
+        <source srcSet="/ludora-logo-640.webp" type="image/webp" />
         <img className="brandlogo__img" src="/ludora-logo.png" alt="Ludora" width={932} height={931} decoding="async" />
       </picture>
       {tagline && (
