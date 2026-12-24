@@ -22,9 +22,11 @@ interface Props {
   userId: string | null;
   onLeave: () => void;
   onRematch: (roomId: string) => void;
+  /** Oyunun neden bittigi (ornegin sah mat) */
+  why?: string | null;
 }
 
-export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
+export function EndCard({ room, seats, userId, onLeave, onRematch, why }: Props) {
   const { t, i18n } = useTranslation();
   const prof = useProfile();
   const social = useSocial();
@@ -35,6 +37,9 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
   const [err, setErr] = useState<string | null>(null);
   const [added, setAdded] = useState<Set<string>>(new Set());
   const won = seat >= 0 && result.winners.includes(seat);
+  // Beraberligi olan tek oyun satranc: kazanan yoksa berabere
+  const draw = room.game === 'satranc' && !result.winners.length;
+  const title = won ? t('fx.youWon') : draw ? t('satranc.draw') : t('fx.nextTime');
   const forfeit = result.forfeit != null;
 
   useEffect(() => {
@@ -87,7 +92,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
   return (
     <>
       <div className="endcard__veil" onClick={() => setHide(true)} />
-      <section className={`endcard ${won ? 'is-won' : 'is-lost'}`} role="dialog" aria-label={won ? t('fx.youWon') : t('fx.nextTime')}>
+      <section className={`endcard ${won ? 'is-won' : 'is-lost'}`} role="dialog" aria-label={title}>
         <button className="endcard__x" onClick={() => setHide(true)} aria-label={t('common.close')}>
           ✕
         </button>
@@ -95,9 +100,11 @@ export function EndCard({ room, seats, userId, onLeave, onRematch }: Props) {
         <div className="endcard__trophy" aria-hidden="true">
           {won ? <GIcon name="trophy" className="gicon--lg" /> : <Emo e="🎲" className="gicon--lg" />}
         </div>
-        <h2>{won ? t('fx.youWon') : t('fx.nextTime')}</h2>
+        <h2>{title}</h2>
+        {why && !forfeit && <p className="endcard__why">{why}</p>}
+        {result.draw && !!result.stake && <p className="endcard__why">{t('fx.stakeBack')}</p>}
         {forfeit && won && <p className="endcard__why"><Emo e="🏳️" /> {t('online.oppLeft')}</p>}
-        {!!result.stake && (
+        {!!result.stake && !result.draw && (
           <p className={`endcard__chips ${won ? 'is-plus' : 'is-minus'}`}>
             <i className="chipicon" aria-hidden="true" />
             {won ? '+' : '−'}

@@ -9,6 +9,12 @@ describe('elo', () => {
     const [d] = eloDeltas([{ rating: 1000, games: 30, win: true }, { rating: 1400, games: 30, win: false }]);
     expect(d).toBeGreaterThan(20);
   });
+  it('draw: equal players keep their rating, the weaker one gains', () => {
+    expect(eloDeltas([{ rating: 1200, games: 30, win: false, draw: true }, { rating: 1200, games: 30, win: false, draw: true }]).map(Math.abs)).toEqual([0, 0]);
+    const [weak, strong] = eloDeltas([{ rating: 1000, games: 30, win: false, draw: true }, { rating: 1400, games: 30, win: false, draw: true }]);
+    expect(weak).toBeGreaterThan(0);
+    expect(strong).toBeLessThan(0);
+  });
   it('teammates are not opponents', () => {
     const d = eloDeltas([
       { rating: 1200, games: 30, win: true, team: 0 },

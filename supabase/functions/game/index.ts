@@ -224,13 +224,16 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
   const adapter = ADAPTERS[room.game];
   const { data: seats } = await admin.from('room_seats').select('*').eq('room_id', roomId).order('seat');
   const winners: number[] = override?.winners ?? adapter.winners(state);
+  const draw = !override && !!adapter.isDraw?.(state);
   // Baglantisi kopup yerine bot oynayan oyuncu da sonucu alir (bot kazanirsa odul, kaybederse kayip)
   const humans = (seats ?? []).filter((s) => (s.user_id && !s.is_bot) || s.away_user).map((s) => (s.user_id && !s.is_bot ? s : { ...s, user_id: s.away_user }));
   // Model c: masa girisi yok, galibiyete sabit odul. Model a/b: pot (eksi kasa payi) kazananlara.
-  const pay = cfg.economy.model === 'c' ? { pot: 0, rake: 0, prize: cfg.economy.fixedWinPrize } : payouts(room.stake, room.seats, winners, cfg.economy.rake);
+  // Berabere: kasa payi alinmaz, herkes kendi girisini geri alir.
+  const pay = draw ? { pot: 0, rake: 0, prize: 0 } : cfg.economy.model === 'c' ? { pot: 0, rake: 0, prize: cfg.economy.fixedWinPrize } : payouts(room.stake, room.seats, winners, cfg.economy.rake);
   for (const s of humans) {
     const win = winners.includes(s.seat);
     if (win && pay.prize > 0) await admin.rpc('wallet_apply', { p_user: s.user_id, p_chips: pay.prize, p_gems: 0, p_reason: 'win', p_ref: roomId });
+    if (draw && cfg.economy.model !== 'c' && room.stake > 0) await admin.rpc('wallet_apply', { p_user: s.user_id, p_chips: room.stake, p_gems: 0, p_reason: 'draw_refund', p_ref: roomId });
     try {
       await settlePlayer({
         userId: s.user_id,
@@ -251,13 +254,13 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
   if (humans.length >= 2) for (const s of humans) if (winners.includes(s.seat)) await addClubPoint(s.user_id).catch(() => {});
   // Beceri puani: en az iki gercek oyuncu varsa (botlar sayilmaz). Turnuva disi masalarda.
   let elo: Record<string, { r: number; d: number }> | null = null;
-  if (humans.length >= 2 && !room.tournament_id) elo = await rateGame(room, humans, winners).catch((e) => (console.error('elo', e), null));
+  if (humans.length >= 2 && !room.tournament_id) elo = await rateGame(room, humans, winners, draw).catch((e) => (console.error('elo', e), null));
   if (pay.rake) await track(null, 'rake', { amount: pay.rake, salon: room.salon }, room.game);
-  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, model: cfg.economy.model, forfeit: override?.forfeit ?? null, elo } }).eq('id', roomId);
+  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, ...(draw ? { draw: true } : {}), model: cfg.economy.model, forfeit: override?.forfeit ?? null, elo } }).eq('id', roomId);
 }
 
 /** ELO guncellemesi; koltuk -> { yeni puan, degisim } dondurur. */
-async function rateGame(room: any, humans: any[], winners: number[]) {
+async function rateGame(room: any, humans: any[], winners: number[], draw = false) {
   const ids = humans.map((h) => h.user_id);
   const { data } = await admin.from('ratings').select('user_id,rating,games').eq('game', room.game).in('user_id', ids);
   const cur = new Map((data ?? []).map((r) => [r.user_id, r]));
@@ -266,6 +269,7 @@ async function rateGame(room: any, humans: any[], winners: number[]) {
     rating: cur.get(h.user_id)?.rating ?? ELO_START,
     games: cur.get(h.user_id)?.games ?? 0,
     win: winners.includes(h.seat),
+    draw,
     team: teams ? h.seat % 2 : undefined,
   }));
   const deltas = eloDeltas(players);

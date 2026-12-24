@@ -360,6 +360,7 @@
     "leaveTable": "Fi tàbilì sílẹ̀",
     "backToLobby": "Padà sí nú ùgà",
     "leaveText": "Tí o bá fi sílẹ̀, bɔtù kan yóò gba ìjókòó rẹ.",
+    "leaveDuel": "Bí o bá jáde báyìí, o ti pàdánù eré náà àti àwọn chip ìwọlé rẹ.",
     "moveFailed": "A kò lè fi ìgbésẹ̀ ránṣẹ́; a tún tàbilì se.",
     "nextHandSoon": "Ìgbà kejì yóò bẹ̀rẹ̀ láìpẹ́… {{n}}",
     "sec": "ìsẹ́jú àbáyà",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Nínú ṣatàǹṣì èrò ni láti kọlù ọba alakoroso kí o má le sá àsálà (ṣa mat). Ba bọtì díje ní ìpele 3, àwọn olùṣeré méjì lórí ẹ̀rọ kan, tàbí lórí tábìlì lórí ayelujara.",
+      "intro": "Nínú ṣatàǹṣì èrò ni láti kọlù ọba alakoroso kí o má le sá àsálà (ṣa mat).",
       "steps": [
         "Tẹ ẹ̀yà kan láti rí àwọn ìgbésẹ̀ rẹ̀ (àwọn ààmì àti òrúkọ fún ìgbékùn). Tẹ ibi tí o fẹ́ lọ tàbí fa ẹ̀yà náà síbẹ̀.",
         "Ọba: igbese kan ní gbogbo ọ̀nà. Vezir: ìjinnà èyíkéyìí tàbí tààrà. Kale: tààrà. Fil: tààrà. At: ní ìrísí \"L\", fò lórí àwọn ẹ̀yà. Piyon: ìgbésẹ̀ kan síwájú (méjì ní ìgbésẹ̀ àkọ́kọ́), gba ní tààrà.",
@@ -1750,7 +1751,8 @@
     "continue": "Tẹ̀siwájú",
     "toLobby": "Padà sí Lobi",
     "continueGone": "Tábìlì náà kò sí mọ́, ń padà sí lobi.",
-    "noChipsToContinue": "O nílò cíìpù {{n}} láti tẹ̀ síwájú"
+    "noChipsToContinue": "O nílò cíìpù {{n}} láti tẹ̀ síwájú",
+    "stakeBack": "A ti dá àwọn chip ìwọlé rẹ padà"
   },
   "league": {
     "bronze": "Líìgì Bàbà",
@@ -2299,8 +2301,8 @@
     "resign": "Jọ̀wọ́",
     "resignConfirm": "Ṣé o dá a lójú pé o fẹ́ jọ̀wọ́? A ó ka eré náà sí èyí tí ó sọdá.",
     "newGame": "Ere tuntun",
-    "copyPgn": "Dakọ PGN",
-    "copied": "Àwọn ìgbésẹ̀ (PGN) ti di dákọ",
+    "copyPgn": "Da ìgbésẹ̀ kọ",
+    "copied": "A ti da àwọn ìgbésẹ̀ kọ",
     "viewBoard": "Wo gọ̀ọ̀bù",
     "youWon": "O bori!",
     "youLost": "O sọdá",
@@ -2317,9 +2319,9 @@
     },
     "promote": "Mú pọ́ọ̀nù náà lọ sí…",
     "piece": {
-      "Q": "Vezir",
+      "Q": "Ayaba",
       "R": "Kálè",
-      "B": "Fil",
+      "B": "Bíṣọ́ọ̀bù",
       "N": "Ẹṣin",
       "K": "Ọba",
       "P": "Pọ́ọ̀nù"
@@ -2329,13 +2331,13 @@
     "rulesTitle": "Báwo ni a ṣe ń ṣe satranc",
     "rules": [
       "Tẹ̀ nǹkan kan láti rí àwọn ìgbésẹ̀ rẹ̀ (àwọn àmì; àwọn òrùka fún mímú). Tẹ̀ kẹ́kẹ́ ìfojúsùn tàbí fa kí o sì ju nǹkan náà silẹ̀.",
-      "Ọba: kẹ́kẹ́ kan ní ọ̀nà kankan. Vezir: ìjinjin èyikeji taara tàbí lágbelebu. Kálè: taara. Fil: lágbelebu. Ẹṣin: \"L\", ti o nfo lori awọn ohun elo. Pọ́ọ̀nù: kẹ́kẹ́ kan sí iwaju (méjì ní ìgbésẹ̀ àkọ́kọ́ rẹ̀), mú lágbelebu.",
-      "Rok: bí ọba àti kálè kò tíì rìn, àwọn kẹ́kẹ́ tí o wà láàárín jẹ́ òfo, ọba kò sì kọjá nípasẹ̀ ṣáà, gbe ọba kẹ́kẹ́ méjì sí ọ̀nà kálè; kálè fò lórí rẹ̀.",
-      "Geçerken alma: bí pọ́ọ̀nù ọ̀tá bá tẹ̀síwájú kẹ́kẹ́ méjì tí o sì balẹ̀ lẹ́gbẹ̀ẹ́ pọ́ọ̀nù rẹ, o le mú lágbelebu lẹ́yìn ní ìgbésẹ̀ tí o tẹ̀le.",
-      "Terfi: pọ́ọ̀nù tó dé ìpele kẹ́yìn di vezir, kálè, fil tàbí ẹṣin; fèrèsè ìṣe a sílẹ̀.",
+      "Ọba: kẹ́kẹ́ kan ní ọ̀nà kankan. Ayaba: ìjinjin èyikeji taara tàbí lágbelebu. Kálè: taara. Bíṣọ́ọ̀bù: lágbelebu. Ẹṣin: \"L\", ti o nfo lori awọn ohun elo. Pọ́ọ̀nù: kẹ́kẹ́ kan sí iwaju (méjì ní ìgbésẹ̀ àkọ́kọ́ rẹ̀), mú lágbelebu.",
+      "Castling: bí ọba àti kálè kò tíì rìn, àwọn kẹ́kẹ́ tí o wà láàárín jẹ́ òfo, ọba kò sì kọjá nípasẹ̀ ṣáà, gbe ọba kẹ́kẹ́ méjì sí ọ̀nà kálè; kálè fò lórí rẹ̀.",
+      "En passant: bí pọ́ọ̀nù ọ̀tá bá tẹ̀síwájú kẹ́kẹ́ méjì tí o sì balẹ̀ lẹ́gbẹ̀ẹ́ pọ́ọ̀nù rẹ, o le mú lágbelebu lẹ́yìn ní ìgbésẹ̀ tí o tẹ̀le.",
+      "Ìgbéga: pọ́ọ̀nù tó dé ìpele kẹ́yìn di ayaba, kálè, bíṣọ́ọ̀bù tàbí ẹṣin; fèrèsè ìṣe a sílẹ̀.",
       "Bí ọba rẹ bá kọlu (ṣáà) o gbọdọ̀ da ìhalẹ̀ náà dúró. Bí o kò bá lè ṣe é, ó jẹ́ ṣáà mọ̀tì, eré náà sì parí.",
       "Bàrà: dúró sọdá, ohun èlò tí kò tó, òfin ìgbésẹ̀ 50, tàbí ipò kan náà ní ẹ̀ẹ̀mẹta.",
-      "Nínú àkọsílẹ̀ ìgbésẹ̀, àwọn nǹkan hàn gẹ́gẹ́ bí àmì (♘ ẹṣin, ♗ fil, ♖ kálè, ♕ vezir, ♔ ọba), \"x\" jẹ́ mímú, \"+\" jẹ́ ṣáà, \"#\" jẹ́ mọ̀tì. Bọtìnì PGN daakọ ere naa."
+      "Nínú àkọsílẹ̀ ìgbésẹ̀, àwọn nǹkan hàn gẹ́gẹ́ bí àmì (♘ ẹṣin, ♗ bíṣọ́ọ̀bù, ♖ kálè, ♕ ayaba, ♔ ọba), \"x\" jẹ́ mímú, \"+\" jẹ́ ṣáà, \"#\" jẹ́ mọ̀tì. \"Da ìgbésẹ̀ kọ\" ń da eré náà kọ gẹ́gẹ́ bí ọ̀rọ̀ (PGN) tí àwọn ohun èlò chess mìíràn lè ṣí."
     ],
     "oppTurn": "{{name}} ń rò ó lórí"
   }

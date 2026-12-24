@@ -360,6 +360,7 @@
     "leaveTable": "Lascia il tavolo",
     "backToLobby": "Torna alla lobby",
     "leaveText": "Se te ne vai, un bot prenderà il tuo posto.",
+    "leaveDuel": "Se esci ora perdi la partita e le fiches d'ingresso.",
     "moveFailed": "Impossibile inviare la mossa; il tavolo è stato aggiornato.",
     "nextHandSoon": "La prossima mano inizia a breve… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "A Satranç l'obiettivo è attaccare il re nemico in modo che non possa sfuggire (scacco matto). Gioca contro il bot a 3 livelli, con due giocatori sullo stesso dispositivo o a un tavolo online.",
+      "intro": "A Satranç l'obiettivo è attaccare il re nemico in modo che non possa sfuggire (scacco matto).",
       "steps": [
         "Tocca un pezzo per vedere le sue mosse (punti; anelli per le catture). Tocca la casella di arrivo o trascina e rilascia il pezzo.",
         "Re: una casella in qualsiasi direzione. Regina: a qualsiasi distanza in linea retta o diagonale. Torna: in linea retta. Alfiere: in diagonale. Cavallo: a \"L\", saltando sopra i pezzi. Pedone: una casella in avanti (due alla prima mossa), cattura in diagonale.",
@@ -1750,7 +1751,8 @@
     "continue": "Continua",
     "toLobby": "Torna alla Lobby",
     "continueGone": "Il tavolo non è più aperto, ritorno alla lobby.",
-    "noChipsToContinue": "Ti servono {{n}} chip per continuare"
+    "noChipsToContinue": "Ti servono {{n}} chip per continuare",
+    "stakeBack": "Le tue fiches d'ingresso sono state restituite"
   },
   "league": {
     "bronze": "Lega Bronzo",
@@ -2299,8 +2301,8 @@
     "resign": "Abbandona",
     "resignConfirm": "Sei sicuro di voler abbandonare? La partita sarà considerata persa.",
     "newGame": "Nuova partita",
-    "copyPgn": "Copia PGN",
-    "copied": "Mosse (PGN) copiate",
+    "copyPgn": "Copia mosse",
+    "copied": "Mosse copiate",
     "viewBoard": "Guarda la scacchiera",
     "youWon": "Hai vinto!",
     "youLost": "Hai perso",
@@ -2335,7 +2337,7 @@
       "Promozione: un pedone che raggiunge l'ultima traversa diventa una regina, torre, alfiere o cavallo; si apre un selettore.",
       "Se il tuo re è attaccato (scacco) devi eliminare la minaccia. Se non puoi farlo, è scacco matto e la partita finisce.",
       "Patte: stallo, materiale insufficiente, regola delle 50 mosse o stessa posizione per tre volte.",
-      "Nella lista delle mosse i pezzi sono indicati con simboli (♘ cavallo, ♗ alfiere, ♖ torre, ♕ regina, ♔ re), \"x\" indica una cattura, \"+\" lo scacco, \"#\" il matto. Il pulsante PGN copia la partita."
+      "Nella lista delle mosse i pezzi sono indicati con simboli (♘ cavallo, ♗ alfiere, ♖ torre, ♕ regina, ♔ re), \"x\" indica una cattura, \"+\" lo scacco, \"#\" il matto. \"Copia mosse\" copia la partita come testo (PGN), apribile con altri programmi di scacchi."
     ],
     "oppTurn": "{{name}} sta pensando"
   }

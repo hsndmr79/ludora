@@ -360,6 +360,7 @@
     "leaveTable": "Bar teburin",
     "backToLobby": "Koma babban zaure",
     "leaveText": "Idan ka tafi, wani bot zai zauna a kujerarka.",
+    "leaveDuel": "Idan ka fita yanzu, ka rasa wasan da chips ɗin shiga.",
     "moveFailed": "Ba a tura motsin ba; an sabunta teburin.",
     "nextHandSoon": "Hannun da ke gaba zai fara ba da dadewa ba… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "A wasan Satranç manufar ita ce ka kai hari ga sarkin abokin hamayya ta yadda ba zai iya tserewa ba (shahmat). Yi wasa da bot a matakai 3, 'yan wasa biyu a kan na'ura ɗaya, ko a teburin yanar gizo.",
+      "intro": "A wasan Satranç manufar ita ce ka kai hari ga sarkin abokin hamayya ta yadda ba zai iya tserewa ba (shahmat).",
       "steps": [
         "Taɓa wani ɗan wasa don ganin motsinsa (digo; da'ira don kamawa). Taɓa murabba'in da aka nufa ko ja ka saki ɗan wasan.",
         "Sarki: murabba'i ɗaya kowace insha. Sarauniya: kowane nisa madaidaici ko na karkata. Kanka: madaidaiciya. Bishop: mai karkata. Knight: sifar \"L\", yana tsalle a kan ɗan wasa. Piyon: murabba'i ɗaya gaba (biyu a motsinsa na farko), yana kamawa ta karkata.",
@@ -1750,7 +1751,8 @@
     "continue": "Ci gaba",
     "toLobby": "Koma Lobi",
     "continueGone": "Teburin ba a buɗe yake ba kuma, komawa lobi.",
-    "noChipsToContinue": "Kana buƙatar tsabar kuɗi guda {{n}} don ci gaba"
+    "noChipsToContinue": "Kana buƙatar tsabar kuɗi guda {{n}} don ci gaba",
+    "stakeBack": "An mayar maka da chips ɗin shiga"
   },
   "league": {
     "bronze": "Gasar Bronze",
@@ -2293,14 +2295,14 @@
     "yourTurn": "Motsinka",
     "botTurn": "Motsin kwamfuta",
     "turnOf": "Lokacin {{side}}",
-    "check": "Şah!",
+    "check": "Check!",
     "undo": "Soke",
     "flip": "Juya",
     "resign": "Miƙa wuya",
     "resignConfirm": "Kuna da tabbas kuna son miƙa wuya? Za a ɗauki wasan a matsayin wanda aka rasa.",
     "newGame": "Sabon wasa",
-    "copyPgn": "Kwafi PGN",
-    "copied": "An kwafi motsi (PGN)",
+    "copyPgn": "Kwafi motsi",
+    "copied": "An kwafi motsi",
     "viewBoard": "Duba allo",
     "youWon": "Ka yi nasara!",
     "youLost": "Ka yi rashin nasara",
@@ -2308,34 +2310,34 @@
     "blackWon": "Baƙi ya yi nasara",
     "draw": "Daidaito",
     "reason": {
-      "checkmate": "Şah mat",
-      "stalemate": "Stalemate: babu motsin da ya dace kuma babu barazanar şah",
+      "checkmate": "Checkmate",
+      "stalemate": "Stalemate: babu motsin da ya dace kuma babu barazanar sarki",
       "insufficient": "Babu isasshen kayan aiki don yin mat",
-      "fifty": "Dokar motsi 50: babu motsin piyon ko kamawa a cikin motsi 50",
+      "fifty": "Dokar motsi 50: babu motsin soja ko kamawa a cikin motsi 50",
       "threefold": "Maimaitawa sau uku",
       "resign": "Miƙa wuya"
     },
-    "promote": "Inganta piyon zuwa…",
+    "promote": "Inganta soja zuwa…",
     "piece": {
-      "Q": "Vezir",
-      "R": "Kale",
-      "B": "Fil",
-      "N": "At",
-      "K": "Şah",
-      "P": "Piyon"
+      "Q": "Sarauniya",
+      "R": "Hasumiya",
+      "B": "Bishop",
+      "N": "Doki",
+      "K": "Sarki",
+      "P": "Soja"
     },
     "moves": "Motsi",
     "noMoves": "Babu motsi tukuna",
     "rulesTitle": "Yadda ake buga Satranç",
     "rules": [
       "Taɓa guntu don ganin motsinsa (digo; zobe don kamawa). Taɓa murabba'in da ake nufi ko jawo ka sauke guntuwar.",
-      "Şah: murabba'i ɗaya kowace insha. Vezir: kowane nisa madaidaici ko maƙala. Kale: madaidaici. Fil: maƙala. At: siffar \"L\", yana tsalle ta kan guntuwa. Piyon: murabba'i ɗaya gaba (biyu a motsinsa na farko), yana kamawa ta maƙala.",
-      "Castling: idan şah da kale ba su motsa ba, murabba'an da ke tsakanin su a bace suke kuma şah baya wucewa ta barazana, matsar da şah murabba'i biyu zuwa ga kale; kalen yana tsallake.",
-      "En passant: idan piyon na abokan gaba ya ci gaba da murabba'i biyu kuma ya sauka kusa da piyon ɗinka, zaka iya kamawa ta maƙala a baya a kan ainihin motsi na gaba.",
-      "Promotion: piyon da ya isa matsayi na ƙarshe ya zama vezir, kale, fil ko at; mai zaɓe yana buɗewa.",
-      "Idan an kawo wa şah ɗinka hari dole ne ka dakatar da barazanar. Idan ba za ka iya ba, şah mat ne kuma wasan ya ƙare.",
+      "Sarki: murabba'i ɗaya kowace insha. Sarauniya: kowane nisa madaidaici ko maƙala. Hasumiya: madaidaici. Bishop: maƙala. Doki: siffar \"L\", yana tsalle ta kan guntuwa. Soja: murabba'i ɗaya gaba (biyu a motsinsa na farko), yana kamawa ta maƙala.",
+      "Castling: idan sarki da hasumiya ba su motsa ba, murabba'an da ke tsakanin su a bace suke kuma sarki baya wucewa ta barazana, matsar da sarki murabba'i biyu zuwa ga hasumiya; hasumiyar yana tsallake.",
+      "En passant: idan soja na abokan gaba ya ci gaba da murabba'i biyu kuma ya sauka kusa da soja ɗinka, zaka iya kamawa ta maƙala a baya a kan ainihin motsi na gaba.",
+      "Promotion: soja da ya isa matsayi na ƙarshe ya zama sarauniya, hasumiya, Bishop ko doki; mai zaɓe yana buɗewa.",
+      "Idan an kawo wa sarki ɗinka hari dole ne ka dakatar da barazanar. Idan ba za ka iya ba, checkmate ne kuma wasan ya ƙare.",
       "Daidaito: stalemate, rashin isasshen kayan aiki, dokar motsi 50, ko matsayi guda sau uku.",
-      "A cikin jerin motsi ana nuna guntuwa a matsayin alamomi (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" shine kamawa, \"+\" şah, \"#\" mat. Maɓallin PGN yana kwafi wasan."
+      "A cikin jerin motsi ana nuna guntuwa a matsayin alamomi (♘ doki, ♗ Bishop, ♖ hasumiya, ♕ sarauniya, ♔ sarki), \"x\" shine kamawa, \"+\" check, \"#\" checkmate. \"Kwafi motsi\" yana kwafin wasan a matsayin rubutu (PGN) da sauran manhajojin chess za su iya buɗewa."
     ],
     "oppTurn": "{{name}} yana tunani"
   }

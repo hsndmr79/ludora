@@ -360,6 +360,7 @@
     "leaveTable": "Quitter la table",
     "backToLobby": "Retour au salon",
     "leaveText": "Si tu quittes, un bot prendra ta place.",
+    "leaveDuel": "Si tu quittes maintenant, tu perds la partie et tes jetons d'entrée.",
     "moveFailed": "Impossible d'envoyer le coup ; la table a été actualisée.",
     "nextHandSoon": "La prochaine manche commence bientôt… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Au Satranç, le but est d'attaquer le roi adverse pour qu'il ne puisse s'échapper (échec et mat). Affronte le bot à 3 niveaux, joue à deux sur un même appareil ou à une table en ligne.",
+      "intro": "Au Satranç, le but est d'attaquer le roi adverse pour qu'il ne puisse s'échapper (échec et mat).",
       "steps": [
         "Touche une pièce pour voir ses mouvements (points ; anneaux pour les captures). Touche la case cible ou glisse-dépose la pièce.",
         "Roi : d'une case dans n'importe quelle direction. Dame : toute distance en ligne droite ou diagonale. Tour : en ligne droite. Fou : en diagonale. Cavalier : en \"L\", saute par-dessus les pièces. Pion : d'une case en avant (deux au premier coup), capture en diagonale.",
@@ -1750,7 +1751,8 @@
     "continue": "Continuer",
     "toLobby": "Retour au salon",
     "continueGone": "La table n'est plus ouverte, retour au salon en cours.",
-    "noChipsToContinue": "Il te faut {{n}} jetons pour continuer"
+    "noChipsToContinue": "Il te faut {{n}} jetons pour continuer",
+    "stakeBack": "Tes jetons d'entrée ont été rendus"
   },
   "league": {
     "bronze": "Ligue Bronze",
@@ -2299,8 +2301,8 @@
     "resign": "Abandonner",
     "resignConfirm": "Es-tu sûr de vouloir abandonner ? La partie sera comptée comme perdue.",
     "newGame": "Nouvelle partie",
-    "copyPgn": "Copier le PGN",
-    "copied": "Coups (PGN) copiés",
+    "copyPgn": "Copier les coups",
+    "copied": "Coups copiés",
     "viewBoard": "Voir l'échiquier",
     "youWon": "Tu as gagné !",
     "youLost": "Tu as perdu",
@@ -2335,7 +2337,7 @@
       "Promotion : un pion atteignant la dernière rangée devient une dame, une tour, un fou ou un cavalier ; un sélecteur s'ouvre.",
       "Si ton roi est attaqué (échec), tu dois parer la menace. Si tu ne le peux pas, c'est échec et mat et la partie se termine.",
       "Nuls : pat, matériel insuffisant, règle des 50 coups ou même position répétée trois fois.",
-      "Dans la liste des coups, les pièces sont affichées par des symboles (♘ cavalier, ♗ fou, ♖ tour, ♕ dame, ♔ roi), \"x\" est une capture, \"+\" un échec, \"#\" un mat. Le bouton PGN copie la partie."
+      "Dans la liste des coups, les pièces sont affichées par des symboles (♘ cavalier, ♗ fou, ♖ tour, ♕ dame, ♔ roi), \"x\" est une capture, \"+\" un échec, \"#\" un mat. « Copier les coups » copie la partie en texte (PGN), lisible par d'autres logiciels d'échecs."
     ],
     "oppTurn": "{{name}} réfléchit"
   }

@@ -1080,7 +1080,7 @@ function RoomScreen({
       <Suspense fallback={null}>
         <GameOrientation active />
         <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
-        {live.room.status === 'finished' && live.room.result && !spectator && <EndCard room={live.room} seats={live.seats} userId={live.userId} onLeave={onLeave} onRematch={(id) => (onRematch ? onRematch(id) : onLeave())} />}
+        {live.room.status === 'finished' && live.room.result && !spectator && <EndCard why={game === 'satranc' && (live.pub as any).result ? t(`satranc.reason.${(live.pub as any).result.reason}`) : null} room={live.room} seats={live.seats} userId={live.userId} onLeave={onLeave} onRematch={(id) => (onRematch ? onRematch(id) : onLeave())} />}
         {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
         {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}

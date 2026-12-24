@@ -661,7 +661,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
       {modal === 'help' && <Help online={!!online} onClose={() => setModal(null)} />}
       {leaveAsk && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setLeaveAsk(false)}>
-          <p>{t('online.leaveText')}</p>
+          <p>{t(online?.names.length === 2 ? 'online.leaveDuel' : 'online.leaveText')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setLeaveAsk(false)}>
               {t('common.cancel')}

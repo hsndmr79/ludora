@@ -41,6 +41,18 @@ describe('Satranc sunucu adaptoru', () => {
     expect(A.winners(n)).toEqual([s.white]);
   });
 
+  it('pat: berabere sayilir, kazanan yoktur', () => {
+    let s = A.init({}, seeded(5));
+    const seq = 'e2e3 a7a5 d1h5 a8a6 h5a5 h7h5 h2h4 a6h6 a5c7 f7f6 c7d7 e8f7 d7b7 d8d3 b7b8 d3h7 b8c8 f7g6 c8e6'.split(' ');
+    for (const u of seq) {
+      expect(A.isDraw!(s)).toBe(false);
+      s = A.act(s, A.turnOf(s)!, { type: 'move', uci: u }, seeded(1));
+    }
+    expect(s.result).toEqual({ winner: null, reason: 'stalemate' });
+    expect(A.winners(s)).toEqual([]);
+    expect(A.isDraw!(s)).toBe(true);
+  });
+
   it('botlar kisa sure icinde gecerli hamle yapar', () => {
     let s = A.init({}, seeded(4));
     for (let i = 0; i < 6 && !A.isOver(s); i++) {

@@ -360,6 +360,7 @@
     "leaveTable": "Tinggalkan meja",
     "backToLobby": "Kembali ke lobi",
     "leaveText": "Jika kamu pergi, bot akan menggantikan kursi kamu.",
+    "leaveDuel": "Jika kamu keluar sekarang, kamu kalah dan chip masukmu hilang.",
     "moveFailed": "Gerakan tidak dapat dikirim; meja telah dimuat ulang.",
     "nextHandSoon": "Ronde berikutnya segera dimulai… {{n}}",
     "sec": "dtk",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Dalam Satranç, tujuannya adalah menyerang raja musuh agar tidak bisa melarikan diri sama sekali (skakmat). Kamu bisa melawan bot di 3 level, dua pemain di satu perangkat, atau di meja online.",
+      "intro": "Dalam Satranç, tujuannya adalah menyerang raja musuh agar tidak bisa melarikan diri sama sekali (skakmat).",
       "steps": [
         "Ketuk bidakmu untuk melihat langkahnya (titik-titik; cincin untuk bidak yang bisa dimakan). Ketuk petak tujuan atau seret dan lepaskan bidak.",
         "Raja: satu petak ke arah mana saja. Ratu/Vezir: jarak berapa pun secara lurus atau diagonal. Benteng: lurus. Gajah: diagonal. Kuda: berbentuk \"L\", melompati bidak lain. Pion: maju satu petak (dua pada langkah pertama), makan secara diagonal.",
@@ -1750,7 +1751,8 @@
     "continue": "Lanjutkan",
     "toLobby": "Kembali ke Lobi",
     "continueGone": "Meja sudah ditutup, kembali ke lobi.",
-    "noChipsToContinue": "Kamu butuh {{n}} chip untuk melanjutkan"
+    "noChipsToContinue": "Kamu butuh {{n}} chip untuk melanjutkan",
+    "stakeBack": "Chip masukmu dikembalikan"
   },
   "league": {
     "bronze": "Liga Perunggu",
@@ -2299,8 +2301,8 @@
     "resign": "Menyerah",
     "resignConfirm": "Yakin ingin menyerah? Game ini akan dihitung sebagai kekalahan.",
     "newGame": "Game baru",
-    "copyPgn": "Salin PGN",
-    "copied": "Langkah (PGN) disalin",
+    "copyPgn": "Salin langkah",
+    "copied": "Langkah disalin",
     "viewBoard": "Lihat papan",
     "youWon": "Kamu menang!",
     "youLost": "Kamu kalah",
@@ -2317,7 +2319,7 @@
     },
     "promote": "Promosikan pion menjadi…",
     "piece": {
-      "Q": "Vezir",
+      "Q": "Menteri",
       "R": "Benteng",
       "B": "Gajah",
       "N": "Kuda",
@@ -2329,13 +2331,13 @@
     "rulesTitle": "Cara bermain Satranç",
     "rules": [
       "Ketuk bidak untuk melihat langkahnya (titik; cincin untuk tangkapan). Ketuk kotak target atau seret dan lepaskan bidak.",
-      "Raja: satu kotak ke segala arah. Vezir: jarak berapa pun lurus atau diagonal. Benteng: lurus. Gajah: diagonal. Kuda: membentuk huruf \"L\", melompati bidak. Pion: satu kotak ke depan (dua pada langkah pertama), menangkap secara diagonal.",
+      "Raja: satu kotak ke segala arah. Menteri: jarak berapa pun lurus atau diagonal. Benteng: lurus. Gajah: diagonal. Kuda: membentuk huruf \"L\", melompati bidak. Pion: satu kotak ke depan (dua pada langkah pertama), menangkap secara diagonal.",
       "Rokade: jika raja dan benteng belum bergerak, kotak di antaranya kosong dan raja tidak melewati skak, gerakkan raja dua kotak ke arah benteng; benteng melompati.",
       "En passant: jika pion musuh maju dua kotak dan mendarat di samping pionmu, kamu dapat menangkapnya secara diagonal di belakangnya pada langkah berikutnya.",
-      "Promosi: pion yang mencapai baris terakhir menjadi vezir, benteng, gajah, atau kuda; pemilih akan terbuka.",
+      "Promosi: pion yang mencapai baris terakhir menjadi menteri, benteng, gajah, atau kuda; pemilih akan terbuka.",
       "Jika rajamu diserang (skak), kamu harus menghentikan ancaman tersebut. Jika tidak bisa, itu adalah skakmat dan game berakhir.",
       "Seri: stalemate, bahan tidak cukup, aturan 50 langkah, atau posisi yang sama tiga kali.",
-      "Dalam daftar langkah, bidak ditampilkan sebagai simbol (♘ kuda, ♗ gajah, ♖ benteng, ♕ vezir, ♔ raja), \"x\" adalah tangkapan, \"+\" skak, \"#\" skakmat. Tombol PGN menyalin game."
+      "Dalam daftar langkah, bidak ditampilkan sebagai simbol (♘ kuda, ♗ gajah, ♖ benteng, ♕ menteri, ♔ raja), \"x\" adalah tangkapan, \"+\" skak, \"#\" skakmat. \"Salin langkah\" menyalin permainan sebagai teks (PGN) yang bisa dibuka di aplikasi catur lain."
     ],
     "oppTurn": "{{name}} sedang berpikir"
   }

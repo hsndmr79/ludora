@@ -56,7 +56,7 @@ export default function PistiOnline({ live, roomId, onExit }: Props) {
 
   return (
     <>
-      <PistiBoard autopilot={autopilot} view={view} mySeat={mySeat} names={names} bots={bots} deadline={live.deadline} onPlay={play} onExit={leave} leaveText={t('online.leaveText')} busy={busy} />
+      <PistiBoard autopilot={autopilot} view={view} mySeat={mySeat} names={names} bots={bots} deadline={live.deadline} onPlay={play} onExit={leave} leaveText={t(live.room?.seats === 2 ? 'online.leaveDuel' : 'online.leaveText')} busy={busy} />
       {error && (
         <div className="net-error" role="alert" onClick={() => setError(null)}>
           {error}

@@ -826,7 +826,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
 
       {confirm && (
         <Modal title={confirm === 'exit' ? t('pisti.leaveTitle') : t('bilardo.restartTitle')} onClose={() => setConfirm(null)}>
-          <p>{confirm === 'exit' ? (online ? t('online.leaveText') : t('pisti.leaveText')) : t('bilardo.restartText')}</p>
+          <p>{confirm === 'exit' ? (online ? t('online.leaveDuel') : t('pisti.leaveText')) : t('bilardo.restartText')}</p>
           {confirm === 'restart' && (
             <div className="seg">
               {(['easy', 'normal'] as const).map((lv) => (

@@ -360,6 +360,7 @@
     "leaveTable": "Lisanin ang lamesa",
     "backToLobby": "Bumalik sa lobby",
     "leaveText": "Kung aalis ka, isang bot ang papalit sa iyong upuan.",
+    "leaveDuel": "Kung aalis ka ngayon, talo ka at mawawala ang entry chips mo.",
     "moveFailed": "Hindi naipadala ang galaw; nai-refresh ang lamesa.",
     "nextHandSoon": "Magsisimula na ang susunod na el sandali… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Sa Satranç, ang layunin ay atakihin ang hari ng kalaban para hindi na ito makatakas (checkmate). Maglaro laban sa bot sa 3 antas, dalawang manlalaro sa isang device, o sa isang online na mesa.",
+      "intro": "Sa Satranç, ang layunin ay atakihin ang hari ng kalaban para hindi na ito makatakas (checkmate).",
       "steps": [
         "Pindutin ang isang piyesa para makita ang galaw nito (mga tuldok; mga singsing para sa pangkain). Pindutin ang target na parisukat o i-drag and drop ang piyesa.",
         "Hari: isang parisukat sa alinmang direksyon. Reyna: anumang distansya nang tuwid o pahilis. Roke: tuwid. Obispo: pahilis. Kabayo: hugis \"L\", tumatalon sa ibabaw ng mga piyesa. Pawn: isang parisukat pasulong (dalawa sa unang galaw nito), kumakain nang pahilis.",
@@ -1750,7 +1751,8 @@
     "continue": "Magpatuloy",
     "toLobby": "Bumalik sa Lobi",
     "continueGone": "Hindi na bukas ang mesa, bumabalik sa lobi.",
-    "noChipsToContinue": "Kailangan mo ng {{n}} chips para magpatuloy"
+    "noChipsToContinue": "Kailangan mo ng {{n}} chips para magpatuloy",
+    "stakeBack": "Ibinalik ang entry chips mo"
   },
   "league": {
     "bronze": "Ligang bronze",
@@ -2299,8 +2301,8 @@
     "resign": "Sumuko",
     "resignConfirm": "Sigurado ka bang gusto mong sumuko? Maituturing na talo ang laro.",
     "newGame": "Bagong laro",
-    "copyPgn": "Kopyahin ang PGN",
-    "copied": "Nakopya na ang mga galaw (PGN)",
+    "copyPgn": "Kopyahin ang galaw",
+    "copied": "Nakopya ang mga galaw",
     "viewBoard": "Tingnan ang board",
     "youWon": "Nanalo ka!",
     "youLost": "Natalo ka",
@@ -2335,7 +2337,7 @@
       "Promotion: ang piyon na umabot sa huling row ay magiging reyna, rook, bishop, o knight; bubukas ang pagpipilian.",
       "Kung inaatake ang iyong hari (check) kailangan mong pigilan ang banta. Kung hindi mo magawa, ito ay checkmate at tapos na ang laro.",
       "Tabla: stalemate, kulang na mga piyesa, patakaran ng 50 galaw, o parehong posisyon nang tatlong beses.",
-      "Sa listahan ng mga galaw, ang mga piyesa ay ipinapakita bilang mga simbolo (♘ knight, ♗ bishop, ♖ rook, ♕ reyna, ♔ hari), ang \"x\" ay kainan, ang \"+\" ay check, at ang \"#\" ay mate. Kinokopya ng PGN button ang laro."
+      "Sa listahan ng mga galaw, ang mga piyesa ay ipinapakita bilang mga simbolo (♘ knight, ♗ bishop, ♖ rook, ♕ reyna, ♔ hari), ang \"x\" ay kainan, ang \"+\" ay check, at ang \"#\" ay mate. Kinokopya ng \"Kopyahin ang galaw\" ang laro bilang text (PGN) na mabubuksan sa ibang chess app."
     ],
     "oppTurn": "Nag-iisip si {{name}}"
   }

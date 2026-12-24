@@ -60,7 +60,7 @@ export default function PokerOnline({ live, roomId, onExit }: Props) {
         busy={busy}
         onAction={(type, amount) => send({ type, amount })}
         onExit={leave}
-        leaveText={t('online.leaveText')}
+        leaveText={t(live.room?.seats === 2 ? 'online.leaveDuel' : 'online.leaveText')}
       />
       {error && (
         <div className="net-error" role="alert" onClick={() => setError(null)}>

@@ -80,5 +80,6 @@ export const satrancAdapter: GameAdapter<SatrancState, SatrancAction, SatrancCon
   },
   autoAdvance: () => null,
   isOver: (s) => !!s.result,
+  isDraw: (s) => !!s.result && s.result.winner === null,
   winners: (s) => (s.result && s.result.winner !== null ? [s.result.winner] : []),
 };
