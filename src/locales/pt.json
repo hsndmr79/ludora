@@ -491,7 +491,7 @@
     "photoUnreadable": "Esta imagem não pôde ser aberta (ex: HEIC). Tire uma foto em JPG ou envie uma captura de tela."
   },
   "daily": {
-    "title": "Recompensa mensal de login",
+    "title": "Recompensa diária de login",
     "subtitle": "Pegue sua recompensa a cada dia que jogar. Perder um dia não zera o progresso; dias 🎁 têm baús!",
     "claim": "Pegar a recompensa do dia {{day}}",
     "got": "+{{n}} fichas!",

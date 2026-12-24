@@ -495,76 +495,6 @@
   .pk-seat--lt, .pk-seat--lb, .pk-seat--l { left: 1.5%; }
 }
 
-@media (orientation: landscape),
-       (orientation: portrait) and (max-width: 1024px) {
-  .pisti.poker {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'header' 'table' 'controls';
-  }
-  .pisti.poker > .gbar {
-    grid-area: header;
-    padding: calc(3px + var(--game-safe-top)) 8px 2px calc(8px + var(--game-safe-left));
-  }
-  .pisti.poker > .ptable-wrap {
-    grid-area: table;
-    min-width: 0;
-    min-height: 0;
-    padding: 0 calc(8px + var(--game-safe-right)) 0 calc(8px + var(--game-safe-left));
-  }
-  .pisti.poker > .me {
-    grid-area: controls;
-    display: grid;
-    grid-template-columns: minmax(190px, 0.9fr) minmax(0, 2fr);
-    grid-template-rows: auto auto;
-    grid-template-areas: 'info status' 'info actions';
-    align-items: center;
-    gap: 2px 8px;
-    min-width: 0;
-    min-height: 0;
-    padding: 3px calc(8px + var(--game-safe-right)) calc(4px + var(--game-safe-bottom)) calc(8px + var(--game-safe-left));
-  }
-  .pisti.poker .pk-table {
-    inset: 34px 10px 10px;
-  }
-  .pisti.poker .pk-center { top: 54%; }
-  .pisti.poker .pk-me .me__info {
-    grid-area: info;
-    display: flex;
-    min-height: 0;
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 6px;
-    margin: 0;
-  }
-  .pisti.poker .pk-me .plate { flex: none; }
-  .pisti.poker .pk-hole { margin-inline-start: 0; min-width: 0; }
-  .pisti.poker .pk-hole__card {
-    width: clamp(34px, 5.5vh, 48px);
-  }
-  .pisti.poker .pk-status {
-    grid-area: status;
-    text-align: start;
-    min-height: 0;
-    margin: 0;
-  }
-  .pisti.poker .pk-actions {
-    grid-area: actions;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    padding: 0;
-  }
-  .pisti.poker .pkbtn {
-    height: 40px;
-  }
-  .pisti.poker .pk-raise {
-    padding: 8px;
-  }
-  .pisti.poker .pk-quick {
-    padding: 4px 6px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pk-board__slot.is-on,
   .pk-bet,
@@ -575,76 +505,131 @@
 }
 
 /* =====================================================================
-   Poker - diger masalarla ayni Gemini tarzi (oyun su an kapali):
-   zumrut cuha, koyu cam oyuncu kartlari ve ust cubuk. Yerlesim ayni.
+   Poker - yeni masa dili (ortak kurallar pisti.css'in sonunda). Burada poker'e ozel
+   yerler: koltuk halkasi, altin POT rozeti, ortak kart yuvalari, kirmizi PAS /
+   mavi GOR / altin ARTIR dugmeleri.
    ===================================================================== */
 @media (orientation: landscape),
        (orientation: portrait) and (max-width: 1024px) {
-  .pisti.poker {
-    --glass: rgba(16, 38, 30, 0.82);
-    --glass-line: rgba(226, 196, 120, 0.5);
+  .pisti.poker.poker {
+    --bw: clamp(38px, min(calc(var(--gh) * 0.145), calc(var(--gw) * 0.066)), 104px);
+    --seatw: clamp(116px, calc(var(--gw) * 0.155), 170px);
+    --topc: 88px;
+    --foot: calc(98px + var(--game-safe-bottom)); /* dugmeler + benim bahsim */
   }
-  html:not([data-table]) .pisti.poker .ptable__felt,
-  html[data-table=''] .pisti.poker .ptable__felt {
-    background:
-      radial-gradient(55% 55% at 50% 45%, rgba(110, 210, 150, 0.2), transparent 72%),
-      radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 16, 8, 0.55) 100%),
-      url('/tex/felt.webp') center / 300px repeat,
-      linear-gradient(180deg, rgba(8, 80, 50, 0.85), rgba(5, 58, 36, 0.9)),
-      #0b5133 !important;
-  }
-  .pisti.poker .gbar { background: none !important; border: 0 !important; box-shadow: none !important; }
-  .pisti.poker .gbar .iconbtn,
-  .pisti.poker .scorechip,
-  .pisti.poker .gbar__target {
-    background: var(--glass) !important;
-    border: 1.5px solid var(--glass-line) !important;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
-    color: #f5f1e4;
-  }
-  .pisti.poker .plate {
-    background: var(--glass) !important;
-    border: 1.5px solid var(--glass-line) !important;
-    border-radius: 14px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
-  }
-  .pisti.poker .plate--active {
-    border-color: #8fe36b !important;
-    box-shadow: 0 0 0 2px rgba(143, 227, 107, 0.45), 0 0 18px rgba(143, 227, 107, 0.4) !important;
-  }
-}
 
-/* Poker - Gemini ornegi: bordo salon, yesil cuha, koyu deri kenar + ceviz ic cerceve,
-   altin POT rozeti, kirmizi PAS / mavi GOR / altin ARTIR dugmeleri */
-@media (orientation: landscape),
-       (orientation: portrait) and (max-width: 1024px) {
-  .pisti.poker {
-    background:
-      radial-gradient(70% 60% at 50% 50%, rgba(255, 190, 150, 0.12), transparent 70%),
-      radial-gradient(130% 110% at 50% 55%, #4a1616 0%, #2c0c0c 60%, #160505 100%) !important;
+  /* Koltuklar: kart + ad + cip yan yana; kapali kartlar kartin arkasindan bakar */
+  .pisti.poker .pk-seat { width: var(--seatw); gap: 0; }
+  .pisti.poker .pk-seat .plate {
+    flex-direction: row;
+    width: 100%;
+    max-width: none;
+    padding: 3px 8px 3px 3px;
+    gap: 7px;
+    text-align: start;
   }
-  .pisti.poker .ptable {
-    background:
-      linear-gradient(180deg, #2a2a2e, #111114) padding-box !important;
-    border-color: #1a1a1d !important;
-    box-shadow: inset 0 0 0 10px #5b3317, inset 0 0 0 12px rgba(232, 194, 106, 0.45), 0 18px 40px rgba(0, 0, 0, 0.6) !important;
-  }
+  .pisti.poker .pk-seat .plate .avatar { width: 34px; height: 34px; }
+  .pisti.poker .pk-seat .plate__name { max-width: 100%; font-size: 12px; }
+  .pisti.poker .pk-seat__cards { height: 26px; }
+  .pisti.poker .pk-seat--rt,
+  .pisti.poker .pk-seat--lt { top: calc(84px + var(--game-safe-top)); }
+  .pisti.poker .pk-seat--rb,
+  .pisti.poker .pk-seat--lb { top: calc(max(168px, var(--gh) * 0.46) + var(--game-safe-top)); }
+  .pisti.poker .pk-seat--r,
+  .pisti.poker .pk-seat--l { top: calc(var(--gh) * 0.32); }
+  .pisti.poker .pk-seat:is(.pk-seat--rt, .pk-seat--rb, .pk-seat--r) { right: calc(var(--edge) + var(--game-safe-right)); }
+  .pisti.poker .pk-seat:is(.pk-seat--lt, .pk-seat--lb, .pk-seat--l) { left: calc(var(--edge) + var(--game-safe-left)); }
+  .pisti.poker .pk-seat--t { top: calc(8px + var(--game-safe-top)); flex-direction: column-reverse; }
+  .pisti.poker .pk-seat--t .pk-seat__cards { height: 34px; padding-top: 3px; }
+  .pisti.poker .pk-seat--t .pk-seat__card.is-open { margin-top: 0; }
+  .pisti.poker .pk-act { top: 8px; }
+  .pisti.poker .pk-seat--t .pk-act { top: auto; bottom: 6px; }
+  .pisti.poker .pk-seat__bet { top: auto; bottom: 6px; }
+  .pisti.poker .pk-seat--t .pk-seat__bet { top: 49px; bottom: auto; left: calc(50% + 34px); transform: none; }
+  .pisti.poker .pk-bet { align-items: center; }
+  .pisti.poker .pk-bet b { background: rgba(8, 24, 18, 0.85); border: 1px solid rgba(226, 196, 120, 0.35); }
+
+  /* Orta: altin POT rozeti ve ortak kart yuvalari */
+  .pisti.poker .pk-center { top: var(--midy); gap: 7px; }
   .pisti.poker .pk-pot {
-    background: linear-gradient(180deg, rgba(40, 30, 12, 0.92), rgba(20, 14, 6, 0.92)) !important;
-    border: 1.5px solid #e8c26a !important;
-    border-radius: 999px !important;
-    color: #ffe08a !important;
-    box-shadow: 0 0 14px rgba(232, 194, 106, 0.35) !important;
+    min-height: 32px;
+    padding: 2px 16px 2px 10px;
+    background: linear-gradient(180deg, rgba(40, 30, 12, 0.92), rgba(20, 14, 6, 0.92));
+    border: 1.5px solid #e8c26a;
+    color: #ffe08a;
+    box-shadow: 0 0 14px rgba(232, 194, 106, 0.35);
   }
+  .pisti.poker .pk-pot .chips--pot { transform: scale(0.72); margin: -6px -3px; }
+  .pisti.poker .pk-board { gap: 5px; }
+  .pisti.poker .pk-board__slot:not(.is-on) {
+    border: 1.5px solid rgba(180, 230, 200, 0.25);
+    background: rgba(0, 30, 16, 0.25);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+  .pisti.poker .pk-mybet { bottom: calc(70px + var(--game-safe-bottom)); }
+
+  /* Alt satir: solda ben (kart + el), sagda durum yazisi ve dugmeler */
+  .pisti.poker.poker > .me {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: 'info status' 'info actions';
+    min-width: 0;
+    align-items: end;
+    gap: 3px 14px;
+    margin: 0;
+    padding: 0 calc(var(--edge) + var(--game-safe-right)) calc(10px + var(--game-safe-bottom)) calc(var(--edge) + var(--game-safe-left));
+    pointer-events: none;
+  }
+  .pisti.poker .pk-table { inset: 0; border-radius: 0; }
+  .pisti.poker .pk-me .me__info { grid-area: info; min-height: 0; margin: 0; gap: 10px; }
+  .pisti.poker .pk-me .me__info .autopilot { order: 3; }
+  .pisti.poker .pk-me .plate { max-width: 150px; }
+  .pisti.poker .pk-hole { margin: 0; padding: 0; }
+  .pisti.poker .pk-hole__card { width: clamp(40px, calc(var(--gh) * 0.125), 76px); }
+  .pisti.poker .pk-status {
+    grid-area: status;
+    min-height: 0;
+    margin: 0;
+    justify-self: center;
+    max-width: 100%;
+    padding: 3px 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: rgba(8, 24, 18, 0.72);
+    font-size: 12px;
+    color: #e8f2ea;
+  }
+  .pisti.poker .pk-status:empty { display: none; }
+  .pisti.poker .pk-status.is-on { background: rgba(24, 66, 34, 0.85); color: #d9ffc8; }
+  .pisti.poker .pk-actions { grid-area: actions; gap: 7px; padding: 0; }
   .pisti.poker .pkbtn {
-    border-radius: 12px !important;
-    font-weight: 900 !important;
-    color: #fff !important;
-    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 8px 16px rgba(0, 0, 0, 0.4) !important;
+    height: 42px;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 8px 16px rgba(0, 0, 0, 0.4);
   }
-  .pisti.poker .pkbtn--fold { background: linear-gradient(180deg, #e2483d, #a71f17) !important; border: 1.5px solid #ff8a80 !important; }
-  .pisti.poker .pkbtn--call { background: linear-gradient(180deg, #3d8fe0, #1c56a6) !important; border: 1.5px solid #9cc8ff !important; }
+  .pisti.poker .pkbtn--fold { background: linear-gradient(180deg, #e2483d, #a71f17); border: 1.5px solid #ff8a80; }
+  .pisti.poker .pkbtn--call { background: linear-gradient(180deg, #3d8fe0, #1c56a6); border: 1.5px solid #9cc8ff; }
   .pisti.poker .pkbtn--raise,
-  .pisti.poker .pkbtn--allin { background: linear-gradient(180deg, #f6c860, #c9861f) !important; border: 1.5px solid #ffe3a0 !important; color: #2a1606 !important; }
-  .pisti.poker .pk-seat .plate { min-width: 150px; }
+  .pisti.poker .pkbtn--allin { background: linear-gradient(180deg, #f6c860, #c9861f); border: 1.5px solid #ffe3a0; color: #2a1606; }
+  .pisti.poker .pkbtn--ghost { background: linear-gradient(180deg, rgba(40, 70, 58, 0.94), rgba(14, 32, 25, 0.96)); border: 1.5px solid var(--glass-line); }
+  /* Artir paneli alcak kalir: hazir miktarlar, cubuk ve tutar tek satirda (yan koltuga degmez) */
+  .pisti.poker:has(.pk-raise) :is(.pk-status, .pk-mybet) { display: none; }
+  .pisti.poker .pk-raise {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 5px 14px;
+    padding: 7px 10px 9px;
+    border-radius: 14px;
+    background: rgba(12, 32, 25, 0.95);
+    border: 1.5px solid var(--glass-line);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  }
+  .pisti.poker .pk-raise__val { margin-inline-start: 6px; }
+  .pisti.poker .pk-slider { margin: 9px 0; }
+  .pisti.poker .pk-raise__btns { grid-column: 1 / -1; }
 }

@@ -491,7 +491,7 @@
     "photoUnreadable": "Hindi nabuksan ang larawang ito (hal. HEIC). Kumuha ng larawang JPG o mag-upload ng screenshot."
   },
   "daily": {
-    "title": "Buwanang gantimpala sa pag-login",
+    "title": "Pang-araw-araw na gantimpala sa pag-login",
     "subtitle": "Kunin ang gantimpala tuwing maglalaro ka. Hindi nare-reset kapag lumaktaw ng araw; may chest ang mga araw na 🎁!",
     "claim": "Kunin ang gantimpala ng araw {{day}}",
     "got": "+{{n}} chips!",

@@ -7,7 +7,7 @@ import { useProfile } from '../net/profile';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatCompact } from '../ui/format';
 import { DailyModal } from './DailyModal';
-import { HomeExtras } from './HomeExtras';
+import { TopMenu } from '../shell/TopMenu';
 import { piSignIn } from '../net/pi';
 import type { Nav } from '../App';
 import { legalFor } from '../legal/content';
@@ -86,13 +86,14 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   const [teams101, setTeams101] = useState(false);
 
   return (
-    <main className="home home--tabs">
+    <main className="home home--tabs home--main">
       <header className="home__top">
         <img src="/ludora-logo.webp" alt="" width={48} height={48} className="home__logo" />
         <div className="home__brand">
           <strong>Ludora</strong>
           <span>{t('app.tagline')}</span>
         </div>
+        <TopMenu nav={nav} />
         {prof?.profile && (
           <button className="mepill" onClick={onProfile} aria-label={t('profile.title')}>
             <UserAvatar avatar={prof.profile.avatar} photoUrl={prof.profile.photoUrl} size={30} />
@@ -157,7 +158,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         ))}
       </div>
 
-      <HomeExtras nav={nav} />
       {welcome && prof?.profile && (
         <Welcome
           chips={prof.profile.chips}

@@ -491,7 +491,7 @@
     "photoUnreadable": "Bu şəkil açılmadı (məs. HEIC). JPG şəkil çək və ya ekran görüntüsü yüklə."
   },
   "daily": {
-    "title": "Aylıq giriş mükafatı",
+    "title": "Gündəlik giriş mükafatı",
     "subtitle": "Oynadığın hər gün mükafatını al. Gün buraxmaq irəliləyişi sıfırlamır; 🎁 günlərində sandıqlar var!",
     "claim": "{{day}}-ci günün mükafatını al",
     "got": "+{{n}} fiş!",
