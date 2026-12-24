@@ -176,7 +176,7 @@
     "matchTo": "{{n}} xallı matç",
     "roll": "Zər at",
     "undo": "Geri al",
-    "pickChecker": "Pula toxun, sonra gedəcəyi yerə toxun. İki dəfə toxunsan, böyük zərlə oynayar.",
+    "pickShort": "Pula toxun, sonra gedəcəyi yerə toxun",
     "pickTarget": "Gedəcəyi xanaya toxun",
     "botThinking": "Bot oynayır…",
     "opening": "Açılış zəri: Sən {{me}} – Bot {{bot}}. {{who}} başlayır!",
@@ -193,15 +193,15 @@
     "nextGame": "Növbəti oyun",
     "rulesTitle": "Tavla necə oynanır?",
     "rules": [
-      "Hər oyunçunun 15 pulu var. Məqsəd bütün pullarını öz evinə gətirib taxtadan təmizləməkdir. Sənin evin sağ altdakı 6 xanadır (şaquli ekranda sol alt).",
+      "Hər oyunçunun 15 pulu var. Məqsəd bütün pullarını öz evinə gətirib taxtadan təmizləməkdir. Sənin evin sağ altdakı 6 xanadır.",
       "Növbən gələndə zər at. Pullarını zərlərdəki rəqəmlər qədər irəlilədirsən. Qoşa atsan (məsələn, 4-4) dörd dəfə oynayırsan.",
       "Rəqibin 2 və ya daha çox pulu olan xanaya (qapıya) gedə bilməzsən.",
       "Rəqibin tək pulu olan xanaya gəlsən, həmin pulu qırırsan; qırılan pul ortadakı bara gedir və yenidən oyuna girmədən sahibi başqa pul oynaya bilməz.",
       "Zərlərin bacardığın qədər hamısını istifadə etməlisən. Yalnız biri oynanıla bilirsə, böyük olan oynanılır.",
       "Bütün pulların evdəykən onları toplamaya başlaya bilərsən.",
       "Rəqib heç bir pul toplamadan bütün pullarını toplasan, MARS olar və 2 xal qazanarsan.",
-      "Seçilən xala (3, 5 və ya 7) ilk çatan matçı qazanır.",
-      "Necə oynamalı: əvvəl oynatmaq istədiyin pula, sonra parıldayan hədəf xanaya toxun. Səhv etmisənsə, \"Geri al\" düyməsinə bas."
+      "Seçilən xala ilk çatan matçı qazanır.",
+      "Necə oynamalı: əvvəl oynatmaq istədiyin pula, sonra parıldayan hədəf xanaya toxun. İki dəfə toxunsan, böyük zərlə oynayar."
     ],
     "openingVs": "Açılış zəri: Sən {{me}} – {{oppName}} {{opp}}. {{who}} başlayır!",
     "oppPass": "{{name}} oynayacaq gediş tapmadı, növbə səndədir.",

@@ -176,7 +176,7 @@
     "matchTo": "Pertandingan hingga {{n}}",
     "roll": "Lempar dadu",
     "undo": "Urungkan",
-    "pickChecker": "Ketuk checker, lalu targetnya. Ketuk dua kali untuk memindahkannya dengan dadu yang lebih besar.",
+    "pickShort": "Ketuk checker, lalu targetnya",
     "pickTarget": "Ketuk titik untuk dipindahkan",
     "botThinking": "Bot sedang bermain…",
     "opening": "Lemparan pembuka: Kamu {{me}} – Bot {{bot}}. {{who}} mulai!",
@@ -193,15 +193,15 @@
     "nextGame": "Game berikutnya",
     "rulesTitle": "Cara bermain Tavla (backgammon)",
     "rules": [
-      "Setiap pemain memiliki 15 checker. Bawa semuanya ke papan rumahmu dan keluarkan. Rumahmu adalah 6 titik di kanan bawah (kiri bawah dalam potret).",
+      "Setiap pemain memiliki 15 checker. Bawa semuanya ke papan rumahmu dan keluarkan. Rumahmu adalah 6 titik di kanan bawah.",
       "Lempar dadu pada giliranmu dan gerakkan checker sesuai angka yang ditampilkan. Angka kembar (misal 4-4) dimainkan empat kali.",
       "Kamu tidak dapat mendarat di titik dengan 2 checker lawan atau lebih.",
       "Mendarat di satu checker lawan akan memukulnya; checker itu pergi ke bilah dan harus masuk kembali sebelum pemiliknya dapat memindahkan yang lain.",
       "Kamu harus menggunakan dadu sebanyak mungkin. Jika hanya satu yang bisa dimainkan, yang lebih tinggi harus digunakan.",
       "Setelah semua checker-mu ada di rumah, kamu bisa mulai mengeluarkannya.",
       "Mengeluarkan semua checker sebelum lawan mengeluarkan satupun adalah gammon (MARS) senilai 2 poin.",
-      "Yang pertama mencapai skor pilihan (3, 5 atau 7) memenangkan pertandingan.",
-      "Cara bergerak: ketuk checker, lalu ketuk titik target yang menyala. Membuat kesalahan? Tekan \"Urungkan\"."
+      "Yang pertama mencapai skor pilihan memenangkan pertandingan.",
+      "Cara bergerak: ketuk checker, lalu ketuk titik target yang menyala. Ketuk dua kali untuk memindahkannya dengan dadu yang lebih besar."
     ],
     "openingVs": "Lemparan pembuka: Kamu {{me}} – {{oppName}} {{opp}}. {{who}} mulai!",
     "oppPass": "{{name}} tidak memiliki langkah yang sah, giliranmu.",

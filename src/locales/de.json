@@ -176,7 +176,7 @@
     "matchTo": "Match bis {{n}}",
     "roll": "Würfeln",
     "undo": "Rückgängig",
-    "pickChecker": "Tippe einen Stein und dann das Ziel an. Doppeltippen zieht mit dem höheren Würfel.",
+    "pickShort": "Tippe einen Stein und dann das Ziel an",
     "pickTarget": "Tippe das Zielfeld an",
     "botThinking": "Bot spielt…",
     "opening": "Eröffnungswurf: Du {{me}} – Bot {{bot}}. {{who}} beginnt!",
@@ -193,15 +193,15 @@
     "nextGame": "Nächstes Spiel",
     "rulesTitle": "So wird Tavla (Backgammon) gespielt",
     "rules": [
-      "Jeder Spieler hat 15 Steine. Bringe alle in dein Heimfeld und trage sie ab. Dein Heimfeld sind die 6 Felder unten rechts (im Hochformat unten links).",
+      "Jeder Spieler hat 15 Steine. Bringe alle in dein Heimfeld und trage sie ab. Dein Heimfeld sind die 6 Felder unten rechts.",
       "Würfle in deinem Zug und ziehe Steine entsprechend der Augenzahlen. Pasche (z. B. 4-4) werden viermal gespielt.",
       "Du darfst nicht auf einem Feld mit 2 oder mehr gegnerischen Steinen landen.",
       "Landest du auf einem einzelnen gegnerischen Stein, wird er geschlagen; er muss auf der Bar warten und wieder eingesetzt werden, bevor andere Steine ziehen dürfen.",
       "Du musst so viele Würfel wie möglich nutzen. Kann nur einer gezogen werden, muss der höhere verwendet werden.",
       "Sobald alle deine Steine im Heimfeld sind, kannst du sie abtragen.",
       "Räumst du alle Steine ab, bevor der Gegner auch nur einen abgetragen hat, ist das ein MARS (2 Punkte).",
-      "Wer zuerst die gewählte Punktzahl (3, 5 oder 7) erreicht, gewinnt das Match.",
-      "So ziehst du: Tippe erst deinen Stein und dann das leuchtende Zielfeld an. Zug verpatzt? Drücke auf \"Rückgängig\"."
+      "Wer zuerst die gewählte Punktzahl erreicht, gewinnt das Match.",
+      "So ziehst du: Tippe erst deinen Stein und dann das leuchtende Zielfeld an. Doppeltippen zieht mit dem höheren Würfel."
     ],
     "openingVs": "Eröffnungswurf: Du {{me}} – {{oppName}} {{opp}}. {{who}} beginnt!",
     "oppPass": "{{name}} hat keine Züge, du bist dran.",

@@ -176,7 +176,7 @@
     "matchTo": "Perlawanan hingga {{n}}",
     "roll": "Baling dadu",
     "undo": "Buat asal",
-    "pickChecker": "Ketik satu pul, kemudian sasarannya. Ketik dua kali untuk gerakkan dengan dadu yang lebih besar.",
+    "pickShort": "Ketik satu pul, kemudian sasarannya",
     "pickTarget": "Ketik petak untuk dituju",
     "botThinking": "Bot sedang berfikir…",
     "opening": "Dadu pembukaan: Anda {{me}} – Bot {{bot}}. {{who}} mula!",
@@ -193,15 +193,15 @@
     "nextGame": "Permainan seterusnya",
     "rulesTitle": "Cara bermain Tavla (backgammon)",
     "rules": [
-      "Setiap pemain mempunyai 15 pul. Bawa kesemuanya ke papan rumah anda dan keluarkannya. Rumah anda ialah 6 petak di bahagian bawah kanan (bawah kiri dalam mod menegak).",
+      "Setiap pemain mempunyai 15 pul. Bawa kesemuanya ke papan rumah anda dan keluarkannya. Rumah anda ialah 6 petak di bahagian bawah kanan.",
       "Baling dadu pada giliran anda dan gerakkan pul mengikut nombor yang dipaparkan. Dadu kembar (cth. 4-4) dimainkan sebanyak empat kali.",
       "Anda tidak boleh mendarat di petak dengan 2 atau lebih pul pihak lawan.",
       "Mendarat pada satu pul lawan akan memakannya; ia pergi ke bar dan mesti masuk semula sebelum pemiliknya boleh menggerakkan benda lain.",
       "Anda mesti menggunakan sebanyak mungkin dadu. Jika hanya satu yang boleh dimainkan, dadu yang lebih tinggi mesti digunakan.",
       "Sebaik sahaja semua pul anda berada di rumah, anda boleh mula mengeluarkannya.",
       "Mengeluarkan semua pul sebelum pihak lawan mengeluarkan sebarang pul ialah gammon (MARS) bernilai 2 mata.",
-      "Yang pertama mencapai skor pilihan (3, 5 atau 7) memenangi perlawanan.",
-      "Cara menggerakkan: ketik pul, kemudian ketik petak sasaran yang bernyala. Tersilap langkah? Tekan \"Buat asal\"."
+      "Yang pertama mencapai skor pilihan memenangi perlawanan.",
+      "Cara menggerakkan: ketik pul, kemudian ketik petak sasaran yang bernyala. Ketik dua kali untuk gerakkan dengan dadu yang lebih besar."
     ],
     "openingVs": "Dadu pembukaan: Anda {{me}} – {{oppName}} {{opp}}. {{who}} mula!",
     "oppPass": "{{name}} tiada langkah sah, giliran anda.",

@@ -176,7 +176,7 @@
     "matchTo": "Mechi ya {{n}}",
     "roll": "Viringisha kete",
     "undo": "Tengua",
-    "pickChecker": "Gonga kete, kisha unakoenda. Gonga mara mbili ili kucheza kwa kete kubwa.",
+    "pickShort": "Gonga kete, kisha unakoenda",
     "pickTarget": "Gonga eneo unakotaka kuhamia",
     "botThinking": "Roboti inafikiria...",
     "opening": "Kete ya kwanza: Wewe {{me}} – Roboti {{bot}}. {{who}} ndiye anayeanza!",
@@ -193,15 +193,15 @@
     "nextGame": "Mchezo unaofuata",
     "rulesTitle": "Jinsi ya kucheza Tavla (backgammon)",
     "rules": [
-      "Kila mchezaji ana kete 15. Leta zote kwenye uwanja wako wa nyumbani na uziondoe. Nyumba yako ni maeneo 6 ya chini kulia (chini kushoto katika hali ya wima).",
+      "Kila mchezaji ana kete 15. Leta zote kwenye uwanja wako wa nyumbani na uziondoe. Nyumba yako ni maeneo 6 ya chini kulia.",
       "Viringisha kete kwenye zamu yako na usogeze kete kulingana na nambari zilizoonyeshwa. Jozi (k.m. 4-4) huchezwa mara nne.",
       "Huwezi kutua kwenye eneo lenye kete 2 au zaidi za mpinzani.",
       "Kutua kwenye kete moja ya mpinzani kunaipiga; inaenda kwenye baa na lazima irudi kabla mmiliki wake hajacheza kitu kingine.",
       "Lazima utumie kete nyingi iwezekanavyo. Ikiwa moja tu inaweza kuchezwa, ile kubwa lazima itumike.",
       "Mara kete zako zote zikiwa nyumbani unaweza kuanza kuziondoa.",
       "Kutoa kete zote kabla mpinzani hajaondoa yoyote ni mars (MARS) yenye thamani ya pointi 2.",
-      "Wa kwanza kufika alama uliyochagua (3, 5 au 7) anashinda mechi.",
-      "Jinsi ya kucheza: gonga kete, kisha gonga eneo lengwa linalong'aa. Umefanya kosa? Bonyeza \"Tengua\"."
+      "Wa kwanza kufika alama uliyochagua anashinda mechi.",
+      "Jinsi ya kucheza: gonga kete, kisha gonga eneo lengwa linalong'aa. Gonga mara mbili ili kucheza kwa kete kubwa."
     ],
     "openingVs": "Kete ya kwanza: Wewe {{me}} – {{oppName}} {{opp}}. {{who}} ndiye anayeanza!",
     "oppPass": "{{name}} hana hatua halali, zamu yako.",

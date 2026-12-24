@@ -176,7 +176,7 @@
     "matchTo": "Match en {{n}} points",
     "roll": "Lancer les dés",
     "undo": "Annuler",
-    "pickChecker": "Appuie sur un pion, puis sur sa destination. Double-tap pour le déplacer avec le plus grand dé.",
+    "pickShort": "Appuie sur un pion, puis sur sa destination",
     "pickTarget": "Appuie sur la flèche où aller",
     "botThinking": "Le bot réfléchit...",
     "opening": "Lancer d'ouverture : Toi {{me}} – Bot {{bot}}. {{who}} commence !",
@@ -193,15 +193,15 @@
     "nextGame": "Partie suivante",
     "rulesTitle": "Comment jouer au Tavla (backgammon)",
     "rules": [
-      "Chaque joueur a 15 pions. Amène-les tous dans ton barrat et sors-les. Ton camp est constitué des 6 flèches en bas à droite (en bas à gauche en mode portrait).",
+      "Chaque joueur a 15 pions. Amène-les tous dans ton barrat et sors-les. Ton camp est constitué des 6 flèches en bas à droite.",
       "Lance les dés à ton tour et déplace les pions selon les chiffres indiqués. Les doubles (ex. 4-4) se jouent quatre fois.",
       "Tu ne peux pas atterrir sur une flèche occupée par 2 pions adverses ou plus.",
       "Atterrir sur un pion adverse isolé le frappe ; il va sur la barre du milieu et doit re-rentrer avant que son propriétaire ne puisse bouger autre chose.",
       "Tu dois utiliser autant de dés que possible. Si un seul peut être joué, le plus grand doit l'être.",
       "Une fois tous tes pions rentrés à la maison, tu peux commencer à les sortir.",
       "Sortir tous ses pions avant que l'adversaire n'en sorte un seul est un mars (MARS) valant 2 points.",
-      "Le premier à atteindre le score choisi (3, 5 ou 7) remporte le match.",
-      "Comment jouer : appuie sur un pion, puis sur une flèche cible brillante. Une erreur ? Appuie sur \"Annuler\"."
+      "Le premier à atteindre le score choisi remporte le match.",
+      "Comment jouer : appuie sur un pion, puis sur une flèche cible brillante. Double-tap pour le déplacer avec le plus grand dé."
     ],
     "openingVs": "Lancer d'ouverture : Toi {{me}} – {{oppName}} {{opp}}. {{who}} commence !",
     "oppPass": "{{name}} n'a aucun coup possible, à ton tour.",

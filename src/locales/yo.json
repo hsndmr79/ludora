@@ -176,7 +176,7 @@
     "matchTo": "Baramu sí {{n}}",
     "roll": "Ju zaru",
     "undo": "Fagile",
-    "pickChecker": "Tẹ checker kan, lẹ́yìn náà ibi tí ó ń lọ. Tẹ lẹ́ẹ̀mejì láti gbé e lọ pẹ̀lú zaru tó tóbi jù.",
+    "pickShort": "Tẹ checker kan, lẹ́yìn náà ibi tí ó ń lọ",
     "pickTarget": "Tẹ ojú kókó náà láti lọ sí",
     "botThinking": "Bọ́tì ń ṣe eré...",
     "opening": "Zaru ìbẹ̀rẹ̀: Ìwọ {{me}} – Bọ́tì {{bot}}. {{who}} bẹ̀rẹ̀!",
@@ -193,15 +193,15 @@
     "nextGame": "Eré tó kàn",
     "rulesTitle": "Báwo ni a ṣe ń ṣe Tavla (backgammon)",
     "rules": [
-      "Olùkúlùkù agbábọ́ọ̀lù ní checker 15. Gba gbogbo wọn wọ inú ilé rẹ kí o sì mú wọn jáde. Ilé rẹ ni àwọn ojú kókó 6 ní ìsàlẹ̀ ọ̀tún (ìsàlẹ̀ òsì ní ìrísí dídúró).",
+      "Olùkúlùkù agbábọ́ọ̀lù ní checker 15. Gba gbogbo wọn wọ inú ilé rẹ kí o sì mú wọn jáde. Ilé rẹ ni àwọn ojú kókó 6 ní ìsàlẹ̀ ọ̀tún.",
       "Ju zaru lórí ìpín rẹ kí o sì gbe àwọn checker lọ gẹ́gẹ́ bí nọ́mbà tí ó hàn. Àwọn ẹ̀dàméjì (f.p. 4-4) ni a ń ṣe lẹ́ẹ̀mérìn.",
       "O kò lè balẹ̀ sórí ojú kókó kan pẹ̀lú checker alátakọ 2 tàbí jù bẹ́ẹ̀ lọ.",
       "Gbíbalẹ̀ sórí checker alátakọ kan ṣoṣo lù ú; ó lọ sí ibi mmọ̀ àti pé ó gbọ́dọ̀ tún wọlé kí olówè rẹ̀ tó lè gbe ohunkóhun míì.",
       "O gbọ́dọ̀ lo àwọn zaru bí ó ti ṣe pọ̀ tó bí ó bá ṣe é ṣe. Bí a bá le lo èyí kan péré, a gbọ́dọ̀ lo èyí tó ga jù.",
       "Nígbà tí gbogbo àwọn checker rẹ bá wà nílé o lè kó wọn jáde.",
       "Kíkó gbogbo àwọn checker jáde kí alátakọ tó kó èyíkéyìí jáde jẹ́ gammon (MARS) tó tọ́ sí àmì 2.",
-      "Ẹni àkọ́kọ́ tó dé iye tí a yàn (3, 5 tàbí 7) ni ó thẹ́ eré ìdije náà.",
-      "Báwo ni a ṣe ń gbe: tẹ checker kan, lẹ́yìn náà tẹ ojú kókó ìfojúsùn tí ó ń tàn. Ṣé o ṣe àṣìṣe? Tẹ \"Fagile\"."
+      "Ẹni àkọ́kọ́ tó dé iye tí a yàn ni ó thẹ́ eré ìdije náà.",
+      "Báwo ni a ṣe ń gbe: tẹ checker kan, lẹ́yìn náà tẹ ojú kókó ìfojúsùn tí ó ń tàn. Tẹ lẹ́ẹ̀mejì láti gbé e lọ pẹ̀lú zaru tó tóbi jù."
     ],
     "openingVs": "Zaru ìbẹ̀rẹ̀: Ìwọ {{me}} – {{oppName}} {{opp}}. {{who}} bẹ̀rẹ̀!",
     "oppPass": "{{name}} kò ní ìgbésẹ̀ tó bófin mu, ìpín rẹ ni.",

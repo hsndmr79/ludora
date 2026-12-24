@@ -3,7 +3,7 @@
 import type React from 'react';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../../ui/Modal';
 import { legalMoves, pipCount, type Move, type Player, type TavlaState } from './engine';
@@ -170,7 +170,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   const say = useCallback((text: string) => setToast({ key: ++toastKey.current, text }), []);
   useEffect(() => {
     if (!toast) return;
-    const id = window.setTimeout(() => setToast((x) => (x?.key === toast.key ? null : x)), 2200);
+    const id = window.setTimeout(() => setToast((x) => (x?.key === toast.key ? null : x)), 2800);
     return () => window.clearTimeout(id);
   }, [toast]);
 
@@ -216,13 +216,30 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   useTurnClock(deadline);
   // Buyuk anlar: kisa tam ekran yazi
   const [moment, setMoment] = useState<{ k: number; text: string; tone?: 'gold' | 'red' | 'green' } | null>(null);
+  // "MARS!" yazisi bitene kadar sonuc penceresi bekler (ust uste binmesin)
+  const [holdEnd, setHoldEnd] = useState(false);
   const prevPhase = useRef(state.phase);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const was = prevPhase.current;
     prevPhase.current = state.phase;
     if (was === 'rolling' && state.phase === 'moving' && state.rolled[0] === 6 && state.rolled[1] === 6) setMoment({ k: Date.now(), text: t('fx.duses'), tone: 'green' });
-    if (was !== state.phase && (state.phase === 'gameOver' || state.phase === 'matchOver') && state.lastResult?.mars) setMoment({ k: Date.now(), text: t('fx.mars'), tone: 'red' });
+    if (was !== state.phase && (state.phase === 'gameOver' || state.phase === 'matchOver') && state.lastResult?.mars) {
+      setMoment({ k: Date.now(), text: t('fx.mars'), tone: 'red' });
+      setHoldEnd(true);
+    }
   }, [state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!holdEnd) return;
+    const id = window.setTimeout(() => setHoldEnd(false), 1700);
+    return () => window.clearTimeout(id);
+  }, [holdEnd]);
+  // Buyuk yazi bitince kalksin (tahtadaki bilgi satiri geri gelsin)
+  useEffect(() => {
+    if (!moment) return;
+    const id = window.setTimeout(() => setMoment(null), 1600);
+    return () => window.clearTimeout(id);
+  }, [moment]);
 
   const myTurn = state.turn === me && state.phase === 'moving' && !busy;
   const legal = useMemo(() => (state.turn === me && state.phase === 'moving' ? legalMoves(state) : []), [state, me]);
@@ -317,19 +334,29 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
   }, [state.rolled, state.dice, usedDice]);
 
   const result = state.lastResult;
-  const showEnd = (state.phase === 'gameOver' || state.phase === 'matchOver') && result;
+  const showEnd = (state.phase === 'gameOver' || state.phase === 'matchOver') && !holdEnd && result;
   const triPts = (di: number) => {
     const x = pointX(di);
     return isTop(di) ? `${x - PW / 2 + 2},${TOP} ${x + PW / 2 - 2},${TOP} ${x},${TOP + TRI}` : `${x - PW / 2 + 2},${BOT} ${x + PW / 2 - 2},${BOT} ${x},${BOT - TRI}`;
   };
 
-  const status = myTurn
-    ? (selected === null ? t('tavla.pickChecker') : t('tavla.pickTarget')) + (secondsLeft !== null ? ` · ${secondsLeft} ${t('online.sec')}` : '')
-    : state.turn === opp && (state.phase === 'rolling' || state.phase === 'moving')
-      ? t('tavla.oppPlaying', { name: names[opp] }) + (secondsLeft !== null && !bots[opp] ? ` · ${secondsLeft}` : '')
-      : state.turn === me && state.phase === 'rolling' && secondsLeft !== null
-        ? `${secondsLeft} ${t('online.sec')}`
-        : '';
+  const myRoll = state.turn === me && state.phase === 'rolling';
+  const status = autopilot?.on
+    ? t('autopilot.playing')
+    : myRoll
+      ? `${t('fx.yourTurn')} ${t('tavla.roll')}`
+      : state.turn === me && state.phase === 'moving'
+        ? selected === null
+          ? t('tavla.pickShort')
+          : t('tavla.pickTarget')
+        : state.turn === opp && (state.phase === 'rolling' || state.phase === 'moving')
+          ? t('tavla.oppPlaying', { name: names[opp] })
+          : '';
+  // Hedef hanede pulun konacagi yer
+  const landingXY = (to: number): [number, number] => {
+    const mine = state.board[to] * (me === 0 ? 1 : -1);
+    return checkerXY(to, Math.min(Math.max(mine, 0), 4), 0, vi(to));
+  };
 
   return (
     <div className={`tavla ${land ? 'tavla--land' : 'tavla--port'}`}>
@@ -339,17 +366,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
-        <div className="gbar__scores">
-          <div className="scorechip scorechip--me">
-            <span className="scorechip__name">{t('tavla.you')}</span>
-            <span className="scorechip__val">{state.score[me]}</span>
-          </div>
-          <div className="scorechip">
-            <span className="scorechip__name">{names[opp]}</span>
-            <span className="scorechip__val">{state.score[opp]}</span>
-          </div>
-          <div className="gbar__target">{t('tavla.matchTo', { n: state.config.matchLength })}</div>
-        </div>
+        <div className="gbar__target">{t('tavla.matchTo', { n: state.config.matchLength })}</div>
         <button className="iconbtn" onClick={() => setShowHelp(true)} aria-label={t('common.howToPlay')}>
           ?
         </button>
@@ -357,11 +374,12 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
 
       <div className={`tplate tplate--opp ${state.turn === opp ? 'tplate--active' : ''}`}>
         <span data-seat={opp} className={`avatar avatar--dark ${state.turn === opp ? 'avatar--turn' : ''}`}><SeatFace name={names[opp]} /></span>
+        <b className="tplate__score">{state.score[opp]}</b>
         <span className="tplate__name">
           {names[opp]} {bots[opp] && <em className="botbadge">{t('common.bot')}</em>}
         </span>
         <span className="tplate__pip">
-          {t('tavla.pip')}: {pips[1]}
+          <small>{t('tavla.pip')}</small> <b>{pips[1]}</b>
         </span>
         <span className="tchip tchip--dark" aria-hidden="true" />
       </div>
@@ -375,8 +393,9 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
             dark={shownDice.dark}
             land={land}
             ratio={vbW / vbH}
-            used={state.rolled.length === 2 ? diceUsedPair(diceView) : [false, false]}
-            double={shownDice.v[0] === shownDice.v[1]}
+            used={state.phase === 'moving' && state.rolled.length === 2 ? diceUsedPair(diceView) : [false, false]}
+            old={state.phase === 'rolling' && state.passed === null}
+            left={shownDice.v[0] === shownDice.v[1] && state.phase === 'moving' && state.rolled.length === 2 ? state.dice.length : 0}
           />
         )}
         <svg ref={svgRef} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={() => setPdrag(null)} className={`tboard ${pdrag?.moved ? 'is-dragging' : ''}`} viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('games.tavla.name')}>
@@ -454,7 +473,10 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
               m.to === 'off' ? (
                 <rect key={idx} className="tv-target" x="906" y={H / 2 + 6} width="84" height={(BOT - TOP) / 2 - 6} rx="8" />
               ) : (
-                <polygon key={idx} className="tv-target" points={triPts(vi(m.to))} />
+                <g key={idx} className="tv-target">
+                  <polygon points={triPts(vi(m.to))} />
+                  <circle cx={landingXY(m.to)[0]} cy={landingXY(m.to)[1]} r={R + 5} />
+                </g>
               ),
             )}
             {Array.from({ length: 24 }, (_, di) => (
@@ -486,7 +508,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                   const dragging = pdrag?.moved && pdrag.id === id;
                   const [x, y] = dragging ? [pdrag!.x, pdrag!.y] : map(x0, y0);
                   const flat = loc === 'off' ? (land ? 'scale(1, 0.24)' : 'scale(0.24, 1)') : '';
-                  const isSrc = p === me && myTurn && sources.has(String(loc)) && idx === ids.length - 1;
+                  const isSrc = p === me && myTurn && !autopilot?.on && sources.has(String(loc)) && idx === ids.length - 1;
                   const isSel = p === me && selected !== null && String(selected) === String(loc) && idx === ids.length - 1;
                   return (
                     <g
@@ -502,7 +524,7 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
                       <circle r={R} fill={`url(#tv-c${d})`} />
                       {/* Gemini mermer pul */}
                       <image href={d === 0 ? '/tex/checker-white.webp' : '/tex/checker-dark.webp'} x={-R} y={-R} width={R * 2} height={R * 2} />
-                      {(isSrc || isSel) && <circle r={R + 4} fill="none" stroke="#f2795b" strokeWidth={isSel ? 6 : 4} className={isSel ? '' : 'tv-pulse'} />}
+                      {(isSrc || isSel) && <circle r={R + 4} fill="none" className={isSel ? 'tv-ring tv-ring--sel' : 'tv-ring tv-pulse'} />}
                     </g>
                   );
                 });
@@ -533,42 +555,43 @@ export function TavlaBoard({ state, me, names, bots, onRoll, onMove, onUndo, can
           </button>
         )}
 
-        {toast && (
-          <div key={toast.key} className="ttoast" role="status">
-            {toast.text}
-          </div>
-        )}
+        {/* Bilgi satiri: tahtanin sol yarisinda, iki sira hane arasindaki bosluk (pullari ve zarlari ortmez) */}
+        <div className="tinfo" style={{ ['--ar' as string]: vbW / vbH }}>
+          {toast ? (
+            <span key={toast.key} className="tinfo__text tinfo__text--news" role="status">
+              {toast.text}
+            </span>
+          ) : (
+            status && !moment && <span className={`tinfo__text ${myRoll && !autopilot?.on ? 'tinfo__text--turn' : ''}`}>{status}</span>
+          )}
+        </div>
       </section>
 
       <div className={`tplate tplate--me ${state.turn === me ? 'tplate--active' : ''}`}>
-        {state.turn === me && state.phase === 'rolling' && (
-          <button className="tbtn-dice" onClick={onRoll} disabled={busy} aria-label={t('tavla.roll')}>
-            <span className="tbtn-dice__ico" aria-hidden="true">
-              <Die value={5} used={false} dark={false} />
-            </span>
-            <span className="tbtn-dice__txt">{t('tavla.roll')}</span>
-          </button>
-        )}
         <span data-seat={me} className={`avatar ${state.turn === me ? 'avatar--turn' : ''}`}><SeatFace name={names[me]} me /></span>
+        <b className="tplate__score">{state.score[me]}</b>
         <span className="tplate__name">{t('tavla.you')}</span>
-        {autopilot && <AutoPilot {...autopilot} />}
         <TeaGlass />
         <span className="tplate__pip">
-          {t('tavla.pip')}: {pips[0]}
+          <small>{t('tavla.pip')}</small> <b>{pips[0]}</b>
         </span>
         <span className="tchip tchip--light" aria-hidden="true" />
       </div>
 
-      <footer className="tcontrols">
-        <div className="tcontrols__btns">
-          {myTurn && onUndo && (
-            <button className="btn btn--ghost" onClick={onUndo} disabled={!canUndo}>
-              {t('tavla.undo')}
-            </button>
-          )}
-          <span className="tstatus">{status}</span>
-        </div>
-      </footer>
+      {autopilot && <AutoPilot {...autopilot} />}
+      {myRoll && (
+        <button className="tbtn-dice" onClick={onRoll} disabled={busy} aria-label={t('tavla.roll')}>
+          <span className="tbtn-dice__ico" aria-hidden="true">
+            <Die value={5} used={false} dark={false} />
+          </span>
+          <span className="tbtn-dice__txt">{t('tavla.roll')}</span>
+        </button>
+      )}
+      {myTurn && onUndo && (
+        <button className="btn btn--ghost tbtn-undo" onClick={onUndo} disabled={!canUndo}>
+          {t('tavla.undo')}
+        </button>
+      )}
 
       {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
       {state.phase === 'matchOver' && state.matchWinner != null && <WinFx win={state.matchWinner === me} />}
@@ -668,14 +691,14 @@ function Die({ value, used, dark }: { value: number; used: boolean; dark: boolea
  * Atilan zarlar tahtanin ustunde: atan oyuncunun tarafindan firlar, kenara carpip seker, donerek
  * rastgele bir acida durur (havadayken yuzleri degisir), sonra solar. Sadece CSS donusumu: telefon icin hafif.
  */
-function ThrownDice({ values, fromTop, dark, land, ratio, used, double }: { values: [number, number]; fromTop: boolean; dark: boolean; land: boolean; ratio: number; used: [boolean, boolean]; double: boolean }) {
+function ThrownDice({ values, fromTop, dark, land, ratio, used, old, left }: { values: [number, number]; fromTop: boolean; dark: boolean; land: boolean; ratio: number; used: [boolean, boolean]; old: boolean; left: number }) {
   const [faces, setFaces] = useState<[number, number]>(() => [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]);
   // Zarlar tahtanin sag yarisinin ortasina (iki sira hane arasindaki bosluga) duser ve orada kalir
   const spots = useMemo(
     () =>
       [0, 1].map((i) => {
         const along = 63 + i * 12 + Math.random() * 3; // sag yari boyunca
-        const across = 50 + (Math.random() * 6 - 3) + (i ? 3 : -3);
+        const across = 50 + (Math.random() * 2 - 1) + (i ? 1 : -1);
         return {
           x: land ? along : across,
           y: land ? across : along,
@@ -697,7 +720,7 @@ function ThrownDice({ values, fromTop, dark, land, ratio, used, double }: { valu
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className="tthrow" aria-hidden="true" style={{ ['--ar' as string]: ratio }}>
+    <div className={`tthrow ${old ? 'is-old' : ''}`} aria-hidden="true" style={{ ['--ar' as string]: ratio }}>
       {spots.map((sp, i) => (
         <span
           key={i}
@@ -713,7 +736,8 @@ function ThrownDice({ values, fromTop, dark, land, ratio, used, double }: { valu
           <Die value={faces[i]} used={false} dark={dark} />
         </span>
       ))}
-      {double && <span className="tthrow__x2" style={{ left: `${spots[1].x + (land ? 7 : 0)}%`, top: `${spots[1].y + (land ? 0 : 7)}%` }}>×2</span>}
+      {/* Cift zarda kac hamle kaldi */}
+      {left > 0 && <span className="tthrow__x2" style={{ left: `${spots[1].x + (land ? 7 : 0)}%`, top: `${spots[1].y + (land ? 0 : 7)}%` }}>×{left}</span>}
     </div>
   );
 }

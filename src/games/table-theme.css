@@ -468,7 +468,6 @@
   filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
   transition: opacity 250ms ease;
 }
-.tthrow__die.is-used { opacity: 0.38; }
 .tthrow__die .tdie { animation: none !important; width: var(--dz); height: var(--dz); padding: calc(var(--dz) * 0.15); border-radius: 22%; }
 .tthrow__die .tdie i { width: calc(var(--dz) * 0.17); height: calc(var(--dz) * 0.17); }
 .tthrow__x2 {
@@ -508,19 +507,6 @@
     linear-gradient(145deg, #fffaf0, #efe3c8 60%, #d8c59c) !important;
 }
 .tdie i.on { box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.15), 0 1px 0 rgba(255, 255, 255, 0.85) !important; }
-/* Yatay tavlada dar panel: oyun botu dugmesi kucuk (yazisiz) */
-.tavla--land .autopilot__btn small { display: none; }
-.tavla--land .autopilot__btn { padding: 3px 5px; }
-.tavla--land .autopilot__face { font-size: 18px; }
-/* Yatay tavla (alcak ekran): plakalar tek satir, zar ve durum yazisi kucuk -> zarlar plakaya binmez */
-.tavla--land .tplate__name, .tavla--land .tplate__pip { white-space: nowrap; }
-.tavla--land .tplate .avatar { width: 34px; height: 34px; font-size: 14px; }
-.tavla--land .tcontrols .tdie { width: 34px; height: 34px; padding: 5px; }
-.tavla--land .tcontrols .tdie i { width: 6px; height: 6px; }
-.tavla--land .tstatus { font-size: 12px; line-height: 1.25; }
-.tavla--land .tcontrols { overflow: hidden; }
-.tavla--land .tplate__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
-.tavla--land .tplate__pip { flex: none; margin-inline-start: auto; }
 
 /* Okey/101: yerdeki taslar dagnik yigin */
 .odiscard > * { grid-area: 1 / 1; }

@@ -176,7 +176,7 @@
     "matchTo": "Đấu đến {{n}} điểm",
     "roll": "Đổ xí ngầu",
     "undo": "Hoàn tác",
-    "pickChecker": "Chạm vào một quân cờ, rồi chạm vào ô đích. Chạm hai lần để đi bằng viên xí ngầu lớn hơn.",
+    "pickShort": "Chạm vào một quân cờ, rồi chạm vào ô đích",
     "pickTarget": "Chạm vào điểm đến",
     "botThinking": "Bot đang đi…",
     "opening": "Xí ngầu mở màn: Bạn {{me}} – Bot {{bot}}. {{who}} đi trước!",
@@ -193,15 +193,15 @@
     "nextGame": "Ván tiếp theo",
     "rulesTitle": "Cách chơi Tavla (cờ thỏ cáo)",
     "rules": [
-      "Mỗi người chơi có 15 quân cờ. Hãy đưa tất cả về bàn nhà của bạn và nhấc chúng ra khỏi bàn cờ. Nhà của bạn là 6 điểm ở góc dưới bên phải (góc dưới bên trái ở màn hình dọc).",
+      "Mỗi người chơi có 15 quân cờ. Hãy đưa tất cả về bàn nhà của bạn và nhấc chúng ra khỏi bàn cờ. Nhà của bạn là 6 điểm ở góc dưới bên phải.",
       "Đổ xí ngầu đến lượt bạn và di chuyển quân cờ theo các số hiện ra. Xí ngầu đôi (VD: 4-4) được đi bốn lần.",
       "Bạn không thể đặt cờ vào điểm có từ 2 quân cờ của đối thủ trở lên.",
       "Đi vào một quân cờ đơn của đối thủ sẽ đá văng nó; quân cờ đó ra thanh chắn giữa và phải đi vào lại trước khi chủ nhân của nó có thể di chuyển quân khác.",
       "Bạn phải sử dụng càng nhiều xí ngầu càng tốt. Nếu chỉ đi được một viên, bạn phải dùng viên lớn hơn.",
       "Khi tất cả quân cờ đã về nhà, bạn có thể bắt đầu nhấc chúng ra.",
       "Nhấc tất cả quân cờ ra trước khi đối thủ kịp nhấc quân nào là thắng Mars (MARS) trị giá 2 điểm.",
-      "Ai đạt số điểm đã chọn (3, 5 hoặc 7) trước sẽ thắng trận đấu.",
-      "Cách đi: chạm vào quân cờ, rồi chạm vào ô đích đang phát sáng. Đi nhầm ư? Nhấn \"Hoàn tác\"."
+      "Ai đạt số điểm đã chọn trước sẽ thắng trận đấu.",
+      "Cách đi: chạm vào quân cờ, rồi chạm vào ô đích đang phát sáng. Chạm hai lần để đi bằng viên xí ngầu lớn hơn."
     ],
     "openingVs": "Xí ngầu mở màn: Bạn {{me}} – {{oppName}} {{opp}}. {{who}} đi trước!",
     "oppPass": "{{name}} không có nước đi hợp lệ, đến lượt bạn.",
