@@ -2196,7 +2196,6 @@
     "bet": "Einsatz",
     "practice": "Übungs-Chips · deine echten Chips werden nicht verwendet",
     "noHistory": "Noch keine Runden",
-    "straightPays": "Einzelzahl {{n}}:1",
     "spin": "Drehen",
     "spinning": "Dreht sich…",
     "undo": "Rückgängig",
@@ -2263,7 +2262,13 @@
     "roundOf": "Runde {{n}}/{{total}}",
     "rounds": "Runden",
     "roundsN": "{{n}} Runden",
-    "maxBet": "Höchstens {{n}} Punkte pro Runde"
+    "maxBet": "Höchstens {{n}} Punkte pro Runde",
+    "points": "Punkte",
+    "waitingFor": "Warten auf {{name}}",
+    "final": "Endstand",
+    "autoSent": "Die Zeit läuft ab: Dein Einsatz wurde gesendet",
+    "ruleReady": "Tippe auf „Bereit“, wenn deine Chips liegen, oder auf „Diese Runde überspringen“. Läuft die Zeit ab, werden die Chips auf dem Tisch automatisch gesendet. Sind alle bereit, schließen die Einsätze.",
+    "rulePoints": "Alle starten mit 1.000 Punkten und können pro Runde bis zu 500 Punkte setzen. Nach der letzten Runde gewinnt die höchste Punktzahl."
   },
   "satranc": {
     "setupTitle": "Neues Satranç-Spiel",

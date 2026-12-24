@@ -1,9 +1,9 @@
 // Carpan Rulet ekrani (tek kisilik, cevrimdisi). Antrenman bakiyesiyle oynanir; hesaptaki gercek ciplere dokunmaz.
 // Tur akisi: bahis -> simsek cakmasi -> cark donusu -> odeme ve ozet -> yeni tur.
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cryptoRng } from '../cards';
-import { colorOf, drawLightning, settle, spinNumber, SPOTS, STRAIGHT_PAYS, totalOf, WHEEL, type Bets, type Lightning, type RoundResult } from './engine';
+import { colorOf, drawLightning, settle, spinNumber, SPOTS, totalOf, WHEEL, type Bets, type Lightning, type RoundResult } from './engine';
 import { Modal } from '../../ui/Modal';
 import { play, playRulet } from '../../ui/sfx';
 import { useSettings } from '../../net/settings';
@@ -23,6 +23,10 @@ export interface RuletOnlineProps {
 }
 /** Cevrimici bir turda konabilecek en fazla bahis (sunucuyla ayni). */
 const ONLINE_MAX_BET = 500;
+/** Sure bitmeden bu kadar saniye kala, masadaki cipler kendiliginden gonderilir. */
+const AUTO_SEND_AT = 2;
+/** Sonuc en az bu kadar ekranda kalir (ms). */
+const RESULT_MS = 4500;
 
 const CHIPS = [1, 5, 25, 100, 500] as const;
 const START_BALANCE = 10_000;
@@ -100,10 +104,12 @@ function WheelSvg({ wheelRef, ballRef, lit }: { wheelRef: React.Ref<SVGGElement>
 }
 
 // --- Masa ---------------------------------------------------------------
-const ROWS = 13; // 0 satiri + 12 sayi satiri (sicak bolge katmani)
-const xAt = (c: number) => `calc((100% - var(--gw)) * ${c / 3})`;
-const xGut = 'calc(100% - var(--gw) / 2)';
-const yAt = (r: number) => `${(r / ROWS) * 100}%`;
+// Yatay masa: solda 0, sonra 12 sutun x 3 satir (ustte 3-6-9...), en sagda 2:1; altta duzineler ve dis bahisler.
+const colOfN = (n: number) => Math.floor((n - 1) / 3); // 0..11
+const rowOfN = (n: number) => 2 - ((n - 1) % 3); // 0 = ust satir
+/** Sicak nokta katmani 0 sutunu + 12 sayi sutununu kaplar (13 esit sutun, 3 satir). */
+const xAt = (c: number) => `${(c / 13) * 100}%`;
+const yAt = (r: number) => `${(r / 3) * 100}%`;
 
 interface Hot {
   key: string;
@@ -112,33 +118,34 @@ interface Hot {
 }
 function hotspots(): Hot[] {
   const out: Hot[] = [];
+  const add = (key: string, c: number, r: number) => out.push({ key, left: xAt(c), top: yAt(r) });
   for (let n = 1; n <= 36; n++) {
-    const c = (n - 1) % 3;
-    const r = Math.floor((n - 1) / 3) + 1;
-    if (c < 2) out.push({ key: `s:${n}-${n + 1}`, left: xAt(c + 1), top: yAt(r + 0.5) });
-    if (n + 3 <= 36) out.push({ key: `s:${n}-${n + 3}`, left: xAt(c + 0.5), top: yAt(r + 1) });
-    if (c < 2 && n + 4 <= 36) out.push({ key: `c:${n}`, left: xAt(c + 1), top: yAt(r + 1) });
+    const c = colOfN(n) + 1;
+    const r = rowOfN(n);
+    if (n % 3 !== 0) add(`s:${n}-${n + 1}`, c + 0.5, r);
+    if (n + 3 <= 36) add(`s:${n}-${n + 3}`, c + 1, r + 0.5);
+    if (n % 3 !== 0 && n + 4 <= 36) add(`c:${n}`, c + 1, r);
   }
-  for (const n of [1, 2, 3]) out.push({ key: `s:0-${n}`, left: xAt(n - 0.5), top: yAt(1) });
-  out.push({ key: 'st:0-1-2', left: xAt(1), top: yAt(1) });
-  out.push({ key: 'st:0-2-3', left: xAt(2), top: yAt(1) });
-  out.push({ key: 'c:0', left: xGut, top: yAt(1) });
-  for (let r = 0; r < 12; r++) out.push({ key: `st:${r}`, left: xGut, top: yAt(r + 1.5) });
-  for (let r = 0; r < 11; r++) out.push({ key: `l:${r}`, left: xGut, top: yAt(r + 2) });
+  for (const n of [1, 2, 3]) add(`s:0-${n}`, 1, rowOfN(n) + 0.5);
+  add('st:0-1-2', 1, 2);
+  add('st:0-2-3', 1, 1);
+  add('c:0', 1, 3);
+  for (let k = 0; k < 12; k++) add(`st:${k}`, k + 1.5, 3);
+  for (let k = 0; k < 11; k++) add(`l:${k}`, k + 2, 3);
   return out;
 }
 const HOTS = hotspots();
 
-const OUTSIDE: { key: string; col: number; row: string; label: string }[] = [
-  { key: 'low', col: 1, row: '2 / 4', label: '1-18' },
-  { key: 'even', col: 1, row: '4 / 6', label: 'even' },
-  { key: 'red', col: 1, row: '6 / 8', label: 'red' },
-  { key: 'black', col: 1, row: '8 / 10', label: 'black' },
-  { key: 'odd', col: 1, row: '10 / 12', label: 'odd' },
-  { key: 'high', col: 1, row: '12 / 14', label: '19-36' },
-  { key: 'dz:1', col: 2, row: '2 / 6', label: '1-12' },
-  { key: 'dz:2', col: 2, row: '6 / 10', label: '13-24' },
-  { key: 'dz:3', col: 2, row: '10 / 14', label: '25-36' },
+const OUTSIDE: { key: string; col: string; row: number; label: string }[] = [
+  { key: 'dz:1', col: '2 / span 4', row: 4, label: '1-12' },
+  { key: 'dz:2', col: '6 / span 4', row: 4, label: '13-24' },
+  { key: 'dz:3', col: '10 / span 4', row: 4, label: '25-36' },
+  { key: 'low', col: '2 / span 2', row: 5, label: '1-18' },
+  { key: 'even', col: '4 / span 2', row: 5, label: 'even' },
+  { key: 'red', col: '6 / span 2', row: 5, label: 'red' },
+  { key: 'black', col: '8 / span 2', row: 5, label: 'black' },
+  { key: 'odd', col: '10 / span 2', row: 5, label: 'odd' },
+  { key: 'high', col: '12 / span 2', row: 5, label: '19-36' },
 ];
 
 function Chip({ v }: { v: number }) {
@@ -175,6 +182,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
     const id = window.setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(id);
   }, [online?.deadline]);
+  const resultAt = useRef(0);
   const secsLeft = online?.deadline ? Math.max(0, Math.ceil((online.deadline - now) / 1000)) : null;
 
   const wheelRef = useRef<SVGGElement>(null);
@@ -182,6 +190,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
   const wheelAng = useRef(0);
   const raf = useRef(0);
   const timers = useRef<number[]>([]);
+  const flash = useRef(0);
 
   useEffect(() => {
     if (!online) localStorage.setItem(STORE, JSON.stringify(saved));
@@ -190,6 +199,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
     () => () => {
       cancelAnimationFrame(raf.current);
       timers.current.forEach((x) => clearTimeout(x));
+      clearTimeout(flash.current);
     },
     [],
   );
@@ -207,8 +217,6 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
   const ready = !!(pub && online && pub.phase === 'bet' && (pub.bets[online.me] !== null || sent));
   const canBet = phase === 'bet' && (!online || (pub?.phase === 'bet' && !ready));
   const lastBets = online ? lastLocal : saved.lastBets;
-  // Sonuc bakiyeye tur basinda yazilir (cikilsa da kaybolmaz); ekranda top durana kadar eski deger gorunur.
-  const shownBalance = pending && result ? balance - result.net : balance;
   const available = balance - (phase === 'bet' ? staked : 0);
 
   const later = (ms: number, f: () => void) => {
@@ -227,6 +235,10 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
       return;
     }
     change({ ...bets, [key]: (bets[key] ?? 0) + chip });
+    // Dokunulan bahsin kapsadigi sayilar kisa sure parlar: parmak nereye geldi belli olsun
+    setHover(SPOTS.get(key)?.nums ?? []);
+    window.clearTimeout(flash.current);
+    flash.current = window.setTimeout(() => setHover([]), 700);
     play('chip');
   };
   const doUndo = () => {
@@ -337,6 +349,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
       setPhase('spin');
       later(250, () =>
         spinWheel(num, () => {
+          resultAt.current = Date.now();
           setPhase('result');
           if (res.net > 0) play('win');
         }),
@@ -352,6 +365,13 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
     const ok = await online.send({ type: 'bet', bets });
     if (!ok) setSent(false);
   };
+  // Sure bitiyor ve cipler hala gonderilmedi: bahis bosa gitmesin
+  const myClock = !!(pub && online && pub.phase === 'bet' && pub.bets.findIndex((b) => b === null) === online.me);
+  useEffect(() => {
+    if (!myClock || !canBet || !staked || secsLeft === null || secsLeft > AUTO_SEND_AT) return;
+    setToast(t('rulet.autoSent'));
+    void sendReady();
+  }, [myClock, canBet, staked, secsLeft]); // eslint-disable-line react-hooks/exhaustive-deps
   // sunucu turu sonuclandirinca canlandir
   const animatedRound = useRef(pub?.phase === 'bet' ? 0 : (pub?.last?.round ?? 0));
   useEffect(() => {
@@ -366,7 +386,7 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
   useEffect(() => {
     if (!online || pub?.phase !== 'bet') return;
     if (phase === 'result') {
-      const id = window.setTimeout(() => nextRound(), 1200);
+      const id = window.setTimeout(() => nextRound(), Math.max(1200, RESULT_MS - (Date.now() - resultAt.current)));
       return () => clearTimeout(id);
     }
     if (phase === 'bet') setSent(false);
@@ -428,21 +448,71 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
   const recent = hist.slice(-14).reverse();
   const canRefill = !online && phase === 'bet' && staked === 0 && saved.balance < 25;
 
+  const over = pub?.phase === 'over' && !pending;
+  // Cark ve sonuc sag tarafta buyur; masa daralir ama hep gorunur
+  const wide = over || phase !== 'bet';
+  const pointsOf = (i: number) => (pub ? (pending && pub.last ? pub.points[i]! - (pub.last.seats[i]?.net ?? 0) : pub.points[i]!) : 0);
+  const nameOf = (i: number) => (online ? (i === online.me ? t('pisti.you') : online.names[i]!) : '');
+  const betting = pub?.phase === 'bet' && phase === 'bet';
+  const isReady = (i: number) => !!pub && (pub.bets[i] !== null || (i === online?.me && sent));
+  const waitFor = pub && betting ? pub.points.map((_, i) => i).filter((i) => !isReady(i) && i !== online?.me) : [];
+  const lead = pub ? Math.max(...pub.points.map((_, i) => pointsOf(i))) : 0;
+  const showLead = !!pub && pub.points.some((_, i) => pointsOf(i) !== lead);
+  const num = (n: number) => {
+    const L = litOf(n);
+    return (
+      <button
+        key={n}
+        className={`rl-cell rl-c--${colorOf(n)} ${n === 0 ? 'rl-cell--zero' : ''} ${winNum === n ? 'is-hit' : ''} ${L ? 'is-lit' : ''} ${hoverSet.has(n) ? 'is-hover' : ''} ${cls(`n:${n}`)}`}
+        style={n === 0 ? { gridColumn: 1, gridRow: '1 / 4' } : { gridColumn: 2 + colOfN(n), gridRow: 1 + rowOfN(n) }}
+        onClick={() => place(`n:${n}`)}
+        {...hov(`n:${n}`)}
+      >
+        <span className="rl-cell__n">{n}</span>
+        {L && <Bolt m={L.mult} n={n} />}
+        {chipOn(`n:${n}`)}
+      </button>
+    );
+  };
+
   return (
-    <div className={`rl rl--${phase} ${online ? 'rl--online' : ''}`}>
+    <div className={`rl rl--${phase} ${wide ? 'is-wide' : ''} ${online ? 'rl--online' : ''}`}>
       <header className="rl-bar">
         <button className="iconbtn" onClick={online && pub?.phase !== 'over' ? () => setLeaveAsk(true) : onExit} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
-        <strong className="rl-bar__title">
-          <Emo e="⚡" /> {t('games.rulet.name')}
-          {pub && <small className="rl-round">{t('rulet.roundOf', { n: pub.round, total: pub.config.rounds })}</small>}
-        </strong>
-        {!online && <button className={`iconbtn rl-auto ${auto ? 'is-on' : ''}`} onClick={() => setAuto((a) => !a)} aria-pressed={auto} title={t('rulet.auto')}>
-          <Emo e="⏳" />
-        </button>}
+        {online && pub ? (
+          <ul className="rl-players">
+            {pub.points.map((_, i) => (
+              <li key={i} className={`${i === online.me ? 'is-me' : ''} ${betting && isReady(i) ? 'is-ready' : ''}`}>
+                <span>
+                  {showLead && pointsOf(i) === lead && <Emo e="👑" />} {nameOf(i)} {online.bots[i] && <em className="botbadge">{t('common.bot')}</em>}
+                </span>
+                <b>
+                  {fmt(pointsOf(i))}
+                  {betting && <i aria-label={isReady(i) ? t('rulet.ready') : t('rulet.waiting')}>{isReady(i) ? '✓' : '…'}</i>}
+                </b>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <strong className="rl-bar__title">
+            <Emo e="⚡" /> {t('games.rulet.name')}
+          </strong>
+        )}
+        {pub && (
+          <div className="rl-round">
+            <small>{t('rulet.roundOf', { n: pub.round, total: pub.config.rounds })}</small>
+            {betting && secsLeft !== null && <b className={secsLeft <= 10 ? 'is-hurry' : ''}>{secsLeft}</b>}
+          </div>
+        )}
+        {!online && (
+          <button className={`iconbtn rl-auto ${auto ? 'is-on' : ''}`} onClick={() => setAuto((a) => !a)} aria-pressed={auto} title={t('rulet.auto')}>
+            <Emo e="⏳" />
+          </button>
+        )}
         <button className="iconbtn" onClick={() => set({ sound: !settings.sound })} aria-label={t('rulet.sound')} aria-pressed={settings.sound}>
           <Emo e={settings.sound ? '🔔' : '🔕'} />
         </button>
@@ -451,86 +521,22 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
         </button>
       </header>
 
-      <section className="rl-top">
-        <div className={`rl-wheel ${phase === 'spin' ? 'is-big' : ''}`}>
-          <WheelSvg wheelRef={wheelRef} ballRef={ballRef} lit={litShown} />
-          {phase === 'result' && result && (
-            <span className={`rl-wheel__res rl-c--${colorOf(result.number)}`}>{result.number}</span>
-          )}
-        </div>
-        <div className="rl-info">
-          <div className="rl-info__row">
-            <span>
-              <small>{t('rulet.balance')}</small>
-              <b>{fmt(phase === 'bet' ? available : shownBalance)}</b>
-            </span>
-            <span>
-              <small>{t('rulet.bet')}</small>
-              <b>{fmt(phase === 'bet' ? staked : (result?.staked ?? 0))}</b>
-            </span>
-          </div>
-          <button className="rl-hist" onClick={() => setModal("stats")} disabled={pending} aria-label={t("rulet.stats")}>
-            {recent.length === 0 && <small>{t('rulet.noHistory')}</small>}
-            {recent.map((h, i) => (
-              <span key={hist.length - i} className={`rl-hist__n rl-c--${colorOf(h.n)} ${h.m ? 'is-lit' : ''}`}>
-                {h.n}
-              </span>
-            ))}
-          </button>
-          {online && pub ? (
-            <ul className="rl-players">
-              {pub.points.map((p, i) => (
-                <li key={i} className={`${i === online.me ? 'is-me' : ''} ${pub.phase === 'bet' && pub.bets[i] !== null ? 'is-ready' : ''}`}>
-                  <span>{i === online.me ? t('pisti.you') : online.names[i]}</span>
-                  <b>{fmt(pending && pub.last ? p - (pub.last.seats[i]?.net ?? 0) : p)}</b>
-                  {pub.phase === 'bet' && pub.bets[i] !== null && <i aria-label={t('rulet.ready')}>✓</i>}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <small className="rl-info__note">{t('rulet.practice')}</small>
-          )}
-        </div>
-      </section>
-
       <section className="rl-boardwrap">
-        <div className="rl-board" style={{ '--gw': '18px' } as CSSProperties}>
-          <div className="rl-corner" style={{ gridColumn: '1 / 3', gridRow: 1 }}>
-            <Emo e="⚡" /> <span>{t('rulet.straightPays', { n: STRAIGHT_PAYS })}</span>
-          </div>
-          <button className={`rl-cell rl-cell--zero rl-c--green ${winNum === 0 ? 'is-hit' : ''} ${hoverSet.has(0) ? 'is-hover' : ''} ${cls('n:0')}`} style={{ gridColumn: '3 / 6', gridRow: 1 }} onClick={() => place('n:0')} {...hov('n:0')}>
-            0{litOf(0) && <Bolt m={litOf(0)!.mult} n={0} />}
-            {chipOn('n:0')}
-          </button>
-          {Array.from({ length: 36 }, (_, k) => k + 1).map((n) => {
-            const L = litOf(n);
-            return (
-              <button
-                key={n}
-                className={`rl-cell rl-c--${colorOf(n)} ${winNum === n ? 'is-hit' : ''} ${L ? 'is-lit' : ''} ${hoverSet.has(n) ? 'is-hover' : ''} ${cls(`n:${n}`)}`}
-                style={{ gridColumn: 3 + ((n - 1) % 3), gridRow: 2 + Math.floor((n - 1) / 3) }}
-                onClick={() => place(`n:${n}`)}
-                {...hov(`n:${n}`)}
-              >
-                <span className="rl-cell__n">{n}</span>
-                {L && <Bolt m={L.mult} n={n} />}
-                {chipOn(`n:${n}`)}
-              </button>
-            );
-          })}
+        <div className="rl-board">
+          {Array.from({ length: 37 }, (_, n) => num(n))}
           {OUTSIDE.map((o) => (
-            <button key={o.key} className={`rl-cell rl-cell--out rl-out--${o.key.replace(':', '')} ${hoverSet.size && SPOTS.get(o.key)!.nums.every((x) => hoverSet.has(x)) ? 'is-hover' : ''} ${cls(o.key)}`} style={{ gridColumn: o.col, gridRow: o.row }} onClick={() => place(o.key)} {...hov(o.key)}>
-              <span className="rl-vert">{o.key === 'red' ? <i className="rl-dia rl-dia--red" /> : o.key === 'black' ? <i className="rl-dia rl-dia--black" /> : o.label === 'even' || o.label === 'odd' ? t(`rulet.${o.label}`) : o.label}</span>
+            <button key={o.key} className={`rl-cell rl-cell--out rl-out--${o.key.replace(':', '')} ${cls(o.key)}`} style={{ gridColumn: o.col, gridRow: o.row }} onClick={() => place(o.key)} aria-label={o.key === 'red' || o.key === 'black' ? t(`rulet.${o.key}`) : undefined} {...hov(o.key)}>
+              {o.key === 'red' || o.key === 'black' ? <i className={`rl-dia rl-dia--${o.key}`} /> : <span>{o.label === 'even' || o.label === 'odd' ? t(`rulet.${o.label}`) : o.label}</span>}
               {chipOn(o.key)}
             </button>
           ))}
           {[1, 2, 3].map((c) => (
-            <button key={c} className={`rl-cell rl-cell--out ${cls(`col:${c}`)}`} style={{ gridColumn: 2 + c, gridRow: 14 }} onClick={() => place(`col:${c}`)} {...hov(`col:${c}`)}>
-              2:1
+            <button key={c} className={`rl-cell rl-cell--out ${cls(`col:${c}`)}`} style={{ gridColumn: 14, gridRow: 4 - c }} onClick={() => place(`col:${c}`)} {...hov(`col:${c}`)}>
+              <span>2:1</span>
               {chipOn(`col:${c}`)}
             </button>
           ))}
-          <div className="rl-hot" style={{ gridColumn: '3 / 7', gridRow: '1 / 14' }}>
+          <div className="rl-hot">
             {HOTS.map((h) => (
               <button key={h.key} className={`rl-spot ${bets[h.key] ? 'has-bet' : ''} ${cls(h.key)}`} style={{ left: h.left, top: h.top }} onClick={() => place(h.key)} aria-label={SPOTS.get(h.key)!.nums.join('-')} {...hov(h.key)}>
                 {chipOn(h.key)}
@@ -539,14 +545,67 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
           </div>
         </div>
         {phase === 'strike' && shown > 0 && <div key={shown} className="rl-flash" aria-hidden="true" />}
-        {phase === 'strike' && (
-          <div className="rl-banner" role="status">
-            <Emo e="⚡" /> {t('rulet.striking')}
+        {toast && (
+          <div className="rl-toast" role="alert">
+            {toast}
           </div>
         )}
       </section>
 
-      {phase === 'result' && result && <Summary result={result} lit={lit} fmt={fmt} onNext={online ? undefined : nextRound} auto={auto} />}
+      {/* Sag taraf: bahiste kucuk cark ve son sayilar; turda buyuk cark; sonra sonuc */}
+      <aside className="rl-side">
+        {pending && (
+          <div className="rl-zap" role="status">
+            <strong>
+              <Emo e="⚡" /> {t('rulet.striking')}
+            </strong>
+            <span>
+              {lit.map((l, k) => (
+                <i key={l.num} className={`rl-c--${colorOf(l.num)} ${k < shown ? '' : 'is-off'}`}>
+                  {l.num} <b>×{l.mult}</b>
+                </i>
+              ))}
+            </span>
+          </div>
+        )}
+        <div className="rl-wheel" hidden={over || phase === 'result'}>
+          <WheelSvg wheelRef={wheelRef} ballRef={ballRef} lit={litShown} />
+        </div>
+        {over && pub ? (
+          <Final order={pub.points.map((p, i) => ({ i, p })).sort((a, b) => b.p - a.p)} me={online!.me} nameOf={nameOf} fmt={fmt} />
+        ) : phase === 'result' && result ? (
+          <Summary
+            result={result}
+            lit={lit}
+            fmt={fmt}
+            onNext={online ? undefined : nextRound}
+            auto={auto}
+            others={online && pub?.last ? pub.last.seats.map((x, i) => ({ i, name: nameOf(i), net: x.net, staked: x.staked })).filter((x) => x.i !== online.me) : []}
+          />
+        ) : null}
+        {!wide && (
+          <>
+            <button className="rl-hist" onClick={() => setModal('stats')} aria-label={t('rulet.stats')}>
+              {recent.length === 0 && <small>{t('rulet.noHistory')}</small>}
+              {recent.map((h, i) => (
+                <span key={hist.length - i} className={`rl-hist__n rl-c--${colorOf(h.n)} ${h.m ? 'is-lit' : ''}`}>
+                  {h.n}
+                </span>
+              ))}
+            </button>
+            <dl className="rl-money">
+              <div>
+                <dt>{t(online ? 'rulet.points' : 'rulet.balance')}</dt>
+                <dd>{fmt(available)}</dd>
+              </div>
+              <div>
+                <dt>{t('rulet.bet')}</dt>
+                <dd>{fmt(staked)}</dd>
+              </div>
+            </dl>
+          </>
+        )}
+      </aside>
 
       <footer className="rl-foot">
         <div className="rl-chips" role="radiogroup" aria-label={t('rulet.chip')}>
@@ -557,56 +616,63 @@ export default function RuletGame({ onExit, online }: { onExit: () => void; onli
           ))}
         </div>
         <div className="rl-acts">
-          <button className="btn btn--ghost" onClick={doUndo} disabled={!canBet || !undo.length}>
-            ↶ {t('rulet.undo')}
-          </button>
-          <button className="btn btn--ghost" onClick={clear} disabled={!canBet || !staked}>
-            ✕ {t('rulet.clear')}
-          </button>
-          <button className="btn btn--ghost" onClick={rebet} disabled={!canBet || !lastBets || staked > 0}>
-            ⟳ {t('rulet.rebet')}
-          </button>
-          <button className="btn btn--ghost" onClick={double} disabled={!canBet || !staked}>
-            ×2
-          </button>
-          {canRefill ? (
-            <button className="btn btn--gold rl-spin" onClick={refill}>
-              {t('rulet.refill')}
+          {(
+            [
+              ['↶', t('rulet.undo'), doUndo, !canBet || !undo.length],
+              ['✕', t('rulet.clear'), clear, !canBet || !staked],
+              ['⟳', t('rulet.rebet'), rebet, !canBet || !lastBets || staked > 0],
+              ['×2', '', double, !canBet || !staked],
+            ] as const
+          ).map(([icon, label, act, off]) => (
+            <button key={icon} className="btn btn--ghost rl-act" onClick={act} disabled={off} aria-label={label || icon}>
+              <b>{icon}</b>
+              {label && <small>{label}</small>}
             </button>
-          ) : online ? (
-            <button className="btn btn--gold rl-spin" onClick={sendReady} disabled={!canBet}>
-              {pending ? t('rulet.spinning') : phase === 'result' ? t('rulet.result') : ready ? t('rulet.waiting') : staked ? t('rulet.ready') : t('rulet.skip')}
-              {phase === 'bet' && pub?.phase === 'bet' && secsLeft !== null && <small> · {secsLeft}</small>}
-            </button>
-          ) : (
-            <button className="btn btn--gold rl-spin" onClick={spin} disabled={phase !== 'bet' || !staked}>
-              {pending ? t('rulet.spinning') : t('rulet.spin')}
-              {auto && phase === 'bet' && <small> · {left}</small>}
-            </button>
-          )}
+          ))}
         </div>
+        {canRefill ? (
+          <button className="btn btn--gold rl-spin" onClick={refill}>
+            {t('rulet.refill')}
+          </button>
+        ) : online ? (
+          <button className={`btn btn--gold rl-spin ${canBet && !staked ? 'is-skip' : ''}`} onClick={sendReady} disabled={!canBet}>
+            {over
+              ? t('rulet.final')
+              : pending
+                ? t('rulet.spinning')
+                : phase === 'result'
+                  ? t('rulet.nextSoon')
+                  : ready
+                    ? waitFor.length
+                      ? t('rulet.waitingFor', { name: waitFor.length > 2 ? `${nameOf(waitFor[0]!)} +${waitFor.length - 1}` : waitFor.map(nameOf).join(', ') })
+                      : t('rulet.waiting')
+                    : staked
+                      ? t('rulet.ready')
+                      : t('rulet.skip')}
+          </button>
+        ) : (
+          <button className="btn btn--gold rl-spin" onClick={spin} disabled={phase !== 'bet' || !staked}>
+            {pending ? t('rulet.spinning') : t('rulet.spin')}
+            {auto && phase === 'bet' && <small> · {left}</small>}
+          </button>
+        )}
       </footer>
 
-      {toast && (
-        <div className="rl-toast" role="alert">
-          {toast}
-        </div>
-      )}
-      {modal === 'help' && <Help onClose={() => setModal(null)} />}
+      {modal === 'help' && <Help online={!!online} onClose={() => setModal(null)} />}
       {leaveAsk && (
-        <Modal title={t('games.rulet.name')} onClose={() => setLeaveAsk(false)}>
+        <Modal title={t('pisti.leaveTitle')} onClose={() => setLeaveAsk(false)}>
           <p>{t('online.leaveText')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setLeaveAsk(false)}>
               {t('common.cancel')}
             </button>
-            <button className="btn btn--gold" onClick={onExit}>
-              {t('common.back')}
+            <button className="btn" onClick={onExit}>
+              {t('pisti.leave')}
             </button>
           </div>
         </Modal>
       )}
-      {modal === 'stats' && <Stats hist={hist} best={saved.best} fmt={fmt} onClose={() => setModal(null)} onRefill={!online && phase === 'bet' && staked === 0 && saved.balance < START_BALANCE ? refill : undefined} />}
+      {modal === 'stats' && <Stats hist={hist} online={!!online} best={saved.best} fmt={fmt} onClose={() => setModal(null)} onRefill={!online && phase === 'bet' && staked === 0 && saved.balance < START_BALANCE ? refill : undefined} />}
     </div>
   );
 }
@@ -620,9 +686,36 @@ function Bolt({ m, n }: { m: number; n: number }) {
   );
 }
 
-function Summary({ result, lit, fmt, onNext, auto }: { result: RoundResult; lit: Lightning[]; fmt: (n: number) => string; onNext?: () => void; auto: boolean }) {
+/** Oyun bitti: puan sirasi */
+function Final({ order, me, nameOf, fmt }: { order: { i: number; p: number }[]; me: number; nameOf: (i: number) => string; fmt: (n: number) => string }) {
+  const { t } = useTranslation();
+  return (
+    <div className="rl-sum rl-final">
+      <strong>{t('rulet.final')}</strong>
+      <ol>
+        {order.map(({ i, p }) => (
+          <li key={i} className={i === me ? 'is-me' : ''}>
+            <i>{order.findIndex((o) => o.p === p) + 1}</i>
+            <span>{nameOf(i)}</span>
+            <b>{fmt(p)}</b>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+interface OtherResult {
+  i: number;
+  name: string;
+  net: number;
+  staked: number;
+}
+
+function Summary({ result, lit, fmt, onNext, auto, others }: { others: OtherResult[]; result: RoundResult; lit: Lightning[]; fmt: (n: number) => string; onNext?: () => void; auto: boolean }) {
   const { t } = useTranslation();
   const won = result.bets.filter((b) => b.won);
+  const signed = (n: number) => `${n > 0 ? '+' : ''}${fmt(n)}`;
   const strike = lit.find((l) => l.num === result.number);
   const label = (key: string) => {
     const s = SPOTS.get(key)!;
@@ -658,32 +751,47 @@ function Summary({ result, lit, fmt, onNext, auto }: { result: RoundResult; lit:
           ))}
         </ul>
       )}
-      <p className="rl-sum__tot">
-        {t('rulet.totals', { staked: fmt(result.staked), returned: fmt(result.returned) })} · <b className={result.net >= 0 ? 'is-pos' : 'is-neg'}>{result.net >= 0 ? '+' : ''}{fmt(result.net)}</b>
-      </p>
-      {onNext ? (
+      {result.staked > 0 && (
+        <p className="rl-sum__tot">
+          {t('rulet.totals', { staked: fmt(result.staked), returned: fmt(result.returned) })} · <b className={result.net >= 0 ? 'is-pos' : 'is-neg'}>{signed(result.net)}</b>
+        </p>
+      )}
+      {others.length > 0 && (
+        <ul className="rl-sum__others">
+          {others.map((o) => (
+            <li key={o.i}>
+              <span>{o.name}</span>
+              <b className={o.net > 0 ? 'is-pos' : o.net < 0 ? 'is-neg' : ''}>{o.staked ? signed(o.net) : '–'}</b>
+            </li>
+          ))}
+        </ul>
+      )}
+      {onNext && (
         <button className="btn btn--gold" onClick={onNext}>
           {t('rulet.next')}
           {auto && <small> · {t('rulet.autoNext')}</small>}
         </button>
-      ) : (
-        <small className="field__hint">{t('rulet.nextSoon')}</small>
       )}
     </div>
   );
 }
 
-function Help({ onClose }: { onClose: () => void }) {
+function Help({ onClose, online }: { onClose: () => void; online: boolean }) {
   const { t } = useTranslation();
-  const rules = t('rulet.rules', { returnObjects: true }) as string[];
+  const rules = [...(t('rulet.rules', { returnObjects: true }) as string[])];
+  if (online) {
+    // Cevrimici masada cark dugmesi ve antrenman bakiyesi yok
+    rules[1] = t('rulet.ruleReady');
+    rules[rules.length - 1] = t('rulet.rulePoints');
+  }
   const pays = t('rulet.paysList', { returnObjects: true }) as string[];
   return (
     <Modal title={t('rulet.rulesTitle')} onClose={onClose}>
-      <ol className="rl-rules">
+      <ul className="rules">
         {rules.map((r, i) => (
           <li key={i}>{r}</li>
         ))}
-      </ol>
+      </ul>
       <h3 className="rl-rules__h">{t('rulet.paysTitle')}</h3>
       <ul className="rl-pays">
         {pays.map((p, i) => {
@@ -705,12 +813,13 @@ function Help({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Stats({ hist, best, fmt, onClose, onRefill }: { hist: Hist[]; best: number; fmt: (n: number) => string; onClose: () => void; onRefill?: () => void }) {
+function Stats({ hist, best, online, fmt, onClose, onRefill }: { online: boolean; hist: Hist[]; best: number; fmt: (n: number) => string; onClose: () => void; onRefill?: () => void }) {
   const { t } = useTranslation();
   const last = hist.slice(-100);
   const counts = Array.from({ length: 37 }, (_, n) => ({ n, c: last.filter((h) => h.n === n).length }));
-  const hot = [...counts].sort((a, b) => b.c - a.c || a.n - b.n).slice(0, 5);
-  const cold = [...counts].sort((a, b) => a.c - b.c || a.n - b.n).slice(0, 5);
+  const hot = counts.filter((x) => x.c > 0).sort((a, b) => b.c - a.c || a.n - b.n).slice(0, 5);
+  // Az turda "soguk" bir sey soylemez: hemen hic bir sayi gelmemistir
+  const cold = last.length < 20 ? [] : counts.filter((x) => !hot.includes(x)).sort((a, b) => a.c - b.c || a.n - b.n).slice(0, 5);
   const pct = (f: (n: number) => boolean) => (last.length ? Math.round((last.filter((h) => f(h.n)).length / last.length) * 100) : 0);
   const strikes = hist.filter((h) => h.m).slice(-8).reverse();
   return (
@@ -730,28 +839,34 @@ function Stats({ hist, best, fmt, onClose, onRefill }: { hist: Hist[]; best: num
             </span>
           ))}
         </p>
-        <p>
-          <Emo e="💧" /> {t('rulet.cold')}:{' '}
-          {cold.map((h) => (
-            <span key={h.n} className={`rl-hist__n rl-c--${colorOf(h.n)}`} title={`${h.c}`}>
-              {h.n}
-            </span>
-          ))}
-        </p>
+        {cold.length > 0 && (
+          <p>
+            <Emo e="💧" /> {t('rulet.cold')}:{' '}
+            {cold.map((h) => (
+              <span key={h.n} className={`rl-hist__n rl-c--${colorOf(h.n)}`} title={`${h.c}`}>
+                {h.n}
+              </span>
+            ))}
+          </p>
+        )}
         <p>
           {t('rulet.oddEven')}: {pct((n) => n > 0 && n % 2 === 1)}% / {pct((n) => n > 0 && n % 2 === 0)}% · 1-18 / 19-36: {pct((n) => n >= 1 && n <= 18)}% / {pct((n) => n >= 19)}%
         </p>
-        <p>
-          <Emo e="⚡" /> {t('rulet.strikesWon')}:{' '}
-          {strikes.length === 0 ? '—' : strikes.map((h, i) => (
-            <span key={i} className="rl-strikechip">
-              {h.n} ×{h.m}
-            </span>
-          ))}
-        </p>
-        <p>
-          <Emo e="🏆" /> {t('rulet.best')}: <b>{best > 0 ? `+${fmt(best)}` : '—'}</b>
-        </p>
+        {!online && (
+          <>
+            <p>
+              <Emo e="⚡" /> {t('rulet.strikesWon')}:{' '}
+              {strikes.length === 0 ? '—' : strikes.map((h, i) => (
+                <span key={i} className="rl-strikechip">
+                  {h.n} ×{h.m}
+                </span>
+              ))}
+            </p>
+            <p>
+              <Emo e="🏆" /> {t('rulet.best')}: <b>{best > 0 ? `+${fmt(best)}` : '—'}</b>
+            </p>
+          </>
+        )}
       </div>
       <div className="modal__actions">
         {onRefill && (

@@ -2196,7 +2196,6 @@
     "bet": "Cược",
     "practice": "Chip luyện tập · không dùng chip thật của bạn",
     "noHistory": "Chưa có ván nào",
-    "straightPays": "Đơn {{n}}:1",
     "spin": "Quay",
     "spinning": "Đang quay…",
     "undo": "Hoàn tác",
@@ -2263,7 +2262,13 @@
     "roundOf": "Vòng {{n}}/{{total}}",
     "rounds": "Số vòng",
     "roundsN": "{{n}} vòng",
-    "maxBet": "Tối đa {{n}} điểm mỗi vòng"
+    "maxBet": "Tối đa {{n}} điểm mỗi vòng",
+    "points": "Điểm",
+    "waitingFor": "Đang đợi {{name}}",
+    "final": "Xếp hạng cuối",
+    "autoSent": "Sắp hết giờ: đã gửi cược của bạn",
+    "ruleReady": "Đặt chip xong hãy nhấn \"Sẵn sàng\", hoặc \"Bỏ qua vòng này\". Khi hết giờ, chip trên bàn sẽ tự được gửi. Cược đóng khi mọi người đã sẵn sàng.",
+    "rulePoints": "Mọi người bắt đầu với 1.000 điểm và được cược tối đa 500 điểm mỗi vòng. Hết các vòng, ai nhiều điểm nhất sẽ thắng."
   },
   "satranc": {
     "setupTitle": "Ván Satranc mới",

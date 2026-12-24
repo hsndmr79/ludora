@@ -2196,7 +2196,6 @@
     "bet": "Mise",
     "practice": "Jetons d'entraînement · vos vrais jetons ne sont pas utilisés",
     "noHistory": "Aucun tour pour le moment",
-    "straightPays": "Numéro plein {{n}}:1",
     "spin": "Tourner",
     "spinning": "En cours…",
     "undo": "Annuler",
@@ -2263,7 +2262,13 @@
     "roundOf": "Round {{n}}/{{total}}",
     "rounds": "Rounds",
     "roundsN": "{{n}} rounds",
-    "maxBet": "Au maximum {{n}} points par round"
+    "maxBet": "Au maximum {{n}} points par round",
+    "points": "Points",
+    "waitingFor": "En attente de {{name}}",
+    "final": "Classement final",
+    "autoSent": "Le temps s'achève : votre mise est envoyée",
+    "ruleReady": "Touchez « Prêt » quand vos jetons sont posés, ou « Passer ce round ». Si le temps s'achève, les jetons posés sont envoyés automatiquement. Les mises ferment quand tout le monde est prêt.",
+    "rulePoints": "Chacun commence avec 1 000 points et peut miser jusqu'à 500 points par round. À la fin des rounds, le meilleur score gagne."
   },
   "satranc": {
     "setupTitle": "Nouvelle partie d'échecs",

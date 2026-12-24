@@ -2196,7 +2196,6 @@
     "bet": "Bẹ̀tì",
     "practice": "Cíìpì ìṣe · a kò lo cíìpì gidi rẹ̀",
     "noHistory": "Kò tíì sí ìyípokà",
-    "straightPays": "Tààrà {{n}}:1",
     "spin": "Yí kẹkẹ náà",
     "spinning": "Ó ń yí...",
     "undo": "Fagilee",
@@ -2263,7 +2262,13 @@
     "roundOf": "Ìyipo {{n}}/{{total}}",
     "rounds": "Àwọn ìyipo",
     "roundsN": "{{n}} ìyipo",
-    "maxBet": "O pọ̀ jùlọ àmì {{n}} fún ìyipo kọ̀ọ̀kan"
+    "maxBet": "O pọ̀ jùlọ àmì {{n}} fún ìyipo kọ̀ọ̀kan",
+    "points": "Àmì",
+    "waitingFor": "Ó ń dúró de {{name}}",
+    "final": "Ipò ìkẹyìn",
+    "autoSent": "Àkókò ń tán: a ti fi bẹ́tì rẹ ránṣẹ́",
+    "ruleReady": "Gbé àwọn chip rẹ sílẹ̀ kí o sì tẹ \"Mo ti ṣetan\", tàbí \"Fò ìyipo yìí\". Bí àkókò bá tán, a óò fi àwọn chip orí tábìlì ránṣẹ́ fúnra rẹ̀. Bẹ́tì máa ń parí nígbà tí gbogbo ènìyàn bá ṣetán.",
+    "rulePoints": "Gbogbo ènìyàn bẹ̀rẹ̀ pẹ̀lú àmì 1,000, wọ́n sì lè fi tó àmì 500 sílẹ̀ ní ìyipo kọ̀ọ̀kan. Nígbà tí àwọn ìyipo bá parí, ẹni tí àmì rẹ̀ pọ̀ jùlọ ló borí."
   },
   "satranc": {
     "setupTitle": "Ere Satranç tuntun",

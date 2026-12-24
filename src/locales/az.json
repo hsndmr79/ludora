@@ -2196,7 +2196,6 @@
     "bet": "Mərc",
     "practice": "Məşq çipləri · real çipləriniz istifadə olunmur",
     "noHistory": "Hələ tur yoxdur",
-    "straightPays": "Tək say {{n}}:1",
     "spin": "Fırlat",
     "spinning": "Fırlanır…",
     "undo": "Geri al",
@@ -2256,14 +2255,20 @@
       "Düzin / Sütun|2:1",
       "Qırmızı-Qara · Tək-Cüt · 1-18/19-36|1:1"
     ],
-    "ready": " Hazıram",
+    "ready": "Hazıram",
     "skip": "Bu tur pas",
     "waiting": "Gözlənilir…",
     "nextSoon": "Yeni tur bir azdan başlayır…",
     "roundOf": "Tur {{n}}/{{total}}",
     "rounds": "Turlar",
     "roundsN": "{{n}} tur",
-    "maxBet": "Bir turda maksimum {{n}} xal qoymaq olar"
+    "maxBet": "Bir turda maksimum {{n}} xal qoymaq olar",
+    "points": "Xalın",
+    "waitingFor": "{{name}} gözlənilir",
+    "final": "Son sıralama",
+    "autoSent": "Vaxt bitir, mərcin göndərildi",
+    "ruleReady": "Çiplərini qoyandan sonra \"Hazıram\"a bas; oynamaq istəmirsənsə \"Bu tur pas\"a bas. Vaxt bitəndə masadakı çiplər özü göndərilir. Hamı hazır olanda mərclər bağlanır.",
+    "rulePoints": "Hamı 1.000 xalla başlayır və bir turda ən çox 500 xal qoya bilər. Turlar bitəndə ən çox xalı olan qazanır."
   },
   "satranc": {
     "setupTitle": "Yeni Satranç oyunu",

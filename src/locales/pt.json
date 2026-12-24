@@ -2196,7 +2196,6 @@
     "bet": "Aposta",
     "practice": "Fichas de treino · suas fichas reais não serão usadas",
     "noHistory": "Nenhuma rodada ainda",
-    "straightPays": "Número cheio {{n}}:1",
     "spin": "Girar",
     "spinning": "Girando…",
     "undo": "Desfazer",
@@ -2263,7 +2262,13 @@
     "roundOf": "Rodada {{n}}/{{total}}",
     "rounds": "Rodadas",
     "roundsN": "{{n}} rodadas",
-    "maxBet": "No máximo {{n}} pontos por rodada"
+    "maxBet": "No máximo {{n}} pontos por rodada",
+    "points": "Pontos",
+    "waitingFor": "Aguardando {{name}}",
+    "final": "Classificação final",
+    "autoSent": "O tempo está acabando: sua aposta foi enviada",
+    "ruleReady": "Toque em \"Pronto\" quando colocar suas fichas, ou em \"Pular esta rodada\". Quando o tempo acaba, as fichas na mesa são enviadas sozinhas. As apostas fecham quando todos estão prontos.",
+    "rulePoints": "Todos começam com 1.000 pontos e podem apostar até 500 por rodada. No fim das rodadas, vence quem tiver mais pontos."
   },
   "satranc": {
     "setupTitle": "Novo jogo de Satranç",
