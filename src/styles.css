@@ -353,6 +353,7 @@ body {
   margin: 0 0 14px;
   font-size: 20px;
 }
+.modal__title:empty { display: none; }
 .modal__actions {
   display: flex;
   gap: 10px;

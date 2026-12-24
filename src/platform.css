@@ -314,6 +314,8 @@ html.game-landscape-fallback #root .ch {
 .roomlist__item--col { flex-direction: column; align-items: stretch; }
 
 /* Ayarlar, yardim, yasal, kapi */
+/* Uzun metinde geri dugmesi hep gorunur */
+.legal > .home__top { position: sticky; top: 0; z-index: 5; margin-inline: -14px; padding: 8px 14px; background: var(--night); }
 .legal__doc section { margin: 18px 0; }
 .legal__doc h2 { font-size: 17px; margin: 0 0 6px; color: var(--gold); }
 .legal__doc p { line-height: 1.6; font-size: 14px; margin: 6px 0; color: var(--cream); }
@@ -891,7 +893,8 @@ html[data-night='1'] .hall__window::after { content: '🌙'; display: block; fon
 .brandlogo__tag:not(.is-plain) { padding-inline-start: 0.18em; }
 .brandlogo__tag.is-plain { letter-spacing: 0; font-family: inherit; }
 .home__hero { display: flex; justify-content: center; margin: 4px 0 10px; }
-.gate .brandlogo { margin-bottom: 4px; }
+.gate .brandlogo { margin-bottom: 4px; align-self: center; }
+.gate__intro, .gate__form { display: flex; flex-direction: column; gap: 12px; }
 
 /* ===== Parlak oyun arayuzu: tepki simgeleri ===== */
 .ricon { display: block; overflow: visible; }
@@ -1251,6 +1254,23 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .daily__side { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 0; }
   .daily__side .field__hint { margin: 0; font-size: 12px; line-height: 1.3; }
   .daily__side .modal__actions { margin-top: 0; }
+  /* Ilk giris onayi: solda logo, sagda kosullar ve dugme; kaydirmadan sigar */
+  .gate.gate--terms { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 4%, 48px); align-items: center; min-height: var(--gh); padding-bottom: calc(8px + var(--game-safe-bottom)); max-width: 960px; }
+  .gate--terms .brandlogo { width: min(210px, calc(var(--gh) - 170px)) !important; }
+  .gate--terms .gate__intro { gap: 8px; }
+  .gate--terms .gate__form { gap: 4px; }
+  .gate--terms .gate__title { font-size: 24px; line-height: 1.2; }
+  .gate--terms .gate__text { font-size: 14px; line-height: 1.4; }
+  .gate--terms .gate__list { font-size: 13px; line-height: 1.45; }
+  .gate--terms .checkrow { font-size: 15px; padding: 8px 0; }
+  /* Tanitim: solda resim, sagda yazi ve dugmeler */
+  .modal__box:has(> .welcome) { width: min(600px, 100%); padding: 16px 20px; }
+  .welcome { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 20px; text-align: start; }
+  .welcome > * { grid-column: 2; }
+  .welcome > .welcome__icon { grid-column: 1; grid-row: 1 / span 4; align-self: center; margin: 0; }
+  .welcome__icon img { width: 120px; height: 120px; }
+  .welcome__dots { justify-content: flex-start; margin: 0; }
+  .welcome .modal__actions { margin-top: 12px; }
   /* Gorevler sayfasi: kartlar iki sutun */
   .hub__cards { columns: 2; column-gap: 14px; margin-top: 12px; }
   .hub__cards > * { break-inside: avoid; margin-top: 0; }

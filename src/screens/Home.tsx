@@ -5,7 +5,7 @@ import { onlineAvailable } from '../net/supabase';
 import type { OnlineGameId } from './OnlineLobby';
 import { useProfile } from '../net/profile';
 import { UserAvatar } from '../ui/UserAvatar';
-import { formatCompact } from '../ui/format';
+import { formatChips } from '../ui/format';
 import { DailyModal } from './DailyModal';
 import { TopMenu } from '../shell/TopMenu';
 import { piSignIn } from '../net/pi';
@@ -99,9 +99,9 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             <UserAvatar avatar={prof.profile.avatar} photoUrl={prof.profile.photoUrl} size={30} />
             <span className="mepill__chips">
               <span className="chipicon" aria-hidden="true" />
-              {formatCompact(prof.profile.chips, i18n.language)}
+              {formatChips(prof.profile.chips, i18n.language)}
             </span>
-            <span className="mepill__gems"><GIcon name="gem" />{formatCompact(prof.profile.gems, i18n.language)}</span>
+            <span className="mepill__gems"><GIcon name="gem" />{formatChips(prof.profile.gems, i18n.language)}</span>
             {prof.daily?.canClaim && <i className="mepill__dot" aria-label={t('profile.claimDaily')} />}
           </button>
         )}
@@ -521,7 +521,7 @@ function Welcome({ chips, onDone }: { chips: number; onDone: () => void }) {
   const { t, i18n } = useTranslation();
   const [step, setStep] = useState(0);
   const steps = [
-    { icon: '/icons/welcome-chest.webp', title: t('welcome.s1t'), body: t('welcome.s1b', { n: formatCompact(chips, i18n.language) }) },
+    { icon: '/icons/welcome-chest.webp', title: t('welcome.s1t'), body: t('welcome.s1b', { n: formatChips(chips, i18n.language) }) },
     { icon: '/icons/welcome-table.webp', title: t('welcome.s2t'), body: t('welcome.s2b') },
     { icon: '/icons/welcome-seal.webp', title: t('welcome.s3t'), body: t('welcome.s3b') },
   ];

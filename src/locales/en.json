@@ -531,7 +531,7 @@
   },
   "gate": {
     "welcome": "Welcome to Ludora!",
-    "intro": "Play Pişti, Tavla (backgammon), Okey and 101 Okey with Pioneers from all over the world.",
+    "intro": "Play Okey, Tavla (backgammon), Batak, Chess and more with Pioneers from all over the world.",
     "adult": "Ludora is for users aged 18 and over only.",
     "noGambling": "No gambling: no game can win or lose real money or Pi.",
     "chips": "Chips cannot be bought, converted to Pi or money, or transferred.",
@@ -1768,9 +1768,9 @@
   },
   "welcome": {
     "s1t": "Welcome to Ludora!",
-    "s1b": "{{n}} chips are waiting in your account. Play Pişti, Backgammon, Okey and 101 Okey with real people.",
-    "s2t": "Start in the lobby",
-    "s2b": "Tap \"☕ Enter lobby\" to see who is online, which tables are full or free, and chat with the room. When you are ready, sit at a table or tap \"Quick game\".",
+    "s1b": "{{n}} chips are waiting in your account. Play Okey, Backgammon, Batak, Chess and more with real people.",
+    "s2t": "Pick your game first",
+    "s2b": "Pick a game and tap \"Play online\". See who is online, which tables are full or free, and chat with the room. When you are ready, sit at a table or tap \"Quick match\".",
     "s3t": "Finish tasks, earn chips",
     "s3b": "New tasks arrive every day. Win to climb the leagues: Bronze, Silver, Gold, Diamond, Master.",
     "skip": "Skip",
