@@ -2147,11 +2147,12 @@
     "eightIn": "Naipas ni {{name}} ang 8!",
     "eightLost": "Iligal na naipas ni {{name}} ang 8!",
     "foul": {
-      "scratch": "Faul: pumasok ang puting bola — ball in hand para kay {{opp}}",
-      "noContact": "Faul: walang bolang tinamaan — ball in hand para kay {{opp}}",
-      "wrongFirst": "Faul: maling bola ang unang tinamaan — ball in hand para kay {{opp}}"
+      "scratch": "Faul: pumasok ang puting bola",
+      "noContact": "Faul: walang bolang tinamaan",
+      "wrongFirst": "Faul: maling bola ang unang tinamaan",
+      "hand": "Ball in hand para kay {{opp}}",
+      "handMe": "Ball in hand: ilagay ang puting bola kahit saan"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "Ang 8 ay nahulog sa break at ibinalik sa pwesto",
     "again": "Bumaril muli si {{name}}",
     "badSpot": "Hindi mailalagay ang puting bola diyan",
@@ -2167,7 +2168,6 @@
     "left": "I-turn ang aim sa kaliwa",
     "right": "I-turn ang aim sa kanang",
     "power": "Lakas ng tira",
-    "pullToShoot": "Hilahin at bitawan",
     "youWon": "Nanalo ka!",
     "youLost": "Nanalo si {{name}}",
     "wonText": "Natapos mo ang iyong grupo at naipas ang 8. Magaling!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "May puting cue ball ang mesa, solids 1–7, stripes 9–15 at ang itim na 8.",
       "Aim: hawakan o i-drag sa mesa; pindutin nang matagal ang ◀ ▶ para sa maayos na layunin. Ang putol-putol na linya ay nagpapakita ng landas ng puting bola, ang bilog sa unang contact, ang gintong linya kung saan pupunta ang target na bola.",
-      "Shoot: pindutin ang power bar, hilahin pakanan at bitawan. Kung mas hihilahin mo, mas malakas ang tira.",
+      "Tira: hilahin pababa ang power bar sa kanan at bitawan. Mas malayo ang hila, mas malakas ang tira. Para kanselahin, bitawan sa pinakataas.",
       "Pagkatapos ng break, bukas ang mesa: ang grupo ng unang bolang naipas mo (solids o stripes) ay sa iyo.",
       "Magpasok ng isa mula sa iyong grupo at bumaril ka muli; kung hindi, turn na ng iyong kalaban.",
       "Mga Faul: pag-scratch ng puting bola, walang tinamaang bola, o pagtama muna sa maling grupo (o sa 8 nang masyadong maaga). Pagkatapos ng faul, makakakuha ang kalaban ng ball in hand.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "Naglalayon si {{name}}…",
     "legendMine": "Sa iyo: {{group}}",
-    "legendOpp": "Kalaban: {{group}}",
-    "eightBall": "8-ball"
+    "youEightIn": "Naipasok mo ang 8!",
+    "youEightLost": "Iligal mong naipasok ang 8!",
+    "youAgain": "Ikaw ulit ang titira",
+    "shotCancel": "Bitawan sa pinakataas para kanselahin"
   },
   "rulet": {
     "balance": "Balanse",

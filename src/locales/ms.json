@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} memasukkan bola 8!",
     "eightLost": "{{name}} memasukkan bola 8 secara salah!",
     "foul": {
-      "scratch": "Foul: bola putih masuk lubang — bola di tangan untuk {{opp}}",
-      "noContact": "Foul: tiada bola kena — bola di tangan untuk {{opp}}",
-      "wrongFirst": "Foul: bola salah kena dulu — bola di tangan untuk {{opp}}"
+      "scratch": "Foul: bola putih masuk lubang",
+      "noContact": "Foul: tiada bola kena",
+      "wrongFirst": "Foul: bola salah kena dulu",
+      "hand": "Bola di tangan untuk {{opp}}",
+      "handMe": "Bola di tangan: letak bola putih di mana-mana"
     },
-    "assigned": "{{name}}: kumpulan {{group}}",
     "respot": "Bola 8 jatuh semasa break dan diletakkan semula",
     "again": "{{name}} menembak semula",
     "badSpot": "Bola putih tidak boleh diletakkan di situ",
@@ -2167,7 +2168,6 @@
     "left": "Pusing sasaran ke kiri",
     "right": "Pusing sasaran ke kanan",
     "power": "Kuasa tembakan",
-    "pullToShoot": "Tarik dan lepaskan",
     "youWon": "Anda menang!",
     "youLost": "{{name}} menang",
     "wonText": "Anda menghabiskan kumpulan anda dan memasukkan bola 8. Syabas!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Meja mempunyai bola putih, pejal 1–7, berjalur 9–15 dan bola hitam 8.",
       "Sasaran: sentuh atau seret pada meja; tahan ◀ ▶ untuk sasaran teliti. Garisan putus-putus menunjukkan laluan bola putih, gelung sentuhan pertama, garisan emas tempat bola sasaran akan pergi.",
-      "Tembak: tekan bar kuasa, tarik ke kanan dan lepaskan. Lebih jauh anda tarik, lebih kuat tembakan.",
+      "Tembak: tarik bar kuasa di kanan ke bawah dan lepaskan. Lebih jauh anda tarik, lebih kuat tembakan. Untuk batal, lepaskan di paling atas.",
       "Selepas break, meja adalah terbuka: kumpulan bola pertama yang anda masukkan (pejal atau berjalur) adalah milik anda.",
       "Masukkan salah satu bola kumpulan anda dan anda boleh tembak lagi; jika tidak, giliran pihak lawan.",
       "Foul: bola putih masuk lubang, tiada bola kena, atau kena kumpulan salah (atau bola 8 terlalu awal) dahulu. Selepas foul, lawan mendapat bola di tangan.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} sedang menyasar…",
     "legendMine": "Anda: {{group}}",
-    "legendOpp": "Lawan: {{group}}",
-    "eightBall": "8-ball"
+    "youEightIn": "Anda memasukkan bola 8!",
+    "youEightLost": "Anda memasukkan bola 8 secara salah!",
+    "youAgain": "Anda menembak semula",
+    "shotCancel": "Lepaskan di paling atas untuk batal"
   },
   "rulet": {
     "balance": "Baki",

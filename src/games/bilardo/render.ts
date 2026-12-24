@@ -4,7 +4,7 @@
 import { CORNER_MOUTH, H, POCKETS, R, SIDE_MOUTH, W, type Ball, type World } from './physics';
 
 /** Ahsap bant + cuha kenari (cm). */
-export const RAIL = 15;
+export const RAIL = 11;
 const CUSHION = 3.4;
 
 export interface View {
@@ -272,7 +272,7 @@ function shade(hex: string, k: number) {
 
 /** Topun yumusak temas golgesi (isik sol ustten). */
 /** Toplar ekranda biraz daha iri cizilir (fizik ayni kalir): telefonda daha rahat gorunsun. */
-const VIS = 1.1;
+const VIS = 1.14;
 
 export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, r = R * VIS) {
   const g = ctx.createRadialGradient(x + r * 0.35, y + r * 0.45, r * 0.2, x + r * 0.35, y + r * 0.45, r * 1.35);
@@ -329,14 +329,14 @@ export function drawBall(ctx: CanvasRenderingContext2D, b: Ball, dir: number, sc
     const dy = y + sa * ph * r * 0.6;
     ctx.fillStyle = '#fbf8ee';
     ctx.beginPath();
-    ctx.ellipse(dx, dy, r * 0.46 * (ca * ca * k + sa * sa), r * 0.46 * (sa * sa * k + ca * ca), 0, 0, Math.PI * 2);
+    ctx.ellipse(dx, dy, r * 0.56 * (ca * ca * k + sa * sa), r * 0.56 * (sa * sa * k + ca * ca), 0, 0, Math.PI * 2);
     ctx.fill();
     if (front > 0.35) {
       ctx.save();
       ctx.translate(dx, dy);
       ctx.rotate(labelUp);
       ctx.fillStyle = '#1b1b1b';
-      ctx.font = `900 ${r * 0.62}px system-ui, 'Segoe UI', Arial, sans-serif`;
+      ctx.font = `900 ${r * (n > 9 ? 0.72 : 0.84)}px system-ui, 'Segoe UI', Arial, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(n), 0, r * 0.04);
@@ -444,8 +444,8 @@ export function drawAim(ctx: CanvasRenderingContext2D, cx: number, cy: number, d
   ctx.save();
   ctx.lineCap = 'round';
   ctx.setLineDash([1.6, 1.4]);
-  ctx.lineWidth = 0.45;
-  ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+  ctx.lineWidth = 0.7;
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)';
   const end = a.ghost ?? a.rail!;
   ctx.beginPath();
   ctx.moveTo(cx + dx * R, cy + dy * R);
@@ -455,7 +455,7 @@ export function drawAim(ctx: CanvasRenderingContext2D, cx: number, cy: number, d
   if (a.ghost) {
     // hayalet top
     ctx.strokeStyle = legal ? 'rgba(255,255,255,0.85)' : 'rgba(255,110,90,0.95)';
-    ctx.lineWidth = 0.4;
+    ctx.lineWidth = 0.65;
     ctx.beginPath();
     ctx.arc(a.ghost.x, a.ghost.y, R, 0, Math.PI * 2);
     ctx.stroke();
@@ -469,14 +469,14 @@ export function drawAim(ctx: CanvasRenderingContext2D, cx: number, cy: number, d
     }
     // hedef topun yolu (altin) ve beyazin sapmasi (beyaz, kisa)
     if (a.objDir && a.hitBall && legal) {
-      const g = ctx.createLinearGradient(a.hitBall.x, a.hitBall.y, a.hitBall.x + a.objDir.x * 40, a.hitBall.y + a.objDir.y * 40);
+      const g = ctx.createLinearGradient(a.hitBall.x, a.hitBall.y, a.hitBall.x + a.objDir.x * 60, a.hitBall.y + a.objDir.y * 60);
       g.addColorStop(0, 'rgba(255,214,120,0.95)');
       g.addColorStop(1, 'rgba(255,214,120,0)');
       ctx.strokeStyle = g;
-      ctx.lineWidth = 0.7;
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
       ctx.moveTo(a.hitBall.x + a.objDir.x * R, a.hitBall.y + a.objDir.y * R);
-      ctx.lineTo(a.hitBall.x + a.objDir.x * 40, a.hitBall.y + a.objDir.y * 40);
+      ctx.lineTo(a.hitBall.x + a.objDir.x * 60, a.hitBall.y + a.objDir.y * 60);
       ctx.stroke();
     }
     if (a.cueDir) {

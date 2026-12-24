@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} lu 8 náà wọlé!",
     "eightLost": "{{name}} lu 8 náà lọ́nà tí kò tọ́!",
     "foul": {
-      "scratch": "Àṣìṣe: bọ́ọ̀lù funfun lọ sínú apamọ́wọ́ — {{opp}} ní bọ́ọ̀lù ní ọwọ́",
-      "noContact": "Àṣìṣe: kò sí bọ́ọ̀lù tí a kàn — {{opp}} ní bọ́ọ̀lù ní ọwọ́",
-      "wrongFirst": "Àṣìṣe: bọ́ọ̀lù tí kò tọ́ ni a kàn ní àkọ́kọ́ — {{opp}} ní bọ́ọ̀lù ní ọwọ́"
+      "scratch": "Àṣìṣe: bọ́ọ̀lù funfun lọ sínú apamọ́wọ́",
+      "noContact": "Àṣìṣe: kò sí bọ́ọ̀lù tí a kàn",
+      "wrongFirst": "Àṣìṣe: bọ́ọ̀lù tí kò tọ́ ni a kàn ní àkọ́kọ́",
+      "hand": "{{opp}} ní bọ́ọ̀lù ní ọwọ́",
+      "handMe": "Bọ́ọ̀lù funfun wà ní ọwọ́ rẹ: gbé e síbi tó wù ọ́"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "Bọ́ọ̀lù 8 ṣubú nígbà ìfọ́ abẹ́ àti pé a tún gbé e sí ipò rẹ̀",
     "again": "{{name}} lù lẹ́ẹ̀kan sí i",
     "badSpot": "Bọ́ọ̀lù funfun kò le lọ síbẹ̀",
@@ -2167,7 +2168,6 @@
     "left": "Yí ojú sí òsì",
     "right": "Yí ojú sí ọ̀tún",
     "power": "Agbára ìlù",
-    "pullToShoot": "Fa kí o sì tú sílẹ̀",
     "youWon": "O borí!",
     "youLost": "{{name}} borí",
     "wonText": "O parí ẹgbẹ́ rẹ̀ o sì lu 8 wọlé. Ó ṣe é gan-an!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Tábìlì náà ní bọ́ọ̀lù funfun, 1–7 gidi, 9–15 lílà, àti 8 dúdú.",
       "Fojú sí i: fọwọ́ kan tàbí fa lórí tábìlì; mú ◀ ▶ mu fún àtúnṣe déede. Ìlà gígé fi ojú ọ̀nà bọ́ọ̀lù funfun hàn, òrùka àkọ́kọ́ ìbánisọ̀rọ̀, ìlà wúrà níbi tí bọ́ọ̀lù náà yóò lọ.",
-      "Lù ú: tẹ ọ̀pá agbára náà, fa sí ọ̀tún kí o sì tú sílẹ̀. Bí o ṣe fa tó, bẹ́ẹ̀ ni yóò le tó.",
+      "Lù ú: fa ọ̀pá agbára tó wà ní ọ̀tún sísàlẹ̀ kí o sì tú u sílẹ̀. Bí o ṣe fa tó, bẹ́ẹ̀ ni yóò le tó. Láti fagi lé e, tú u sílẹ̀ lókè pátápátá.",
       "Lẹ́yìn ìfọ́ abẹ́, tábìlì náà sí sílẹ̀: ẹgbẹ́ bọ́ọ̀lù àkọ́kọ́ tí o fi sínú apamọ́wọ́ (gidi tàbí lílà) ni tirẹ̀.",
       "Fi ọ̀kan nínú ẹgbẹ́ rẹ̀ sínú apamọ́wọ́ kí o sì tún lù ú; bí bẹ́ẹ̀ kọ́ ó jẹ́ àkókò alátakọ rẹ̀.",
       "Àṣìṣe: gbígbé bọ́ọ̀lù funfun sínú apamọ́wọ́, àìkan bọ́ọ̀lù kankan, tàbí kíkàn ẹgbẹ́ tí kò tọ́ (tàbí 8 ní kánkán púpọ̀) ní àkọ́kọ́. Lẹ́yìn àṣìṣe alátakọ gba bọ́ọ̀lù ní ọwọ́.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} ń fojú sí i...",
     "legendMine": "Tirẹ: {{group}}",
-    "legendOpp": "Alátakọ: {{group}}",
-    "eightBall": "8 bọ́ọ̀lù"
+    "youEightIn": "O lu 8 náà wọlé!",
+    "youEightLost": "O lu 8 náà lọ́nà tí kò tọ́!",
+    "youAgain": "Ìwọ ni yóò tún lù",
+    "shotCancel": "Tú u sílẹ̀ lókè pátápátá láti fagi lé e"
   },
   "rulet": {
     "balance": "Ìwọ̀ntúnwọ̀nsì",

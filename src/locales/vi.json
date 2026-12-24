@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} đã đánh bi 8 xuống lỗ!",
     "eightLost": "{{name}} đã đánh bi 8 phạm luật!",
     "foul": {
-      "scratch": "Lỗi: bi cái rơi xuống lỗ — {{opp}} được đặt bi trong tay",
-      "noContact": "Lỗi: không trúng bi nào — {{opp}} được đặt bi trong tay",
-      "wrongFirst": "Lỗi: đánh trúng sai bi trước — {{opp}} được đặt bi trong tay"
+      "scratch": "Lỗi: bi cái rơi xuống lỗ",
+      "noContact": "Lỗi: không trúng bi nào",
+      "wrongFirst": "Lỗi: đánh trúng sai bi trước",
+      "hand": "{{opp}} được đặt bi trong tay",
+      "handMe": "Bi trong tay: đặt bi cái ở đâu cũng được"
     },
-    "assigned": "{{name}}: bi {{group}}",
     "respot": "Bi 8 rơi lúc phá bàn và đã được đặt lại",
     "again": "{{name}} đánh tiếp",
     "badSpot": "Không thể đặt bi cái ở đó",
@@ -2167,7 +2168,6 @@
     "left": "Xoay ngắm sang trái",
     "right": "Xoay ngắm sang phải",
     "power": "Lực đánh",
-    "pullToShoot": "Kéo và thả",
     "youWon": "Bạn đã thắng!",
     "youLost": "{{name}} đã thắng",
     "wonText": "Bạn đã dọn sạch nhóm bi và đánh bi 8 xuống lỗ. Làm tốt lắm!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Bàn có bi cái màu trắng, bi màu 1–7, bi sọc 9–15 và bi đen số 8.",
       "Ngắm: chạm hoặc kéo trên bàn; giữ ◀ ▶ để ngắm tinh chỉnh. Đường đứt nét là đường đi của bi cái, vòng tròn là điểm chạm đầu tiên, đường vàng là hướng bi mục tiêu sẽ đến.",
-      "Đánh: nhấn thanh lực, kéo sang phải và thả. Kéo càng xa, lực đánh càng mạnh.",
+      "Đánh: kéo thanh lực bên phải xuống rồi thả. Kéo càng xa, lực đánh càng mạnh. Muốn hủy, hãy thả ở trên cùng.",
       "Sau khi phá bàn, bàn đang mở: nhóm của bi đầu tiên bạn đưa xuống lỗ (màu hoặc sọc) sẽ là nhóm của bạn.",
       "Đưa được bi trong nhóm xuống lỗ thì bạn được đánh tiếp; nếu không thì đến lượt đối thủ.",
       "Lỗi: bi cái rơi xuống lỗ, không chạm bi nào, hoặc chạm nhầm nhóm bi (hoặc đánh bi 8 quá sớm). Sau khi phạm lỗi, đối thủ được đặt bi trong tay.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} đang ngắm…",
     "legendMine": "Của bạn: bi {{group}}",
-    "legendOpp": "Đối thủ: bi {{group}}",
-    "eightBall": "8 bi"
+    "youEightIn": "Bạn đã đánh bi 8 xuống lỗ!",
+    "youEightLost": "Bạn đã đánh bi 8 phạm luật!",
+    "youAgain": "Bạn đánh tiếp",
+    "shotCancel": "Thả ở trên cùng để hủy"
   },
   "rulet": {
     "balance": "Số dư",

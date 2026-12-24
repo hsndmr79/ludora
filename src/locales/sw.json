@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} ametumbukiza namba 8!",
     "eightLost": "{{name}} ametumbukiza namba 8 isivyo halali!",
     "foul": {
-      "scratch": "Foul: mpira mweupe uliingia — mpira mkononi kwa {{opp}}",
-      "noContact": "Foul: hakuna mpira uliogongwa — mpira mkononi kwa {{opp}}",
-      "wrongFirst": "Foul: mpira usio sahihi umegongwa kwanza — mpira mkononi kwa {{opp}}"
+      "scratch": "Foul: mpira mweupe uliingia",
+      "noContact": "Foul: hakuna mpira uliogongwa",
+      "wrongFirst": "Foul: mpira usio sahihi umegongwa kwanza",
+      "hand": "Mpira mkononi kwa {{opp}}",
+      "handMe": "Mpira mkononi: weka mpira mweupe popote"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "Namba 8 ilianguka wakati wa kuchomoa na ikarudishwa kwenye nafasi yake",
     "again": "{{name}} anapiga tena",
     "badSpot": "Mpira mweupe hauwezi kwenda hapo",
@@ -2167,7 +2168,6 @@
     "left": "Geuza mlengo kushoto",
     "right": "Geuza mlengo kulia",
     "power": "Nguvu ya upigaji",
-    "pullToShoot": "Vuta na uachie",
     "youWon": "Umeshinda!",
     "youLost": "{{name}} ameshinda",
     "wonText": "Umemaliza kundi lako na kutumbukiza namba 8. Vizuri sana!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Meza ina mpira mweupe wa kuchezea, magumu 1–7, yenye mistari 9–15 na namba 8 nyeusi.",
       "Lengo: gusa au buruta kwenye meza; shikilia ◀ ▶ kwa mlengo mzuri. Mstari uliokatika unaonyesha njia ya mpira mweupe, duara linaonyesha eneo la kwanza la mguso, mstari wa dhahabu unaonyesha mahali mpira lengwa utakapokwenda.",
-      "Piga: bonyeza upau wa nguvu, vuta kulia na uachie. Kadiri unavyovuta zaidi, ndivyo unavyopiga kwa nguvu zaidi.",
+      "Piga: vuta upau wa nguvu ulio kulia kwenda chini na uachie. Kadiri unavyovuta zaidi, ndivyo unavyopiga kwa nguvu zaidi. Ili kughairi, achia juu kabisa.",
       "Baada ya mwanzo (break) meza iko wazi: kundi la mpira wa kwanza utakaoutumbukiza (magumu au yenye mistari) linakuwa lako.",
       "Tumbukiza mmoja kutoka kundi lako na utapiga tena; vinginevyo ni zamu ya mpinzani wako.",
       "Makosa (Fouls): kuingiza mpira mweupe kwenye tundu, kugonga mpira wowote, au kugonga kundi lisilofaa (au namba 8 mapema sana) kwanza. Baada ya kosa, mpinzani anapata mpira mkononi.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} analenga…",
     "legendMine": "Yako: {{group}}",
-    "legendOpp": "Mpinzani: {{group}}",
-    "eightBall": "Biliadi ya mipira 8"
+    "youEightIn": "Umetumbukiza namba 8!",
+    "youEightLost": "Umetumbukiza namba 8 isivyo halali!",
+    "youAgain": "Unapiga tena",
+    "shotCancel": "Achia juu kabisa ili kughairi"
   },
   "rulet": {
     "balance": "Salio",

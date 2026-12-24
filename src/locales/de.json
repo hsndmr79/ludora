@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} hat die 8 versenkt!",
     "eightLost": "{{name}} hat die 8 regelwidrig versenkt!",
     "foul": {
-      "scratch": "Foul: Die weiße Kugel ist im Loch — Ball in Hand für {{opp}}",
-      "noContact": "Foul: Keine Kugel wurde getroffen — Ball in Hand für {{opp}}",
-      "wrongFirst": "Foul: Falsche Kugel zuerst getroffen — Ball in Hand für {{opp}}"
+      "scratch": "Foul: Die weiße Kugel ist im Loch",
+      "noContact": "Foul: Keine Kugel wurde getroffen",
+      "wrongFirst": "Foul: Falsche Kugel zuerst getroffen",
+      "hand": "Ball in Hand für {{opp}}",
+      "handMe": "Ball in Hand: Lege die Weiße, wohin du willst"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "Die 8 fiel beim Anstoß und wurde zurückgelegt",
     "again": "{{name}} schießt erneut",
     "badSpot": "Die weiße Kugel kann dort nicht platziert werden",
@@ -2167,7 +2168,6 @@
     "left": "Ziel nach links drehen",
     "right": "Ziel nach rechts drehen",
     "power": "Schusskraft",
-    "pullToShoot": "Ziehen und loslassen",
     "youWon": "Du hast gewonnen!",
     "youLost": "{{name}} hat gewonnen",
     "wonText": "Du hast deine Gruppe abgeräumt und die 8 versenkt. Gut gemacht!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Auf dem Tisch liegen die weiße Spielkugel, die vollen 1–7, die gestreiften 9–15 und die schwarze 8.",
       "Zielen: Antippen oder auf dem Tisch ziehen; halte ◀ ▶ für Feineinstellung gedrückt. Die gestrichelte Linie zeigt den Weg der weißen Kugel, der Ring den ersten Kontakt, die goldene Linie den Zielpunkt der Objektkugel.",
-      "Schießen: Drücke den Kraftbalken, ziehe nach rechts und lass los. Je weiter du ziehst, desto härter der Schuss.",
+      "Schießen: Ziehe den Kraftbalken rechts nach unten und lass los. Je weiter du ziehst, desto härter der Schuss. Zum Abbrechen ganz oben loslassen.",
       "Nach dem Anstoß ist der Tisch offen: Die Gruppe der ersten Kugel, die du einlochst (voll oder gestreift), gehört dir.",
       "Versenke eine Kugel deiner Gruppe und du bist noch einmal dran; ansonsten ist dein Gegner an der Reihe.",
       "Fouls: Einlochen der weißen Kugel, Treffen keiner Kugel oder zuerst Treffen der falschen Gruppe (oder zu frühes Treffen der 8). Nach einem Foul erhält der Gegner Ball in Hand.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} zielt…",
     "legendMine": "Deine: {{group}}",
-    "legendOpp": "Gegner: {{group}}",
-    "eightBall": "8-Ball"
+    "youEightIn": "Du hast die 8 versenkt!",
+    "youEightLost": "Du hast die 8 regelwidrig versenkt!",
+    "youAgain": "Du bist noch einmal dran",
+    "shotCancel": "Ganz oben loslassen bricht ab"
   },
   "rulet": {
     "balance": "Guthaben",

@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} sank the 8!",
     "eightLost": "{{name}} sank the 8 illegally!",
     "foul": {
-      "scratch": "Foul: the cue ball went in — ball in hand for {{opp}}",
-      "noContact": "Foul: no ball was hit — ball in hand for {{opp}}",
-      "wrongFirst": "Foul: wrong ball hit first — ball in hand for {{opp}}"
+      "scratch": "Foul: the cue ball went in",
+      "noContact": "Foul: no ball was hit",
+      "wrongFirst": "Foul: wrong ball hit first",
+      "hand": "Ball in hand for {{opp}}",
+      "handMe": "Ball in hand: place the cue ball anywhere"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "The 8 dropped on the break and was re-spotted",
     "again": "{{name}} shoots again",
     "badSpot": "The cue ball can't go there",
@@ -2167,7 +2168,6 @@
     "left": "Turn aim left",
     "right": "Turn aim right",
     "power": "Shot power",
-    "pullToShoot": "Pull and release",
     "youWon": "You won!",
     "youLost": "{{name}} won",
     "wonText": "You cleared your group and sank the 8. Well done!",
@@ -2178,16 +2178,18 @@
     "rules": [
       "The table has the white cue ball, solids 1–7, stripes 9–15 and the black 8.",
       "Aim: touch or drag on the table; hold ◀ ▶ for fine aim. The dashed line shows the cue ball's path, the ring the first contact, the gold line where the object ball will go.",
-      "Shoot: press the power bar, pull right and release. The further you pull, the harder the shot.",
+      "Shoot: pull the power bar on the right down and release. The further you pull, the harder the shot. To cancel, slide back to the top and release.",
       "After the break the table is open: the group of the first ball you pocket (solids or stripes) is yours.",
       "Pocket one of your group and you shoot again; otherwise it's your opponent's turn.",
       "Fouls: scratching the cue ball, hitting no ball, or hitting the wrong group (or the 8 too early) first. After a foul the opponent gets ball in hand.",
       "Clear your group, then pocket the 8 to win. Sinking the 8 early or with a foul loses. If the 8 drops on the break it is re-spotted."
     ],
     "oppTurn": "{{name}} is aiming…",
-    "legendMine": "Yours: {{group}}",
-    "legendOpp": "Opponent: {{group}}",
-    "eightBall": "8-ball"
+    "legendMine": "Your balls: {{group}}",
+    "youEightIn": "You sank the 8!",
+    "youEightLost": "You sank the 8 illegally!",
+    "youAgain": "You shoot again",
+    "shotCancel": "Release at the top to cancel"
   },
   "rulet": {
     "balance": "Balance",

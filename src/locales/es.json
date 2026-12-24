@@ -2147,11 +2147,12 @@
     "eightIn": "¡{{name}} metió la 8!",
     "eightLost": "¡{{name}} metió la 8 ilegalmente!",
     "foul": {
-      "scratch": "Falta: la blanca se fue a la saca — bola en mano para {{opp}}",
-      "noContact": "Falta: no se golpeó ninguna bola — bola en mano para {{opp}}",
-      "wrongFirst": "Falta: se golpeó primero la bola incorrecta — bola en mano para {{opp}}"
+      "scratch": "Falta: la blanca se fue a la saca",
+      "noContact": "Falta: no se golpeó ninguna bola",
+      "wrongFirst": "Falta: se golpeó primero la bola incorrecta",
+      "hand": "Bola en mano para {{opp}}",
+      "handMe": "Bola en mano: pon la blanca donde quieras"
     },
-    "assigned": "{{name}}: bolas {{group}}",
     "respot": "La 8 cayó en la rotura y fue recolocada",
     "again": "{{name}} vuelve a tirar",
     "badSpot": "La bola blanca no puede ir ahí",
@@ -2167,7 +2168,6 @@
     "left": "Girar mira a la izquierda",
     "right": "Girar mira a la derecha",
     "power": "Potencia de tiro",
-    "pullToShoot": "Tirar y soltar",
     "youWon": "¡Has ganado!",
     "youLost": "{{name}} ha ganado",
     "wonText": "Despejaste tu grupo y metiste la 8. ¡Bien hecho!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "La mesa tiene la bola blanca, las lisas 1–7, las rayadas 9–15 y la bola negra 8.",
       "Apunta: toca o arrastra en la mesa; mantén presionado ◀ ▶ para un ajuste fino. La línea discontinua muestra la trayectoria de la blanca, el círculo el primer contacto y la línea dorada adónde irá la bola objetivo.",
-      "Dispara: presiona la barra de potencia, tira hacia la derecha y suelta. Cuanto más tires, más fuerte será el tiro.",
+      "Tiro: baja la barra de potencia de la derecha y suelta. Cuanto más la bajes, más fuerte será el tiro. Para cancelar, suéltala arriba del todo.",
       "Después del saque, la mesa está abierta: el grupo de la primera bola que metas (lisas o rayadas) será el tuyo.",
       "Mete una bola de tu grupo y volverás a tirar; de lo contrario, es el turno de tu oponente.",
       "Faltas: meter la blanca, no golpear ninguna bola, o golpear primero el grupo equivocado (o la 8 demasiado pronto). Tras una falta, el oponente recibe bola en mano.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} está apuntando…",
     "legendMine": "Tus bolas: {{group}}",
-    "legendOpp": "Oponente: {{group}}",
-    "eightBall": "Bola 8"
+    "youEightIn": "¡Metiste la 8!",
+    "youEightLost": "¡Metiste la 8 ilegalmente!",
+    "youAgain": "Vuelves a tirar",
+    "shotCancel": "Suelta arriba del todo para cancelar"
   },
   "rulet": {
     "balance": "Saldo",

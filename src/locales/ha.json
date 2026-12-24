@@ -2147,11 +2147,12 @@
     "eightIn": "{{name}} ya saka 8!",
     "eightLost": "{{name}} ya saka 8 ba bisa ka'ida ba!",
     "foul": {
-      "scratch": "Laifi: farar ƙwallon ta shiga - ƙwallo a hannu don {{opp}}",
-      "noContact": "Laifi: babu ƙwallon da aka buga - ƙwallo a hannu don {{opp}}",
-      "wrongFirst": "Laifi: an fara buga ba daidai ba - ƙwallo a hannu don {{opp}}"
+      "scratch": "Laifi: farar ƙwallon ta shiga",
+      "noContact": "Laifi: babu ƙwallon da aka buga",
+      "wrongFirst": "Laifi: an fara buga ba daidai ba",
+      "hand": "Ƙwallo a hannu don {{opp}}",
+      "handMe": "Farar ƙwallo a hannunka: ajiye ta inda kake so"
     },
-    "assigned": "{{name}}: {{group}}",
     "respot": "An ɗauke 8 a lokacin hutu kuma an sake sanyawa",
     "again": "{{name}} ya sake harbi",
     "badSpot": "Farar ƙwallon ba za ta iya zuwa can ba",
@@ -2167,7 +2168,6 @@
     "left": "Juya nufi hagu",
     "right": "Juya nufi dama",
     "power": "Ikon harbi",
-    "pullToShoot": "Ja ka saki",
     "youWon": "Ka yi nasara!",
     "youLost": "{{name}} ya yi nasara",
     "wonText": "Kun share ƙungiyar ku kuma kun saka 8. Barka da aiki!",
@@ -2178,7 +2178,7 @@
     "rules": [
       "Tebur yana da farar ƙwallon cue, mai ƙarfi 1–7, ratsi 9–15 da baƙar fata 8.",
       "Nufi: taɓa ko ja a teburin; riƙe ◀ ▶ don ƙaramin nufi. Layin da aka yanke yana nuna hanyar farar ƙwallon, zoben farko da aka tuntuɓi, layin zinariya inda ƙwallon zata tafi.",
-      "Harba: danna sandar iko, ja dama ka saki. Yawan da kuka ja, mafi wuyar harbin.",
+      "Harba: ja sandar iko ta dama zuwa ƙasa ka saki. Yawan da ka ja, ƙarfin harbin. Don sokewa, saki a can sama.",
       "Bayan hutu teburin a buɗe yake: ƙungiyar ƙwallon farko da kuka saka (mai ƙarfi ko ratsi) naku ne.",
       "Saka ɗaya daga cikin ƙungiyar ku kuma ku sake harba; idan ba haka ba lokacin abokin hamayyar ku ne.",
       "Laifuka: scratching farar ƙwallon, buga babu ƙwallo, ko buga ƙungiyar ba daidai ba (ko 8 da wuri sosai) da farko. Bayan laifi abokin hamayyar yana samun ƙwallo a hannu.",
@@ -2186,8 +2186,10 @@
     ],
     "oppTurn": "{{name}} yana nufa…",
     "legendMine": "Naku: {{group}}",
-    "legendOpp": "Abokin hamayya: {{group}}",
-    "eightBall": "8-ball"
+    "youEightIn": "Ka saka 8!",
+    "youEightLost": "Ka saka 8 ba bisa ka'ida ba!",
+    "youAgain": "Kai za ka sake harbi",
+    "shotCancel": "Saki a can sama don sokewa"
   },
   "rulet": {
     "balance": "Ma'auni",
