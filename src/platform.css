@@ -1727,3 +1727,10 @@ html.game-landscape-fallback .tablehud .playchest { position: static; }
   html:has(#root .okey) #root .qreact__btn { right: calc(204px + var(--game-safe-right)); }
 }
 .modal__head { min-height: 40px; }
+
+/* Kural pencereleri yatay ekranda genis ve iki sutun: kaydirma azalir */
+@media (min-width: 620px) {
+  .modal__box:has(> ul.rules) { width: min(780px, 100%); }
+  .modal__box > ul.rules { columns: 2; column-gap: 34px; font-size: 13.5px; line-height: 1.35; }
+  .modal__box > ul.rules li { break-inside: avoid; }
+}

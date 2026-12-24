@@ -1,7 +1,7 @@
 import type React from 'react';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useOkeyArrival } from '../okey/useOkeyArrival';
 import { Modal } from '../../ui/Modal';
@@ -12,6 +12,7 @@ import { canAttach, isPair, validateMeld } from './melds';
 import { bestPointMelds } from './solver';
 import { canSwapOkey, canTakeDiscard, checkOpen, discardPenalty, isAttachable, partnerOf, prevSeat, type Okey101State } from './engine';
 import type { BotAction } from './bot';
+import { fitMelds } from './fitMelds';
 import '../okey/okey.css';
 import { useDoubleTap } from '../okey/doubleTap';
 import './okey101.css';
@@ -230,7 +231,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   }, [assist, state, myHand]);
   const meldable = useMemo(() => {
     const set = new Set<string>();
-    if (!assist || !opened || !inPlay) return set;
+    if (!assist || !opened || !inPlay || state.mustUse) return set;
     const groups = opened === 'pairs' ? pairsInfo(myHand, state.okey).groups.filter((g) => g.length === 2) : bestPointMelds(myHand, state.okey).melds;
     let used = 0;
     for (const g of groups) {
@@ -239,7 +240,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
       for (const x of g) set.add(x.id);
     }
     return set;
-  }, [assist, opened, inPlay, myHand, state.okey]);
+  }, [assist, opened, inPlay, myHand, state.okey, state.mustUse]);
   const warn = !assist || !inPlay || state.mustUse ? null : meldable.size ? t(opened === 'pairs' ? 'o101.warnPairs' : 'o101.warnMelds') : attachable.size ? t('o101.warnAttach', { n: attachable.size }) : null;
 
   const err = (key: string) => say(t(`o101.err.${key}`));
@@ -350,6 +351,33 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   })();
 
   const result = state.result;
+  const ended = state.phase === 'handOver' || state.phase === 'gameOver';
+  // Ozel bitiste once buyuk yazi ("Elden bitti!") gorunur, sonra tablo acilir
+  const [resultShown, setResultShown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!ended) return setResultShown(null);
+    const special = !!result && result.winner !== null && (result.elden || result.okeyFinish || result.pairsFinish);
+    const id = window.setTimeout(() => setResultShown(state.handNo), special ? 1700 : 0);
+    return () => window.clearTimeout(id);
+  }, [ended, state.handNo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Yerdeki perler: tas boyu, butun perler panoya sigacak en buyuk deger
+  const midRef = useRef<HTMLDivElement>(null);
+  const [mid, setMid] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const el = midRef.current;
+    if (!el) return;
+    const measure = () => setMid((m) => (m.w === el.clientWidth && m.h === el.clientHeight ? m : { w: el.clientWidth, h: el.clientHeight }));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const fit = useMemo(() => {
+    if (!mid.w || !mid.h) return null;
+    const pairs = state.table.filter((m) => m.kind === 'pair').length;
+    return fitMelds(mid.w, mid.h, state.table.filter((m) => m.kind !== 'pair').map((m) => m.tiles.length), pairs);
+  }, [mid, state.table]);
   const dragTile = drag?.moved ? tileById.get(drag.id) : null;
   const teamOf = (seat: number) => (config.teams ? (seat % 2 === ME % 2 ? 'mate' : 'rival') : undefined);
 
@@ -375,7 +403,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
   };
 
   return (
-    <div className={`okey o101 ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={(e) => (pull ? movePull(e) : onMove(e))} onPointerUp={(e) => (pull ? endPull(e) : onUp(e))} onPointerCancel={() => (setDrag(null), setPull(null))}>
+    <div className={`okey okey--duz o101 ${drag?.moved ? 'is-dragging' : ''}`} onPointerMove={(e) => (pull ? movePull(e) : onMove(e))} onPointerUp={(e) => (pull ? endPull(e) : onUp(e))} onPointerCancel={() => (setDrag(null), setPull(null))}>
       <header className="gbar">
         <button className="iconbtn" onClick={() => setConfirmExit(true)} aria-label={t('common.back')}>
           <svg viewBox="0 0 24 24" width="22" height="22">
@@ -452,12 +480,17 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               );
             })}
 
+            <div className="o101-mid" ref={midRef} style={fit ? ({ '--mtw': `${fit.tile}px`, '--ccol': `${fit.pairWidth}px` } as React.CSSProperties) : undefined}>
             <div className="o101-top">
               {/* Masa kurallari rozetleri (Gemini ornegi) */}
               <div className="o101-badges" aria-hidden="true">
-                <span>{config.teams ? t('home.teams') : t('home.solo')}</span>
-                <span>{assist ? t('home.assistOn') : t('home.assistOff')}</span>
-                <span>{t('o101.handOf', { n: state.handNo, total: config.hands })}</span>
+                <span className="o101-badges__extra">{config.teams ? t('home.teams') : t('home.solo')}</span>
+                <span className="o101-badges__extra">{assist ? t('home.assistOn') : t('home.assistOff')}</span>
+                <span title={t('o101.handOf', { n: state.handNo, total: config.hands })}>
+                  <bdi dir="ltr">
+                    {state.handNo}/{config.hands}
+                  </bdi>
+                </span>
               </div>
               <div className="oindicator">
                 <TileView tile={state.indicator} okey={{ color: state.indicator.color, num: -1 }} />
@@ -493,6 +526,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
                 ))}
               </div>
             ))}
+            </div>
           </div>
         </div>
         {toast && (
@@ -517,47 +551,44 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
           {inPlay && !opened && <span className={`o101-pts ${rackPoints >= 101 ? 'is-ok' : ''}`} title={t('o101.openHint', { n: rackPoints })}>{rackPoints}</span>}
           {autopilot && <AutoPilot {...autopilot} />}
           <TeaGlass />
-          <span className={`ome__status ${state.turn === ME ? 'is-on' : ''}`}>{status}</span>
+          <span className={`ome__status ${state.turn === ME ? 'is-on' : ''} ${warn ? `o101-warn ${attachable.size && !meldable.size ? 'is-attach' : ''}` : ''}`} role={warn ? 'status' : undefined}>
+            {warn ?? status}
+          </span>
         </div>
-        {warn && (
-          <div className={`o101-warn ${attachable.size && !meldable.size ? 'is-attach' : ''}`} role="status">
-            {warn}
-          </div>
-        )}
         <div className="obtns">
-          <button className="btn btn--ghost" onClick={() => setRack(arrange101(myHand, state))}>
+          <button className="btn btn--ghost obtn--runs" onClick={() => setRack(arrange101(myHand, state))}>
             {t('okey.arrangeRuns')}
           </button>
-          <button className="btn btn--ghost" onClick={() => setRack(arrangePairs101(myHand, state))}>
+          <button className="btn btn--ghost obtn--pairs" onClick={() => setRack(arrangePairs101(myHand, state))}>
             {t('okey.arrangePairs')}
           </button>
           {inPlay && !opened && openMelds?.ok && (
-            <button className={`btn ${openMelds.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('melds')}>
+            <button className={`btn obtn--act ${openMelds.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('melds')}>
               {assist ? t('o101.open', { n: rackPoints }) : t('o101.openPlain')}
             </button>
           )}
           {inPlay && !opened && openPairs?.ok && pairSegs.length >= 5 && (
-            <button className={`btn ${openPairs.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('pairs')}>
+            <button className={`btn obtn--act ${openPairs.ok ? 'btn--gold' : 'btn--ghost'}`} onClick={() => doOpen('pairs')}>
               {t('o101.openPairs', { n: pairSegs.length })}
             </button>
           )}
           {laySegs.length > 0 && !canLaySelected && (
-            <button className="btn btn--gold o101-layrack" onClick={doLayRack}>
+            <button className="btn btn--gold obtn--act o101-layrack" onClick={doLayRack}>
               {t(opened === 'pairs' ? 'o101.layRackPairs' : 'o101.layRack', { n: laySegs.length })}
             </button>
           )}
           {canLaySelected && (
-            <button className="btn btn--gold" onClick={doLay}>
+            <button className="btn btn--gold obtn--act" onClick={doLay}>
               {t('o101.lay')}
             </button>
           )}
           {inPlay && state.mustUse && !state.laidThisTurn && (
-            <button className="btn btn--ghost" onClick={() => onAction({ type: 'return' })}>
+            <button className="btn obtn--act" onClick={() => onAction({ type: 'return' })}>
               {t('o101.return')}
             </button>
           )}
           {inPlay && one && !state.mustUse && (
-            <button className={`btn ${assist && penaltyIfDiscard ? 'btn--danger' : ''}`} onClick={() => doDiscard(one.id)}>
+            <button className={`btn obtn--act ${assist && penaltyIfDiscard ? 'btn--danger' : ''}`} onClick={() => doDiscard(one.id)}>
               {myHand.length === 1 ? t('okey.finish') : assist && penaltyIfDiscard ? t('o101.discardPenalty') : t('okey.discard')}
             </button>
           )}
@@ -570,7 +601,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
               <div key={i} className="oslot" data-drop={`slot:${i}`} onClick={() => !tile && onSlotTap(i)}>
                 {tile && !hidden && (
                   <span
-                    className={`oslot__tile ${selected.includes(tile.id) ? 'is-selected' : ''} ${state.mustUse === tile.id ? 'is-must' : ''} ${attachable.has(tile.id) ? 'is-attach' : meldable.has(tile.id) ? 'is-meldable' : ''}`}
+                    className={`oslot__tile ${selected.includes(tile.id) ? 'is-selected' : ''} ${state.mustUse === tile.id ? 'is-must' : ''} ${state.mustUse === tile.id ? '' : attachable.has(tile.id) ? 'is-attach' : meldable.has(tile.id) ? 'is-meldable' : ''}`}
                     onPointerDown={(e) => onTileDown(e, tile.id, i)}
                   >
                     <TileView tile={tile} okey={state.okey} />
@@ -596,7 +627,7 @@ export function Okey101Board({ state, me, names, bots, deadline, busy, onAction,
       {state.phase !== 'handOver' && state.phase !== 'gameOver' && state.handNo > 0 && <DealFx key={state.handNo} seats={[0, 1, 2, 3]} />}
       {moment && <BigMoment key={moment.k} text={moment.text} tone={moment.tone} />}
       {state.phase === 'gameOver' && state.winner !== null && <WinFx win={config.teams ? state.winner % 2 === ME % 2 : state.winner === ME} />}
-      {(state.phase === 'handOver' || state.phase === 'gameOver') && result && (
+      {ended && result && resultShown === state.handNo && (
         <Modal title={state.phase === 'gameOver' ? t('okey.gameOver') : t('okey.handOver', { n: state.handNo })}>
           <p className={`result ${result.winner === ME || (config.teams && result.winner === partnerOf(ME)) ? 'result--win' : 'result--lose'}`}>
             {result.winner === null ? t('o101.pileOut') : result.winner === ME ? <EmojiText text={t('okey.youFinished')} /> : t('okey.finishedBy', { name: names[result.winner] })}

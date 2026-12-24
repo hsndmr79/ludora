@@ -137,12 +137,6 @@
   grid-template-columns: repeat(15, minmax(0, 1fr));
   gap: 7px 2px;
 }
-.oslot__tile.is-must .otile {
-  box-shadow:
-    0 0 0 2px #6fb5e8,
-    0 0 10px rgba(111, 181, 232, 0.8),
-    0 3px 5px rgba(0, 0, 0, 0.4);
-}
 
 .o101-open {
   color: #8fe0b8;
@@ -205,7 +199,7 @@
 /* El sonu tablosu: sutunlar rahat */
 .o101 .scoretable th,
 .o101 .scoretable td {
-  padding: 7px 10px;
+  padding-inline: 10px;
   white-space: nowrap;
 }
 
@@ -224,6 +218,14 @@
 }
 .oslot__tile.is-meldable::after {
   box-shadow: 0 0 0 2.5px #ffd27a, 0 0 12px rgba(255, 210, 122, 0.85);
+}
+.oslot__tile.is-must::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 16% / 11%;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px #4aa8f0, 0 0 14px rgba(74, 168, 240, 0.95);
 }
 @keyframes o101-pulse {
   from {
@@ -435,3 +437,131 @@
 }
 /* El puani kutusu oyuncu kartinin saginda (Gemini) */
 .ome__bar .o101-pts { order: 3; }
+
+/* =====================================================================
+   101 duzeni (okey.css'teki "okey--duz" uzerine): ust uste binen hicbir sey yok.
+   - yanlarda rakip karti, ustunde ve altinda atilan taslar
+   - ortada seri panosu | gosterge + deste | cift panosu (tas boyu fitMelds.ts ile)
+   - ıstakanin ustunde tek satir yonlendirme / uyari
+   - solda kendi kartim, sagda dugmeler
+   ===================================================================== */
+.o101-mid { display: contents; }
+@media (orientation: landscape),
+       (orientation: portrait) and (max-width: 1024px) {
+  .o101.okey--duz {
+    --colw: clamp(88px, calc(var(--gw) * 0.14), calc(var(--seatw) * 1.6));
+    --colx: calc(8px + var(--game-safe-left));
+    --colr: calc(8px + var(--game-safe-right));
+    /* cuhanin gorunmez cerceve payi (18px) + ustteki cubuk */
+    --y0: calc(38px + var(--game-safe-top));
+    --rackw101: min(calc(var(--gw) - 200px), calc(1.5 * var(--gh)), 940px);
+    --rackh: calc((var(--rackw101) * 0.93 / 15 - 2px) / 0.7 * 2 + 34px + var(--game-safe-bottom));
+    /* ıstaka + tek satir yonlendirme + cuha payi */
+    --yend: calc(var(--rackh) + 15px);
+    /* atilan tas: iki tas + kart yan sutuna sigacak kadar */
+    --dt: min(var(--ttw), calc((var(--gh) - var(--y0) - var(--yend) - 80px) * 0.4 - 7px));
+  }
+  .o101.okey--duz .o101-mid {
+    position: absolute;
+    z-index: 3;
+    top: var(--y0);
+    bottom: var(--yend);
+    left: calc(var(--colx) + var(--colw) - 2px);
+    right: calc(var(--colr) + var(--colw) - 2px);
+    display: flex;
+    gap: 5px;
+  }
+  .okey.o101.okey--duz .o101-mid > * {
+    position: static;
+    inset: auto;
+    height: auto;
+    box-sizing: border-box;
+    transform: none;
+  }
+  .okey.o101.okey--duz .o101-zone { gap: 4px 6px; padding: 5px; --ttw: var(--mtw, 18px); }
+  .okey.o101.okey--duz .o101-zone--seri { order: 1; flex: 1; width: auto; min-width: 0; }
+  .okey.o101.okey--duz .o101-top { order: 2; flex: none; width: 48px; gap: 4px; padding: 5px 2px 8px; justify-content: space-between; }
+  .okey.o101.okey--duz .o101-zone--cift { order: 3; flex: none; width: var(--ccol, 60px); flex-flow: row wrap; align-content: flex-start; justify-content: center; }
+  .okey.o101.okey--duz .o101-meld { padding: 3px 3px 3px 5px; box-sizing: border-box; }
+
+  .o101.okey--duz .o101-zone--seri:not(.has-melds) { align-content: center; }
+  .okey.o101.okey--duz .oseat--top { top: calc(4px + var(--game-safe-top)); }
+  .okey.o101.okey--duz .oseat--top .plate { padding: 3px 12px 3px 4px; }
+  .okey.o101.okey--duz .oseat--top .avatar { width: 38px; height: 38px; }
+  .okey.o101.okey--duz .oseat--top .avatar--turn::before { top: -4px; }
+
+  /* Kendi kartim: ıstakanin solunda, rakip kartlari gibi yatay */
+  .o101.okey--duz.okey--duz.okey--duz .ome__bar .plate {
+    left: var(--colx);
+    width: min(var(--colw), calc((var(--gw) - var(--rackw101)) / 2 - 12px));
+    box-sizing: border-box;
+    flex-direction: row;
+    gap: 5px;
+    padding: 4px;
+    text-align: start;
+  }
+  .o101.okey--duz.okey--duz .ome__bar .plate__meta { align-items: flex-start; min-width: 0; }
+  .o101.okey--duz.okey--duz .ome__bar .avatar { flex: none; width: 34px; height: 34px; }
+  .o101.okey--duz.okey--duz.okey--duz .autopilot { left: calc(var(--colx) + 4px); }
+  .o101.okey--duz.okey--duz .autopilot__btn { width: 64px; }
+  .o101.okey--duz.okey--duz.okey--duz .tea { left: calc(var(--colx) + 70px); }
+  .o101.okey--duz.okey--duz .ome__bar .plate__stat { white-space: normal; line-height: 1.15; }
+
+  /* Orta sutun: el no, gosterge, deste */
+  .o101.okey--duz .o101-badges span { padding: 2px 1px; font-size: 12px; }
+  .o101.okey--duz .o101-badges .o101-badges__extra { font-size: 8px; }
+  .o101.okey--duz .oindicator { flex-direction: column; gap: 3px; }
+  .o101.okey--duz .oindicator__label { font-size: 8.5px; letter-spacing: 0; }
+  .okey.o101.okey--duz .o101-top :is(.oindicator, .opile) .otile { --ttw: clamp(22px, calc(var(--gh) * 0.08), 44px); }
+
+  /* Yan oyuncular: kart, ustunde ve altinda atilan tas (ucu bir sutunda) */
+  .okey.o101.okey--duz .oseat--left,
+  .okey.o101.okey--duz .oseat--right { width: var(--colw); transform: translateY(-50%); top: calc((var(--y0) + 18px + 100% - var(--yend) - 18px) / 2); }
+  .okey.o101.okey--duz .oseat--left { left: var(--colx); }
+  .okey.o101.okey--duz .oseat--right { right: var(--colr); }
+  .okey.o101.okey--duz :is(.oseat--left, .oseat--right) .plate { gap: 5px; padding: 3px 5px 3px 3px; box-sizing: border-box; }
+  .okey.o101.okey--duz :is(.oseat--left, .oseat--right) .avatar { flex: none; width: clamp(28px, calc(var(--gh) * 0.09), 40px); height: clamp(28px, calc(var(--gh) * 0.09), 40px); }
+  .o101.okey--duz.okey--duz.okey--duz.okey--duz .odiscard { --ttw: var(--dt); width: calc(var(--dt) + 6px); }
+  .o101.okey--duz.okey--duz.okey--duz.okey--duz :is(.odiscard--tl, .odiscard--tr) { top: var(--y0); bottom: auto; }
+  .o101.okey--duz.okey--duz.okey--duz.okey--duz :is(.odiscard--bl, .odiscard--br) { top: auto; bottom: var(--yend); }
+  .o101.okey--duz.okey--duz.okey--duz.okey--duz :is(.odiscard--tl, .odiscard--bl) { left: calc(var(--colx) - 18px + (var(--colw) - var(--dt) - 6px) / 2); right: auto; }
+  .o101.okey--duz.okey--duz.okey--duz.okey--duz :is(.odiscard--tr, .odiscard--br) { right: calc(var(--colr) - 18px + (var(--colw) - var(--dt) - 6px) / 2); left: auto; }
+
+  /* Sayac: masanin ortasina bakan yanda, kartin altina girmez */
+  .o101.okey--duz.okey--duz :is(.odiscard--tl, .odiscard--bl) .odiscard__count { top: 12px; right: -21px; }
+  .o101.okey--duz.okey--duz :is(.odiscard--tr, .odiscard--br) .odiscard__count { top: 12px; right: auto; left: -21px; }
+
+  /* Yonlendirme ve uyari ayni satirda */
+  .o101.okey--duz.okey--duz.okey--duz .ome__status.o101-warn { top: auto; font-size: 12.5px; animation: none; }
+  .o101.okey--duz .o101-pts { position: absolute; z-index: 6; left: calc(50% - var(--rackw) / 2); bottom: calc(100% + 2px); min-width: 44px; height: 24px; font-size: 15px; }
+
+  /* Dugmeler: Cifte / Seriye diz yan yana, asil hamle dugmesi buyuk ve belirgin */
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns { flex-flow: row wrap; justify-content: flex-end; right: calc(6px + var(--game-safe-right)); width: 92px; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns :is(.obtn--runs, .obtn--pairs) { order: 9; width: 43px; font-size: 9px !important; letter-spacing: 0; padding: 2px 1px; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns :is(.obtn--runs, .obtn--pairs)::before { font-size: 9px; letter-spacing: 0.04em; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act { font-size: 13px !important; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act:not(:lang(tr)) { font-size: 11.5px !important; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act:not(.btn--gold, .btn--danger) { background: linear-gradient(180deg, #3fae72, #1f7a4a) !important; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act.btn--danger { background: linear-gradient(180deg, #e0574a, #a8281f) !important; }
+}
+/* Telefon: "Tekli / Yardimli" masa acilirken secildi, burada yer kaplamasin */
+@media (orientation: landscape) and (max-height: 600px),
+       (orientation: portrait) and (max-width: 600px) {
+  .o101 .o101-badges__extra.o101-badges__extra { display: none; }
+}
+/* Dar telefon */
+@media (orientation: landscape) and (max-width: 760px),
+       (orientation: portrait) and (max-width: 1024px) and (max-height: 760px) {
+  .o101.okey--duz.okey--duz.okey--duz .ome__status { font-size: 11px; line-height: 1.1; }
+  .o101.okey--duz.okey--duz .ome__bar .avatar { width: 28px; height: 28px; }
+  .o101.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate__name { font-size: 11.5px; }
+  .o101.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate__stat { font-size: 10px; }
+  .o101.okey--duz .oindicator__label { display: none; }
+  .o101.okey--duz.okey--duz.okey--duz .ome__status:not(:lang(tr)) { max-width: calc(100% - 192px); padding: 1px 10px; font-size: 10px; line-height: 1.05; }
+  .o101.okey--duz .o101-pts:not(:lang(tr)) { display: none; }
+  .o101.okey--duz.okey--duz.okey--duz .ome .obtns .obtn--act:not(:lang(tr)) { font-size: 10px !important; }
+  .o101.okey--duz .odiscard__empty { font-size: 8.5px; line-height: 1; }
+}
+@media (orientation: landscape) and (min-height: 601px) {
+  .okey.o101.okey--duz .o101-top { justify-content: flex-start; gap: 18px; }
+}
