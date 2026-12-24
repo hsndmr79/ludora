@@ -40,7 +40,11 @@ jobs:
       - name: Oyun kurallarını paketle
         run: npm run build:server
       - name: Proje kimliği
-        run: echo "REF=$(sed -n 's/^project_id = "\(.*\)"/\1/p' supabase/config.toml)" >> "$GITHUB_ENV"
+        # Canli sitenin baglandigi proje (config.toml eski bolgedeki projeyi gosterebilir)
+        run: |
+          REF=$(sed -n 's#^VITE_LUDORA_API_URL=https://\([a-z0-9]*\)\.supabase\.co.*#\1#p' .env.production)
+          if [ -z "$REF" ]; then echo "::error::.env.production içinde proje adresi bulunamadı"; exit 1; fi
+          echo "REF=$REF" >> "$GITHUB_ENV"
       - name: Canlıdaki kodu indir ve depoyla karşılaştır
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
