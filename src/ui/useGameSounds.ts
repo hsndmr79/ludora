@@ -15,10 +15,39 @@ interface Snap {
   dice: string;
   moves: number;
   over: boolean;
+  won: boolean | null; // el/oyun bitince: kazandim / kaybettim / belli degil
   myTurn: boolean;
 }
 
 const sum = (xs: number[] | undefined) => (xs ?? []).reduce((a, b) => a + b, 0);
+
+/** Biten elde ya da oyunda ben (veya takimim) kazandi mi? Kazanan yoksa null. */
+export function outcome(game: SoundGame, s: any, me: number): boolean | null {
+  const end = s?.phase === 'gameOver' || s?.phase === 'matchOver';
+  if (!end && s?.phase !== 'handOver') return null;
+  let w: number | null | undefined;
+  let team = false;
+  switch (game) {
+    case 'pisti':
+      w = s.winnerSide;
+      if (w == null) return null;
+      return w === (s.config?.players === 4 && s.config?.teams ? me % 2 : me);
+    case 'tavla':
+      w = s.lastResult?.winner;
+      break;
+    case 'okey101':
+      w = end ? s.winner : s.result?.winner;
+      team = !!s.config?.teams;
+      break;
+    case 'okey':
+      w = end ? s.winner : s.result?.winner;
+      break;
+    default: // batak, poker: ara ellerde tek kazanan yok
+      w = end ? s.winner : null;
+  }
+  if (w == null) return null;
+  return team ? w % 2 === me % 2 : w === me;
+}
 
 function snap(game: SoundGame, s: any, me: number): Snap {
   const e = s?.lastEvent ?? null;
@@ -29,6 +58,7 @@ function snap(game: SoundGame, s: any, me: number): Snap {
     evFrom: e?.from ?? '',
     dice: '',
     moves: 0,
+    won: outcome(game, s, me),
   };
   switch (game) {
     case 'pisti':
@@ -78,7 +108,7 @@ function snap(game: SoundGame, s: any, me: number): Snap {
 }
 
 function soundFor(game: SoundGame, a: Snap, b: Snap): Sfx | null {
-  if (b.over && !a.over) return 'win';
+  if (b.over && !a.over) return document.documentElement.dataset.watching || b.won === null ? 'handEnd' : b.won ? 'win' : 'lose';
   if (b.hand !== a.hand) return game === 'pisti' || game === 'batak' || game === 'poker' ? 'shuffle' : game === 'tavla' ? null : 'tileShuffle';
   if (game === 'poker') {
     if (b.dealt > a.dealt) return 'cardDraw';

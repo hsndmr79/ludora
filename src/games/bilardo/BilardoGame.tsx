@@ -270,7 +270,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
       const name = names[ls.shooter];
       if (next.phase === 'gameOver') {
         const iWon = next.winner === ME;
-        play(iWon ? 'win' : 'notify');
+        play(iWon ? 'win' : 'lose');
         const won = ls.eightResult === 'win';
         say(mine ? t(won ? 'bilardo.youEightIn' : 'bilardo.youEightLost') : t(won ? 'bilardo.eightIn' : 'bilardo.eightLost', { name }), { tone: iWon ? 'gold' : 'red', ms: 6000 });
       } else if (ls.foul) {
