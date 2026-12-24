@@ -112,7 +112,8 @@ Türkçe ve İngilizce tam; diğer 24 dilde menüler, ana ekran, ayarlar, yaş m
 
 ## 10. Yedekleme ve geri yükleme
 
-- **Otomatik:** Supabase ücretsiz planı günlük yedeği kendisi tutmaz (Pro planda 7 gün). Ücretsiz planda aşağıdaki manuel yöntemi haftada en az bir kez uygulayın.
+- **Otomatik:** Özel `ludora-yedek` deposu her gün (Türkiye saatiyle 04:23 civarı) veritabanını yedekler, boş bir veritabanına yükleyerek dener, şifreler ve 30 gün saklar. Kurulum, indirme ve geri yükleme adımları o deponun README dosyasındadır. Profil fotoğraflarının dosyaları bu yedeğe girmez.
+- Elle yedek almak isterseniz:
 - **Yedek alma:** Supabase → Project Settings → Database → **Connection string (URI)** kopyalayın, sonra bilgisayarda:
   `npx supabase@latest db dump --db-url "<bağlantı adresi>" -f yedek-$(date +%F).sql`
   ve veriler için: `npx supabase@latest db dump --db-url "<bağlantı adresi>" --data-only -f veri-$(date +%F).sql`
