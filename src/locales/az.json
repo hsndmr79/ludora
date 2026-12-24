@@ -360,6 +360,7 @@
     "leaveTable": "Masadan ayrıl",
     "backToLobby": "Salona qayıt",
     "leaveText": "Oyundan çıxsan, yerini bot tutacaq.",
+    "leaveDuel": "İndi çıxsan, oyunu uduzmuş sayılırsan və giriş çiplərin qaytarılmır.",
     "moveFailed": "Gediş göndəriləmmədi, masa yeniləndi.",
     "nextHandSoon": "Növbəti əl az sonra başlayır… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Şahmatda məqsəd rəqibin şahını qaçamayacağı şəkildə təhdid etməkdir (şah mat). Botla 3 səviyyədə, eyni cihazda iki nəfər və ya onlayn masada oynaya bilərsən.",
+      "intro": "Şahmatda məqsəd rəqibin şahını qaçamayacağı şəkildə təhdid etməkdir (şah mat).",
       "steps": [
         "Daşına toxun, gedə biləcəyi xanalar nöqtələrlə göstərilir (alacağın daşlar halqa ilə). Hədəf xanaya toxun və ya daşı sürüyüb burax.",
         "Şah: istənilən istiqamətdə bir xana. Vezir: düz və ya diaqonal istənilən məsafəyə. Kale: düz. Fil: diaqonal. At: \"L\" şəklində, daşların üstündən tullanır. Piyon: irəli bir xana (ilk gedişdə iki), diaqonal alır.",
@@ -1750,7 +1751,8 @@
     "continue": "Davam et",
     "toLobby": "Lobiyə Qayıt",
     "continueGone": "Masa artıq açıq deyil, lobiyə qayıdılır.",
-    "noChipsToContinue": "Davam etmək üçün {{n}} çip lazımdır"
+    "noChipsToContinue": "Davam etmək üçün {{n}} çip lazımdır",
+    "stakeBack": "Giriş çiplərin qaytarıldı"
   },
   "league": {
     "bronze": "Bürünc Liqa",
@@ -2299,8 +2301,8 @@
     "resign": "Təslim ol",
     "resignConfirm": "Təslim olmaq istədiyinə əminsən? Oyun uduzulmuş sayılacaq.",
     "newGame": "Yeni oyun",
-    "copyPgn": "PGN-i kopyala",
-    "copied": "Gedişlər (PGN) kopyalandı",
+    "copyPgn": "Gedişləri kopyala",
+    "copied": "Gedişlər kopyalandı",
     "viewBoard": "Taxtaya bax",
     "youWon": "Qazandın!",
     "youLost": "Uduzdun",
@@ -2335,7 +2337,7 @@
       "Təşviq (çevrilmə): son xəttə çatan piyon vəzir, qala, fil və ya ata çevrilir; seçim pəncərəsi açılır.",
       "Şahın hücuma məruz qalıbsa (şah), təhlükəni aradan qaldırmalısan. Əgər bacarmırsansa, bu şah matdır və oyun bitir.",
       "Heç-heçələr: pat, kifayət qədər daşın olmaması, 50 gediş qaydası və ya eyni vəziyyətin üç dəfə təkrarlanması.",
-      "Gediş siyahısında daşlar simvollarla göstərilir (♘ at, ♗ fil, ♖ qala, ♕ vəzir, ♔ şah), \"x\" daş almaq, \"+\" şah, \"#\" isə mat deməkdir. PGN düyməsi oyunu kopyalayır."
+      "Gediş siyahısında daşlar simvollarla göstərilir (♘ at, ♗ fil, ♖ qala, ♕ vəzir, ♔ şah), \"x\" daş almaq, \"+\" şah, \"#\" isə mat deməkdir. \"Gedişləri kopyala\" düyməsi oyunu mətn (PGN) kimi kopyalayır; başqa şahmat proqramlarında aça bilərsən."
     ],
     "oppTurn": "{{name}} düşünür"
   }

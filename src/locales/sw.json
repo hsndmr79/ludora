@@ -360,6 +360,7 @@
     "leaveTable": "Ondoka kwenye meza",
     "backToLobby": "Rudi ukumbini",
     "leaveText": "Ukitoka, bot itachukua kiti chako.",
+    "leaveDuel": "Ukiondoka sasa, utapoteza mchezo na chipu zako za kuingia.",
     "moveFailed": "Hatua haikuweza kutumwa; meza imeboreshwa.",
     "nextHandSoon": "Mkono unaofuata unaanza hivi karibuni… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Katika Satranç, lengo ni kushambulia mfalme wa adui ili asiweze kutoroka (shah mat). Cheza na boti katika viwango 3, wachezaji wawili kwenye kifaa kimoja, au kwenye meza ya mtandaoni.",
+      "intro": "Katika Satranç, lengo ni kushambulia mfalme wa adui ili asiweze kutoroka (shah mat).",
       "steps": [
         "Gusa kipande ili uone hatua zake (nida; pete kwa ajili ya kukamata). Gusa mraba unaotaka au buruta na uachilie kipande.",
         "Mfalme: mraba mmoja upande wowote. Malkia: umbali wowote moja kwa moja au kimshazari. Ngome: moja kwa moja. Tembo: kimshazari. Faraki: umbo la \"L\", kuruka juu ya vipande. Pioni: mraba mmoja mbele (miwili kwenye hatua yake ya kwanza), inakamata kimshazari.",
@@ -1750,7 +1751,8 @@
     "continue": "Endelea",
     "toLobby": "Rudi kwenye Lobi",
     "continueGone": "Meza haipo tena wazi, inarudi kwenye lobi.",
-    "noChipsToContinue": "Unahitaji chipsi {{n}} ili kuendelea"
+    "noChipsToContinue": "Unahitaji chipsi {{n}} ili kuendelea",
+    "stakeBack": "Chipu zako za kuingia zimerudishwa"
   },
   "league": {
     "bronze": "Ligi ya Shaba",
@@ -2296,11 +2298,11 @@
     "check": "Sheh!",
     "undo": "Tendua",
     "flip": "Geuza",
-    "resign": " Jisalimishe",
+    "resign": "Jisalimishe",
     "resignConfirm": "Una uhakika unataka kujiuzulu? Mchezo utahesabiwa kama umepotea.",
     "newGame": "Mchezo mpya",
-    "copyPgn": "Nakili PGN",
-    "copied": "Hatua (PGN) zimenakiliwa",
+    "copyPgn": "Nakili hatua",
+    "copied": "Hatua zimenakiliwa",
     "viewBoard": "Tazama ubao",
     "youWon": "Umeshinda!",
     "youLost": "Umeshindwa",
@@ -2335,7 +2337,7 @@
       "Kupandishwa cheo: pawn inayofikia safu ya mwisho inakuwa malkia, mnara, askofu au farasi; kiteuzi kinafunguka.",
       "Ikiwa mfalme wako anashambuliwa (sheh) lazima usitishe tishio. Ikiwa huwezi, ni sheh mati na mchezo unaisha.",
       "Sare: stalemate, vifaa haitoshi, sheria ya hatua 50, au msimamo huo mara tatu.",
-      "Katika orodha ya hatua, vipande vinaonyeshwa kama alama (♘ farasi, ♗ askofu, ♖ mnara, ♕ malkia, ♔ mfalme), \"x\" ni kukamata, \"+\" sheh, \"#\" mati. Kitufe cha PGN kinakili mchezo."
+      "Katika orodha ya hatua, vipande vinaonyeshwa kama alama (♘ farasi, ♗ askofu, ♖ mnara, ♕ malkia, ♔ mfalme), \"x\" ni kukamata, \"+\" sheh, \"#\" mati. \"Nakili hatua\" hunakili mchezo kama maandishi (PGN) yanayofunguka kwenye programu nyingine za chesi."
     ],
     "oppTurn": "{{name}} anafikiria"
   }

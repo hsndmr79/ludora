@@ -360,6 +360,7 @@
     "leaveTable": "Sair da mesa",
     "backToLobby": "Voltar ao lobby",
     "leaveText": "Se você sair, um bot ocupará o seu lugar.",
+    "leaveDuel": "Se você sair agora, perde a partida e suas fichas de entrada.",
     "moveFailed": "Não foi possível enviar a jogada; a mesa foi atualizada.",
     "nextHandSoon": "Próxima mão começa em breve… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "No Satranç o objetivo é atacar o rei adversário de forma que ele não possa escapar (xeque-mate). Jogue contra o bot em 3 níveis, dois jogadores no mesmo dispositivo ou em uma mesa online.",
+      "intro": "No Satranç o objetivo é atacar o rei adversário de forma que ele não possa escapar (xeque-mate).",
       "steps": [
         "Toque em uma peça para ver seus movimentos (pontos; anéis para capturas). Toque na casa de destino ou arraste e solte a peça.",
         "Rei: uma casa em qualquer direção. Dama: qualquer distância em linha reta ou diagonal. Torre: em linha reta. Bispo: na diagonal. Cavalo: em formato de \"L\", saltando sobre as peças. Peão: uma casa para frente (duas no primeiro movimento), captura na diagonal.",
@@ -1750,7 +1751,8 @@
     "continue": "Continuar",
     "toLobby": "Voltar ao Lobby",
     "continueGone": "A mesa não está mais aberta, retornando ao lobby.",
-    "noChipsToContinue": "Você precisa de {{n}} fichas para continuar"
+    "noChipsToContinue": "Você precisa de {{n}} fichas para continuar",
+    "stakeBack": "Suas fichas de entrada foram devolvidas"
   },
   "league": {
     "bronze": "Liga Bronze",
@@ -2299,8 +2301,8 @@
     "resign": "Desistir",
     "resignConfirm": "Tem certeza de que quer desistir? O jogo contará como derrota.",
     "newGame": "Novo jogo",
-    "copyPgn": "Copiar PGN",
-    "copied": "Jogadas (PGN) copiadas",
+    "copyPgn": "Copiar jogadas",
+    "copied": "Jogadas copiadas",
     "viewBoard": "Ver tabuleiro",
     "youWon": "Você venceu!",
     "youLost": "Você perdeu",
@@ -2335,7 +2337,7 @@
       "Promoção: um peão que chega à última fileira vira dama, torre, bispo ou cavalo; uma janela de seleção se abre.",
       "Se o seu rei for atacado (xeque), você deve defender a ameaça. Se não puder, é xeque-mate e o jogo acaba.",
       "Empates: afogamento, material insuficiente, regra dos 50 lances ou mesma posição três vezes.",
-      "Na lista de jogadas, as peças aparecem como símbolos (♘ cavalo, ♗ bispo, ♖ torre, ♕ dama, ♔ rei), \"x\" é captura, \"+\" xeque, \"#\" mate. O botão PGN copia a partida."
+      "Na lista de jogadas, as peças aparecem como símbolos (♘ cavalo, ♗ bispo, ♖ torre, ♕ dama, ♔ rei), \"x\" é captura, \"+\" xeque, \"#\" mate. \"Copiar jogadas\" copia a partida como texto (PGN), que outros programas de xadrez abrem."
     ],
     "oppTurn": "{{name}} está pensando"
   }

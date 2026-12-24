@@ -28,6 +28,8 @@ export interface GameAdapter<S = unknown, A = unknown, C = unknown> {
   isOver(state: S): boolean;
   /** Oyun bittiginde kazanan koltuklar (takimda iki koltuk; berabere/yoksa bos). */
   winners(state: S): number[];
+  /** Oyun berabere bitti mi (beraberligi olan oyunlar): giris cipleri geri verilir. */
+  isDraw?(state: S): boolean;
   /** Hamleyle olusan ozel anlar (pisti, okey ile bitis, mars): gorev/basarim sayaclari icin. */
   tally?(prev: S | null, next: S): { seat: number; key: 'pisti' | 'okeyFinish' | 'mars' }[];
 }

@@ -360,6 +360,7 @@
     "leaveTable": "Tinggalkan meja",
     "backToLobby": "Kembali ke lobi",
     "leaveText": "Jika anda keluar, bot akan mengambil tempat duduk anda.",
+    "leaveDuel": "Jika anda keluar sekarang, anda kalah dan cip masuk anda hilang.",
     "moveFailed": "Gerakan tidak dapat dihantar; meja telah segar semula.",
     "nextHandSoon": "Pusingan seterusnya akan bermula sebentar lagi… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Dalam Satranç matlamatnya adalah menyerang raja musuh supaya ia tidak boleh melarikan diri (syah mat). Lawan bot pada 3 tahap, dua pemain pada satu peranti, atau di meja atas talian.",
+      "intro": "Dalam Satranç matlamatnya adalah menyerang raja musuh supaya ia tidak boleh melarikan diri (syah mat).",
       "steps": [
         "Ketik buah untuk melihat gerakannya (titik; gelung untuk tangkapan). Ketik petak sasaran atau seret dan lepas buah.",
         "Raja: satu petak ke mana-mana arah. Ratu: sebarang jarak lurus atau silang. Benteng: lurus. Gajah: silang. Kuda: bentuk \"L\", melompat melepasi buah. Pawn: satu petak ke depan (dua pada langkah pertama), tangkap secara silang.",
@@ -1750,7 +1751,8 @@
     "continue": "Teruskan",
     "toLobby": "Kembali ke Lobi",
     "continueGone": "Meja tidak lagi dibuka, kembali ke lobi.",
-    "noChipsToContinue": "Anda perlukan {{n}} cip untuk meneruskan"
+    "noChipsToContinue": "Anda perlukan {{n}} cip untuk meneruskan",
+    "stakeBack": "Cip masuk anda dikembalikan"
   },
   "league": {
     "bronze": "Liga Gangsa",
@@ -2299,8 +2301,8 @@
     "resign": "Beralah",
     "resignConfirm": "Adakah anda pasti mahu beralah? Permainan akan dikira sebagai kalah.",
     "newGame": "Permainan baharu",
-    "copyPgn": "Salin PGN",
-    "copied": "Langkah (PGN) disalin",
+    "copyPgn": "Salin langkah",
+    "copied": "Langkah disalin",
     "viewBoard": "Lihat papan",
     "youWon": "Anda menang!",
     "youLost": "Anda kalah",
@@ -2308,34 +2310,34 @@
     "blackWon": "Hitam menang",
     "draw": "Seri",
     "reason": {
-      "checkmate": "Syah mat",
+      "checkmate": "Syahmat",
       "stalemate": "Pat: tiada langkah sah dan syah tidak diancam",
       "insufficient": "Bahan tidak mencukupi untuk mat",
-      "fifty": "Peraturan 50 langkah: tiada langkah piyon atau tangkapan dalam 50 langkah",
+      "fifty": "Peraturan 50 langkah: tiada langkah bidak atau tangkapan dalam 50 langkah",
       "threefold": "Pengulangan tiga kali",
       "resign": "Beralah"
     },
-    "promote": "Naik taraf piyon kepada…",
+    "promote": "Naik taraf bidak kepada…",
     "piece": {
-      "Q": "Vezir",
-      "R": "Kale",
-      "B": "Fil",
-      "N": "At",
-      "K": "Şah",
-      "P": "Piyon"
+      "Q": "Menteri",
+      "R": "Benteng",
+      "B": "Gajah",
+      "N": "Kuda",
+      "K": "Raja",
+      "P": "Bidak"
     },
     "moves": "Langkah",
     "noMoves": "Tiada langkah lagi",
     "rulesTitle": "Cara bermain Satranç",
     "rules": [
       "Ketik buah untuk melihat langkahnya (titik; gelang untuk tangkapan). Ketik petak sasaran atau seret dan lepas buah tersebut.",
-      "Şah: satu petak ke mana-mana arah. Vezir: sebarang jarak lurus atau silang. Kale: lurus. Fil: silang. At: huruf \"L\", melompat ke atas buah. Piyon: satu petak ke depan (dua pada langkah pertama), menangkap secara silang.",
-      "Rok: jika şah dan kale belum bergerak, petak di antaranya kosong dan şah tidak melalui ancaman syah, gerakkan şah dua petak ke arah kale; kale melompat melangkauinya.",
-      "En passant: jika piyon musuh maju dua petak dan mendarat di sebelah piyon anda, anda boleh menangkapnya secara silang di belakang pada langkah seterusnya.",
-      "Promosi: piyon yang sampai ke baris akhir menjadi vezir, kale, fil atau at; pilihan akan dibuka.",
-      "Jika şah anda diserang (syah) anda mesti hentikan ancaman itu. Jika tidak boleh, ia adalah syah mat dan permainan tamat.",
+      "Raja: satu petak ke mana-mana arah. Menteri: sebarang jarak lurus atau silang. Benteng: lurus. Gajah: silang. Kuda: huruf \"L\", melompat ke atas buah. Bidak: satu petak ke depan (dua pada langkah pertama), menangkap secara silang.",
+      "Rokade: jika raja dan benteng belum bergerak, petak di antaranya kosong dan raja tidak melalui ancaman syah, gerakkan raja dua petak ke arah benteng; benteng melompat melangkauinya.",
+      "En passant: jika bidak musuh maju dua petak dan mendarat di sebelah bidak anda, anda boleh menangkapnya secara silang di belakang pada langkah seterusnya.",
+      "Promosi: bidak yang sampai ke baris akhir menjadi menteri, benteng, gajah atau kuda; pilihan akan dibuka.",
+      "Jika raja anda diserang (syah) anda mesti hentikan ancaman itu. Jika tidak boleh, ia adalah syahmat dan permainan tamat.",
       "Seri: pat, bahan tidak mencukupi, peraturan 50 langkah, atau kedudukan yang sama tiga kali.",
-      "Dalam senarai langkah, buah ditunjukkan sebagai simbol (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" adalah tangkapan, \"+\" syah, \"#\" mat. Butang PGN menyalin permainan."
+      "Dalam senarai langkah, buah ditunjukkan sebagai simbol (♘ kuda, ♗ gajah, ♖ benteng, ♕ menteri, ♔ raja), \"x\" adalah tangkapan, \"+\" syah, \"#\" mat. \"Salin langkah\" menyalin permainan sebagai teks (PGN) yang boleh dibuka dalam aplikasi catur lain."
     ],
     "oppTurn": "{{name}} sedang berfikir"
   }

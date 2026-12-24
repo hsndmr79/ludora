@@ -1539,11 +1539,6 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
   html:has(#root :is(.okey, .pisti)) .chatfab { inset-inline-end: calc(112px + var(--game-safe-right)); }
   html:has(#root :is(.okey, .pisti)) .roomplayers { inset-inline-end: calc(158px + var(--game-safe-right)); }
   html:has(#root :is(.okey, .pisti)) .qreact__btn { inset-inline-end: calc(204px + var(--game-safe-right)); }
-  /* Satranc: PGN / zil / yardim dugmelerinin solunda */
-  html:has(#root .ch) :is(.chatfab, .roomplayers, .qreact__btn) { top: calc(8px + var(--game-safe-top)); width: 38px; height: 38px; font-size: 17px; }
-  html:has(#root .ch) .chatfab { inset-inline-end: calc(150px + var(--game-safe-right)); }
-  html:has(#root .ch) .roomplayers { inset-inline-end: calc(194px + var(--game-safe-right)); }
-  html:has(#root .ch) .qreact__btn { inset-inline-end: calc(238px + var(--game-safe-right)); }
   /* Masa sandigi: 101 ve Batak'ta yan oyuncu kartinin ustune binmesin -> sol alt */
   html:has(#root :is(.o101, .batak)) .playchest { top: auto; bottom: calc(10px + var(--game-safe-bottom)); transform: none; }
 }

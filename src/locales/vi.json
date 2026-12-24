@@ -360,6 +360,7 @@
     "leaveTable": "Rời bàn",
     "backToLobby": "Quay lại sảnh",
     "leaveText": "Nếu bạn rời đi, bot sẽ ngồi vào chỗ của bạn.",
+    "leaveDuel": "Nếu rời đi bây giờ, bạn sẽ thua ván này và mất chip vào bàn.",
     "moveFailed": "Không thể gửi nước đi; bàn đã được làm mới.",
     "nextHandSoon": "Ván tiếp theo sẽ sớm bắt đầu… {{n}}",
     "sec": "giây",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Trong Satranç, mục tiêu là tấn công vua của đối phương sao cho không thể trốn thoát (chiếu hết). Chơi với bot ở 3 cấp độ, hai người chơi trên một thiết bị, hoặc tại một bàn trực tuyến.",
+      "intro": "Trong Satranç, mục tiêu là tấn công vua của đối phương sao cho không thể trốn thoát (chiếu hết).",
       "steps": [
         "Chạm vào một quân cờ để xem các nước đi của nó (các dấu chấm; vòng tròn để ăn quân). Chạm vào ô mục tiêu hoặc kéo và thả quân cờ.",
         "Vua: đi một ô theo mọi hướng. Hậu: đi thẳng hoặc chéo bất kỳ khoảng cách nào. Xe: đi thẳng. Tượng: đi chéo. Mã: hình chữ \"L\", nhảy qua các quân khác. Piot: đi tiến một ô (hai ô trong nước đi đầu tiên), ăn quân theo đường chéo.",
@@ -1750,7 +1751,8 @@
     "continue": "Tiếp tục",
     "toLobby": "Về Sảnh",
     "continueGone": "Bàn chơi không còn mở nữa, đang quay lại sảnh.",
-    "noChipsToContinue": "Bạn cần {{n}} chip để tiếp tục"
+    "noChipsToContinue": "Bạn cần {{n}} chip để tiếp tục",
+    "stakeBack": "Chip vào bàn của bạn đã được trả lại"
   },
   "league": {
     "bronze": "Giải Đồng",
@@ -2299,8 +2301,8 @@
     "resign": "Đầu hàng",
     "resignConfirm": "Bạn có chắc muốn đầu hàng? Trò chơi sẽ tính là thua.",
     "newGame": "Ván mới",
-    "copyPgn": "Sao chép PGN",
-    "copied": "Đã sao chép nước đi (PGN)",
+    "copyPgn": "Chép nước đi",
+    "copied": "Đã chép nước đi",
     "viewBoard": "Xem bàn cờ",
     "youWon": "Bạn đã thắng!",
     "youLost": "Bạn đã thua",
@@ -2335,7 +2337,7 @@
       "Phong cấp: tốt đến hàng cuối cùng sẽ biến thành hậu, xe, tượng hoặc mã; bảng chọn sẽ hiện ra.",
       "Nếu vua của bạn bị tấn công (chiếu) bạn phải hóa giải mối đe dọa đó. Nếu không thể, đó là chiếu bí và trò chơi kết thúc.",
       "Hòa: hết nước đi, không đủ quân, quy tắc 50 nước, hoặc lặp lại cùng một vị trí ba lần.",
-      "Trong danh sách nước đi, các quân được ký hiệu bằng biểu tượng (♘ mã, ♗ tượng, ♖ xe, ♕ hậu, ♔ vua), \"x\" là ăn quân, \"+\" là chiếu, \"#\" là chiếu bí. Nút PGN dùng để sao chép ván đấu."
+      "Trong danh sách nước đi, các quân được ký hiệu bằng biểu tượng (♘ mã, ♗ tượng, ♖ xe, ♕ hậu, ♔ vua), \"x\" là ăn quân, \"+\" là chiếu, \"#\" là chiếu bí. \"Chép nước đi\" sao chép ván đấu dưới dạng văn bản (PGN), mở được bằng ứng dụng cờ vua khác."
     ],
     "oppTurn": "{{name}} đang suy nghĩ"
   }

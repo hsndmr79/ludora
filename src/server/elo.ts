@@ -7,6 +7,8 @@ export interface EloPlayer {
   rating: number;
   games: number;
   win: boolean;
+  /** Berabere: iki tarafa da yarim puan */
+  draw?: boolean;
   /** Esli oyunda takim numarasi (ayni takimdakiler birbirine rakip sayilmaz) */
   team?: number;
 }
@@ -24,7 +26,7 @@ export function eloDeltas(players: EloPlayer[]): number[] {
     const opps = players.filter((q, j) => j !== i && (p.team === undefined || q.team !== p.team));
     if (!opps.length) return 0;
     const oppAvg = opps.reduce((a, q) => a + q.rating, 0) / opps.length;
-    return Math.round(kFactor(p.games) * ((p.win ? 1 : 0) - expected(p.rating, oppAvg)));
+    return Math.round(kFactor(p.games) * ((p.draw ? 0.5 : p.win ? 1 : 0) - expected(p.rating, oppAvg)));
   });
 }
 

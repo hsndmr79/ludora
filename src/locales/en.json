@@ -360,6 +360,7 @@
     "leaveTable": "Leave table",
     "backToLobby": "Back to lobby",
     "leaveText": "If you leave, a bot will take your seat.",
+    "leaveDuel": "If you leave now, you lose the game and your entry chips.",
     "moveFailed": "Move could not be sent; the table was refreshed.",
     "nextHandSoon": "Next hand starts shortly… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "In chess the goal is to attack the enemy king so it cannot escape (checkmate). Play the bot at 3 levels, two players on one device, or at an online table.",
+      "intro": "In chess the goal is to attack the enemy king so it cannot escape (checkmate).",
       "steps": [
         "Tap a piece to see its moves (dots; rings for captures). Tap the target square or drag and drop the piece.",
         "King: one square any direction. Queen: any distance straight or diagonal. Rook: straight. Bishop: diagonal. Knight: an \"L\", jumping over pieces. Pawn: one square forward (two on its first move), captures diagonally.",
@@ -1750,7 +1751,8 @@
     "continue": "Continue",
     "toLobby": "Back to Lobby",
     "continueGone": "The table is no longer open, returning to the lobby.",
-    "noChipsToContinue": "You need {{n}} chips to continue"
+    "noChipsToContinue": "You need {{n}} chips to continue",
+    "stakeBack": "Your entry chips were returned"
   },
   "league": {
     "bronze": "Bronze League",
@@ -2299,8 +2301,8 @@
     "resign": "Resign",
     "resignConfirm": "Are you sure you want to resign? The game will count as lost.",
     "newGame": "New game",
-    "copyPgn": "Copy PGN",
-    "copied": "Moves (PGN) copied",
+    "copyPgn": "Copy moves",
+    "copied": "Moves copied",
     "viewBoard": "View board",
     "youWon": "You won!",
     "youLost": "You lost",
@@ -2335,7 +2337,7 @@
       "Promotion: a pawn reaching the last rank becomes a queen, rook, bishop or knight; a picker opens.",
       "If your king is attacked (check) you must stop the threat. If you cannot, it is checkmate and the game ends.",
       "Draws: stalemate, insufficient material, the 50-move rule, or the same position three times.",
-      "In the move list pieces are shown as symbols (♘ knight, ♗ bishop, ♖ rook, ♕ queen, ♔ king), \"x\" is a capture, \"+\" check, \"#\" mate. The PGN button copies the game."
+      "In the move list pieces are shown as symbols (♘ knight, ♗ bishop, ♖ rook, ♕ queen, ♔ king), \"x\" is a capture, \"+\" check, \"#\" mate. \"Copy moves\" copies the game as text (PGN) that other chess apps can open."
     ],
     "oppTurn": "{{name}} is thinking"
   }

@@ -36,14 +36,18 @@ export default function SatrancOnline({ live, roomId, onExit }: Props) {
     [roomId, t, live],
   );
 
+  // Rakip masadan cikinca tahta yarim kalir ama oyun bitmistir
+  const lost = live.room?.result?.forfeit;
+  const forfeit = useMemo(() => (lost != null ? { won: lost !== me } : null), [lost, me]);
+
   const leave = async () => {
-    if (!pub.result) await callGame('leave', { roomId }).catch(() => {});
+    if (!pub.result && !forfeit) await callGame('leave', { roomId }).catch(() => {});
     onExit();
   };
 
   return (
     <>
-      <SatrancGame online={{ pub, me, names, bots, deadline: live.deadline, send }} onExit={leave} />
+      <SatrancGame online={{ pub, me, names, bots, deadline: live.deadline, forfeit, send }} onExit={leave} />
       {error && (
         <div className="net-error" role="alert" onClick={() => setError(null)}>
           {error}

@@ -27,6 +27,8 @@ export interface SatrancOnlineProps {
   names: [string, string];
   bots: [boolean, boolean];
   deadline: number | null;
+  /** Rakip masadan cikti: tahta bitmemis olsa da oyun bitti. */
+  forfeit: { won: boolean } | null;
   send: (a: SatrancAction) => Promise<boolean>;
 }
 
@@ -53,18 +55,13 @@ interface Saved extends Setup {
 }
 const STORE = 'ludora.satranc.v1';
 
-/** Tas gorselleri: Gemini resimleri gelince true yapilir (public/chess/wK.webp ...). */
-const PIECE_IMG = true;
-const GLYPH: Record<number, string> = { [K]: '♚', [Q]: '♛', [R]: '♜', [B]: '♝', [N]: '♞', [P]: '♟' };
 const LET: Record<number, string> = { [K]: 'K', [Q]: 'Q', [R]: 'R', [B]: 'B', [N]: 'N', [P]: 'P' };
 const VAL: Record<number, number> = { [P]: 1, [N]: 3, [B]: 3, [R]: 5, [Q]: 9, [K]: 0 };
 const FIG: Record<string, string> = { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘' };
 
+/** Tas gorselleri: public/chess/wK.svg ... (kucuk karede de birbirinden kolay ayrilan sade cizimler). */
 function Piece({ v, className = '', style }: { v: number; className?: string; style?: CSSProperties }) {
-  const t = Math.abs(v);
-  const c = v > 0 ? 'w' : 'b';
-  if (PIECE_IMG) return <img className={`ch-pc ${className}`} style={style} src={`/chess/${c}${LET[t]}.webp`} alt="" draggable={false} />;
-  return <span className={`ch-pc ch-pc--${c} ${className}`} style={style}>{GLYPH[t]}{'︎'}</span>;
+  return <img className={`ch-pc ${className}`} style={style} src={`/chess/${v > 0 ? 'w' : 'b'}${LET[Math.abs(v)]}.svg`} alt="" draggable={false} />;
 }
 
 function loadSaved(): Saved | null {
@@ -107,12 +104,13 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
   const listRef = useRef<HTMLDivElement>(null);
 
   const status: Result = useMemo(() => g.status(), [g, ver]); // eslint-disable-line react-hooks/exhaustive-deps
-  const legal = useMemo(() => (status.over ? [] : g.pos.moves()), [g, ver, status.over]); // eslint-disable-line react-hooks/exhaustive-deps
+  const over = status.over || !!online?.forfeit;
+  const legal = useMemo(() => (over ? [] : g.pos.moves()), [g, ver, over]); // eslint-disable-line react-hooks/exhaustive-deps
   const turn = g.pos.turn;
   const mode = setup?.mode ?? 'bot';
   const me: Side = setup?.me ?? 1;
   const botSide: Side | 0 = mode === 'bot' ? (-me as Side) : 0;
-  const humanTurn = !status.over && turn !== botSide && !showSetup && (mode !== 'online' || turn === me);
+  const humanTurn = !over && turn !== botSide && !showSetup && (mode !== 'online' || turn === me);
   const flipped = mode === 'local' ? flipLocal : me === -1;
   useTurnClock(online?.deadline ?? null);
   const [now, setNow] = useState(() => Date.now());
@@ -121,7 +119,7 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
     const id = window.setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(id);
   }, [online?.deadline]);
-  const secsLeft = online?.deadline ? Math.max(0, Math.ceil((online.deadline - now) / 1000)) : null;
+  const secsLeft = online?.deadline && !over ? Math.max(0, Math.ceil((online.deadline - now) / 1000)) : null;
   const last = g.played[g.played.length - 1];
 
   // ---- kayit
@@ -138,7 +136,14 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
   }, [toast]);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ left: listRef.current.scrollWidth, behavior: 'smooth' });
+    // Son hamle hep gorunsun (kutu daralinca da: ekran donmesi, uzun sonuc yazisi)
+    const el = listRef.current;
+    if (!el) return;
+    const toEnd = () => el.scrollTo({ top: el.scrollHeight });
+    toEnd();
+    const ro = new ResizeObserver(toEnd);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [ver]);
 
   // ---- hamle uygula (ses + kayma animasyonu)
@@ -173,6 +178,11 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
     },
     [g, sqCenter],
   );
+
+  // Sure dolup hamle otomatik oynandiysa ya da oyun bittiyse acik kalan terfi secimi kapanir
+  useEffect(() => {
+    if (!humanTurn) setPromo(null);
+  }, [humanTurn]);
 
   // ---- cevrimici: sunucudan gelen hamleleri uygula (rakibin hamlesi kayarak gelir)
   useEffect(() => {
@@ -366,31 +376,51 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
   const oppSeat = online ? 1 - online.me : 0;
   const sideName = (s: Side) => (mode === 'online' ? (s === me ? t('satranc.you') : (online?.names[oppSeat] ?? '?')) : mode === 'bot' ? (s === me ? t('satranc.you') : `${t('satranc.bot')} · ${t(`satranc.levels.${setup?.level ?? 'normal'}`)}`) : s === 1 ? t('satranc.white') : t('satranc.black'));
   const bottomSide: Side = flipped ? -1 : 1;
-  const Bar = ({ side }: { side: Side }) => {
+  const hurry = secsLeft !== null && secsLeft <= 10;
+  const playerCard = (side: Side, area: string) => {
     const caps = side === 1 ? capW : capB;
     const adv = side === 1 ? diff : -diff;
-    const active = !status.over && turn === side;
+    const active = !over && turn === side;
+    const color = side === 1 ? t('satranc.white') : t('satranc.black');
     return (
-      <div className={`ch-player ${active ? 'is-turn' : ''}`}>
-        <span className={`ch-player__dot ch-player__dot--${side === 1 ? 'w' : 'b'}`} />
-        <strong>
-          {mode === 'bot' && side === botSide && <GIcon name="robot" />} {sideName(side)}
-          {mode === 'online' && side !== me && online?.bots[oppSeat] && <em className="botbadge">{t('common.bot')}</em>}
-        </strong>
-        {active && secsLeft !== null && <span className={`ch-clock ${secsLeft <= 10 ? 'is-hurry' : ''}`}>{secsLeft}</span>}
-        {active && thinking && side === botSide && <span className="ch-dots" aria-label={t('satranc.thinking')}><i /><i /><i /></span>}
+      <div className={`ch-player ch-player--${area} ${active ? 'is-turn' : ''}`}>
+        <span className={`ch-player__king ch-player__king--${side === 1 ? 'w' : 'b'}`}>
+          <Piece v={K * side} />
+        </span>
+        <span className="ch-player__who">
+          <strong>
+            {mode === 'bot' && side === botSide && <GIcon name="robot" />}
+            <span>{sideName(side)}</span>
+            {mode === 'online' && side !== me && online?.bots[oppSeat] && <em className="botbadge">{t('common.bot')}</em>}
+          </strong>
+          {mode !== 'local' && <small>{color}</small>}
+        </span>
+        {active && thinking && side === botSide && (
+          <span className="ch-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
         <span className="ch-caps">
-          {[...caps].sort((a, b) => VAL[b]! - VAL[a]!).map((pt, i) => (
-            <Piece key={i} v={side === 1 ? -pt : pt} className="ch-pc--cap" />
-          ))}
+          {[...caps]
+            .sort((a, b) => VAL[b]! - VAL[a]!)
+            .map((pt, i, xs) => (
+              <Piece key={i} v={side === 1 ? -pt : pt} className={`ch-pc--cap ${i > 0 && xs[i - 1] === pt ? 'is-same' : ''}`} />
+            ))}
           {adv > 0 && <small>+{adv}</small>}
         </span>
       </div>
     );
   };
 
+  const why = status.over ? t(`satranc.reason.${status.reason}`) : online?.forfeit?.won ? t('online.oppLeft') : null;
   const statusText = status.over
     ? resultTitle(status, mode, me, t)
+    : online?.forfeit
+      ? online.forfeit.won
+        ? t('satranc.youWon')
+        : t('satranc.youLost')
     : thinking
       ? t('satranc.thinking')
       : status.check
@@ -413,12 +443,13 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
       const s = r * 8 + f;
       const v = g.pos.board[s]!;
       const light = (r + f) % 2 === 1;
+      const promoSq = promo && (promo.from === s || promo.to === s);
       const tgt = targetSet.get(s);
       const isLast = last && (last.move.from === s || last.move.to === s);
       const hideForDrag = drag?.on && drag.from === s;
       const moving = anim && anim.to === s;
       squares.push(
-        <div key={s} className={`ch-sq ${light ? 'is-light' : 'is-dark'} ${isLast ? 'is-last' : ''} ${sel === s ? 'is-sel' : ''} ${checkSq === s ? 'is-check' : ''}`} data-sq={sqName(s)}>
+        <div key={s} className={`ch-sq ${light ? 'is-light' : 'is-dark'} ${isLast ? 'is-last' : ''} ${sel === s || promoSq ? 'is-sel' : ''} ${checkSq === s ? 'is-check' : ''}`} data-sq={sqName(s)}>
           {col === 0 && <span className="ch-coord ch-coord--r">{r + 1}</span>}
           {row === 7 && <span className="ch-coord ch-coord--f">{'abcdefgh'[f]}</span>}
           {v !== 0 && !hideForDrag && (
@@ -444,50 +475,52 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
 
   return (
     <div className={`ch ${flipped ? 'is-flipped' : ''}`}>
-      <header className="ch-bar">
-        <button className="iconbtn" onClick={online && !status.over ? () => setModal('leave') : onExit} aria-label={t('common.back')}>
-          <svg viewBox="0 0 24 24" width="22" height="22">
-            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-        <strong className="ch-bar__title">{t('games.satranc.name')}</strong>
-        <button className="iconbtn" onClick={copyPgn} aria-label={t('satranc.copyPgn')} title={t('satranc.copyPgn')}>
-          <small className="ch-pgnbtn">PGN</small>
-        </button>
-        <button className="iconbtn" onClick={() => set({ sound: !settings.sound })} aria-label={t('rulet.sound')} aria-pressed={settings.sound}>
-          <Emo e={settings.sound ? '🔔' : '🔕'} />
-        </button>
-        <button className="iconbtn" onClick={() => setModal('help')} aria-label={t('common.howToPlay')}>
-          ?
-        </button>
-      </header>
+      <button className="iconbtn ch-back" onClick={online && !over ? () => setModal('leave') : onExit} aria-label={t('common.back')}>
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
 
-      <main className="ch-main">
-        <Bar side={-bottomSide as Side} />
-        <div className="ch-boardwrap">
-          <div ref={boardRef} className={`ch-board ${humanTurn ? 'is-live' : ''}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} role="grid" aria-label={t('games.satranc.name')}>
-            {squares}
-          </div>
-          {promo && (
-            <div className="ch-promo" role="dialog" aria-label={t('satranc.promote')}>
-              <p>{t('satranc.promote')}</p>
-              <div>
-                {[Q, R, B, N].map((pt) => (
-                  <button key={pt} onClick={() => choosePromo(pt)} aria-label={t(`satranc.piece.${LET[pt]}`)}>
-                    <Piece v={pt * turn} />
-                  </button>
-                ))}
-              </div>
-              <button className="btn btn--ghost" onClick={() => setPromo(null)}>
-                {t('common.cancel')}
-              </button>
-            </div>
-          )}
+      <div className={`ch-boardwrap ${hurry && humanTurn ? 'is-hurry' : ''}`}>
+        <div ref={boardRef} className={`ch-board ${humanTurn ? 'is-live' : ''}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} role="grid" aria-label={t('games.satranc.name')}>
+          {squares}
         </div>
-        <Bar side={bottomSide} />
-        <p className={`ch-status ${status.over ? 'is-over' : status.check ? 'is-check' : ''}`} role="status">
-          {statusText}
-        </p>
+        {promo && (
+          /* Terfi: secim tahtanin ortasinda, terfi karesi ve tahta gorunur kalir */
+          <div className="ch-promo" role="dialog" aria-label={t('satranc.promote')}>
+            <p>{t('satranc.promote')}</p>
+            <div>
+              {[Q, R, B, N].map((pt) => (
+                <button key={pt} onClick={() => choosePromo(pt)}>
+                  <Piece v={pt * turn} />
+                  <small>{t(`satranc.piece.${LET[pt]}`)}</small>
+                </button>
+              ))}
+            </div>
+            <button className="ch-promo__x" onClick={() => setPromo(null)}>
+              {t('common.cancel')}
+            </button>
+          </div>
+        )}
+      </div>
+
+      <aside className="ch-side">
+        <div className="ch-top">
+          {playerCard(-bottomSide as Side, 'opp')}
+          <button className="iconbtn" onClick={() => set({ sound: !settings.sound })} aria-label={t('rulet.sound')} aria-pressed={settings.sound}>
+            <Emo e={settings.sound ? '🔔' : '🔕'} />
+          </button>
+          <button className="iconbtn" onClick={() => setModal('help')} aria-label={t('common.howToPlay')}>
+            ?
+          </button>
+        </div>
+        <div className={`ch-status ${over ? 'is-over' : status.over === false && status.check ? 'is-check' : ''} ${humanTurn ? 'is-mine' : ''} ${hurry ? 'is-hurry' : ''}`}>
+          <p role="status">
+            <strong>{statusText}</strong>
+            {why && <small>{why}</small>}
+          </p>
+          {secsLeft !== null && <b className="ch-clock">{secsLeft}</b>}
+        </div>
         <div className="ch-moves" ref={listRef} aria-label={t('satranc.moves')}>
           {pairs.length === 0 && <small>{t('satranc.noMoves')}</small>}
           {pairs.map((p) => (
@@ -498,24 +531,33 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
             </span>
           ))}
         </div>
-      </main>
-
-      <footer className="ch-foot">
-        {mode !== 'online' && <button className="btn btn--ghost" onClick={undo} disabled={!g.played.length || (mode === 'bot' && g.played.length === 1 && botSide === 1)}>
-          ↶ {t('satranc.undo')}
-        </button>}
-        {mode === 'local' && (
-          <button className="btn btn--ghost" onClick={() => setFlipLocal((f) => !f)}>
-            ⇅ {t('satranc.flip')}
+        {playerCard(bottomSide, 'me')}
+        <footer className="ch-foot">
+          {mode !== 'online' && (
+            <button className="btn btn--ghost" onClick={undo} disabled={!g.played.length || (mode === 'bot' && g.played.length === 1 && botSide === 1)}>
+              ↶ {t('satranc.undo')}
+            </button>
+          )}
+          {mode === 'local' && (
+            <button className="btn btn--ghost" onClick={() => setFlipLocal((f) => !f)}>
+              ⇅ {t('satranc.flip')}
+            </button>
+          )}
+          {!over && (
+            <button className="btn btn--ghost" onClick={() => setModal('resign')} disabled={!online && !g.played.length}>
+              <Emo e="🏳️" /> {t('satranc.resign')}
+            </button>
+          )}
+          <button className="btn btn--ghost" onClick={copyPgn} disabled={!g.played.length}>
+            {t('satranc.copyPgn')}
           </button>
-        )}
-        <button className="btn btn--ghost" onClick={() => setModal('resign')} disabled={status.over || (!online && !g.played.length)}>
-          <Emo e="🏳️" /> {t('satranc.resign')}
-        </button>
-        {mode !== 'online' && <button className="btn btn--gold" onClick={() => setShowSetup(true)}>
-          {t('satranc.newGame')}
-        </button>}
-      </footer>
+          {mode !== 'online' && (
+            <button className="btn btn--gold" onClick={() => setShowSetup(true)}>
+              {t('satranc.newGame')}
+            </button>
+          )}
+        </footer>
+      </aside>
 
       {drag?.on && g.pos.board[drag.from] !== 0 && (
         <div className="ch-ghost" style={{ left: drag.x, top: drag.y, width: (boardRef.current?.clientWidth ?? 320) / 8, height: (boardRef.current?.clientWidth ?? 320) / 8 }}>
@@ -540,14 +582,14 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
         </Modal>
       )}
       {modal === 'leave' && (
-        <Modal title={t('satranc.resign')} onClose={() => setModal(null)}>
-          <p>{t('online.leaveText')}</p>
+        <Modal title={t('pisti.leaveTitle')} onClose={() => setModal(null)}>
+          <p>{t('online.leaveDuel')}</p>
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setModal(null)}>
               {t('common.cancel')}
             </button>
             <button className="btn btn--gold" onClick={onExit}>
-              {t('common.back')}
+              {t('pisti.leave')}
             </button>
           </div>
         </Modal>

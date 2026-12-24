@@ -360,6 +360,7 @@
     "leaveTable": "Tisch verlassen",
     "backToLobby": "Zurück zur Lobby",
     "leaveText": "Wenn du gehst, übernimmt ein Bot deinen Platz.",
+    "leaveDuel": "Wenn du jetzt gehst, verlierst du das Spiel und deinen Einsatz.",
     "moveFailed": "Zug konnte nicht gesendet werden; der Tisch wurde aktualisiert.",
     "nextHandSoon": "Nächste Runde beginnt in Kürze… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Beim Satranç ist das Ziel, den gegnerischen König so anzugreifen, dass er nicht entkommen kann (Schachmatt). Spiele gegen den Bot in 3 Stufen, zu zweit an einem Gerät oder an einem Online-Tisch.",
+      "intro": "Beim Satranç ist das Ziel, den gegnerischen König so anzugreifen, dass er nicht entkommen kann (Schachmatt).",
       "steps": [
         "Tippe auf eine Figur, um ihre Züge zu sehen (Punkte; Ringe für Schläge). Tippe auf das Zielquadrat oder ziehe die Figur per Drag & Drop.",
         "König: Ein Feld in jede Richtung. Dame: Beliebig weit gerade oder diagonal. Turm: Gerade. Läufer: Diagonal. Springer: Ein „L“, springt über andere Figuren. Bauer: Ein Feld vor (zwei beim ersten Zug), schlägt diagonal.",
@@ -1750,7 +1751,8 @@
     "continue": "Weiter",
     "toLobby": "Zurück zur Lobby",
     "continueGone": "Der Tisch ist nicht mehr geöffnet, du wirst zur Lobby zurückgebracht.",
-    "noChipsToContinue": "Du brauchst {{n}} Chips, um fortzufahren"
+    "noChipsToContinue": "Du brauchst {{n}} Chips, um fortzufahren",
+    "stakeBack": "Dein Einsatz wurde zurückgegeben"
   },
   "league": {
     "bronze": "Bronze-Liga",
@@ -2299,8 +2301,8 @@
     "resign": "Aufgeben",
     "resignConfirm": "Bist du sicher, dass du aufgeben möchtest? Das Spiel wird als verloren gewertet.",
     "newGame": "Neues Spiel",
-    "copyPgn": "PGN kopieren",
-    "copied": "Züge (PGN) kopiert",
+    "copyPgn": "Züge kopieren",
+    "copied": "Züge kopiert",
     "viewBoard": "Brett ansehen",
     "youWon": "Du hast gewonnen!",
     "youLost": "Du hast verloren",
@@ -2335,7 +2337,7 @@
       "Umwandlung: Ein Bauer, der die letzte Reihe erreicht, wird zu Dame, Turm, Läufer oder Springer; ein Auswahlfenster öffnet sich.",
       "Wenn dein König angegriffen wird (Schach), musst du die Bedrohung abwehren. Kannst du das nicht, ist es Schachmatt und das Spiel endet.",
       "Remis: Patt, unzureichendes Material, 50-Züge-Regel oder dieselbe Position dreimal.",
-      "In der Zugliste werden Figuren als Symbole angezeigt (♘ Springer, ♗ Läufer, ♖ Turm, ♕ Dame, ♔ König), „x“ bedeutet Schlagen, „+“ Schach, „#“ Matt. Der PGN-Button kopiert das Spiel."
+      "In der Zugliste werden Figuren als Symbole angezeigt (♘ Springer, ♗ Läufer, ♖ Turm, ♕ Dame, ♔ König), „x“ bedeutet Schlagen, „+“ Schach, „#“ Matt. „Züge kopieren“ kopiert die Partie als Text (PGN), den andere Schachprogramme öffnen können."
     ],
     "oppTurn": "{{name}} denkt nach"
   }

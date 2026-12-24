@@ -360,6 +360,7 @@
     "leaveTable": "Masadan ayrıl",
     "backToLobby": "Salona dön",
     "leaveText": "Oyundan çıkarsan yerine bot geçer.",
+    "leaveDuel": "Şimdi çıkarsan oyunu kaybetmiş sayılırsın ve giriş çipin geri gelmez.",
     "moveFailed": "Hamle gönderilemedi, masa yenilendi.",
     "nextHandSoon": "Sonraki el birazdan başlıyor… {{n}}",
     "sec": "sn",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "Satrançta amaç rakibin şahını kaçamayacağı şekilde tehdit etmek (şah mat). Bota karşı 3 seviyede, aynı cihazda iki kişi ya da çevrimiçi masada oynayabilirsin.",
+      "intro": "Satrançta amaç rakibin şahını kaçamayacağı şekilde tehdit etmek (şah mat).",
       "steps": [
         "Taşına dokun, gidebileceği kareler noktayla gösterilir (alabileceğin taşlar halkayla). Gideceğin kareye dokun ya da taşı sürükleyip bırak.",
         "Şah: Bir kare her yöne. Vezir: Düz ve çapraz istediği kadar. Kale: Düz. Fil: Çapraz. At: \"L\" şeklinde, taşların üzerinden atlar. Piyon: İleri bir kare (ilk hamlede iki), çapraz alır.",
@@ -1750,7 +1751,8 @@
     "continue": "Devam Et",
     "toLobby": "Lobiye Dön",
     "continueGone": "Masa artık açık değil, lobiye dönülüyor.",
-    "noChipsToContinue": "Devam etmek için {{n}} çip gerekli"
+    "noChipsToContinue": "Devam etmek için {{n}} çip gerekli",
+    "stakeBack": "Giriş çipin geri verildi"
   },
   "league": {
     "bronze": "Bronz Lig",
@@ -2299,8 +2301,8 @@
     "resign": "Teslim ol",
     "resignConfirm": "Teslim olmak istediğine emin misin? Oyun kaybedilmiş sayılır.",
     "newGame": "Yeni oyun",
-    "copyPgn": "PGN kopyala",
-    "copied": "Hamleler (PGN) kopyalandı",
+    "copyPgn": "Hamleleri kopyala",
+    "copied": "Hamleler kopyalandı",
     "viewBoard": "Tahtaya bak",
     "youWon": "Kazandın!",
     "youLost": "Kaybettin",
@@ -2335,7 +2337,7 @@
       "Terfi: Son sıraya ulaşan piyon vezir, kale, fil ya da ata dönüşür; seçim penceresi açılır.",
       "Şah tehdit altındaysa (şah) bu tehdidi kaldırmak zorundasın. Kaldıramıyorsan şah mat: oyun biter.",
       "Beraberlik: Pat (hamle yok, şah tehdit altında değil), mat için yeterli taş kalmaması, 50 hamle kuralı veya aynı pozisyonun üç kez tekrarı.",
-      "Hamle listesinde taşlar simgeyle (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" alma, \"+\" şah, \"#\" mat demektir. PGN düğmesi oyunu kopyalar."
+      "Hamle listesinde taşlar simgeyle (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" alma, \"+\" şah, \"#\" mat demektir. \"Hamleleri kopyala\" düğmesi oyunu metin olarak kopyalar; başka satranç programlarında açabilirsin."
     ],
     "oppTurn": "{{name}} düşünüyor"
   }

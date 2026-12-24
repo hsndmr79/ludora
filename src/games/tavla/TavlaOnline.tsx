@@ -91,7 +91,7 @@ export default function TavlaOnline({ live, roomId, onExit }: Props) {
         onRoll={() => send({ type: 'roll' })}
         onMove={sendMove}
         onExit={leave}
-        leaveText={t('online.leaveText')}
+        leaveText={t('online.leaveDuel')}
         deadline={live.deadline}
         busy={busy}
       />

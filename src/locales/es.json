@@ -360,6 +360,7 @@
     "leaveTable": "Abandonar mesa",
     "backToLobby": "Volver al salón",
     "leaveText": "Si sales, un bot ocupará tu lugar.",
+    "leaveDuel": "Si sales ahora, pierdes la partida y tus fichas de entrada.",
     "moveFailed": "No se pudo enviar la jugada; la mesa se actualizó.",
     "nextHandSoon": "La siguiente mano comienza en breve… {{n}}",
     "sec": "s",
@@ -1611,7 +1612,7 @@
       ]
     },
     "satranc": {
-      "intro": "En Satranç el objetivo es atacar el rey enemigo para que no pueda escapar (jaque mate). Juega contra el bot en 3 niveles, con dos jugadores en un mismo dispositivo o en una mesa en línea.",
+      "intro": "En Satranç el objetivo es atacar el rey enemigo para que no pueda escapar (jaque mate).",
       "steps": [
         "Toca una pieza para ver sus movimientos (puntos; anillos para las capturas). Toca la casilla de destino o arrastra y suelta la pieza.",
         "Rey: una casilla en cualquier dirección. Reina: cualquier distancia en línea recta o diagonal. Torre: en línea recta. Alfil: en diagonal. Caballo: en forma de \"L\", saltando por encima de las piezas. Peón: una casilla hacia adelante (dos en su primer movimiento), captura en diagonal.",
@@ -1750,7 +1751,8 @@
     "continue": "Continuar",
     "toLobby": "Volver al vestíbulo",
     "continueGone": "La mesa ya no está abierta, volviendo al vestíbulo.",
-    "noChipsToContinue": "Necesitas {{n}} fichas para continuar"
+    "noChipsToContinue": "Necesitas {{n}} fichas para continuar",
+    "stakeBack": "Se devolvieron tus fichas de entrada"
   },
   "league": {
     "bronze": "Liga Bronce",
@@ -2299,8 +2301,8 @@
     "resign": "Rendirse",
     "resignConfirm": "¿Seguro que quieres rendirte? La partida contará como derrota.",
     "newGame": "Nueva partida",
-    "copyPgn": "Copiar PGN",
-    "copied": "Movimientos (PGN) copiados",
+    "copyPgn": "Copiar jugadas",
+    "copied": "Jugadas copiadas",
     "viewBoard": "Ver tablero",
     "youWon": "¡Ganaste!",
     "youLost": "Perdiste",
@@ -2335,7 +2337,7 @@
       "Promoción: un peón que llega a la última fila se convierte en dama, torre, alfil o caballo; se abre un selector.",
       "Si tu rey es atacado (jaque) debes detener la amenaza. Si no puedes, es jaque mate y el juego termina.",
       "Empates: ahogado, material insuficiente, la regla de 50 movimientos o la misma posición tres veces.",
-      "En la lista de movimientos, las piezas se muestran como símbolos (♘ caballo, ♗ alfil, ♖ torre, ♕ dama, ♔ rey), \"x\" es captura, \"+\" jaque, \"#\" mate. El botón PGN copia la partida."
+      "En la lista de movimientos, las piezas se muestran como símbolos (♘ caballo, ♗ alfil, ♖ torre, ♕ dama, ♔ rey), \"x\" es captura, \"+\" jaque, \"#\" mate. \"Copiar jugadas\" copia la partida como texto (PGN) que otros programas de ajedrez pueden abrir."
     ],
     "oppTurn": "{{name}} está pensando"
   }
