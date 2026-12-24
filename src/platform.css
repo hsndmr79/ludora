@@ -496,8 +496,8 @@ label.btn { display: inline-flex; align-items: center; justify-content: center; 
 /* isimler masa kenarina binmesin */
 .tcard__table { aspect-ratio: 1 / 0.98; }
 .tcard__felt { inset: 27% 21%; }
-.tcard--s4 .tcard__felt { inset: 27% 28%; }
-.tcard--s4 .tseat--l, .tcard--s4 .tseat--r { width: 27%; }
+:is(.tcard--s3, .tcard--s4) .tcard__felt { inset: 27% 28%; }
+:is(.tcard--s3, .tcard--s4) :is(.tseat--l, .tseat--r) { width: 27%; }
 .tseat--l small, .tseat--r small { max-width: 52px; }
 
 /* Sohbet: emoji secici ve dokunulabilir isimler */
@@ -526,7 +526,7 @@ label.btn { display: inline-flex; align-items: center; justify-content: center; 
 .tcard.is-playing .tcard__count { color: #3ddc84; }
 
 /* Kucuk masalar: bos sandalyeye dokun-otur */
-.tablegrid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.tablegrid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 .tcard { padding: 8px 6px; gap: 4px; }
 .tcard__table { cursor: default; }
 button.tcard__felt { padding: 0; font: inherit; color: inherit; cursor: pointer; }
@@ -544,11 +544,6 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .tcard__info .chipicon { width: 10px; height: 10px; }
 .tcard__seats { color: #f3d58a; font-weight: 800; }
 .tcard.is-playing .tcard__felt { box-shadow: 0 0 0 1.5px #3ddc84, 0 6px 12px rgba(0, 0, 0, 0.55), inset 0 4px 10px rgba(0, 0, 0, 0.5); }
-.tsummary { display: flex; gap: 8px; margin: 10px 0; }
-.tsummary__item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 12px; background: rgba(4, 16, 14, 0.45); border: 1px solid rgba(246, 235, 217, 0.12); font-size: 12px; }
-.tsummary__item b { font-size: 18px; }
-.tsummary__item--play b { color: #3ddc84; }
-.tsummary__item--wait b { color: #f3d58a; }
 
 /* ===== Sohbet: baloncuklar, ikonlar, hizli tepkiler ===== */
 .chat__list { gap: 8px; }
@@ -578,7 +573,13 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .btn.is-disabled { opacity:.45; pointer-events:none; }
 
 /* Masa numarasi ve dolu/bos durumu */
-.tablefilter { margin: 6px 0 10px; }
+/* Suzgec ve gorunum secimi ayni satirda */
+.tablebar { display: flex; gap: 8px; margin: 8px 0; }
+.tablebar .seg { min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tablefilter { flex: 3; }
+.viewtoggle { flex: 2; }
+.tablebar .seg button { flex: 1 0 auto; min-height: 36px; padding: 0 6px; font-size: 13px; white-space: nowrap; }
+.lobby__tabs { flex: 1; max-width: 460px; margin-inline-start: auto; }
 .tcard__head { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; font-size:12px; }
 .tcard__no { font-weight:800; letter-spacing:.02em; }
 .tcard__state { padding:2px 8px; border-radius:999px; font-weight:800; font-size:11px; white-space:nowrap; }
@@ -812,7 +813,6 @@ button.tseat.is-free:not(:disabled):active i { transform: scale(1.15); }
 .coachnote__stats small { font-size: 10.5px; opacity: .7; text-align: center; }
 .coachnote__tip { margin: 0; font-size: 13px; line-height: 1.4; }
 /* ===== Canli kahvehane gorunumu ===== */
-.viewtoggle { margin-top: 6px; }
 .hall { margin: 8px 0; border-radius: 18px; overflow: hidden; border: 2px solid #5a3417; background: #6b3f1d; }
 .hall__wall { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: repeating-linear-gradient(90deg, #e9dcc0 0 22px, #e2d2b2 22px 24px); border-bottom: 6px solid #4a2a12; }
 .hall__window { width: 46px; height: 30px; border: 4px solid #6b3f1d; border-radius: 6px 6px 2px 2px; background: linear-gradient(#9fd3f0, #d9f0fb); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
@@ -988,8 +988,8 @@ body { background: radial-gradient(130% 90% at 50% 20%, transparent 50%, rgba(0,
 .tseat--rb { right: -4px; bottom: 18%; width: 27%; }
 .tseat--lt { left: -4px; top: 18%; width: 27%; }
 .tseat--lb { left: -4px; bottom: 18%; width: 27%; }
-.tcard--s6 .tcard__felt { inset: 24% 30%; }
-.tcard--s6 .tseat small { max-width: 50px; }
+:is(.tcard--s5, .tcard--s6) .tcard__felt { inset: 24% 30%; }
+:is(.tcard--s5, .tcard--s6) .tseat small { max-width: 50px; }
 .hseat--se { right: 6px; bottom: 10px; }
 .hseat--ne { right: 6px; top: 10px; }
 .hseat--nw { left: 6px; top: 10px; }
@@ -1295,7 +1295,9 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .modal__box--wide { width: min(780px, 100%); }
   .twocol, .switchgrid, .settings .linklist, .langlist, .shop__vip, .profile .titlelist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: start; }
   .home .twocol > .lobby__card, .home .twocol > div > :first-child { margin-top: 0; }
-  .modal .field { margin-bottom: 10px; }
+  .modal .field { margin-bottom: 8px; }
+  .modal .field__label { margin-bottom: 4px; }
+  .modal .field .seg button { min-height: 38px; }
   .modal .textin--area { min-height: 60px; }
   .personcard { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
   .personcard__main { position: sticky; top: 52px; }
@@ -1331,6 +1333,33 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .shop__vip .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Sohbet kutusu: yazma satiri alt menunun ustunde kalir */
   .home--tabs .chat--inline { height: max(150px, calc(var(--gh) - var(--tabbar-h) - 112px - var(--game-safe-top) - var(--game-safe-bottom))); margin-top: 8px; }
+  /* Salon: solda salon secimi ve dugmeler, sagda masalar */
+  .home.lobby .home__top { margin-bottom: 0; }
+  .lobby__tabs button { min-height: 38px; }
+  .lobby__cols { display: grid; grid-template-columns: clamp(196px, 28%, 260px) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 8px; }
+  .lobby__side { position: sticky; top: 8px; }
+  .lobby__side .salons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
+  .lobby__side .salon { padding: 6px 2px; gap: 1px; }
+  .lobby__side .lobby__actions { flex-direction: column; gap: 8px; }
+  .lobby__side .lobby__actions .btn { flex: none; min-height: 44px; }
+  .lobby__side .lobby__hello { margin: 8px 0 0; font-size: 13px; }
+  .lobby__main .tablebar { margin-top: 0; }
+  .lobby__main .chat--inline { height: max(180px, calc(var(--gh) - 80px - var(--game-safe-top) - var(--game-safe-bottom))); margin-top: 0; }
+  .lobby__main .flist { margin-top: 8px; }
+  .tablegrid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+  .lobby .tcard__table { aspect-ratio: 1 / 0.88; }
+  .tseat small { font-size: 11px; }
+  .tcard__info strong { font-size: 13px; }
+  .tcard__info span { font-size: 11.5px; }
+  .hall__tables { padding-top: 10px; padding-inline-end: 56px; }
+  .waittable__felt { border-radius: 30px; }
+  .waittable .wt-seat { padding: 4px 10px 4px 4px; font-size: 12px; }
+  .waittable :is(.wt-seat--left, .wt-seat--right, .r1, .r2, .r4, .r5), .waittable--n5 .r3 { flex-direction: column; gap: 2px; width: 76px; padding: 4px; text-align: center; }
+  .waittable .wt-seat__name { max-width: 100%; }
+  /* Masa dolunca: halka solda, oyuncular sagda; kisa ekrana sigar */
+  .readycheck .readycheck__box { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; width: min(520px, 94%); padding: 14px 18px; }
+  .readycheck__box > :is(h2, .field__hint) { grid-column: 1 / -1; margin: 0; }
+  .readycheck__list { width: 100%; }
   /* Yazisma: tam ekran; yazma kutusu hep gorunur */
   .home.dm { height: var(--gh); padding-bottom: calc(8px + var(--game-safe-bottom)); }
   /* Oyunlar: yana kayan tek serit. Sondaki kart yarim gorunur (devami oldugu anlasilsin).
@@ -1408,6 +1437,8 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
   background: radial-gradient(130% 110% at 50% 55%, #24160c 0%, #120b06 70%);
   overflow: hidden;
 }
+.waittable.has-side { grid-template-columns: minmax(0, 1fr) clamp(224px, 35%, 340px); column-gap: 8px; }
+.has-side .waittable__head { grid-column: 1 / -1; }
 .waittable__head { display: flex; align-items: baseline; gap: 10px; padding-left: 4px; }
 .waittable__head strong { font-size: 18px; }
 .waittable__head span { font-size: 12px; opacity: 0.75; }
@@ -1452,8 +1483,10 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
 .waittable--n5 .wt-seat--ring.r0, .waittable--n6 .wt-seat--ring.r0 { top: auto; bottom: 10px; transform: translateX(-50%); }
 .waittable--n5 .wt-seat--ring.r1, .waittable--n6 .wt-seat--ring.r1 { left: auto; right: 12px; top: 64%; transform: none; }
 .waittable--n5 .wt-seat--ring.r2, .waittable--n6 .wt-seat--ring.r2 { left: auto; right: 12px; top: 14%; transform: none; }
-.waittable--n5 .wt-seat--ring.r3, .waittable--n6 .wt-seat--ring.r3 { left: 50%; top: 10px; transform: translateX(-50%); }
-.waittable--n5 .wt-seat--ring.r4, .waittable--n6 .wt-seat--ring.r4 { left: 12px; top: 14%; transform: none; }
+.waittable--n5 .wt-seat--ring.r3 { left: 12px; top: 14%; transform: none; }
+.waittable--n6 .wt-seat--ring.r3 { left: 50%; top: 10px; transform: translateX(-50%); }
+.waittable--n5 .wt-seat--ring.r4 { left: 12px; top: 64%; transform: none; }
+.waittable--n6 .wt-seat--ring.r4 { left: 12px; top: 14%; transform: none; }
 .waittable--n6 .wt-seat--ring.r5 { left: 12px; top: 64%; transform: none; }
 .waittable__center {
   position: absolute;
@@ -1476,8 +1509,19 @@ html.game-landscape-fallback .lobbyload { position: absolute; }
 }
 .waittable__center h2 { margin: 0; font-size: 15px; }
 .waittable__center .lobby__countdown { margin: 0; font-size: 20px; font-weight: 900; color: #ffe08a; }
-.waittable__acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.waittable__acts .btn { min-width: 150px; }
+/* Bekleme: dugmeler ust seritte (koltuklarin altinda kalmasin), davet listesi masanin yaninda */
+.waittable__acts { display: flex; gap: 8px; margin-inline-start: auto; }
+.waittable__head { align-items: center; }
+.waittable__side { min-height: 0; overflow-y: auto; padding: 4px 10px 10px; border-radius: 16px; background: rgba(8, 24, 18, 0.72); border: 1.5px solid rgba(226, 196, 120, 0.35); }
+.waittable__side .invitesalon { margin-top: 6px; padding: 0; border: 0; background: none; }
+.waittable__side .switchrow { padding: 6px 0; font-size: 13px; }
+.waittable__side .home__title { margin: 4px 0; font-size: 15px; }
+.waittable__side .flist { grid-template-columns: minmax(0, 1fr); }
+.waittable__side .invitesalon__bulk { flex-wrap: nowrap; }
+.waittable__side .invitesalon__bulk .btn { flex: 1 1 0; min-width: 0; padding: 2px 4px; font-size: 12px; line-height: 1.15; }
+.waittable__side .frow { gap: 6px; padding: 6px 8px; }
+.waittable__side .frow__meta strong { font-size: 13px; }
+.waittable__side .btn--sm { padding: 0 9px; font-size: 13px; }
 
 /* =====================================================================
    Masa uzeri yuvarlak dugmeler (sohbet, oyuncular, tepki) ve masa sandigi
@@ -1608,3 +1652,35 @@ html.game-landscape-fallback .tablehud .playchest { position: static; }
     height: 40px;
   }
 }
+
+/* Telefonda bekleme ekraninin ortasi */
+@media (orientation: landscape) and (max-height: 600px),
+       (orientation: portrait) and (max-width: 600px) {
+  .waittable__center { width: calc(100% - 184px); max-width: 420px; max-height: calc(100% - 112px); padding: 6px 10px; gap: 4px; }
+  .waittable__center .lobby__countdown { font-size: 17px; line-height: 1.2; }
+  .waittable__center .field__hint { font-size: 12px; margin: 0; }
+  .waittable__side .flag { display: none; }
+  .waittable__side .frow { padding: 5px 6px; }
+  .waittable__side .frow .btn--sm { padding: 0 7px; font-size: 12px; }
+  .waittable__side .frow__meta strong { font-size: 12px; letter-spacing: -0.2px; }
+  .waittable__side .frow__who { gap: 5px; }
+}
+/* Dar telefonda bekleme ekrani: koltuklar ve ortadaki yazi kuculur */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 760px),
+       (orientation: portrait) and (max-width: 600px) and (max-height: 760px) {
+  .tablebar .seg button { padding: 0 4px; font-size: 12px; }
+  .waittable :is(.wt-seat--left, .wt-seat--right, .r1, .r2, .r4, .r5), .waittable--n5 .r3 { width: 64px; font-size: 11px; }
+  .wt-seat--left, .waittable .wt-seat--ring:is(.r3, .r4, .r5) { margin-left: -6px; }
+  .wt-seat--right, .waittable .wt-seat--ring:is(.r1, .r2) { margin-right: -6px; }
+  .waittable--n6 .wt-seat--ring.r3 { margin: 0; }
+  .waittable__center { width: calc(100% - 144px); max-height: calc(100% - 92px); padding: 4px 8px; gap: 2px; }
+  .waittable__center h2 { font-size: 12px; }
+  .waittable__center .lobby__countdown { font-size: 14px; }
+  .waittable__center .field__hint { font-size: 11px; line-height: 1.25; }
+  .waittable__side .invitesalon > .field__hint:not(.invitesalon__msg) { display: none; }
+  .waittable__side .frow__who > :first-child:not(.frow__meta) { display: none; }
+  .waittable .wt-seat__name { font-size: 10.5px; }
+}
+/* Uzun "tur" sozcugu olan dillerde bes secenek yan yana sigsin (or. Almanca "13 Runden") */
+.twocol .seg button { min-width: 0; }
+.twocol .seg:has(> :nth-child(5)):not(:lang(tr)) button { padding-inline: 2px; font-size: 11.5px; line-height: 1.15; }

@@ -19,6 +19,8 @@ const initials = (n: string) =>
 
 const POS2 = ['s', 'n'];
 const POS4 = ['s', 'e', 'n', 'w'];
+const POS3 = ['s', 'e', 'w'];
+const POS5 = ['s', 'se', 'ne', 'nw', 'sw'];
 const POS6 = ['s', 'se', 'ne', 'n', 'nw', 'sw'];
 
 interface Props {
@@ -55,7 +57,7 @@ export function KahveHall({ game, rooms, icon, isFull, canSit, onJoin, onWatch }
             const playing = r.status === 'playing';
             const full = isFull(r);
             const canWatch = playing && r.spectators !== false && !r.is_private;
-            const pos = r.seats === 2 ? POS2 : r.seats === 6 ? POS6 : POS4;
+            const pos = { 2: POS2, 3: POS3, 5: POS5, 6: POS6 }[r.seats] ?? POS4;
             return (
               <div key={r.id} className={`htable ${playing ? 'is-playing' : full ? 'is-full' : 'is-open'}`}>
                 <button className="htable__felt" disabled={!canWatch} onClick={() => canWatch && onWatch(r.id)} aria-label={canWatch ? t('online.watch') : t('online.tableNo', { n: r.table_no ?? '' })}>
