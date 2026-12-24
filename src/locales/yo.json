@@ -565,6 +565,8 @@
     "soundHint": "Àwọn ohùn káàdì, sáàsì, púùlù àti tile",
     "reduceMotion": "Dín ìṣípòpadà kù",
     "reduceMotionHint": "Ó rọrùn lórí àwọn fóònù àtijọ́",
+    "easyColors": "Àwọ̀ tó rọrùn láti dá mọ̀",
+    "easyColorsHint": "Àwọ̀ tó hàn kedere àti àmì ńlá lórí káàdì àti táìlì",
     "lightTheme": "Àwọ̀ mímọ́lẹ̀",
     "lightThemeHint": "Àkòrí dúdú ni a ti pèsè tẹ́lẹ̀",
     "tips": "Ìmọ̀ràn",
@@ -2364,7 +2366,8 @@
     "msg": {
       "turn": "{game}: ìwọ ló kàn!",
       "invite": "{name} ń pè ọ́ sí tábìlì {game}.",
-      "match": "{name} ({game}): ìdíje rẹ ti bẹ̀rẹ̀!"
+      "match": "{name} ({game}): ìdíje rẹ ti bẹ̀rẹ̀!",
+      "weekly": "Àkópọ̀ ọ̀sẹ̀ rẹ ti ṣetán! Eré tó dára jù fún ọ: {game}"
     }
   },
   "sum": {
@@ -2390,5 +2393,50 @@
     "promote": "O gbé pọ́ọ̀nù rẹ ga",
     "capture": "Ohun tí o jẹ: {{x}}",
     "wheelWin": "Àmì ní ìyípo kan: {{n}}"
+  },
+  "replay": {
+    "watch": "Wo àtúnwò",
+    "title": "Àtúnwò ìdíje",
+    "matches": "Àwọn ìdíje mi",
+    "empty": "Kò sí ìdíje orí ayélujára tó parí ní ọjọ́ 7 sẹ́yìn.",
+    "keep": "A máa ń tọ́jú àtúnwò ìdíje orí ayélujára fún ọjọ́ 7.",
+    "gone": "Àtúnwò yìí kò sí mọ́.",
+    "play": "Ṣe é",
+    "pause": "Dá a dúró",
+    "prev": "Ìgbésẹ̀ tó kọjá",
+    "next": "Ìgbésẹ̀ tó kàn",
+    "step": "Ìgbésẹ̀ {{n}} / {{of}}",
+    "speed": "Ìyára",
+    "won": "O borí",
+    "lost": "O pàdánù"
+  },
+  "series": {
+    "label": "Ọ̀wọ́ ìdíje",
+    "single": "Ìdíje kan",
+    "of": "Ìdíje {{n}}",
+    "match": "Ìdíje {{n}} / {{of}}",
+    "hint": "O máa bá ọ̀rẹ́ rẹ ṣeré, àpapọ̀ àmì á sì hàn. Ọ̀wọ́ ìdíje máa parí nígbà tí àbájáde bá dájú. A ń gba owó ìwọlé fún ìdíje kọ̀ọ̀kan.",
+    "next": "Ìdíje tó kàn",
+    "auto": "Ìdíje tó kàn ní ìṣẹ́jú-àáyá {{n}}",
+    "again": "Ọ̀wọ́ ìdíje tuntun",
+    "won": "O borí ọ̀wọ́ ìdíje!",
+    "lost": "{{name}} borí ọ̀wọ́ ìdíje",
+    "draw": "Ọ̀wọ́ ìdíje parí ní ọ̀mì",
+    "waiting": "À ń dúró de ọ̀rẹ́ rẹ",
+    "inviteFriend": "Pe ọ̀rẹ́",
+    "noFriends": "Kọ́kọ́ fi ọ̀rẹ́ kún un kí o tó lè pè é.",
+    "ended": "Alátakò rẹ kò tẹ̀síwájú, ọ̀wọ́ ìdíje ti parí."
+  },
+  "weekly": {
+    "title": "Àkópọ̀ ọ̀sẹ̀ rẹ",
+    "played": "Ìdíje",
+    "won": "Ìborí",
+    "best": "Eré tó dára jù fún ọ",
+    "bestLine": "Ìborí {{won}} nínú ìdíje {{played}}",
+    "rank": "Ipò gbogbogbò",
+    "up": "O gòkè ní ipò {{n}}",
+    "down": "O sọ̀kalẹ̀ ní ipò {{n}}",
+    "same": "Ipò rẹ kò yí padà",
+    "entered": "O ti wọ inú ipò"
   }
 }

@@ -565,6 +565,8 @@
     "soundHint": "Kart, zər, pul və daş səsləri",
     "reduceMotion": "Animasiyaları azalt",
     "reduceMotionHint": "Köhnə telefonlarda daha axıcı",
+    "easyColors": "Asan seçilən rənglər",
+    "easyColorsHint": "Kart və daşlarda daha aydın rənglər, iri işarələr",
     "lightTheme": "Açıq tema",
     "lightThemeHint": "Varsayılan tünd mövzudur",
     "tips": "İpucları",
@@ -2364,7 +2366,8 @@
     "msg": {
       "turn": "{game}: növbə səndədir!",
       "invite": "{name} səni {game} masasına çağırır.",
-      "match": "{name} ({game}): oyunun başladı!"
+      "match": "{name} ({game}): oyunun başladı!",
+      "weekly": "Həftəlik xülasən hazırdır! Ən yaxşı oyunun: {game}"
     }
   },
   "sum": {
@@ -2390,5 +2393,50 @@
     "promote": "Piyonu yüksəltdin",
     "capture": "Rəqibdən aldığın fiqur: {{x}}",
     "wheelWin": "Bir turda qazandığın xal: {{n}}"
+  },
+  "replay": {
+    "watch": "Təkrara bax",
+    "title": "Oyunun təkrarı",
+    "matches": "Oyunlarım",
+    "empty": "Son 7 gündə bitən onlayn oyunun yoxdur.",
+    "keep": "Bitən onlayn oyunların təkrarı 7 gün saxlanılır.",
+    "gone": "Bu oyunun təkrarı artıq yoxdur.",
+    "play": "Oynat",
+    "pause": "Dayandır",
+    "prev": "Əvvəlki gediş",
+    "next": "Növbəti gediş",
+    "step": "Gediş {{n}} / {{of}}",
+    "speed": "Sürət",
+    "won": "Qazandın",
+    "lost": "Uduzdun"
+  },
+  "series": {
+    "label": "Seriya",
+    "single": "Tək oyun",
+    "of": "{{n}} oyun",
+    "match": "{{n}}. oyun / {{of}}",
+    "hint": "Dostunla oynayırsan, ümumi hesab görünür. Nəticə dəqiqləşəndə seriya bitir. Giriş çipi hər oyunda ayrıca alınır.",
+    "next": "Növbəti oyun",
+    "auto": "Növbəti oyun {{n}} san sonra",
+    "again": "Yeni seriya",
+    "won": "Seriyanı qazandın!",
+    "lost": "Seriyanı {{name}} qazandı",
+    "draw": "Seriya heç-heçə bitdi",
+    "waiting": "Dostun gözlənilir",
+    "inviteFriend": "Dostunu dəvət et",
+    "noFriends": "Dəvət etmək üçün əvvəlcə dost əlavə et.",
+    "ended": "Rəqibin davam etmədi, seriya bitdi."
+  },
+  "weekly": {
+    "title": "Həftəlik xülasən",
+    "played": "Oyun",
+    "won": "Qələbə",
+    "best": "Ən yaxşı oyunun",
+    "bestLine": "{{played}} oyunda {{won}} qələbə",
+    "rank": "Ümumi sıralama",
+    "up": "{{n}} pillə qalxdın",
+    "down": "{{n}} pillə düşdün",
+    "same": "Yerin dəyişmədi",
+    "entered": "Sıralamaya daxil oldun"
   }
 }

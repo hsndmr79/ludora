@@ -565,6 +565,8 @@
     "soundHint": "Kart, zar, pul ve taş sesleri",
     "reduceMotion": "Animasyonları azalt",
     "reduceMotionHint": "Eski telefonlarda daha akıcı",
+    "easyColors": "Kolay seçilen renkler",
+    "easyColorsHint": "Kart ve taşlarda daha belirgin renkler, iri işaretler",
     "lightTheme": "Açık tema",
     "lightThemeHint": "Varsayılan koyu temadır",
     "tips": "İpuçları",
@@ -2364,7 +2366,8 @@
     "msg": {
       "turn": "{game}: sıra sende!",
       "invite": "{name} seni {game} masasına çağırıyor.",
-      "match": "{name} ({game}): maçın başladı!"
+      "match": "{name} ({game}): maçın başladı!",
+      "weekly": "Haftalık özetin hazır! En iyi oyunun: {game}"
     }
   },
   "sum": {
@@ -2390,5 +2393,50 @@
     "promote": "Piyonunu terfi ettirdin",
     "capture": "Rakibinden aldığın taş: {{x}}",
     "wheelWin": "Tek turda kazandığın puan: {{n}}"
+  },
+  "replay": {
+    "watch": "Tekrarı izle",
+    "title": "Maç tekrarı",
+    "matches": "Maçlarım",
+    "empty": "Son 7 günde biten çevrimiçi maçın yok.",
+    "keep": "Biten çevrimiçi maçların tekrarı 7 gün saklanır.",
+    "gone": "Bu maçın tekrarı artık yok.",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "prev": "Önceki hamle",
+    "next": "Sonraki hamle",
+    "step": "Hamle {{n}} / {{of}}",
+    "speed": "Hız",
+    "won": "Kazandın",
+    "lost": "Kaybettin"
+  },
+  "series": {
+    "label": "Seri",
+    "single": "Tek maç",
+    "of": "{{n}} maç",
+    "match": "{{n}}. maç / {{of}}",
+    "hint": "Bir arkadaşınla oynarsın, toplam skor görünür. Sonuç kesinleşince seri biter. Giriş çipi her maçta ayrı alınır.",
+    "next": "Sıradaki maç",
+    "auto": "{{n}} sn sonra sıradaki maç",
+    "again": "Yeni seri",
+    "won": "Seriyi kazandın!",
+    "lost": "Seriyi {{name}} kazandı",
+    "draw": "Seri berabere bitti",
+    "waiting": "Arkadaşın bekleniyor",
+    "inviteFriend": "Arkadaşını davet et",
+    "noFriends": "Davet etmek için önce arkadaş ekle.",
+    "ended": "Rakibin devam etmedi, seri bitti."
+  },
+  "weekly": {
+    "title": "Haftalık özetin",
+    "played": "Maç",
+    "won": "Galibiyet",
+    "best": "En iyi oyunun",
+    "bestLine": "{{played}} maçta {{won}} galibiyet",
+    "rank": "Genel sıralama",
+    "up": "{{n}} sıra yükseldin",
+    "down": "{{n}} sıra düştün",
+    "same": "Sıran değişmedi",
+    "entered": "Sıralamaya girdin"
   }
 }

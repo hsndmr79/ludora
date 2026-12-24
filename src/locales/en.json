@@ -565,6 +565,8 @@
     "soundHint": "Card, dice, checker and tile sounds",
     "reduceMotion": "Reduce animations",
     "reduceMotionHint": "Smoother on older phones",
+    "easyColors": "Easy-to-tell colors",
+    "easyColorsHint": "Clearer colors and larger marks on cards and tiles",
     "lightTheme": "Light theme",
     "lightThemeHint": "Dark theme is the default",
     "tips": "Tips",
@@ -2364,7 +2366,8 @@
     "msg": {
       "turn": "{game}: it's your turn!",
       "invite": "{name} invites you to a {game} table.",
-      "match": "{name} ({game}): your match has started!"
+      "match": "{name} ({game}): your match has started!",
+      "weekly": "Your weekly summary is ready! Your best game: {game}"
     }
   },
   "sum": {
@@ -2390,5 +2393,50 @@
     "promote": "You promoted your pawn",
     "capture": "Piece you captured: {{x}}",
     "wheelWin": "Points won in one round: {{n}}"
+  },
+  "replay": {
+    "watch": "Watch replay",
+    "title": "Match replay",
+    "matches": "My matches",
+    "empty": "No online matches finished in the last 7 days.",
+    "keep": "Replays of finished online matches are kept for 7 days.",
+    "gone": "This replay is no longer available.",
+    "play": "Play",
+    "pause": "Pause",
+    "prev": "Previous move",
+    "next": "Next move",
+    "step": "Move {{n}} / {{of}}",
+    "speed": "Speed",
+    "won": "Won",
+    "lost": "Lost"
+  },
+  "series": {
+    "label": "Series",
+    "single": "Single match",
+    "of": "{{n}} matches",
+    "match": "Match {{n}} / {{of}}",
+    "hint": "Play against a friend and see the total score. The series ends once the result is certain. Entry chips are taken for each match.",
+    "next": "Next match",
+    "auto": "Next match in {{n}}s",
+    "again": "New series",
+    "won": "You won the series!",
+    "lost": "{{name}} won the series",
+    "draw": "The series ended in a draw",
+    "waiting": "Waiting for your friend",
+    "inviteFriend": "Invite a friend",
+    "noFriends": "Add a friend first to invite them.",
+    "ended": "Your opponent did not continue, the series is over."
+  },
+  "weekly": {
+    "title": "Your weekly summary",
+    "played": "Matches",
+    "won": "Wins",
+    "best": "Your best game",
+    "bestLine": "{{won}} wins in {{played}} matches",
+    "rank": "Overall ranking",
+    "up": "Up {{n}} places",
+    "down": "Down {{n}} places",
+    "same": "Your rank is unchanged",
+    "entered": "You entered the ranking"
   }
 }

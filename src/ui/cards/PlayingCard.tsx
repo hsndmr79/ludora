@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { isRed, type Card, type Rank, type Suit } from '../../games/cards';
-import { SuitGlyph } from './SuitIcon';
+import { useSettings } from '../../net/settings';
+import { suitColor, suitPath, SuitGlyph } from './SuitIcon';
 import { classicUrl, osmFaceUrl, useDeck } from './deck';
 
 /*
@@ -399,8 +400,10 @@ function CardBack({ className, title }: { className?: string; title?: string }) 
 /** 2.5D kart: SVG, her boyutta net. Genislik CSS ile verilir, oran 5:7. */
 export const PlayingCard = memo(function PlayingCard({ card, faceDown, className, title }: Props) {
   const deck = useDeck();
+  const { settings } = useSettings();
   if (faceDown || !card) return <CardBack className={className} title={title} />;
 
+  if (settings.easyColors) return <EasyCard card={card} className={className} title={title} />;
   if (deck === 'osmanli') return <OsmanliCard card={card} className={className} title={title} />;
 
   if (deck === 'classic') {
@@ -506,3 +509,24 @@ function OsmAce({ suit, color }: { suit: Suit; color: string }) {
     </g>
   );
 }
+
+/* ---------- Kolay secilen renkler ----------
+   Sade beyaz kart, iri sayi ve sembol; dort sembolun dort ayri rengi var. Eldeki ust uste kartlarda kose isareti okunur. */
+const EasyCard = memo(function EasyCard({ card, className, title }: { card: Card; className?: string; title?: string }) {
+  const style = { fill: suitColor(card.suit) };
+  const corner = (
+    <g style={style}>
+      <text x="17" y="32" textAnchor="middle" fontSize="34" fontWeight="900" fontFamily="'Segoe UI', system-ui, Roboto, Arial, sans-serif" letterSpacing={card.rank === '10' ? -4 : 0}>
+        {card.rank}
+      </text>
+      <path d={suitPath(card.suit)} transform="translate(6 38) scale(0.22)" />
+    </g>
+  );
+  return (
+    <svg className={`pcard ${className ?? ''}`} viewBox="0 0 100 140" role="img" aria-label={title ?? `${card.rank}${card.suit}`}>
+      <rect x="0.75" y="0.75" width="98.5" height="138.5" rx="9" fill="#FFFFFF" stroke="#8C8576" strokeWidth="1.2" />
+      <path d={suitPath(card.suit)} style={style} transform="translate(37 62) scale(0.52)" />
+      {corner}
+    </svg>
+  );
+});

@@ -565,6 +565,8 @@
     "soundHint": "Suara kartu, dadu, catur, dan ubin",
     "reduceMotion": "Kurangi animasi",
     "reduceMotionHint": "Lebih mulus di ponsel lama",
+    "easyColors": "Warna yang mudah dibedakan",
+    "easyColorsHint": "Warna lebih jelas dan tanda lebih besar pada kartu dan batu",
     "lightTheme": "Tema terang",
     "lightThemeHint": "Tema gelap adalah bawaan",
     "tips": "Tips",
@@ -2364,7 +2366,8 @@
     "msg": {
       "turn": "{game}: giliranmu!",
       "invite": "{name} mengundangmu ke meja {game}.",
-      "match": "{name} ({game}): pertandinganmu dimulai!"
+      "match": "{name} ({game}): pertandinganmu dimulai!",
+      "weekly": "Ringkasan mingguanmu siap! Permainan terbaikmu: {game}"
     }
   },
   "sum": {
@@ -2390,5 +2393,50 @@
     "promote": "Pionmu naik pangkat",
     "capture": "Buah yang kamu ambil: {{x}}",
     "wheelWin": "Poin dalam satu putaran: {{n}}"
+  },
+  "replay": {
+    "watch": "Tonton ulang",
+    "title": "Tayangan ulang pertandingan",
+    "matches": "Pertandinganku",
+    "empty": "Tidak ada pertandingan online yang selesai dalam 7 hari terakhir.",
+    "keep": "Tayangan ulang pertandingan online disimpan selama 7 hari.",
+    "gone": "Tayangan ulang ini sudah tidak tersedia.",
+    "play": "Putar",
+    "pause": "Jeda",
+    "prev": "Langkah sebelumnya",
+    "next": "Langkah berikutnya",
+    "step": "Langkah {{n}} / {{of}}",
+    "speed": "Kecepatan",
+    "won": "Menang",
+    "lost": "Kalah"
+  },
+  "series": {
+    "label": "Seri laga",
+    "single": "Satu pertandingan",
+    "of": "{{n}} pertandingan",
+    "match": "Pertandingan {{n}} / {{of}}",
+    "hint": "Kamu bermain melawan teman dan skor total terlihat. Seri laga selesai begitu hasilnya pasti. Chip masuk diambil di tiap pertandingan.",
+    "next": "Pertandingan berikutnya",
+    "auto": "Pertandingan berikutnya dalam {{n}} dtk",
+    "again": "Seri laga baru",
+    "won": "Kamu memenangkan seri laga!",
+    "lost": "{{name}} memenangkan seri laga",
+    "draw": "Seri laga berakhir imbang",
+    "waiting": "Menunggu temanmu",
+    "inviteFriend": "Undang teman",
+    "noFriends": "Tambahkan teman dulu untuk mengundangnya.",
+    "ended": "Lawanmu tidak melanjutkan, seri laga selesai."
+  },
+  "weekly": {
+    "title": "Ringkasan mingguanmu",
+    "played": "Pertandingan",
+    "won": "Kemenangan",
+    "best": "Permainan terbaikmu",
+    "bestLine": "{{won}} menang dari {{played}} pertandingan",
+    "rank": "Peringkat umum",
+    "up": "Naik {{n}} peringkat",
+    "down": "Turun {{n}} peringkat",
+    "same": "Peringkatmu tetap",
+    "entered": "Kamu masuk peringkat"
   }
 }

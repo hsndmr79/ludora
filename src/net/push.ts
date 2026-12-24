@@ -37,7 +37,7 @@ export function pushState(): PushState {
 
 /** Bildirim yazilari oyuncunun dilinde; sunucu {name} ve {game} yerlerini doldurur. */
 const texts = () => ({
-  t: Object.fromEntries((['turn', 'invite', 'match'] as const).map((k) => [k, i18n.t(`push.msg.${k}`)])),
+  t: Object.fromEntries((['turn', 'invite', 'match', 'weekly'] as const).map((k) => [k, i18n.t(`push.msg.${k}`)])),
   g: Object.fromEntries(GAMES.map((g) => [g, i18n.t(`games.${g}.name`)])),
 });
 

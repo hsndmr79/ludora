@@ -4,7 +4,8 @@
 import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Card } from '../cards';
+import type { Card, Suit } from '../cards';
+import { suitColor } from '../../ui/cards/SuitIcon';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
 import { preloadClassic } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
@@ -78,7 +79,7 @@ function MiniHand({ cards, k }: { cards: string; k: number }) {
       {cards.split(' ').map((c, i) => {
         const suit = c.slice(-1);
         return (
-          <i key={c} className={`${suit === 'H' || suit === 'D' ? 'is-red' : ''} ${i < k ? '' : 'is-rest'}`}>
+          <i key={c} className={i < k ? '' : 'is-rest'} style={{ color: suitColor(suit as Suit) }}>
             {c.slice(0, -1)}
             {SUIT_SIGN[suit]}
           </i>

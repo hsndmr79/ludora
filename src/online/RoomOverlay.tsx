@@ -11,6 +11,7 @@ import { ChatPanel } from '../social/ChatPanel';
 import { giftOf } from '../server/catalog';
 import { play } from '../ui/sfx';
 import { SpectatorToggle } from './SpectatorToggle';
+import { SeriesBadge } from './SeriesScore';
 import { QuickReact } from './QuickReact';
 import { Modal } from '../ui/Modal';
 import { GiftIcon } from '../ui/GiftIcon';
@@ -101,6 +102,7 @@ export function RoomOverlay({ live, roomId, spectator }: { live: RoomLive & { pi
           <Emo e="👀" /> {live.watchHand ? t('spec.watchingHand') : t('spec.watching')}
         </div>
       )}
+      {live.room?.series && <SeriesBadge game={live.room.game} series={live.room.series} seats={live.seats} me={live.mySeat ?? 0} />}
       {sponsor?.name && (
         <div className="sponsorbadge">
           {sponsor.logo?.startsWith('http') ? <img src={sponsor.logo} alt="" width={18} height={18} /> : <span>{sponsor.logo || '★'}</span>} {sponsor.name}

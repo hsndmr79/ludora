@@ -1,6 +1,11 @@
 :root {
   /* Ludora renkleri (Pi'nin mor-altin renkleri KULLANILMAZ) */
   --felt: #1f7a64;
+  /* Kart sembolleri */
+  --suit-S: #1b2228;
+  --suit-C: #1b2228;
+  --suit-H: #d0342a;
+  --suit-D: #d0342a;
   --felt-dark: #0d3b34;
   --night: #0a2823;
   --cream: #f6ebd9;

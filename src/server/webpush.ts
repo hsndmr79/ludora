@@ -76,7 +76,7 @@ export function isPushEndpoint(raw: unknown): raw is string {
 }
 
 /** Bildirim yazilari: istemci kendi dilinde gonderir ({name}, {game} yer tutuculari), sunucu doldurur. */
-export const PUSH_TEXTS = ['turn', 'invite', 'match'] as const;
+export const PUSH_TEXTS = ['turn', 'invite', 'match', 'weekly'] as const;
 export type PushKind = (typeof PUSH_TEXTS)[number];
 export function cleanPushTexts(raw: unknown): { t: Partial<Record<PushKind, string>>; g: Record<string, string> } {
   const r = (raw ?? {}) as { t?: Record<string, unknown>; g?: Record<string, unknown> };

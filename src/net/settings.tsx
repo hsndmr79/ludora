@@ -11,6 +11,8 @@ export interface Settings {
   tips: boolean;
   globalBanners: boolean;
   pranks: boolean;
+  /** Kart ve taslarda kolay secilen renkler. */
+  easyColors: boolean;
 }
 const DEFAULTS: Settings = {
   sound: true,
@@ -19,6 +21,7 @@ const DEFAULTS: Settings = {
   tips: true,
   globalBanners: true,
   pranks: true,
+  easyColors: false,
 };
 const KEY = 'ludora.settings';
 
@@ -46,6 +49,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const el = document.documentElement;
     el.classList.toggle('reduce-motion', settings.reduceMotion);
     el.classList.toggle('theme-light', settings.lightTheme);
+    el.classList.toggle('easy-colors', settings.easyColors);
     setSoundEnabled(settings.sound);
     try {
       localStorage.setItem(KEY, JSON.stringify(settings));
