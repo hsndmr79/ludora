@@ -32,11 +32,22 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
 
   useEffect(() => {
     if (!onlineAvailable) return;
-    if (tab === 'earn') callGame<typeof ads>('adStatus', {}).then(setAds).catch(() => {});
-    if (tab === 'history') callGame<{ list: any[] }>('purchases', {}).then((r) => setHist(r.list)).catch(() => setHist([]));
+    if (tab === 'earn')
+      callGame<typeof ads>('adStatus', {})
+        .then(setAds)
+        .catch(() => {});
+    if (tab === 'history')
+      callGame<{ list: any[] }>('purchases', {})
+        .then((r) => setHist(r.list))
+        .catch(() => setHist([]));
   }, [tab]);
 
-  if (!onlineAvailable || !p) return <main className="home"><p className="home__note">{t('online.unavailable')}</p></main>;
+  if (!onlineAvailable || !p)
+    return (
+      <main className="home">
+        <p className="home__note">{t('online.unavailable')}</p>
+      </main>
+    );
 
   const run = async (fn: () => Promise<any>, ok: string) => {
     setBusy(true);
@@ -80,13 +91,18 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
                 className={`pack pack--${pk.id}`}
                 disabled={busy || !prof?.flags?.piPayments}
                 onClick={() =>
-                  run(async () => {
-                    const r = await buyGemPack(pk, t('shop.memo', { n: pk.gems }));
-                    if (r === 'cancelled') throw new Error('cancelled');
-                  }, t('shop.gemsAdded', { n: pk.gems }))
+                  run(
+                    async () => {
+                      const r = await buyGemPack(pk, t('shop.memo', { n: pk.gems }));
+                      if (r === 'cancelled') throw new Error('cancelled');
+                    },
+                    t('shop.gemsAdded', { n: pk.gems }),
+                  )
                 }
               >
-                <span className="pack__gems"><GIcon name="gem" /> {pk.gems}</span>
+                <span className="pack__gems">
+                  <GIcon name="gem" /> {pk.gems}
+                </span>
                 <span className="pack__name">{t(`shop.pack.${pk.id}`)}</span>
                 <strong className="pack__price">{pk.pi} Pi</strong>
               </button>
@@ -97,24 +113,30 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
       )}
 
       {tab === 'vip' && (
-        <section className="lobby__card">
-          {p.vip ? <p className="okmsg">{t('shop.vipActive', { n: vipLeft })}</p> : <p>{t('shop.vipPitch')}</p>}
-          <ul className="vipperks">
-            {['daily', 'badge', 'salon', 'cosmetic', 'task'].map((k) => (
-              <li key={k}>✓ {t(`shop.vipPerk.${k}`)}</li>
-            ))}
-          </ul>
-          <p className="field__hint">{t('shop.vipFair')}</p>
-          <div className="packs">
-            {cfg.shop.vipPlans.map((pl) => (
-              <button key={pl.id} className="pack" disabled={busy || p.gems < pl.gems} onClick={() => run(() => callGame('buyVip', { plan: pl.id }), t('shop.vipBought'))}>
-                <span className="pack__gems">VIP</span>
-                <span className="pack__name">{t(`shop.vipPlan.${pl.id}`)}</span>
-                <strong className="pack__price"><GIcon name="gem" /> {pl.gems}</strong>
-              </button>
-            ))}
+        <section className="lobby__card shop__vip">
+          <div>
+            {p.vip ? <p className="okmsg">{t('shop.vipActive', { n: vipLeft })}</p> : <p>{t('shop.vipPitch')}</p>}
+            <ul className="vipperks">
+              {['daily', 'badge', 'salon', 'cosmetic', 'task'].map((k) => (
+                <li key={k}>✓ {t(`shop.vipPerk.${k}`)}</li>
+              ))}
+            </ul>
+            <p className="field__hint">{t('shop.vipFair')}</p>
           </div>
-          <p className="field__hint">{t('shop.noAutoRenew')}</p>
+          <div>
+            <div className="packs">
+              {cfg.shop.vipPlans.map((pl) => (
+                <button key={pl.id} className="pack" disabled={busy || p.gems < pl.gems} onClick={() => run(() => callGame('buyVip', { plan: pl.id }), t('shop.vipBought'))}>
+                  <span className="pack__gems">VIP</span>
+                  <span className="pack__name">{t(`shop.vipPlan.${pl.id}`)}</span>
+                  <strong className="pack__price">
+                    <GIcon name="gem" /> {pl.gems}
+                  </strong>
+                </button>
+              ))}
+            </div>
+            <p className="field__hint">{t('shop.noAutoRenew')}</p>
+          </div>
         </section>
       )}
 
@@ -242,5 +264,9 @@ function ItemPreview({ id, avatar }: { id: string; avatar: string }) {
   if (slot === 'table') return <span className={`prev prev--table prev--${name}`} />;
   if (slot === 'back') return <span className={`prev prev--back prev--back-${name}`} />;
   if (slot === 'tile') return <span className={`prev prev--tile prev--tile-${name}`}>7</span>;
-  return <span className="prev prev--emoji"><EmojiText text={name === 'fun' ? '🤪😜🥳' : name === 'food' ? '🍩🍓🍔' : '⚽🏀🎾'} /></span>;
+  return (
+    <span className="prev prev--emoji">
+      <EmojiText text={name === 'fun' ? '🤪😜🥳' : name === 'food' ? '🍩🍓🍔' : '⚽🏀🎾'} />
+    </span>
+  );
 }

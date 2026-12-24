@@ -342,18 +342,44 @@ body {
   width: min(440px, 100%);
   max-height: calc(100dvh - 32px);
   overflow: auto;
-  padding: 20px 18px 18px;
+  /* Yapisan baslik/dugme seridi pencere kenarina otursun diye ic bosluk degiskende */
+  --mp-t: 20px;
+  --mp-b: 18px;
+  padding: var(--mp-t) 18px var(--mp-b);
   border-radius: 20px;
   background: linear-gradient(180deg, #164f43, #0d3b34);
   border: 1px solid rgba(246, 235, 217, 0.14);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   animation: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/* Baslik ve carpi, uzun pencere kayarken ustte kalir */
+.modal__head {
+  position: sticky;
+  top: calc(-1 * var(--mp-t));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: calc(-1 * var(--mp-t)) -18px 6px;
+  padding: 14px 18px 8px;
+  background: #164f43;
+}
 .modal__title {
-  margin: 0 0 14px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   font-size: 20px;
 }
-.modal__title:empty { display: none; }
+.modal__x { flex: none; }
+/* Son dugmeler (Vazgec / Kaydet) kaydirmadan gorunur */
+.modal__box > .modal__actions {
+  position: sticky;
+  bottom: calc(-1 * var(--mp-b));
+  z-index: 3;
+  margin: 10px -18px calc(-1 * var(--mp-b));
+  padding: 10px 18px 16px;
+  background: #0d3b34;
+}
 .modal__actions {
   display: flex;
   gap: 10px;
@@ -907,8 +933,6 @@ body {
   animation: rise 300ms ease;
 }
 .daily .dailygot { margin-top: 10px; }
-.daily__close { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 1; }
-.modal__box:has(> .daily) { position: relative; }
 .dailygot strong {
   font-size: 20px;
   color: #ffe39a;

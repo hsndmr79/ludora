@@ -61,9 +61,10 @@ function PlayerCard({ userId, roomId, context, onClose, onMessage }: { userId: s
   if (gift && card) return <GiftMenu to={{ id: card.id, name: card.name }} roomId={roomId} onClose={() => setGift(false)} />;
 
   return (
-    <Modal title={card?.name ?? t('online.loading')} onClose={onClose}>
+    <Modal title={card?.name ?? t('online.loading')} onClose={onClose} wide>
       {card && (
         <div className="personcard">
+          <div className="personcard__main">
           <div className="pcard__top">
             <UserAvatar avatar={card.avatar} photoUrl={card.photoUrl} size={84} />
             <div className="pcard__meta">
@@ -99,49 +100,6 @@ function PlayerCard({ userId, roomId, context, onClose, onMessage }: { userId: s
               )}
             </div>
           </div>
-
-          {!card.limited && (
-            <table className="pcard__stats">
-              <thead>
-                <tr>
-                  <th />
-                  <th>{t('card.won')}</th>
-                  <th>{t('card.lost')}</th>
-                  <th>%</th>
-                </tr>
-              </thead>
-              <tbody>
-                {GAMES.map((g) => {
-                  const s = card.stats?.[g] ?? { played: 0, won: 0 };
-                  const lost = s.played - s.won;
-                  return (
-                    <tr key={g}>
-                      <td>
-                        <TitleBadge game={g} wins={s.won} size={22} /> {t(`games.${g}.name`)}
-                        <small> · {t(`title.${titleFor(s.won).id}`)}</small>
-                      </td>
-                      <td>{s.won}</td>
-                      <td>{lost}</td>
-                      <td>{s.played ? Math.round((s.won / s.played) * 100) : 0}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-
-          {!!card.topGifts?.length && (
-            <div className="pcard__gifts">
-              <span className="field__label">{t('card.topGifts')}</span>
-              <div>
-                {card.topGifts.map(([g, n]) => (
-                  <span key={g} className="giftcount">
-                    {t(`gift.${g}`, { defaultValue: g })} ×{n}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
 
           {msg && <p className="okmsg">{msg}</p>}
 
@@ -198,6 +156,52 @@ function PlayerCard({ userId, roomId, context, onClose, onMessage }: { userId: s
             <button className="linkbtn linkbtn--danger" onClick={() => setReport(true)}>
               {t('card.report')}
             </button>
+          </div>
+          </div>
+
+          <div className="personcard__side">
+          {!card.limited && (
+            <table className="pcard__stats">
+              <thead>
+                <tr>
+                  <th />
+                  <th>{t('card.won')}</th>
+                  <th>{t('card.lost')}</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+              <tbody>
+                {GAMES.map((g) => {
+                  const s = card.stats?.[g] ?? { played: 0, won: 0 };
+                  const lost = s.played - s.won;
+                  return (
+                    <tr key={g}>
+                      <td>
+                        <TitleBadge game={g} wins={s.won} size={22} /> {t(`games.${g}.name`)}
+                        <small> · {t(`title.${titleFor(s.won).id}`)}</small>
+                      </td>
+                      <td>{s.won}</td>
+                      <td>{lost}</td>
+                      <td>{s.played ? Math.round((s.won / s.played) * 100) : 0}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+
+          {!!card.topGifts?.length && (
+            <div className="pcard__gifts">
+              <span className="field__label">{t('card.topGifts')}</span>
+              <div>
+                {card.topGifts.map(([g, n]) => (
+                  <span key={g} className="giftcount">
+                    {t(`gift.${g}`, { defaultValue: g })} ×{n}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           </div>
         </div>
       )}

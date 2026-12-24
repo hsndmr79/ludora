@@ -32,7 +32,6 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal title={t('daily.title')} onClose={onClose}>
-      <button className="iconbtn iconbtn--sm daily__close" onClick={onClose} aria-label={t('common.close')}>✕</button>
       <div className="daily">
         <div className="dailygrid">
           {Array.from({ length: n }, (_, i) => {
