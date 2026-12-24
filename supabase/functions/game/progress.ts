@@ -34,26 +34,45 @@ function addItems(p: any, items: string[], days?: number) {
   return inv;
 }
 
-/** Gunluk gorevleri (oyuncunun yerel gunune gore) getirir; gun degistiyse yenisini olusturur. */
-export function currentTasks(p: any) {
+/** Gunluk gorevleri (oyuncunun yerel gunune gore) getirir; gun degistiyse yenisini olusturur.
+ *  Elmas satisi kapaliyken elmas isteyen "hediye gonder" gorevi verilmez. */
+export function currentTasks(p: any, cfg: any) {
   const today = localDate(Date.now(), p.tz ?? 0);
   const t = p.tasks;
   if (t && t.date === today && Array.isArray(t.ids)) return t;
-  return tasksFor(today, p.id, isVip(p));
+  return tasksFor(today, p.id, isVip(p), cfg.flags.piPayments ? [] : ['gift1']);
+}
+
+/**
+ * Gorevleri kilitli kaydeder: okudugum gorevler bu arada degistiyse (odul alindi, baska oyun bitti)
+ * yeniden okuyup tekrar dener. change null donerse yazilmaz. Kaydedilen gorevleri dondurur.
+ */
+async function saveTasks(userId: string, change: (t: any) => any | null) {
+  const cfg = await getConfig();
+  for (let i = 0; i < 8; i++) {
+    const { data: p } = await admin.from('profiles').select('id,tz,tasks,vip_until').eq('id', userId).single();
+    if (!p) return null;
+    const next = change(currentTasks(p, cfg));
+    if (!next) return null;
+    let q = admin.from('profiles').update({ tasks: next }).eq('id', userId);
+    q = p.tasks ? q.eq('tasks', JSON.stringify(p.tasks)) : q.is('tasks', null);
+    const { data: ok } = await q.select('id');
+    if (ok?.length) return next;
+  }
+  throw new HttpError(409, 'retry');
 }
 
 /** Oyuncunun bir olayla ilerlemesi (gorev + basarim sayaci). Profil satirini gunceller. */
 export async function bumpProgress(userId: string, events: { on: string; game?: string; n?: number }[], achDelta: Record<string, number> = {}) {
   const { data: p } = await admin.from('profiles').select('*').eq('id', userId).single();
   if (!p) return;
-  let tasks = currentTasks(p);
-  for (const ev of events) tasks = advanceTasks(tasks, ev);
+  await saveTasks(userId, (t) => events.reduce((a, ev) => advanceTasks(a, ev), t));
   const stats = { ...(p.stats ?? {}) };
   const before = { ...(stats.ach ?? {}) };
   const ach = { ...before };
   for (const [k, v] of Object.entries(achDelta)) ach[k] = (ach[k] ?? 0) + (v as number);
   stats.ach = ach;
-  await admin.from('profiles').update({ tasks, stats }).eq('id', userId);
+  await admin.from('profiles').update({ stats }).eq('id', userId);
   await grantAchievements(userId, before, ach, p);
 }
 
@@ -73,13 +92,19 @@ async function grantAchievements(userId: string, before: any, after: any, p: any
  * Bir oyuncunun oyun sonucu. humans: masadaki gercek oyuncu sayisi.
  * Bot masalarinda galibiyet unvan ve sezon puanina SAYILMAZ (istatistikte ayri tutulur).
  */
-export async function settlePlayer(o: { userId: string; game: string; salon: string; win: boolean; humans: number; opponents: string[]; tally: Record<string, number>; roomId: string; stake: number }) {
+export async function settlePlayer(o: { userId: string; game: string; salon: string; win: boolean; humans: number; opponents: string[]; tally: Record<string, number>; roomId: string; stake: number; left?: boolean }) {
   const cfg = await getConfig();
   const { data: p } = await admin.from('profiles').select('*').eq('id', o.userId).single();
   if (!p) return;
   const stats = structuredClone(p.stats ?? {});
   const g = { played: 0, won: 0, tw: 0, bw: 0, ...(stats[o.game] ?? {}) };
   g.played++;
+  if (o.left) {
+    // Oyunu birakan: kayip yazilir ama XP, gorev, basarim ve davet ilerlemesi verilmez
+    await admin.from('profiles').update({ stats: { ...stats, [o.game]: g } }).eq('id', o.userId);
+    await track(o.userId, 'game_end', { win: false, left: true, salon: o.salon, humans: o.humans, stake: o.stake }, o.game);
+    return;
+  }
   let counts = false;
   if (o.win) {
     g.won++;
@@ -114,14 +139,16 @@ export async function settlePlayer(o: { userId: string; game: string; salon: str
   }
   stats.ach = ach;
   // Gunluk gorevler
-  let tasks = currentTasks(p);
-  tasks = advanceTasks(tasks, { on: 'play', game: o.game });
-  if (o.win) tasks = advanceTasks(tasks, { on: 'win', game: o.game });
-  for (const [k, v] of Object.entries(o.tally)) tasks = advanceTasks(tasks, { on: k, game: o.game, n: v });
+  await saveTasks(o.userId, (t) => {
+    let n = advanceTasks(t, { on: 'play', game: o.game });
+    if (o.win) n = advanceTasks(n, { on: 'win', game: o.game });
+    for (const [k, v] of Object.entries(o.tally)) n = advanceTasks(n, { on: k, game: o.game, n: v });
+    return n;
+  }).catch((e) => console.error('tasks', e));
 
   const xp = (p.xp ?? 0) + cfg.economy.xpPlay + (o.win ? cfg.economy.xpWin : 0);
   const lvBefore = levelOf(p.xp ?? 0).level;
-  await admin.from('profiles').update({ stats, tasks, xp, fair_play: Math.min(100, (p.fair_play ?? 100) + 1) }).eq('id', o.userId);
+  await admin.from('profiles').update({ stats, xp, fair_play: Math.min(100, (p.fair_play ?? 100) + 1) }).eq('id', o.userId);
 
   if (o.win) await track(o.userId, 'win', { opp: o.opponents, room: o.roomId, counts }, o.game);
   await track(o.userId, 'game_end', { win: o.win, salon: o.salon, humans: o.humans, stake: o.stake }, o.game);
@@ -204,30 +231,27 @@ export async function closeSeasonIfNeeded() {
 
 export const PROGRESS_OPS: Record<string, (user: any, p: any, body: any) => Promise<unknown>> = {
   async tasks(user, p) {
-    const t = currentTasks(p);
-    if (!p.tasks || p.tasks.date !== t.date) await admin.from('profiles').update({ tasks: t }).eq('id', user.id);
+    let t = currentTasks(p, await getConfig());
+    if (!p.tasks || p.tasks.date !== t.date) t = (await saveTasks(user.id, (x) => x)) ?? t;
     return { tasks: t, defs: t.ids.map((id) => TASK_POOL.find((d) => d.id === id)), bonusGems: TASKS_ALL_BONUS_GEMS };
   },
 
-  async claimTask(user, p, body) {
-    const t = currentTasks(p);
+  async claimTask(user, _p, body) {
     const i = Number(body.index);
-    const def = TASK_POOL.find((d) => d.id === t.ids[i]);
-    if (!def) throw new HttpError(400, 'task');
-    if (t.claimed[i]) throw new HttpError(409, 'task:claimed');
-    if (t.progress[i] < def.goal) throw new HttpError(409, 'task:notdone');
-    const claimed = t.claimed.slice();
-    claimed[i] = true;
-    const next = { ...t, claimed };
+    let def = null;
     let bonus = 0;
-    if (claimed.every(Boolean) && !t.bonus) {
-      next.bonus = true;
-      bonus = TASKS_ALL_BONUS_GEMS;
-    }
-    const { data: ok } = await admin.from('profiles').update({ tasks: next }).eq('id', user.id).eq('tasks->>date', t.date).select('id');
-    if (!ok?.length && p.tasks?.date === t.date) throw new HttpError(409, 'retry');
-    if (!ok?.length) await admin.from('profiles').update({ tasks: next }).eq('id', user.id);
-    await admin.rpc('wallet_apply', { p_user: user.id, p_chips: def.chips, p_gems: bonus, p_reason: 'task', p_ref: `${t.date}:${def.id}` });
+    // Kilitli kayit: ayni odul ayni anda kac kez istenirse istensin bir kez verilir
+    const next = await saveTasks(user.id, (t) => {
+      def = TASK_POOL.find((d) => d.id === t.ids[i]);
+      if (!def) throw new HttpError(400, 'task');
+      if (t.claimed[i]) throw new HttpError(409, 'task:claimed');
+      if (t.progress[i] < def.goal) throw new HttpError(409, 'task:notdone');
+      const claimed = t.claimed.map((c, j) => c || j === i);
+      const all = claimed.every(Boolean) && !t.bonus;
+      bonus = all ? TASKS_ALL_BONUS_GEMS : 0;
+      return { ...t, claimed, bonus: t.bonus || all };
+    });
+    await admin.rpc('wallet_apply', { p_user: user.id, p_chips: def.chips, p_gems: bonus, p_reason: 'task', p_ref: `${next.date}:${def.id}` });
     const { data: fresh } = await admin.from('profiles').select('*').eq('id', user.id).single();
     return { tasks: next, chips: def.chips, gems: bonus, profile: profileOut(fresh) };
   },
