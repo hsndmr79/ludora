@@ -504,7 +504,7 @@
     "usta": "Master",
     "vip": "VIP",
     "createNote": "Ruang {{salon}}: masuk {{stake}} chip, dipotong saat permainan dimulai.",
-    "potInfo": "Masuk {{stake}} chip · Pemenang mendapat {{pot}} chip (10% untuk rumah)",
+    "potInfo": "Masuk {{stake}} chip · Pemenang mendapat {{pot}} chip (biaya meja 10%)",
     "won": "Kamu menang! +{{n}} chip",
     "lost": "Belum beruntung · −{{n}} chip",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} permata ditambahkan ke akunmu!",
     "noGems": "Permata tidak cukup.",
     "owned": "Kamu sudah memiliki ini.",
-    "vipPitch": "Dengan VIP: lebih banyak chip setiap hari, nama berkilau, dan kosmetik bulanan spesial!",
+    "vipPitch": "Dengan VIP: nama berkilau, lencana VIP, dan kosmetik bulanan spesial!",
     "vipActive": "VIP kamu aktif · sisa {{n}} hari",
     "vipPerk": {
       "daily": "Hadiah login harian 3.000, bukan 1.000 chip",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Apa keuntungan VIP?",
-      "a": "Hadiah login harian 3.000 chip, lencana VIP dan nama berkilau, masuk ruang VIP tanpa syarat level, kosmetik spesial bulanan, dan tugas harian keempat. Tidak ada keunggulan dalam game."
+      "a": "Lencana VIP dan nama berkilau, masuk ruang VIP tanpa syarat level, dan kosmetik spesial bulanan. VIP tidak memberi chip tambahan maupun keunggulan dalam game."
     },
     "calendar": {
       "q": "Bagaimana cara kerja kalender login bulanan?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} hari tersisa di musim ini",
     "got": "Hadiah diklaim!",
     "noGems": "钻石 tidak cukup.",
-    "legal": "Tiket Musim hanya memberikan cip, permata, dan kosmetik dalam game. Ini tidak memiliki nilai uang sungguhan, Pi, atau kripto dan tidak dapat dikonversi ke Pi atau ditransfer. Emas dibuka dengan permata, berakhir dengan musim, dan permata yang dihabiskan tidak dapat dikembalikan. Hadiah yang tidak diklaim kedaluwarsa pada akhir musim.",
+    "legal": "Tiket Musim hanya memberikan cip, permata, dan kosmetik dalam game. Ini tidak memiliki nilai uang sungguhan, Pi, atau kripto dan tidak dapat dikonversi ke Pi atau ditransfer. Jalur Emas tidak memberikan chip. Emas dibuka dengan permata, berakhir dengan musim, dan permata yang dihabiskan tidak dapat dikembalikan. Hadiah yang tidak diklaim kedaluwarsa pada akhir musim.",
     "item": "Item: {{name}}",
     "open": "Tiket Musim"
   },

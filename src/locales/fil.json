@@ -504,7 +504,7 @@
     "usta": "Bihasa",
     "vip": "VIP",
     "createNote": "Silid {{salon}}: entry {{stake}} chips, ibabawas sa simula ng laro.",
-    "potInfo": "Entry {{stake}} chips · Makukuha ng panalo ang {{pot}} chips (10% sa bahay)",
+    "potInfo": "Entry {{stake}} chips · Makukuha ng panalo ang {{pot}} chips (10% bayad sa mesa)",
     "won": "Nanalo ka! +{{n}} chips",
     "lost": "Hindi ngayon · −{{n}} chips",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "Idinagdag ang {{n}} gems sa iyong account!",
     "noGems": "Kulang ang iyong gems.",
     "owned": "Mayroon ka na nito.",
-    "vipPitch": "Sa VIP: mas maraming chips araw-araw, makinang na pangalan at espesyal na buwanang cosmetic!",
+    "vipPitch": "Sa VIP: makinang na pangalan, VIP badge at espesyal na buwanang cosmetic!",
     "vipActive": "Aktibo ang iyong VIP · {{n}} na araw na lang ang natitira",
     "vipPerk": {
       "daily": "Pang-araw-araw na gantimpala sa pag-login na 3,000 sa halip na 1,000 chips",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Ano ang ibinibigay sa akin ng VIP?",
-      "a": "Isang 3,000-çip na pang-araw-araw na login reward, VIP badge at kumikinang na pangalan, pagpasok sa VIP room nang walang kinakailangang antas, buwanang espesyal na kosmetiko at ikaapat na araw-araw na misyon. Walang kalamangan sa laro."
+      "a": "VIP badge at kumikinang na pangalan, pagpasok sa VIP room nang walang kinakailangang antas at buwanang espesyal na kosmetiko. Walang dagdag na chips at walang kalamangan sa laro ang VIP."
     },
     "calendar": {
       "q": "Paano gumagana ang buwanang login calendar?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} na araw na lang ang natitira sa season",
     "got": "Nakuha na ang gantimpala!",
     "noGems": "Kulangkulang ang mga elmas mo.",
-    "legal": "Ang Pass ng Season ay nagbibigay lamang ng mga in-game na chip, elmas, at kosmetiko. Wala itong halaga sa totoong pera, Pi, o crypto at hindi maaaring palitan sa Pi o ilipat. Ang Ginto ay ina-unlock gamit ang mga elmas, nagtatapos sa pagtatapos ng season, at ang mga nagastos na elmas ay hindi ibinabalik. Ang mga hindi nakuhang gantimpala ay mag-e-expire sa pagtatapos ng season.",
+    "legal": "Ang Pass ng Season ay nagbibigay lamang ng mga in-game na chip, elmas, at kosmetiko. Wala itong halaga sa totoong pera, Pi, o crypto at hindi maaaring palitan sa Pi o ilipat. Hindi nagbibigay ng chips ang Ginto. Ang Ginto ay ina-unlock gamit ang mga elmas, nagtatapos sa pagtatapos ng season, at ang mga nagastos na elmas ay hindi ibinabalik. Ang mga hindi nakuhang gantimpala ay mag-e-expire sa pagtatapos ng season.",
     "item": "Bagay: {{name}}",
     "open": "Pass ng Season"
   },

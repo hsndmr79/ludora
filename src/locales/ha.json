@@ -504,7 +504,7 @@
     "usta": "Gwani",
     "vip": "VIP",
     "createNote": "Ɗakin {{salon}}: shiga chip {{stake}}, ana cirewa idan wasa ya fara.",
-    "potInfo": "Shiga chip {{stake}} · Wanda ya ci yana samun chip {{pot}} (10% na gida)",
+    "potInfo": "Shiga chip {{stake}} · Wanda ya ci yana samun chip {{pot}} (kuɗin tebur 10%)",
     "won": "Ka ci! Chip +{{n}}",
     "lost": "Ba wannan karon ba · chip −{{n}}",
     "xp": "XP +{{n}}",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "An ƙara lu'u-lu'u {{n}} a asusunka!",
     "noGems": "Ba ka da isasshen lu'u-lu'u.",
     "owned": "Ka riga ka mallaki wannan.",
-    "vipPitch": "Tare da VIP: ƙarin chips kowace rana, suna mai walƙiya da kayan ado na musamman na kowane wata!",
+    "vipPitch": "Tare da VIP: suna mai walƙiya, alamar VIP da kayan ado na musamman na kowane wata!",
     "vipActive": "Matsayin VIP ɗinka yana aiki · Sauran kwanaki {{n}}",
     "vipPerk": {
       "daily": "Ladan shiga na yau da kullum chips 3,000 maimakon 1,000",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Menene VIP ke ba ni?",
-      "a": "Lada na shiga kullum na chips 3,000, alamar VIP da suna mai sheki, shiga dakin VIP ba tare da buƙatar matakin ba, kayan kwalliya na musamman na wata-wata da aiki na huɗu na yau da kullum. Babu wani amfani a cikin wasa."
+      "a": "Alamar VIP da suna mai sheki, shiga dakin VIP ba tare da buƙatar matakin ba da kayan kwalliya na musamman na wata-wata. VIP ba ya ba da ƙarin chips ko wani fifiko a cikin wasa."
     },
     "calendar": {
       "q": "Yadda kalandar shiga ta kowane wata ke aiki?",
@@ -2021,7 +2021,7 @@
     "ends": "Kwanaki {{n}} suka rage a lokacin",
     "got": "An karɓi lada!",
     "noGems": "Ba ka da isassun duwatsu masu daraja.",
-    "legal": "Katin Lokaci yana ba da çip na wasa, duwatsu masu daraja da kayan ado kawai. Ba shi da kuɗi na gaske, Pi ko ƙimar crypto kuma ba za a iya jujjuya shi zuwa Pi ko canja wuri ba. Ana buɗe Zinare da duwatsu masu daraja, yana ƙarewa tare da lokacin wasa, kuma ba a mayar da duwatsu masu daraja da aka kashe. Ladaran da ba a karɓa ba za su ƙare a ƙarshen lokacin wasa.",
+    "legal": "Katin Lokaci yana ba da çip na wasa, duwatsu masu daraja da kayan ado kawai. Ba shi da kuɗi na gaske, Pi ko ƙimar crypto kuma ba za a iya jujjuya shi zuwa Pi ko canja wuri ba. Hanyar Zinare ba ta ba da chips. Ana buɗe Zinare da duwatsu masu daraja, yana ƙarewa tare da lokacin wasa, kuma ba a mayar da duwatsu masu daraja da aka kashe. Ladaran da ba a karɓa ba za su ƙare a ƙarshen lokacin wasa.",
     "item": "Abu: {{name}}",
     "open": "Katin Lokaci"
   },

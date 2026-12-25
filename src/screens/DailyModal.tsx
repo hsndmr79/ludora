@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { formatNumber } from '../ui/format';
-import { DAILY_CALENDAR, daysInMonth, type Reward } from '../server/economy';
+import { dailyReward, daysInMonth, type Reward } from '../server/economy';
 import { useProfile } from '../net/profile';
 import { GIcon } from '../ui/GIcon';
 
@@ -28,7 +28,7 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
     if (r) setGot(r);
   };
 
-  const todays = DAILY_CALENDAR[Math.min(Math.max(today, 1), n) - 1][vip ? 1 : 0];
+  const todays = dailyReward(Math.min(Math.max(today, 1), n), vip);
 
   return (
     <Modal title={t('daily.title')} onClose={onClose}>
@@ -36,7 +36,7 @@ export function DailyModal({ onClose }: { onClose: () => void }) {
         <div className="dailygrid">
           {Array.from({ length: n }, (_, i) => {
             const day = i + 1;
-            const r = DAILY_CALENDAR[i][vip ? 1 : 0];
+            const r = dailyReward(day, vip);
             const done = day <= daily.progress;
             const isToday = day === today && (daily.canClaim || got?.day === day);
             return (

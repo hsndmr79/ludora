@@ -504,7 +504,7 @@
     "usta": "Maître",
     "vip": "VIP",
     "createNote": "Salle {{salon}} : mise {{stake}} jetons, prélevée au début de la partie.",
-    "potInfo": "Mise {{stake}} jetons · Le gagnant reçoit {{pot}} jetons (10 % pour la maison)",
+    "potInfo": "Mise {{stake}} jetons · Le gagnant reçoit {{pot}} jetons (10 % de frais de table)",
     "won": "Gagné ! +{{n}} jetons",
     "lost": "Pas cette fois · −{{n}} jetons",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} gemmes ajoutées à votre compte !",
     "noGems": "Pas assez de gemmes.",
     "owned": "Vous possédez déjà ceci.",
-    "vipPitch": "Avec le VIP : plus de jetons chaque jour, un nom brillant et un cosmétique mensuel spécial !",
+    "vipPitch": "Avec le VIP : un nom brillant, un badge VIP et un cosmétique mensuel spécial !",
     "vipActive": "Votre VIP est actif · Reste {{n}} jours",
     "vipPerk": {
       "daily": "Récompense de connexion quotidienne de 3 000 jetons au lieu de 1 000",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Que m'apporte le statut VIP ?",
-      "a": "Une récompense quotidienne de connexion de 3 000 jetons, un badge VIP et un nom brillant, l'accès au salon VIP sans condition de niveau, un cosmétique mensuel exclusif et une quatrième tâche quotidienne. Aucun avantage en jeu."
+      "a": "Un badge VIP et un nom brillant, l'accès au salon VIP sans condition de niveau et un cosmétique mensuel exclusif. Le VIP ne donne ni jetons supplémentaires ni avantage en jeu."
     },
     "calendar": {
       "q": "Comment fonctionne le calendrier de connexion mensuel ?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} jours restants dans la saison",
     "got": "Récompense récupérée !",
     "noGems": "Pas assez de diamants.",
-    "legal": "La Passe de saison donne uniquement des jetons, des diamants et des éléments cosmétiques en jeu. Elle n'a aucune valeur en argent réel, en Pi ou en crypto et ne peut être ni convertie en Pi ni transférée. La voie Or se débloque avec des diamants, se termine avec la saison et les diamants dépensés ne sont pas remboursés. Les récompenses non réclamées expirent à la fin de la saison.",
+    "legal": "La Passe de saison donne uniquement des jetons, des diamants et des éléments cosmétiques en jeu. Elle n'a aucune valeur en argent réel, en Pi ou en crypto et ne peut être ni convertie en Pi ni transférée. La voie Or ne donne pas de jetons. La voie Or se débloque avec des diamants, se termine avec la saison et les diamants dépensés ne sont pas remboursés. Les récompenses non réclamées expirent à la fin de la saison.",
     "item": "Objet : {{name}}",
     "open": "Passe de saison"
   },

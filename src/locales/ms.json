@@ -504,7 +504,7 @@
     "usta": "Pakar",
     "vip": "VIP",
     "createNote": "Bilik {{salon}}: masuk {{stake}} cip, ditolak apabila permainan bermula.",
-    "potInfo": "Masuk {{stake}} cip · Pemenang dapat {{pot}} cip (10% untuk rumah)",
+    "potInfo": "Masuk {{stake}} cip · Pemenang dapat {{pot}} cip (yuran meja 10%)",
     "won": "Anda menang! +{{n}} cip",
     "lost": "Bukan kali ini · −{{n}} cip",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} permata ditambah ke akaun anda!",
     "noGems": "Permata tidak mencukupi.",
     "owned": "Anda sudah memiliki ini.",
-    "vipPitch": "Dengan VIP: lebih banyak cip setiap hari, nama berkilat dan kosmetik bulanan khas!",
+    "vipPitch": "Dengan VIP: nama berkilat, lencana VIP dan kosmetik bulanan khas!",
     "vipActive": "VIP anda aktif · {{n}} hari lagi",
     "vipPerk": {
       "daily": "Ganjaran log masuk harian 3,000 dan bukannya 1,000 cip",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Apakah kelebihan VIP?",
-      "a": "Ganjaran daftar masuk harian 3,000 cip, lencana VIP dan nama berkilat, kemasukan ke bilik VIP tanpa syarat tahap, kosmetik khas bulanan dan tugasan harian keempat. Tiada kelebihan dalam permainan."
+      "a": "Lencana VIP dan nama berkilat, kemasukan ke bilik VIP tanpa syarat tahap dan kosmetik khas bulanan. VIP tidak memberi cip tambahan atau kelebihan dalam permainan."
     },
     "calendar": {
       "q": "Bagaimanakah kalendar daftar masuk bulanan berfungsi?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} hari lagi dalam musim",
     "got": "Ganjaran dituntut!",
     "noGems": "Tiada permata yang cukup.",
-    "legal": "Pas Musim hanya memberikan cip dalam permainan, permata dan kosmetik. Ia tidak mempunyai wang sebenar, Pi atau nilai kripto dan tidak boleh ditukar kepada Pi atau dipindahkan. Emas dibuka kunci dengan permata, tamat dengan musim, dan permata yang dibelanjakan tidak dikembalikan. Ganjaran yang tidak dituntut tamat tempoh pada akhir musim.",
+    "legal": "Pas Musim hanya memberikan cip dalam permainan, permata dan kosmetik. Ia tidak mempunyai wang sebenar, Pi atau nilai kripto dan tidak boleh ditukar kepada Pi atau dipindahkan. Laluan Emas tidak memberikan cip. Emas dibuka kunci dengan permata, tamat dengan musim, dan permata yang dibelanjakan tidak dikembalikan. Ganjaran yang tidak dituntut tamat tempoh pada akhir musim.",
     "item": "Barangan: {{name}}",
     "open": "Pas Musim"
   },

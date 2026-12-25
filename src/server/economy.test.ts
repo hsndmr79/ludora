@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkDaily, claimDaily, DAILY_CALENDAR, emptyDaily, hasProfanity, levelOf, localDate, validateNickname, welcomeBack } from './economy';
+import { checkDaily, claimDaily, DAILY_CALENDAR, dailyReward, emptyDaily, hasProfanity, levelOf, localDate, validateNickname, welcomeBack } from './economy';
 
 const TR = -180; // UTC+3
 const at = (iso: string) => Date.parse(iso);
@@ -12,6 +12,12 @@ describe('aylik giris odulu', () => {
     expect(DAILY_CALENDAR[14][1]).toMatchObject({ chips: 4320, items: ['tabletheme:{month}'] });
     expect(DAILY_CALENDAR[27][0]).toMatchObject({ chips: 5000, gems: 10 });
     expect(DAILY_CALENDAR[30]).toEqual([{ chips: 1720 }, { chips: 5160 }]);
+  });
+
+  it('VIP ek cip almaz; elmas ve sus farki kalir', () => {
+    for (let day = 1; day <= 31; day++) expect(dailyReward(day, true).chips).toBe(dailyReward(day, false).chips);
+    expect(dailyReward(7, true)).toMatchObject({ gems: 4, badge: 'chest:bronze-vip' });
+    expect(welcomeBack(at('2026-12-01T00:00:00Z'), at('2026-12-09T00:00:00Z'), true)).toBe(1000);
   });
 
   it('yerel gun: Turkiye saatiyle gece yarisi', () => {
@@ -29,7 +35,7 @@ describe('aylik giris odulu', () => {
     // 3 gun sonra (aradaki gunler kacirildi): 2. giris gunu
     const r2 = claimDaily(d, at('2026-12-04T08:00:00Z'), TR, true)!;
     expect(r2.day).toBe(2);
-    expect(r2.reward.chips).toBe(3300); // VIP sutunu
+    expect(r2.reward.chips).toBe(1100); // VIP de herkesle ayni cipi alir
     // Ocak: yeniden 1. gun
     const r3 = claimDaily(r2.daily, at('2027-01-01T08:00:00Z'), TR, false)!;
     expect(r3.day).toBe(1);

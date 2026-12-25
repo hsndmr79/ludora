@@ -504,7 +504,7 @@
     "usta": "Usta",
     "vip": "VIP",
     "createNote": "{{salon}} salonu: giriş {{stake}} fiş, oyun başlayanda tutulur.",
-    "potInfo": "Giriş {{stake}} fiş · Qalib {{pot}} fiş alır (10% kassaya)",
+    "potInfo": "Giriş {{stake}} fiş · Qalib {{pot}} fiş alır (10% masa haqqı)",
     "won": "Qazandın! +{{n}} fiş",
     "lost": "Bu dəfə olmadı · −{{n}} fiş",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} almaz hesabına əlavə olundu!",
     "noGems": "Yeterli almazın yoxdur.",
     "owned": "Bu məhsul artıq səndədir.",
-    "vipPitch": "VIP ilə hər gün daha çox çip, parıldayan ad və aylıq xüsusi kosmetika!",
+    "vipPitch": "VIP ilə parıldayan ad, VIP nişanı və aylıq xüsusi kosmetika!",
     "vipActive": "VIP üzvlüyün aktivdir · {{n}} gün qaldı",
     "vipPerk": {
       "daily": "Gündəlik giriş mükafatı 1.000 yerinə 3.000 çip",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "VIP mənə nə verir?",
-      "a": "Gündəlik 3000 çip giriş mükafatı, VIP nişanı və parıldayan ad, səviyyə tələbi olmadan VIP otağa giriş, aylıq xüsusi kosmetika və dördüncü gündəlik tapşırıq. Oyun daxilində üstünlük vermir."
+      "a": "VIP nişanı və parıldayan ad, səviyyə tələbi olmadan VIP otağa giriş və aylıq xüsusi kosmetika. VIP əlavə çip vermir və oyun daxilində üstünlük yaratmır."
     },
     "calendar": {
       "q": "Aylıq giriş təqvimi necə işləyir?",
@@ -2021,7 +2021,7 @@
     "ends": "Mövsümün bitməsinə {{n}} gün qaldı",
     "got": "Mükafat alındı!",
     "noGems": "Yeterli elmasın yoxdur.",
-    "legal": "Mövsüm Bileti yalnız oyun içi çiplər, elmaslar və kosmetik əşyalar verir. Real pul, Pi və ya kripto dəyəri yoxdur, Pi-yə çevrilə və ya köçürülə bilməz. Qızıl yol elmasla açılır, mövsümlə birlikdə bitir və xərclənən elmaslar geri qaytarılmır. Alınmamış mükafatlar mövsümün sonunda etibarsız olur.",
+    "legal": "Mövsüm Bileti yalnız oyun içi çiplər, elmaslar və kosmetik əşyalar verir. Real pul, Pi və ya kripto dəyəri yoxdur, Pi-yə çevrilə və ya köçürülə bilməz. Qızıl yol çip vermir. Qızıl yol elmasla açılır, mövsümlə birlikdə bitir və xərclənən elmaslar geri qaytarılmır. Alınmamış mükafatlar mövsümün sonunda etibarsız olur.",
     "item": "Əşya: {{name}}",
     "open": "Mövsüm Bileti"
   },

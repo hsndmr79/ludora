@@ -504,7 +504,7 @@
     "usta": "Cao thủ",
     "vip": "VIP",
     "createNote": "Phòng {{salon}}: phí vào {{stake}} chip, trừ khi ván bắt đầu.",
-    "potInfo": "Phí vào {{stake}} chip · Người thắng nhận {{pot}} chip (10% cho nhà)",
+    "potInfo": "Phí vào {{stake}} chip · Người thắng nhận {{pot}} chip (phí bàn 10%)",
     "won": "Bạn thắng! +{{n}} chip",
     "lost": "Lần này chưa được · −{{n}} chip",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "Đã thêm {{n}} kim cương vào tài khoản của bạn!",
     "noGems": "Không đủ kim cương.",
     "owned": "Bạn đã sở hữu vật phẩm này.",
-    "vipPitch": "Với VIP: nhận thêm chip mỗi ngày, tên lấp lánh và đồ trang trí đặc biệt hàng tháng!",
+    "vipPitch": "Với VIP: tên lấp lánh, huy hiệu VIP và đồ trang trí đặc biệt hàng tháng!",
     "vipActive": "VIP của bạn đang hoạt động · còn {{n}} ngày",
     "vipPerk": {
       "daily": "Thưởng đăng nhập hàng ngày 3.000 thay vì 1.000 chip",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "VIP mang lại cho tôi những gì?",
-      "a": "Phần thưởng đăng nhập hàng ngày 3.000 chip, huy hiệu VIP và tên lấp lánh, quyền vào phòng VIP không cần điều kiện cấp độ, vật phẩm trang trí đặc biệt hàng tháng và nhiệm vụ hàng ngày thứ tư. Không mang lại lợi thế trong game."
+      "a": "Huy hiệu VIP và tên lấp lánh, quyền vào phòng VIP không cần điều kiện cấp độ và vật phẩm trang trí đặc biệt hàng tháng. VIP không tặng thêm chip và không mang lại lợi thế trong game."
     },
     "calendar": {
       "q": "Lịch đăng nhập hàng tháng hoạt động như thế nào?",
@@ -2021,7 +2021,7 @@
     "ends": "Còn {{n}} ngày nữa là hết mùa",
     "got": "Đã nhận phần thưởng!",
     "noGems": "Không đủ kim cương.",
-    "legal": "Vé Mùa Giải chỉ cung cấp chip, kim cương và vật phẩm trang trí trong game. Gói này không có giá trị bằng tiền thật, Pi hoặc tiền điện tử, không thể quy đổi sang Pi hay chuyển nhượng. Đường Vàng được mở bằng kim cương, kết thúc theo mùa giải và kim cương đã dùng sẽ không được hoàn lại. Phần thưởng chưa nhận sẽ hết hạn khi mùa giải kết thúc.",
+    "legal": "Vé Mùa Giải chỉ cung cấp chip, kim cương và vật phẩm trang trí trong game. Gói này không có giá trị bằng tiền thật, Pi hoặc tiền điện tử, không thể quy đổi sang Pi hay chuyển nhượng. Đường Vàng không tặng chip. Đường Vàng được mở bằng kim cương, kết thúc theo mùa giải và kim cương đã dùng sẽ không được hoàn lại. Phần thưởng chưa nhận sẽ hết hạn khi mùa giải kết thúc.",
     "item": "Vật phẩm: {{name}}",
     "open": "Vé Mùa Giải"
   },

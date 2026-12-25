@@ -504,7 +504,7 @@
     "usta": "Ọ̀gá",
     "vip": "VIP",
     "createNote": "Gbọ̀ngàn {{salon}}: ìwọlé ṣíìpù {{stake}}, a ó yọ ọ́ nígbà tí eré bá bẹ̀rẹ̀.",
-    "potInfo": "Ìwọlé ṣíìpù {{stake}} · Olùborí ń gba ṣíìpù {{pot}} (10% fún ilé)",
+    "potInfo": "Ìwọlé ṣíìpù {{stake}} · Olùborí ń gba ṣíìpù {{pot}} (owó tábìlì 10%)",
     "won": "O borí! Ṣíìpù +{{n}}",
     "lost": "Kì í ṣe ìgbà yìí · ṣíìpù −{{n}}",
     "xp": "XP +{{n}}",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} awọniyebiye ti kun si akanti rẹ!",
     "noGems": "Awọniyebiye ko to.",
     "owned": "O ti ni eyi tẹlẹ.",
-    "vipPitch": "Pẹlu VIP: awọn chip diẹ sii lojoojumọ, orukọ didan ati ohun ikunra osù pataki kan!",
+    "vipPitch": "Pẹlu VIP: orukọ didan, àmì VIP ati ohun ikunra osù pataki kan!",
     "vipActive": "VIP rẹ ṣiṣẹ · Awọn ọjọ {{n}} ti ku",
     "vipPerk": {
       "daily": "Ere iwọle ojoojumọ 3,000 dipo 300 chip",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Kini VIP ma ń fún mi?",
-      "a": "Ẹ̀bùn wíwọlé ojojúmọ́ ti çip 3,000, àmì VIP àti orúkọ tí ó ń tàn, ìwọlé sí yàrá VIP láìní ìbéèrè ìpele, ohun ọ̀ṣọ́ àrà ọ̀tọ̀ ti oṣù kọ̀ọ̀kan àti iṣẹ́ ojojúmọ́ kẹrin. Kò sí àǹfààní eré kankan."
+      "a": "Àmì VIP àti orúkọ tí ó ń tàn, ìwọlé sí yàrá VIP láìní ìbéèrè ìpele àti ohun ọ̀ṣọ́ àrà ọ̀tọ̀ ti oṣù kọ̀ọ̀kan. VIP kì í fúnni ní àfikún chip tàbí àǹfààní eré kankan."
     },
     "calendar": {
       "q": "Báwo ni kalẹnda wíwọlé oṣù ṣe ń ṣiṣẹ́?",
@@ -2021,7 +2021,7 @@
     "ends": "Ọjọ́ {{n}} lo ku ki akoko to pari",
     "got": "A ti gba ẹ̀bun náà!",
     "noGems": "Kò tó ẹ̀ka iyebiye rẹ.",
-    "legal": "Iwe-iwọle Akoko n pese awọn owó ere, awọn okuta iyebiye ati awọn ohun ọṣọ ninu ere nikan. Ko ni owo gidi, Pi tabi iye crypto, ko si le yipada si Pi tabi gbigbe. A fi awọn okuta iyebiye ṣii Goolu, o pari pẹlu akoko naa, ati pe a ko le da awọn okuta iyebiye ti a lo pada. Awọn ẹ̀bun ti ko ni gbigba yoo pari ni opin akoko.",
+    "legal": "Iwe-iwọle Akoko n pese awọn owó ere, awọn okuta iyebiye ati awọn ohun ọṣọ ninu ere nikan. Ko ni owo gidi, Pi tabi iye crypto, ko si le yipada si Pi tabi gbigbe. Ọ̀nà Goolu kì í fúnni ní chip. A fi awọn okuta iyebiye ṣii Goolu, o pari pẹlu akoko naa, ati pe a ko le da awọn okuta iyebiye ti a lo pada. Awọn ẹ̀bun ti ko ni gbigba yoo pari ni opin akoko.",
     "item": "Ohun kan: {{name}}",
     "open": "Iwe-iwọle Akoko"
   },

@@ -8,6 +8,7 @@ import { useConfig } from '../net/config';
 import { buyGemPack, showRewardedAd } from '../net/pi';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { formatNumber } from '../ui/format';
+import { PAID_CHIPS } from '../server/economy';
 import { COSMETICS, type CosmeticSlot } from '../server/catalog';
 import { Framed } from '../shop/cosmetics';
 import { UserAvatar } from '../ui/UserAvatar';
@@ -117,7 +118,7 @@ export default function ShopScreen({ initialTab }: { nav: Nav; initialTab?: stri
           <div>
             {p.vip ? <p className="okmsg">{t('shop.vipActive', { n: vipLeft })}</p> : <p>{t('shop.vipPitch')}</p>}
             <ul className="vipperks">
-              {['daily', 'badge', 'salon', 'cosmetic', 'task'].map((k) => (
+              {(PAID_CHIPS ? ['daily', 'badge', 'salon', 'cosmetic', 'task'] : ['badge', 'salon', 'cosmetic']).map((k) => (
                 <li key={k}>✓ {t(`shop.vipPerk.${k}`)}</li>
               ))}
             </ul>

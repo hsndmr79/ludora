@@ -7,7 +7,7 @@ import { useProfile } from '../net/profile';
 import { Modal } from '../ui/Modal';
 import { formatNumber } from '../ui/format';
 import { play } from '../ui/sfx';
-import type { PassReward, PassState, PassTier, PassTrack } from '../server/pass';
+import { hasReward, type PassReward, PassState, PassTier, PassTrack } from '../server/pass';
 import { GIcon } from '../ui/GIcon';
 
 import { Emo, EmojiText } from '../ui/Emoji';
@@ -53,7 +53,7 @@ export function SeasonPassCard() {
   const next = tiers[reached];
   const prev = reached ? tiers[reached - 1].need : 0;
   const pct = next ? Math.round(((points - prev) / (next.need - prev)) * 100) : 100;
-  const ready = tiers.reduce((a, x, i) => a + (points >= x.need ? Number(!pass.free.includes(i)) + Number(pass.gold && !pass.goldClaimed.includes(i)) : 0), 0);
+  const ready = tiers.reduce((a, x, i) => a + (points >= x.need ? Number(!pass.free.includes(i)) + Number(pass.gold && hasReward(x.gold) && !pass.goldClaimed.includes(i)) : 0), 0);
   const days = Math.ceil(data.endsIn / 86400_000);
 
   const act = async (op: string, body: Record<string, unknown>) => {
@@ -75,6 +75,7 @@ export function SeasonPassCard() {
   const cell = (i: number, track: PassTrack) => {
     const x = tiers[i];
     const got = (track === 'free' ? pass.free : pass.goldClaimed).includes(i);
+    if (!got && !hasReward(x[track])) return <div className={`spass__cell spass__cell--${track} is-locked`}>–</div>;
     const lockedGold = track === 'gold' && !pass.gold;
     const can = points >= x.need && !got && !lockedGold;
     return (

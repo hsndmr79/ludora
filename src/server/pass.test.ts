@@ -8,6 +8,11 @@ describe('season pass', () => {
   it('resets on new season', () => {
     expect(passFor({ season: '2026-11', gold: true, free: [0], goldClaimed: [], rev: 3 }, '2026-12')).toEqual(emptyPass('2026-12'));
   });
+  it('gold track gives no chips; empty tiers cannot be claimed', () => {
+    expect(PASS_TIERS.every((x) => !x.gold.chips)).toBe(true);
+    expect(PASS_TIERS.every((x) => (x.free.chips ?? 0) > 0)).toBe(true);
+    expect(canClaim({ ...emptyPass('2026-12'), gold: true }, 999, 1, 'gold')).toBe('empty');
+  });
   it('claim rules', () => {
     const p = emptyPass('2026-12');
     expect(canClaim(p, 0, 0, 'free')).toBe('locked');
