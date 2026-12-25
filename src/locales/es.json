@@ -1056,7 +1056,7 @@
       "earn": "Ganar fichas",
       "history": "Historial"
     },
-    "gemsNote": "Las gemas solo se pueden comprar con Pi y se usan para regalos, cosméticos, VIP y la inscripción a torneos. Nunca se pueden usar como apuesta en las mesas.",
+    "gemsNote": "Las gemas solo se pueden comprar con Pi y se usan para regalos, cosméticos y VIP. Nunca se pueden usar como apuesta en las mesas.",
     "piSoon": "Los pagos con Pi se habilitarán una vez que la aplicación sea aprobada en Pi Network.",
     "noChipSale": "Las fichas nunca se venden. Gana fichas jugando, con recompensas diarias y viendo anuncios.",
     "pack": {
@@ -1273,7 +1273,7 @@
     },
     "gems": {
       "q": "¿Qué son los diamantes?",
-      "a": "Los diamantes solo se pueden comprar con Pi y se usan para regalos, cosméticos, VIP y entrada a torneos. Nunca se pueden usar como apuesta ni convertirse en fichas."
+      "a": "Los diamantes solo se pueden comprar con Pi y se usan para regalos, cosméticos y VIP. Nunca se pueden usar como apuesta ni convertirse en fichas."
     },
     "noBuyChips": {
       "q": "¿Puedo comprar fichas?",

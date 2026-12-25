@@ -1056,7 +1056,7 @@
       "earn": "Gagner des jetons",
       "history": "Historique"
     },
-    "gemsNote": "Les gemmes ne peuvent être achetées qu'avec Pi et servent pour les cadeaux, les cosmétiques, le VIP et l'inscription aux tournois. Elles ne peuvent jamais être utilisées comme mise aux tables.",
+    "gemsNote": "Les gemmes ne peuvent être achetées qu'avec Pi et servent pour les cadeaux, les cosmétiques et le VIP. Elles ne peuvent jamais être utilisées comme mise aux tables.",
     "piSoon": "Les paiements en Pi seront disponibles dès que l'application sera approuvée sur Pi Network.",
     "noChipSale": "Les jetons ne sont jamais vendus. Gagnez des jetons en jouant, grâce aux récompenses quotidiennes et en regardant des publicités.",
     "pack": {
@@ -1273,7 +1273,7 @@
     },
     "gems": {
       "q": "Que sont les gemmes ?",
-      "a": "Les gemmes ne peuvent être achetées qu'avec Pi et servent pour les cadeaux, les cosmétiques, le statut VIP et l'entrée aux tournois. Elles ne peuvent jamais être utilisées comme mise ni converties en jetons."
+      "a": "Les gemmes ne peuvent être achetées qu'avec Pi et servent pour les cadeaux, les cosmétiques et le statut VIP. Elles ne peuvent jamais être utilisées comme mise ni converties en jetons."
     },
     "noBuyChips": {
       "q": "Puis-je acheter des jetons ?",

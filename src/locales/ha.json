@@ -1056,7 +1056,7 @@
       "earn": "Samu chips",
       "history": "Tarihi"
     },
-    "gemsNote": "Ana siyan lu'u-lu'u da Pi kaɗai, kuma ana amfani da su wajen kyauta, kayan ado, VIP da shiga gasa. Ba a taɓa amfani da su azaman caca a teburba.",
+    "gemsNote": "Ana siyan lu'u-lu'u da Pi kaɗai, kuma ana amfani da su wajen kyauta, kayan ado da VIP. Ba a taɓa amfani da su azaman caca a teburba.",
     "piSoon": "Biyan kuɗi da Pi zai buɗe da zaran an amince da manhajar a Pi Network.",
     "noChipSale": "Ba a taɓa siyar da chips. Sami chips ta wajen yin wasa, ladan kullum da kallon tallace-tallace.",
     "pack": {
@@ -1273,7 +1273,7 @@
     },
     "gems": {
       "q": "Menene lu'u-lu'u (gems)?",
-      "a": "Za a iya siyan lu'u-lu'u kawai da Pi kuma ana amfani da su don kyaututtuka, kayan kwalliya, VIP da shiga gasa. Ba za a iya amfani da su azaman fare ko musanya su zuwa chips ba."
+      "a": "Za a iya siyan lu'u-lu'u kawai da Pi kuma ana amfani da su don kyaututtuka, kayan kwalliya da VIP. Ba za a iya amfani da su azaman fare ko musanya su zuwa chips ba."
     },
     "noBuyChips": {
       "q": "Zan iya siyan chips?",
