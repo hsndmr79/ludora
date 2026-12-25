@@ -474,7 +474,11 @@ body {
 }
 .home__credits p { margin: 10px 0 0; opacity: 0.8; }
 .home__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.home__copy { font-size: 12px; opacity: 0.9 !important; }
+.copyright { margin: 4px 0 0; font-size: 12px; line-height: 1.4; }
+.home__credits .copyright { opacity: 1; }
+.copyright__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--cream-dim); text-decoration: none; text-align: start; }
+.copyright__link img { flex: none; width: 24px; height: 24px; }
+.copyright__link:hover, .copyright__link:focus-visible { color: var(--cream); text-decoration: underline; }
 
 /* ---------- Sayi secici (−/+) ---------- */
 .stepper {

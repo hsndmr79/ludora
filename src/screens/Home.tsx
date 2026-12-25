@@ -27,6 +27,7 @@ import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { GIcon } from '../ui/GIcon';
 
 import { EmojiText } from '../ui/Emoji';
+import { Copyright } from '../ui/Copyright';
 
 type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'rulet' | 'satranc';
 
@@ -200,7 +201,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             </button>
           ))}
         </nav>
-        <p className="home__copy">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
+        <Copyright />
       </footer>
 
       {showDaily && <DailyModal onClose={() => setShowDaily(false)} />}
