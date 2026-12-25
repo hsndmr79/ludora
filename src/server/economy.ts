@@ -242,5 +242,7 @@ export function payouts(stake: number, seats: number, winners: number[], rakeRat
   return { pot, rake, prize };
 }
 
+/** Oyuncunun actigi turnuvada secilebilen giris cipi (0 = ucretsiz). Turnuvaya elmasla girilmez. */
+export const TOURNAMENT_ENTRY_CHIPS = [0, 100, 250, 500];
 /** Gunun turnuvasinda sampiyonun kazandigi cip. */
 export const DAILY_PRIZE = 5000;

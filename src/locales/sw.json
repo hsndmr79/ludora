@@ -1002,7 +1002,8 @@
     "clubAdminOnly": "Rais wa klabu au manaibu pekee ndio wanaoweza kuunda mashindano ya klabu.",
     "name": "Jina la mashindano",
     "players": "Wachezaji {{n}}",
-    "entry": "Kiingilio (vito)",
+    "entry": "Kiingilio (chipsi)",
+    "noChips": "Huna chipsi za kutosha.",
     "free": "Bure",
     "community": "Jamii (si lazima)",
     "communityPh": "km. Jamii ya Pi ya Istanbul",
@@ -1055,7 +1056,7 @@
       "earn": "Pata chipsi",
       "history": "Historia"
     },
-    "gemsNote": "Almasi zinaweza kununuliwa kwa Pi pekee na zinatumika kwa ajili ya zawadi, vipodozi, VIP na kuingia kwenye mashindano. Zisitumike kamwe kama dau kwenye meza.",
+    "gemsNote": "Almasi zinaweza kununuliwa kwa Pi pekee na zinatumika kwa ajili ya zawadi, vipodozi na VIP. Zisitumike kamwe kama dau kwenye meza.",
     "piSoon": "Malipo ya Pi yatafunguliwa programu itakapoidhinishwa kwenye Pi Network.",
     "noChipSale": "Chipsi haziuzwi kamwe. Pata chipsi kwa kucheza, zawadi za kila siku na kutazama matangazo.",
     "pack": {
@@ -1272,7 +1273,7 @@
     },
     "gems": {
       "q": "Almasi ni nini?",
-      "a": "Almasi zinaweza kununuliwa tu kwa Pi na zinatumika kwa zawadi, vipodozi, VIP na kuingia kwenye mashindano. Haziwezi kamati kutumiwa kama dau au kubadilishwa kuwa chips."
+      "a": "Almasi zinaweza kununuliwa tu kwa Pi na zinatumika kwa zawadi, vipodozi na VIP. Haziwezi kamati kutumiwa kama dau au kubadilishwa kuwa chips."
     },
     "noBuyChips": {
       "q": "Naweza kununua chips?",

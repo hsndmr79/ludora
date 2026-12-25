@@ -1,6 +1,6 @@
 // Topluluk: kulupler (30 kisi), haftalik kulup siralamasi, turnuvalar (eleme tablosu; odul sadece kupa/rozet/unvan).
 // @ts-nocheck
-import { ADAPTERS, CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, DAILY_PRIZE, displayName, maskProfanity, weekKey } from '../_shared/games.js';
+import { ADAPTERS, CLUB_COST_GEMS, CLUB_MAX_MEMBERS, cleanChat, DAILY_PRIZE, displayName, maskProfanity, TOURNAMENT_ENTRY_CHIPS, weekKey } from '../_shared/games.js';
 import { admin, HttpError, privacyOf, track } from './lib.ts';
 import { notify } from './push.ts';
 
@@ -325,7 +325,7 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
       for (const game of T_GAMES) {
         let { data: t } = await admin.from('tournaments').select('*').eq('community', DAILY_TAG).eq('game', game).eq('status', 'open').order('created_at').limit(1).maybeSingle();
         if (!t) {
-          const ins = await admin.from('tournaments').insert({ name: '★ Günün Turnuvası', game, size: DAILY_SIZE[game], entry_gems: 0, created_by: null, community: DAILY_TAG }).select().single();
+          const ins = await admin.from('tournaments').insert({ name: '★ Günün Turnuvası', game, size: DAILY_SIZE[game], created_by: null, community: DAILY_TAG }).select().single();
           t = ins.data;
         }
         if (!t) continue;
@@ -343,7 +343,9 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
       if (!allowed.includes(size)) throw new HttpError(422, 't:size');
       const name = cleanText(body.name, 3, 40);
       if (!name) throw new HttpError(422, 't:name');
-      const entry = Math.max(0, Math.min(500, Math.floor(Number(body.entryGems) || 0)));
+      // Giris yalnizca ciple: eski surumdeki ekran elmas gonderirse turnuva acilmaz
+      const entry = Number(body.entryChips ?? 0);
+      if (Number(body.entryGems) > 0 || !TOURNAMENT_ENTRY_CHIPS.includes(entry)) throw new HttpError(422, 't:entry');
       let clubId = null;
       let clubs = null;
       if (body.clubOnly) {
@@ -359,7 +361,7 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
       // Sponsorlu turnuva sadece yonetici acar (isletme adi/logosu)
       const sponsor = p.role === 'admin' && body.sponsor?.name ? { name: String(body.sponsor.name).slice(0, 40), logo: String(body.sponsor.logo ?? '').slice(0, 300) } : null;
       const community = body.community ? cleanText(body.community, 2, 40) : null;
-      const { data: t } = await admin.from('tournaments').insert({ name, game, size, entry_gems: entry, created_by: user.id, club_id: clubId, clubs, sponsor, community }).select().single();
+      const { data: t } = await admin.from('tournaments').insert({ name, game, size, entry_chips: entry, created_by: user.id, club_id: clubId, clubs, sponsor, community }).select().single();
       await track(user.id, 'tournament_create', { size }, game);
       return { tournament: t };
     },
@@ -372,15 +374,17 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
         if (t.club_id && mine?.club_id !== t.club_id) throw new HttpError(403, 't:club');
         if (t.clubs && !t.clubs.includes(mine?.club_id)) throw new HttpError(403, 't:club');
       }
+      // Eskiden elmasla acilmis turnuva: yeni kayit alinmaz, kayitli oyuncu ayrilip elmasini geri alabilir
+      if (t.entry_gems) throw new HttpError(409, 't:closed');
       const { count } = await admin.from('tournament_players').select('*', { count: 'exact', head: true }).eq('tournament_id', t.id);
       if ((count ?? 0) >= t.size) throw new HttpError(409, 't:full');
-      if (t.entry_gems) {
-        const { error } = await admin.rpc('wallet_apply', { p_user: user.id, p_chips: 0, p_gems: -t.entry_gems, p_reason: 'tournament', p_ref: t.id });
-        if (error) throw new HttpError(402, 'gems');
+      if (t.entry_chips) {
+        const { error } = await admin.rpc('wallet_apply', { p_user: user.id, p_chips: -t.entry_chips, p_gems: 0, p_reason: 'tournament', p_ref: t.id });
+        if (error) throw new HttpError(402, 'chips');
       }
       const { error } = await admin.from('tournament_players').insert({ tournament_id: t.id, user_id: user.id, name: displayName({ ...p, privacy: privacyOf(p) }) });
       if (error) {
-        if (t.entry_gems) await admin.rpc('wallet_apply', { p_user: user.id, p_chips: 0, p_gems: t.entry_gems, p_reason: 'tournament_refund', p_ref: t.id });
+        if (t.entry_chips) await admin.rpc('wallet_apply', { p_user: user.id, p_chips: t.entry_chips, p_gems: 0, p_reason: 'tournament_refund', p_ref: t.id });
         throw new HttpError(409, 't:joined');
       }
       if ((count ?? 0) + 1 >= t.size) await beginTournament(t, ctx);
@@ -391,7 +395,7 @@ export function communityOps(ctx: { startGame: (room: any, seats: any[]) => Prom
       const { data: t } = await admin.from('tournaments').select('*').eq('id', body.tournamentId).single();
       if (!t || t.status !== 'open') throw new HttpError(409, 't:closed');
       const { data: del } = await admin.from('tournament_players').delete().eq('tournament_id', t.id).eq('user_id', user.id).select('user_id');
-      if (del?.length && t.entry_gems) await admin.rpc('wallet_apply', { p_user: user.id, p_chips: 0, p_gems: t.entry_gems, p_reason: 'tournament_refund', p_ref: t.id });
+      if (del?.length && (t.entry_chips || t.entry_gems)) await admin.rpc('wallet_apply', { p_user: user.id, p_chips: t.entry_chips ?? 0, p_gems: t.entry_gems, p_reason: 'tournament_refund', p_ref: t.id });
       return { ok: true };
     },
   };

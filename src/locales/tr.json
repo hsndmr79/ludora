@@ -1002,7 +1002,8 @@
     "clubAdminOnly": "Kulüp turnuvasını sadece başkan veya yardımcı açabilir.",
     "name": "Turnuva adı",
     "players": "{{n}} oyuncu",
-    "entry": "Giriş (elmas)",
+    "entry": "Giriş (çip)",
+    "noChips": "Yeterli çipin yok.",
     "free": "Ücretsiz",
     "community": "Topluluk (isteğe bağlı)",
     "communityPh": "Örn. İstanbul Pi Topluluğu",
@@ -1055,7 +1056,7 @@
       "earn": "Çip kazan",
       "history": "Geçmiş"
     },
-    "gemsNote": "Elmas sadece Pi ile alınır; hediye, kozmetik, VIP ve turnuva girişinde kullanılır. Masalarda bahis olarak kullanılamaz.",
+    "gemsNote": "Elmas sadece Pi ile alınır; hediye, kozmetik ve VIP için kullanılır. Masalarda bahis olarak kullanılamaz.",
     "piSoon": "Pi ile ödeme, uygulama Pi Network’te onaylanınca açılacak.",
     "noChipSale": "Çip satılmaz. Çip; oynayarak, günlük ödülle ve reklam izleyerek kazanılır.",
     "pack": {
@@ -1272,7 +1273,7 @@
     },
     "gems": {
       "q": "Elmas nedir?",
-      "a": "Elmas sadece Pi ile alınır; hediye, kozmetik, VIP ve turnuva girişinde kullanılır. Masalarda bahis olarak kullanılamaz, çipe çevrilemez."
+      "a": "Elmas sadece Pi ile alınır; hediye, kozmetik ve VIP için kullanılır. Masalarda bahis olarak kullanılamaz, çipe çevrilemez."
     },
     "noBuyChips": {
       "q": "Çip satın alabilir miyim?",

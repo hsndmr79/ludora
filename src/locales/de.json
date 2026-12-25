@@ -1002,7 +1002,8 @@
     "clubAdminOnly": "Nur der Club-Präsident oder Stellvertreter können Club-Turniere erstellen.",
     "name": "Turniername",
     "players": "{{n}} Spieler",
-    "entry": "Eintritt (Edelsteine)",
+    "entry": "Eintritt (Chips)",
+    "noChips": "Nicht genug Chips.",
     "free": "Kostenlos",
     "community": "Community (freiwillig)",
     "communityPh": "z. B. Istanbul Pi Community",
@@ -1055,7 +1056,7 @@
       "earn": "Chips verdienen",
       "history": "Verlauf"
     },
-    "gemsNote": "Edelsteine können nur mit Pi gekauft werden und dienen für Geschenke, Designs, VIP und Turnierteilnahmen. Sie können niemals an Tischen gesetzt werden.",
+    "gemsNote": "Edelsteine können nur mit Pi gekauft werden und dienen für Geschenke, Designs und VIP. Sie können niemals an Tischen gesetzt werden.",
     "piSoon": "Pi-Zahlungen starten, sobald die App im Pi Network genehmigt ist.",
     "noChipSale": "Chips werden nie verkauft. Verdiene Chips durch Spielen, Tagesbelohnungen und Werbevideos.",
     "pack": {
@@ -1272,7 +1273,7 @@
     },
     "gems": {
       "q": "Was sind Diamanten?",
-      "a": "Diamanten können nur mit Pi gekauft werden und dienen für Geschenke, Kosmetika, VIP und Turnieranmeldungen. Sie können niemals als Einsatz verwendet oder in Chips umgewandelt werden."
+      "a": "Diamanten können nur mit Pi gekauft werden und dienen für Geschenke, Kosmetika und VIP. Sie können niemals als Einsatz verwendet oder in Chips umgewandelt werden."
     },
     "noBuyChips": {
       "q": "Kann ich Chips kaufen?",
