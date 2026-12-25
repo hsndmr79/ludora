@@ -23,6 +23,7 @@ import { canEnterSalon, payouts, SALONS, salonOf, type SalonId } from '../server
 import { formatCompact, formatNumber } from '../ui/format';
 import { GameOrientation } from '../ui/GameOrientation';
 import { play } from '../ui/sfx';
+import { ReliefCard } from '../ui/ReliefCard';
 import { GIcon } from '../ui/GIcon';
 
 import { Emo } from '../ui/Emoji';
@@ -351,6 +352,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
               {seated && <SeatedNote nav={nav} />}
               {error && <p className="net-error-inline">{error}</p>}
               {salonBlock && <p className="net-error-inline">{t(`salon.denied.${salonBlock}`)}</p>}
+              {salonBlock === 'chips' && <ReliefCard />}
               {lobbyTab === 'tables' && (
                 <>
                   <RoomList

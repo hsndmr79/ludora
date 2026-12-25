@@ -129,6 +129,36 @@ html.game-landscape-fallback #root .ch {
 .quick__btn--admin { border-color: var(--gold); }
 .pilogin { display: flex; flex-direction: column; gap: 2px; width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--gold); background: rgba(243, 201, 105, 0.1); color: var(--cream); font: inherit; text-align: start; cursor: pointer; }
 .pilogin span { font-size: 12px; color: var(--cream-dim); }
+/* Ana sayfadaki seritler: Pi girisi + tek bilgi seridi (cip destegi, arkadas masalari, bildirim) */
+.homebars { display: flex; gap: 10px; }
+.homebars:not(:empty) { margin-top: 14px; }
+.homebars > * { flex: 1 1 0; min-width: 0; margin: 0; }
+.notebar { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 12px; border-radius: 14px; border: 1px solid rgba(243, 201, 105, 0.45); background: rgba(8, 28, 23, 0.72); color: var(--cream); }
+.notebar--relief { background: linear-gradient(90deg, rgba(176, 130, 31, 0.5), rgba(8, 28, 23, 0.75)); }
+.notebar > .chipicon { width: 28px; height: 28px; flex: none; }
+.notebar__text { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.notebar__text strong { font-size: 14px; }
+.notebar__text small { font-size: 12px; color: var(--cream-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.notebar .btn { flex: none; white-space: nowrap; }
+.notebar__label { flex: none; max-width: 110px; font-size: 13px; line-height: 1.2; }
+.notebar__scroll { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ftable { flex: none; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 6px 0 8px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.08); color: var(--cream); font: inherit; text-align: start; cursor: pointer; }
+.ftable__meta { display: grid; line-height: 1.2; max-width: 120px; }
+.ftable__meta > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ftable__meta strong { font-size: 13px; }
+.ftable__meta small { font-size: 11.5px; color: var(--cream-dim); }
+.ftable__go { padding: 6px 10px; border-radius: 9px; border: 1px solid rgba(243, 201, 105, 0.6); font-size: 12.5px; font-weight: 800; }
+.ftable__go.is-join { background: linear-gradient(180deg, #ffe08a, #d9a83a); border-color: transparent; color: #2a1a00; }
+/* Turnuva acma: yedi oyun iki satirda, hepsi gorunur */
+.seg.tourgames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 6px; }
+.modal .seg.tourgames button { min-height: 32px; padding: 0 2px; font-size: 12.5px; }
+/* Oyun sonu ozeti */
+.endsum { display: grid; gap: 4px; margin: 8px 0 0; }
+.endsum__best { margin: 0; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 1.3; }
+.endsum__best small { display: block; color: var(--cream-dim); font-size: 11.5px; }
+.endsum__stats { display: flex; justify-content: center; gap: 14px; margin: 0; font-size: 13px; }
+.endsum__stats span { color: var(--cream-dim); }
+.endsum__stats b { margin-inline-start: 5px; font-variant-numeric: tabular-nums; }
 .eventbar { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: linear-gradient(90deg, rgba(243, 201, 105, 0.2), rgba(242, 121, 91, 0.2)); font-weight: 700; font-size: 14px; }
 .bdays__row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
 .bdays__item { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: var(--cream); font: inherit; font-size: 12px; cursor: pointer; max-width: 72px; }
@@ -1244,7 +1274,7 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
      adlari kartlarda); yasal metinler ve telif satiri Ayarlar'da. */
   .home.home--tabs { padding-bottom: calc(var(--tabbar-h) + 16px + var(--game-safe-bottom)); }
   .home.home--main { --pih: 0px; padding-bottom: calc(var(--tabbar-h) + 8px + var(--game-safe-bottom)); }
-  .home--main:has(> .pilogin) { --pih: 62px; }
+  .home--main:has(> .homebars > *) { --pih: 62px; }
   .home--main > .lobbybanner,
   .home--main > .home__credits,
   .home--main .gametile__desc { display: none; }
@@ -1252,7 +1282,11 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .home--main .home__brand { display: none; }
   .topmenu { order: 0; flex: 1 1 0; min-width: 0; gap: 6px; }
   .topmenu__btn { height: 44px; padding: 2px 6px; gap: 6px; font-size: 12px; }
-  .home--main > .pilogin { height: 52px; margin: 10px 0 0; justify-content: center; }
+  .homebars:not(:empty) { height: 52px; margin: 10px 0 0; gap: 10px; }
+  .homebars > * { margin: 0; justify-content: center; }
+  .homebars > .notebar { justify-content: flex-start; padding-block: 0; }
+  .homebars > .pilogin:not(:only-child) { flex: 0 1 34%; }
+  .homebars > .pilogin:not(:only-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .home--main > .gamegrid { margin-top: 10px; }
   /* Aciklama yazisi yok: karartma yalnizca oyun adinin arkasinda */
   .home--main .gametile--photo::before { background: linear-gradient(180deg, rgba(4, 12, 9, 0) 62%, rgba(4, 12, 9, 0.85) 100%), var(--art) center / cover no-repeat; }

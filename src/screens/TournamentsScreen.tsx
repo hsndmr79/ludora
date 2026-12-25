@@ -12,8 +12,8 @@ import { GIcon } from '../ui/GIcon';
 import { formatNumber } from '../ui/format';
 import { DAILY_PRIZE } from '../server/economy';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101'] as const;
-const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16] };
+const GAMES = ['okey', 'tavla', 'okey101', 'pisti', 'batak', 'satranc', 'bilardo'] as const;
+const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16], batak: [4, 16], satranc: [4, 8, 16], bilardo: [4, 8, 16] };
 
 export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => void; id?: string; nav: Nav }) {
   const { t, i18n } = useTranslation();
@@ -217,7 +217,7 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
             <span className="field__label">{t('tour.name')}</span>
             <input className="textin" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
           </label>
-          <div className="seg seg--scroll">
+          <div className="seg tourgames">
             {GAMES.map((g) => (
               <button key={g} className={game === g ? 'is-on' : ''} onClick={() => (setGame(g), setSize(4))}>
                 {t(`games.${g}.name`)}

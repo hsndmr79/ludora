@@ -7,12 +7,12 @@ import { useSettings, type Settings } from '../net/settings';
 import { useProfile } from '../net/profile';
 import { callGame, onlineAvailable } from '../net/supabase';
 import { piSignIn } from '../net/pi';
+import { PushToggle } from '../ui/PushToggle';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Flag } from '../ui/Flag';
 import { Modal } from '../ui/Modal';
 import { Copyright } from '../ui/Copyright';
-import { LEGAL_PAGES } from './LegalScreen';
-import { legalFor } from '../legal/content';
+import { LEGAL_PAGES, legalTitle } from '../legal/titles';
 import type { Nav } from '../App';
 
 export default function SettingsScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
@@ -61,7 +61,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
           <button className="langbtn" onClick={() => setLangOpen(true)}>
             <Flag code={cur.flag} size={22} /> <strong>{cur.native}</strong> <span>›</span>
           </button>
-          <div className="switchgrid">{(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}</div>
+          <div className="switchgrid">{(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}<PushToggle /></div>
         </section>
       )}
 
@@ -132,7 +132,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
             {LEGAL_PAGES.map((pg) => (
               <li key={pg}>
                 <button className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
-                  {legalFor(i18n.language)[pg].title}
+                  {legalTitle(i18n.language, pg)}
                 </button>
               </li>
             ))}

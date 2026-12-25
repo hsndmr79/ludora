@@ -49,3 +49,5 @@ export function cleanName(raw: unknown): string {
 export * from './elo';
 export * from './pass';
 export * from './playChest';
+export * from './highlight';
+export * from './webpush';

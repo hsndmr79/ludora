@@ -143,7 +143,7 @@ Hazırlık: Telefon A ve Telefon B'de uygulamayı açın, iki farklı takma ad s
 
 - `src/games/` — oyun motorları ve tahtalar (pratik modu)
 - `src/server/` — sunucu ve istemcinin paylaştığı kurallar (ekonomi, salonlar, unvanlar, katalog, sosyal kurallar)
-- `supabase/functions/game/` — sunucu: `index.ts` (masalar), `social.ts`, `progress.ts`, `shop.ts` (Pi, hediye, VIP, reklam), `community.ts` (kulüp, turnuva), `admin.ts`, `ai.ts`
+- `supabase/functions/game/` — sunucu: `index.ts` (masalar), `social.ts`, `progress.ts`, `shop.ts` (Pi, hediye, VIP, reklam), `community.ts` (kulüp, turnuva), `extras.ts` (günlük çip desteği, arkadaş masaları), `push.ts` (telefona bildirim; anahtarını ilk kullanımda kendisi üretir), `admin.ts`, `ai.ts`
 - `src/screens/`, `src/social/`, `src/shop/`, `src/progress/`, `src/online/`, `src/shell/` — ekranlar
 - `scripts/` — kurulum, göç, test ve çeviri betikleri
 - `brand/` — marka rehberi

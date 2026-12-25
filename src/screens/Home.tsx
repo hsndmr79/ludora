@@ -7,10 +7,11 @@ import { useProfile } from '../net/profile';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatChips } from '../ui/format';
 import { DailyModal } from './DailyModal';
+import { HomeNotice } from './HomeNotice';
 import { TopMenu } from '../shell/TopMenu';
 import { piSignIn } from '../net/pi';
 import type { Nav } from '../App';
-import { legalFor } from '../legal/content';
+import { legalTitle } from '../legal/titles';
 import { findMyTable, type MyTable } from '../online/resume';
 
 let dailyShownThisSession = false;
@@ -28,8 +29,6 @@ import { GIcon } from '../ui/GIcon';
 import { EmojiText } from '../ui/Emoji';
 import { Copyright } from '../ui/Copyright';
 
-/** Bota karsi pratik kapali: oyuncular cevrimici masalara yonlenir, bos koltuklara 15 sn sonra etiketli bot oturur. */
-const PRACTICE_VS_BOT = false;
 type GameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'rulet' | 'satranc';
 
 const GAMES: { id: GameId; ready: boolean }[] = [
@@ -104,7 +103,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
   return (
     <main className="home home--tabs home--main">
       <header className="home__top">
-        <img src="/ludora-logo.webp" alt="" width={48} height={48} className="home__logo" />
+        <img src="/ludora-logo-144.webp" alt="" width={48} height={48} className="home__logo" />
         <div className="home__brand">
           <strong>Ludora</strong>
           <span>{t('app.tagline')}</span>
@@ -129,26 +128,28 @@ export function Home({ deck, onDeckChange, nav }: Props) {
         </button>
       </header>
 
-      {onlineAvailable && prof?.flags?.piLogin && prof.profile && !prof.profile.verified && (
-        <button
-          className="pilogin"
-          onClick={() =>
-            piSignIn()
-              .then(() => prof.refresh())
-              .catch(() => alert(t('pi.loginFailed')))
-          }
-        >
-          <strong>{t('pi.login')}</strong>
-          <span>{t('pi.loginWhy')}</span>
-        </button>
-      )}
-
-      {table && (
-        <button className="pilogin" onClick={() => nav({ name: 'online', game: table.game, roomId: table.roomId })}>
-          <strong>▶ {t('online.resumeBtn')}</strong>
-          <span>{t(`games.${table.game}.name`)}</span>
-        </button>
-      )}
+      <div className="homebars">
+        {onlineAvailable && prof?.flags?.piLogin && prof.profile && !prof.profile.verified && (
+          <button
+            className="pilogin"
+            onClick={() =>
+              piSignIn()
+                .then(() => prof.refresh())
+                .catch(() => alert(t('pi.loginFailed')))
+            }
+          >
+            <strong>{t('pi.login')}</strong>
+            <span>{t('pi.loginWhy')}</span>
+          </button>
+        )}
+        {table && (
+          <button className="pilogin" onClick={() => nav({ name: 'online', game: table.game, roomId: table.roomId })}>
+            <strong>▶ {t('online.resumeBtn')}</strong>
+            <span>{t(`games.${table.game}.name`)}</span>
+          </button>
+        )}
+        {onlineAvailable && !table && <HomeNotice nav={nav} />}
+      </div>
 
       <figure className="lobbybanner">
         <img
@@ -159,7 +160,8 @@ export function Home({ deck, onDeckChange, nav }: Props) {
           height={608}
           alt={t('home.bannerAlt')}
           decoding="async"
-          fetchPriority="high"
+          /* Yatay telefonda bu resim gizli: 'lazy' olunca hic indirilmez */
+          loading="lazy"
         />
       </figure>
 
@@ -192,10 +194,10 @@ export function Home({ deck, onDeckChange, nav }: Props) {
       )}
 
       <footer className="home__credits">
-        <nav className="home__legal" aria-label={`${legalFor(i18n.language).privacy.title} · ${legalFor(i18n.language).terms.title}`}>
+        <nav className="home__legal" aria-label={`${legalTitle(i18n.language, 'privacy')} · ${legalTitle(i18n.language, 'terms')}`}>
           {(['kvkk', 'privacy', 'terms'] as const).map((pg) => (
             <button key={pg} className="linkbtn" onClick={() => nav({ name: 'legal', page: pg })}>
-              {legalFor(i18n.language)[pg].title}
+              {legalTitle(i18n.language, pg)}
             </button>
           ))}
         </nav>
@@ -217,7 +219,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
               <strong><GIcon name="globe" className="gicon--lg" /> {t('home.playOnline')}</strong>
               <span>{t('home.playOnlineDesc')}</span>
             </button>
-            {PRACTICE_VS_BOT && (
             <button
               className="choose__btn choose__btn--bot"
               onClick={() => {
@@ -233,7 +234,6 @@ export function Home({ deck, onDeckChange, nav }: Props) {
               <strong><GIcon name="robot" className="gicon--lg" /> {t('home.practiceVsBot')}</strong>
               <span>{t('home.practiceVsBotDesc')}</span>
             </button>
-            )}
             <button
               className="choose__btn choose__btn--learn"
               onClick={() => {

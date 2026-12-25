@@ -56,6 +56,13 @@ export interface Flags {
   gameRulet?: boolean;
 }
 
+/** Cipi biten oyuncuya gunluk destek (ihtiyac yoksa sunucu null gonderir). */
+export interface ReliefInfo {
+  chips: number;
+  canClaim: boolean;
+  readyAt: number | null;
+}
+
 export interface DailyInfo {
   canClaim: boolean;
   day: number;
@@ -67,6 +74,10 @@ interface Ctx {
   profile: Profile | null;
   daily: DailyInfo | null;
   flags: Flags | null;
+  relief: ReliefInfo | null;
+  setRelief: (r: ReliefInfo | null) => void;
+  /** Sunucu telefona bildirim gonderebiliyor */
+  pushReady: boolean;
   blocked: 'age' | 'suspended' | null;
   birthdayGift: { chips: number; gems: number } | null;
   setProfile: (p: Profile) => void;
@@ -86,16 +97,21 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(onlineAvailable);
   const [error, setError] = useState<string | null>(null);
   const [flags, setFlags] = useState<Flags | null>(null);
+  const [relief, setRelief] = useState<ReliefInfo | null>(null);
+  const [pushReady, setPushReady] = useState(false);
   const [blocked, setBlocked] = useState<Ctx['blocked']>(null);
   const [birthdayGift, setBirthdayGift] = useState<Ctx['birthdayGift']>(null);
 
   const refresh = useCallback(async () => {
     if (!onlineAvailable) return;
     try {
-      const r = await callGame<{ profile: Profile; daily: DailyInfo; flags: Flags; blocked: Ctx['blocked']; birthday: Ctx['birthdayGift'] }>('me', { tz: tz() });
+      const r = await callGame<{ profile: Profile; daily: DailyInfo; flags: Flags; relief?: ReliefInfo | null; blocked: Ctx['blocked']; birthday: Ctx['birthdayGift'] }>('me', { tz: tz() });
       setProfile(r.profile);
       setDaily(r.daily);
       setFlags(r.flags ?? null);
+      setRelief(r.relief ?? null);
+      // 'relief' alani olmayan eski sunucu bildirim de gonderemez
+      setPushReady(r.relief !== undefined && !!r.flags?.push);
       setBlocked(r.blocked ?? null);
       if (r.birthday) setBirthdayGift(r.birthday);
       setError(null);
@@ -132,7 +148,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  return <ProfileCtx.Provider value={{ profile, daily, flags, blocked, birthdayGift, setProfile, loading, error, refresh, claim, save }}>{children}</ProfileCtx.Provider>;
+  return <ProfileCtx.Provider value={{ profile, daily, flags, relief, setRelief, pushReady, blocked, birthdayGift, setProfile, loading, error, refresh, claim, save }}>{children}</ProfileCtx.Provider>;
 }
 
 export const useProfile = () => useContext(ProfileCtx);

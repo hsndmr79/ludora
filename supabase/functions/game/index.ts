@@ -8,6 +8,8 @@ import { PROGRESS_OPS, settlePlayer, closeSeasonIfNeeded } from './progress.ts';
 import { SHOP_OPS, birthdayCheck, vipCheck } from './shop.ts';
 import { purgeDeletedAccounts } from './account.ts';
 import { ADMIN_OPS, translateOp } from './admin.ts';
+import { EXTRA_OPS, reliefOf } from './extras.ts';
+import { notify, PUSH_OPS } from './push.ts';
 import { BUG_OPS, recordServerError, logMove } from './bugs.ts';
 import { communityOps, advanceTournament, addClubPoint, closeClubWeekIfNeeded } from './community.ts';
 import {
@@ -41,6 +43,7 @@ import {
   welcomeBack,
   displayName,
   weekKey,
+  mergeHighlights,
 } from '../_shared/games.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -134,6 +137,10 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     }
     await admin.from('rooms').update({ tally }).eq('id', room.id);
   }
+  // Oyun sonu ozeti: koltuk basina en iyi hamle (sadece degisince yazilir)
+  const over = adapter.isOver(state);
+  const hl = mergeHighlights(room.highlights, room.game, prevState, state, over);
+  if (hl) await admin.from('rooms').update({ highlights: hl }).eq('id', room.id);
   const turn = adapter.turnOf(state);
   const turnSeat = seats.find((s) => s.seat === turn);
   let deadline: string | null = null;
@@ -164,7 +171,9 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     }
     if (rows.length) await admin.from('watch_hands').upsert(rows);
   }
-  if (adapter.isOver(state)) {
+  // Sira baska bir gercek oyuncuya gecti: uygulama ekraninda degilse telefonuna haber gider
+  if (turnSeat?.user_id && !turnSeat.is_bot && !turnSeat.auto && (!prevState || adapter.turnOf(prevState) !== turn)) notify(turnSeat.user_id, 'turn', { game: room.game, mode: room.config?.mode }, { roomId: room.id });
+  if (over) {
     await admin.from('rooms').update({ status: 'finished', updated_at: new Date().toISOString() }).eq('id', room.id);
     await settle(room.id, state);
   }
@@ -728,6 +737,7 @@ Deno.serve(async (req) => {
         daily: { canClaim: check.canClaim, day: check.day, progress: check.daily.progress, month: check.daily.month },
         counts: { inbox: unreadInbox ?? 0, dm: unreadDm ?? 0, requests: requests ?? 0 },
         birthday: bday,
+        relief: await reliefOf(p),
         flags: (await getConfig()).flags,
         blocked: p.age_blocked ? 'age' : p.suspended_until && new Date(p.suspended_until).getTime() > Date.now() ? 'suspended' : null,
       });
@@ -750,6 +760,12 @@ Deno.serve(async (req) => {
       const p = await getOrCreateProfile(user);
       gate(p);
       return json(req, await ROOM_OPS[op](user, p, body));
+    }
+
+    if (EXTRA_OPS[op] || PUSH_OPS[op]) {
+      const p = await getOrCreateProfile(user);
+      gate(p);
+      return json(req, await (EXTRA_OPS[op] ?? PUSH_OPS[op])(user, p, body));
     }
 
     if (SHOP_OPS[op]) {

@@ -2,13 +2,12 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { useTranslation } from 'react-i18next';
 import { CardDefs } from './ui/cards/PlayingCard';
 import { Home } from './screens/Home';
-import { CardSheet } from './screens/CardSheet';
-import { OnlineLobby, type OnlineGameId } from './screens/OnlineLobby';
-import { ProfileScreen } from './screens/ProfileScreen';
+import type { OnlineGameId } from './screens/OnlineLobby';
 import { ProfileProvider, useProfile } from './net/profile';
 import { SocialProvider } from './net/social';
 import { SettingsProvider } from './net/settings';
 import { onlineAvailable } from './net/supabase';
+import { keepPushFresh, onPushOpen } from './net/push';
 import { PlayChest } from './ui/PlayChest';
 import type { PistiConfig } from './games/pisti/engine';
 import type { TavlaConfig } from './games/tavla/engine';
@@ -21,7 +20,7 @@ import { TabBar, type Tab } from './shell/TabBar';
 import { Overlays } from './shell/Overlays';
 import { TermsGate } from './screens/TermsGate';
 import { BlockedScreen } from './screens/BlockedScreen';
-import { LegalScreen, type LegalPage } from './screens/LegalScreen';
+import type { LegalPage } from './legal/titles';
 import { CosmeticsProvider } from './shop/cosmetics';
 import { BugButton } from './debug/BugButton';
 import { ErrorBoundary } from './debug/ErrorBoundary';
@@ -39,6 +38,11 @@ const PokerGame = lazy(() => import('./games/poker/PokerGame'));
 const BilardoGame = lazy(() => import('./games/bilardo/BilardoGame'));
 const RuletGame = lazy(() => import('./games/rulet/RuletGame'));
 const SatrancGame = lazy(() => import('./games/satranc/SatrancGame'));
+const loadLobby = () => import('./screens/OnlineLobby').then((m) => ({ default: m.OnlineLobby }));
+const OnlineLobby = lazy(loadLobby);
+const ProfileScreen = lazy(() => import('./screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
+const LegalScreen = lazy(() => import('./screens/LegalScreen'));
+const CardSheet = lazy(() => import('./screens/CardSheet').then((m) => ({ default: m.CardSheet })));
 const SocialScreen = lazy(() => import('./screens/SocialScreen'));
 const MessagesScreen = lazy(() => import('./screens/MessagesScreen'));
 const ShopScreen = lazy(() => import('./screens/ShopScreen'));
@@ -112,7 +116,9 @@ export default function App() {
     return (
       <>
         <div className="appview">
-          <LegalScreen page={legal} onExit={() => (location.hash = '')} standalone />
+          <Suspense fallback={null}>
+            <LegalScreen page={legal} onExit={() => (location.hash = '')} standalone />
+          </Suspense>
         </div>
         <GameOrientation active game={false} />
       </>
@@ -129,7 +135,9 @@ export default function App() {
       <CardDefs />
       {location.hash.startsWith('#kartlar') ? (
         <DeckContext.Provider value={location.hash === '#kartlar-ludora' ? 'ludora' : 'osmanli'}>
-          <CardSheet />
+          <Suspense fallback={null}>
+            <CardSheet />
+          </Suspense>
         </DeckContext.Provider>
       ) : (
         <ProfileProvider>
@@ -182,8 +190,14 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   }, [route.name]);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setSplash(false), 1100);
-    return () => window.clearTimeout(id);
+    // Acilis ekrani hizli telefonda yanip sonmesin diye kisa bir sure kalir
+    const id = window.setTimeout(() => setSplash(false), 400);
+    // Salon, oyuncu ana sayfadayken arkadan hazirlanir: ilk dokunusta beklenmez
+    const pre = window.setTimeout(() => loadLobby().catch(() => {}), 2500);
+    return () => {
+      window.clearTimeout(id);
+      window.clearTimeout(pre);
+    };
   }, []);
 
   const nav: Nav = useCallback((r) => {
@@ -192,6 +206,9 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     // geri tusu bu adimlari atlamaz; geri tusu uygulamayi kapatmak yerine bir onceki ekrana doner.
     if (r.name !== 'home') history.pushState({ ludora: true }, '');
   }, []);
+  // Bildirime dokununca masaya git; bildirim aciksa kaydi guncel tut
+  useEffect(() => onPushOpen((x) => nav({ name: 'online', game: x.game as OnlineGameId, roomId: x.roomId })), [nav]);
+  useEffect(() => (prof?.pushReady && prof.profile?.id ? keepPushFresh() : undefined), [prof?.pushReady, prof?.profile?.id]);
   const back = useCallback(() => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)), []);
   const home = useCallback(() => setStack([{ name: 'home' }]), []);
   const stackRef = useRef(stack);
@@ -274,7 +291,9 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
     return landscape(
       <>
         <div className="appview">
-          <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />
+          <Suspense fallback={<Splash />}>
+            <TermsGate onOpen={(page) => nav({ name: 'legal', page })} legalRoute={route.name === 'legal' ? route : null} onBack={back} />
+          </Suspense>
         </div>
         {bug}
       </>,
@@ -325,7 +344,7 @@ function Splash() {
     <main className="splash">
       <h1 className="splash__name">
         <picture>
-          <source srcSet="/ludora-logo.webp" type="image/webp" />
+          <source srcSet="/ludora-logo-640.webp" type="image/webp" />
           <img className="splash__logo" src="/ludora-logo.png" alt="Ludora" width={932} height={931} />
         </picture>
       </h1>

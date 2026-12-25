@@ -11,6 +11,10 @@
     <style>
       :root { color-scheme: dark; }
       @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
+      /* Uygulama inene kadar gorunen acilis: dosyalar beklenirken bos ekran olmaz */
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 80% at 50% 30%, #1f7a64 0%, #0d3b34 55%, #0a2823 100%); }
+      .boot img { width: min(46vmin, 260px); height: auto; }
+      @media (orientation: portrait) and (max-width: 600px) { .boot img { transform: rotate(90deg); } }
     </style>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ludora" />
@@ -33,11 +37,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Ludora" />
-    <link rel="preload" as="image" href="/kosan-cocuk.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/ludora-logo-640.webp" type="image/webp" />
     <title>Ludora</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot"><img src="/ludora-logo-640.webp" alt="Ludora" width="640" height="639" /></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

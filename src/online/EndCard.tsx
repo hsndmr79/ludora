@@ -10,6 +10,7 @@ import { XP_PLAY, XP_WIN } from '../server/economy';
 import { formatNumber } from '../ui/format';
 import { CountUp } from '../ui/Celebrate';
 import { skillTier } from '../server/elo';
+import { EndSummary, useSummary } from './EndSummary';
 import { ShareMoment } from '../ui/ShareMoment';
 import { GIcon } from '../ui/GIcon';
 
@@ -41,6 +42,8 @@ export function EndCard({ room, seats, userId, onLeave, onRematch, why }: Props)
   const draw = !!result.draw || !result.winners.length;
   const title = won ? t('fx.youWon') : draw ? t('satranc.draw') : t('fx.nextTime');
   const forfeit = result.forfeit != null;
+  const summary = useSummary(room, seat);
+  const [sharing, setSharing] = useState(false);
 
   useEffect(() => {
     prof?.refresh();
@@ -49,14 +52,14 @@ export function EndCard({ room, seats, userId, onLeave, onRematch, why }: Props)
   // Oyun bitti: 30 sn icinde secim yapilmazsa lobiye donulur (Rovans ya da skorlara bakmak iptal eder)
   const [left, setLeft] = useState(AUTO_LOBBY_S);
   useEffect(() => {
-    if (hide || busy) return;
+    if (hide || busy || sharing) return;
     if (left <= 0) {
       onLeave();
       return;
     }
     const id = window.setTimeout(() => setLeft((n) => n - 1), 1000);
     return () => window.clearTimeout(id);
-  }, [left, hide, busy]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [left, hide, busy, sharing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (hide || seat < 0) return null;
 
@@ -134,6 +137,7 @@ export function EndCard({ room, seats, userId, onLeave, onRematch, why }: Props)
           )}
         </div>
 
+        <EndSummary s={summary} />
         </div>
         <div className="endcard__side">
         {strangers.length > 0 && (
@@ -155,7 +159,17 @@ export function EndCard({ room, seats, userId, onLeave, onRematch, why }: Props)
             </button>
           )}
           {canContinue && noChips && <small className="endcard__auto">{t('fx.noChipsToContinue', { n: formatNumber(room.stake ?? 0, i18n.language) })}</small>}
-          {won && <ShareMoment info={{ game: room.game, won: true, headline: t('share.iWon'), detail: result.stake ? `+${formatNumber(result.prize, i18n.language)} 🪙` : undefined }} />}
+          <ShareMoment
+            info={{
+              game: room.game === 'okey' && room.config?.mode === 'canak' ? 'canak' : room.game,
+              won,
+              headline: won ? t('share.iWon') : t('share.goodGame'),
+              detail: won && result.stake && !result.draw ? `+${formatNumber(result.prize, i18n.language)} 🪙` : undefined,
+              best: summary.best,
+              stats: [...summary.stats, { label: 'XP', value: `+${xp}` }],
+            }}
+            onOpen={() => setSharing(true)}
+          />
           <button className="btn btn--ghost" onClick={onLeave}>
             {t('fx.toLobby')}
           </button>
