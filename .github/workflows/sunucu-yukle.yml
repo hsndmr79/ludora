@@ -1,0 +1,89 @@
+# Oyun sunucusunu ("game" Supabase fonksiyonu) GitHub'dan yukler. Yalnizca elle baslatilir.
+# Veritabanini degistirmez (gocler ayrica uygulanir); giris ayarlarina ve gizli degiskenlere dokunmaz.
+# Gereken: depo ayarlarinda SUPABASE_ACCESS_TOKEN gizli anahtari (Settings > Secrets and variables > Actions).
+# Anahtarin izinleri: Edge Functions okuma+yazma, Database okuma, Project settings okuma.
+name: Oyun sunucusunu yükle
+
+on:
+  workflow_dispatch:
+    inputs:
+      farkli_olsa_da:
+        description: Canlıdaki kod depodaki hiçbir sürüme uymasa da yükle
+        type: boolean
+        default: false
+      silmeye_izin:
+        description: Silme talebi 30 günü geçmiş hesap varsa da yükle (sunucu onları kalıcı siler)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oyun-sunucusu
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE: supabase@3.8.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Testler
+        run: npx vitest run
+      - name: Oyun kurallarını paketle
+        run: npm run build:server
+      - name: Proje kimliği
+        # Canli sitenin baglandigi proje (config.toml eski bolgedeki projeyi gosterebilir)
+        run: |
+          REF=$(sed -n 's#^VITE_LUDORA_API_URL=https://\([a-z0-9]*\)\.supabase\.co.*#\1#p' .env.production)
+          if [ -z "$REF" ]; then echo "::error::.env.production içinde proje adresi bulunamadı"; exit 1; fi
+          echo "REF=$REF" >> "$GITHUB_ENV"
+      - name: Canlıdaki kodu indir ve depoyla karşılaştır
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          FARKLI_OLSA_DA: ${{ inputs.farkli_olsa_da }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::error::SUPABASE_ACCESS_TOKEN gizli anahtarı eklenmemiş"; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/canli/supabase"
+          npx --yes "$SUPABASE" functions download game --project-ref "$REF" --use-api --workdir "$RUNNER_TEMP/canli"
+          if node scripts/canli-surum.mjs "$RUNNER_TEMP/canli/supabase/functions/game"; then exit 0; fi
+          if [ "$FARKLI_OLSA_DA" = "true" ]; then echo "::warning::Fark var, istek üzerine yine de yükleniyor"; exit 0; fi
+          echo "::error::Canlıdaki kod depodaki hiçbir sürüme uymuyor, yükleme durduruldu"; exit 1
+      - name: Kalıcı silinecek hesap sayısı
+        # Sunucu, silme talebinin uzerinden 30 gun gecen hesaplari kendiliginden siler (account.ts)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SILMEYE_IZIN: ${{ inputs.silmeye_izin }}
+        run: |
+          SQL="select count(*)::int as n from public.profiles where role <> 'admin' and delete_requested_at < now() - interval '30 days'"
+          N=$(curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$REF/database/query/read-only" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'content-type: application/json' \
+            -d "$(jq -n --arg q "$SQL" '{query: $q}')" | jq -er '.[0].n')
+          echo "Silme talebi 30 günü geçmiş hesap: $N"
+          if [ "$N" != "0" ] && [ "$SILMEYE_IZIN" != "true" ]; then echo "::error::$N hesap kalıcı silinecek. Onaylıyorsan silmeye izin kutusunu işaretleyip yeniden çalıştır"; exit 1; fi
+      - name: Yükle
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: npx --yes "$SUPABASE" functions deploy game --project-ref "$REF" --no-verify-jwt --use-api --yes
+      - name: Sunucu açılıyor mu
+        run: |
+          # Kimliksiz istek 4xx donmeli; 5xx fonksiyonun acilmadigini gosterir
+          for i in 1 2 3 4 5; do
+            KOD=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{}' "https://$REF.supabase.co/functions/v1/game" || true)
+            echo "Yanıt: $KOD"
+            case "$KOD" in 4??) exit 0 ;; esac
+            sleep 5
+          done
+          echo "::error::Sunucu beklenen yanıtı vermiyor"; exit 1

@@ -8,7 +8,7 @@ import type { TFunction } from 'i18next';
 import type { Card, Suit } from '../cards';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
 import { SuitMark } from '../../ui/cards/SuitIcon';
-import { preloadClassic } from '../../ui/cards/deck';
+import { preloadCards } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
@@ -60,7 +60,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
   const pos = (seat: number) => POS[disp(seat)];
 
   useEffect(() => {
-    preloadClassic();
+    preloadCards();
   }, []);
   useEffect(() => {
     if (!deadline) return;
