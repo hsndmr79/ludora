@@ -11,8 +11,8 @@ import { PushToggle } from '../ui/PushToggle';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Flag } from '../ui/Flag';
 import { Modal } from '../ui/Modal';
-import { LEGAL_PAGES } from '../legal/titles';
-import { legalTitle } from '../legal/titles';
+import { Copyright } from '../ui/Copyright';
+import { LEGAL_PAGES, legalTitle } from '../legal/titles';
 import type { Nav } from '../App';
 
 export default function SettingsScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
@@ -152,7 +152,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
           <p className="field__hint">
             {t('settings.publicLinks')} {location.origin}/#/legal/privacy
           </p>
-          <p className="field__hint">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
+          <Copyright />
         </section>
       )}
 
