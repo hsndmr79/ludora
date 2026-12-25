@@ -10,7 +10,7 @@ import { Modal } from '../ui/Modal';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
 import { formatNumber } from '../ui/format';
-import { DAILY_PRIZE } from '../server/economy';
+import { DAILY_PRIZE, TOURNAMENT_ENTRY_CHIPS } from '../server/economy';
 
 const GAMES = ['okey', 'tavla', 'okey101', 'pisti', 'batak', 'satranc', 'bilardo'] as const;
 const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16], batak: [4, 16], satranc: [4, 8, 16], bilardo: [4, 8, 16] };
@@ -62,7 +62,7 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
       load();
     } catch (e: any) {
       const k = String(e?.message ?? '');
-      setMsg(k.includes('gems') ? t('shop.noGems') : k.includes('club') ? t('tour.clubOnly') : k.includes('full') ? t('tour.full') : t('online.failed'));
+      setMsg(k.includes('chips') ? t('tour.noChips') : k.includes('club') ? t('tour.clubOnly') : k.includes('full') ? t('tour.full') : t('online.failed'));
     }
   };
   const tour = list?.find((x) => x.id === open);
@@ -101,11 +101,11 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                     </strong>
                     <small>
                       {t(`games.${x.game}.name`)} · {ps.length}/{x.size} · {t(`tour.status.${x.status}`)}
-                      {x.entry_gems ? (
+                      {x.entry_gems || x.entry_chips ? (
                         <>
                           {' '}
-                          · <GIcon name="gem" />
-                          {x.entry_gems}
+                          · <GIcon name={x.entry_gems ? 'gem' : 'chip'} />
+                          {formatNumber(x.entry_gems || x.entry_chips, i18n.language)}
                         </>
                       ) : (
                         ''
@@ -122,9 +122,12 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                       {t('tour.leave')}
                     </button>
                   ) : (
-                    <button className="btn btn--sm" onClick={() => act('tournamentJoin', x.id)}>
-                      {t('tour.join')}
-                    </button>
+                    // Eskiden elmasla acilmis turnuvaya yeni kayit yok
+                    !x.entry_gems && (
+                      <button className="btn btn--sm" onClick={() => act('tournamentJoin', x.id)}>
+                        {t('tour.join')}
+                      </button>
+                    )
                   ))}
               </li>
             );
@@ -190,7 +193,7 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
 }
 
 function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const prof = useProfile();
   const [name, setName] = useState('');
   const [game, setGame] = useState<(typeof GAMES)[number]>('okey');
@@ -203,7 +206,7 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
   const isAdmin = prof?.profile?.role === 'admin';
   const submit = async () => {
     try {
-      await callGame('tournamentCreate', { name, game, size, entryGems: entry, community: community || undefined, clubOnly, sponsor: isAdmin && sponsor ? { name: sponsor } : undefined });
+      await callGame('tournamentCreate', { name, game, size, entryChips: entry, community: community || undefined, clubOnly, sponsor: isAdmin && sponsor ? { name: sponsor } : undefined });
       onDone();
     } catch (e: any) {
       setErr(String(e?.message ?? '').includes('club') ? t('tour.clubAdminOnly') : t('online.failed'));
@@ -236,12 +239,12 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
           <label className="field">
             <span className="field__label">{t('tour.entry')}</span>
             <div className="seg">
-              {[0, 5, 10, 25].map((n) => (
+              {TOURNAMENT_ENTRY_CHIPS.map((n) => (
                 <button key={n} className={entry === n ? 'is-on' : ''} onClick={() => setEntry(n)}>
                   {n ? (
                     <>
-                      <GIcon name="gem" />
-                      {n}
+                      <GIcon name="chip" />
+                      {formatNumber(n, i18n.language)}
                     </>
                   ) : (
                     t('tour.free')
