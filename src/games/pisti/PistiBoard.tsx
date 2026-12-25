@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { Card } from '../cards';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
 import { Modal } from '../../ui/Modal';
-import { preloadClassic } from '../../ui/cards/deck';
+import { preloadCards } from '../../ui/cards/deck';
 import { formatNumber } from '../../ui/format';
 import { sideCount, sideOf, wouldCapture, type PistiConfig, type SideHandScore } from './engine';
 import './pisti.css';
@@ -101,7 +101,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
   );
 
   useEffect(() => {
-    preloadClassic();
+    preloadCards();
   }, []);
 
   // Yeni hamle: alma / pisti efektleri
