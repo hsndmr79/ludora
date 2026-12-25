@@ -1055,7 +1055,7 @@
       "earn": "Earn chips",
       "history": "History"
     },
-    "gemsNote": "Gems can only be bought with Pi and are used for gifts, cosmetics and VIP. They can never be used as a stake at tables.",
+    "gemsNote": "Gems can only be bought with Pi and are used for gifts, cosmetics, VIP and tournament entry. They can never be used as a stake at tables.",
     "piSoon": "Pi payments open once the app is approved on Pi Network.",
     "noChipSale": "Chips are never sold. Earn chips by playing, daily rewards and watching ads.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "What are gems?",
-      "a": "Gems can only be bought with Pi and are used for gifts, cosmetics and VIP. They can never be used as a stake or converted to chips."
+      "a": "Gems can only be bought with Pi and are used for gifts, cosmetics, VIP and tournament entry. They can never be used as a stake or converted to chips."
     },
     "noBuyChips": {
       "q": "Can I buy chips?",

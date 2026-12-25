@@ -57,7 +57,7 @@ const tr: Record<LegalPage, LegalDoc> = {
         h: 'Çip ve elmas',
         p: [
           'Çip: yalnızca oyun içi eğlence birimidir. Satın alınamaz; giriş ödülü, günlük ödül, ödüllü reklam, unvan ve sezon ödülleriyle kazanılır. Çip Pi’ye, başka bir kripto paraya veya gerçek paraya çevrilemez ve oyuncular arasında transfer edilemez.',
-          'Elmas: yalnızca Pi ile satın alınır; hediye, tepki, kozmetik ürün, VIP üyelik ve Sezon Kartı’nın Altın yolunda kullanılır; turnuva girişinde kullanılmaz. Masalarda giriş veya bahis olarak kullanılamaz, kazanılamaz, kaybedilemez. Elmas çipe, Pi’ye veya paraya çevrilemez, transfer edilemez. Gönderilen hediyelerde alıcıya elmas veya çip geçmez.',
+          'Elmas: yalnızca Pi ile satın alınır; hediye, tepki, kozmetik ürün, VIP üyelik ve turnuva girişinde kullanılır. Masalarda giriş veya bahis olarak kullanılamaz, kazanılamaz, kaybedilemez. Elmas çipe, Pi’ye veya paraya çevrilemez, transfer edilemez. Gönderilen hediyelerde alıcıya elmas veya çip geçmez.',
           'Çip ve elmasın gerçek bir parasal değeri yoktur. Hesap kapatıldığında iade edilmez.',
         ],
       },
@@ -145,7 +145,7 @@ const en: Record<LegalPage, LegalDoc> = {
         h: 'Chips and gems',
         p: [
           'Chips are an in-game entertainment unit only. They cannot be bought; they are earned via the welcome bonus, daily rewards, rewarded ads, titles and season rewards. Chips cannot be converted to Pi, any cryptocurrency or real money, and cannot be transferred between players.',
-          'Gems can only be bought with Pi and are used for gifts, reactions, cosmetics, VIP membership and the Season Pass Gold track; they are not used for tournament entry. They can never be used as a table entry or stake, and cannot be won or lost. Gems cannot be converted to chips, Pi or money, or transferred. Gifts never transfer gems or chips to the recipient.',
+          'Gems can only be bought with Pi and are used for gifts, reactions, cosmetics, VIP membership and tournament entry. They can never be used as a table entry or stake, and cannot be won or lost. Gems cannot be converted to chips, Pi or money, or transferred. Gifts never transfer gems or chips to the recipient.',
           'Chips and gems have no real monetary value and are not refunded when an account is closed.',
         ],
       },

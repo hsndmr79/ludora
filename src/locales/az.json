@@ -1055,7 +1055,7 @@
       "earn": "Çip qazan",
       "history": "Keçmiş"
     },
-    "gemsNote": "Almaz yalnız Pi ilə alınır; hədiyyə, kosmetika və VIP üçün istifadə olunur. Masalarda mərc kimi istifadə edilə bilməz.",
+    "gemsNote": "Almaz yalnız Pi ilə alınır; hədiyyə, kosmetika, VIP və turnir girişində istifadə olunur. Masalarda mərc kimi istifadə edilə bilməz.",
     "piSoon": "Pi ilə ödəniş, tətbiq Pi Network-də təsdiqlənəndə açılacaq.",
     "noChipSale": "Çip satılmır. Çip; oynayaraq, gündəlik mükafatla və reklam izləyərək qazanılır.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "Elmaslar nədir?",
-      "a": "Elmaslar yalnız Pi ilə alınır və hədiyyələr, kosmetika və VIP üçün istifadə olunur. Onlar heç vaxt mərc kimi istifadə edilə və ya çiplərə dəyişdirilə bilməz."
+      "a": "Elmaslar yalnız Pi ilə alınır və hədiyyələr, kosmetika, VIP və turnir girişləri üçün istifadə olunur. Onlar heç vaxt mərc kimi istifadə edilə və ya çiplərə dəyişdirilə bilməz."
     },
     "noBuyChips": {
       "q": "Çip ala bilərəmmi?",

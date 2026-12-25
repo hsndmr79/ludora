@@ -1055,7 +1055,7 @@
       "earn": "Dapatkan cip",
       "history": "Sejarah"
     },
-    "gemsNote": "Permata hanya boleh dibeli dengan Pi dan digunakan untuk hadiah, kosmetik dan VIP. Ia tidak boleh digunakan sebagai pertaruhan di meja.",
+    "gemsNote": "Permata hanya boleh dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, VIP serta penyertaan kejohanan. Ia tidak boleh digunakan sebagai pertaruhan di meja.",
     "piSoon": "Pembayaran Pi akan dibuka setelah aplikasi diluluskan di Pi Network.",
     "noChipSale": "Cip tidak pernah dijual. Dapatkan cip dengan bermain, ganjaran harian dan menonton iklan.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "Apakah permata?",
-      "a": "Permata hanya boleh dibeli dengan Pi dan digunakan untuk hadiah, kosmetik dan VIP. Ia tidak boleh digunakan sebagai taruhan atau ditukar kepada cip."
+      "a": "Permata hanya boleh dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, VIP dan kemasukan kejohanan. Ia tidak boleh digunakan sebagai taruhan atau ditukar kepada cip."
     },
     "noBuyChips": {
       "q": "Bolehkah saya membeli cip?",

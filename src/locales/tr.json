@@ -1055,7 +1055,7 @@
       "earn": "Çip kazan",
       "history": "Geçmiş"
     },
-    "gemsNote": "Elmas sadece Pi ile alınır; hediye, kozmetik ve VIP için kullanılır. Masalarda bahis olarak kullanılamaz.",
+    "gemsNote": "Elmas sadece Pi ile alınır; hediye, kozmetik, VIP ve turnuva girişinde kullanılır. Masalarda bahis olarak kullanılamaz.",
     "piSoon": "Pi ile ödeme, uygulama Pi Network’te onaylanınca açılacak.",
     "noChipSale": "Çip satılmaz. Çip; oynayarak, günlük ödülle ve reklam izleyerek kazanılır.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "Elmas nedir?",
-      "a": "Elmas sadece Pi ile alınır; hediye, kozmetik ve VIP için kullanılır. Masalarda bahis olarak kullanılamaz, çipe çevrilemez."
+      "a": "Elmas sadece Pi ile alınır; hediye, kozmetik, VIP ve turnuva girişinde kullanılır. Masalarda bahis olarak kullanılamaz, çipe çevrilemez."
     },
     "noBuyChips": {
       "q": "Çip satın alabilir miyim?",
