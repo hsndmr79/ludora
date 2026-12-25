@@ -26,6 +26,7 @@ import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
 import { GIcon } from '../ui/GIcon';
 
 import { EmojiText } from '../ui/Emoji';
+import { Copyright } from '../ui/Copyright';
 
 /** Bota karsi pratik kapali: oyuncular cevrimici masalara yonlenir, bos koltuklara 15 sn sonra etiketli bot oturur. */
 const PRACTICE_VS_BOT = false;
@@ -198,7 +199,7 @@ export function Home({ deck, onDeckChange, nav }: Props) {
             </button>
           ))}
         </nav>
-        <p className="home__copy">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
+        <Copyright />
       </footer>
 
       {showDaily && <DailyModal onClose={() => setShowDaily(false)} />}

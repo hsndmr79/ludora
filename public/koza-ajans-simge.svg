@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Koza Ajans simgesi">
+  <defs>
+    <clipPath id="koza-sol">
+      <path d="M47 48 C 34 8, 4 14, 9 40 C 13 58, 34 58, 47 48 Z"/>
+      <path d="M47 53 C 34 58, 16 68, 22 84 C 28 96, 45 82, 47 53 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Sol kanatlar: koza (ipek iplikle sarılı) -->
+  <g fill="#F7F1E8">
+    <path d="M47 48 C 34 8, 4 14, 9 40 C 13 58, 34 58, 47 48 Z"/>
+    <path d="M47 53 C 34 58, 16 68, 22 84 C 28 96, 45 82, 47 53 Z"/>
+  </g>
+  <g clip-path="url(#koza-sol)" fill="none" stroke="#1E2A44" stroke-width="2.6" stroke-linecap="round">
+    <path d="M0 30 Q 30 22 52 36"/>
+    <path d="M0 44 Q 30 36 52 50"/>
+    <path d="M0 64 Q 30 58 52 70"/>
+    <path d="M0 78 Q 30 72 52 84"/>
+  </g>
+  <!-- Sağ kanatlar: açılmış kelebek -->
+  <g fill="#FF6B35">
+    <path d="M53 48 C 66 8, 96 14, 91 40 C 87 58, 66 58, 53 48 Z"/>
+    <path d="M53 53 C 66 58, 84 68, 78 84 C 72 96, 55 82, 53 53 Z"/>
+  </g>
+</svg>
