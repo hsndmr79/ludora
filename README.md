@@ -106,7 +106,7 @@ Türkçe ve İngilizce tam; diğer 24 dilde menüler, ana ekran, ayarlar, yaş m
 
 `src/legal/content.ts` — Gizlilik Politikası, Kullanım Şartları, KVKK Aydınlatma Metni, Topluluk Kuralları, Hesap ve Veri Silme. Türkçe ve İngilizce.
 
-> ⚠️ **Yayına almadan önce bu metinleri bir hukukçuya kontrol ettirin.** Köşeli parantezli alanları (`[Proje sahibinin adı/unvanı]`, `[adres]`, `[e-posta adresi]`, `[bölge]`) doldurun.
+> ⚠️ **Yayına almadan önce bu metinleri bir hukukçuya kontrol ettirin.** İletişim adresi `bilgi@kozaajans.com`; iş yeri adresi proje sahibinin kararıyla metinlere yazılmaz.
 
 **Yasal bildirim yükümlülüğü:** Reşit olmayanların istismarı şüphesi gibi ağır durumlarda, ilgili ülkenin mevzuatına göre yetkili makamlara bildirim yükümlülüğü doğabilir (Türkiye'de Cumhuriyet Başsavcılığı / ihbar hattı; AB'de ulusal mevzuat). Yönetici panelindeki **Delil paketini indir** düğmesi tarih, saat, kullanıcı kimlikleri ve mesajları içeren dosyayı verir. Paylaşım KVKK/GDPR'a uygun yapılmalıdır.
 
