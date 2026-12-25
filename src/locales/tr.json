@@ -33,9 +33,7 @@
     "botsNote": "Boş koltuklara \"Bot\" etiketli bilgisayar oyuncuları oturur.",
     "start": "Başla",
     "deck": "Kart deseni",
-    "deck_classic": "Klasik",
     "deck_ludora": "Ludora",
-    "credits": "Klasik kart görselleri: Chris Aguilar (Vector Playing Cards), lisans:",
     "tavlaSetup": "Tavla masası",
     "matchLength": "Maç uzunluğu",
     "points": "{{n}} sayı",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} el",
     "note101": "3 \"Bot\" etiketli bilgisayar oyuncusuyla oynarsın. Eşli oyunda karşındaki oyuncu takım arkadaşındır. Toplam puanı en düşük olan kazanır.",
     "practiceVsBot": "Bota karşı pratik",
-    "practiceVsBotDesc": "Bilgisayar oyuncularıyla, internet gerekmeden.",
+    "practiceVsBotDesc": "Bilgisayara karşı oyna, çipin azalmaz.",
     "playOnline": "Çevrimiçi oyna",
     "playOnlineDesc": "Gerçek oyuncularla aynı masada. Boş koltuklara 15 saniye sonra bot oturur.",
     "learn": "Nasıl oynanır?",
@@ -428,7 +426,9 @@
     "invitedMany": "{{n}} oyuncuya davet gönderildi",
     "inviteSelected": "Seçilenleri Davet Et ({{n}})",
     "inviteAll": "Hepsini Davet Et ({{n}})",
-    "invitesOff": "davet kapalı"
+    "invitesOff": "davet kapalı",
+    "seated": "Başka bir masada oyunun sürüyor.",
+    "resumeBtn": "Masana dön"
   },
   "profile": {
     "title": "Profil",
@@ -563,6 +563,8 @@
     "soundHint": "Kart, zar, pul ve taş sesleri",
     "reduceMotion": "Animasyonları azalt",
     "reduceMotionHint": "Eski telefonlarda daha akıcı",
+    "easyColors": "Kolay seçilen renkler",
+    "easyColorsHint": "Kart ve taşlarda daha belirgin renkler, iri işaretler",
     "lightTheme": "Açık tema",
     "lightThemeHint": "Varsayılan koyu temadır",
     "tips": "İpuçları",
@@ -775,7 +777,8 @@
     "whereHome": "Ana ekranda",
     "seenMin": "{{n}} dk önce görüldü",
     "seenHour": "{{n}} saat önce görüldü",
-    "seenDay": "{{n}} gün önce görüldü"
+    "seenDay": "{{n}} gün önce görüldü",
+    "atTables": "Arkadaşların masada"
   },
   "dm": {
     "blocked": "Bu kişiye mesaj gönderemezsin."
@@ -792,7 +795,8 @@
     "official": "Resmi duyuru",
     "system": "Bildirim",
     "supportReply": "Destek cevabı: {{topic}}",
-    "noFriends": "Mesajlaşmak için önce arkadaş ekle."
+    "noFriends": "Mesajlaşmak için önce arkadaş ekle.",
+    "vipItem": "VIP hediyen: {{name}} (31 gün)"
   },
   "invite": {
     "how": "Davet kodunu paylaş. Arkadaşın ilk girişte kodu kullanıp 5 oyun tamamlayınca sen 2.000 çip + 5 elmas, o 2.000 çip kazanır (ayda en fazla 20 davet ödülü).",
@@ -1693,7 +1697,8 @@
     "button": "Paylaş",
     "iWon": "KAZANDIM!",
     "text": "{{game}} masasında {{headline}} Sen de gel, beraber oynayalım: {{link}}",
-    "saved": "Resim kaydedildi, mesaj kopyalandı."
+    "saved": "Resim kaydedildi, mesaj kopyalandı.",
+    "goodGame": "Güzel oyundu!"
   },
   "bug": {
     "button": "Sorun bildir",
@@ -2191,7 +2196,8 @@
     "youEightIn": "8'i soktun!",
     "youEightLost": "8'i kurala aykırı soktun!",
     "youAgain": "Tekrar sen vuruyorsun",
-    "shotCancel": "En üstte bırakırsan vuruş olmaz"
+    "shotCancel": "En üstte bırakırsan vuruş olmaz",
+    "eightBall": "8 Top"
   },
   "rulet": {
     "balance": "Bakiye",
@@ -2340,5 +2346,95 @@
       "Hamle listesinde taşlar simgeyle (♘ at, ♗ fil, ♖ kale, ♕ vezir, ♔ şah), \"x\" alma, \"+\" şah, \"#\" mat demektir. \"Hamleleri kopyala\" düğmesi oyunu metin olarak kopyalar; başka satranç programlarında açabilirsin."
     ],
     "oppTurn": "{{name}} düşünüyor"
+  },
+  "relief": {
+    "title": "Çipin azaldı mı?",
+    "text": "Günde bir kez {{n}} çip bizden.",
+    "wait": "Yeni destek: {{time}}",
+    "claim": "{{n}} çip al",
+    "playing": "Masadaki oyunun bitince alabilirsin."
+  },
+  "push": {
+    "title": "Bildirimler",
+    "hint": "Sıra sana gelince ya da davet edilince haber verelim.",
+    "later": "Sonra",
+    "allow": "Aç",
+    "denied": "Bildirim izni kapalı. Tarayıcı ayarlarından açabilirsin.",
+    "install": "Bildirim için önce Ludora'yı ana ekranına ekle.",
+    "msg": {
+      "turn": "{game}: sıra sende!",
+      "invite": "{name} seni {game} masasına çağırıyor.",
+      "match": "{name} ({game}): maçın başladı!",
+      "weekly": "Haftalık özetin hazır! En iyi oyunun: {game}"
+    }
+  },
+  "sum": {
+    "best": "En iyi hamlen",
+    "points": "Oyun puanı",
+    "pisti": "Pişti yaptın (+{{n}})",
+    "bigTake": "Tek seferde {{n}} kart topladın",
+    "mars": "Mars ettin",
+    "hits": "Bir turda kırdığın pul: {{n}}",
+    "double": "Çift {{n}} attın",
+    "okeyFinish": "Okey atarak bitirdin",
+    "pairsFinish": "Çifte bitirdin",
+    "pairsOkeyFinish": "Çifte gidip okeyle bitirdin",
+    "handWin": "Eli kazandın",
+    "elden": "Elden bitirdin",
+    "opened": "101'i açtın",
+    "bidMade": "{{n}} ihalesini tutturdun",
+    "tricks": "Bir elde {{n}} el aldın",
+    "pot": "Kazandığın pot: {{n}}",
+    "eightWin": "8 numarayı sokup kazandın",
+    "balls": "Bir vuruşta soktuğun top: {{n}}",
+    "mate": "{{n}}. hamlede mat ettin",
+    "promote": "Piyonunu terfi ettirdin",
+    "capture": "Rakibinden aldığın taş: {{x}}",
+    "wheelWin": "Tek turda kazandığın puan: {{n}}"
+  },
+  "replay": {
+    "watch": "Tekrarı izle",
+    "title": "Maç tekrarı",
+    "matches": "Maçlarım",
+    "empty": "Son 7 günde biten çevrimiçi maçın yok.",
+    "keep": "Biten çevrimiçi maçların tekrarı 7 gün saklanır.",
+    "gone": "Bu maçın tekrarı artık yok.",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "prev": "Önceki hamle",
+    "next": "Sonraki hamle",
+    "step": "Hamle {{n}} / {{of}}",
+    "speed": "Hız",
+    "won": "Kazandın",
+    "lost": "Kaybettin"
+  },
+  "series": {
+    "label": "Seri",
+    "single": "Tek maç",
+    "of": "{{n}} maç",
+    "match": "{{n}}. maç / {{of}}",
+    "hint": "Bir arkadaşınla oynarsın, toplam skor görünür. Sonuç kesinleşince seri biter. Giriş çipi her maçta ayrı alınır.",
+    "next": "Sıradaki maç",
+    "auto": "{{n}} sn sonra sıradaki maç",
+    "again": "Yeni seri",
+    "won": "Seriyi kazandın!",
+    "lost": "Seriyi {{name}} kazandı",
+    "draw": "Seri berabere bitti",
+    "waiting": "Arkadaşın bekleniyor",
+    "inviteFriend": "Arkadaşını davet et",
+    "noFriends": "Davet etmek için önce arkadaş ekle.",
+    "ended": "Rakibin devam etmedi, seri bitti."
+  },
+  "weekly": {
+    "title": "Haftalık özetin",
+    "played": "Maç",
+    "won": "Galibiyet",
+    "best": "En iyi oyunun",
+    "bestLine": "{{played}} maçta {{won}} galibiyet",
+    "rank": "Genel sıralama",
+    "up": "{{n}} sıra yükseldin",
+    "down": "{{n}} sıra düştün",
+    "same": "Sıran değişmedi",
+    "entered": "Sıralamaya girdin"
   }
 }

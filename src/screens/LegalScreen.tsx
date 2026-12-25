@@ -1,12 +1,11 @@
 // Yasal sayfalar (uygulama ici "Yasal" menusu ve herkese acik /#/legal/<sayfa> baglantisi).
 import { useTranslation } from 'react-i18next';
 import { legalFor, type LegalPage } from '../legal/content';
+import { LEGAL_PAGES } from '../legal/titles';
 import { ScreenHeader } from '../ui/ScreenHeader';
 
-export type { LegalPage };
-export const LEGAL_PAGES: LegalPage[] = ['terms', 'privacy', 'kvkk', 'community', 'deletion'];
 
-export function LegalScreen({ page, onExit, standalone }: { page: LegalPage; onExit: () => void; standalone?: boolean }) {
+export default function LegalScreen({ page, onExit, standalone }: { page: LegalPage; onExit: () => void; standalone?: boolean }) {
   const { t, i18n } = useTranslation();
   const doc = legalFor(i18n.language)[page];
   return (

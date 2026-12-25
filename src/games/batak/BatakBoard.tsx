@@ -8,11 +8,12 @@ import type { TFunction } from 'i18next';
 import type { Card, Suit } from '../cards';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
 import { SuitMark } from '../../ui/cards/SuitIcon';
-import { preloadClassic } from '../../ui/cards/deck';
+import { preloadCards } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useSpectating } from '../../online/spectating';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 import { canPass, highestBid, legalCards, MAX_BID, minBid, PLAYERS, trickWinner, type BatakState, type TrickCard } from './engine';
@@ -43,6 +44,7 @@ interface Props {
 }
 
 export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrump, onPlay, onNextHand, onRestart, onExit, autopilot, endNote, leaveText, busy }: Props) {
+  const watching = useSpectating();
   const { t } = useTranslation();
   const [selected, setSelected] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(false);
@@ -58,7 +60,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
   const pos = (seat: number) => POS[disp(seat)];
 
   useEffect(() => {
-    preloadClassic();
+    preloadCards();
   }, []);
   useEffect(() => {
     if (!deadline) return;
@@ -93,7 +95,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
     return () => window.clearTimeout(id);
   }, [shownTrick?.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const myTurn = state.turn === mySeat && !busy;
+  const myTurn = !watching && state.turn === mySeat && !busy;
   const playing = state.phase === 'play';
   const legal = useMemo(() => new Set(playing && myTurn ? legalCards(state, mySeat).map((c) => c.id) : []), [state, mySeat, myTurn, playing]);
   const myHand = state.hands[mySeat] ?? [];
@@ -126,7 +128,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
   const hint = (() => {
     if (state.phase === 'handOver' || state.phase === 'gameOver') return '';
     if (autopilot?.on) return t('autopilot.playing');
-    if (state.turn !== mySeat) return t(state.phase === 'bid' ? 'batak.waitBid' : state.phase === 'trump' ? 'batak.waitTrump' : 'batak.waiting', { name: names[state.turn] });
+    if (state.turn !== mySeat || watching) return t(state.phase === 'bid' ? 'batak.waitBid' : state.phase === 'trump' ? 'batak.waitTrump' : 'batak.waiting', { name: names[state.turn] });
     // Ihale ve koz panelinin kendi basligi var
     if (state.phase !== 'play') return '';
     return selected ? t('pisti.tapAgain') : (why ?? t('pisti.yourTurn'));
@@ -279,7 +281,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
             </tbody>
           </table>
           {state.phase === 'gameOver' && state.winner !== null && (
-            <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner] })}</p>
+            <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat && !watching ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner] })}</p>
           )}
           {state.phase === 'gameOver' && endNote}
           <div className="modal__actions">
@@ -323,7 +325,7 @@ export function BatakBoard({ state, mySeat, names, bots, deadline, onBid, onTrum
 
       {confirmExit && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setConfirmExit(false)}>
-          <p>{leaveText ?? t('pisti.leaveText')}</p>
+          {!watching && <p>{leaveText ?? t('pisti.leaveText')}</p>}
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setConfirmExit(false)}>
               {t('common.cancel')}

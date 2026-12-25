@@ -130,6 +130,20 @@ export function welcomeBack(lastAt: number | null, nowMs: number, vip: boolean):
   return nowMs - lastAt >= WELCOME_BACK_DAYS * 86400_000 ? (vip ? WELCOME_BACK.vip : WELCOME_BACK.normal) : 0;
 }
 
+// ---------------- Cipi bitene gunluk destek ----------------
+
+/** Hicbir masaya oturamayacak kadar cipi kalan oyuncuya gunde bir kez verilen destek. */
+export const RELIEF_CHIPS = 500;
+const RELIEF_GAP_MS = 20 * 3600_000;
+
+/** Destek durumu: ihtiyac var mi (en ucuz masaya yetmiyor), simdi alinabilir mi, degilse ne zaman. */
+export function reliefStatus(p: { chips: number; reliefAt: number | null }, minStake: number, nowMs: number): { needed: boolean; canClaim: boolean; readyAt: number | null } {
+  const needed = p.chips < minStake;
+  const readyAt = p.reliefAt === null ? null : p.reliefAt + RELIEF_GAP_MS;
+  const waiting = readyAt !== null && nowMs < readyAt;
+  return { needed, canClaim: needed && !waiting, readyAt: waiting ? readyAt : null };
+}
+
 // ---------------- Profil dogrulama ----------------
 
 /** Basit kufur/hakaret filtresi (TR + EN temel liste; genisletilebilir). */
@@ -227,3 +241,6 @@ export function payouts(stake: number, seats: number, winners: number[], rakeRat
   const prize = winners.length ? Math.floor((pot - rake) / winners.length) : 0;
   return { pot, rake, prize };
 }
+
+/** Gunun turnuvasinda sampiyonun kazandigi cip. */
+export const DAILY_PRIZE = 5000;

@@ -6,11 +6,12 @@ import { useTranslation } from 'react-i18next';
 import type { Card } from '../cards';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
 import { Modal } from '../../ui/Modal';
-import { preloadClassic } from '../../ui/cards/deck';
+import { preloadCards } from '../../ui/cards/deck';
 import { formatNumber } from '../../ui/format';
 import { sideCount, sideOf, wouldCapture, type PistiConfig, type SideHandScore } from './engine';
 import './pisti.css';
 import { useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useSpectating } from '../../online/spectating';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { TeaGlass } from '../../ui/TeaGlass';
 
@@ -75,6 +76,7 @@ interface Sweep {
 }
 
 export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNextHand, onRestart, onExit, leaveText, busy, autopilot, endNote }: Props) {
+  const watching = useSpectating();
   const { t, i18n } = useTranslation();
   const config = view.config;
   const n = config.players;
@@ -99,7 +101,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
   );
 
   useEffect(() => {
-    preloadClassic();
+    preloadCards();
   }, []);
 
   // Yeni hamle: alma / pisti efektleri
@@ -134,7 +136,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
   const secondsLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
   useTurnClock(deadline);
 
-  const myTurn = view.phase === 'playing' && view.turn === mySeat && !busy;
+  const myTurn = !watching && view.phase === 'playing' && view.turn === mySeat && !busy;
   const myHand = view.myHand;
   const top = view.pile.length ? view.pile[view.pile.length - 1] : null;
 
@@ -301,7 +303,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
               t('pisti.gameOver')
             ) : (
               <span className={`result--${view.winnerSide === mySide ? 'win' : 'lose'}`}>
-                {view.winnerSide === mySide ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: sideLabel(view.winnerSide) })}
+                {view.winnerSide === mySide && !watching ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: sideLabel(view.winnerSide) })}
               </span>
             )
           }
@@ -392,7 +394,7 @@ export function PistiBoard({ view, mySeat, names, bots, deadline, onPlay, onNext
 
       {confirmExit && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setConfirmExit(false)}>
-          <p>{leaveText ?? t('pisti.leaveText')}</p>
+          {!watching && <p>{leaveText ?? t('pisti.leaveText')}</p>}
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setConfirmExit(false)}>
               {t('common.cancel')}

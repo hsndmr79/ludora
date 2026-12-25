@@ -12,6 +12,7 @@ import { useProfile } from '../net/profile';
 import { callGame, supabase } from '../net/supabase';
 import { DailyModal } from './DailyModal';
 import { Flag, COUNTRY_CODES, countryName, suggestCountry } from '../ui/Flag';
+import { MyMatches } from '../progress/MyMatches';
 import { TitleIcon } from '../progress/TitleBadge';
 import { compressImage } from '../ui/image';
 import { Framed } from '../shop/cosmetics';
@@ -25,7 +26,7 @@ import { Emo } from '../ui/Emoji';
 const GAMES = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'] as const;
 
 /** Sayfa uzamasin diye bolumler sekmelerde. */
-const TABS = ['profile', 'titles', 'badges', 'account', 'avatar'] as const;
+const TABS = ['profile', 'matches', 'titles', 'badges', 'account', 'avatar'] as const;
 
 export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav }) {
   const { t, i18n } = useTranslation();
@@ -155,9 +156,9 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
         }
       />
       <div className="seg seg--scroll seg--fill">
-        {TABS.map((k) => (
+        {TABS.filter((k) => k !== 'matches' || ctx?.matchExtras).map((k) => (
           <button key={k} className={tab === k ? 'is-on' : ''} onClick={() => (setTab(k), setMsg(null))}>
-            {t(k === 'account' ? 'settings.account' : `profile.${k === 'profile' ? 'title' : k}`)}
+            {t(k === 'account' ? 'settings.account' : k === 'matches' ? 'replay.matches' : `profile.${k === 'profile' ? 'title' : k}`)}
           </button>
         ))}
       </div>
@@ -212,6 +213,8 @@ export function ProfileScreen({ onExit, nav }: { onExit: () => void; nav: Nav })
           <SkillCard userId={profile.id} />
         </div>
       )}
+
+      {tab === 'matches' && <MyMatches nav={nav} />}
 
       {tab === 'titles' && (
         <section className="lobby__card">

@@ -33,9 +33,7 @@
     "botsNote": "Lugares vazios são ocupados por jogadores do computador marcados como “Bot”.",
     "start": "Começar",
     "deck": "Estilo das cartas",
-    "deck_classic": "Clássico",
     "deck_ludora": "Ludora",
-    "credits": "Arte das cartas clássicas: Chris Aguilar (Vector Playing Cards), licença:",
     "tavlaSetup": "Mesa de Tavla",
     "matchLength": "Duração da partida",
     "points": "{{n}} pontos",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} rodadas",
     "note101": "Você joga com 3 jogadores do computador (“Bot”). Em duplas, o jogador à sua frente é seu parceiro. Vence a menor pontuação total.",
     "practiceVsBot": "Treinar contra bots",
-    "practiceVsBotDesc": "Com jogadores do computador, sem internet.",
+    "practiceVsBotDesc": "Contra o computador, sem gastar fichas.",
     "playOnline": "Jogar online",
     "playOnlineDesc": "Jogadores reais na mesma mesa. Lugares vazios recebem bots após 15 segundos.",
     "learn": "Como jogar",
@@ -428,7 +426,9 @@
     "invitedMany": "Convites enviados para {{n}} jogadores",
     "inviteSelected": "Convidar selecionados ({{n}})",
     "inviteAll": "Convidar todos ({{n}})",
-    "invitesOff": "convites desativados"
+    "invitesOff": "convites desativados",
+    "seated": "Você tem uma partida em andamento em outra mesa.",
+    "resumeBtn": "Voltar à sua mesa"
   },
   "profile": {
     "title": "Perfil",
@@ -563,6 +563,8 @@
     "soundHint": "Sons de cartas, dados, fichas e peças",
     "reduceMotion": "Reduzir animações",
     "reduceMotionHint": "Mais fluido em celulares mais antigos",
+    "easyColors": "Cores fáceis de distinguir",
+    "easyColorsHint": "Cores mais nítidas e símbolos maiores nas cartas e pedras",
     "lightTheme": "Tema claro",
     "lightThemeHint": "O tema escuro é o padrão",
     "tips": "Dicas",
@@ -775,7 +777,8 @@
     "whereHome": "Na tela inicial",
     "seenMin": "visto há {{n}} min",
     "seenHour": "visto há {{n}} h",
-    "seenDay": "visto há {{n}} d"
+    "seenDay": "visto há {{n}} d",
+    "atTables": "Amigos nas mesas"
   },
   "dm": {
     "blocked": "Você não pode enviar mensagens para esta pessoa."
@@ -792,7 +795,8 @@
     "official": "Anúncio oficial",
     "system": "Notificação",
     "supportReply": "Resposta do suporte: {{topic}}",
-    "noFriends": "Adicione amigos primeiro para enviar mensagens."
+    "noFriends": "Adicione amigos primeiro para enviar mensagens.",
+    "vipItem": "Seu presente VIP: {{name}} (31 dias)"
   },
   "invite": {
     "how": "Compartilhe seu código de convite. Quando seu amigo o usar no primeiro acesso e completar 5 partidas, você ganha 2.000 fichas + 5 gemas e ele ganha 2.000 fichas (até 20 recompensas de convite por mês).",
@@ -1693,7 +1697,8 @@
     "button": "Compartilhar",
     "iWon": "EU VICI!",
     "text": "{{headline}} na mesa de {{game}}. Venha jogar comigo: {{link}}",
-    "saved": "Imagem salva, mensagem copiada."
+    "saved": "Imagem salva, mensagem copiada.",
+    "goodGame": "Boa partida!"
   },
   "bug": {
     "button": "Relatar um problema",
@@ -2191,7 +2196,8 @@
     "youEightIn": "Você encaçapou a 8!",
     "youEightLost": "Você encaçapou a 8 irregularmente!",
     "youAgain": "Você joga novamente",
-    "shotCancel": "Solte no topo para cancelar"
+    "shotCancel": "Solte no topo para cancelar",
+    "eightBall": "Bola 8"
   },
   "rulet": {
     "balance": "Saldo",
@@ -2340,5 +2346,95 @@
       "Na lista de jogadas, as peças aparecem como símbolos (♘ cavalo, ♗ bispo, ♖ torre, ♕ dama, ♔ rei), \"x\" é captura, \"+\" xeque, \"#\" mate. \"Copiar jogadas\" copia a partida como texto (PGN), que outros programas de xadrez abrem."
     ],
     "oppTurn": "{{name}} está pensando"
+  },
+  "relief": {
+    "title": "Poucas fichas?",
+    "text": "Uma vez por dia, {{n}} fichas por nossa conta.",
+    "wait": "Próxima ajuda: {{time}}",
+    "claim": "Pegar {{n}} fichas",
+    "playing": "Você pode pegar quando sua partida terminar."
+  },
+  "push": {
+    "title": "Notificações",
+    "hint": "Avisamos quando for sua vez ou você for convidado.",
+    "later": "Depois",
+    "allow": "Ativar",
+    "denied": "As notificações estão bloqueadas. Permita nas configurações do navegador.",
+    "install": "Para receber avisos, primeiro adicione o Ludora à tela inicial.",
+    "msg": {
+      "turn": "{game}: é a sua vez!",
+      "invite": "{name} convida você para uma mesa de {game}.",
+      "match": "{name} ({game}): sua partida começou!",
+      "weekly": "Seu resumo da semana está pronto! Seu melhor jogo: {game}"
+    }
+  },
+  "sum": {
+    "best": "Sua melhor jogada",
+    "points": "Pontos da partida",
+    "pisti": "Você fez Pişti (+{{n}})",
+    "bigTake": "Cartas pegas de uma vez: {{n}}",
+    "mars": "Você venceu com mars",
+    "hits": "Peças batidas em um turno: {{n}}",
+    "double": "Dupla de {{n}} nos dados",
+    "okeyFinish": "Você bateu com o okey",
+    "pairsFinish": "Você bateu em duplas",
+    "pairsOkeyFinish": "Você bateu em duplas com o okey",
+    "handWin": "Você ganhou a mão",
+    "elden": "Você bateu direto da mão",
+    "opened": "Você abriu com 101",
+    "bidMade": "Lance cumprido: {{n}}",
+    "tricks": "Vazas em uma mão: {{n}}",
+    "pot": "Pot ganho: {{n}}",
+    "eightWin": "Você encaçapou a 8 e venceu",
+    "balls": "Bolas em uma tacada: {{n}}",
+    "mate": "Xeque-mate no lance {{n}}",
+    "promote": "Seu peão foi promovido",
+    "capture": "Peça capturada: {{x}}",
+    "wheelWin": "Pontos em uma rodada: {{n}}"
+  },
+  "replay": {
+    "watch": "Ver replay",
+    "title": "Replay da partida",
+    "matches": "Minhas partidas",
+    "empty": "Nenhuma partida online terminada nos últimos 7 dias.",
+    "keep": "Os replays das partidas online ficam guardados por 7 dias.",
+    "gone": "Este replay não está mais disponível.",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "prev": "Jogada anterior",
+    "next": "Próxima jogada",
+    "step": "Jogada {{n}} / {{of}}",
+    "speed": "Velocidade",
+    "won": "Venceu",
+    "lost": "Perdeu"
+  },
+  "series": {
+    "label": "Série",
+    "single": "Partida única",
+    "of": "{{n}} partidas",
+    "match": "Partida {{n}} / {{of}}",
+    "hint": "Você joga contra um amigo e vê o placar total. A série termina quando o resultado está definido. A entrada é cobrada em cada partida.",
+    "next": "Próxima partida",
+    "auto": "Próxima partida em {{n}} s",
+    "again": "Nova série",
+    "won": "Você venceu a série!",
+    "lost": "{{name}} venceu a série",
+    "draw": "A série terminou empatada",
+    "waiting": "Esperando seu amigo",
+    "inviteFriend": "Convidar um amigo",
+    "noFriends": "Adicione um amigo primeiro para convidar.",
+    "ended": "Seu adversário não continuou, a série acabou."
+  },
+  "weekly": {
+    "title": "Seu resumo da semana",
+    "played": "Partidas",
+    "won": "Vitórias",
+    "best": "Seu melhor jogo",
+    "bestLine": "{{won}} vitórias em {{played}} partidas",
+    "rank": "Ranking geral",
+    "up": "Subiu {{n}} posições",
+    "down": "Caiu {{n}} posições",
+    "same": "Sua posição não mudou",
+    "entered": "Você entrou no ranking"
   }
 }

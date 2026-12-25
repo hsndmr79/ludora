@@ -33,9 +33,7 @@
     "botsNote": "Boş yerləri “Bot” işarəli kompüter oyunçuları tutur.",
     "start": "Başla",
     "deck": "Kart dizaynı",
-    "deck_classic": "Klassik",
     "deck_ludora": "Ludora",
-    "credits": "Klassik kart təsvirləri: Chris Aguilar (Vector Playing Cards), lisenziya:",
     "tavlaSetup": "Nərd masası",
     "matchLength": "Matçın uzunluğu",
     "points": "{{n}} xal",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} əl",
     "note101": "3 kompüter oyunçusu (“Bot”) ilə oynayırsan. Cüt rejimdə qarşındakı oyunçu tərəfdaşındır. Ən az ümumi xal qazanır.",
     "practiceVsBot": "Botlara qarşı məşq",
-    "practiceVsBotDesc": "Kompüter oyunçuları ilə, internetsiz.",
+    "practiceVsBotDesc": "Kompüterə qarşı oyna, çipin azalmır.",
     "playOnline": "Onlayn oyna",
     "playOnlineDesc": "Eyni masada real oyunçular. 15 saniyədən sonra boş yerləri botlar tutur.",
     "learn": "Necə oynanılır",
@@ -428,7 +426,9 @@
     "invitedMany": "{{n}} oyunçuya dəvət göndərildi",
     "inviteSelected": "Seçilənləri dəvət et ({{n}})",
     "inviteAll": "Hamısını dəvət et ({{n}})",
-    "invitesOff": "dəvətlər bağlıdır"
+    "invitesOff": "dəvətlər bağlıdır",
+    "seated": "Başqa bir masada oyunun davam edir.",
+    "resumeBtn": "Masana qayıt"
   },
   "profile": {
     "title": "Profil",
@@ -563,6 +563,8 @@
     "soundHint": "Kart, zər, pul və daş səsləri",
     "reduceMotion": "Animasiyaları azalt",
     "reduceMotionHint": "Köhnə telefonlarda daha axıcı",
+    "easyColors": "Asan seçilən rənglər",
+    "easyColorsHint": "Kart və daşlarda daha aydın rənglər, iri işarələr",
     "lightTheme": "Açıq tema",
     "lightThemeHint": "Varsayılan tünd mövzudur",
     "tips": "İpucları",
@@ -775,7 +777,8 @@
     "whereHome": "Ana ekranda",
     "seenMin": "{{n}} dəq əvvəl görüldü",
     "seenHour": "{{n}} saat əvvəl görüldü",
-    "seenDay": "{{n}} gün əvvəl görüldü"
+    "seenDay": "{{n}} gün əvvəl görüldü",
+    "atTables": "Dostların masada"
   },
   "dm": {
     "blocked": "Bu şəxsə mesaj göndərə bilməzsən."
@@ -792,7 +795,8 @@
     "official": "Rəsmi elan",
     "system": "Bildiriş",
     "supportReply": "Dəstək cavabı: {{topic}}",
-    "noFriends": "Mesajlaşmaq üçün əvvəlcə dost əlavə et."
+    "noFriends": "Mesajlaşmaq üçün əvvəlcə dost əlavə et.",
+    "vipItem": "VIP hədiyyən: {{name}} (31 gün)"
   },
   "invite": {
     "how": "Dəvət kodunu paylaş. Dostun ilk girişdə kodu istifadə edib 5 oyun tamamlayanda sən 2.000 çip + 5 almaz, o isə 2.000 çip qazanır (ayda maksimum 20 dəvət mükafatı).",
@@ -1693,7 +1697,8 @@
     "button": "Paylaş",
     "iWon": "MƏN QAZANDIM!",
     "text": "{{game}} masasında {{headline}} Sən də gəl, mənimlə oyna: {{link}}",
-    "saved": "Şəkil yadda saxlanıldı, mesaj kopyalandı."
+    "saved": "Şəkil yadda saxlanıldı, mesaj kopyalandı.",
+    "goodGame": "Gözəl oyun idi!"
   },
   "bug": {
     "button": "Problem bildirişi",
@@ -2191,7 +2196,8 @@
     "youEightIn": "8-i saldın!",
     "youEightLost": "8-i səhv qaydada saldın!",
     "youAgain": "Yenidən sən vurursan",
-    "shotCancel": "Ən yuxarıda buraxsan, vuruş olmaz"
+    "shotCancel": "Ən yuxarıda buraxsan, vuruş olmaz",
+    "eightBall": "8 Top"
   },
   "rulet": {
     "balance": "Balans",
@@ -2340,5 +2346,95 @@
       "Gediş siyahısında daşlar simvollarla göstərilir (♘ at, ♗ fil, ♖ qala, ♕ vəzir, ♔ şah), \"x\" daş almaq, \"+\" şah, \"#\" isə mat deməkdir. \"Gedişləri kopyala\" düyməsi oyunu mətn (PGN) kimi kopyalayır; başqa şahmat proqramlarında aça bilərsən."
     ],
     "oppTurn": "{{name}} düşünür"
+  },
+  "relief": {
+    "title": "Çipin azalıb?",
+    "text": "Gündə bir dəfə {{n}} çip bizdən.",
+    "wait": "Növbəti dəstək: {{time}}",
+    "claim": "{{n}} çip al",
+    "playing": "Masadakı oyunun bitəndə ala bilərsən."
+  },
+  "push": {
+    "title": "Bildirişlər",
+    "hint": "Növbən çatanda və ya dəvət alanda xəbər verək.",
+    "later": "Sonra",
+    "allow": "Aç",
+    "denied": "Bildirişlər bağlıdır. Brauzer ayarlarından icazə ver.",
+    "install": "Bildiriş üçün əvvəlcə Ludora-nı ana ekrana əlavə et.",
+    "msg": {
+      "turn": "{game}: növbə səndədir!",
+      "invite": "{name} səni {game} masasına çağırır.",
+      "match": "{name} ({game}): oyunun başladı!",
+      "weekly": "Həftəlik xülasən hazırdır! Ən yaxşı oyunun: {game}"
+    }
+  },
+  "sum": {
+    "best": "Ən yaxşı gedişin",
+    "points": "Oyun xalı",
+    "pisti": "Pişti etdin (+{{n}})",
+    "bigTake": "Bir dəfəyə yığdığın kart: {{n}}",
+    "mars": "Mars etdin",
+    "hits": "Bir növbədə vurduğun daş: {{n}}",
+    "double": "Qoşa {{n}} atdın",
+    "okeyFinish": "Okey ataraq bitirdin",
+    "pairsFinish": "Cüt bitirdin",
+    "pairsOkeyFinish": "Cüt və okeylə bitirdin",
+    "handWin": "Əli qazandın",
+    "elden": "Əldən bitirdin",
+    "opened": "101 ilə açdın",
+    "bidMade": "İhaləni tutdun: {{n}}",
+    "tricks": "Bir əldə götürdüyün əl: {{n}}",
+    "pot": "Qazandığın pot: {{n}}",
+    "eightWin": "8 nömrəni salıb qazandın",
+    "balls": "Bir zərbədə saldığın top: {{n}}",
+    "mate": "{{n}}-ci gedişdə mat etdin",
+    "promote": "Piyonu yüksəltdin",
+    "capture": "Rəqibdən aldığın fiqur: {{x}}",
+    "wheelWin": "Bir turda qazandığın xal: {{n}}"
+  },
+  "replay": {
+    "watch": "Təkrara bax",
+    "title": "Oyunun təkrarı",
+    "matches": "Oyunlarım",
+    "empty": "Son 7 gündə bitən onlayn oyunun yoxdur.",
+    "keep": "Bitən onlayn oyunların təkrarı 7 gün saxlanılır.",
+    "gone": "Bu oyunun təkrarı artıq yoxdur.",
+    "play": "Oynat",
+    "pause": "Dayandır",
+    "prev": "Əvvəlki gediş",
+    "next": "Növbəti gediş",
+    "step": "Gediş {{n}} / {{of}}",
+    "speed": "Sürət",
+    "won": "Qazandın",
+    "lost": "Uduzdun"
+  },
+  "series": {
+    "label": "Seriya",
+    "single": "Tək oyun",
+    "of": "{{n}} oyun",
+    "match": "{{n}}. oyun / {{of}}",
+    "hint": "Dostunla oynayırsan, ümumi hesab görünür. Nəticə dəqiqləşəndə seriya bitir. Giriş çipi hər oyunda ayrıca alınır.",
+    "next": "Növbəti oyun",
+    "auto": "Növbəti oyun {{n}} san sonra",
+    "again": "Yeni seriya",
+    "won": "Seriyanı qazandın!",
+    "lost": "Seriyanı {{name}} qazandı",
+    "draw": "Seriya heç-heçə bitdi",
+    "waiting": "Dostun gözlənilir",
+    "inviteFriend": "Dostunu dəvət et",
+    "noFriends": "Dəvət etmək üçün əvvəlcə dost əlavə et.",
+    "ended": "Rəqibin davam etmədi, seriya bitdi."
+  },
+  "weekly": {
+    "title": "Həftəlik xülasən",
+    "played": "Oyun",
+    "won": "Qələbə",
+    "best": "Ən yaxşı oyunun",
+    "bestLine": "{{played}} oyunda {{won}} qələbə",
+    "rank": "Ümumi sıralama",
+    "up": "{{n}} pillə qalxdın",
+    "down": "{{n}} pillə düşdün",
+    "same": "Yerin dəyişmədi",
+    "entered": "Sıralamaya daxil oldun"
   }
 }

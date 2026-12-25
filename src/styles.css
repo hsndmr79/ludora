@@ -1,6 +1,11 @@
 :root {
   /* Ludora renkleri (Pi'nin mor-altin renkleri KULLANILMAZ) */
   --felt: #1f7a64;
+  /* Kart sembolleri */
+  --suit-S: #1b2228;
+  --suit-C: #1b2228;
+  --suit-H: #d0342a;
+  --suit-D: #d0342a;
   --felt-dark: #0d3b34;
   --night: #0a2823;
   --cream: #f6ebd9;
@@ -465,29 +470,6 @@ body {
   width: 100%;
   height: auto;
 }
-/* Klasik deste: hazir SVG gorsel, koseleri yuvarlatilmis beyaz kart */
-.pcard--img {
-  position: relative;
-  aspect-ratio: 225 / 314;
-  overflow: hidden;
-  border-radius: 7% / 5%;
-  background: #fefefe;
-}
-.pcard--img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.pcard--img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(60, 50, 35, 0.28);
-  pointer-events: none;
-}
-
 .home__credits {
   margin-top: 28px;
   font-size: 11px;
@@ -497,10 +479,11 @@ body {
 }
 .home__credits p { margin: 10px 0 0; opacity: 0.8; }
 .home__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.home__copy { font-size: 12px; opacity: 0.9 !important; }
-.pcard.pcard--img {
-  border-radius: 7% / 5%;
-}
+.copyright { margin: 4px 0 0; font-size: 12px; line-height: 1.4; }
+.home__credits .copyright { opacity: 1; }
+.copyright__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--cream-dim); text-decoration: none; text-align: start; }
+.copyright__link img { flex: none; width: 24px; height: 24px; }
+.copyright__link:hover, .copyright__link:focus-visible { color: var(--cream); text-decoration: underline; }
 
 /* ---------- Sayi secici (−/+) ---------- */
 .stepper {

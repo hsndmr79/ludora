@@ -1,6 +1,6 @@
 // Yonetici panelinden degistirilebilen ayarlar ve varsayilan degerleri.
 // Sunucu ve istemci ayni birlestirme kuralini kullanir: app_config satiri varsa varsayilanin ustune yazar.
-import { RAKE, SALONS, START_CHIPS, WELCOME_BACK, XP_PLAY, XP_WIN, type Salon } from './economy';
+import { RAKE, RELIEF_CHIPS, SALONS, START_CHIPS, WELCOME_BACK, XP_PLAY, XP_WIN, type Salon } from './economy';
 import { GEM_PACKS, VIP_PLANS, type GemPack, type VipPlan } from './catalog';
 import { SEASON_PRIZES, TITLES, type TitleDef } from './progress';
 
@@ -14,6 +14,8 @@ export interface AppConfig {
     xpWin: number;
     fixedWinPrize: number;
     welcomeBack: { normal: number; vip: number };
+    /** Cipi bitene gunde bir kez verilen destek (0 = kapali). */
+    reliefChips: number;
     adReward: number;
     adDailyLimit: number;
     adMakeupPerMonth: number;
@@ -36,6 +38,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     xpWin: XP_WIN,
     fixedWinPrize: 500,
     welcomeBack: { ...WELCOME_BACK },
+    reliefChips: RELIEF_CHIPS,
     adReward: 200,
     adDailyLimit: 20,
     adMakeupPerMonth: 3,
@@ -46,7 +49,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   season: { prizes: SEASON_PRIZES, weights: { acemi: 1, orta: 2, usta: 3, vip: 4 } },
   invite: { inviterChips: 2000, inviterGems: 5, inviteeChips: 2000, gamesNeeded: 5, monthlyCap: 20 },
   birthday: { chips: 10_000, gems: 20, vipChips: 30_000, vipGems: 50 },
-  flags: { piLogin: false, piPayments: false, ads: false, push: false, translate: false, guestLogin: true, testMode: false, fortune: false, dailyCup: false, seasonPass: false, league: false, gamePoker: true, gameRulet: true },
+  flags: { piLogin: false, piPayments: false, ads: false, push: true, translate: false, guestLogin: true, testMode: false, fortune: false, dailyCup: false, seasonPass: false, league: false, gamePoker: true, gameRulet: true },
 };
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);

@@ -55,6 +55,10 @@
 .switchrow span { display: flex; flex-direction: column; gap: 2px; }
 .switchrow small { color: var(--cream-dim); font-size: 12px; }
 .linklist { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+/* Ayarlar > Yasal: esit boyda uc sutun dugme, altinda ince cizgi ve kucuk bilgi satirlari */
+.settings .linklist { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.settings .linklist li { display: grid; }
+.settings .linklist .linkbtn { width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 12px; line-height: 1.2; justify-content: center; text-align: center; }
 
 /* Sekme cubugu */
 .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tabbar-h) + var(--game-safe-bottom)); padding-bottom: var(--game-safe-bottom); background: rgba(8, 32, 28, 0.96); border-top: 1px solid var(--line); }
@@ -125,6 +129,36 @@ html.game-landscape-fallback #root .ch {
 .quick__btn--admin { border-color: var(--gold); }
 .pilogin { display: flex; flex-direction: column; gap: 2px; width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--gold); background: rgba(243, 201, 105, 0.1); color: var(--cream); font: inherit; text-align: start; cursor: pointer; }
 .pilogin span { font-size: 12px; color: var(--cream-dim); }
+/* Ana sayfadaki seritler: Pi girisi + tek bilgi seridi (cip destegi, arkadas masalari, bildirim) */
+.homebars { display: flex; gap: 10px; }
+.homebars:not(:empty) { margin-top: 14px; }
+.homebars > * { flex: 1 1 0; min-width: 0; margin: 0; }
+.notebar { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 12px; border-radius: 14px; border: 1px solid rgba(243, 201, 105, 0.45); background: rgba(8, 28, 23, 0.72); color: var(--cream); }
+.notebar--relief { background: linear-gradient(90deg, rgba(176, 130, 31, 0.5), rgba(8, 28, 23, 0.75)); }
+.notebar > .chipicon { width: 28px; height: 28px; flex: none; }
+.notebar__text { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.notebar__text strong { font-size: 14px; }
+.notebar__text small { font-size: 12px; color: var(--cream-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.notebar .btn { flex: none; white-space: nowrap; }
+.notebar__label { flex: none; max-width: 110px; font-size: 13px; line-height: 1.2; }
+.notebar__scroll { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ftable { flex: none; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 6px 0 8px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.08); color: var(--cream); font: inherit; text-align: start; cursor: pointer; }
+.ftable__meta { display: grid; line-height: 1.2; max-width: 120px; }
+.ftable__meta > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ftable__meta strong { font-size: 13px; }
+.ftable__meta small { font-size: 11.5px; color: var(--cream-dim); }
+.ftable__go { padding: 6px 10px; border-radius: 9px; border: 1px solid rgba(243, 201, 105, 0.6); font-size: 12.5px; font-weight: 800; }
+.ftable__go.is-join { background: linear-gradient(180deg, #ffe08a, #d9a83a); border-color: transparent; color: #2a1a00; }
+/* Turnuva acma: yedi oyun iki satirda, hepsi gorunur */
+.seg.tourgames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 6px; }
+.modal .seg.tourgames button { min-height: 32px; padding: 0 2px; font-size: 12.5px; }
+/* Oyun sonu ozeti */
+.endsum { display: grid; gap: 4px; margin: 8px 0 0; }
+.endsum__best { margin: 0; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 1.3; }
+.endsum__best small { display: block; color: var(--cream-dim); font-size: 11.5px; }
+.endsum__stats { display: flex; justify-content: center; gap: 14px; margin: 0; font-size: 13px; }
+.endsum__stats span { color: var(--cream-dim); }
+.endsum__stats b { margin-inline-start: 5px; font-variant-numeric: tabular-nums; }
 .eventbar { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: linear-gradient(90deg, rgba(243, 201, 105, 0.2), rgba(242, 121, 91, 0.2)); font-weight: 700; font-size: 14px; }
 .bdays__row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
 .bdays__item { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: var(--cream); font: inherit; font-size: 12px; cursor: pointer; max-width: 72px; }
@@ -375,7 +409,7 @@ label.btn { display: inline-flex; align-items: center; justify-content: center; 
 
 /* Masa ustu katmani */
 .specbar, .sponsorbadge, .sysnote, .bdaynote { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(9, 34, 30, 0.92); border: 1px solid var(--line); white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
-.specbar { top: calc(180px + var(--game-safe-top)); border-color: #7fd3f0; }
+.specbar { bottom: calc(6px + var(--game-safe-bottom)); border-color: #7fd3f0; }
 .sponsorbadge { bottom: calc(6px + var(--game-safe-bottom)); display: flex; align-items: center; gap: 6px; color: var(--gold); }
 .sysnote { top: calc(90px + var(--game-safe-top)); border-color: var(--gold); }
 .bdaynote { top: calc(126px + var(--game-safe-top)); border-color: var(--coral); color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; }
@@ -1240,7 +1274,7 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
      adlari kartlarda); yasal metinler ve telif satiri Ayarlar'da. */
   .home.home--tabs { padding-bottom: calc(var(--tabbar-h) + 16px + var(--game-safe-bottom)); }
   .home.home--main { --pih: 0px; padding-bottom: calc(var(--tabbar-h) + 8px + var(--game-safe-bottom)); }
-  .home--main:has(> .pilogin) { --pih: 62px; }
+  .home--main:has(> .homebars > *) { --pih: 62px; }
   .home--main > .lobbybanner,
   .home--main > .home__credits,
   .home--main .gametile__desc { display: none; }
@@ -1248,7 +1282,11 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .home--main .home__brand { display: none; }
   .topmenu { order: 0; flex: 1 1 0; min-width: 0; gap: 6px; }
   .topmenu__btn { height: 44px; padding: 2px 6px; gap: 6px; font-size: 12px; }
-  .home--main > .pilogin { height: 52px; margin: 10px 0 0; justify-content: center; }
+  .homebars:not(:empty) { height: 52px; margin: 10px 0 0; gap: 10px; }
+  .homebars > * { margin: 0; justify-content: center; }
+  .homebars > .notebar { justify-content: flex-start; padding-block: 0; }
+  .homebars > .pilogin:not(:only-child) { flex: 0 1 34%; }
+  .homebars > .pilogin:not(:only-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .home--main > .gamegrid { margin-top: 10px; }
   /* Aciklama yazisi yok: karartma yalnizca oyun adinin arkasinda */
   .home--main .gametile--photo::before { background: linear-gradient(180deg, rgba(4, 12, 9, 0) 62%, rgba(4, 12, 9, 0.85) 100%), var(--art) center / cover no-repeat; }
@@ -1293,7 +1331,7 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .modal { padding: 10px 16px; }
   .modal__box { max-height: calc(var(--gh) - 20px); }
   .modal__box--wide { width: min(780px, 100%); }
-  .twocol, .switchgrid, .settings .linklist, .langlist, .shop__vip, .profile .titlelist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: start; }
+  .twocol, .switchgrid, .langlist, .shop__vip, .profile .titlelist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: start; }
   .home .twocol > .lobby__card, .home .twocol > div > :first-child { margin-top: 0; }
   .modal .field { margin-bottom: 8px; }
   .modal .field__label { margin-bottom: 4px; }
@@ -1312,7 +1350,6 @@ html.game-landscape-fallback .modal__box { max-height: calc(var(--gh) - 24px); o
   .home .lobby__card { margin-top: 10px; padding: 12px 14px; }
   .shop__vip .packs { margin-top: 0; }
   .shop__vip p:first-child { margin-top: 0; }
-  .settings .linklist { margin-top: 0; }
   .help .textin--area { min-height: 0; height: 84px; }
   .vipperks { margin: 8px 0; gap: 4px; }
   .profile .pcardx { padding: 12px; }
@@ -1717,3 +1754,90 @@ html.game-landscape-fallback .tablehud .playchest { position: static; }
   .modal__box > ul.rules { columns: 2; column-gap: 34px; font-size: 13.5px; line-height: 1.35; }
   .modal__box > ul.rules li { break-inside: avoid; }
 }
+
+/* Internet kesildi seridi: ustte ortada, dokunmayi engellemez */
+.offlinebar {
+  position: fixed;
+  z-index: 125;
+  top: calc(6px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #b3261e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.seatednote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* Izleyici: hamle dugmeleri gorunmez (sadece bakar) */
+html[data-watching] :is(.pk-actions, .rl-foot, .obtns) { visibility: hidden; }
+
+/* Uzun adlar: dar levhalarda tasmaz, sonu "..." olur */
+.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate { min-width: 0; }
+.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate__meta { min-width: 0; max-width: 100%; }
+.okey--duz :is(.oseat--left, .oseat--right, .ome__bar) .plate__name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.okey--duz :is(.oseat--left, .oseat--right) .plate__name .botbadge { display: block; width: max-content; margin: 2px auto 0; }
+
+/* Kolay secilen renkler: dort kart sembolu dort ayri renkte (renk korlugu turlerinde de ayrisir) */
+.easy-colors {
+  --suit-S: #000000;
+  --suit-C: #1b8a00;
+  --suit-H: #e5265f;
+  --suit-D: #1049a8;
+}
+
+/* Iki kisilik seri: toplam skor. Altin rengi dogrudan yazili: masalarda --gold bir gecis (gradient) olur. */
+.seriesscore { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; padding: 4px 12px; border-radius: 999px; background: rgba(9, 34, 30, 0.92); border: 1px solid #f3c969; color: var(--cream); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.seriesscore b { color: #f3c969; font-size: 16px; }
+.seriesscore small { opacity: 0.8; }
+.seriesscore__name { min-width: 0; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
+.seriesbadge { position: fixed; z-index: 45; left: calc(8px + var(--game-safe-left)); bottom: calc(12px + var(--game-safe-bottom)); display: grid; justify-items: center; gap: 1px; min-width: 76px; padding: 5px 8px; border-radius: 12px; background: rgba(9, 34, 30, 0.92); border: 1px solid #f3c969; color: var(--cream); line-height: 1.15; pointer-events: none; }
+.seriesbadge b { color: #f3c969; font-size: 18px; white-space: nowrap; }
+.seriesbadge small { max-width: 84px; font-size: 10px; font-weight: 700; text-align: center; opacity: 0.85; }
+/* Bos kose her masada baska yerde */
+.seriesbadge--pisti { bottom: auto; top: calc(58px + var(--game-safe-top)); left: calc(16px + var(--game-safe-left)); }
+.seriesbadge--tavla { left: auto; right: calc(22px + var(--game-safe-right)); }
+.endcard__series { color: #f3c969; font-weight: 800; }
+.endcard__row { display: flex; gap: 6px; }
+.endcard__row .btn { flex: 1; min-width: 0; padding-inline: 8px; }
+
+/* Mac tekrari: masa kumanda seridinin ustunde kalir */
+.replayframe { position: fixed; inset: 0; background: #07221c; pointer-events: none; }
+.replaystage { position: absolute; inset: 0 0 calc(46px + var(--game-safe-bottom)); overflow: hidden; pointer-events: auto; }
+.replaystage__in { position: relative; height: var(--gh); transform-origin: 0 0; }
+.replaybar { position: fixed; z-index: 60; inset-inline: 0; bottom: 0; display: flex; align-items: center; gap: 8px; height: calc(46px + var(--game-safe-bottom)); padding: 0 calc(10px + var(--game-safe-right)) var(--game-safe-bottom) calc(10px + var(--game-safe-left)); background: rgba(8, 24, 21, 0.97); border-top: 1px solid #f3c969; color: var(--cream); }
+.replaybar__btn, .replaybar__speed { flex: none; display: grid; place-items: center; width: 44px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: inherit; font: 800 15px/1 inherit; cursor: pointer; }
+.replaybar__btn.is-main { background: #f3c969; color: #2a1c08; }
+.replaybar__btn:disabled { opacity: 0.35; }
+.replaybar input { flex: 1; min-width: 60px; height: 40px; accent-color: #f3c969; }
+.replaybar__at { min-width: 62px; text-align: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Profil > Maclarim */
+.matchlist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.matchrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
+.matchrow__meta { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.matchrow__meta small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.8; }
+.matchrow__how { margin-inline-start: 6px; font-style: normal; font-size: 13px; }
+.matchrow__how.is-won { color: #3ddc84; }
+.matchrow__how.is-lost { color: #ff9a80; }
+.matchrow .btn { flex: none; }
+
+/* Mesaj kutusu: haftalik ozet */
+.weekly { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.weekly__item { display: grid; place-items: center; align-content: center; min-width: 84px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+.weekly__item > b { font-size: 24px; color: #f3c969; }
+.weekly__item--wide { flex: 1; min-width: 180px; grid-template-columns: auto 1fr; gap: 10px; place-items: center start; }
+.weekly__item--wide > span { display: grid; }
+.weekly .is-up { color: #3ddc84; }
+.weekly .is-down { color: #ff9a80; }

@@ -3,7 +3,7 @@ import { KahveHall } from './KahveHall';
 import { DEFAULT_ROUNDS } from '../games/rounds';
 import { AssistField, RoundsField } from '../ui/RoundsField';
 import { DEFAULT_POKER, SEAT_OPTIONS } from '../games/poker/engine';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { callGame, ensureSession, onlineAvailable, saveName, savedName } from '../net/supabase';
@@ -14,6 +14,10 @@ import { ChatPanel } from '../social/ChatPanel';
 import { RoomOverlay } from '../online/RoomOverlay';
 import { SpectatorToggle } from '../online/SpectatorToggle';
 import { EndCard } from '../online/EndCard';
+import { OnlineBoard } from '../online/OnlineBoard';
+import { SeriesField, SeriesScore } from '../online/SeriesScore';
+import { SpectatingContext } from '../online/spectating';
+import { findMyTable } from '../online/resume';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Flag } from '../ui/Flag';
 import type { Nav } from '../App';
@@ -21,18 +25,10 @@ import { canEnterSalon, payouts, SALONS, salonOf, type SalonId } from '../server
 import { formatCompact, formatNumber } from '../ui/format';
 import { GameOrientation } from '../ui/GameOrientation';
 import { play } from '../ui/sfx';
+import { ReliefCard } from '../ui/ReliefCard';
 import { GIcon } from '../ui/GIcon';
 
 import { Emo } from '../ui/Emoji';
-const PistiOnline = lazy(() => import('../games/pisti/PistiOnline'));
-const TavlaOnline = lazy(() => import('../games/tavla/TavlaOnline'));
-const OkeyOnline = lazy(() => import('../games/okey/OkeyOnline'));
-const Okey101Online = lazy(() => import('../games/okey101/Okey101Online'));
-const BatakOnline = lazy(() => import('../games/batak/BatakOnline'));
-const PokerOnline = lazy(() => import('../games/poker/PokerOnline'));
-const BilardoOnline = lazy(() => import('../games/bilardo/BilardoOnline'));
-const SatrancOnline = lazy(() => import('../games/satranc/SatrancOnline'));
-const RuletOnline = lazy(() => import('../games/rulet/RuletOnline'));
 
 /** Lobi kimligi: 'canak' sunucuda 'okey' oyunudur (mode: canak), ama kendi lobisi, sohbeti ve masa listesi vardir. */
 export type OnlineGameId = 'pisti' | 'tavla' | 'okey' | 'canak' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'satranc' | 'rulet';
@@ -84,6 +80,8 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const social = useSocial();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Baska bir masada oyunu suruyor: sunucu ikinci masaya izin vermez, donus dugmesi gosterilir. */
+  const [seated, setSeated] = useState(false);
   const [create, setCreate] = useState(false);
   const [players, setPlayers] = useState<2 | 4>(2);
   const [teams, setTeams] = useState(true);
@@ -93,6 +91,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const [pokerSeats, setPokerSeats] = useState(DEFAULT_POKER.players);
   const [ruletSeats, setRuletSeats] = useState(4);
   const [ruletRounds, setRuletRounds] = useState(10);
+  const [seriesOf, setSeriesOf] = useState(1);
   const [ready, setReady] = useState(false);
   const [myId, setMyId] = useState<string | null>(null);
   const [salon, setSalon] = useState<SalonId>('acemi');
@@ -166,6 +165,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
     return (
       <RoomScreen
         game={sg}
+        nav={nav}
         roomId={watch.roomId}
         spectator
         handOf={watch.handOf}
@@ -181,6 +181,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
       <RoomScreen
         key={roomId}
         game={sg}
+        nav={nav}
         roomId={roomId}
         joinName={name}
         onRematch={(id) => setRoomId(id)}
@@ -194,17 +195,24 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     setError(null);
+    setSeated(false);
     try {
       await fn();
     } catch (e: any) {
       const m = String(e?.message ?? '');
-      setError(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
+      if (m === 'table:playing') {
+        setCreate(false);
+        setSeated(true);
+      } else setError(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
       if (m.startsWith('salon:')) prof?.refresh();
     } finally {
       setBusy(false);
     }
   };
 
+  // Seri yalnizca iki kisilik masada: davet edilen arkadas (ya da sifreyi bilen) oturur
+  const duel = !!prof?.matchExtras && (['tavla', 'bilardo', 'satranc'].includes(game) || (game === 'pisti' && players === 2) || (game === 'rulet' && ruletSeats === 2));
+  const isSeries = duel && seriesOf > 1;
   const doCreate = () =>
     run(async () => {
       const r = await callGame<{ roomId: string }>('create', {
@@ -213,6 +221,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
         salon,
         stake,
         isPrivate: priv,
+        series: isSeries ? seriesOf : undefined,
         password: priv && password ? password : undefined,
         spectators: allowSpec,
         config:
@@ -338,8 +347,10 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
                   <strong>{t('online.showTables')}</strong>
                 </button>
               )}
+              {seated && <SeatedNote nav={nav} />}
               {error && <p className="net-error-inline">{error}</p>}
               {salonBlock && <p className="net-error-inline">{t(`salon.denied.${salonBlock}`)}</p>}
+              {salonBlock === 'chips' && <ReliefCard />}
               {lobbyTab === 'tables' && (
                 <>
                   <RoomList
@@ -464,6 +475,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
                     <RoundsField value={rounds} onChange={setRounds} />
                   </>
                 )}
+                {duel && <SeriesField value={seriesOf} onChange={setSeriesOf} />}
               </div>
               <div>
                 <div className="field">
@@ -482,7 +494,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
                     <strong>{t('online.private')}</strong>
                     <small>{t('online.privateHint')}</small>
                   </span>
-                  <input type="checkbox" role="switch" checked={priv} onChange={(e) => setPriv(e.target.checked)} />
+                  <input type="checkbox" role="switch" checked={priv} onChange={(e) => (setPriv(e.target.checked), setAllowSpec(!e.target.checked))} />
                 </label>
                 {priv && <input className="textin" required inputMode="numeric" maxLength={8} value={password} onChange={(e) => setPassword(e.target.value.replace(/\D/g, ''))} placeholder={t('online.passwordPh')} />}
                 <label className="switchrow">
@@ -492,7 +504,7 @@ export function OnlineLobby({ game, onExit, initialRoom, spectate, quick: autoQu
                   <input type="checkbox" role="switch" checked={allowSpec} onChange={(e) => setAllowSpec(e.target.checked)} />
                 </label>
                 {/* Bilardo, satranc ve ruletin notunda bot suresi zaten yaziyor */}
-                {!['bilardo', 'satranc', 'rulet'].includes(game) && <p className="field__hint">{t('online.botsAfter')}</p>}
+                {!isSeries && !['bilardo', 'satranc', 'rulet'].includes(game) && <p className="field__hint">{t('online.botsAfter')}</p>}
               </div>
             </div>
             <div className="modal__actions">
@@ -667,7 +679,7 @@ function SalonOnline({ where, rooms, myId, onAll }: { where: string; rooms: Room
 }
 
 /** Masa sahibi: salonda bekleyen oyunculari masasina davet eder (tek tek, secerek ya da hepsini). */
-function InviteSalon({ roomId, where, seated }: { roomId: string; where: string; seated: Set<string> }) {
+function InviteSalon({ roomId, where, seated, friends = false }: { roomId: string; where: string; seated: Set<string>; friends?: boolean }) {
   const { t } = useTranslation();
   const [list, setList] = useState<(PublicCard & { friend?: boolean; inviteOk?: boolean })[] | null>(null);
   const [sent, setSent] = useState<Set<string>>(new Set());
@@ -675,14 +687,16 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
+    // Seri: arkadas listesi (cevrimici olanlar ustte); digerleri: salondakiler
     const load = () =>
-      callGame<{ players: any[] }>('lobbyPlayers', { where })
-        .then((r) => setList(r.players))
-        .catch(() => setList([]));
+      (friends
+        ? callGame<{ friends: PublicCard[] }>('friendsList', {}).then((r) => setList(r.friends.map((f) => ({ ...f, friend: true })).sort((a, b) => Number(!!b.online) - Number(!!a.online))))
+        : callGame<{ players: any[] }>('lobbyPlayers', { where }).then((r) => setList(r.players))
+      ).catch(() => setList([]));
     load();
     const id = window.setInterval(load, 15_000);
     return () => window.clearInterval(id);
-  }, [where]);
+  }, [where, friends]);
   // Ayni kisiye dakikada bir davet: gonderildi isareti 60 sn sonra kalkar
   const markSent = (ids: string[]) => {
     setSent((s) => new Set([...s, ...ids]));
@@ -711,13 +725,13 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
   return (
     <section className="lobby__card invitesalon">
       <h2 className="home__title">
-        <Emo e="👥" /> {t('online.inviteSalon')}
+        <Emo e="👥" /> {t(friends ? 'series.inviteFriend' : 'online.inviteSalon')}
       </h2>
       <p className="field__hint">{t('online.inviteSalonHint')}</p>
       {msg && <p className="field__hint invitesalon__msg">{msg}</p>}
       {!list && <p className="field__hint">{t('online.loading')}</p>}
-      {list && shown.length === 0 && <p className="lobby__empty">{t('online.noPlayersToInvite')}</p>}
-      {open.length > 0 && (
+      {list && shown.length === 0 && <p className="lobby__empty">{t(friends ? 'series.noFriends' : 'online.noPlayersToInvite')}</p>}
+      {open.length > 0 && !friends && (
         <div className="invitesalon__bulk">
           <button className="btn btn--sm btn--gold" disabled={busy || pick.size === 0} onClick={() => many([...pick])}>
             {t('online.inviteSelected', { n: pick.size })}
@@ -733,8 +747,8 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
           const done = sent.has(p.id);
           return (
             <li key={p.id} className={`frow ${closed ? 'is-closed' : ''}`}>
-              {!closed && !done && <input type="checkbox" className="invitesalon__check" checked={pick.has(p.id)} onChange={() => toggle(p.id)} aria-label={p.name} />}
-              <span className="frow__who" onClick={() => !closed && !done && toggle(p.id)}>
+              {!friends && !closed && !done && <input type="checkbox" className="invitesalon__check" checked={pick.has(p.id)} onChange={() => toggle(p.id)} aria-label={p.name} />}
+              <span className="frow__who" onClick={() => !friends && !closed && !done && toggle(p.id)}>
                 <UserAvatar avatar={p.avatar} photoUrl={p.photoUrl} size={36} />
                 <span className="frow__meta">
                   <strong>
@@ -746,7 +760,7 @@ function InviteSalon({ roomId, where, seated }: { roomId: string; where: string;
                     {p.name} <Flag code={p.country} size={14} />
                   </strong>
                   <small>
-                    {t('profile.level', { n: p.level })} · {closed ? t('online.invitesOff') : p.where?.startsWith('room:') ? t('online.playing') : t('online.idle')}
+                    {t('profile.level', { n: p.level })} · {closed ? t('online.invitesOff') : friends && !p.online ? t('card.offline') : p.where?.startsWith('room:') ? t('online.playing') : t('online.idle')}
                   </small>
                 </span>
               </span>
@@ -978,7 +992,10 @@ function RoomList({
                     {(r as any).sponsor?.name ? `★ ${(r as any).sponsor.name}` : t('online.tableOf', { name: host })}
                     {fresh.has(r.id) && <em className="newpill">{t('online.new')}</em>}
                   </strong>
-                  <span className="tcard__desc">{describe(t, game, r.config)}</span>
+                  <span className="tcard__desc">
+                    {describe(t, game, r.config)}
+                    {r.series && ` · ${t('series.label')}: ${t('series.of', { n: r.series.of })}`}
+                  </span>
                   <span className="tcard__seats">
                     <i className="chipicon" aria-hidden="true" /> {formatNumber(r.stake ?? 0, i18n.language)}
                     {!playing && ` · ${filled}/${r.seats}`}
@@ -998,8 +1015,24 @@ function isFull(r: RoomWithSeats) {
   return r.status !== 'waiting' || r.room_seats.filter((s) => s.user_id || s.is_bot).length >= r.seats;
 }
 
+/** "Baska bir masada oyunun suruyor" + o masaya donus dugmesi. */
+function SeatedNote({ nav }: { nav?: Nav }) {
+  const { t } = useTranslation();
+  return (
+    <p className="net-error-inline seatednote">
+      <span>{t('online.seated')}</span>
+      {nav && (
+        <button className="btn btn--sm" onClick={() => findMyTable().then((m) => m && nav({ name: 'online', game: m.game, roomId: m.roomId }))}>
+          {t('online.resumeBtn')}
+        </button>
+      )}
+    </p>
+  );
+}
+
 function RoomScreen({
-  game,
+  game: lobbyGame,
+  nav,
   roomId,
   onLeave: leaveTo,
   onRematch,
@@ -1008,6 +1041,7 @@ function RoomScreen({
   joinName,
 }: {
   game: GameId;
+  nav?: Nav;
   roomId: string;
   onLeave: (salon?: string | null, mode?: string | null) => void;
   onRematch?: (id: string) => void;
@@ -1017,13 +1051,18 @@ function RoomScreen({
 }) {
   const { t, i18n } = useTranslation();
   const live0 = useRoom(roomId);
+  // Davetle acilan masa baska bir oyunun olabilir: oyunu masanin kendisi soyler
+  const game = (live0.room?.game as GameId | undefined) ?? lobbyGame;
   const salonRef = useRef<string | null>(null);
   const modeRef = useRef<string | null>(null);
   if (live0.room?.salon) salonRef.current = live0.room.salon;
+  const seriesRef = useRef(false);
+  if (live0.room) seriesRef.current = !!live0.room.series?.played;
   if (live0.room?.config) modeRef.current = (live0.room.config as any).mode ?? null;
   const onLeave = () => leaveTo(salonRef.current, modeRef.current);
   // Davetle (ya da baglantiyla) gelen oyuncu masada degilse otomatik oturur
   const [joinErr, setJoinErr] = useState<string | null>(null);
+  const [seated, setSeated] = useState(false);
   const tried = useRef(false);
   useEffect(() => {
     if (spectator || tried.current || !live0.room || !live0.userId) return;
@@ -1031,13 +1070,22 @@ function RoomScreen({
     tried.current = true;
     callGame('join', { roomId, name: joinName ?? savedName() }).catch((e: any) => {
       const m = String(e?.message ?? '');
-      setJoinErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : m.includes('password') ? t('online.inviteExpired') : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
+      if (m === 'table:playing') setSeated(true);
+      else setJoinErr(m.startsWith('salon:') ? t(`salon.denied.${m.slice(6)}`) : m.includes('password') ? t('online.inviteExpired') : e?.status === 409 ? t('online.roomGone') : t('online.failed'));
     });
   }, [live0.room, live0.seats, live0.userId]); // eslint-disable-line react-hooks/exhaustive-deps
   const social = useSocial();
   useEffect(() => {
     social?.setWhere(`room:${roomId}:${game}`);
-  }, [roomId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [roomId, game]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Izleyicide hamle dugmeleri gizlenir (platform.css: html[data-watching])
+  useEffect(() => {
+    if (!spectator) return;
+    document.documentElement.dataset.watching = '1';
+    return () => {
+      delete document.documentElement.dataset.watching;
+    };
+  }, [spectator]);
   // Izleyici: eli izlenen oyuncunun koltugundan (yoksa 0) bakar; hamle yapamaz
   const live = useMemo(() => {
     if (!spectator) return live0;
@@ -1050,13 +1098,25 @@ function RoomScreen({
     return () => window.clearInterval(id);
   }, []);
 
+  if (seated)
+    return (
+      <>
+        <GameOrientation active />
+        <main className="home">
+          <SeatedNote nav={nav} />
+          <button className="btn btn--ghost" onClick={onLeave}>
+            {t('online.backToLobby')}
+          </button>
+        </main>
+      </>
+    );
   if (live.gone || joinErr) {
     return (
       <>
         <GameOrientation active />
         <AutoBack onBack={onLeave}>
           <main className="home">
-            <p className="home__note">{joinErr ?? t('online.roomGone')}</p>
+            <p className="home__note">{joinErr ?? t(seriesRef.current ? 'series.ended' : 'online.roomGone')}</p>
             <button className="btn" onClick={onLeave}>
               {t('online.backToLobby')}
             </button>
@@ -1077,20 +1137,14 @@ function RoomScreen({
 
   if ((live.room.status === 'playing' || live.room.status === 'finished') && live.pub) {
     return (
+      <SpectatingContext.Provider value={spectator}>
       <Suspense fallback={null}>
         <GameOrientation active />
         <RoomOverlay live={live} roomId={roomId} spectator={spectator} />
-        {live.room.status === 'finished' && live.room.result && !spectator && <EndCard why={game === 'satranc' && (live.pub as any).result ? t(`satranc.reason.${(live.pub as any).result.reason}`) : null} room={live.room} seats={live.seats} userId={live.userId} onLeave={onLeave} onRematch={(id) => (onRematch ? onRematch(id) : onLeave())} />}
-        {game === 'pisti' && <PistiOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'tavla' && <TavlaOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'okey' && <OkeyOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'okey101' && <Okey101Online live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'batak' && <BatakOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'poker' && <PokerOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'bilardo' && <BilardoOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'satranc' && <SatrancOnline live={live as any} roomId={roomId} onExit={onLeave} />}
-        {game === 'rulet' && <RuletOnline live={live as any} roomId={roomId} onExit={onLeave} />}
+        {live.room.status === 'finished' && live.room.result && !spectator && <EndCard why={game === 'satranc' && (live.pub as any).result ? t(`satranc.reason.${(live.pub as any).result.reason}`) : null} room={live.room} seats={live.seats} userId={live.userId} onLeave={onLeave} onRematch={(id) => (onRematch ? onRematch(id) : onLeave())} nav={nav} />}
+        <OnlineBoard game={game} live={live} roomId={roomId} onExit={onLeave} />
       </Suspense>
+      </SpectatingContext.Provider>
     );
   }
 
@@ -1104,6 +1158,7 @@ function RoomScreen({
   const n = live.room.seats;
   const meSeat = live.mySeat ?? 0;
   const isHost = live.room.host === live.userId;
+  const series = live.room.series ?? null;
   const hasEmpty = live.seats.length < n || live.seats.some((x) => !x.user_id && !x.is_bot);
   const SIDES: Record<number, string[]> = { 2: ['bottom', 'top'], 3: ['bottom', 'right', 'left'], 4: ['bottom', 'right', 'top', 'left'] };
   const posOf = (i: number) => (SIDES[n] ? SIDES[n][(i - meSeat + n) % n] : `ring r${(i - meSeat + n) % n}`);
@@ -1114,8 +1169,9 @@ function RoomScreen({
         <header className="waittable__head">
           <strong>{t(`games.${game === 'okey' && (live.room.config as any)?.mode === 'canak' ? 'canak' : game}.name`)}</strong>
           <span>{describe(t, game, live.room.config)}</span>
+          {series && <SeriesScore series={series} seats={live.seats} me={meSeat} />}
           <div className="waittable__acts">
-            {isHost && hasEmpty && !live.room.ready_at && (
+            {isHost && hasEmpty && !series && !live.room.ready_at && (
               <button className="btn btn--sm btn--gold" onClick={() => callGame('fillBots', { roomId }).catch(() => {})}>
                 <GIcon name="robot2" /> {t('online.startWithBots')}
               </button>
@@ -1143,9 +1199,9 @@ function RoomScreen({
           <section className="waittable__center">
             <h2>
               {live.room.table_no ? `${t('online.tableNo', { n: live.room.table_no })} · ` : ''}
-              {t('online.waitingPlayers')}
+              {t(series ? 'series.waiting' : 'online.waitingPlayers')}
             </h2>
-            <p className="lobby__countdown">{live.room.ready_at ? t('online.startingNow') : left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
+            <p className="lobby__countdown">{live.room.ready_at ? t('online.startingNow') : series && left > 0 ? mmss(left) : left > 0 ? t('online.botsInMin', { t: mmss(left) }) : t('online.startingNow')}</p>
             {!!live.room.stake && <p className="field__hint">{t('salon.potInfo', { stake: formatNumber(live.room.stake, i18n.language), pot: formatNumber(payouts(live.room.stake, live.room.seats, [0]).prize, i18n.language) })}</p>}
             {isHost && <DeclineNotes declines={live.room.declines ?? []} />}
           </section>
@@ -1153,7 +1209,7 @@ function RoomScreen({
         {isHost && (
           <aside className="waittable__side">
             <SpectatorToggle roomId={roomId} on={live.room.spectators !== false} />
-            {hasEmpty && <InviteSalon roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />}
+            {hasEmpty && <InviteSalon friends={!!series} roomId={roomId} where={`lobby:${game}:${live.room.salon ?? 'acemi'}`} seated={new Set(live.seats.map((x) => x.user_id).filter(Boolean) as string[])} />}
           </aside>
         )}
         {live.room.ready_at && <StartCountdown room={live.room} seats={live.seats} me={live.mySeat} now={now} />}

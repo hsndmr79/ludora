@@ -4,6 +4,7 @@ import {
   CHAT_COOLDOWN_MS,
   cleanChat,
   cleanPrivacy,
+  localDate,
   DM_MAX,
   isReportCategory,
   levelOf,
@@ -13,6 +14,8 @@ import {
   displayName,
 } from '../_shared/games.js';
 import { admin, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
+import { notify } from './push.ts';
+import { bumpProgress } from './progress.ts';
 
 const ONLINE_MS = 2 * 60_000;
 const SUPPORT_TOPICS = ['payment', 'bug', 'account', 'birthday', 'appeal', 'other'];
@@ -34,6 +37,8 @@ async function mustProfile(id: string) {
 const isMuted = (p: any) => p.muted_until && new Date(p.muted_until).getTime() > Date.now();
 const online = (p: any) => !privacyOf(p).hideOnline && Date.now() - new Date(p.last_seen).getTime() < ONLINE_MS;
 
+const bdayToday = (p: any) => !!p.birthday && privacyOf(p).birthdayBanner !== false && localDate(Date.now(), p.tz ?? 0).slice(5) === p.birthday;
+
 /** Baskasinin gorebilecegi profil ozeti. */
 export function publicCard(p: any) {
   const pr = privacyOf(p);
@@ -52,13 +57,14 @@ export function publicCard(p: any) {
     chips: pr.hideChips ? null : Number(p.chips),
     online: online(p),
     where: online(p) ? p.current_game : null,
-    birthday: p.birthday,
+    // Dogum gunu yalnizca o gun gorunur (pasta simgesi); tarih baskasina hic gonderilmez
+    birthday: bdayToday(p) ? p.birthday : null,
   };
 }
 
 /** Kanal yazma yetkisi: lobi herkese, masa sohbeti sadece oturanlara, izleyici sohbeti izleyicilere. */
 async function canWrite(userId: string, channel: string) {
-  if (channel === 'lobby' || /^lobby:(pisti|tavla|okey|canak|okey101|batak|poker|bilardo):(acemi|orta|usta|vip)$/.test(channel)) return true;
+  if (channel === 'lobby' || /^lobby:(pisti|tavla|okey|canak|okey101|batak|poker|bilardo|satranc|rulet):(acemi|orta|usta|vip)$/.test(channel)) return true;
   const m = /^(room|spec):([0-9a-f-]{36})$/.exec(channel);
   if (m) {
     const { data: seat } = await admin.from('room_seats').select('seat').eq('room_id', m[2]).eq('user_id', userId).limit(1);
@@ -75,26 +81,34 @@ async function canWrite(userId: string, channel: string) {
 
 /** Davet gonderilebilecek masa: bekliyor ve istek sahibi masa sahibi. */
 async function inviteRoom(user: any, roomId: string) {
-  const { data: room } = await admin.from('rooms').select('id,game,status,host,salon,stake,config').eq('id', roomId).maybeSingle();
+  const { data: room } = await admin.from('rooms').select('*').eq('id', roomId).maybeSingle();
   if (!room || room.status !== 'waiting') throw new HttpError(409, 'room not open');
   if (room.host !== user.id) throw new HttpError(403, 'invite:notHost');
   return room;
 }
 
-/** Tek davet: engel, davet tercihi (herkes / arkadaslar / kapali), ayni masaya dakikada bir, kisiye dakikada 3. */
-async function sendInvite(user: any, p: any, room: any, targetId: string): Promise<'sent' | 'already' | 'off' | 'friendsOnly' | 'blocked' | 'slow'> {
+/** Davet gonderilemiyorsa nedeni: engel, davet tercihi, ayni masaya dakikada bir, kisiye dakikada 3. */
+async function inviteDenied(user: any, targetId: string, same: Record<string, unknown>): Promise<'already' | 'off' | 'friendsOnly' | 'blocked' | 'slow' | null> {
   const t = await mustProfile(targetId);
   if (await isBlockedEither(user.id, t.id)) return 'blocked';
   const pol = privacyOf(t).invites ?? 'all';
   if (pol === 'none') return 'off';
   if (pol === 'friends' && !(await areFriends(t.id, user.id))) return 'friendsOnly';
   const minute = new Date(Date.now() - 60_000).toISOString();
-  const { data: dup } = await admin.from('inbox').select('id').eq('user_id', t.id).eq('kind', 'invite').contains('data', { roomId: room.id }).gte('created_at', minute).limit(1);
+  const { data: dup } = await admin.from('inbox').select('id').eq('user_id', t.id).eq('kind', 'invite').contains('data', same).gte('created_at', minute).limit(1);
   if (dup?.length) return 'already';
   const { count } = await admin.from('inbox').select('*', { count: 'exact', head: true }).eq('user_id', t.id).eq('kind', 'invite').gte('created_at', minute);
-  if ((count ?? 0) >= 3) return 'slow';
+  return (count ?? 0) >= 3 ? 'slow' : null;
+}
+
+/** Tek davet: engel, davet tercihi (herkes / arkadaslar / kapali), ayni masaya dakikada bir, kisiye dakikada 3. */
+async function sendInvite(user: any, p: any, room: any, targetId: string): Promise<'sent' | 'already' | 'off' | 'friendsOnly' | 'blocked' | 'slow'> {
+  const no = await inviteDenied(user, targetId, { roomId: room.id });
+  if (no) return no;
+  const t = { id: targetId };
   const name = displayName({ ...p, privacy: privacyOf(p) });
-  await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, mode: room.config?.mode ?? null, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0 } });
+  await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, mode: room.config?.mode ?? null, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0, ...(room.series ? { series: room.series.of } : {}) } });
+  notify(t.id, 'invite', { name, game: room.game, mode: room.config?.mode }, { roomId: room.id });
   return 'sent';
 }
 
@@ -153,6 +167,8 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
       ]);
       await admin.from('friend_requests').delete().eq('from_id', user.id).eq('to_id', body.userId);
       await track(user.id, 'friend_accept');
+      // "Yeni arkadas edin" gorevi iki taraf icin de ilerler
+      for (const id of [user.id, body.userId]) await bumpProgress(id, [{ on: 'friend' }]).catch((e) => console.error('friend task', e));
       return { status: 'friends' };
     }
     return { status: 'declined' };
@@ -333,6 +349,30 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     return { ok: true, already: r === 'already' };
   },
 
+  /** "Elimi izle" daveti: masadaki oyuncu bir ARKADASINI elini izlemeye cagirir. */
+  async inviteWatch(user, p, body) {
+    const { data: seat } = await admin.from('room_seats').select('seat').eq('room_id', body.roomId).eq('user_id', user.id).limit(1);
+    if (!seat?.length) throw new HttpError(403, 'not seated');
+    const id = String(body.userId);
+    const no = await inviteDenied(user, id, { roomId: body.roomId, watch: true });
+    if (no === 'already') return { ok: true, already: true };
+    if (no === 'slow') throw new HttpError(429, 'invite:slow');
+    if (no === 'blocked') throw new HttpError(403, 'blocked');
+    if (no) throw new HttpError(403, `invite:${no}`);
+    if (!(await areFriends(user.id, id))) throw new HttpError(403, 'invite:friendsOnly');
+    await admin.from('inbox').insert({ user_id: id, kind: 'invite', title: 'watch', body: displayName({ ...p, privacy: privacyOf(p) }), data: { watch: true, from: user.id, roomId: body.roomId } });
+    return { ok: true };
+  },
+
+  /** Bugun dogum gunu olanlar (gizleyenler haric). ids verilirse sadece onlarin arasindan. */
+  async birthdaysToday(user, p, body) {
+    const ids = Array.isArray(body.ids) ? body.ids.filter((x) => /^[0-9a-f-]{36}$/.test(String(x))).slice(0, 20) : null;
+    let q = admin.from('profiles').select('*').eq('birthday', localDate(Date.now(), p.tz ?? 0).slice(5)).neq('id', user.id).order('last_seen', { ascending: false }).limit(60);
+    if (ids) q = q.in('id', ids);
+    const { data } = await q;
+    return { players: (data ?? []).filter((x) => privacyOf(x).birthdayBanner !== false && !x.age_blocked).slice(0, 30).map((x) => ({ id: x.id, name: displayName({ ...x, privacy: privacyOf(x) }), avatar: x.avatar })) };
+  },
+
   /** Masa sahibi: secilen (ya da listedeki tum) oyunculari tek seferde davet eder (en fazla 20). */
   async inviteMany(user, p, body) {
     const room = await inviteRoom(user, body.roomId);
@@ -396,7 +436,7 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     if (body.privacy) upd.privacy = cleanPrivacy(body.privacy, privacyOf(p));
     if (body.settings && typeof body.settings === 'object') {
       const s = { ...(p.settings ?? {}) };
-      for (const k of ['sound', 'reduceMotion', 'tips', 'globalBanners', 'pranks', 'lightTheme']) if (k in body.settings) s[k] = !!body.settings[k];
+      for (const k of ['sound', 'reduceMotion', 'tips', 'globalBanners', 'pranks', 'lightTheme', 'easyColors']) if (k in body.settings) s[k] = !!body.settings[k];
       upd.settings = s;
     }
     if (body.realName !== undefined) {

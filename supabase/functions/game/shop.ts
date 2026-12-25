@@ -2,8 +2,8 @@
 // dogum gunu hediyesi, davet kodu. Elmas sadece Pi odemesi TAMAMLANINCA verilir. Cip satilmaz.
 // Pi API: https://api.minepi.com/v2 (resmi dokuman: github.com/pi-apps/pi-platform-docs)
 // @ts-nocheck
-import { cosmeticOf, COSMETICS, giftOf, GIFT_COOLDOWN_MS, GLOBAL_ANY_MIN, GLOBAL_BDAY_MIN, cleanChat, localDate, displayName, DAILY_CALENDAR, daysInMonth, monthKey, seasonEndsIn, PASS_TIERS, PASS_PRICE_GEMS, passFor, canClaim } from '../_shared/games.js';
-import { admin, getConfig, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
+import { cosmeticOf, COSMETICS, giftOf, GIFT_COOLDOWN_MS, GLOBAL_ANY_MIN, GLOBAL_BDAY_MIN, cleanChat, localDate, displayName, DAILY_CALENDAR, daysInMonth, monthKey, seasonEndsIn, PASS_TIERS, PASS_PRICE_GEMS, passFor, canClaim, vipItemFor } from '../_shared/games.js';
+import { admin, appendInventory, getConfig, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
 import { bumpProgress } from './progress.ts';
 
 const PI_API = 'https://api.minepi.com/v2';
@@ -38,7 +38,7 @@ export async function birthdayCheck(p: any) {
   const year = today.slice(0, 4);
   const stats = p.stats ?? {};
   if (stats.bday === year) return null;
-  const { data: ok } = await admin.from('profiles').update({ stats: { ...stats, bday: year } }).eq('id', p.id).eq('stats', p.stats).select('id');
+  const { data: ok } = await admin.from('profiles').update({ stats: { ...stats, bday: year } }).eq('id', p.id).or(`stats->>bday.is.null,stats->>bday.neq.${year}`).select('id');
   if (!ok?.length) return null;
   const cfg = await getConfig();
   const vip = isVip(p);
@@ -54,6 +54,30 @@ export async function birthdayCheck(p: any) {
   if (fr?.length) await admin.from('inbox').insert(fr.map((f) => ({ user_id: f.friend_id, kind: 'birthday', title: 'friendBirthday', body: name, data: { type: 'friendBirthday', userId: p.id, name } })));
   await track(p.id, 'birthday');
   return { chips, gems };
+}
+
+/** VIP: her ay bir kozmetik (31 gun) ve uyelik bitmeden 3 gun once hatirlatma. 'me' isleminden cagrilir. */
+export async function vipCheck(p: any) {
+  if (!isVip(p)) return false;
+  const now = Date.now();
+  const month = monthKey(now);
+  let changed = false;
+  const inv = p.inventory ?? [];
+  if (!inv.some((i) => i.vip === month)) {
+    const id = vipItemFor(month, inv.filter((i) => !i.until || i.until > now).map((i) => i.id));
+    if (id && (await appendInventory(p, { id, at: now, until: now + 31 * 86400_000, vip: month }))) {
+      await admin.from('inbox').insert({ user_id: p.id, kind: 'system', title: 'vipItem', body: '', data: { type: 'vipItem', item: id } });
+      changed = true;
+    }
+  }
+  const left = new Date(p.vip_until).getTime() - now;
+  if (left < 3 * 86400_000) {
+    // Her uyelik donemi icin bir kez
+    const key = String(new Date(p.vip_until).getTime());
+    const { data: first } = await admin.from('profiles').update({ stats: { ...(p.stats ?? {}), vipWarn: key } }).eq('id', p.id).or(`stats->>vipWarn.is.null,stats->>vipWarn.neq.${key}`).select('id');
+    if (first?.length) await admin.from('inbox').insert({ user_id: p.id, kind: 'system', title: 'vipEnding', body: '', data: { type: 'vipEnding', days: Math.max(1, Math.ceil(left / 86400_000)) } });
+  }
+  return changed;
 }
 
 /** Bu sezonun puani (tum oyunlar): Sezon Karti kademeleri bununla acilir. */
@@ -193,8 +217,16 @@ export const SHOP_OPS: Record<string, (user: any, p: any, body: any) => Promise<
     if (c.vipOnly && !isVip(p)) throw new HttpError(403, 'vip');
     if ((p.inventory ?? []).some((i) => i.id === c.id && (!i.until || i.until > Date.now()))) throw new HttpError(409, 'owned');
     const price = cfg.shop.cosmeticPrices?.[c.id] ?? c.gems;
-    await spendGems(user.id, price, 'cosmetic', c.id);
-    await admin.from('profiles').update({ inventory: [...(p.inventory ?? []), { id: c.id, at: Date.now() }] }).eq('id', user.id);
+    // Once urun ayrilir, sonra ucret alinir: ayni anda gelen ikinci istek burada durur ve elmas kesilmez
+    const at = Date.now();
+    if (!(await appendInventory(p, { id: c.id, at }))) throw new HttpError(409, 'retry');
+    try {
+      await spendGems(user.id, price, 'cosmetic', c.id);
+    } catch (e) {
+      const { data: now } = await admin.from('profiles').select('inventory').eq('id', user.id).single();
+      await admin.from('profiles').update({ inventory: (now?.inventory ?? []).filter((i) => !(i.id === c.id && i.at === at)) }).eq('id', user.id);
+      throw e;
+    }
     await track(user.id, 'cosmetic', { id: c.id, gems: price });
     return { profile: await fresh(user.id) };
   },

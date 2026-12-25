@@ -4,13 +4,15 @@
 import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Card } from '../cards';
+import type { Card, Suit } from '../cards';
+import { suitColor } from '../../ui/cards/SuitIcon';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
-import { preloadClassic } from '../../ui/cards/deck';
+import { preloadCards } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
 import { useTurnClock, WinFx } from '../../ui/Celebrate';
+import { useSpectating } from '../../online/spectating';
 import { AutoPilot, type AutoPilotProps } from '../../ui/AutoPilot';
 import { formatNumber } from '../../ui/format';
 import { bestHand, type HandName } from './hand';
@@ -77,7 +79,7 @@ function MiniHand({ cards, k }: { cards: string; k: number }) {
       {cards.split(' ').map((c, i) => {
         const suit = c.slice(-1);
         return (
-          <i key={c} className={`${suit === 'H' || suit === 'D' ? 'is-red' : ''} ${i < k ? '' : 'is-rest'}`}>
+          <i key={c} className={i < k ? '' : 'is-rest'} style={{ color: suitColor(suit as Suit) }}>
             {c.slice(0, -1)}
             {SUIT_SIGN[suit]}
           </i>
@@ -113,6 +115,7 @@ export function ChipStack({ amount, className = '' }: { amount: number; classNam
 }
 
 export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onAction, onNextHand, onRestart, onExit, autopilot, endNote, leaveText, busy }: Props) {
+  const watching = useSpectating();
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const P = state.config.players;
@@ -127,7 +130,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
   const [shout, setShout] = useState<{ seat: number; n: number } | null>(null);
 
   useEffect(() => {
-    preloadClassic();
+    preloadCards();
   }, []);
   useEffect(() => {
     if (!deadline) return;
@@ -137,7 +140,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
   useTurnClock(deadline);
   const secondsLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
 
-  const myTurn = state.phase === 'betting' && state.turn === mySeat && !busy;
+  const myTurn = !watching && state.phase === 'betting' && state.turn === mySeat && !busy;
   const L = useMemo(() => legalOf(state, mySeat), [state, mySeat]);
   useEffect(() => {
     setRaising(false);
@@ -203,7 +206,8 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
     if (hold) return t('poker.opening');
     if (state.phase !== 'betting') return '';
     if (shout) return `${names[shout.seat]}: ALL-IN! ${num(shout.n)}`;
-    const wait = state.turn === mySeat ? '' : t('poker.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
+    const wait = state.turn === mySeat && !watching ? '' : t('poker.waiting', { name: names[state.turn] }) + (secondsLeft !== null && !bots[state.turn] ? ` · ${secondsLeft}` : '');
+    if (watching) return wait;
     if (state.out[mySeat]) return t('poker.busted');
     if (state.folded[mySeat]) return `${t('poker.foldedMe')} · ${wait}`;
     if (state.allIn[mySeat]) return `${t('poker.allInMe')} · ${wait}`;
@@ -420,7 +424,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
       {state.phase === 'gameOver' && !hold && state.winner !== null && <WinFx win={state.winner === mySeat} />}
       {state.phase === 'gameOver' && !hold && (
         <Modal title={t('pisti.gameOver')}>
-          <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner ?? 0] })}</p>
+          <p className={`result ${state.winner === mySeat ? 'result--win' : 'result--lose'}`}>{state.winner === mySeat && !watching ? <EmojiText text={t('pisti.youWon')} /> : t('pisti.winnerIs', { name: names[state.winner ?? 0] })}</p>
           <table className="scoretable">
             <tbody>
               {names
@@ -481,7 +485,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
 
       {confirmExit && (
         <Modal title={t('pisti.leaveTitle')} onClose={() => setConfirmExit(false)}>
-          <p>{leaveText ?? t('pisti.leaveText')}</p>
+          {!watching && <p>{leaveText ?? t('pisti.leaveText')}</p>}
           <div className="modal__actions">
             <button className="btn btn--ghost" onClick={() => setConfirmExit(false)}>
               {t('common.cancel')}

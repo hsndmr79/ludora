@@ -2,7 +2,9 @@
 // Koseli parantezli alanlar ([...]) proje sahibi tarafindan doldurulmalidir.
 // Turkce ve Ingilizce tam metin; diger dillerde Ingilizce metin gosterilir (cevirisi eklenebilir: LEGAL[lang]).
 
-export type LegalPage = 'privacy' | 'terms' | 'kvkk' | 'community' | 'deletion';
+import { LEGAL_TITLES, type LegalPage } from './titles';
+
+export type { LegalPage };
 export interface LegalDoc {
   title: string;
   updated: string;
@@ -13,7 +15,7 @@ const UPDATED = '2026-12-02';
 
 const tr: Record<LegalPage, LegalDoc> = {
   privacy: {
-    title: 'Gizlilik Politikası',
+    title: LEGAL_TITLES.tr.privacy,
     updated: UPDATED,
     sections: [
       { h: 'Kapsam', p: ['Bu politika Ludora oyun salonunu (Pi Browser ve web) kullanırken hangi verilerin toplandığını, neden toplandığını, nerede ve ne kadar süre saklandığını ve haklarınızı açıklar. Ludora yalnızca 18 yaş ve üzeri kullanıcılar içindir.'] },
@@ -23,6 +25,7 @@ const tr: Record<LegalPage, LegalDoc> = {
           'Pi Network kimliği: Pi kullanıcı adınız ve Pi kullanıcı kimliğiniz (uid). Pi, uygulamaya profil fotoğrafı, cinsiyet, doğum tarihi veya yaş bilgisi vermez.',
           'Profil bilgileri: görünen ad, takma ad, isteğe bağlı ad-soyad, seçtiğiniz avatar veya yüklediğiniz profil fotoğrafı, ülke (sizin onayladığınız), isteğe bağlı doğum günü (yalnızca gün ve ay).',
           'Cihaz bilgileri: dil ayarı ve saat dilimi (günlük ödüllerin yerel gününüze göre verilmesi için). IP adresiniz veya GPS konumunuz ülke tespiti için kullanılmaz.',
+          'Telefon bildirimleri (isteğe bağlı): bildirimi açarsanız tarayıcınızın verdiği bildirim adresi saklanır ve yalnızca oyun bildirimi göndermek için kullanılır. Ayarlar’dan kapatınca silinir.',
           'Oyun verileri: oynanan oyunlar, sonuçlar, seviye, unvanlar, rozetler, çip ve elmas hareketleri, fair play puanı.',
           'İletişim: masa, lobi ve kulüp sohbeti mesajları, arkadaşlar arası özel mesajlar, şikâyetler ve destek talepleri.',
           'Satın alma kayıtları: Pi ödeme kimliği, paket, tutar ve işlem kimliği (txid). Pi cüzdan anahtarlarınıza veya parolanıza hiçbir zaman erişmeyiz.',
@@ -37,7 +40,7 @@ const tr: Record<LegalPage, LegalDoc> = {
         h: 'Yapay zekâ',
         p: ['Yönetici panelindeki analiz asistanına yalnızca anonim, toplu sayılar gönderilir; ad-soyad, fotoğraf ve sohbet içerikleri gönderilmez. Sohbette “Çevir” düğmesine bastığınızda yalnızca o mesajın metni (yazanın kimliği olmadan) çeviri için işlenir.'],
       },
-      { h: 'Saklama yeri ve süresi', p: ['Veriler Supabase altyapısında (AB, Frankfurt - Almanya) şifreli bağlantıyla saklanır. Günlük yedekler şifrelenmiş olarak GitHub altyapısında (yurt dışında bulunabilir) en fazla 30 gün tutulur. Masa sohbetleri 2 gün, olay kayıtları en fazla 400 gün saklanır. Şikâyet delilleri ve satın alma kayıtları yasal yükümlülükler gereği daha uzun (en fazla 10 yıl) saklanabilir. Hesabınızı silmeniz hâlinde Hesap ve Veri Silme metnindeki süreler uygulanır.'] },
+      { h: 'Saklama yeri ve süresi', p: ['Veriler Supabase altyapısında (AB, Frankfurt - Almanya) şifreli bağlantıyla saklanır. Günlük yedekler şifrelenmiş olarak GitHub altyapısında (yurt dışında bulunabilir) en fazla 30 gün tutulur. Masa sohbetleri 2 gün, biten çevrimiçi maçların hamle kayıtları (maç tekrarı) 7 gün, olay kayıtları en fazla 400 gün saklanır. Şikâyet delilleri ve satın alma kayıtları yasal yükümlülükler gereği daha uzun (en fazla 10 yıl) saklanabilir. Hesabınızı silmeniz hâlinde Hesap ve Veri Silme metnindeki süreler uygulanır.'] },
       { h: 'Paylaşım', p: ['Verileriniz satılmaz. Yalnızca hizmeti sunmak için gerekli altyapı sağlayıcılarıyla (barındırma, veritabanı, Pi Network ödeme ve reklam API’si, yapay zekâ sağlayıcısı - yalnızca yukarıda belirtilen sınırlı veri) paylaşılır.'] },
       { h: 'Yetkili makamlarla paylaşım', p: ['Cinsel istismar, reşit olmayanlara yönelik suç, tehdit, şantaj gibi ciddi suç şüphesinde; ilgili deliller (tarih, saat, kullanıcı kimlikleri, mesajlar) ilgili ülkenin yasalarına (Türkiye için KVKK, AB için GDPR) uygun olarak yetkili makamlarla paylaşılabilir.'] },
       { h: 'Haklarınız', p: ['Verilerinize erişme, düzeltme, silme, işlemeye itiraz ve taşınabilirlik haklarına sahipsiniz. Talepler için uygulama içindeki Yardım > Destek Talebi formunu veya seyirevihasan@gmail.com adresini kullanabilirsiniz. Türkiye’deki kullanıcılar için KVKK Aydınlatma Metni ayrıca geçerlidir.'] },
@@ -45,7 +48,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   terms: {
-    title: 'Kullanım Şartları',
+    title: LEGAL_TITLES.tr.terms,
     updated: UPDATED,
     sections: [
       { h: 'Kabul ve yaş sınırı', p: ['Ludora’yı kullanarak bu şartları kabul edersiniz. Uygulama yalnızca 18 yaş ve üzeri kullanıcılar içindir. Giriş Pi Network hesabı ile yapılır; yaş doğrulaması Pi Network’ün kendi süreçlerine bağlıdır. 18 yaşından küçük olduğu somut delille anlaşılan hesaplar kapatılır.'] },
@@ -67,7 +70,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   kvkk: {
-    title: 'KVKK Aydınlatma Metni',
+    title: LEGAL_TITLES.tr.kvkk,
     updated: UPDATED,
     sections: [
       { h: 'Veri sorumlusu', p: ['6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, seyirevihasan@gmail.com.'] },
@@ -80,7 +83,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   community: {
-    title: 'Topluluk Kuralları',
+    title: LEGAL_TITLES.tr.community,
     updated: UPDATED,
     sections: [
       { h: 'Temel ilke', p: ['Ludora dünyanın her yerinden yetişkin Pi kullanıcılarının birlikte oynadığı saygılı bir salondur. Yalnızca 18 yaş ve üzeri kullanıcılar katılabilir.'] },
@@ -93,7 +96,7 @@ const tr: Record<LegalPage, LegalDoc> = {
     ],
   },
   deletion: {
-    title: 'Hesap ve Veri Silme',
+    title: LEGAL_TITLES.tr.deletion,
     updated: UPDATED,
     sections: [
       { h: 'Nasıl silinir?', p: ['Ayarlar > Hesap > “Hesabımı sil” ile silme talebi oluşturabilirsiniz. Talep 30 gün içinde işleme alınır; bu süre içinde vazgeçebilirsiniz.'] },
@@ -106,7 +109,7 @@ const tr: Record<LegalPage, LegalDoc> = {
 
 const en: Record<LegalPage, LegalDoc> = {
   privacy: {
-    title: 'Privacy Policy',
+    title: LEGAL_TITLES.en.privacy,
     updated: UPDATED,
     sections: [
       { h: 'Scope', p: ['This policy explains what data the Ludora game hall (Pi Browser and web) collects, why, where and for how long it is stored, and your rights. Ludora is for users aged 18 and over only.'] },
@@ -116,6 +119,7 @@ const en: Record<LegalPage, LegalDoc> = {
           'Pi Network identity: your Pi username and Pi user ID (uid). Pi does not give apps your photo, gender, date of birth or age.',
           'Profile: display name, nickname, optional full name, chosen avatar or uploaded profile photo, country (confirmed by you), optional birthday (day and month only).',
           'Device: language setting and time zone (so daily rewards follow your local day). Your IP address or GPS location is never used to detect your country.',
+          'Phone notifications (optional): if you turn them on, the notification address issued by your browser is stored and used only to send game notifications. It is deleted when you turn them off in Settings.',
           'Game data: games played, results, level, titles, badges, chip and gem transactions, fair-play score.',
           'Communication: table, lobby and club chat messages, private messages between friends, reports and support tickets.',
           'Purchases: Pi payment ID, pack, amount and transaction ID (txid). We never access your Pi wallet keys or passphrase.',
@@ -124,7 +128,7 @@ const en: Record<LegalPage, LegalDoc> = {
       },
       { h: 'Purposes', p: ['Creating your account and running the games; cheat prevention and server-side rule enforcement; rewards, rankings and titles; chat safety (profanity filter, reports, blocking); payment verification; support; improving the game with anonymous aggregate statistics.'] },
       { h: 'AI', p: ['The analytics assistant in the admin panel only receives anonymous aggregate numbers; names, photos and chat contents are never sent. When you tap “Translate” in chat, only that message text (without the author’s identity) is processed for translation.'] },
-      { h: 'Storage and retention', p: ['Data is stored on Supabase infrastructure (EU, Frankfurt - Germany) over encrypted connections. Daily backups are encrypted and kept on GitHub infrastructure (possibly abroad) for up to 30 days. Table chat is kept for 2 days and event logs for up to 400 days. Report evidence and purchase records may be kept longer (up to 10 years) for legal obligations. If you delete your account, the periods in the Account and Data Deletion page apply.'] },
+      { h: 'Storage and retention', p: ['Data is stored on Supabase infrastructure (EU, Frankfurt - Germany) over encrypted connections. Daily backups are encrypted and kept on GitHub infrastructure (possibly abroad) for up to 30 days. Table chat is kept for 2 days, move records of finished online matches (match replays) for 7 days and event logs for up to 400 days. Report evidence and purchase records may be kept longer (up to 10 years) for legal obligations. If you delete your account, the periods in the Account and Data Deletion page apply.'] },
       { h: 'Sharing', p: ['We never sell your data. It is shared only with providers needed to run the service (hosting, database, Pi Network payment and ad API, AI provider - limited data as described above).'] },
       { h: 'Sharing with authorities', p: ['In case of suspected serious crimes such as sexual abuse, crimes against minors, threats or blackmail, relevant evidence (date, time, user IDs, messages) may be shared with competent authorities in accordance with applicable law (e.g. KVKK in Türkiye, GDPR in the EU).'] },
       { h: 'Your rights', p: ['You have the right to access, rectify, delete, object to processing and data portability. Use Help > Support ticket in the app or seyirevihasan@gmail.com. EU users may also complain to their local supervisory authority.'] },
@@ -132,7 +136,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   terms: {
-    title: 'Terms of Use',
+    title: LEGAL_TITLES.en.terms,
     updated: UPDATED,
     sections: [
       { h: 'Acceptance and age limit', p: ['By using Ludora you accept these terms. The app is for users aged 18 and over only. Sign-in is with a Pi Network account; age verification relies on Pi Network’s own processes. Accounts shown by concrete evidence to belong to minors are closed.'] },
@@ -154,7 +158,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   kvkk: {
-    title: 'KVKK Information Notice (Türkiye)',
+    title: LEGAL_TITLES.en.kvkk,
     updated: UPDATED,
     sections: [
       { h: 'Data controller', p: ['Under Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, Türkiye, seyirevihasan@gmail.com.'] },
@@ -167,7 +171,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   community: {
-    title: 'Community Guidelines',
+    title: LEGAL_TITLES.en.community,
     updated: UPDATED,
     sections: [
       { h: 'Core principle', p: ['Ludora is a respectful hall where adult Pi users from all over the world play together. Only users aged 18+ may join.'] },
@@ -180,7 +184,7 @@ const en: Record<LegalPage, LegalDoc> = {
     ],
   },
   deletion: {
-    title: 'Account and Data Deletion',
+    title: LEGAL_TITLES.en.deletion,
     updated: UPDATED,
     sections: [
       { h: 'How to delete', p: ['Go to Settings > Account > “Delete my account” to submit a request. It is processed within 30 days and you can cancel it during that time.'] },

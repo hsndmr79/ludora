@@ -33,9 +33,7 @@
     "botsNote": "Kursi kosong diisi pemain komputer berlabel “Bot”.",
     "start": "Mulai",
     "deck": "Desain kartu",
-    "deck_classic": "Klasik",
     "deck_ludora": "Ludora",
-    "credits": "Gambar kartu klasik: Chris Aguilar (Vector Playing Cards), lisensi:",
     "tavlaSetup": "Meja Tavla",
     "matchLength": "Panjang pertandingan",
     "points": "{{n}} poin",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} ronde",
     "note101": "Kamu bermain dengan 3 pemain komputer (“Bot”). Dalam mode pasangan, pemain di seberang adalah rekanmu. Skor total terendah menang.",
     "practiceVsBot": "Latihan melawan bot",
-    "practiceVsBotDesc": "Dengan pemain komputer, tanpa internet.",
+    "practiceVsBotDesc": "Lawan komputer, chip tidak berkurang.",
     "playOnline": "Main online",
     "playOnlineDesc": "Pemain sungguhan di meja yang sama. Kursi kosong diisi bot setelah 15 detik.",
     "learn": "Cara bermain",
@@ -428,7 +426,9 @@
     "invitedMany": "Undangan terkirim ke {{n}} pemain",
     "inviteSelected": "Undang yang Dipilih ({{n}})",
     "inviteAll": "Undang Semua ({{n}})",
-    "invitesOff": "undangan mati"
+    "invitesOff": "undangan mati",
+    "seated": "Permainanmu masih berjalan di meja lain.",
+    "resumeBtn": "Kembali ke mejamu"
   },
   "profile": {
     "title": "Profil",
@@ -563,6 +563,8 @@
     "soundHint": "Suara kartu, dadu, catur, dan ubin",
     "reduceMotion": "Kurangi animasi",
     "reduceMotionHint": "Lebih mulus di ponsel lama",
+    "easyColors": "Warna yang mudah dibedakan",
+    "easyColorsHint": "Warna lebih jelas dan tanda lebih besar pada kartu dan batu",
     "lightTheme": "Tema terang",
     "lightThemeHint": "Tema gelap adalah bawaan",
     "tips": "Tips",
@@ -775,7 +777,8 @@
     "whereHome": "Di layar beranda",
     "seenMin": "terakhir dilihat {{n}} m lalu",
     "seenHour": "terakhir dilihat {{n}} j lalu",
-    "seenDay": "terakhir dilihat {{n}} h lalu"
+    "seenDay": "terakhir dilihat {{n}} h lalu",
+    "atTables": "Teman di meja"
   },
   "dm": {
     "blocked": "Kamu tidak bisa mengirim pesan ke orang ini."
@@ -792,7 +795,8 @@
     "official": "Pengumuman resmi",
     "system": "Notifikasi",
     "supportReply": "Balasan dukungan: {{topic}}",
-    "noFriends": "Tambahkan teman terlebih dahulu untuk mengirim pesan."
+    "noFriends": "Tambahkan teman terlebih dahulu untuk mengirim pesan.",
+    "vipItem": "Hadiah VIP-mu: {{name}} (31 hari)"
   },
   "invite": {
     "how": "Bagikan kode undanganmu. Ketika temanmu menggunakannya saat pertama kali masuk dan menyelesaikan 5 permainan, kamu akan mendapatkan 2.000 cip + 5 permata dan mereka mendapatkan 2.000 cip (hingga 20 hadiah undangan per bulan).",
@@ -1693,7 +1697,8 @@
     "button": "Bagikan",
     "iWon": "AKU MENANG!",
     "text": "{{headline}} di meja {{game}}. Ayo main bersama: {{link}}",
-    "saved": "Gambar disimpan, pesan disalin."
+    "saved": "Gambar disimpan, pesan disalin.",
+    "goodGame": "Permainan bagus!"
   },
   "bug": {
     "button": "Laporkan masalah",
@@ -2191,7 +2196,8 @@
     "youEightIn": "Kamu memasukkan bola 8!",
     "youEightLost": "Kamu memasukkan bola 8 secara ilegal!",
     "youAgain": "Kamu menembak lagi",
-    "shotCancel": "Lepaskan di paling atas untuk batal"
+    "shotCancel": "Lepaskan di paling atas untuk batal",
+    "eightBall": "8 Bola"
   },
   "rulet": {
     "balance": "Saldo",
@@ -2340,5 +2346,95 @@
       "Dalam daftar langkah, bidak ditampilkan sebagai simbol (♘ kuda, ♗ gajah, ♖ benteng, ♕ menteri, ♔ raja), \"x\" adalah tangkapan, \"+\" skak, \"#\" skakmat. \"Salin langkah\" menyalin permainan sebagai teks (PGN) yang bisa dibuka di aplikasi catur lain."
     ],
     "oppTurn": "{{name}} sedang berpikir"
+  },
+  "relief": {
+    "title": "Chip menipis?",
+    "text": "Sekali sehari, {{n}} chip dari kami.",
+    "wait": "Bantuan berikutnya: {{time}}",
+    "claim": "Ambil {{n}} chip",
+    "playing": "Bisa diambil setelah permainanmu selesai."
+  },
+  "push": {
+    "title": "Notifikasi",
+    "hint": "Kami kabari saat giliranmu tiba atau kamu diundang.",
+    "later": "Nanti",
+    "allow": "Aktifkan",
+    "denied": "Notifikasi diblokir. Izinkan lewat setelan browser.",
+    "install": "Untuk notifikasi, tambahkan dulu Ludora ke layar utama.",
+    "msg": {
+      "turn": "{game}: giliranmu!",
+      "invite": "{name} mengundangmu ke meja {game}.",
+      "match": "{name} ({game}): pertandinganmu dimulai!",
+      "weekly": "Ringkasan mingguanmu siap! Permainan terbaikmu: {game}"
+    }
+  },
+  "sum": {
+    "best": "Langkah terbaikmu",
+    "points": "Skor permainan",
+    "pisti": "Kamu membuat Pişti (+{{n}})",
+    "bigTake": "Kartu diambil sekaligus: {{n}}",
+    "mars": "Kamu menang mars",
+    "hits": "Bidak dipukul dalam satu giliran: {{n}}",
+    "double": "Dadu kembar {{n}}",
+    "okeyFinish": "Selesai dengan okey",
+    "pairsFinish": "Selesai dengan pasangan",
+    "pairsOkeyFinish": "Selesai dengan pasangan dan okey",
+    "handWin": "Kamu memenangkan ronde",
+    "elden": "Selesai langsung dari tangan",
+    "opened": "Membuka dengan 101",
+    "bidMade": "Tawaranmu tercapai: {{n}}",
+    "tricks": "Trik dalam satu ronde: {{n}}",
+    "pot": "Pot yang dimenangkan: {{n}}",
+    "eightWin": "Memasukkan bola 8 dan menang",
+    "balls": "Bola masuk dalam satu pukulan: {{n}}",
+    "mate": "Skakmat di langkah {{n}}",
+    "promote": "Pionmu naik pangkat",
+    "capture": "Buah yang kamu ambil: {{x}}",
+    "wheelWin": "Poin dalam satu putaran: {{n}}"
+  },
+  "replay": {
+    "watch": "Tonton ulang",
+    "title": "Tayangan ulang pertandingan",
+    "matches": "Pertandinganku",
+    "empty": "Tidak ada pertandingan online yang selesai dalam 7 hari terakhir.",
+    "keep": "Tayangan ulang pertandingan online disimpan selama 7 hari.",
+    "gone": "Tayangan ulang ini sudah tidak tersedia.",
+    "play": "Putar",
+    "pause": "Jeda",
+    "prev": "Langkah sebelumnya",
+    "next": "Langkah berikutnya",
+    "step": "Langkah {{n}} / {{of}}",
+    "speed": "Kecepatan",
+    "won": "Menang",
+    "lost": "Kalah"
+  },
+  "series": {
+    "label": "Seri laga",
+    "single": "Satu pertandingan",
+    "of": "{{n}} pertandingan",
+    "match": "Pertandingan {{n}} / {{of}}",
+    "hint": "Kamu bermain melawan teman dan skor total terlihat. Seri laga selesai begitu hasilnya pasti. Chip masuk diambil di tiap pertandingan.",
+    "next": "Pertandingan berikutnya",
+    "auto": "Pertandingan berikutnya dalam {{n}} dtk",
+    "again": "Seri laga baru",
+    "won": "Kamu memenangkan seri laga!",
+    "lost": "{{name}} memenangkan seri laga",
+    "draw": "Seri laga berakhir imbang",
+    "waiting": "Menunggu temanmu",
+    "inviteFriend": "Undang teman",
+    "noFriends": "Tambahkan teman dulu untuk mengundangnya.",
+    "ended": "Lawanmu tidak melanjutkan, seri laga selesai."
+  },
+  "weekly": {
+    "title": "Ringkasan mingguanmu",
+    "played": "Pertandingan",
+    "won": "Kemenangan",
+    "best": "Permainan terbaikmu",
+    "bestLine": "{{won}} menang dari {{played}} pertandingan",
+    "rank": "Peringkat umum",
+    "up": "Naik {{n}} peringkat",
+    "down": "Turun {{n}} peringkat",
+    "same": "Peringkatmu tetap",
+    "entered": "Kamu masuk peringkat"
   }
 }

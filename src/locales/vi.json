@@ -33,9 +33,7 @@
     "botsNote": "Ghế trống được lấp bằng người chơi máy có nhãn “Bot”.",
     "start": "Bắt đầu",
     "deck": "Kiểu bài",
-    "deck_classic": "Cổ điển",
     "deck_ludora": "Ludora",
-    "credits": "Hình bài cổ điển: Chris Aguilar (Vector Playing Cards), giấy phép:",
     "tavlaSetup": "Bàn Tavla",
     "matchLength": "Độ dài trận",
     "points": "{{n}} điểm",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} ván",
     "note101": "Bạn chơi cùng 3 người chơi máy (“Bot”). Chơi theo cặp thì người đối diện là đồng đội. Tổng điểm thấp nhất thắng.",
     "practiceVsBot": "Luyện với bot",
-    "practiceVsBotDesc": "Chơi với máy, không cần internet.",
+    "practiceVsBotDesc": "Chơi với máy, không mất chip.",
     "playOnline": "Chơi trực tuyến",
     "playOnlineDesc": "Người chơi thật cùng bàn. Sau 15 giây ghế trống sẽ có bot.",
     "learn": "Cách chơi",
@@ -428,7 +426,9 @@
     "invitedMany": "Đã gửi lời mời cho {{n}} người chơi",
     "inviteSelected": "Mời người đã chọn ({{n}})",
     "inviteAll": "Mời tất cả ({{n}})",
-    "invitesOff": "đã tắt lời mời"
+    "invitesOff": "đã tắt lời mời",
+    "seated": "Bạn đang có ván chơi ở bàn khác.",
+    "resumeBtn": "Về bàn của bạn"
   },
   "profile": {
     "title": "Hồ sơ",
@@ -563,6 +563,8 @@
     "soundHint": "Âm thanh bài, xúc xắc, quân cờ và ô gạch",
     "reduceMotion": "Giảm hoạt ảnh",
     "reduceMotionHint": "Mượt mà hơn trên các điện thoại cũ",
+    "easyColors": "Màu dễ phân biệt",
+    "easyColorsHint": "Màu rõ hơn và ký hiệu lớn hơn trên lá bài và quân cờ",
     "lightTheme": "Giao diện sáng",
     "lightThemeHint": "Chủ đề tối là mặc định",
     "tips": "Mẹo",
@@ -775,7 +777,8 @@
     "whereHome": "Trên màn hình chính",
     "seenMin": "đã xem {{n}} phút trước",
     "seenHour": "đã xem {{n}} giờ trước",
-    "seenDay": "đã xem {{n}} ngày trước"
+    "seenDay": "đã xem {{n}} ngày trước",
+    "atTables": "Bạn bè đang ở bàn"
   },
   "dm": {
     "blocked": "Bạn không thể nhắn tin cho người này."
@@ -792,7 +795,8 @@
     "official": "Thông báo chính thức",
     "system": "Thông báo",
     "supportReply": "Phản hồi hỗ trợ: {{topic}}",
-    "noFriends": "Hãy kết bạn trước để gửi tin nhắn."
+    "noFriends": "Hãy kết bạn trước để gửi tin nhắn.",
+    "vipItem": "Quà VIP của bạn: {{name}} (31 ngày)"
   },
   "invite": {
     "how": "Chia sẻ mã mời của bạn. Khi bạn bè của bạn sử dụng mã này trong lần đăng nhập đầu tiên và hoàn thành 5 ván, bạn nhận được 2.000 chip + 5 kim cương và họ nhận được 2.000 chip (tối đa 20 phần thưởng mời mỗi tháng).",
@@ -1693,7 +1697,8 @@
     "button": "Chia sẻ",
     "iWon": "TÔI THẮNG RỒI!",
     "text": "{{headline}} tại bàn {{game}}. Cùng vào chơi với tôi nào: {{link}}",
-    "saved": "Đã lưu ảnh, đã sao chép tin nhắn."
+    "saved": "Đã lưu ảnh, đã sao chép tin nhắn.",
+    "goodGame": "Ván hay lắm!"
   },
   "bug": {
     "button": "Báo cáo sự cố",
@@ -2191,7 +2196,8 @@
     "youEightIn": "Bạn đã đánh bi 8 xuống lỗ!",
     "youEightLost": "Bạn đã đánh bi 8 phạm luật!",
     "youAgain": "Bạn đánh tiếp",
-    "shotCancel": "Thả ở trên cùng để hủy"
+    "shotCancel": "Thả ở trên cùng để hủy",
+    "eightBall": "Bi số 8"
   },
   "rulet": {
     "balance": "Số dư",
@@ -2340,5 +2346,95 @@
       "Trong danh sách nước đi, các quân được ký hiệu bằng biểu tượng (♘ mã, ♗ tượng, ♖ xe, ♕ hậu, ♔ vua), \"x\" là ăn quân, \"+\" là chiếu, \"#\" là chiếu bí. \"Chép nước đi\" sao chép ván đấu dưới dạng văn bản (PGN), mở được bằng ứng dụng cờ vua khác."
     ],
     "oppTurn": "{{name}} đang suy nghĩ"
+  },
+  "relief": {
+    "title": "Sắp hết chip?",
+    "text": "Mỗi ngày một lần, tặng bạn {{n}} chip.",
+    "wait": "Lần hỗ trợ tới: {{time}}",
+    "claim": "Nhận {{n}} chip",
+    "playing": "Bạn nhận được khi ván đang chơi kết thúc."
+  },
+  "push": {
+    "title": "Thông báo",
+    "hint": "Báo cho bạn khi đến lượt hoặc được mời.",
+    "later": "Để sau",
+    "allow": "Bật",
+    "denied": "Thông báo đang bị chặn. Hãy cho phép trong cài đặt trình duyệt.",
+    "install": "Để nhận thông báo, hãy thêm Ludora vào màn hình chính trước.",
+    "msg": {
+      "turn": "{game}: đến lượt bạn!",
+      "invite": "{name} mời bạn vào bàn {game}.",
+      "match": "{name} ({game}): trận của bạn đã bắt đầu!",
+      "weekly": "Tóm tắt tuần của bạn đã sẵn sàng! Trò chơi tốt nhất của bạn: {game}"
+    }
+  },
+  "sum": {
+    "best": "Nước hay nhất của bạn",
+    "points": "Điểm ván chơi",
+    "pisti": "Bạn làm Pişti (+{{n}})",
+    "bigTake": "Số lá lấy một lần: {{n}}",
+    "mars": "Bạn thắng trắng",
+    "hits": "Quân đánh trúng trong một lượt: {{n}}",
+    "double": "Đổ đôi {{n}}",
+    "okeyFinish": "Kết thúc bằng okey",
+    "pairsFinish": "Kết thúc bằng đôi",
+    "pairsOkeyFinish": "Kết thúc bằng đôi và okey",
+    "handWin": "Bạn thắng ván này",
+    "elden": "Kết thúc thẳng từ trên tay",
+    "opened": "Mở bài với 101",
+    "bidMade": "Hoàn thành mức thầu: {{n}}",
+    "tricks": "Số trick trong một ván: {{n}}",
+    "pot": "Pot bạn thắng: {{n}}",
+    "eightWin": "Đưa bi 8 vào lỗ và thắng",
+    "balls": "Số bi vào trong một cú: {{n}}",
+    "mate": "Chiếu hết ở nước {{n}}",
+    "promote": "Phong cấp cho tốt",
+    "capture": "Quân bạn đã ăn: {{x}}",
+    "wheelWin": "Điểm trong một vòng: {{n}}"
+  },
+  "replay": {
+    "watch": "Xem lại",
+    "title": "Xem lại trận đấu",
+    "matches": "Trận của tôi",
+    "empty": "Không có trận trực tuyến nào kết thúc trong 7 ngày qua.",
+    "keep": "Bản xem lại các trận trực tuyến được lưu 7 ngày.",
+    "gone": "Bản xem lại này không còn nữa.",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "prev": "Nước trước",
+    "next": "Nước sau",
+    "step": "Nước {{n}} / {{of}}",
+    "speed": "Tốc độ",
+    "won": "Thắng",
+    "lost": "Thua"
+  },
+  "series": {
+    "label": "Loạt trận",
+    "single": "Một trận",
+    "of": "{{n}} trận",
+    "match": "Trận {{n}} / {{of}}",
+    "hint": "Bạn đấu với bạn bè và xem tổng tỉ số. Loạt trận kết thúc khi đã rõ kết quả. Chip vào bàn tính riêng cho từng trận.",
+    "next": "Trận tiếp theo",
+    "auto": "Trận tiếp theo sau {{n}} giây",
+    "again": "Loạt trận mới",
+    "won": "Bạn đã thắng loạt trận!",
+    "lost": "{{name}} đã thắng loạt trận",
+    "draw": "Loạt trận kết thúc hòa",
+    "waiting": "Đang chờ bạn của bạn",
+    "inviteFriend": "Mời bạn bè",
+    "noFriends": "Hãy thêm bạn trước để mời.",
+    "ended": "Đối thủ không tiếp tục, loạt trận kết thúc."
+  },
+  "weekly": {
+    "title": "Tóm tắt tuần của bạn",
+    "played": "Trận",
+    "won": "Thắng",
+    "best": "Trò chơi tốt nhất của bạn",
+    "bestLine": "Thắng {{won}} trong {{played}} trận",
+    "rank": "Bảng xếp hạng chung",
+    "up": "Tăng {{n}} bậc",
+    "down": "Giảm {{n}} bậc",
+    "same": "Thứ hạng không đổi",
+    "entered": "Bạn đã vào bảng xếp hạng"
   }
 }

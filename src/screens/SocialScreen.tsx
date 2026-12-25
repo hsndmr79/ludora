@@ -8,6 +8,7 @@ import { useProfile } from '../net/profile';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Flag } from '../ui/Flag';
+import { canSit, openTable, useFriendTables } from '../social/FriendTables';
 import { ChatPanel } from '../social/ChatPanel';
 import { shareText } from '../net/pi';
 import type { Nav } from '../App';
@@ -29,6 +30,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
   const [tab, setTab] = useState<Tab>('friends');
   const [lists, setLists] = useState<Lists | null>(null);
   const [q, setQ] = useState('');
+  const tables = useFriendTables();
   const [found, setFound] = useState<PublicCard[] | null>(null);
 
   const load = () => callGame<Lists>('friendsList', {}).then(setLists).catch(() => setLists({ friends: [], incoming: [], outgoing: [], blocked: [] }));
@@ -39,6 +41,8 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
 
   if (!onlineAvailable) return <main className="home"><p className="home__note">{t('online.unavailable')}</p></main>;
 
+  /** Arkadasin masasinda oturulabilecek bos yer varsa o masa */
+  const seatAt = (id: string) => tables.find((x) => canSit(x) && x.friends.some((f) => f.id === id));
   const act = async (op: string, userId: string, extra = {}) => {
     await callGame(op, { userId, ...extra }).catch(() => {});
     load();
@@ -135,7 +139,11 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
                     <button className="btn btn--sm" onClick={() => nav({ name: 'messages', dm: f.id })}>
                       {t('card.message')}
                     </button>
-                    {f.online && f.where?.startsWith('room:') && (
+                    {seatAt(f.id) ? (
+                      <button className="btn btn--sm btn--gold" onClick={() => openTable(nav, seatAt(f.id)!)}>
+                        {t('online.sitHere')}
+                      </button>
+                    ) : f.online && f.where?.startsWith('room:') && f.room?.status !== 'waiting' && (
                       <button className="btn btn--sm btn--ghost" onClick={() => nav({ name: 'online', game: (f.where!.split(':')[2] as any) ?? 'okey', spectate: { roomId: f.where!.split(':')[1] } })}>
                         {t('spec.watch')}
                       </button>
@@ -181,6 +189,7 @@ export default function SocialScreen({ nav }: { nav: Nav }) {
             )}
           </ul>
           <h2 className="home__title">{t('friends.outgoing')}</h2>
+          {lists && !lists.outgoing.length && <p className="field__hint">{t('friends.noRequests')}</p>}
           <ul className="flist">
             {lists?.outgoing.map((p) =>
               row(

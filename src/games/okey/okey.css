@@ -541,7 +541,8 @@
 .okey .ttoast {
   position: absolute;
   left: 50%;
-  top: 46%;
+  /* Gostergeyi ve desteyi kapatmasin: masanin ust orta boslugu */
+  top: 27%;
   z-index: 10;
   max-width: 86%;
   padding: 10px 16px;
@@ -1513,3 +1514,13 @@
   .okey--duz.okey--duz.okey--duz .ome .obtns .btn:not(:lang(tr))::before { content: none; }
 }
 .okey--duz .ome__status:empty { display: none !important; }
+
+/* Kolay secilen renkler: renk korlugu turlerinde de ayrisan dort renk, iri sekil */
+.easy-colors .okey {
+  --oc0: #e5265f;
+  --oc1: #000000;
+  --oc2: #0074cc;
+  --oc3: #c28800;
+}
+.easy-colors .okey .otile__mark { width: 46% !important; flex: none; }
+.easy-colors .okey .otile { gap: 0; }

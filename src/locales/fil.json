@@ -33,9 +33,7 @@
     "botsNote": "Ang bakanteng upuan ay pupunuin ng computer player na may tatak na “Bot”.",
     "start": "Simulan",
     "deck": "Disenyo ng baraha",
-    "deck_classic": "Klasiko",
     "deck_ludora": "Ludora",
-    "credits": "Klasikong baraha: Chris Aguilar (Vector Playing Cards), lisensiya:",
     "tavlaSetup": "Mesa ng Tavla",
     "matchLength": "Haba ng laban",
     "points": "{{n}} puntos",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} round",
     "note101": "Kalaro mo ang 3 computer player (“Bot”). Sa magkapareha, kakampi mo ang nasa harap. Panalo ang pinakamababang kabuuang puntos.",
     "practiceVsBot": "Mag-practice laban sa bot",
-    "practiceVsBotDesc": "Kasama ang computer, walang internet.",
+    "practiceVsBotDesc": "Kalabanin ang computer, hindi bababa ang chips.",
     "playOnline": "Maglaro online",
     "playOnlineDesc": "Totoong manlalaro sa iisang mesa. Pupunuin ng bot ang bakante pagkalipas ng 15 segundo.",
     "learn": "Paano laruin",
@@ -428,7 +426,9 @@
     "invitedMany": "Naipadala ang mga imbitasyon sa {{n}} na manlalaro",
     "inviteSelected": "Imbitahan ang mga Napili ({{n}})",
     "inviteAll": "Imbitahan Lahat ({{n}})",
-    "invitesOff": "nakapatay ang imbitasyon"
+    "invitesOff": "nakapatay ang imbitasyon",
+    "seated": "May laro ka pang nagaganap sa ibang mesa.",
+    "resumeBtn": "Bumalik sa mesa mo"
   },
   "profile": {
     "title": "Profile",
@@ -563,6 +563,8 @@
     "soundHint": "Mga tunog ng kard, dice, checker at tile",
     "reduceMotion": "Bawasan ang animation",
     "reduceMotionHint": "Mas maayos sa mga lumang telepono",
+    "easyColors": "Mga kulay na madaling makilala",
+    "easyColorsHint": "Mas malinaw na kulay at mas malaking marka sa baraha at tile",
     "lightTheme": "Light theme",
     "lightThemeHint": "Ang dark theme ang default",
     "tips": "Mga tip",
@@ -775,7 +777,8 @@
     "whereHome": "Nasa home screen",
     "seenMin": "huling nakita {{n}} min ang nakalipas",
     "seenHour": "huling nakita {{n}} oras ang nakalipas",
-    "seenDay": "huling nakita {{n}} araw ang nakalipas"
+    "seenDay": "huling nakita {{n}} araw ang nakalipas",
+    "atTables": "Mga kaibigan sa mesa"
   },
   "dm": {
     "blocked": "Hindi ka pwedeng magmensahe sa taong ito."
@@ -792,7 +795,8 @@
     "official": "Opisyal na anunsyo",
     "system": "Notipikasyon",
     "supportReply": "Sagot ng suporta: {{topic}}",
-    "noFriends": "Magdagdag muna ng mga kaibigan para magpadala ng mga mensahe."
+    "noFriends": "Magdagdag muna ng mga kaibigan para magpadala ng mga mensahe.",
+    "vipItem": "Regalo mo sa VIP: {{name}} (31 araw)"
   },
   "invite": {
     "how": "Ibahagi ang iyong invite code. Kapag ginamit ito ng iyong kaibigan sa unang pag-sign in at nakumpleto ang 5 laro, makakakuha ka ng 2,000 chips + 5 gems at sila ay makakakuha ng 2,000 chips (hanggang sa 20 gantimpala ng pag-imbita bawat buwan).",
@@ -1693,7 +1697,8 @@
     "button": "Ibahagi",
     "iWon": "NANALO AKO!",
     "text": "{{headline}} sa {{game}} na mesa. Halika't makipaglaro sa akin: {{link}}",
-    "saved": "Na-save ang larawan, na-copy ang mensahe."
+    "saved": "Na-save ang larawan, na-copy ang mensahe.",
+    "goodGame": "Magandang laro!"
   },
   "bug": {
     "button": "Mag-ulat ng problema",
@@ -2191,7 +2196,8 @@
     "youEightIn": "Naipasok mo ang 8!",
     "youEightLost": "Iligal mong naipasok ang 8!",
     "youAgain": "Ikaw ulit ang titira",
-    "shotCancel": "Bitawan sa pinakataas para kanselahin"
+    "shotCancel": "Bitawan sa pinakataas para kanselahin",
+    "eightBall": "8-Ball"
   },
   "rulet": {
     "balance": "Balanse",
@@ -2340,5 +2346,95 @@
       "Sa listahan ng mga galaw, ang mga piyesa ay ipinapakita bilang mga simbolo (♘ knight, ♗ bishop, ♖ rook, ♕ reyna, ♔ hari), ang \"x\" ay kainan, ang \"+\" ay check, at ang \"#\" ay mate. Kinokopya ng \"Kopyahin ang galaw\" ang laro bilang text (PGN) na mabubuksan sa ibang chess app."
     ],
     "oppTurn": "Nag-iisip si {{name}}"
+  },
+  "relief": {
+    "title": "Paubos na ang chips?",
+    "text": "Isang beses bawat araw, {{n}} chips mula sa amin.",
+    "wait": "Susunod na tulong: {{time}}",
+    "claim": "Kunin ang {{n}} chips",
+    "playing": "Makukuha mo ito pagkatapos ng laro mo."
+  },
+  "push": {
+    "title": "Mga notipikasyon",
+    "hint": "Sasabihan ka kapag turno mo na o may imbitasyon.",
+    "later": "Mamaya",
+    "allow": "I-on",
+    "denied": "Naka-block ang notipikasyon. Payagan ito sa settings ng browser.",
+    "install": "Para sa notipikasyon, idagdag muna ang Ludora sa home screen.",
+    "msg": {
+      "turn": "{game}: turno mo na!",
+      "invite": "Iniimbitahan ka ni {name} sa mesa ng {game}.",
+      "match": "{name} ({game}): nagsimula na ang laban mo!",
+      "weekly": "Handa na ang lingguhang buod mo! Pinakamahusay mong laro: {game}"
+    }
+  },
+  "sum": {
+    "best": "Pinakamagaling mong tira",
+    "points": "Puntos sa laro",
+    "pisti": "Naka-Pişti ka (+{{n}})",
+    "bigTake": "Barahang nakuha nang sabay: {{n}}",
+    "mars": "Nanalo ka ng gammon",
+    "hits": "Pitsang tinamaan sa isang turno: {{n}}",
+    "double": "Dobleng {{n}} ang dice",
+    "okeyFinish": "Tinapos gamit ang okey",
+    "pairsFinish": "Tinapos nang pares",
+    "pairsOkeyFinish": "Tinapos nang pares at okey",
+    "handWin": "Nanalo ka sa kamay",
+    "elden": "Tinapos diretso mula sa kamay",
+    "opened": "Nagbukas sa 101",
+    "bidMade": "Naabot ang bid mo: {{n}}",
+    "tricks": "Trick sa isang kamay: {{n}}",
+    "pot": "Pot na napanalunan: {{n}}",
+    "eightWin": "Naipasok ang 8 at nanalo",
+    "balls": "Bolang pumasok sa isang tira: {{n}}",
+    "mate": "Checkmate sa ika-{{n}} na tira",
+    "promote": "Na-promote ang piyon mo",
+    "capture": "Piyesang nakuha mo: {{x}}",
+    "wheelWin": "Puntos sa isang round: {{n}}"
+  },
+  "replay": {
+    "watch": "Panoorin ang replay",
+    "title": "Replay ng laban",
+    "matches": "Mga laban ko",
+    "empty": "Wala kang natapos na online na laban sa nakaraang 7 araw.",
+    "keep": "Itinatago nang 7 araw ang replay ng mga natapos na online na laban.",
+    "gone": "Wala na ang replay na ito.",
+    "play": "I-play",
+    "pause": "I-pause",
+    "prev": "Nakaraang tira",
+    "next": "Susunod na tira",
+    "step": "Tira {{n}} / {{of}}",
+    "speed": "Bilis",
+    "won": "Panalo",
+    "lost": "Talo"
+  },
+  "series": {
+    "label": "Serye",
+    "single": "Isang laban",
+    "of": "{{n}} laban",
+    "match": "Laban {{n}} / {{of}}",
+    "hint": "Makakalaban mo ang kaibigan mo at makikita ang kabuuang iskor. Matatapos ang serye kapag tiyak na ang resulta. May bayad na chips sa bawat laban.",
+    "next": "Susunod na laban",
+    "auto": "Susunod na laban sa loob ng {{n}} s",
+    "again": "Bagong serye",
+    "won": "Panalo ka sa serye!",
+    "lost": "Si {{name}} ang nanalo sa serye",
+    "draw": "Tabla ang serye",
+    "waiting": "Hinihintay ang kaibigan mo",
+    "inviteFriend": "Mag-imbita ng kaibigan",
+    "noFriends": "Magdagdag muna ng kaibigan para makapag-imbita.",
+    "ended": "Hindi nagpatuloy ang kalaban mo, tapos na ang serye."
+  },
+  "weekly": {
+    "title": "Lingguhang buod mo",
+    "played": "Laban",
+    "won": "Panalo",
+    "best": "Pinakamahusay mong laro",
+    "bestLine": "{{won}} panalo sa {{played}} laban",
+    "rank": "Pangkalahatang ranggo",
+    "up": "Umakyat ka ng {{n}} puwesto",
+    "down": "Bumaba ka ng {{n}} puwesto",
+    "same": "Hindi nagbago ang ranggo mo",
+    "entered": "Pumasok ka sa ranggo"
   }
 }

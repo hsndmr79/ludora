@@ -10,6 +10,7 @@ import { applyWorld, castAim, drawAim, drawBall, drawCue, drawShadow, drawTable,
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { WinFx } from '../../ui/Celebrate';
+import { useSpectating } from '../../online/spectating';
 import { personaName } from '../../ui/BotTalk';
 import { play, playPool } from '../../ui/sfx';
 import { useBugSnapshot } from '../../debug/bugs';
@@ -105,6 +106,7 @@ const POCKET_CENTERS = [
 const nearestPocket = (x: number, y: number) => POCKET_CENTERS.reduce((a, p) => ((p.x - x) ** 2 + (p.y - y) ** 2 < (a.x - x) ** 2 + (a.y - y) ** 2 ? p : a));
 
 export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }: { config?: BilardoConfig; onExit: () => void; online?: BilardoOnline }) {
+  const watching = useSpectating();
   const { t } = useTranslation();
   const ME: 0 | 1 = online?.me ?? 0;
   const BOT: 0 | 1 = ME === 0 ? 1 : 0;
@@ -152,7 +154,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
     return () => window.clearTimeout(id);
   }, [toast]);
 
-  const myTurn = game.phase === 'aim' && game.turn === ME && !shooting;
+  const myTurn = !watching && game.phase === 'aim' && game.turn === ME && !shooting;
   const myTurnRef = useRef(myTurn);
   myTurnRef.current = myTurn;
 
@@ -268,7 +270,7 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
       const name = names[ls.shooter];
       if (next.phase === 'gameOver') {
         const iWon = next.winner === ME;
-        play(iWon ? 'win' : 'notify');
+        play(iWon ? 'win' : 'lose');
         const won = ls.eightResult === 'win';
         say(mine ? t(won ? 'bilardo.youEightIn' : 'bilardo.youEightLost') : t(won ? 'bilardo.eightIn' : 'bilardo.eightLost', { name }), { tone: iWon ? 'gold' : 'red', ms: 6000 });
       } else if (ls.foul) {
@@ -664,13 +666,17 @@ export default function BilardoGame({ config = DEFAULT_BILARDO, onExit, online }
   const status =
     game.phase === 'gameOver'
       ? won
-        ? t('bilardo.youWon')
+        ? watching
+          ? t('pisti.winnerIs', { name: names[ME] })
+          : t('bilardo.youWon')
         : t('bilardo.youLost', { name: names[BOT] })
       : shooting
         ? t('bilardo.rolling')
         : game.turn === BOT
           ? t(online && !online.bots[BOT] ? 'bilardo.oppTurn' : 'bilardo.botThinking', { name: names[BOT] })
-          : t('pisti.yourTurn');
+          : watching
+            ? t('bilardo.oppTurn', { name: names[ME] })
+            : t('pisti.yourTurn');
   // Ipucu: acis, elde top ve 8 her seferinde; "nasil vurulur" yalnizca ilk iki sirada
   if (myTurn && !game.isBreak && !game.ballInHand && taught.current.size < 2) taught.current.add(game.shotNo);
   const hint =

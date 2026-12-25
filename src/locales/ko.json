@@ -33,9 +33,7 @@
     "botsNote": "빈자리는 “봇” 표시가 있는 컴퓨터 플레이어가 채웁니다.",
     "start": "시작",
     "deck": "카드 디자인",
-    "deck_classic": "클래식",
     "deck_ludora": "Ludora",
-    "credits": "클래식 카드 그림: Chris Aguilar (Vector Playing Cards), 라이선스:",
     "tavlaSetup": "타블라 테이블",
     "matchLength": "경기 길이",
     "points": "{{n}}점",
@@ -51,7 +49,7 @@
     "handsN": "{{n}}판",
     "note101": "컴퓨터 플레이어 3명(“봇”)과 함께합니다. 팀전에서는 맞은편이 팀원이에요. 총점이 가장 낮은 사람이 이깁니다.",
     "practiceVsBot": "봇과 연습",
-    "practiceVsBotDesc": "컴퓨터와 대전, 인터넷 불필요.",
+    "practiceVsBotDesc": "컴퓨터와 대전해요. 칩은 줄지 않아요.",
     "playOnline": "온라인 대전",
     "playOnlineDesc": "실제 플레이어와 같은 테이블. 15초 후 빈자리는 봇이 채워요.",
     "learn": "게임 방법",
@@ -428,7 +426,9 @@
     "invitedMany": "{{n}}명의 플레이어에게 초대를 보냈습니다",
     "inviteSelected": "선택한 플레이어 초대 ({{n}})",
     "inviteAll": "모두 초대 ({{n}})",
-    "invitesOff": "초대 거부 중"
+    "invitesOff": "초대 거부 중",
+    "seated": "다른 테이블에서 진행 중인 게임이 있습니다.",
+    "resumeBtn": "내 테이블로 돌아가기"
   },
   "profile": {
     "title": "프로필",
@@ -563,6 +563,8 @@
     "soundHint": "카드, 주사위, 체커, joker tile 효과음",
     "reduceMotion": "애니메이션 줄이기",
     "reduceMotionHint": "구형 기기에서 더 부드럽게 작동",
+    "easyColors": "구분하기 쉬운 색",
+    "easyColorsHint": "카드와 타일의 색을 더 뚜렷하게, 표시를 더 크게",
     "lightTheme": "라이트 테마",
     "lightThemeHint": "다크 테마가 기본값입니다",
     "tips": "도움말",
@@ -775,7 +777,8 @@
     "whereHome": "홈 화면에서",
     "seenMin": "{{n}}분 전 활동",
     "seenHour": "{{n}}시간 전 활동",
-    "seenDay": "{{n}}일 전 활동"
+    "seenDay": "{{n}}일 전 활동",
+    "atTables": "테이블에 있는 친구"
   },
   "dm": {
     "blocked": "이 사람에게는 메시지를 보낼 수 없어."
@@ -792,7 +795,8 @@
     "official": "공지사항",
     "system": "알림",
     "supportReply": "고객센터 답변: {{topic}}",
-    "noFriends": "메시지를 보내려면 먼저 친구를 추가해."
+    "noFriends": "메시지를 보내려면 먼저 친구를 추가해.",
+    "vipItem": "VIP 선물: {{name}} (31일)"
   },
   "invite": {
     "how": "초대 코드를 공유해 봐. 친구가 첫 로그인 시 코드를 입력하고 게임 5판을 완료하면, 넌 2,000개의 칩과 5개의 보석을 받고 친구는 2,000개의 칩을 받게 돼 (한 달에 최대 20번까지 보상 획득 가능).",
@@ -1693,7 +1697,8 @@
     "button": "공유하기",
     "iWon": "내가 이겼어!",
     "text": "{{game}} 테이블에서 {{headline}} 나랑 같이 놀자: {{link}}",
-    "saved": "이미지가 저장되고 메시지가 복사되었습니다."
+    "saved": "이미지가 저장되고 메시지가 복사되었습니다.",
+    "goodGame": "좋은 게임이었어요!"
   },
   "bug": {
     "button": "문제 신고",
@@ -2191,7 +2196,8 @@
     "youEightIn": "8번 공을 넣었습니다!",
     "youEightLost": "8번 공을 잘못 넣었습니다!",
     "youAgain": "한 번 더 치세요",
-    "shotCancel": "맨 위에서 놓으면 취소됩니다"
+    "shotCancel": "맨 위에서 놓으면 취소됩니다",
+    "eightBall": "8볼"
   },
   "rulet": {
     "balance": "잔액",
@@ -2340,5 +2346,95 @@
       "이동 목록에서 기물은 기호로 표시됨 (♘ 나이트, ♗ 비숍, ♖ 룩, ♕ 퀸, ♔ 킹), \"x\"는 잡기, \"+\"는 체크, \"#\"은 메이트. \"기보 복사\"를 누르면 게임이 텍스트(PGN)로 복사되어 다른 체스 앱에서 열 수 있습니다."
     ],
     "oppTurn": "{{name}}이(가) 생각 중"
+  },
+  "relief": {
+    "title": "칩이 부족한가요?",
+    "text": "하루 한 번 칩 {{n}}개를 드려요.",
+    "wait": "다음 지원: {{time}}",
+    "claim": "칩 {{n}}개 받기",
+    "playing": "진행 중인 게임이 끝나면 받을 수 있어요."
+  },
+  "push": {
+    "title": "알림",
+    "hint": "내 차례가 되거나 초대받으면 알려 드려요.",
+    "later": "나중에",
+    "allow": "켜기",
+    "denied": "알림이 차단되어 있어요. 브라우저 설정에서 허용하세요.",
+    "install": "알림을 받으려면 먼저 Ludora를 홈 화면에 추가하세요.",
+    "msg": {
+      "turn": "{game}: 내 차례예요!",
+      "invite": "{name}님이 {game} 테이블로 초대했어요.",
+      "match": "{name} ({game}): 경기가 시작됐어요!",
+      "weekly": "주간 요약이 준비됐어요! 가장 잘한 게임: {game}"
+    }
+  },
+  "sum": {
+    "best": "최고의 수",
+    "points": "게임 점수",
+    "pisti": "피슈티 성공 (+{{n}})",
+    "bigTake": "한 번에 가져온 카드: {{n}}",
+    "mars": "마르스로 승리",
+    "hits": "한 턴에 잡은 말: {{n}}",
+    "double": "더블 {{n}} 굴림",
+    "okeyFinish": "오케이로 마무리",
+    "pairsFinish": "페어로 마무리",
+    "pairsOkeyFinish": "페어와 오케이로 마무리",
+    "handWin": "이번 판 승리",
+    "elden": "손패에서 바로 마무리",
+    "opened": "101로 오픈",
+    "bidMade": "비드 달성: {{n}}",
+    "tricks": "한 판에 얻은 트릭: {{n}}",
+    "pot": "획득한 팟: {{n}}",
+    "eightWin": "8번 공을 넣고 승리",
+    "balls": "한 번에 넣은 공: {{n}}",
+    "mate": "{{n}}수 만에 체크메이트",
+    "promote": "폰 승진 성공",
+    "capture": "잡은 기물: {{x}}",
+    "wheelWin": "한 라운드 점수: {{n}}"
+  },
+  "replay": {
+    "watch": "다시보기",
+    "title": "경기 다시보기",
+    "matches": "내 경기",
+    "empty": "최근 7일 동안 끝난 온라인 경기가 없어요.",
+    "keep": "끝난 온라인 경기의 다시보기는 7일 동안 보관돼요.",
+    "gone": "이 다시보기는 더 이상 볼 수 없어요.",
+    "play": "재생",
+    "pause": "일시정지",
+    "prev": "이전 수",
+    "next": "다음 수",
+    "step": "{{n}} / {{of}} 수",
+    "speed": "속도",
+    "won": "승리",
+    "lost": "패배"
+  },
+  "series": {
+    "label": "시리즈",
+    "single": "한 경기",
+    "of": "{{n}}경기",
+    "match": "{{n}}번째 경기 / {{of}}",
+    "hint": "친구와 겨루고 총점을 볼 수 있어요. 결과가 정해지면 시리즈가 끝나요. 입장 칩은 경기마다 따로 내요.",
+    "next": "다음 경기",
+    "auto": "{{n}}초 후 다음 경기",
+    "again": "새 시리즈",
+    "won": "시리즈에서 이겼어요!",
+    "lost": "{{name}}님이 시리즈에서 이겼어요",
+    "draw": "시리즈가 무승부로 끝났어요",
+    "waiting": "친구를 기다리는 중",
+    "inviteFriend": "친구 초대",
+    "noFriends": "초대하려면 먼저 친구를 추가하세요.",
+    "ended": "상대가 계속하지 않아 시리즈가 끝났어요."
+  },
+  "weekly": {
+    "title": "주간 요약",
+    "played": "경기",
+    "won": "승리",
+    "best": "가장 잘한 게임",
+    "bestLine": "{{played}}경기 중 {{won}}승",
+    "rank": "전체 순위",
+    "up": "{{n}}계단 올랐어요",
+    "down": "{{n}}계단 내려갔어요",
+    "same": "순위가 그대로예요",
+    "entered": "순위에 들었어요"
   }
 }

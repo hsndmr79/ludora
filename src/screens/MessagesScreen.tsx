@@ -7,6 +7,7 @@ import { useSocial, type InboxItem, type PublicCard } from '../net/social';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatNumber } from '../ui/format';
+import { WeeklyCard } from '../progress/WeeklyCard';
 import { giftOf } from '../server/catalog';
 import type { Nav } from '../App';
 
@@ -73,7 +74,7 @@ function Inbox({ nav }: { nav: Nav }) {
       case 'gift':
         return { title: `${giftOf(it.title)?.emoji ?? '🎁'} ${t('toast.gift', { name: it.body, gift: t(`gift.${it.title}`) })}`, body: d.note ?? '' };
       case 'invite':
-        return { title: d.tournament ? t('toast.tournamentMatch', { name: it.body }) : d.watch ? t('toast.watchInvite', { name: it.body }) : t('toast.tableInvite', { name: it.body, game: t(`games.${d.game}.name`) }), body: '' };
+        return { title: d.tournament ? t('toast.tournamentMatch', { name: it.body }) : d.watch ? t('toast.watchInvite', { name: it.body }) : t('toast.tableInvite', { name: it.body, game: t(`games.${d.game}.name`) }), body: d.series ? `${t('series.label')}: ${t('series.of', { n: d.series })}` : '' };
       case 'birthday':
         return d.type === 'friendBirthday' ? { title: `🎂 ${t('toast.friendBirthday', { name: it.body })}`, body: '' } : { title: `🎂 ${t('bday.happy', { name: '' })}`, body: t('bday.gift', { chips: formatNumber(d.chips ?? 0, i18n.language), gems: d.gems ?? 0 }) };
       default:
@@ -93,6 +94,12 @@ function Inbox({ nav }: { nav: Nav }) {
                         ? `🤝 ${t('invite.reward')}`
                         : d.type === 'tournamentWon'
                           ? `🏆 ${t('celebrate.tournament')}`
+                          : d.type === 'vipItem'
+                            ? `⭐ ${t('inbox.vipItem', { name: t(`cos.${String(d.item).replace(':', '_')}`) })}`
+                            : d.type === 'weekly'
+                              ? `📊 ${t('weekly.title')}`
+                            : d.type === 'vipEnding'
+                              ? `⭐ ${t('shop.vipEnding', { n: d.days })}`
                           : t('inbox.system'),
           body: d.chips ? `+${formatNumber(d.chips, i18n.language)} ${t('profile.chips')}` : '',
         };
@@ -144,6 +151,7 @@ function Inbox({ nav }: { nav: Nav }) {
               </button>
               {open === it.id && (
                 <div className="inbox__body">
+                  {it.data?.type === 'weekly' && <WeeklyCard d={it.data} />}
                   {x.body && <p><EmojiText text={x.body} /></p>}
                   {it.kind === 'invite' && it.data?.roomId && (
                     <button className="btn btn--sm" onClick={() => nav(it.data.watch ? { name: 'online', game: it.data.game ?? 'okey', spectate: { roomId: it.data.roomId, handOf: it.data.from } } : { name: 'online', game: it.data.game, roomId: it.data.roomId })}>

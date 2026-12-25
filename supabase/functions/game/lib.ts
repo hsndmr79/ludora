@@ -113,6 +113,26 @@ export function profileOut(p: any) {
   };
 }
 
+/** Bu oyunda acik/oynanan masalarin kullanmadigi en kucuk masa numarasi (tercih edilen numara bossa o). */
+export async function freeTableNo(game: string, prefer?: number | null) {
+  const { data: used } = await admin.from('rooms').select('table_no').eq('game', game).in('status', ['waiting', 'playing']).not('table_no', 'is', null);
+  const taken = new Set((used ?? []).map((r: any) => r.table_no));
+  if (prefer && !taken.has(prefer)) return prefer;
+  let n = 1;
+  while (taken.has(n)) n++;
+  return n;
+}
+
+/**
+ * Envantere esya ekler; ayni anda baska bir istek envanteri degistirdiyse false doner (hicbir sey yazilmaz).
+ * Envanter sadece uzar: okudugum uzunluktaki yer hala bossa araya kimse girmemistir.
+ */
+export async function appendInventory(p: any, item: { id: string; at: number; until?: number; vip?: string }) {
+  const inv = p.inventory ?? [];
+  const { data } = await admin.from('profiles').update({ inventory: [...inv, item] }).eq('id', p.id).is(`inventory->${inv.length}`, null).select('id');
+  return !!data?.length;
+}
+
 export const dailyOf = (p: any) => (p.daily && typeof p.daily.month === 'string' ? p.daily : emptyDaily());
 
 export async function requireUser(req: Request) {

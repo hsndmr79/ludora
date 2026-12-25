@@ -33,9 +33,7 @@
     "botsNote": "空位将由标有“机器人”的电脑玩家补上。",
     "start": "开始",
     "deck": "牌面样式",
-    "deck_classic": "经典",
     "deck_ludora": "Ludora",
-    "credits": "经典牌面：Chris Aguilar（Vector Playing Cards），许可证：",
     "tavlaSetup": "Tavla 牌桌",
     "matchLength": "比赛长度",
     "points": "{{n}} 分",
@@ -51,7 +49,7 @@
     "handsN": "{{n}} 局",
     "note101": "你将与 3 名电脑玩家（“机器人”）对战。组队模式中对面的玩家是你的队友。总分最低者获胜。",
     "practiceVsBot": "和机器人练习",
-    "practiceVsBotDesc": "与电脑对战，无需联网。",
+    "practiceVsBotDesc": "和电脑对战，不会消耗筹码。",
     "playOnline": "在线对战",
     "playOnlineDesc": "真人同桌。15 秒后空位由机器人补上。",
     "learn": "玩法教学",
@@ -428,7 +426,9 @@
     "invitedMany": "已向 {{n}} 位玩家发送邀请",
     "inviteSelected": "邀请所选 ({{n}})",
     "inviteAll": "邀请全部 ({{n}})",
-    "invitesOff": "已关闭邀请"
+    "invitesOff": "已关闭邀请",
+    "seated": "你在另一张桌子上还有进行中的对局。",
+    "resumeBtn": "返回你的桌子"
   },
   "profile": {
     "title": "个人资料",
@@ -563,6 +563,8 @@
     "soundHint": "卡牌、骰子、棋子和瓦片音效",
     "reduceMotion": "减少动画",
     "reduceMotionHint": "在旧手机上更流畅",
+    "easyColors": "易分辨的颜色",
+    "easyColorsHint": "纸牌和牌块的颜色更清晰，标记更大",
     "lightTheme": "浅色主题",
     "lightThemeHint": "默认使用深色主题",
     "tips": "提示",
@@ -775,7 +777,8 @@
     "whereHome": "在主界面",
     "seenMin": "{{n}}分钟前在线",
     "seenHour": "{{n}}小时前在线",
-    "seenDay": "{{n}}天前在线"
+    "seenDay": "{{n}}天前在线",
+    "atTables": "好友正在牌桌上"
   },
   "dm": {
     "blocked": "你无法向此人发送消息。"
@@ -792,7 +795,8 @@
     "official": "官方公告",
     "system": "系统通知",
     "supportReply": "客服回复：{{topic}}",
-    "noFriends": "请先添加好友才能发送消息。"
+    "noFriends": "请先添加好友才能发送消息。",
+    "vipItem": "你的VIP礼物：{{name}}（31天）"
   },
   "invite": {
     "how": "分享你的邀请码。当好友在首次登录时使用该邀请码并完成 5 场游戏，你将获得 2,000 筹码 + 5 颗钻石，他们也将获得 2,000 筹码（每月最多可获得 20 次邀请奖励）。",
@@ -1693,7 +1697,8 @@
     "button": "分享",
     "iWon": "我赢了！",
     "text": "在 {{game}} 桌上 {{headline}}。快来和我一起玩：{{link}}",
-    "saved": "图片已保存，消息已复制。"
+    "saved": "图片已保存，消息已复制。",
+    "goodGame": "打得不错！"
   },
   "bug": {
     "button": "报告问题",
@@ -2191,7 +2196,8 @@
     "youEightIn": "你打进了 8 号球！",
     "youEightLost": "你违规打进了 8 号球！",
     "youAgain": "你再次击球",
-    "shotCancel": "在最上方松开即可取消"
+    "shotCancel": "在最上方松开即可取消",
+    "eightBall": "8号球"
   },
   "rulet": {
     "balance": "余额",
@@ -2340,5 +2346,95 @@
       "走法列表中棋子显示为符号（♘马，♗象，♖车，♕后，♔王），“x”表示吃子，“+”表示将军，“#”表示将死。“复制走法”会把棋局复制为文本（PGN），可在其他国际象棋软件中打开。"
     ],
     "oppTurn": "{{name}} 思考中"
+  },
+  "relief": {
+    "title": "筹码不够了？",
+    "text": "每天一次，赠送 {{n}} 筹码。",
+    "wait": "下次领取：{{time}}",
+    "claim": "领取 {{n}} 筹码",
+    "playing": "当前游戏结束后即可领取。"
+  },
+  "push": {
+    "title": "通知",
+    "hint": "轮到你或收到邀请时提醒你。",
+    "later": "稍后",
+    "allow": "开启",
+    "denied": "通知已被阻止，可在浏览器设置中允许。",
+    "install": "要接收通知，请先将 Ludora 添加到主屏幕。",
+    "msg": {
+      "turn": "{game}：轮到你了！",
+      "invite": "{name} 邀请你加入 {game} 牌桌。",
+      "match": "{name}（{game}）：你的比赛开始了！",
+      "weekly": "你的每周总结已生成！你的最佳游戏：{game}"
+    }
+  },
+  "sum": {
+    "best": "你的最佳一手",
+    "points": "游戏得分",
+    "pisti": "打出 Pişti（+{{n}}）",
+    "bigTake": "一次收走的牌：{{n}}",
+    "mars": "你完胜对手",
+    "hits": "一回合击中棋子：{{n}}",
+    "double": "掷出对子 {{n}}",
+    "okeyFinish": "用 okey 结束",
+    "pairsFinish": "以对子结束",
+    "pairsOkeyFinish": "以对子加 okey 结束",
+    "handWin": "你赢下这一局",
+    "elden": "直接从手牌结束",
+    "opened": "以 101 开牌",
+    "bidMade": "完成叫牌：{{n}}",
+    "tricks": "一局赢得墩数：{{n}}",
+    "pot": "赢得底池：{{n}}",
+    "eightWin": "打进 8 号球获胜",
+    "balls": "一杆进球：{{n}}",
+    "mate": "第 {{n}} 步将死",
+    "promote": "兵成功升变",
+    "capture": "吃掉的棋子：{{x}}",
+    "wheelWin": "单轮得分：{{n}}"
+  },
+  "replay": {
+    "watch": "观看回放",
+    "title": "对局回放",
+    "matches": "我的对局",
+    "empty": "最近 7 天没有已结束的在线对局。",
+    "keep": "已结束的在线对局回放保存 7 天。",
+    "gone": "该回放已不可用。",
+    "play": "播放",
+    "pause": "暂停",
+    "prev": "上一步",
+    "next": "下一步",
+    "step": "第 {{n}} / {{of}} 步",
+    "speed": "速度",
+    "won": "获胜",
+    "lost": "落败"
+  },
+  "series": {
+    "label": "系列赛",
+    "single": "单局",
+    "of": "{{n}} 局",
+    "match": "第 {{n}} 局 / {{of}}",
+    "hint": "与好友对战并显示总比分。胜负已定时系列赛提前结束。每局分别收取入场筹码。",
+    "next": "下一局",
+    "auto": "{{n}} 秒后开始下一局",
+    "again": "新系列赛",
+    "won": "你赢得了系列赛！",
+    "lost": "{{name}} 赢得了系列赛",
+    "draw": "系列赛打成平局",
+    "waiting": "正在等待你的好友",
+    "inviteFriend": "邀请好友",
+    "noFriends": "请先添加好友再邀请。",
+    "ended": "对手没有继续，系列赛结束。"
+  },
+  "weekly": {
+    "title": "你的每周总结",
+    "played": "对局",
+    "won": "胜场",
+    "best": "你的最佳游戏",
+    "bestLine": "{{played}} 局 {{won}} 胜",
+    "rank": "总排名",
+    "up": "上升 {{n}} 名",
+    "down": "下降 {{n}} 名",
+    "same": "排名没有变化",
+    "entered": "你进入了排行榜"
   }
 }

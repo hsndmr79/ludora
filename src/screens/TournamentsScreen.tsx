@@ -9,12 +9,14 @@ import { ScreenHeader } from '../ui/ScreenHeader';
 import { Modal } from '../ui/Modal';
 import type { Nav } from '../App';
 import { GIcon } from '../ui/GIcon';
+import { formatNumber } from '../ui/format';
+import { DAILY_PRIZE } from '../server/economy';
 
-const GAMES = ['pisti', 'tavla', 'okey', 'okey101'] as const;
-const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16] };
+const GAMES = ['okey', 'tavla', 'okey101', 'pisti', 'batak', 'satranc', 'bilardo'] as const;
+const SIZES: Record<string, number[]> = { pisti: [4, 8, 16], tavla: [4, 8, 16], okey: [4, 16], okey101: [4, 16], batak: [4, 16], satranc: [4, 8, 16], bilardo: [4, 8, 16] };
 
 export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => void; id?: string; nav: Nav }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const social = useSocial();
   const [list, setList] = useState<any[] | null>(null);
   const [players, setPlayers] = useState<Record<string, { user_id: string; name: string }[]>>({});
@@ -77,7 +79,8 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
           </button>
         }
       />
-      <p className="field__hint">{t('tour.prizes')}</p>
+      {/* Gunun turnuvasi cip verir: o listedeyken "odul sadece kupa" notu yaniltir */}
+      {!list?.some((x) => x.community === 'daily') && <p className="field__hint">{t('tour.prizes')}</p>}
       {msg && <p className="net-error-inline">{msg}</p>}
       {!list ? (
         <p className="field__hint">{t('online.loading')}</p>
@@ -93,7 +96,7 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                 <button className="frow__who" onClick={() => setOpen(x.id)}>
                   <span className="frow__meta">
                     <strong>
-                      <GIcon name="trophy" /> {x.name}
+                      <GIcon name="trophy" /> {x.community === 'daily' ? t('tour.daily') : x.name}
                       {x.sponsor?.name && <span className="sponsor"> ★ {x.sponsor.name}</span>}
                     </strong>
                     <small>
@@ -108,8 +111,9 @@ export default function TournamentsScreen({ onExit, id, nav }: { onExit: () => v
                         ''
                       )}
                       {x.club_id ? ` · ${t('tour.clubTag')}` : ''}
-                      {x.community ? ` · ${x.community}` : ''}
+                      {x.community && x.community !== 'daily' ? ` · ${x.community}` : ''}
                     </small>
+                    {x.community === 'daily' && <small>{t('tour.dailyHint', { n: formatNumber(DAILY_PRIZE, i18n.language) })}</small>}
                   </span>
                 </button>
                 {x.status === 'open' &&
@@ -213,7 +217,7 @@ function CreateTournament({ onClose, onDone }: { onClose: () => void; onDone: ()
             <span className="field__label">{t('tour.name')}</span>
             <input className="textin" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
           </label>
-          <div className="seg seg--scroll">
+          <div className="seg tourgames">
             {GAMES.map((g) => (
               <button key={g} className={game === g ? 'is-on' : ''} onClick={() => (setGame(g), setSize(4))}>
                 {t(`games.${g}.name`)}
