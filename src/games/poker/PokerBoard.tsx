@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { Card, Suit } from '../cards';
 import { suitColor } from '../../ui/cards/SuitIcon';
 import { PlayingCard } from '../../ui/cards/PlayingCard';
-import { preloadClassic } from '../../ui/cards/deck';
+import { preloadCards } from '../../ui/cards/deck';
 import { Modal } from '../../ui/Modal';
 import { SeatFace } from '../../ui/SeatFace';
 import { ShareMoment } from '../../ui/ShareMoment';
@@ -130,7 +130,7 @@ export function PokerBoard({ state, mySeat, names, bots, revealed, deadline, onA
   const [shout, setShout] = useState<{ seat: number; n: number } | null>(null);
 
   useEffect(() => {
-    preloadClassic();
+    preloadCards();
   }, []);
   useEffect(() => {
     if (!deadline) return;

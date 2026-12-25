@@ -8,7 +8,7 @@ import type { TFunction } from 'i18next';
 import { B, Game, K, N, P, Q, R, sqName, uciOf, type Result, type Side } from './engine';
 import type { Level } from './ai';
 import { Modal } from '../../ui/Modal';
-import { playChess } from '../../ui/sfx';
+import { play as playSfx, playChess } from '../../ui/sfx';
 import { useSettings } from '../../net/settings';
 import { Emo } from '../../ui/Emoji';
 import { GIcon } from '../../ui/GIcon';
@@ -170,7 +170,7 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
       const st = g.status();
       if (st.over) {
         playChess(st.reason === 'checkmate' ? 'check' : 'move');
-        window.setTimeout(() => playChess('end'), 250);
+        window.setTimeout(() => playSfx(endSound(st.winner, mode, me)), 250);
         if (!online) window.setTimeout(() => setModal('result'), 700);
       } else if (st.check) playChess('check');
       else if (p.move.flags & 4) playChess('castle');
@@ -178,7 +178,7 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
       bump();
       return true;
     },
-    [g, sqCenter],
+    [g, sqCenter, mode, me],
   );
 
   // Sure dolup hamle otomatik oynandiysa ya da oyun bittiyse acik kalan terfi secimi kapanir
@@ -197,8 +197,9 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
     if (prefix && pub.moves.length >= mine.length) {
       for (let i = mine.length; i < pub.moves.length; i++) apply(pub.moves[i]!, i === pub.moves.length - 1);
       if (pub.result?.reason === 'resign' && !g.resigned) {
-        gameRef.current.resign(-onlineSide(pub, pub.result.winner ?? 0) as Side);
-        playChess('end');
+        const winner = onlineSide(pub, pub.result.winner ?? 0);
+        gameRef.current.resign(-winner as Side);
+        playSfx(endSound(winner, mode, me));
         bump();
       }
     } else {
@@ -351,7 +352,7 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
     const side: Side = mode === 'bot' ? me : turn;
     g.resign(side);
     setModal(null);
-    playChess('end');
+    playSfx(endSound(-side as Side, mode, me));
     bump();
     window.setTimeout(() => setModal('result'), 300);
   };
@@ -618,6 +619,12 @@ export default function SatrancGame({ onExit, online }: { onExit: () => void; on
       )}
     </div>
   );
+}
+
+/** Oyun sonu sesi: kazanan, kaybeden; berabere, ayni telefonda iki kisi ya da izleyici icin notr. */
+function endSound(winner: Side | 0, mode: Mode, me: Side): 'win' | 'lose' | 'handEnd' {
+  if (winner === 0 || mode === 'local' || document.documentElement.dataset.watching) return 'handEnd';
+  return winner === me ? 'win' : 'lose';
 }
 
 function resultTitle(st: Extract<Result, { over: true }>, mode: Mode, me: Side, t: TFunction) {

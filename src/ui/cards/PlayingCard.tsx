@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { isRed, type Card, type Rank, type Suit } from '../../games/cards';
 import { useSettings } from '../../net/settings';
 import { suitColor, suitPath, SuitGlyph } from './SuitIcon';
-import { classicUrl, osmFaceUrl, useDeck } from './deck';
+import { osmFaceUrl, useDeck } from './deck';
 
 /*
  * Ludora kart seti - ozgun cizim, 2.5D gorunum.
@@ -405,14 +405,6 @@ export const PlayingCard = memo(function PlayingCard({ card, faceDown, className
 
   if (settings.easyColors) return <EasyCard card={card} className={className} title={title} />;
   if (deck === 'osmanli') return <OsmanliCard card={card} className={className} title={title} />;
-
-  if (deck === 'classic') {
-    return (
-      <span className={`pcard pcard--img ${className ?? ''}`} role="img" aria-label={title ?? `${card.rank}${card.suit}`}>
-        <img src={classicUrl(card)} alt="" draggable={false} decoding="async" />
-      </span>
-    );
-  }
 
   const color = isRed(card.suit) ? RED : BLACK;
   const label = card.rank;

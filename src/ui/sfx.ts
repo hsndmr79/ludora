@@ -1,4 +1,4 @@
-// Oyun sesleri: gercek kayitlar (Kenney, CC0) /sfx klasorunden, WebAudio ile calinir.
+// Oyun sesleri: kayitlar (Kenney CC0 + Ludora ses kutuphanesi) /sfx klasorunden, WebAudio ile calinir.
 // Dosyalar ilk sesten once arka planda yuklenir; yuklenmemisse eski yapay ses calar.
 import { isSoundOn } from '../net/settings';
 
@@ -60,13 +60,18 @@ export type Sfx =
   | 'checker'
   | 'chip'
   | 'turn' // sira sende
-  | 'win'
+  | 'win' // oyunu / eli kazandin
+  | 'lose' // oyunu / eli kaybettin
+  | 'handEnd' // el bitti (kazanan yok ya da belli degil), berabere
   | 'pisti'
   | 'notify'
-  | 'gift';
+  | 'gift'
+  | 'cue' // bilardo istakasi
+  | 'thunder'; // rulet simsegi
 
 // Her ses icin birkac kayit: ayni ses ust uste tekdüze duyulmasin diye rastgele secilir.
-const FILES: Partial<Record<Sfx, { files: string[]; gain: number }>> = {
+// fixed: melodili sesler hep ayni perdede calar.
+const FILES: Partial<Record<Sfx, { files: string[]; gain: number; fixed?: boolean }>> = {
   card: { files: ['card-place-1', 'card-place-2', 'card-place-3'], gain: 0.8 },
   cardDraw: { files: ['card-slide-1', 'card-slide-2', 'card-slide-3'], gain: 0.7 },
   cardTake: { files: ['card-shove-1', 'card-shove-2'], gain: 0.8 },
@@ -78,6 +83,13 @@ const FILES: Partial<Record<Sfx, { files: string[]; gain: number }>> = {
   dice: { files: ['dice-throw-1', 'dice-throw-2', 'dice-throw-3'], gain: 0.85 },
   checker: { files: ['checker-1', 'checker-2', 'checker-3'], gain: 0.85 },
   chip: { files: ['chip-1', 'chip-2'], gain: 0.7 },
+  win: { files: ['win'], gain: 0.4, fixed: true },
+  lose: { files: ['lose'], gain: 0.3, fixed: true },
+  handEnd: { files: ['hand-end'], gain: 0.3, fixed: true },
+  gift: { files: ['gift'], gain: 0.3, fixed: true },
+  notify: { files: ['notify'], gain: 0.25, fixed: true },
+  cue: { files: ['cue-1', 'cue-2'], gain: 0.9 },
+  thunder: { files: ['thunder-1', 'thunder-2', 'thunder-3'], gain: 0.5 },
 };
 
 const buffers = new Map<string, AudioBuffer>();
@@ -104,7 +116,7 @@ export function preloadSfx() {
   return loading;
 }
 
-function playFile(s: Sfx): boolean {
+function playFile(s: Sfx, k = 1): boolean {
   const spec = FILES[s];
   const a = ac();
   if (!spec || !a) return false;
@@ -112,9 +124,9 @@ function playFile(s: Sfx): boolean {
   if (!ready.length) return false;
   const src = a.createBufferSource();
   src.buffer = buffers.get(ready[Math.floor(Math.random() * ready.length)])!;
-  src.playbackRate.value = 0.96 + Math.random() * 0.08; // hafif dogal farklilik
+  if (!spec.fixed) src.playbackRate.value = 0.96 + Math.random() * 0.08; // hafif dogal farklilik
   const g = a.createGain();
-  g.gain.value = spec.gain;
+  g.gain.value = spec.gain * k;
   src.connect(g).connect(a.destination);
   src.start();
   return true;
@@ -159,6 +171,20 @@ function synth(s: Sfx) {
     case 'win':
       [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 0.07, 'triangle', i * 0.11));
       break;
+    case 'lose':
+      [415, 294, 208].forEach((f, i) => tone(f, 0.24, 0.06, 'triangle', i * 0.12));
+      break;
+    case 'handEnd':
+      [659, 880].forEach((f, i) => tone(f, 0.18, 0.05, 'triangle', i * 0.1));
+      break;
+    case 'cue':
+      noise(0.03, 1400, 0.35);
+      tone(520, 0.05, 0.05, 'triangle');
+      break;
+    case 'thunder':
+      noise(1.1, 140, 0.7, 'lowpass');
+      tone(55, 0.9, 0.12, 'sine');
+      break;
     case 'gift':
       [988, 1319].forEach((f, i) => tone(f, 0.15, 0.05, 'sine', i * 0.08));
       break;
@@ -180,7 +206,7 @@ export function play(s: Sfx) {
   }
 }
 
-/** Bilardo sesleri (yapay): top-top tik, bant, istaka vurusu, cebe dusme. k = siddet 0..1 */
+/** Bilardo sesleri: istaka vurusu dosyadan; top-top tik, bant ve cebe dusme yapay. k = siddet 0..1 */
 export function playPool(kind: 'ball' | 'rail' | 'cue' | 'pocket', k = 0.5) {
   if (!isSoundOn()) return;
   try {
@@ -192,8 +218,11 @@ export function playPool(kind: 'ball' | 'rail' | 'cue' | 'pocket', k = 0.5) {
       noise(0.02, 3200, 0.25 * v);
     } else if (kind === 'rail') noise(0.06, 260, 0.35 * v, 'lowpass');
     else if (kind === 'cue') {
-      noise(0.03, 1400, 0.35 * v);
-      tone(520, 0.05, 0.05 * v, 'triangle');
+      void preloadSfx();
+      if (!playFile('cue', v)) {
+        noise(0.03, 1400, 0.35 * v);
+        tone(520, 0.05, 0.05 * v, 'triangle');
+      }
     } else {
       // cep: bos tok ses + hafif tıngırtı
       tone(140, 0.18, 0.12, 'sine');
@@ -214,7 +243,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pointerdown', first);
 }
 
-/** Rulet sesleri (yapay): top tikirtisi, cebe dusus, simsek gurlemesi. */
+/** Rulet sesleri: simsek gurlemesi dosyadan; top tikirtisi ve cebe dusus yapay. */
 export function playRulet(kind: 'tick' | 'drop' | 'thunder', k = 0.5) {
   if (!isSoundOn()) return;
   try {
@@ -228,16 +257,15 @@ export function playRulet(kind: 'tick' | 'drop' | 'thunder', k = 0.5) {
       tone(900, 0.08, 0.04, 'triangle');
     } else {
       noise(0.08, 3500, 0.5, 'highpass');
-      noise(1.1, 140, 0.7, 'lowpass');
-      tone(55, 0.9, 0.12, 'sine');
+      play('thunder');
     }
   } catch {
     /* ses calinamazsa oyun etkilenmez */
   }
 }
 
-/** Satranc sesleri: tas (gercek ahsap kayit), alma, sah, oyun sonu. */
-export function playChess(kind: 'move' | 'capture' | 'check' | 'end' | 'castle') {
+/** Satranc sesleri: tas (gercek ahsap kayit), alma, sah, rok. */
+export function playChess(kind: 'move' | 'capture' | 'check' | 'castle') {
   if (!isSoundOn()) return;
   try {
     if (kind === 'move') play('checker');
@@ -248,14 +276,10 @@ export function playChess(kind: 'move' | 'capture' | 'check' | 'end' | 'castle')
       play('checker');
       noise(0.08, 900, 0.35, 'lowpass');
       tone(180, 0.09, 0.08, 'triangle');
-    } else if (kind === 'check') {
+    } else {
       play('checker');
       tone(880, 0.12, 0.06, 'sine');
       tone(1320, 0.16, 0.05, 'sine', 0.08);
-    } else {
-      tone(523, 0.2, 0.07, 'triangle');
-      tone(659, 0.2, 0.07, 'triangle', 0.15);
-      tone(784, 0.35, 0.08, 'triangle', 0.3);
     }
   } catch {
     /* ses calinamazsa oyun etkilenmez */
