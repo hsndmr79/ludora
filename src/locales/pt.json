@@ -1055,7 +1055,7 @@
       "earn": "Ganhar fichas",
       "history": "Histórico"
     },
-    "gemsNote": "Gemas só podem ser compradas com Pi e são usadas para presentes, cosméticos, VIP e entrada em torneios. Elas nunca podem ser usadas como aposta nas mesas.",
+    "gemsNote": "Gemas só podem ser compradas com Pi e são usadas para presentes, cosméticos e VIP. Elas nunca podem ser usadas como aposta nas mesas.",
     "piSoon": "Os pagamentos em Pi serão abertos assim que o aplicativo for aprovado na Pi Network.",
     "noChipSale": "Fichas nunca são vendidas. Ganhe fichas jogando, com recompensas diárias e assistindo a anúncios.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "O que são gemas?",
-      "a": "Gemas só podem ser compradas com Pi e são usadas para presentes, cosméticos, VIP e entrada em torneios. Elas nunca podem ser usadas como aposta ou convertidas em fichas."
+      "a": "Gemas só podem ser compradas com Pi e são usadas para presentes, cosméticos e VIP. Elas nunca podem ser usadas como aposta ou convertidas em fichas."
     },
     "noBuyChips": {
       "q": "Posso comprar fichas?",

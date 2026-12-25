@@ -1055,7 +1055,7 @@
       "earn": "Dapatkan chip",
       "history": "Riwayat"
     },
-    "gemsNote": "Permata hanya bisa dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, VIP, dan tiket masuk turnumen. Permata tidak pernah bisa digunakan sebagai taruhan di meja.",
+    "gemsNote": "Permata hanya bisa dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, dan VIP. Permata tidak pernah bisa digunakan sebagai taruhan di meja.",
     "piSoon": "Pembayaran Pi akan dibuka setelah aplikasi disetujui di Pi Network.",
     "noChipSale": "Chip tidak pernah dijual. Dapatkan chip dengan bermain, hadiah harian, dan menonton iklan.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "Apa itu elmas?",
-      "a": "Elmas hanya dapat dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, VIP, dan tiket masuk turnamen. Elmas tidak pernah bisa digunakan sebagai taruhan atau diubah menjadi chip."
+      "a": "Elmas hanya dapat dibeli dengan Pi dan digunakan untuk hadiah, kosmetik, dan VIP. Elmas tidak pernah bisa digunakan sebagai taruhan atau diubah menjadi chip."
     },
     "noBuyChips": {
       "q": "Bisakah aku membeli chip?",

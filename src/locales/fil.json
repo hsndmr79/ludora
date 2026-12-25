@@ -1055,7 +1055,7 @@
       "earn": "Kumita ng chips",
       "history": "Kasaysayan"
     },
-    "gemsNote": "Ang gems ay nabibili lamang gamit ang Pi at ginagamit para sa mga regalo, cosmetics, VIP at pagsali sa paligsahan. Hindi kailanman magagamit bilang taya sa mga mesa.",
+    "gemsNote": "Ang gems ay nabibili lamang gamit ang Pi at ginagamit para sa mga regalo, cosmetics at VIP. Hindi kailanman magagamit bilang taya sa mga mesa.",
     "piSoon": "Magbubukas ang mga pagbabayad sa Pi kapag na-approve na ang app sa Pi Network.",
     "noChipSale": "Hindi ibinebenta ang mga chip. Kumita ng chips sa pamamagitan ng paglalaro, pang-araw-araw na gantimpala at panonood ng mga ad.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "Ano ang mga elmas?",
-      "a": "Mabibili lang ang mga elmas gamit ang Pi at ginagamit para sa mga regalo, kosmetiko, VIP at pagpasok sa paligsahan. Hindi sila kailanman magagamit bilang taya o mai-convert sa çip."
+      "a": "Mabibili lang ang mga elmas gamit ang Pi at ginagamit para sa mga regalo, kosmetiko at VIP. Hindi sila kailanman magagamit bilang taya o mai-convert sa çip."
     },
     "noBuyChips": {
       "q": "Maaari ba akong bumili ng çip?",

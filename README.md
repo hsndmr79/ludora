@@ -122,7 +122,7 @@ Türkçe ve İngilizce tam; diğer 24 dilde menüler, ana ekran, ayarlar, yaş m
 ## 11. Kumar riskine karşı esnek model
 
 Yönetici paneli → Ayarlar → Ekonomi → `model`:
-- **b (varsayılan, yayına çıkacak model):** iki ayrı para birimi. Elmas yalnızca Pi ile alınır, sadece kozmetik/hediye/VIP/turnuva girişinde kullanılır. Masalarda yalnızca satın alınamayan çip döner.
+- **b (varsayılan, yayına çıkacak model):** iki ayrı para birimi. Elmas yalnızca Pi ile alınır, sadece kozmetik/hediye/VIP/Sezon Kartı için kullanılır. Masalarda yalnızca satın alınamayan çip döner.
 - **c:** masa girişleri kapanır, galibiyete sabit çip ödülü verilir (Pi incelemesi çip girişlerini sorun ederse).
 - **a:** eski tek model seçeneği (b ile aynı çalışır; çip yine satılmaz).
 

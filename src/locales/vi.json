@@ -1055,7 +1055,7 @@
       "earn": "Kiếm chip",
       "history": "Lịch sử"
     },
-    "gemsNote": "Kim cương chỉ có thể mua bằng Pi và dùng cho quà tặng, đồ trang trí, VIP và vé vào giải đấu. Không bao giờ được dùng làm tiền cược tại bàn.",
+    "gemsNote": "Kim cương chỉ có thể mua bằng Pi và dùng cho quà tặng, đồ trang trí và VIP. Không bao giờ được dùng làm tiền cược tại bàn.",
     "piSoon": "Thanh toán bằng Pi sẽ mở khi ứng dụng được duyệt trên Pi Network.",
     "noChipSale": "Chip không bao giờ được bán. Kiếm chip bằng cách chơi, nhận thưởng hàng ngày và xem quảng cáo.",
     "pack": {
@@ -1272,7 +1272,7 @@
     },
     "gems": {
       "q": "Đồng ngọc (gems) là gì?",
-      "a": "Đồng ngọc chỉ có thể được mua bằng Pi và được dùng cho quà tặng, vật phẩm trang trí, VIP và tham gia giải đấu. Chúng không bao giờ được dùng làm tiền cược hoặc đổi thành chip."
+      "a": "Đồng ngọc chỉ có thể được mua bằng Pi và được dùng cho quà tặng, vật phẩm trang trí và VIP. Chúng không bao giờ được dùng làm tiền cược hoặc đổi thành chip."
     },
     "noBuyChips": {
       "q": "Tôi có thể mua chip không?",
