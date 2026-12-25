@@ -11,6 +11,7 @@ describe('gunluk gorevler', () => {
     }
   });
   it('ayni gun ayni oyuncuya ayni gorevler', () => {
+    expect(tasksFor('2026-12-24', 'a', true).ids).toHaveLength(3); // VIP'e cip veren dorduncu gorev yok
     expect(tasksFor('2026-12-24', 'a', true).ids).toEqual(tasksFor('2026-12-24', 'a', true).ids);
   });
 });

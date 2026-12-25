@@ -504,7 +504,7 @@
     "usta": "Usta",
     "vip": "VIP",
     "createNote": "{{salon}} salonu: masaya giriş {{stake}} çip. Oyun başlayınca düşülür.",
-    "potInfo": "Giriş {{stake}} çip · Kazanana {{pot}} çip (%10 kasa payı düşülür)",
+    "potInfo": "Giriş {{stake}} çip · Kazanana {{pot}} çip (%10 masa ücreti düşülür)",
     "won": "Kazandın! +{{n}} çip",
     "lost": "Bu sefer olmadı · −{{n}} çip",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} elmas hesabına eklendi!",
     "noGems": "Yeterli elmasın yok.",
     "owned": "Bu ürün zaten sende.",
-    "vipPitch": "VIP ile her gün daha çok çip, parlayan isim ve aylık özel kozmetik!",
+    "vipPitch": "VIP ile parlayan isim, VIP rozeti ve aylık özel kozmetik!",
     "vipActive": "VIP üyeliğin aktif · {{n}} gün kaldı",
     "vipPerk": {
       "daily": "Günlük giriş ödülü 1.000 yerine 3.000 çip",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "VIP ne sağlar?",
-      "a": "Günlük 3.000 çip giriş ödülü, VIP rozeti ve parlayan isim, VIP salonuna seviye şartı olmadan giriş, aylık özel kozmetik ve dördüncü günlük görev. Oyunda üstünlük sağlamaz."
+      "a": "VIP rozeti ve parlayan isim, VIP salonuna seviye şartı olmadan giriş ve aylık özel kozmetik. VIP ek çip vermez, oyunda üstünlük sağlamaz."
     },
     "calendar": {
       "q": "Günlük giriş ödülü nasıl çalışır?",
@@ -2021,7 +2021,7 @@
     "ends": "Sezon bitimine {{n}} gün",
     "got": "Ödül alındı!",
     "noGems": "Yeterli elmasın yok.",
-    "legal": "Sezon Kartı yalnızca oyun içi çip, elmas ve kozmetik verir. Gerçek para, Pi veya kripto değeri yoktur; Pi’ye çevrilemez, devredilemez. Altın yol elmasla açılır, sezon bitince sona erer ve harcanan elmas iade edilmez. Alınmayan ödüller sezon sonunda düşer.",
+    "legal": "Sezon Kartı yalnızca oyun içi çip, elmas ve kozmetik verir. Gerçek para, Pi veya kripto değeri yoktur; Pi’ye çevrilemez, devredilemez. Altın yol çip vermez. Altın yol elmasla açılır, sezon bitince sona erer ve harcanan elmas iade edilmez. Alınmayan ödüller sezon sonunda düşer.",
     "item": "Eşya: {{name}}",
     "open": "Sezon Kartı"
   },

@@ -504,7 +504,7 @@
     "usta": "Master",
     "vip": "VIP",
     "createNote": "{{salon}} room: entry {{stake}} chips, taken when the game starts.",
-    "potInfo": "Entry {{stake}} chips · Winner gets {{pot}} chips (10% house fee)",
+    "potInfo": "Entry {{stake}} chips · Winner gets {{pot}} chips (10% table fee)",
     "won": "You won! +{{n}} chips",
     "lost": "Not this time · −{{n}} chips",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} gems added to your account!",
     "noGems": "Not enough gems.",
     "owned": "You already own this.",
-    "vipPitch": "With VIP: more chips every day, a shiny name and a special monthly cosmetic!",
+    "vipPitch": "With VIP: a shiny name, a VIP badge and a special monthly cosmetic!",
     "vipActive": "Your VIP is active · {{n}} days left",
     "vipPerk": {
       "daily": "Daily login reward 3,000 instead of 1,000 chips",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "What does VIP give me?",
-      "a": "A 3,000-chip daily login reward, VIP badge and shiny name, entry to the VIP room without the level requirement, a monthly special cosmetic and a fourth daily task. No in-game advantage."
+      "a": "A VIP badge and shiny name, entry to the VIP room without the level requirement and a monthly special cosmetic. VIP gives no extra chips and no in-game advantage."
     },
     "calendar": {
       "q": "How does the monthly login calendar work?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} days left in season",
     "got": "Reward claimed!",
     "noGems": "Not enough gems.",
-    "legal": "The Season Pass only gives in-game chips, gems and cosmetics. It has no real money, Pi or crypto value and cannot be converted to Pi or transferred. Gold is unlocked with gems, ends with the season, and spent gems are not refunded. Unclaimed rewards expire at season end.",
+    "legal": "The Season Pass only gives in-game chips, gems and cosmetics. It has no real money, Pi or crypto value and cannot be converted to Pi or transferred. The Gold track gives no chips. Gold is unlocked with gems, ends with the season, and spent gems are not refunded. Unclaimed rewards expire at season end.",
     "item": "Item: {{name}}",
     "open": "Season Pass"
   },

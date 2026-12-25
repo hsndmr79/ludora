@@ -8,6 +8,7 @@ import { useSocial } from '../net/social';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { UserAvatar } from '../ui/UserAvatar';
 import { formatNumber } from '../ui/format';
+import { PAID_CHIPS } from '../server/economy';
 import { ACHIEVEMENTS, type LeagueId, type TaskDef } from '../server/progress';
 import { currentEvent } from '../shop/cosmetics';
 import { play } from '../ui/sfx';
@@ -215,7 +216,7 @@ function TasksCard({ data, onChange }: { data: TasksResp; onChange: (d: TasksRes
           )}
         </small>
       </footer>
-      {!prof?.profile?.vip && <p className="field__hint">{t('tasks.vipExtra')}</p>}
+      {PAID_CHIPS && !prof?.profile?.vip && <p className="field__hint">{t('tasks.vipExtra')}</p>}
     </section>
   );
 }

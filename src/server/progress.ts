@@ -1,6 +1,8 @@
 // Ilerleme: unvanlar (oyun basina, kalici), sezon puani, gunluk gorevler, basarimlar.
 // Sayilar varsayilandir; yonetici panelinden degistirilebilir (app_config).
 
+import { PAID_CHIPS } from './economy';
+
 export type GameKey = 'pisti' | 'tavla' | 'okey' | 'okey101' | 'batak' | 'poker' | 'bilardo' | 'satranc' | 'rulet';
 export const GAME_KEYS: GameKey[] = ['pisti', 'tavla', 'okey', 'okey101', 'batak', 'poker', 'bilardo', 'satranc', 'rulet'];
 
@@ -109,7 +111,7 @@ export function tasksFor(date: string, userId: string, vip: boolean, exclude: st
   for (const ch of `${date}|${userId}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
   const pool = TASK_POOL.filter((d) => !exclude.includes(d.id));
   const ids: string[] = [];
-  const n = vip ? 4 : 3;
+  const n = vip && PAID_CHIPS ? 4 : 3; // gorevler cip verir
   while (ids.length < n && pool.length) {
     h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
     const i = h % pool.length;

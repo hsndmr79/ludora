@@ -504,7 +504,7 @@
     "usta": "Bingwa",
     "vip": "VIP",
     "createNote": "Ukumbi wa {{salon}}: kiingilio chipu {{stake}}, hukatwa mchezo ukianza.",
-    "potInfo": "Kiingilio chipu {{stake}} · Mshindi anapata chipu {{pot}} (10% kwa nyumba)",
+    "potInfo": "Kiingilio chipu {{stake}} · Mshindi anapata chipu {{pot}} (ada ya meza 10%)",
     "won": "Umeshinda! Chipu +{{n}}",
     "lost": "Si wakati huu · chipu −{{n}}",
     "xp": "XP +{{n}}",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "Almasi {{n}} zimeongezwa kwenye akaunti yako!",
     "noGems": "Huna almasi za kutosha.",
     "owned": "Tayari unayo hii.",
-    "vipPitch": "Ukiwa na VIP: chipsi zaidi kila siku, jina linalong'aa na kipodozi maalum cha kila mwezi!",
+    "vipPitch": "Ukiwa na VIP: jina linalong'aa, beji ya VIP na kipodozi maalum cha kila mwezi!",
     "vipActive": "Uanachama wako wa VIP uko hai · zimebakia siku {{n}}",
     "vipPerk": {
       "daily": "Zawadi ya kuingia kila siku ni chipsi 3,000 badala ya 1,000",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "VIP inanipa nini?",
-      "a": "Zawadi ya kuingia kila siku ya chips 3,000, beji ya VIP na jina linalong'aa, kuingia kwenye chumba cha VIP bila hitaji la kiwango, kipodozi maalum cha kila mwezi na jukumu la nne la kila siku. Hakuna faida ya ndani ya mchezo."
+      "a": "Beji ya VIP na jina linalong'aa, kuingia kwenye chumba cha VIP bila hitaji la kiwango na kipodozi maalum cha kila mwezi. VIP haitoi chipsi za ziada wala faida ya ndani ya mchezo."
     },
     "calendar": {
       "q": "Kalenda ya kuingia kila siku inafanya kazi vipi?",
@@ -2021,7 +2021,7 @@
     "ends": "siku {{n}} zimebaki kwenye msimu",
     "got": "Zawadi imedaiwa!",
     "noGems": "Huna vito vya kutosha.",
-    "legal": "Pasi ya Msimu inatoa tu chipu za ndani ya mchezo, vito na vipodozi. Haina thamani ya pesa halisi, Pi au sarafu ya mtandaoni na haiwezi kubadilishwa kuwa Pi au kuhamishwa. Dhahabu inafunguliwa kwa vito, inaisha na msimu, na vito vilivyotumika havirudishwi. Zawadi zisizodaiwa zinaisha muda mwishoni mwa msimu.",
+    "legal": "Pasi ya Msimu inatoa tu chipu za ndani ya mchezo, vito na vipodozi. Haina thamani ya pesa halisi, Pi au sarafu ya mtandaoni na haiwezi kubadilishwa kuwa Pi au kuhamishwa. Njia ya Dhahabu haitoi chipsi. Dhahabu inafunguliwa kwa vito, inaisha na msimu, na vito vilivyotumika havirudishwi. Zawadi zisizodaiwa zinaisha muda mwishoni mwa msimu.",
     "item": "Kitu: {{name}}",
     "open": "Pasi ya Msimu"
   },

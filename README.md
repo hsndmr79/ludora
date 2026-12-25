@@ -89,7 +89,7 @@ Ana sayfada **Yönetim** düğmesi (yalnızca yönetici hesapta görünür):
 - **Özet**: günlük/haftalık/aylık aktif oyuncu, Pi geliri, reklamlar, çip ekonomisi, kalma oranı…
 - **Şikâyetler**: acil olanlar en üstte; delil mesajları; sustur / askıya al / yaş nedeniyle kapat / Pi'ye ilet; delil paketini indir.
 - **Oyuncular**, **Destek** (cevap oyuncunun mesaj kutusuna gider), **Geçmiş**.
-- **Ayarlar**: elmas paketi fiyatları, VIP, hediye/kozmetik fiyatları, reklam ödülü, kasa payı, salon sınırları, ödül miktarları, para modeli (a/b/c — varsayılan b), özellik anahtarları. Her değişiklik geçmişe yazılır ve **Geri al** ile geri alınabilir.
+- **Ayarlar**: elmas paketi fiyatları, VIP, hediye/kozmetik fiyatları, reklam ödülü, masa ücreti, salon sınırları, ödül miktarları, para modeli (a/b/c — varsayılan b), özellik anahtarları. Her değişiklik geçmişe yazılır ve **Geri al** ile geri alınabilir.
 - **Duyuru**: metni Türkçe yazın → yapay zekâ oyuncuların dillerine çevirir → önizleme → **Tüm kullanıcılara gönder** onayı.
 - **Yapay zekâ**: Türkçe soru sorun (“Bu hafta kaç kişi elmas aldı?”), günlük rapor alın. Fiyat önerileri **Onayla / Reddet / Düzenle** ile gelir; asistan hiçbir şeyi kendi başına değiştirmez. Asistana yalnızca anonim, toplu sayılar gönderilir.
 - **Etkinlik** (yılbaşı, Pi Day vb. masa teması) ve **sponsorlu masa** (işletme adı/logosu).
@@ -136,7 +136,7 @@ Hazırlık: Telefon A ve Telefon B'de uygulamayı açın, iki farklı takma ad s
 **101 Okey:** 4 kişi (2 bot). 101 ile açma, 5 çift ile açma, işleme, yandan alınan taşı kullanma zorunluluğu, el sonu ceza tablosu.
 **Sosyal:** Masada oyuncuya dokun → kart; arkadaş ekle/kabul; özel mesaj (okundu ✓✓); engelle → mesaj ve aynı masaya oturma engellenmeli; şikâyet gönder → yönetici panelinde görünmeli.
 **Ödül ve ilerleme:** Ödül takvimi (günde bir kez), günlük görevler, sıralama, profilde unvan ilerleme çubuğu, rozet vitrini.
-**Mağaza (Pi aktifken):** küçük paket satın al → elmas ancak ödeme tamamlanınca eklenmeli; VIP al → günlük ödül 3.000 olmalı; kozmetik al ve kullan (masa rengi değişmeli).
+**Mağaza (Pi aktifken):** küçük paket satın al → elmas ancak ödeme tamamlanınca eklenmeli; VIP al → rozet ve parlayan isim gelmeli, günlük çip ödülü değişmemeli (`PAID_CHIPS` kapalı); kozmetik al ve kullan (masa rengi değişmeli).
 **İzleyici:** A oynarken B “Ustaları izle”den masayı izler; B oyun sohbetine yazamaz, izleyici sohbetine yazabilir.
 
 ## 13. Klasörler

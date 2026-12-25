@@ -120,7 +120,7 @@ function Summary() {
         <span className="field__label">Çip ekonomisi</span>
         <Kv k="Sisteme giren çip" v={s.economy.chipsIn} />
         <Kv k="Sistemden çıkan çip" v={s.economy.chipsOut} />
-        <Kv k="Kasa payıyla silinen" v={s.economy.rakeBurned} />
+        <Kv k="Masa ücretiyle silinen" v={s.economy.rakeBurned} />
         <Kv k="Toplam çip / elmas" v={`${fmt(s.economy.totalChips)} / ${fmt(s.economy.totalGems)}`} />
         <Kv k="Harcanan elmas" v={s.economy.gemsSpent} />
       </section>
@@ -399,7 +399,7 @@ function Tickets() {
 }
 
 const SECTIONS: [string, string, string][] = [
-  ['economy', 'Ekonomi', 'Model (a/b/c), başlangıç çipi, kasa payı (0–0.3), XP, reklam ödülü ve günlük sınır, telafi hakkı, salon sınırları'],
+  ['economy', 'Ekonomi', 'Model (a/b/c), başlangıç çipi, masa ücreti (0–0.3), XP, reklam ödülü ve günlük sınır, telafi hakkı, salon sınırları'],
   ['shop', 'Mağaza', 'Elmas paketleri (Pi fiyatı ve elmas), VIP fiyatları, hediye ve kozmetik fiyat değişiklikleri (id: fiyat)'],
   ['titles', 'Unvanlar', 'Eşik galibiyetler, çip ödülleri, eşyalar'],
   ['season', 'Sezon', 'Sıralama ödülleri ve salon ağırlıkları'],

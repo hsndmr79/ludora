@@ -1,6 +1,14 @@
 // Cip ekonomisi ve aylik giris odulu (PDF bolum 15). Sunucuda calisir; istemci bakiyeyi degistiremez.
 // Cip satin alinamaz, paraya/Pi'ye cevrilemez, transfer edilemez. Elmas sadece Pi ile alinir (ileride).
 
+/**
+ * Elmasla acilan ayricaliklar (VIP, Sezon Karti Altin yolu) cip versin mi?
+ * Elmas Pi ile satilacagi icin su an KAPALI: bu ayricaliklar yalnizca elmas ve sus verir, VIP oyuncu
+ * herkesin aldigi ucretsiz cipi alir. true yapilirsa eski cip oranlari ve dorduncu gorev geri gelir;
+ * o zaman shop.vipPitch, faq.vip ve pass.legal metinleri de guncellenmeli.
+ */
+export const PAID_CHIPS: boolean = false;
+
 export const START_CHIPS = 5000;
 export const WELCOME_BACK_DAYS = 7;
 export const WELCOME_BACK = { normal: 1000, vip: 3000 };
@@ -60,6 +68,13 @@ export const DAILY_CALENDAR: [Reward, Reward][] = [
   [N(1720), N(5160)],
 ];
 
+/** Takvim gununun (1..31) odulu. VIP elmas ve sus farkini korur; cipi PAID_CHIPS kapaliyken herkesle aynidir. */
+export function dailyReward(day: number, vip: boolean): Reward {
+  const [normal, forVip] = DAILY_CALENDAR[day - 1];
+  if (!vip) return normal;
+  return PAID_CHIPS ? forVip : { ...forVip, chips: normal.chips };
+}
+
 export interface DailyState {
   /** "YYYY-MM" (oyuncunun yerel saatine gore) */
   month: string;
@@ -113,7 +128,7 @@ export function checkDaily(daily: DailyState, nowMs: number, tzOffsetMin: number
 export function claimDaily(daily: DailyState, nowMs: number, tzOffsetMin: number, vip: boolean): { reward: Reward; daily: DailyState; day: number } | null {
   const c = checkDaily(daily, nowMs, tzOffsetMin);
   if (!c.canClaim) return null;
-  const base = DAILY_CALENDAR[c.day - 1][vip ? 1 : 0];
+  const base = dailyReward(c.day, vip);
   const month = c.daily.month;
   const reward: Reward = {
     chips: base.chips,
@@ -127,7 +142,7 @@ export function claimDaily(daily: DailyState, nowMs: number, tzOffsetMin: number
 /** 7 gun ya da daha uzun sure sonra donen oyuncuya bir defalik bonus. */
 export function welcomeBack(lastAt: number | null, nowMs: number, vip: boolean): number {
   if (lastAt === null) return 0;
-  return nowMs - lastAt >= WELCOME_BACK_DAYS * 86400_000 ? (vip ? WELCOME_BACK.vip : WELCOME_BACK.normal) : 0;
+  return nowMs - lastAt >= WELCOME_BACK_DAYS * 86400_000 ? (vip && PAID_CHIPS ? WELCOME_BACK.vip : WELCOME_BACK.normal) : 0;
 }
 
 // ---------------- Cipi bitene gunluk destek ----------------

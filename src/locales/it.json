@@ -504,7 +504,7 @@
     "usta": "Maestro",
     "vip": "VIP",
     "createNote": "Sala {{salon}}: entrata {{stake}} gettoni, addebitata all’inizio della partita.",
-    "potInfo": "Entrata {{stake}} gettoni · Il vincitore riceve {{pot}} gettoni (10% alla casa)",
+    "potInfo": "Entrata {{stake}} gettoni · Il vincitore riceve {{pot}} gettoni (10% di quota tavolo)",
     "won": "Hai vinto! +{{n}} gettoni",
     "lost": "Non questa volta · −{{n}} gettoni",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} gemme aggiunte al tuo account!",
     "noGems": "Non hai abbastanza gemme.",
     "owned": "Possiedi già questo oggetto.",
-    "vipPitch": "Con il VIP: più chip ogni giorno, un nome brillante e uno speciale cosmetico mensile!",
+    "vipPitch": "Con il VIP: un nome brillante, un badge VIP e uno speciale cosmetico mensile!",
     "vipActive": "Il tuo VIP è attivo · Mancano {{n}} giorni",
     "vipPerk": {
       "daily": "Premio di accesso giornaliero di 3.000 chip anziché 1.000",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Cosa mi offre il VIP?",
-      "a": "Una ricompensa di accesso giornaliero di 3.000 chip, badge VIP e nome brillante, ingresso alla stanza VIP senza requisiti di livello, un cosmetico speciale mensile e una quarta missione giornaliera. Nessun vantaggio di gioco."
+      "a": "Badge VIP e nome brillante, ingresso alla stanza VIP senza requisiti di livello e un cosmetico speciale mensile. Il VIP non offre chip extra né vantaggi di gioco."
     },
     "calendar": {
       "q": "Come funziona il calendario degli accessi mensili?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} giorni rimanenti nella stagione",
     "got": "Ricompensa riscattata!",
     "noGems": "Non abbastanza gemme.",
-    "legal": "Il Pass Stagionale offre solo chip, gemme e oggetti cosmetici in-game. Non ha valore in denaro reale, Pi o criptovaluta e non può essere convertito in Pi o trasferito. L'Oro si sblocca con le gemme, termina con la stagione e le gemme spese non vengono rimborsate. Le ricompense non riscattate scadono alla fine della stagione.",
+    "legal": "Il Pass Stagionale offre solo chip, gemme e oggetti cosmetici in-game. Non ha valore in denaro reale, Pi o criptovaluta e non può essere convertito in Pi o trasferito. Il percorso Oro non offre chip. L'Oro si sblocca con le gemme, termina con la stagione e le gemme spese non vengono rimborsate. Le ricompense non riscattate scadono alla fine della stagione.",
     "item": "Oggetto: {{name}}",
     "open": "Pass Stagionale"
   },

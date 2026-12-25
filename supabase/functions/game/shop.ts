@@ -2,7 +2,7 @@
 // dogum gunu hediyesi, davet kodu. Elmas sadece Pi odemesi TAMAMLANINCA verilir. Cip satilmaz.
 // Pi API: https://api.minepi.com/v2 (resmi dokuman: github.com/pi-apps/pi-platform-docs)
 // @ts-nocheck
-import { cosmeticOf, COSMETICS, giftOf, GIFT_COOLDOWN_MS, GLOBAL_ANY_MIN, GLOBAL_BDAY_MIN, cleanChat, localDate, displayName, DAILY_CALENDAR, daysInMonth, monthKey, seasonEndsIn, PASS_TIERS, PASS_PRICE_GEMS, passFor, canClaim, vipItemFor } from '../_shared/games.js';
+import { cosmeticOf, COSMETICS, giftOf, GIFT_COOLDOWN_MS, GLOBAL_ANY_MIN, GLOBAL_BDAY_MIN, cleanChat, localDate, displayName, dailyReward, PAID_CHIPS, daysInMonth, monthKey, seasonEndsIn, PASS_TIERS, PASS_PRICE_GEMS, passFor, canClaim, vipItemFor } from '../_shared/games.js';
 import { admin, appendInventory, getConfig, HttpError, isVip, privacyOf, profileOut, track } from './lib.ts';
 import { bumpProgress } from './progress.ts';
 
@@ -42,7 +42,7 @@ export async function birthdayCheck(p: any) {
   if (!ok?.length) return null;
   const cfg = await getConfig();
   const vip = isVip(p);
-  const chips = vip ? cfg.birthday.vipChips : cfg.birthday.chips;
+  const chips = vip && PAID_CHIPS ? cfg.birthday.vipChips : cfg.birthday.chips;
   const gems = vip ? cfg.birthday.vipGems : cfg.birthday.gems;
   await admin.rpc('wallet_apply', { p_user: p.id, p_chips: chips, p_gems: gems, p_reason: 'birthday', p_ref: year });
   const until = Date.now() + 86400_000;
@@ -267,7 +267,7 @@ export const SHOP_OPS: Record<string, (user: any, p: any, body: any) => Promise<
       const progress = d.month === month ? d.progress ?? 0 : 0;
       const claimedToday = d.lastDate === day;
       if (progress >= dayOfMonth - (claimedToday ? 0 : 1) || progress >= daysInMonth(month)) throw new HttpError(409, 'ads:nothingMissed');
-      const reward = DAILY_CALENDAR[progress][isVip(p) ? 1 : 0];
+      const reward = dailyReward(progress + 1, isVip(p));
       await admin.from('ad_views').insert({ user_id: user.id, day, purpose: 'makeup', reward: reward.chips, ad_id: adId });
       await admin.from('profiles').update({ daily: { ...d, month, progress: progress + 1, makeupMonth: month, makeupUsed: used + 1 } }).eq('id', user.id);
       await admin.rpc('wallet_apply', { p_user: user.id, p_chips: reward.chips, p_gems: reward.gems ?? 0, p_reason: 'makeup', p_ref: `${month}:${progress + 1}` });

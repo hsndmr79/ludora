@@ -504,7 +504,7 @@
     "usta": "Meister",
     "vip": "VIP",
     "createNote": "Raum {{salon}}: Einsatz {{stake}} Chips, wird bei Spielbeginn abgezogen.",
-    "potInfo": "Einsatz {{stake}} Chips · Gewinner erhält {{pot}} Chips (10 % Hausanteil)",
+    "potInfo": "Einsatz {{stake}} Chips · Gewinner erhält {{pot}} Chips (10 % Tischgebühr)",
     "won": "Gewonnen! +{{n}} Chips",
     "lost": "Diesmal nicht · −{{n}} Chips",
     "xp": "+{{n}} EP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} Edelsteine wurden deinem Konto gutgeschrieben!",
     "noGems": "Nicht genug Edelsteine.",
     "owned": "Das besitzt du bereits.",
-    "vipPitch": "Mit VIP: Jeden Tag mehr Chips, glänzender Name und ein exklusives Monats-Design!",
+    "vipPitch": "Mit VIP: glänzender Name, VIP-Abzeichen und ein exklusives Monats-Design!",
     "vipActive": "Dein VIP ist aktiv · noch {{n}} Tage",
     "vipPerk": {
       "daily": "Täglicher Login-Bonus: 3.000 statt 1.000 Chips",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "Was bringt mir VIP?",
-      "a": "Täglich 3.000 Chips als Login-Belohnung, VIP-Abzeichen und glänzender Name, Zugang zum VIP-Raum ohne Level-Voraussetzung, ein exklusives monatliches Extra und eine vierte tägliche Aufgabe. Bietet keinen spielerischen Vorteil."
+      "a": "VIP-Abzeichen und glänzender Name, Zugang zum VIP-Raum ohne Level-Voraussetzung und ein exklusives monatliches Extra. VIP bringt keine zusätzlichen Chips und keinen spielerischen Vorteil."
     },
     "calendar": {
       "q": "Wie funktioniert der monatliche Login-Kalender?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} Tage übrig in dieser Saison",
     "got": "Belohnung erhalten!",
     "noGems": "Nicht genug Edelsteine.",
-    "legal": "Der Season Pass gewährt nur In-Game-Chips, Edelsteine und Kosmetika. Er hat keinen echten Geld-, Pi- oder Kryptowert und kann nicht in Pi umgewandelt oder übertragen werden. Gold wird mit Edelsteinen freigeschaltet, endet mit der Saison und ausgegebene Edelsteine werden nicht erstattet. Nicht beanspruchte Belohnungen verfallen am Ende der Saison.",
+    "legal": "Der Season Pass gewährt nur In-Game-Chips, Edelsteine und Kosmetika. Er hat keinen echten Geld-, Pi- oder Kryptowert und kann nicht in Pi umgewandelt oder übertragen werden. Der Gold-Pfad gewährt keine Chips. Gold wird mit Edelsteinen freigeschaltet, endet mit der Saison und ausgegebene Edelsteine werden nicht erstattet. Nicht beanspruchte Belohnungen verfallen am Ende der Saison.",
     "item": "Gegenstand: {{name}}",
     "open": "Season Pass"
   },

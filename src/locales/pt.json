@@ -504,7 +504,7 @@
     "usta": "Mestre",
     "vip": "VIP",
     "createNote": "Sala {{salon}}: entrada {{stake}} fichas, cobrada no início da partida.",
-    "potInfo": "Entrada {{stake}} fichas · O vencedor recebe {{pot}} fichas (10% da casa)",
+    "potInfo": "Entrada {{stake}} fichas · O vencedor recebe {{pot}} fichas (10% de taxa de mesa)",
     "won": "Você venceu! +{{n}} fichas",
     "lost": "Não foi dessa vez · −{{n}} fichas",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "{{n}} gemas adicionadas à sua conta!",
     "noGems": "Gemas insuficientes.",
     "owned": "Você já possui isto.",
-    "vipPitch": "Com o VIP: mais fichas todo dia, um nome brilhante e um cosmético especial mensal!",
+    "vipPitch": "Com o VIP: um nome brilhante, uma insígnia VIP e um cosmético especial mensal!",
     "vipActive": "Seu VIP está ativo · Restam {{n}} dias",
     "vipPerk": {
       "daily": "Recompensa de login diário de 3.000 em vez de 1.000 fichas",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "O que o VIP me oferece?",
-      "a": "Uma recompensa diária de login de 3.000 fichas, insígnia VIP e nome brilhante, entrada na sala VIP sem requisito de nível, um cosmético especial mensal e uma quarta tarefa diária. Nenhuma vantagem dentro do jogo."
+      "a": "Insígnia VIP e nome brilhante, entrada na sala VIP sem requisito de nível e um cosmético especial mensal. O VIP não dá fichas extras nem vantagem dentro do jogo."
     },
     "calendar": {
       "q": "Como funciona o calendário de login mensal?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} dias restantes na temporada",
     "got": "Recompensa resgatada!",
     "noGems": "Diamantes insuficientes.",
-    "legal": "O Passe de Temporada concede apenas fichas, diamantes e itens cosméticos dentro do jogo. Ele não tem valor em dinheiro real, Pi ou criptomoeda e não pode ser convertido em Pi nem transferido. O Ouro é desbloqueado com diamantes, termina com a temporada e os diamantes gastos não são reembolsados. Recompensas não resgatadas expiram no fim da temporada.",
+    "legal": "O Passe de Temporada concede apenas fichas, diamantes e itens cosméticos dentro do jogo. Ele não tem valor em dinheiro real, Pi ou criptomoeda e não pode ser convertido em Pi nem transferido. A trilha Ouro não concede fichas. O Ouro é desbloqueado com diamantes, termina com a temporada e os diamantes gastos não são reembolsados. Recompensas não resgatadas expiram no fim da temporada.",
     "item": "Item: {{name}}",
     "open": "Passe de Temporada"
   },

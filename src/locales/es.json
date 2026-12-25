@@ -504,7 +504,7 @@
     "usta": "Maestro",
     "vip": "VIP",
     "createNote": "Sala {{salon}}: entrada {{stake}} fichas, se cobra al empezar la partida.",
-    "potInfo": "Entrada {{stake}} fichas · El ganador recibe {{pot}} fichas (10 % para la casa)",
+    "potInfo": "Entrada {{stake}} fichas · El ganador recibe {{pot}} fichas (10 % de tarifa de mesa)",
     "won": "¡Ganaste! +{{n}} fichas",
     "lost": "Esta vez no · −{{n}} fichas",
     "xp": "+{{n}} XP",
@@ -1068,7 +1068,7 @@
     "gemsAdded": "¡{{n}} gemas añadidas a tu cuenta!",
     "noGems": "No tienes suficientes gemas.",
     "owned": "Ya tienes esto.",
-    "vipPitch": "Con VIP: ¡más fichas todos los días, un nombre brillante y un cosmético mensual especial!",
+    "vipPitch": "Con VIP: ¡un nombre brillante, una insignia VIP y un cosmético mensual especial!",
     "vipActive": "Tu VIP está activo · Quedan {{n}} días",
     "vipPerk": {
       "daily": "Recompensa de inicio de sesión diario de 3000 fichas en lugar de 1000",
@@ -1281,7 +1281,7 @@
     },
     "vip": {
       "q": "¿Qué me ofrece el VIP?",
-      "a": "Una recompensa diaria de inicio de sesión de 3000 fichas, insignia VIP y nombre brillante, entrada a la sala VIP sin requisito de nivel, un cosmético especial mensual y una cuarta tarea diaria. No otorga ninguna ventaja dentro del juego."
+      "a": "Insignia VIP y nombre brillante, entrada a la sala VIP sin requisito de nivel y un cosmético especial mensual. El VIP no da fichas adicionales ni ninguna ventaja dentro del juego."
     },
     "calendar": {
       "q": "¿Cómo funciona el calendario de inicio de sesión mensual?",
@@ -2021,7 +2021,7 @@
     "ends": "{{n}} días restantes en la temporada",
     "got": "¡Recompensa reclamada!",
     "noGems": "No tienes suficientes gemas.",
-    "legal": "El Pase de temporada solo otorga fichas, gemas y cosméticos dentro del juego. No tiene valor de dinero real, Pi o criptomonedas y no se puede convertir a Pi ni transferir. El Oro se desbloquea con gemas, finaliza con la temporada y las gemas gastadas no se reembolsan. Las recompensas no reclamadas caducan al finalizar la temporada.",
+    "legal": "El Pase de temporada solo otorga fichas, gemas y cosméticos dentro del juego. No tiene valor de dinero real, Pi o criptomonedas y no se puede convertir a Pi ni transferir. La ruta de Oro no otorga fichas. El Oro se desbloquea con gemas, finaliza con la temporada y las gemas gastadas no se reembolsan. Las recompensas no reclamadas caducan al finalizar la temporada.",
     "item": "Artículo: {{name}}",
     "open": "Pase de temporada"
   },
