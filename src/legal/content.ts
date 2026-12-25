@@ -1,5 +1,5 @@
 // Yasal metinler - TASLAK. Yayina almadan once bir hukukcuya kontrol ettirin (README'ye bakin).
-// Koseli parantezli alanlar ([...]) proje sahibi tarafindan doldurulmalidir.
+// Is yeri adresi bu metinlere yazilmaz (proje sahibinin karari); iletisim: bilgi@kozaajans.com.
 // Turkce ve Ingilizce tam metin; diger dillerde Ingilizce metin gosterilir (cevirisi eklenebilir: LEGAL[lang]).
 
 import { LEGAL_TITLES, type LegalPage } from './titles';
@@ -11,7 +11,7 @@ export interface LegalDoc {
   sections: { h: string; p: string[] }[];
 }
 
-const UPDATED = '2026-12-02';
+const UPDATED = '2026-12-25';
 
 const tr: Record<LegalPage, LegalDoc> = {
   privacy: {
@@ -43,8 +43,8 @@ const tr: Record<LegalPage, LegalDoc> = {
       { h: 'Saklama yeri ve süresi', p: ['Veriler Supabase altyapısında (AB, Frankfurt - Almanya) şifreli bağlantıyla saklanır. Masa sohbetleri 2 gün, biten çevrimiçi maçların hamle kayıtları (maç tekrarı) 7 gün, olay kayıtları en fazla 400 gün saklanır. Şikâyet delilleri ve satın alma kayıtları yasal yükümlülükler gereği daha uzun (en fazla 10 yıl) saklanabilir. Hesabınızı silmeniz hâlinde Hesap ve Veri Silme metnindeki süreler uygulanır.'] },
       { h: 'Paylaşım', p: ['Verileriniz satılmaz. Yalnızca hizmeti sunmak için gerekli altyapı sağlayıcılarıyla (barındırma, veritabanı, Pi Network ödeme ve reklam API’si, yapay zekâ sağlayıcısı - yalnızca yukarıda belirtilen sınırlı veri) paylaşılır.'] },
       { h: 'Yetkili makamlarla paylaşım', p: ['Cinsel istismar, reşit olmayanlara yönelik suç, tehdit, şantaj gibi ciddi suç şüphesinde; ilgili deliller (tarih, saat, kullanıcı kimlikleri, mesajlar) ilgili ülkenin yasalarına (Türkiye için KVKK, AB için GDPR) uygun olarak yetkili makamlarla paylaşılabilir.'] },
-      { h: 'Haklarınız', p: ['Verilerinize erişme, düzeltme, silme, işlemeye itiraz ve taşınabilirlik haklarına sahipsiniz. Talepler için uygulama içindeki Yardım > Destek Talebi formunu veya seyirevihasan@gmail.com adresini kullanabilirsiniz. Türkiye’deki kullanıcılar için KVKK Aydınlatma Metni ayrıca geçerlidir.'] },
-      { h: 'İletişim', p: ['Veri sorumlusu: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, seyirevihasan@gmail.com.'] },
+      { h: 'Haklarınız', p: ['Verilerinize erişme, düzeltme, silme, işlemeye itiraz ve taşınabilirlik haklarına sahipsiniz. Talepler için uygulama içindeki Yardım > Destek Talebi formunu veya bilgi@kozaajans.com adresini kullanabilirsiniz. Türkiye’deki kullanıcılar için KVKK Aydınlatma Metni ayrıca geçerlidir.'] },
+      { h: 'İletişim', p: ['Veri sorumlusu: H&A Sanal Ofis. E-posta: bilgi@kozaajans.com.'] },
     ],
   },
   terms: {
@@ -73,13 +73,13 @@ const tr: Record<LegalPage, LegalDoc> = {
     title: LEGAL_TITLES.tr.kvkk,
     updated: UPDATED,
     sections: [
-      { h: 'Veri sorumlusu', p: ['6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, seyirevihasan@gmail.com.'] },
+      { h: 'Veri sorumlusu', p: ['6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu: H&A Sanal Ofis. E-posta: bilgi@kozaajans.com.'] },
       { h: 'İşlenen kişisel veriler', p: ['Kimlik (Pi kullanıcı adı, Pi kimliği, görünen ad, isteğe bağlı ad-soyad), görsel (profil fotoğrafı), iletişim (sohbet ve özel mesajlar, destek talepleri), işlem güvenliği (oturum kayıtları), müşteri işlem (oyun, çip/elmas hareketleri, satın alma kayıtları), ülke, dil, saat dilimi, isteğe bağlı doğum günü (gün/ay).'] },
       { h: 'İşleme amaçları', p: ['Üyelik ve oyun hizmetinin sunulması, sözleşmenin ifası, ödeme işlemlerinin doğrulanması, bilgi güvenliği ve hile önleme, şikâyet ve destek süreçlerinin yürütülmesi, yasal yükümlülüklerin yerine getirilmesi, anonim istatistiklerle hizmetin geliştirilmesi.'] },
       { h: 'Hukuki sebepler', p: ['KVKK m.5/2-c (sözleşmenin kurulması ve ifası), m.5/2-ç (hukuki yükümlülük), m.5/2-f (meşru menfaat: güvenlik ve hile önleme), m.5/2-e (hakkın tesisi ve korunması); isteğe bağlı veriler (ad-soyad, fotoğraf, doğum günü) için açık rıza.'] },
       { h: 'Aktarım', p: ['Veriler; barındırma ve veritabanı hizmet sağlayıcılarına (yurt dışında bulunabilir), Pi Network ödeme/reklam altyapısına ve sınırlı olarak yapay zekâ sağlayıcısına, KVKK m.8-9 ve yürürlükteki düzenlemelere uygun şekilde aktarılabilir. Ciddi suç şüphesinde yetkili makamlarla paylaşılabilir.'] },
       { h: 'KVKK m.11 kapsamındaki haklarınız', p: ['Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik/yanlış işlenmişse düzeltilmesini, KVKK m.7 şartlarıyla silinmesini/yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme.'] },
-      { h: 'Başvuru yolu', p: ['Başvurularınızı uygulama içi Destek Talebi formu veya seyirevihasan@gmail.com üzerinden iletebilirsiniz; en geç 30 gün içinde yanıtlanır. AB’deki kullanıcılar GDPR kapsamındaki erişim, düzeltme, silme, kısıtlama, taşınabilirlik ve itiraz haklarına ve yerel denetim makamına şikâyet hakkına sahiptir.'] },
+      { h: 'Başvuru yolu', p: ['Başvurularınızı uygulama içi Destek Talebi formu veya bilgi@kozaajans.com üzerinden iletebilirsiniz; en geç 30 gün içinde yanıtlanır. AB’deki kullanıcılar GDPR kapsamındaki erişim, düzeltme, silme, kısıtlama, taşınabilirlik ve itiraz haklarına ve yerel denetim makamına şikâyet hakkına sahiptir.'] },
     ],
   },
   community: {
@@ -131,8 +131,8 @@ const en: Record<LegalPage, LegalDoc> = {
       { h: 'Storage and retention', p: ['Data is stored on Supabase infrastructure (EU, Frankfurt - Germany) over encrypted connections. Table chat is kept for 2 days, move records of finished online matches (match replays) for 7 days and event logs for up to 400 days. Report evidence and purchase records may be kept longer (up to 10 years) for legal obligations. If you delete your account, the periods in the Account and Data Deletion page apply.'] },
       { h: 'Sharing', p: ['We never sell your data. It is shared only with providers needed to run the service (hosting, database, Pi Network payment and ad API, AI provider - limited data as described above).'] },
       { h: 'Sharing with authorities', p: ['In case of suspected serious crimes such as sexual abuse, crimes against minors, threats or blackmail, relevant evidence (date, time, user IDs, messages) may be shared with competent authorities in accordance with applicable law (e.g. KVKK in Türkiye, GDPR in the EU).'] },
-      { h: 'Your rights', p: ['You have the right to access, rectify, delete, object to processing and data portability. Use Help > Support ticket in the app or seyirevihasan@gmail.com. EU users may also complain to their local supervisory authority.'] },
-      { h: 'Contact', p: ['Data controller: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, Türkiye, seyirevihasan@gmail.com.'] },
+      { h: 'Your rights', p: ['You have the right to access, rectify, delete, object to processing and data portability. Use Help > Support ticket in the app or bilgi@kozaajans.com. EU users may also complain to their local supervisory authority.'] },
+      { h: 'Contact', p: ['Data controller: H&A Sanal Ofis. Email: bilgi@kozaajans.com.'] },
     ],
   },
   terms: {
@@ -161,13 +161,13 @@ const en: Record<LegalPage, LegalDoc> = {
     title: LEGAL_TITLES.en.kvkk,
     updated: UPDATED,
     sections: [
-      { h: 'Data controller', p: ['Under Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is: H&A Sanal Ofis, Aktarhüssam Mah. 1. Ilgarlar Sok. No: 10/A Osmangazi / Bursa, Türkiye, seyirevihasan@gmail.com.'] },
+      { h: 'Data controller', p: ['Under Turkish Law No. 6698 on the Protection of Personal Data (KVKK), the data controller is: H&A Sanal Ofis. Email: bilgi@kozaajans.com.'] },
       { h: 'Personal data processed', p: ['Identity (Pi username, Pi ID, display name, optional full name), visual (profile photo), communication (chat and private messages, support tickets), transaction security (session logs), customer transactions (games, chip/gem movements, purchases), country, language, time zone, optional birthday (day/month).'] },
       { h: 'Purposes', p: ['Providing membership and game services, performing the contract, verifying payments, information security and cheat prevention, handling reports and support, legal obligations, improving the service with anonymous statistics.'] },
       { h: 'Legal grounds', p: ['KVKK art. 5/2-c (contract), 5/2-ç (legal obligation), 5/2-f (legitimate interest: security and cheat prevention), 5/2-e (establishment and protection of rights); explicit consent for optional data (full name, photo, birthday).'] },
       { h: 'Transfers', p: ['Data may be transferred to hosting and database providers (possibly abroad), Pi Network payment/ad infrastructure and, in limited form, the AI provider, in line with KVKK art. 8-9. It may be shared with authorities in case of suspected serious crimes.'] },
       { h: 'Your rights under KVKK art. 11', p: ['To learn whether your data is processed and request information; learn the purpose and whether it is used accordingly; know third parties it is transferred to; request correction, deletion or destruction; request notification of these to third parties; object to adverse results of automated analysis; and claim compensation for unlawful processing.'] },
-      { h: 'How to apply', p: ['Use the in-app support form or seyirevihasan@gmail.com; requests are answered within 30 days. EU users have GDPR rights of access, rectification, erasure, restriction, portability and objection, and may complain to their supervisory authority.'] },
+      { h: 'How to apply', p: ['Use the in-app support form or bilgi@kozaajans.com; requests are answered within 30 days. EU users have GDPR rights of access, rectification, erasure, restriction, portability and objection, and may complain to their supervisory authority.'] },
     ],
   },
   community: {
