@@ -499,7 +499,6 @@
   font: 800 12px/1 system-ui, sans-serif;
   letter-spacing: -0.04em;
 }
-.pk-mini i.is-red { color: #c42f26; }
 .pk-mini i.is-rest { opacity: 0.45; }
 .pk-gone { color: var(--cream-dim); }
 

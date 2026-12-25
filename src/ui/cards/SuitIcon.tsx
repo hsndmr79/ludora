@@ -20,6 +20,9 @@ interface Props {
   fill: string;
 }
 
+/** Renkler styles.css'te; "Kolay secilen renkler" ayari dort sembole dort ayri renk verir. */
+export const suitColor = (s: Suit) => `var(--suit-${s})`;
+
 /** SVG icinde kullanilir: (x,y) sol ust kose, size genislik. */
 export function SuitGlyph({ suit, x, y, size, fill }: Props) {
   return <path d={PATHS[suit]} fill={fill} transform={`translate(${x} ${y}) scale(${size / 100})`} />;
@@ -29,7 +32,7 @@ export function SuitGlyph({ suit, x, y, size, fill }: Props) {
 export function SuitMark({ suit, size = 18, className }: { suit: Suit; size?: number; className?: string }) {
   return (
     <svg className={className} viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
-      <path d={PATHS[suit]} fill={suit === 'H' || suit === 'D' ? '#d0342a' : '#1b2228'} />
+      <path d={PATHS[suit]} style={{ fill: suitColor(suit) }} />
     </svg>
   );
 }

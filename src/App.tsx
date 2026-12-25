@@ -52,6 +52,7 @@ const TasksScreen = lazy(() => import('./screens/TasksScreen'));
 const LeaderboardScreen = lazy(() => import('./screens/LeaderboardScreen'));
 const ClubsScreen = lazy(() => import('./screens/ClubsScreen'));
 const TournamentsScreen = lazy(() => import('./screens/TournamentsScreen'));
+const ReplayScreen = lazy(() => import('./screens/ReplayScreen'));
 const AdminScreen = lazy(() => import('./screens/AdminScreen'));
 const BadgePreview = lazy(() => import('./progress/BadgePreview'));
 
@@ -69,6 +70,7 @@ export type Route =
   | { name: 'clubs'; id?: string }
   | { name: 'tournaments'; id?: string }
   | { name: 'admin' }
+  | { name: 'replay'; id: string }
   | { name: 'online'; game: OnlineGameId; roomId?: string; spectate?: { roomId: string; handOf?: string }; quick?: boolean }
   | { name: 'pisti'; config: PistiConfig }
   | { name: 'tavla'; config: TavlaConfig }
@@ -267,7 +269,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
   }, [canResume, nav]);
 
   const tab = TAB_OF[route.name];
-  const inGame = [...GAME_BOARDS, 'online'].includes(route.name);
+  const inGame = [...GAME_BOARDS, 'online', 'replay'].includes(route.name);
   // Acilis ekrani dahil butun uygulama yatay: telefonda yon kilitlenir, kilit yoksa ekran dondurulur
   const landscape = (view: ReactNode) => (
     <>
@@ -316,6 +318,7 @@ function MainApp({ deck, onDeckChange }: { deck: DeckStyle; onDeckChange: (d: De
         {route.name === 'leaderboard' && <LeaderboardScreen onExit={back} game={route.game} nav={nav} />}
         {route.name === 'clubs' && <ClubsScreen onExit={back} id={route.id} nav={nav} />}
         {route.name === 'tournaments' && <TournamentsScreen onExit={back} id={route.id} nav={nav} />}
+        {route.name === 'replay' && <ReplayScreen key={route.id} id={route.id} onExit={back} />}
         {route.name === 'admin' && <AdminScreen onExit={back} />}
         {route.name === 'online' && <OnlineLobby key={`${stack.length}:${route.game}:${route.roomId ?? ''}:${route.spectate?.roomId ?? ''}`} game={route.game} onExit={back} initialRoom={route.roomId} spectate={route.spectate} quick={route.quick} nav={nav} />}
         {onlineAvailable && <PlayChest active={inGame} />}

@@ -563,6 +563,8 @@
     "soundHint": "Mga tunog ng kard, dice, checker at tile",
     "reduceMotion": "Bawasan ang animation",
     "reduceMotionHint": "Mas maayos sa mga lumang telepono",
+    "easyColors": "Mga kulay na madaling makilala",
+    "easyColorsHint": "Mas malinaw na kulay at mas malaking marka sa baraha at tile",
     "lightTheme": "Light theme",
     "lightThemeHint": "Ang dark theme ang default",
     "tips": "Mga tip",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}: turno mo na!",
       "invite": "Iniimbitahan ka ni {name} sa mesa ng {game}.",
-      "match": "{name} ({game}): nagsimula na ang laban mo!"
+      "match": "{name} ({game}): nagsimula na ang laban mo!",
+      "weekly": "Handa na ang lingguhang buod mo! Pinakamahusay mong laro: {game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "Na-promote ang piyon mo",
     "capture": "Piyesang nakuha mo: {{x}}",
     "wheelWin": "Puntos sa isang round: {{n}}"
+  },
+  "replay": {
+    "watch": "Panoorin ang replay",
+    "title": "Replay ng laban",
+    "matches": "Mga laban ko",
+    "empty": "Wala kang natapos na online na laban sa nakaraang 7 araw.",
+    "keep": "Itinatago nang 7 araw ang replay ng mga natapos na online na laban.",
+    "gone": "Wala na ang replay na ito.",
+    "play": "I-play",
+    "pause": "I-pause",
+    "prev": "Nakaraang tira",
+    "next": "Susunod na tira",
+    "step": "Tira {{n}} / {{of}}",
+    "speed": "Bilis",
+    "won": "Panalo",
+    "lost": "Talo"
+  },
+  "series": {
+    "label": "Serye",
+    "single": "Isang laban",
+    "of": "{{n}} laban",
+    "match": "Laban {{n}} / {{of}}",
+    "hint": "Makakalaban mo ang kaibigan mo at makikita ang kabuuang iskor. Matatapos ang serye kapag tiyak na ang resulta. May bayad na chips sa bawat laban.",
+    "next": "Susunod na laban",
+    "auto": "Susunod na laban sa loob ng {{n}} s",
+    "again": "Bagong serye",
+    "won": "Panalo ka sa serye!",
+    "lost": "Si {{name}} ang nanalo sa serye",
+    "draw": "Tabla ang serye",
+    "waiting": "Hinihintay ang kaibigan mo",
+    "inviteFriend": "Mag-imbita ng kaibigan",
+    "noFriends": "Magdagdag muna ng kaibigan para makapag-imbita.",
+    "ended": "Hindi nagpatuloy ang kalaban mo, tapos na ang serye."
+  },
+  "weekly": {
+    "title": "Lingguhang buod mo",
+    "played": "Laban",
+    "won": "Panalo",
+    "best": "Pinakamahusay mong laro",
+    "bestLine": "{{won}} panalo sa {{played}} laban",
+    "rank": "Pangkalahatang ranggo",
+    "up": "Umakyat ka ng {{n}} puwesto",
+    "down": "Bumaba ka ng {{n}} puwesto",
+    "same": "Hindi nagbago ang ranggo mo",
+    "entered": "Pumasok ka sa ranggo"
   }
 }

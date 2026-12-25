@@ -81,7 +81,7 @@ async function canWrite(userId: string, channel: string) {
 
 /** Davet gonderilebilecek masa: bekliyor ve istek sahibi masa sahibi. */
 async function inviteRoom(user: any, roomId: string) {
-  const { data: room } = await admin.from('rooms').select('id,game,status,host,salon,stake,config').eq('id', roomId).maybeSingle();
+  const { data: room } = await admin.from('rooms').select('*').eq('id', roomId).maybeSingle();
   if (!room || room.status !== 'waiting') throw new HttpError(409, 'room not open');
   if (room.host !== user.id) throw new HttpError(403, 'invite:notHost');
   return room;
@@ -107,7 +107,7 @@ async function sendInvite(user: any, p: any, room: any, targetId: string): Promi
   if (no) return no;
   const t = { id: targetId };
   const name = displayName({ ...p, privacy: privacyOf(p) });
-  await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, mode: room.config?.mode ?? null, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0 } });
+  await admin.from('inbox').insert({ user_id: t.id, kind: 'invite', title: 'invite', body: name, data: { roomId: room.id, game: room.game, mode: room.config?.mode ?? null, from: user.id, name, salon: room.salon ?? 'acemi', stake: room.stake ?? 0, ...(room.series ? { series: room.series.of } : {}) } });
   notify(t.id, 'invite', { name, game: room.game, mode: room.config?.mode }, { roomId: room.id });
   return 'sent';
 }
@@ -436,7 +436,7 @@ export const SOCIAL_OPS: Record<string, (user: any, p: any, body: any) => Promis
     if (body.privacy) upd.privacy = cleanPrivacy(body.privacy, privacyOf(p));
     if (body.settings && typeof body.settings === 'object') {
       const s = { ...(p.settings ?? {}) };
-      for (const k of ['sound', 'reduceMotion', 'tips', 'globalBanners', 'pranks', 'lightTheme']) if (k in body.settings) s[k] = !!body.settings[k];
+      for (const k of ['sound', 'reduceMotion', 'tips', 'globalBanners', 'pranks', 'lightTheme', 'easyColors']) if (k in body.settings) s[k] = !!body.settings[k];
       upd.settings = s;
     }
     if (body.realName !== undefined) {

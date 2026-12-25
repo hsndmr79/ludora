@@ -61,7 +61,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
           <button className="langbtn" onClick={() => setLangOpen(true)}>
             <Flag code={cur.flag} size={22} /> <strong>{cur.native}</strong> <span>›</span>
           </button>
-          <div className="switchgrid">{(['sound', 'reduceMotion', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}<PushToggle /></div>
+          <div className="switchgrid">{(['sound', 'reduceMotion', 'easyColors', 'lightTheme', 'tips', 'globalBanners', 'pranks'] as (keyof Settings)[]).map(toggle)}<PushToggle /></div>
         </section>
       )}
 

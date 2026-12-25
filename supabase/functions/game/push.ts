@@ -39,7 +39,7 @@ async function send(sub: any, payload: unknown) {
 }
 
 /** Oyuncuya bildirim gonderir; uygulama herhangi bir cihazinda ekrandaysa gondermez. Hata oyunu bozmaz. */
-async function deliver(userId: string, kind: 'turn' | 'invite' | 'match', vars: { name?: string; game: string; mode?: string | null }, data: Record<string, unknown>) {
+async function deliver(userId: string, kind: 'turn' | 'invite' | 'match' | 'weekly', vars: { name?: string; game: string; mode?: string | null }, data: Record<string, unknown>) {
   try {
     if (!(await getConfig()).flags.push) return;
     const { data: subs } = await admin.from('push_subscriptions').select('*').eq('user_id', userId).limit(MAX_DEVICES);
@@ -58,7 +58,7 @@ async function deliver(userId: string, kind: 'turn' | 'invite' | 'match', vars: 
         const tpl = s.texts?.t?.[kind];
         if (!tpl) return;
         const body = fillPushText(tpl, { name: vars.name ?? '', game: s.texts?.g?.[game] ?? 'Ludora' });
-        await send(s, { title: 'Ludora', body, tag: `${kind}:${data.roomId}`, data: { ...data, kind, game } }).catch((e) => console.error('push', String(e)));
+        await send(s, { title: 'Ludora', body, tag: `${kind}:${data.roomId ?? ''}`, data: { ...data, kind, game } }).catch((e) => console.error('push', String(e)));
       }),
     );
   } catch (e) {

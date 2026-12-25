@@ -563,6 +563,8 @@
     "soundHint": "Âm thanh bài, xúc xắc, quân cờ và ô gạch",
     "reduceMotion": "Giảm hoạt ảnh",
     "reduceMotionHint": "Mượt mà hơn trên các điện thoại cũ",
+    "easyColors": "Màu dễ phân biệt",
+    "easyColorsHint": "Màu rõ hơn và ký hiệu lớn hơn trên lá bài và quân cờ",
     "lightTheme": "Giao diện sáng",
     "lightThemeHint": "Chủ đề tối là mặc định",
     "tips": "Mẹo",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}: đến lượt bạn!",
       "invite": "{name} mời bạn vào bàn {game}.",
-      "match": "{name} ({game}): trận của bạn đã bắt đầu!"
+      "match": "{name} ({game}): trận của bạn đã bắt đầu!",
+      "weekly": "Tóm tắt tuần của bạn đã sẵn sàng! Trò chơi tốt nhất của bạn: {game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "Phong cấp cho tốt",
     "capture": "Quân bạn đã ăn: {{x}}",
     "wheelWin": "Điểm trong một vòng: {{n}}"
+  },
+  "replay": {
+    "watch": "Xem lại",
+    "title": "Xem lại trận đấu",
+    "matches": "Trận của tôi",
+    "empty": "Không có trận trực tuyến nào kết thúc trong 7 ngày qua.",
+    "keep": "Bản xem lại các trận trực tuyến được lưu 7 ngày.",
+    "gone": "Bản xem lại này không còn nữa.",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "prev": "Nước trước",
+    "next": "Nước sau",
+    "step": "Nước {{n}} / {{of}}",
+    "speed": "Tốc độ",
+    "won": "Thắng",
+    "lost": "Thua"
+  },
+  "series": {
+    "label": "Loạt trận",
+    "single": "Một trận",
+    "of": "{{n}} trận",
+    "match": "Trận {{n}} / {{of}}",
+    "hint": "Bạn đấu với bạn bè và xem tổng tỉ số. Loạt trận kết thúc khi đã rõ kết quả. Chip vào bàn tính riêng cho từng trận.",
+    "next": "Trận tiếp theo",
+    "auto": "Trận tiếp theo sau {{n}} giây",
+    "again": "Loạt trận mới",
+    "won": "Bạn đã thắng loạt trận!",
+    "lost": "{{name}} đã thắng loạt trận",
+    "draw": "Loạt trận kết thúc hòa",
+    "waiting": "Đang chờ bạn của bạn",
+    "inviteFriend": "Mời bạn bè",
+    "noFriends": "Hãy thêm bạn trước để mời.",
+    "ended": "Đối thủ không tiếp tục, loạt trận kết thúc."
+  },
+  "weekly": {
+    "title": "Tóm tắt tuần của bạn",
+    "played": "Trận",
+    "won": "Thắng",
+    "best": "Trò chơi tốt nhất của bạn",
+    "bestLine": "Thắng {{won}} trong {{played}} trận",
+    "rank": "Bảng xếp hạng chung",
+    "up": "Tăng {{n}} bậc",
+    "down": "Giảm {{n}} bậc",
+    "same": "Thứ hạng không đổi",
+    "entered": "Bạn đã vào bảng xếp hạng"
   }
 }

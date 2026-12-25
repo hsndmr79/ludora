@@ -11,6 +11,8 @@ import { ADMIN_OPS, translateOp } from './admin.ts';
 import { EXTRA_OPS, reliefOf } from './extras.ts';
 import { notify, PUSH_OPS } from './push.ts';
 import { BUG_OPS, recordServerError, logMove } from './bugs.ts';
+import { cleanupReplays, finishReplay, recordFrame, REPLAY_OPS } from './replay.ts';
+import { sendWeeklyIfNeeded } from './weekly.ts';
 import { communityOps, advanceTournament, addClubPoint, closeClubWeekIfNeeded } from './community.ts';
 import {
   ADAPTERS,
@@ -44,6 +46,9 @@ import {
   displayName,
   weekKey,
   mergeHighlights,
+  newSeries,
+  recordMatch,
+  seriesLength,
 } from '../_shared/games.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -55,6 +60,7 @@ async function sha256(text: string) {
 }
 let clubWeekChecked = '';
 let purgeChecked = '';
+let weeklyChecked = '';
 /** Bu kadar sure "buradayim" demeyen oyuncunun yerine hemen bot gecer (sonuc yine o oyuncuya yazilir). */
 /** Bu kadar sure sinyal gelmeyen oyuncunun yerine bot gecer (telefonda kisa kopmalar olagan: hemen degil). */
 const DISCONNECT_MS = 45_000;
@@ -126,7 +132,7 @@ async function saveState(room: any, seats: any[], prevVersion: number, state: an
     .eq('version', prevVersion)
     .select('room_id');
   if (!upd || upd.length === 0) return false;
-  if (move) await logMove(room.id, version, move.seat, move.by, move.action);
+  await Promise.all([move ? logMove(room.id, version, move.seat, move.by, move.action) : null, recordFrame(room, seats, version, prevState, state)]);
   const marks = adapter.tally ? adapter.tally(prevState, state) : [];
   if (marks.length) {
     const { data: r } = await admin.from('rooms').select('tally').eq('id', room.id).single();
@@ -268,7 +274,11 @@ async function settle(roomId: string, state: any, override?: { winners: number[]
   let elo: Record<string, { r: number; d: number }> | null = null;
   if (humans.length >= 2 && !room.tournament_id) elo = await rateGame(room, humans, winners, draw).catch((e) => (console.error('elo', e), null));
   if (pay.rake) await track(null, 'rake', { amount: pay.rake, salon: room.salon }, room.game);
-  await admin.from('rooms').update({ result: { winners, stake: room.stake, ...pay, ...(draw ? { draw: true } : {}), model: cfg.economy.model, forfeit: override?.forfeit ?? null, elo } }).eq('id', roomId);
+  const result = { winners, stake: room.stake, ...pay, ...(draw ? { draw: true } : {}), model: cfg.economy.model, forfeit: override?.forfeit ?? null, elo };
+  // Seri masasi: toplam skor sonucla ayni anda yazilir
+  const series = room.series ? recordMatch(room.series, humans.map((h) => h.user_id), humans.find((h) => winners.includes(h.seat))?.user_id ?? null, override?.leaver?.user_id ?? null) : null;
+  await admin.from('rooms').update({ result, ...(series ? { series } : {}) }).eq('id', roomId);
+  await finishReplay(room, seats ?? [], result, override?.leaver);
 }
 
 /** ELO guncellemesi; koltuk -> { yeni puan, degisim } dondurur. onlySeat: sadece o koltugun puani yazilir (oyunu birakan). */
@@ -481,9 +491,19 @@ async function setPhoto(user: any, _p: any, body: any) {
 
 /** Masa acildiktan sonra oyuncu bekleme suresi; dolmazsa bos sandalyelere bot oturur. */
 const TABLE_WAIT_MS = 15_000;
+/** Seri masasina bot oturmaz: arkadas bu sure icinde gelmezse masa kapanir. */
+const SERIES_WAIT_MS = 10 * 60_000;
+/** Serinin sonraki macinda rakibin beklenecegi sure. */
+const SERIES_NEXT_MS = 60_000;
+const waitUntil = (series: unknown, ms = SERIES_WAIT_MS) => new Date(Date.now() + (series ? ms : TABLE_WAIT_MS)).toISOString();
 
 /** Bos sandalyelere bot oturtur; masa dolarsa geri sayim baslar. */
 async function fillBots(room: any) {
+  // Seri iki arkadas arasinda oynanir: gelen olmadiysa masa kapanir
+  if (room.series) {
+    await admin.from('rooms').delete().eq('id', room.id).eq('status', 'waiting').is('ready_at', null);
+    return;
+  }
   const { seats } = await loadRoom(room.id);
   for (const s of seats.filter((x) => !x.user_id && !x.is_bot)) {
     await admin
@@ -504,6 +524,7 @@ const ROOM_OPS = {
     const { room } = await loadRoom(body.roomId);
     if (room.host !== user.id) throw new HttpError(403, 'notHost');
     if (room.status !== 'waiting' || room.ready_at) return { ok: true };
+    if (room.series) throw new HttpError(409, 'series:noBots');
     await fillBots(room);
     return { ok: true };
   },
@@ -534,7 +555,9 @@ const ROOM_OPS = {
           salon: room.salon,
           stake: room.stake,
           spectators: room.spectators !== false,
-          bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString(),
+          bots_at: waitUntil(room.series, SERIES_NEXT_MS),
+          // Seri surer; bittiyse ayni uzunlukta yeni seri baslar
+          ...(room.series ? { series: room.series.over ? newSeries(room.series.of) : room.series } : {}),
           pass_room: secret ? (passRoom ?? room.id) : null,
         })
         .select()
@@ -637,7 +660,7 @@ async function leaveRoom(userId: string, roomId: string) {
         if (heir) await admin.from('rooms').update({ host: heir.user_id }).eq('id', room.id);
       }
       // Baslat onayi sirasinda biri kalktiysa onay iptal; masa tekrar oyuncu bekler
-      if (room.ready_at) await admin.from('rooms').update({ ready_at: null, ready_seats: [], bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() }).eq('id', room.id);
+      if (room.ready_at) await admin.from('rooms').update({ ready_at: null, ready_seats: [], bots_at: waitUntil(room.series) }).eq('id', room.id);
     }
   } else if (room.status === 'playing') {
     // Oyundan cikan oyuncunun yerine bot gecer
@@ -723,6 +746,11 @@ Deno.serve(async (req) => {
       if (purgeChecked !== today) {
         purgeChecked = today;
         purgeDeletedAccounts().catch((e) => console.error('purge', e));
+        cleanupReplays().catch((e) => console.error('replays', e));
+      }
+      if (weeklyChecked !== wk) {
+        weeklyChecked = wk;
+        sendWeeklyIfNeeded().catch((e) => console.error('weekly', e));
       }
       if (await vipCheck(p).catch((e) => (console.error('vip', e), false))) p = await getOrCreateProfile(user);
       const tz = clampTz(body.tz);
@@ -738,6 +766,8 @@ Deno.serve(async (req) => {
         counts: { inbox: unreadInbox ?? 0, dm: unreadDm ?? 0, requests: requests ?? 0 },
         birthday: bday,
         relief: await reliefOf(p),
+        // Istemci bu alan yoksa seri ve mac tekrari dugmelerini gostermez (eski sunucu)
+        matchExtras: true,
         flags: (await getConfig()).flags,
         blocked: p.age_blocked ? 'age' : p.suspended_until && new Date(p.suspended_until).getTime() > Date.now() ? 'suspended' : null,
       });
@@ -762,10 +792,10 @@ Deno.serve(async (req) => {
       return json(req, await ROOM_OPS[op](user, p, body));
     }
 
-    if (EXTRA_OPS[op] || PUSH_OPS[op]) {
+    if (EXTRA_OPS[op] || PUSH_OPS[op] || REPLAY_OPS[op]) {
       const p = await getOrCreateProfile(user);
       gate(p);
-      return json(req, await (EXTRA_OPS[op] ?? PUSH_OPS[op])(user, p, body));
+      return json(req, await (EXTRA_OPS[op] ?? PUSH_OPS[op] ?? REPLAY_OPS[op])(user, p, body));
     }
 
     if (SHOP_OPS[op]) {
@@ -883,6 +913,9 @@ Deno.serve(async (req) => {
       const cfg = await getConfig();
       // Yonetim panelinden kapatilan oyun icin yeni masa acilmaz
       if ((body.game === 'poker' && cfg.flags.gamePoker === false) || (body.game === 'rulet' && cfg.flags.gameRulet === false)) throw new HttpError(403, 'game:disabled');
+      // Seri: sadece iki kisilik masada; davet edilen ya da sifreyi bilen oturur
+      const seriesOf = seatsN === 2 ? seriesLength(body.series) : null;
+      const series = seriesOf ? newSeries(seriesOf) : null;
       const salon = salonOf(body.salon, cfg.economy.salons);
       const stake = cfg.economy.model === 'c' ? 0 : clampStake(salon, body.stake ?? salon.min);
       checkSalon(salon, prof, stake);
@@ -893,11 +926,13 @@ Deno.serve(async (req) => {
       const tableNo = await freeTableNo(body.game);
       const { data: room, error } = await admin
         .from('rooms')
-        .insert({ game: body.game, table_no: tableNo, config, seats: seatsN, host: user.id, is_private: !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false, bots_at: new Date(Date.now() + TABLE_WAIT_MS).toISOString() })
+        .insert({ game: body.game, table_no: tableNo, config, seats: seatsN, host: user.id, is_private: !!series || !!body.isPrivate, salon: salon.id, stake, spectators: body.spectators !== false, bots_at: waitUntil(series), ...(series ? { series } : {}) })
         .select()
         .single();
       if (error) throw new HttpError(500, error.message);
-      if (body.isPrivate && body.password) await admin.from('room_secrets').insert({ room_id: room.id, pass_hash: await sha256(`${room.id}:${String(body.password).slice(0, 16)}`) });
+      // Sifresiz seri masasina rastgele sifre konur: yalnizca davetle girilir
+      const password = body.isPrivate && body.password ? body.password : series ? crypto.randomUUID() : null;
+      if (password) await admin.from('room_secrets').insert({ room_id: room.id, pass_hash: await sha256(`${room.id}:${String(password).slice(0, 16)}`) });
       const rows = Array.from({ length: seatsN }, (_, i) => ({ room_id: room.id, seat: i, user_id: i === 0 ? user.id : null, name: i === 0 ? name : null }));
       await admin.from('room_seats').insert(rows);
       if (seatsN === 1) await startGame(room, rows);
@@ -909,6 +944,8 @@ Deno.serve(async (req) => {
       const mine = seats.find((s) => s.user_id === user.id);
       if (mine) return json(req, { roomId: room.id, seat: mine.seat });
       if (room.status !== 'waiting') throw new HttpError(409, 'room not open');
+      // Suren serinin sonraki macina baskasi oturamaz
+      if (room.series?.players.length && !room.series.players.includes(user.id)) throw new HttpError(409, 'room full');
       if (room.game === 'poker' || room.game === 'rulet') {
         const f = (await getConfig()).flags;
         if ((room.game === 'poker' && f.gamePoker === false) || (room.game === 'rulet' && f.gameRulet === false)) throw new HttpError(403, 'game:disabled');

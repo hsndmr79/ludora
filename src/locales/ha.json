@@ -563,6 +563,8 @@
     "soundHint": "Sautunan kati, zar, pul da tile",
     "reduceMotion": "Rage motsi",
     "reduceMotionHint": "Ya fi santsi a tsofaffin wayoyi",
+    "easyColors": "Launuka masu sauƙin ganewa",
+    "easyColorsHint": "Launuka masu haske da manyan alamu a kati da duwatsu",
     "lightTheme": "Jigo mai haske",
     "lightThemeHint": "Jigon duhu shine tsoho",
     "tips": "Shawarwari",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}: lokacinka ne!",
       "invite": "{name} yana gayyatarka teburin {game}.",
-      "match": "{name} ({game}): wasanka ya fara!"
+      "match": "{name} ({game}): wasanka ya fara!",
+      "weekly": "Taƙaitaccen makonka ya shirya! Wasan da ka fi ƙwarewa: {game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "Ka ɗaga matsayin soja",
     "capture": "Dutsen da ka ci: {{x}}",
     "wheelWin": "Maki a zagaye ɗaya: {{n}}"
+  },
+  "replay": {
+    "watch": "Kalli maimaici",
+    "title": "Maimaicin wasa",
+    "matches": "Wasannina",
+    "empty": "Ba ka gama wani wasan yanar gizo ba a kwanaki 7 da suka wuce.",
+    "keep": "Ana ajiye maimaicin wasannin yanar gizo da aka gama na kwana 7.",
+    "gone": "Wannan maimaicin ba ya nan yanzu.",
+    "play": "Kunna",
+    "pause": "Dakata",
+    "prev": "Motsin baya",
+    "next": "Motsi na gaba",
+    "step": "Motsi {{n}} / {{of}}",
+    "speed": "Sauri",
+    "won": "Ka ci",
+    "lost": "Ka sha kashi"
+  },
+  "series": {
+    "label": "Jerin wasa",
+    "single": "Wasa ɗaya",
+    "of": "Wasanni {{n}}",
+    "match": "Wasa {{n}} / {{of}}",
+    "hint": "Za ka yi wasa da abokinka, a ga jimillar maki. Jerin yana ƙarewa da zarar sakamako ya tabbata. Ana karɓar kuɗin shiga a kowane wasa.",
+    "next": "Wasa na gaba",
+    "auto": "Wasa na gaba cikin daƙiƙa {{n}}",
+    "again": "Sabon jeri",
+    "won": "Ka ci jerin wasan!",
+    "lost": "{{name}} ya ci jerin wasan",
+    "draw": "Jerin ya ƙare kunnen doki",
+    "waiting": "Ana jiran abokinka",
+    "inviteFriend": "Gayyaci aboki",
+    "noFriends": "Ka fara ƙara aboki kafin ka gayyace shi.",
+    "ended": "Abokin karawarka bai ci gaba ba, jerin ya ƙare."
+  },
+  "weekly": {
+    "title": "Taƙaitaccen makonka",
+    "played": "Wasanni",
+    "won": "Nasarori",
+    "best": "Wasan da ka fi ƙwarewa",
+    "bestLine": "Nasara {{won}} cikin wasanni {{played}}",
+    "rank": "Jadawalin gaba ɗaya",
+    "up": "Ka hau matsayi {{n}}",
+    "down": "Ka sauka matsayi {{n}}",
+    "same": "Matsayinka bai canza ba",
+    "entered": "Ka shiga jadawali"
   }
 }

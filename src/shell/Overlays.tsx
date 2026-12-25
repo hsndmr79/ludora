@@ -115,7 +115,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
             </>
           ) : it.kind === 'invite' ? (
             <>
-              <span><Emo e="🎲" /> {t('toast.tableInvite', { name: it.body, game: t(`games.${it.data?.game}.name`) })}</span>
+              <span><Emo e="🎲" /> {t('toast.tableInvite', { name: it.body, game: t(`games.${it.data?.game}.name`) })}{it.data?.series && ` · ${t('series.label')}: ${t('series.of', { n: it.data.series })}`}</span>
               <button
                 className="btn btn--sm"
                 onClick={() => {
@@ -148,7 +148,7 @@ function InboxToast({ nav, inGame }: { nav: Nav; inGame: boolean }) {
             <span><GIcon name="cake" /> {t('toast.friendBirthday', { name: it.body })}</span>
           ) : (
             <button className="linkbtn" onClick={() => (social?.dismissToast(), nav({ name: 'messages' }))}>
-              <Emo e="✉️" /> {t('toast.newMessage')}
+              {it.data?.type === 'weekly' ? <><Emo e="📊" /> {t('weekly.title')}</> : <><Emo e="✉️" /> {t('toast.newMessage')}</>}
             </button>
           )}
           <button className="iconbtn iconbtn--sm" onClick={() => social?.dismissToast()} aria-label={t('common.close')}>

@@ -1788,3 +1788,56 @@ html[data-watching] :is(.pk-actions, .rl-foot, .obtns) { visibility: hidden; }
   white-space: nowrap;
 }
 .okey--duz :is(.oseat--left, .oseat--right) .plate__name .botbadge { display: block; width: max-content; margin: 2px auto 0; }
+
+/* Kolay secilen renkler: dort kart sembolu dort ayri renkte (renk korlugu turlerinde de ayrisir) */
+.easy-colors {
+  --suit-S: #000000;
+  --suit-C: #1b8a00;
+  --suit-H: #e5265f;
+  --suit-D: #1049a8;
+}
+
+/* Iki kisilik seri: toplam skor. Altin rengi dogrudan yazili: masalarda --gold bir gecis (gradient) olur. */
+.seriesscore { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; padding: 4px 12px; border-radius: 999px; background: rgba(9, 34, 30, 0.92); border: 1px solid #f3c969; color: var(--cream); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.seriesscore b { color: #f3c969; font-size: 16px; }
+.seriesscore small { opacity: 0.8; }
+.seriesscore__name { min-width: 0; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
+.seriesbadge { position: fixed; z-index: 45; left: calc(8px + var(--game-safe-left)); bottom: calc(12px + var(--game-safe-bottom)); display: grid; justify-items: center; gap: 1px; min-width: 76px; padding: 5px 8px; border-radius: 12px; background: rgba(9, 34, 30, 0.92); border: 1px solid #f3c969; color: var(--cream); line-height: 1.15; pointer-events: none; }
+.seriesbadge b { color: #f3c969; font-size: 18px; white-space: nowrap; }
+.seriesbadge small { max-width: 84px; font-size: 10px; font-weight: 700; text-align: center; opacity: 0.85; }
+/* Bos kose her masada baska yerde */
+.seriesbadge--pisti { bottom: auto; top: calc(58px + var(--game-safe-top)); left: calc(16px + var(--game-safe-left)); }
+.seriesbadge--tavla { left: auto; right: calc(22px + var(--game-safe-right)); }
+.endcard__series { color: #f3c969; font-weight: 800; }
+.endcard__row { display: flex; gap: 6px; }
+.endcard__row .btn { flex: 1; min-width: 0; padding-inline: 8px; }
+
+/* Mac tekrari: masa kumanda seridinin ustunde kalir */
+.replayframe { position: fixed; inset: 0; background: #07221c; pointer-events: none; }
+.replaystage { position: absolute; inset: 0 0 calc(46px + var(--game-safe-bottom)); overflow: hidden; pointer-events: auto; }
+.replaystage__in { position: relative; height: var(--gh); transform-origin: 0 0; }
+.replaybar { position: fixed; z-index: 60; inset-inline: 0; bottom: 0; display: flex; align-items: center; gap: 8px; height: calc(46px + var(--game-safe-bottom)); padding: 0 calc(10px + var(--game-safe-right)) var(--game-safe-bottom) calc(10px + var(--game-safe-left)); background: rgba(8, 24, 21, 0.97); border-top: 1px solid #f3c969; color: var(--cream); }
+.replaybar__btn, .replaybar__speed { flex: none; display: grid; place-items: center; width: 44px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: inherit; font: 800 15px/1 inherit; cursor: pointer; }
+.replaybar__btn.is-main { background: #f3c969; color: #2a1c08; }
+.replaybar__btn:disabled { opacity: 0.35; }
+.replaybar input { flex: 1; min-width: 60px; height: 40px; accent-color: #f3c969; }
+.replaybar__at { min-width: 62px; text-align: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Profil > Maclarim */
+.matchlist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.matchrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
+.matchrow__meta { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.matchrow__meta small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.8; }
+.matchrow__how { margin-inline-start: 6px; font-style: normal; font-size: 13px; }
+.matchrow__how.is-won { color: #3ddc84; }
+.matchrow__how.is-lost { color: #ff9a80; }
+.matchrow .btn { flex: none; }
+
+/* Mesaj kutusu: haftalik ozet */
+.weekly { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.weekly__item { display: grid; place-items: center; align-content: center; min-width: 84px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+.weekly__item > b { font-size: 24px; color: #f3c969; }
+.weekly__item--wide { flex: 1; min-width: 180px; grid-template-columns: auto 1fr; gap: 10px; place-items: center start; }
+.weekly__item--wide > span { display: grid; }
+.weekly .is-up { color: #3ddc84; }
+.weekly .is-down { color: #ff9a80; }

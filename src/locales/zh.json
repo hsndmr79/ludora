@@ -563,6 +563,8 @@
     "soundHint": "卡牌、骰子、棋子和瓦片音效",
     "reduceMotion": "减少动画",
     "reduceMotionHint": "在旧手机上更流畅",
+    "easyColors": "易分辨的颜色",
+    "easyColorsHint": "纸牌和牌块的颜色更清晰，标记更大",
     "lightTheme": "浅色主题",
     "lightThemeHint": "默认使用深色主题",
     "tips": "提示",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}：轮到你了！",
       "invite": "{name} 邀请你加入 {game} 牌桌。",
-      "match": "{name}（{game}）：你的比赛开始了！"
+      "match": "{name}（{game}）：你的比赛开始了！",
+      "weekly": "你的每周总结已生成！你的最佳游戏：{game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "兵成功升变",
     "capture": "吃掉的棋子：{{x}}",
     "wheelWin": "单轮得分：{{n}}"
+  },
+  "replay": {
+    "watch": "观看回放",
+    "title": "对局回放",
+    "matches": "我的对局",
+    "empty": "最近 7 天没有已结束的在线对局。",
+    "keep": "已结束的在线对局回放保存 7 天。",
+    "gone": "该回放已不可用。",
+    "play": "播放",
+    "pause": "暂停",
+    "prev": "上一步",
+    "next": "下一步",
+    "step": "第 {{n}} / {{of}} 步",
+    "speed": "速度",
+    "won": "获胜",
+    "lost": "落败"
+  },
+  "series": {
+    "label": "系列赛",
+    "single": "单局",
+    "of": "{{n}} 局",
+    "match": "第 {{n}} 局 / {{of}}",
+    "hint": "与好友对战并显示总比分。胜负已定时系列赛提前结束。每局分别收取入场筹码。",
+    "next": "下一局",
+    "auto": "{{n}} 秒后开始下一局",
+    "again": "新系列赛",
+    "won": "你赢得了系列赛！",
+    "lost": "{{name}} 赢得了系列赛",
+    "draw": "系列赛打成平局",
+    "waiting": "正在等待你的好友",
+    "inviteFriend": "邀请好友",
+    "noFriends": "请先添加好友再邀请。",
+    "ended": "对手没有继续，系列赛结束。"
+  },
+  "weekly": {
+    "title": "你的每周总结",
+    "played": "对局",
+    "won": "胜场",
+    "best": "你的最佳游戏",
+    "bestLine": "{{played}} 局 {{won}} 胜",
+    "rank": "总排名",
+    "up": "上升 {{n}} 名",
+    "down": "下降 {{n}} 名",
+    "same": "排名没有变化",
+    "entered": "你进入了排行榜"
   }
 }

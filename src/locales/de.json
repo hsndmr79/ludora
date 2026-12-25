@@ -563,6 +563,8 @@
     "soundHint": "Karten-, Würfel-, Spielstein- und Tavla-Pul-Töne",
     "reduceMotion": "Animationen reduzieren",
     "reduceMotionHint": "Läuft flüssiger auf älteren Telefonen",
+    "easyColors": "Gut unterscheidbare Farben",
+    "easyColorsHint": "Klarere Farben und größere Symbole auf Karten und Steinen",
     "lightTheme": "Helles Design",
     "lightThemeHint": "Dunkles Design ist die Standardeinstellung",
     "tips": "Tipps",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}: Du bist dran!",
       "invite": "{name} lädt dich an einen {game}-Tisch ein.",
-      "match": "{name} ({game}): Dein Match hat begonnen!"
+      "match": "{name} ({game}): Dein Match hat begonnen!",
+      "weekly": "Deine Wochenübersicht ist da! Dein bestes Spiel: {game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "Bauer umgewandelt",
     "capture": "Geschlagene Figur: {{x}}",
     "wheelWin": "Punkte in einer Runde: {{n}}"
+  },
+  "replay": {
+    "watch": "Wiederholung ansehen",
+    "title": "Spielwiederholung",
+    "matches": "Meine Spiele",
+    "empty": "Keine Online-Spiele in den letzten 7 Tagen beendet.",
+    "keep": "Wiederholungen beendeter Online-Spiele werden 7 Tage gespeichert.",
+    "gone": "Diese Wiederholung ist nicht mehr verfügbar.",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "prev": "Voriger Zug",
+    "next": "Nächster Zug",
+    "step": "Zug {{n}} / {{of}}",
+    "speed": "Tempo",
+    "won": "Gewonnen",
+    "lost": "Verloren"
+  },
+  "series": {
+    "label": "Serie",
+    "single": "Einzelspiel",
+    "of": "{{n}} Spiele",
+    "match": "Spiel {{n}} / {{of}}",
+    "hint": "Du spielst gegen einen Freund und siehst den Gesamtstand. Die Serie endet, sobald sie entschieden ist. Der Einsatz wird für jedes Spiel fällig.",
+    "next": "Nächstes Spiel",
+    "auto": "Nächstes Spiel in {{n}} s",
+    "again": "Neue Serie",
+    "won": "Du hast die Serie gewonnen!",
+    "lost": "{{name}} hat die Serie gewonnen",
+    "draw": "Die Serie endet unentschieden",
+    "waiting": "Warten auf deinen Freund",
+    "inviteFriend": "Freund einladen",
+    "noFriends": "Füge zuerst einen Freund hinzu, um ihn einzuladen.",
+    "ended": "Dein Gegner hat nicht weitergespielt, die Serie ist beendet."
+  },
+  "weekly": {
+    "title": "Deine Wochenübersicht",
+    "played": "Spiele",
+    "won": "Siege",
+    "best": "Dein bestes Spiel",
+    "bestLine": "{{won}} Siege in {{played}} Spielen",
+    "rank": "Gesamtrangliste",
+    "up": "{{n}} Plätze gestiegen",
+    "down": "{{n}} Plätze gefallen",
+    "same": "Dein Rang ist unverändert",
+    "entered": "Neu in der Rangliste"
   }
 }

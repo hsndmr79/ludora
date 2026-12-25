@@ -563,6 +563,8 @@
     "soundHint": "Sauti za kadi, kete, viatu na vigae",
     "reduceMotion": "Punguza michoro hai",
     "reduceMotionHint": "Ni laini zaidi kwenye simu za zamani",
+    "easyColors": "Rangi rahisi kutofautisha",
+    "easyColorsHint": "Rangi wazi zaidi na alama kubwa kwenye karata na vigae",
     "lightTheme": "Mandhari angavu",
     "lightThemeHint": "Mandhari nyeusi ndiyo chaguo-msingi",
     "tips": "Vidokezo",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}: ni zamu yako!",
       "invite": "{name} anakualika kwenye meza ya {game}.",
-      "match": "{name} ({game}): mechi yako imeanza!"
+      "match": "{name} ({game}): mechi yako imeanza!",
+      "weekly": "Muhtasari wako wa wiki uko tayari! Mchezo wako bora: {game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "Umepandisha cheo pawn yako",
     "capture": "Kete uliyochukua: {{x}}",
     "wheelWin": "Alama kwa raundi moja: {{n}}"
+  },
+  "replay": {
+    "watch": "Tazama marudio",
+    "title": "Marudio ya mechi",
+    "matches": "Mechi zangu",
+    "empty": "Hakuna mechi ya mtandaoni iliyoisha katika siku 7 zilizopita.",
+    "keep": "Marudio ya mechi za mtandaoni huhifadhiwa kwa siku 7.",
+    "gone": "Marudio haya hayapatikani tena.",
+    "play": "Cheza",
+    "pause": "Sitisha",
+    "prev": "Hatua iliyotangulia",
+    "next": "Hatua inayofuata",
+    "step": "Hatua {{n}} / {{of}}",
+    "speed": "Kasi",
+    "won": "Umeshinda",
+    "lost": "Umeshindwa"
+  },
+  "series": {
+    "label": "Mfululizo",
+    "single": "Mechi moja",
+    "of": "Mechi {{n}}",
+    "match": "Mechi {{n}} / {{of}}",
+    "hint": "Unacheza na rafiki na jumla ya alama inaonekana. Mfululizo unaisha matokeo yakishaamuliwa. Chipu za kuingia hulipwa kila mechi.",
+    "next": "Mechi inayofuata",
+    "auto": "Mechi inayofuata baada ya sek {{n}}",
+    "again": "Mfululizo mpya",
+    "won": "Umeshinda mfululizo!",
+    "lost": "{{name}} ameshinda mfululizo",
+    "draw": "Mfululizo umeisha sare",
+    "waiting": "Tunamsubiri rafiki yako",
+    "inviteFriend": "Alika rafiki",
+    "noFriends": "Ongeza rafiki kwanza ili umwalike.",
+    "ended": "Mpinzani wako hakuendelea, mfululizo umeisha."
+  },
+  "weekly": {
+    "title": "Muhtasari wako wa wiki",
+    "played": "Mechi",
+    "won": "Ushindi",
+    "best": "Mchezo wako bora",
+    "bestLine": "Ushindi {{won}} katika mechi {{played}}",
+    "rank": "Nafasi ya jumla",
+    "up": "Umepanda nafasi {{n}}",
+    "down": "Umeshuka nafasi {{n}}",
+    "same": "Nafasi yako haijabadilika",
+    "entered": "Umeingia kwenye orodha"
   }
 }

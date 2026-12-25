@@ -563,6 +563,8 @@
     "soundHint": "Sons de cartas, dados, fichas e peças",
     "reduceMotion": "Reduzir animações",
     "reduceMotionHint": "Mais fluido em celulares mais antigos",
+    "easyColors": "Cores fáceis de distinguir",
+    "easyColorsHint": "Cores mais nítidas e símbolos maiores nas cartas e pedras",
     "lightTheme": "Tema claro",
     "lightThemeHint": "O tema escuro é o padrão",
     "tips": "Dicas",
@@ -2362,7 +2364,8 @@
     "msg": {
       "turn": "{game}: é a sua vez!",
       "invite": "{name} convida você para uma mesa de {game}.",
-      "match": "{name} ({game}): sua partida começou!"
+      "match": "{name} ({game}): sua partida começou!",
+      "weekly": "Seu resumo da semana está pronto! Seu melhor jogo: {game}"
     }
   },
   "sum": {
@@ -2388,5 +2391,50 @@
     "promote": "Seu peão foi promovido",
     "capture": "Peça capturada: {{x}}",
     "wheelWin": "Pontos em uma rodada: {{n}}"
+  },
+  "replay": {
+    "watch": "Ver replay",
+    "title": "Replay da partida",
+    "matches": "Minhas partidas",
+    "empty": "Nenhuma partida online terminada nos últimos 7 dias.",
+    "keep": "Os replays das partidas online ficam guardados por 7 dias.",
+    "gone": "Este replay não está mais disponível.",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "prev": "Jogada anterior",
+    "next": "Próxima jogada",
+    "step": "Jogada {{n}} / {{of}}",
+    "speed": "Velocidade",
+    "won": "Venceu",
+    "lost": "Perdeu"
+  },
+  "series": {
+    "label": "Série",
+    "single": "Partida única",
+    "of": "{{n}} partidas",
+    "match": "Partida {{n}} / {{of}}",
+    "hint": "Você joga contra um amigo e vê o placar total. A série termina quando o resultado está definido. A entrada é cobrada em cada partida.",
+    "next": "Próxima partida",
+    "auto": "Próxima partida em {{n}} s",
+    "again": "Nova série",
+    "won": "Você venceu a série!",
+    "lost": "{{name}} venceu a série",
+    "draw": "A série terminou empatada",
+    "waiting": "Esperando seu amigo",
+    "inviteFriend": "Convidar um amigo",
+    "noFriends": "Adicione um amigo primeiro para convidar.",
+    "ended": "Seu adversário não continuou, a série acabou."
+  },
+  "weekly": {
+    "title": "Seu resumo da semana",
+    "played": "Partidas",
+    "won": "Vitórias",
+    "best": "Seu melhor jogo",
+    "bestLine": "{{won}} vitórias em {{played}} partidas",
+    "rank": "Ranking geral",
+    "up": "Subiu {{n}} posições",
+    "down": "Caiu {{n}} posições",
+    "same": "Sua posição não mudou",
+    "entered": "Você entrou no ranking"
   }
 }
