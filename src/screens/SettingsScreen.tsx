@@ -10,6 +10,7 @@ import { piSignIn } from '../net/pi';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Flag } from '../ui/Flag';
 import { Modal } from '../ui/Modal';
+import { Copyright } from '../ui/Copyright';
 import { LEGAL_PAGES } from './LegalScreen';
 import { legalFor } from '../legal/content';
 import type { Nav } from '../App';
@@ -151,7 +152,7 @@ export default function SettingsScreen({ onExit, nav }: { onExit: () => void; na
           <p className="field__hint">
             {t('settings.publicLinks')} {location.origin}/#/legal/privacy
           </p>
-          <p className="field__hint">© Copyright 2026 H&amp;A Sanal Ofis {t('home.rights')}</p>
+          <Copyright />
           {/* Klasik deste lisansi (LGPL-3.0) bu bildirimin uygulamada kalmasini ister */}
           <p className="field__hint">
             {t('home.credits')}{' '}
